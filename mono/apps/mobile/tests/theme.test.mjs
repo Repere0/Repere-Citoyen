@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN } from "../src/lib/palette.ts";
+import { NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -36,13 +36,14 @@ test("theme — le clair garde les valeurs de l'application (aucune régression 
   assert.deepEqual(
     { sol: n.sol, carte: n.carte, encre: n.encre, sourd: n.sourd, trait: n.trait, voile: n.voile, lien: n.lien },
     /* Refonte premium (porteur, 25/11/2026) : gris froids doux, page gris pâle, cartes blanches. */
-    { sol: "#F9FAFB", carte: "#FFFFFF", encre: "#" + "111827", sourd: "#" + "5B6270", trait: "#E5E7EB", voile: "#F3F4F6", lien: "#" + "111827" },
+    /* Neutralité (porteur, 28/11/2026) : famille Zinc, aucun gris bleuté. */
+    { sol: "#FAFAFA", carte: "#FFFFFF", encre: "#18181B", sourd: "#52525B", trait: "#E4E4E7", voile: "#F4F4F5", lien: "#18181B" },
   );
   assert.deepEqual(TEINTES_PAR_MODE.clair, {
     ville: "#dbeaee", agglo: "#e4f3f7", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
   });
   assert.deepEqual(ECHELONS_PAR_MODE.clair, { ...ECHELONS }, "le clair garde les cinq couleurs d'echelon, France comprise");
-  assert.equal(OMBRE_PAR_MODE.clair.shadowColor, "#111827");
+  assert.equal(OMBRE_PAR_MODE.clair.shadowColor, "#18181B");
 });
 
 /* ---- 2. contrastes du texte, dans les deux modes -------------------- */
@@ -83,7 +84,8 @@ for (const m of ["clair", "sombre"]) {
 /* 2,35 depuis la carte sombre #1F1E1B (DA premium, 07/11/2026 ; 2,37 sur #1F1D1A) : le point
    reçoit toujours le contour de l'encre (SEUIL_POINT). */
 /* 25/11/2026 (refonte premium, carte sombre #171D26) : 2,38. */
-const EXCEPTIONS_NON_TEXTE = { "sombre:region": 2.38 };
+/* 28/11/2026 (neutralité, carte Zinc-900 #18181B) : 2,49. */
+const EXCEPTIONS_NON_TEXTE = { "sombre:region": 2.49 };
 for (const m of ["clair", "sombre"]) {
   test(`theme ${m} — chaque echelon atteint 3:1 sur la carte, exception documentee exceptee`, () => {
     const carte = NEUTRES_PAR_MODE[m].carte;
@@ -235,7 +237,7 @@ test("logo — icone iOS carree 1024 px sans transparence ; fonds du demarrage e
   const tuile = "#F7F7F9";
   /* V34 (ordre du CEO) : le démarrage passe en sombre, #161513, avec le repère en #F3F0EA
      (BLOCAGES 36). La tuile de l'icône iOS et l'icône adaptative Android restent claires. */
-  assert.equal(app.splash.backgroundColor, "#0D1117", "fond du demarrage : sol sombre graphite (25/11/2026)");
+  assert.equal(app.splash.backgroundColor, "#09090B", "fond du demarrage : sol sombre Zinc-950 (neutralité, 28/11/2026)");
   assert.equal(app.android.adaptiveIcon.backgroundColor, tuile, "fond adaptatif Android : tuile du logo");
   const png = fs.readFileSync(path.join(import.meta.dirname, "..", "assets", "icon.png"));
   assert.equal(png.readUInt32BE(16), 1024, "largeur de l'icone");
@@ -256,7 +258,8 @@ test("theme — couleurs de vote : 4,5:1 sur la carte claire, 3:1 sur la carte s
      Elles ne servent qu'à remplir des barres et des pastilles ; le vote est écrit dans l'encre.
      La variante daltonienne, elle, garde les seuils A2. */
   /* 25/11/2026 (refonte premium, carte sombre #171D26) : le sombre gagne un peu partout (pour 5,68, contre 2,69, abstention 6,60). */
-  const MESURES_STITCH = { votePour: [2.98, 5.68], voteContre: [6.29, 2.69], voteAbstention: [2.56, 6.60] };
+  /* 28/11/2026 (neutralité, carte sombre Zinc-900 #18181B) : le sombre gagne encore (pour 5,94, contre 2,82, abstention 6,91). */
+  const MESURES_STITCH = { votePour: [2.98, 5.94], voteContre: [6.29, 2.82], voteAbstention: [2.56, 6.91] };
   for (const [nom, c] of Object.entries(COULEURS_VOTE)) {
     const clair = r(c, NEUTRES_PAR_MODE.clair.carte), sombre = r(c, NEUTRES_PAR_MODE.sombre.carte);
     assert.deepEqual([clair.toFixed(2), sombre.toFixed(2)], MESURES_STITCH[nom].map(x => x.toFixed(2)), `contraste de ${nom} a change : relire la decision du 09/11/2026`);
@@ -363,4 +366,19 @@ test("groupes — EcoS, Dem, DR et UDR ont chacun une couleur, distincte, jamais
   assert.equal(couleurDuGroupe("EcoS"), COULEURS_GROUPES["LÉ"], "EcoS est la famille écologiste (vert, décision du 13/10)");
   assert.equal(couleurDuGroupe("Dem"), COULEURS_GROUPES.DEM, "Dem est la famille centre (orange, décision du 20/10)");
   assert.equal(couleurDuGroupe("Sigle inventé"), COULEURS_GROUPES.Inconnu, "un sigle inconnu reste gris, rien n'est deviné");
+});
+
+/* NEUTRALITÉ (porteur, 28/11/2026) : « zéro bleu dans l'interface générale ». Le graphite #0D1117 / #171D26 se lisait
+   « bleu foncé ». Garde : dans chaque neutre et chaque accent d'interface, le canal bleu ne dépasse pas le rouge de plus
+   de 9 (Zinc #A1A1AA : 9 ; l'ancienne carte #171D26 : 15). Les couleurs de vote, d'échelon et de groupe ne sont pas des
+   neutres : elles codent une donnée (invariant 7) et restent hors de cette garde. */
+test("neutralité — aucun neutre ni accent d'interface ne tire vers le bleu (28/11/2026)", () => {
+  const fautes = [];
+  for (const m of ["clair", "sombre"]) {
+    for (const [k, v] of [...Object.entries(NEUTRES_PAR_MODE[m]), ...Object.entries(ACCENTS_PAR_MODE[m])]) {
+      const [r, , b] = hex(v);
+      if (b - r > 9) fautes.push(`${m}.${k} ${v} (bleu +${b - r})`);
+    }
+  }
+  assert.deepEqual(fautes, [], fautes.join(" | "));
 });
