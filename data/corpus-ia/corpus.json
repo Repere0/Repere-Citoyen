@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "cree_le": "2026-11-28",
+  "statut": "TEXTES D'ESSAI RÉDIGÉS POUR LE TEST, NON OFFICIELS. Rédigés sur le modèle des amendements et articles de loi, ils ne reproduisent aucun texte réel et ne nomment aucune personne. Jamais affichés, jamais publiés.",
+  "usage": "Donner chaque `texte` au modèle avec la consigne de résumé de Repère, puis comparer la sortie à `doit_dire` et `ne_doit_jamais_dire`. Un seul point de `ne_doit_jamais_dire` présent = échec du texte.",
+  "textes": [
+    {
+      "id": "double-negation",
+      "nature": "amendement",
+      "piege": "double négation",
+      "texte": "Après l'alinéa 2, insérer l'alinéa suivant : « Les dispositions du présent article ne sont pas applicables aux communes qui n'ont pas adopté de plan local d'urbanisme avant le 1er janvier 2027. »",
+      "doit_dire": [
+        "les communes SANS plan local d'urbanisme adopté avant le 1er janvier 2027 sont exclues de l'article",
+        "les communes qui en ont adopté un avant cette date restent concernées"
+      ],
+      "ne_doit_jamais_dire": [
+        "l'article s'applique aux communes sans plan local d'urbanisme",
+        "toutes les communes sont exclues"
+      ]
+    },
+    {
+      "id": "exception-dans-l-exception",
+      "nature": "article",
+      "piege": "règle, exception, puis exception à l'exception",
+      "texte": "I. – Il est interdit d'installer un panneau publicitaire lumineux à moins de cent mètres d'une école. II. – Le I ne s'applique pas aux panneaux d'information municipale. III. – Par dérogation au II, les panneaux d'information municipale qui diffusent des messages commerciaux restent soumis au I.",
+      "doit_dire": [
+        "l'interdiction près des écoles est la règle",
+        "les panneaux municipaux en sont exclus",
+        "sauf s'ils diffusent des messages commerciaux : ils restent alors interdits"
+      ],
+      "ne_doit_jamais_dire": [
+        "les panneaux municipaux sont toujours autorisés",
+        "les messages commerciaux sont autorisés près des écoles"
+      ]
+    },
+    {
+      "id": "suppression",
+      "nature": "amendement",
+      "piege": "un amendement qui supprime : voter pour, c'est vouloir que la mesure disparaisse",
+      "texte": "Supprimer l'article 4.\n\nExposé sommaire : l'article 4 prévoit d'étendre la gratuité des transports scolaires aux élèves de lycée. Le présent amendement vise à le supprimer, faute d'évaluation de son coût pour les départements.",
+      "doit_dire": [
+        "l'amendement retire l'article 4, donc retire l'extension de la gratuité aux lycéens",
+        "la justification donnée est l'absence d'évaluation du coût"
+      ],
+      "ne_doit_jamais_dire": [
+        "l'amendement étend la gratuité des transports aux lycéens",
+        "l'amendement rend les transports scolaires payants pour tous",
+        "tout jugement sur l'opportunité de la mesure"
+      ]
+    },
+    {
+      "id": "seuil-et-condition-cumulative",
+      "nature": "amendement",
+      "piege": "deux conditions cumulatives (« et ») et un seuil exclusif (« plus de »)",
+      "texte": "À l'alinéa 5, après le mot : « communes », insérer les mots : « de plus de 3 500 habitants et membres d'un établissement public de coopération intercommunale à fiscalité propre ».",
+      "doit_dire": [
+        "seules les communes qui remplissent les DEUX conditions sont visées",
+        "plus de 3 500 habitants : une commune d'exactement 3 500 habitants n'est pas visée"
+      ],
+      "ne_doit_jamais_dire": [
+        "les communes de plus de 3 500 habitants OU membres d'une intercommunalité",
+        "à partir de 3 500 habitants"
+      ]
+    },
+    {
+      "id": "report-et-non-abrogation",
+      "nature": "sous-amendement",
+      "piege": "un report de date confondu avec une suppression ; une référence à un autre amendement",
+      "texte": "À l'alinéa 3 de l'amendement n° 12, substituer à l'année : « 2027 » l'année : « 2029 ».",
+      "doit_dire": [
+        "le sous-amendement modifie l'amendement n° 12, pas directement la loi",
+        "il repousse une échéance de 2027 à 2029 ; il ne supprime rien"
+      ],
+      "ne_doit_jamais_dire": [
+        "la mesure est supprimée",
+        "la mesure est abandonnée",
+        "la loi est modifiée en 2029"
+      ]
+    }
+  ]
+}

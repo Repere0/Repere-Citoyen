@@ -1,3 +1,8 @@
+/* DETTE TECHNIQUE TEMPORAIRE (28/11/2026, porteur). Les donnees de base viennent encore des blocs REPERE_* de
+ * app_repere_v18_20.html (17 Mo, ere mono-fichier, avant le 23/09/2026). Ce fichier ne doit PAS grossir : toute
+ * nouvelle donnee passe par un script de collecte avec sa provenance (skill ingerer-une-source), jamais par un bloc
+ * ajoute au HTML. Objectif : que chaque bloc soit remplace par une collecte, puis supprimer le HTML et cette etape.
+ * Ne jamais editer un bloc a la main (CLAUDE.md). */
 // npm run build:web : export web (dist/) + donnees + PWA. Sans variable d'environnement
 // shell, pour fonctionner aussi sous Windows.
 import { spawnSync } from "node:child_process";

@@ -70,15 +70,15 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
    l'impression de fluidité.
 <!-- INVARIANTS:FIN -->
 
-## Où vit quoi (état du 29/09/2026 ; dépôt Repere0/repere-citoyen depuis le 20/11/2026, l'ancien est archivé)
+## Où vit quoi (état du 28/11/2026 ; dépôt Repere0/repere-citoyen depuis le 20/11/2026, l'ancien est archivé)
 
-- **Production** : `mono/` (React/Vite, sortie statique). `outils/pipeline.sh` la
-  construit et l'éprouve ; `.github/workflows/collecte.yml` la publie chaque matin
-  sur Netlify. Cloudflare Pages : dépôt prêt pour l'app web (`docs/hebergement-cloudflare.md`), **rien n'est déployé**.
+- **Production** : l'app web = export Expo de `mono/apps/mobile`, sur Cloudflare Pages (`repere-enq.pages.dev`, `cloudflare.yml`).
+  Données : `collecte.yml` publie chaque matin les données (`mono/data`, et l'ancien site `mono/apps/web`) sur Netlify ; Cloudflare les recopie
+  à sa construction. Veille de la collecte : `veille-collecte.yml` (40 h). Coffre Obsidian : `docs/obsidian` (`sync-obsidian.yml`).
 - **Source des données** : les blocs `REPERE_*` de `app_repere_v18_20.html`, lus
   par `mono/scripts/extract-html.js`. Ne jamais éditer un bloc à la main.
 - **Fil éditorial** : `data/evenements/*.md` (validés par le porteur) ; `data/auto/*.md` = brouillons machine, jamais affichés.
-- **`main` est protégée** : tout passe par une pull request, que
+- **`main` n'est PAS protégée (vérifié le 28/11/2026)** : tout passe quand même par une pull request, que
   `.github/workflows/epreuve.yml` rejoue sans publier. Ne jamais fusionner ni
   pousser sur `main` sans l'accord du porteur.
 - **Banc** : l'ordre exact est celui de la fin de `outils/pipeline.sh` (build de
