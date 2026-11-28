@@ -73,7 +73,8 @@ test("la politique de confidentialite existe, et l'ecran et le document disent l
 test("les mentions légales existent, l'écran et le document disent la même chose, et les réglages y mènent", () => {
   const doc = fs.readFileSync(path.join(DOCS, "mentions-legales.md"), "utf8");
   const ecran = fs.readFileSync(path.join(MOBILE, "src", "app", "mentions-legales.tsx"), "utf8");
-  for (const cle of ["à titre non professionnel", "repere0@protonmail.com", "Netlify, Inc.", "101 2nd Street", "Cloudflare, Inc.", "AGPL-3.0", "Wikimedia Commons"]) {
+  /* 28/11/2026 (porteur) : l'éditeur est nommé, de la même façon dans les deux textes. */
+  for (const cle of ["Arthur Pinard", "à titre non professionnel", "repere0@protonmail.com", "Netlify, Inc.", "101 2nd Street", "Cloudflare, Inc.", "AGPL-3.0", "Wikimedia Commons"]) {
     assert.ok(doc.includes(cle), `docs/mentions-legales.md ne contient pas « ${cle} »`);
     assert.ok(ecran.includes(cle), `mentions-legales.tsx ne contient pas « ${cle} »`);
   }
