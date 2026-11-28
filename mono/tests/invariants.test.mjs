@@ -167,7 +167,8 @@ test("invariant 7 — palette gelée ; couleurs de groupes seulement dans palett
   const jauge = [...blocJauge.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase()).filter(h => amplitude(h) > AMPLITUDE_MAX);
   /* 28/11/2026 (porteur, ADR 0015) : l'indigo des investissements en sombre devient un gris neutre, que ce filtre
      (amplitude) ne retient plus : quatre couleurs de données restent. */
-  assert.deepEqual(jauge, ["8b9dc3", "a3c9a8", "d4af37", "475569"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo remplacé le 28/11/2026 (ADR 0015)");
+  /* 28/11/2026, 19 h 14 : l'ardoise de « autres » devient elle aussi un gris neutre ; trois couleurs de données restent. */
+  assert.deepEqual(jauge, ["8b9dc3", "a3c9a8", "d4af37"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo et ardoise remplacés le 28/11/2026 (ADR 0015)");
   /* Accents d'interface et neutres Stitch (09/11/2026) : ces valeurs, dans palette.ts seulement. */
   const blocAccents = (lire("apps/mobile/src/lib/palette.ts").match(/export const ACCENTS_PAR_MODE[\s\S]*?\}\);/) || [""])[0];
   const accents = [...blocAccents.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase()).filter(h => amplitude(h) > AMPLITUDE_MAX);
