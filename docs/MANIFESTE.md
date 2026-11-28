@@ -1,7 +1,7 @@
 # Le manifeste de Repère — neutralité et gratuité
 
 Adopté par le porteur le 28/11/2026. Chaque promesse renvoie à la règle qui la rend vérifiable : une promesse sans
-contrôle s'oublie. Éditeur : L'équipe Repère (projet indépendant initié par Arthur Pinard).
+contrôle s'oublie. Éditeur : L'équipe Repère.
 
 ## Ce que Repère est
 

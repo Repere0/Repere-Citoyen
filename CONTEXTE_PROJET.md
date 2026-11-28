@@ -409,6 +409,10 @@ Ne pas reproposer sans argument neuf.
 - **Tout ce qui se paie (28/11/2026, décision définitive du porteur).** Repère est gratuit, sans compte et sans
   paywall, définitivement : c'est un bien commun (`docs/MANIFESTE.md`). Seuls les dons sont permis, et ils ne donnent
   accès à rien de plus. La formule payante envisagée le 12/08/2026 est abandonnée.
+- **Le nom d'une personne comme éditeur (28/11/2026, porteur, option B).** L'éditeur affiché est « L'équipe Repère »,
+  partout (mentions légales, manifeste). Aucune structure juridique n'existe : les mentions gardent donc, mot pour mot,
+  « éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur » (LCEN,
+  art. 1-1, II), sans quoi elles seraient inexactes. `conformite.test.mjs` garde les deux textes identiques et sans nom.
 
 ---
 

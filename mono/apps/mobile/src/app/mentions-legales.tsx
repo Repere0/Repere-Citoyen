@@ -33,7 +33,7 @@ export default function MentionsLegales() {
       <Text style={TYPO.corps}>Version du 28/11/2026.</Text>
 
       <Carte titre="Éditeur">
-        <Text style={TYPO.note}>L'équipe Repère (projet indépendant initié par Arthur Pinard). Application d'information civique, gratuite et sans publicité, éditée à titre non professionnel par une personne physique, qui a communiqué ses coordonnées complètes à l'hébergeur (loi du 21 juin 2004, article 1-1, II).</Text>
+        <Text style={TYPO.note}>L'équipe Repère, projet citoyen indépendant. Application d'information civique, gratuite et sans publicité, éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur (loi du 21 juin 2004, article 1-1, II).</Text>
         <Text style={TYPO.note}>Contact : {CONTACT}</Text>
       </Carte>
 

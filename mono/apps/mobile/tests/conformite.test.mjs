@@ -73,13 +73,16 @@ test("la politique de confidentialite existe, et l'ecran et le document disent l
 test("les mentions légales existent, l'écran et le document disent la même chose, et les réglages y mènent", () => {
   const doc = fs.readFileSync(path.join(DOCS, "mentions-legales.md"), "utf8");
   const ecran = fs.readFileSync(path.join(MOBILE, "src", "app", "mentions-legales.tsx"), "utf8");
-  /* 28/11/2026 (porteur) : l'éditeur est nommé, de la même façon dans les deux textes. */
-  for (const cle of ["Arthur Pinard", "à titre non professionnel", "repere0@protonmail.com", "Netlify, Inc.", "101 2nd Street", "Cloudflare, Inc.", "AGPL-3.0", "Wikimedia Commons"]) {
+  /* 28/11/2026 (porteur, option B) : l'éditeur affiché est « L'équipe Repère », de la même façon dans les deux textes ;
+     la phrase légale (personne physique, identité confiée à l'hébergeur, LCEN) reste : c'est elle qui rend l'anonymat légal. */
+  for (const cle of ["L'équipe Repère", "personne physique, qui a communiqué son identité à l'hébergeur", "à titre non professionnel", "repere0@protonmail.com", "Netlify, Inc.", "101 2nd Street", "Cloudflare, Inc.", "AGPL-3.0", "Wikimedia Commons"]) {
     assert.ok(doc.includes(cle), `docs/mentions-legales.md ne contient pas « ${cle} »`);
     assert.ok(ecran.includes(cle), `mentions-legales.tsx ne contient pas « ${cle} »`);
   }
   /* 23/11/2026 (porteur) : Vercel ne sert plus rien ; le citer comme hébergeur serait faux. */
   assert.ok(!doc.includes("Vercel Inc."), "docs/mentions-legales.md cite encore Vercel comme hébergeur");
+  /* Option B (28/11/2026) : aucun nom de personne dans les mentions. */
+  assert.ok(!doc.includes("Pinard") && !ecran.includes("Pinard"), "les mentions légales nomment une personne : décision du 28/11, « L'équipe Repère » seulement");
   assert.ok(!ecran.includes("Vercel Inc."), "mentions-legales.tsx cite encore Vercel comme hébergeur");
   /* Step Up (25/11/2026) : la roue (ui/reglages.tsx) ouvre l'écran Réglages (app/reglages.tsx), qui porte les liens. */
   assert.ok(fs.readFileSync(path.join(MOBILE, "src", "ui", "reglages.tsx"), "utf8").includes('"/reglages"'), "la roue n'ouvre plus l'écran Réglages");
