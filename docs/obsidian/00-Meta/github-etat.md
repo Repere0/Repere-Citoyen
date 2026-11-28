@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ab58e46`](https://github.com/Repere0/Repere-Citoyen/commit/ab58e466493a79c921dcdfdf82b86a540222f8ff) 2026-11-28 — Merge pull request #41 from Repere0/fix/quick-wins-beta
+- [`2624f2e`](https://github.com/Repere0/Repere-Citoyen/commit/2624f2e354d3e9b6d63e37424edd325f1bac87cf) 2026-11-28 — fix(bêta) : puces de thèmes annoncées au lecteur d'écran ; bouton de la carte héros sorti de sous la barre d'onglets
+- [`7db628f`](https://github.com/Repere0/Repere-Citoyen/commit/7db628fc0ecfdf8c2aa2c68d0c5276bb149bf5b7) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`2d162b6`](https://github.com/Repere0/Repere-Citoyen/commit/2d162b6ee6f4e03b02ee4daac0eeaf4765ab8782) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`b556815`](https://github.com/Repere0/Repere-Citoyen/commit/b5568152d7f8dae615d060d06ec24bdd3a9a373b) 2026-11-28 — Merge pull request #39 from Repere0/fix/confidentialite-beta
 - [`0a62719`](https://github.com/Repere0/Repere-Citoyen/commit/0a627193e61ee551d2507edb8298d30c11d66e35) 2026-11-28 — Merge pull request #38 from Repere0/feat/parlement-filtre
@@ -29,7 +32,4 @@ genere: true
 - [`ce8ea2b`](https://github.com/Repere0/Repere-Citoyen/commit/ce8ea2bb161b372694ca0caded4e4254be471bb8) 2026-11-28 — docs : consolidation pré-bêta (README, CLAUDE.md, association, correction des données, checklist, corpus IA)
 - [`96e27fa`](https://github.com/Repere0/Repere-Citoyen/commit/96e27fa01b886fce885ab30b580834704fe18d4b) 2026-11-28 — fix(confidentialité) : nommer tout ce que garde repere.profil ; tablette désactivée pour la bêta
 - [`d1602f5`](https://github.com/Repere0/Repere-Citoyen/commit/d1602f54baa146e3cbd063f556aacea19e48d0e5) 2026-11-28 — feat(parlement) : filtrer les votes par nature, et dire ce qui manque sur un amendement
-- [`54f0f9b`](https://github.com/Repere0/Repere-Citoyen/commit/54f0f9b9bb5ef22adfbc82cc60d79b596c0a2419) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`5a61fc3`](https://github.com/Repere0/Repere-Citoyen/commit/5a61fc3b6f4300365ce35e578597e62483317855) 2026-11-28 — Merge pull request #1 from Repere0/dependabot/github_actions/actions-1cd067a277
-- [`3e78cdf`](https://github.com/Repere0/Repere-Citoyen/commit/3e78cdf562acebf38e48d0f1f74e791113a51c05) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 
