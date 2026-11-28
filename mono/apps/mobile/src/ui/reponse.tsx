@@ -47,7 +47,7 @@ export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, 
      phrase est le titre de la carte pour le lecteur d'ecran, qui peut ainsi
      sauter d'une reponse a l'autre. */
   return (
-    <View testID="reponse" style={[s.carte, { backgroundColor: couleurs.carte }]}>
+    <View testID="reponse" style={[s.carte, heros && s.carteHeros, { backgroundColor: couleurs.carte }]}>
       {sur ? <Text style={TYPO.etiquette}>{sur}</Text> : null}
       {heros ? preuve : null}
       <Text style={heros ? s.phraseHeros : s.phrase} {...niveauTitre(2)}>{typo(phrase)}</Text>
@@ -83,6 +83,11 @@ export function Plus({ texte, onPress, premier, dernier }: { texte: string; onPr
 const s = feuille(() => StyleSheet.create({
   /* Variante A (11/11/2026) : surface sans filet, 24 px d'intérieur, 16 px entre les éléments. */
   carte: { borderRadius: RAYON.carte + 4, padding: PAS * 6, gap: PAS * 4, ...OMBRE },
+  /* 28/11/2026 (porteur, quick win C-7) : la carte héros finissait à 844 px pour un pli à 844 (marge 0). Intérieur
+     resserré pour elle seule (16 px au lieu de 24, comme les autres cartes ; 12 entre les éléments au lieu de 16) : +36 px, aucun texte retiré,
+     aucune taille changée. MESURÉ : la barre d'onglets commence à 777 px, pas 844 ; le bouton de la carte était caché
+     dessous. Il en sort pour un nom court (Meaux, Melun), pas pour un nom long sur deux lignes (C-7, V1.1). */
+  carteHeros: { padding: PAS * 4, gap: PAS * 3 },
   phrase: { ...TYPO.reponse },
   phraseHeros: { ...TYPO.corps },
   pied: { flexDirection: "row", alignItems: "center", gap: PAS * 3 },

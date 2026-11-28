@@ -588,7 +588,16 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   /* VARIANTE A (porteur, 11/11/2026) : la règle de densité change. Avant : les trois réponses dans le
      premier écran. Maintenant : UNE réponse héros entière dans le premier écran, avec son bouton ; les
      deux autres se lisent en défilant. Trois réponses existent toujours. */
-  verifier(bas.length === 3 && bas[0] <= HAUTEUR, `390 x ${HAUTEUR} : trois réponses, et la réponse héros tient entière dans le premier écran ${JSON.stringify(bas)}`);
+  /* 28/11/2026 (porteur, quick win C-7) : au moins 24 px de marge sous la réponse héros, pour qu'un petit écart
+     (nom de commune plus long, police) ne la coupe pas. Elle finissait à 844 px pour un pli à 844. */
+  const MARGE = 24;
+  verifier(bas.length === 3 && bas[0] <= HAUTEUR - MARGE, `390 x ${HAUTEUR} : trois réponses, et la réponse héros finit ${MARGE} px au moins avant le bas de l'écran ${JSON.stringify(bas)}`);
+  /* Le VRAI pli est le haut de la barre d'onglets (777 px à 390 x 844), pas le bas de l'écran : avant ce correctif, le
+     bouton de la carte héros finissait vers 820 px, caché dessous. Ce contrôle garde le bouton visible pour Meaux (nom
+     court). Un nom long sur deux lignes le repousse encore sous la barre : limite connue, C-7 en V1.1. */
+  const pli = await page.evaluate(() => { const t = [...document.querySelectorAll('[role="tablist"], [role="tab"]')].map(e => e.getBoundingClientRect().top); return t.length ? Math.round(Math.min(...t)) : null; });
+  const basBouton = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-testid="reponse"]')].filter(e => e.offsetParent)[0]; return c ? Math.round(Math.max(...[...c.querySelectorAll('[role="button"]')].map(e => e.getBoundingClientRect().bottom))) : null; });
+  verifier(pli !== null && basBouton !== null && basBouton <= pli, `390 x ${HAUTEUR} : le bouton de la réponse héros est au-dessus de la barre d'onglets (bouton ${basBouton} px, barre ${pli} px)`);
   await page.close();
 }
 
