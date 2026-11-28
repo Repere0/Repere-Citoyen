@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#37](https://github.com/Repere0/Repere-Citoyen/pull/37) feat : « Suivez Repère » (Instagram, X, LinkedIn), masqué tant que les adresses manquent
 - [#1](https://github.com/Repere0/Repere-Citoyen/pull/1) ci: bump gitleaks/gitleaks-action from 2 to 3 in the actions group across 1 directory
 
 ### Issues ouvertes
@@ -17,6 +18,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ae8ae16`](https://github.com/Repere0/Repere-Citoyen/commit/ae8ae160caed241380f29fb7f76e9f602628a8c9) 2026-11-28 — Merge pull request #36 from Repere0/docs/manifeste-gratuite
+- [`9cfcf71`](https://github.com/Repere0/Repere-Citoyen/commit/9cfcf712be3e7dce05c5bc08579f1f758f497ce2) 2026-11-28 — docs : éditeur « L'équipe Repère », sans nom de personne (option B du porteur, 28/11/2026)
+- [`bb0572f`](https://github.com/Repere0/Repere-Citoyen/commit/bb0572fa18640448decb102b87554a12b8f6e517) 2026-11-28 — docs : manifeste de neutralité et de gratuité, éditeur nommé (décisions du porteur, 28/11/2026)
+- [`b7db7a7`](https://github.com/Repere0/Repere-Citoyen/commit/b7db7a7313c2dc79058685982bedb825000d90ac) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`31d9f5f`](https://github.com/Repere0/Repere-Citoyen/commit/31d9f5f8f19b759c80c4eab5e4fd5540904b28a3) 2026-11-28 — Merge pull request #35 from Repere0/fix/hotfix-ux-beta
 - [`9bce0ed`](https://github.com/Repere0/Repere-Citoyen/commit/9bce0edbe0cfa24f24b9778d50723b4db7c83360) 2026-11-28 — fix(ux) : les alertes locales passent sur la page de la commune (suite de H2)
 - [`f34e879`](https://github.com/Repere0/Repere-Citoyen/commit/f34e87922ae6a26da823e795b4eaef151636f785) 2026-11-28 — test(webkit) : le diagnostic Safari suit le nouveau premier lancement (hotfix H2)
@@ -28,8 +33,4 @@ genere: true
 - [`bec513e`](https://github.com/Repere0/Repere-Citoyen/commit/bec513ecbece4c0d387a3b3b383e3b6c8260db13) 2026-11-28 — docs : coffre Obsidian de la documentation (docs/obsidian) et sa synchro GitHub
 - [`ae5eea9`](https://github.com/Repere0/Repere-Citoyen/commit/ae5eea9e2e1070f5bd92549b6416e2679533f7f1) 2026-11-27 — Merge pull request #33 from Repere0/feat/ux-finances-hub
 - [`36308cd`](https://github.com/Repere0/Repere-Citoyen/commit/36308cd6900d2e5c22c47fe49d7893cf753bd73f) 2026-11-27 — fix(finances): la phrase du foyer ne se lit qu'une fois, dans la carte depliee
-- [`2734aa8`](https://github.com/Repere0/Repere-Citoyen/commit/2734aa840c81f4cd65e4de3464dc98e191b2b43d) 2026-11-27 — feat(calendrier): « Expliquer simplement » sur une seance, par son dossier (jamais par son titre)
-- [`277c3a0`](https://github.com/Repere0/Repere-Citoyen/commit/277c3a01c9831517fdff7230ae9e92dead81826a) 2026-11-27 — feat(ux): Finances en deux phrases, garde emoji complete, Hub en cartes-liens teintees ([[0014-teintes-hub-outils|ADR 0014]])
-- [`b7992eb`](https://github.com/Repere0/Repere-Citoyen/commit/b7992eb178a13aa4fdfc865a8ec93bdba114b6a1) 2026-11-27 — Merge pull request #31 from Repere0/feat/veille-collecte
-- [`6b896c4`](https://github.com/Repere0/Repere-Citoyen/commit/6b896c40cc28068e78d200c99d3169f7a231ae0d) 2026-11-27 — feat(veille): voir une collecte qui ne demarre pas (« Heartbeat »)
 
