@@ -8,16 +8,45 @@ Application civique française et neutre : pour une commune, **qui décide chez 
 [![Node 22](https://img.shields.io/badge/node-22-339933.svg)](.github/workflows/mobile.yml)
 ![Statut : bêta Île-de-France](https://img.shields.io/badge/statut-b%C3%AAta%20%C3%8Ele--de--France-orange.svg)
 
-**Zéro compte · zéro traceur · zéro publicité · code ouvert (AGPL-3.0).**
+**Zéro compte · zéro traceur · zéro publicité · gratuite et sans fin · code ouvert (AGPL-3.0).**
 
-- **Essayer la démo** : https://repere-demo-plum.vercel.app (l'adresse passera à Cloudflare Pages à la bascule, voir `docs/hebergement-cloudflare.md`). Une version de démonstration : un bouton « Laisser un avis » ouvre votre messagerie avec un message pré-rempli, rien n'est envoyé ailleurs.
+- **Essayer la bêta** : https://repere-enq.pages.dev (Cloudflare Pages). Mode démonstration : « Laisser un avis » ouvre votre messagerie avec un message pré-rempli, rien n'est envoyé ailleurs.
 - Après le premier chargement, l'application fonctionne hors ligne et peut s'installer sur l'écran d'accueil (PWA).
 - La bêta couvre les 1 264 communes d'Île-de-France. L'application n'est pas encore publiée sur les magasins.
-- Les règles qui ne bougent pas (neutralité, sources, aucun classement) sont dans [`CLAUDE.md`](CLAUDE.md), les décisions dans [`docs/adr/`](docs/adr/).
+- Les promesses publiques sont dans [`docs/MANIFESTE.md`](docs/MANIFESTE.md), les règles qui ne bougent pas dans [`CLAUDE.md`](CLAUDE.md), les décisions dans [`docs/adr/`](docs/adr/).
 
-![Budget d'une commune, carte partageable](docs/partage-story/story-budget.png)
-![Vote d'un député, carte partageable](docs/partage-story/story-vote.png)
-![Annuaire des élus, carte partageable](docs/partage-story/story-annuaire.png)
+## Architecture : deux hébergeurs, deux rôles
+
+```
+sources officielles ──► GitHub Actions (collecte.yml, chaque matin)
+                              │
+                              ├─► Netlify  (repereapp.netlify.app) : les DONNÉES publiées (/data),
+                              │            plus l'ancien site mono/apps/web
+                              │
+                              └─► crochet ─► Cloudflare Pages (repere-enq.pages.dev) : l'APPLICATION web
+                                             (export Expo de mono/apps/mobile), qui recopie /data
+                                             depuis Netlify à sa construction (cloudflare.yml)
+```
+
+- **Sur le web (la bêta)**, le navigateur ne contacte que Cloudflare : les données sont servies depuis la même adresse que l'application.
+- **L'application installée** (Expo, pas encore publiée) télécharge les données depuis Netlify.
+- La collecte est surveillée par `veille-collecte.yml` (deux fois par jour, alerte au-delà de 40 h sans réussite).
+- Aucun serveur applicatif, aucune base de données : tout est statique et découpé par département (invariant 2).
+
+### `apps/mobile` et `apps/web` : lequel sert ?
+
+| Dossier | Rôle aujourd'hui |
+|---|---|
+| `mono/apps/mobile` | **L'application.** Expo (React Native, TypeScript). Son export web est ce que voient les testeurs sur Cloudflare ; le même code donnera les applications iOS et Android. Tout nouvel écran se fait ici. |
+| `mono/apps/web` | **Ancien site** (Vite/Preact), encore construit par `outils/pipeline.sh` et publié avec les données sur Netlify. Gelé : aucun développement nouveau. |
+| `mono/apps/api` | Serveur d'essai local, non déployé. |
+
+### Dette technique assumée : `app_repere_v18_20.html`
+
+L'application historique tenait dans un seul fichier de 17 Mo. Ses blocs `REPERE_*` alimentent encore une partie des données de base (lus par `mono/scripts/extract-html.js`). C'est une **dette temporaire** :
+- ne jamais éditer un bloc à la main ;
+- aucune donnée nouvelle n'entre par ce fichier (skill `ingerer-une-source`) ;
+- objectif : remplacer chaque bloc par une collecte sourcée, puis supprimer le fichier.
 
 ## Démarrage rapide
 
@@ -27,43 +56,38 @@ Prérequis : Node.js 22 et npm ; Expo Go sur un téléphone pour l'essayer sur m
 git clone https://github.com/Repere0/repere-citoyen.git
 cd repere-citoyen/mono/apps/mobile
 npm ci              # l'application a son propre package-lock.json, hors du workspace pnpm
-npm run start       # puis scanner le QR code avec Expo Go
-npm run web         # ou : version navigateur
+npm run web         # version navigateur
+npm run start       # ou : Expo Go, scanner le QR code
 npm run verifier    # vérification des types (tsc --noEmit)
 ```
 
-L'application lit ses données publiées sur `https://repereapp.netlify.app/data` : il faut le réseau au premier chargement, ensuite les fichiers restent en cache.
-
-Tests du monorepo, depuis `mono/` :
+Tests, depuis `mono/` :
 
 ```sh
 npx pnpm@8.15.9 install --frozen-lockfile
-npm test            # certains tests demandent un navigateur Playwright
+npm test            # tests du monorepo ; les tests navigateur (*-web.mjs) demandent Playwright
 ```
 
-## Architecture
+La liste exacte des contrôles lancés en intégration continue est dans `.github/workflows/mobile.yml`.
+
+## Où est quoi
 
 | Dossier | Contenu |
 |---|---|
-| `mono/apps/mobile` | L'application Expo (React Native, TypeScript) : écrans dans `src/app`, composants dans `src/ui`, logique dans `src/lib`. |
-| `mono/packages/core` | Logique partagée (dates, formats, calculs), paquet `@repere/core`. |
-| `mono/packages/data-utils` | Chargement, cache et contrôles des fichiers publics. |
-| `mono/packages/ui` | Composants partagés. |
-| `mono/scripts`, `outils/` | La chaîne de collecte des données publiques (`outils/pipeline.sh`), lancée chaque matin par `.github/workflows/collecte.yml`. |
-| `data/` | Données publiées, brouillons générés (`data/auto/`), fiches de contenu. |
-| `docs/` | Décisions (`adr/`), guides, audits ; `docs/historique/` garde les notes de version et rapports des versions précédentes. |
-| `app_repere_v18_20.html` | L'application historique en un seul fichier ; ses blocs `REPERE_*` alimentent encore la chaîne. |
+| `mono/apps/mobile` | L'application : écrans `src/app`, composants `src/ui`, logique `src/lib`. |
+| `mono/packages/core` | Logique partagée (dates à l'heure de Paris, formats, calculs), paquet `@repere/core`. |
+| `mono/scripts`, `outils/` | Chaîne de collecte (`outils/pipeline.sh`). |
+| `data/` | Fil éditorial validé (`evenements/`), brouillons machine (`auto/`, jamais affichés), contenus, corpus d'essai (`corpus-ia/`, jamais publié). |
+| `docs/` | Manifeste, décisions (`adr/`), procédures (`CORRECTION_DONNEES.md`, `CHECKLIST_BETA.md`, `ASSOCIATION.md`), coffre Obsidian (`obsidian/`). |
 
 `BLOCAGES.md` liste ce qui n'est pas fait, pas vérifié, ou attend une décision.
 
 ## Contribuer
 
-Lire [CONTRIBUTING.md](CONTRIBUTING.md). Pour une faille de sécurité, suivre [SECURITY.md](SECURITY.md) plutôt qu'ouvrir une issue publique. Les échanges suivent le [code de conduite](CODE_OF_CONDUCT.md).
+- Toute modification passe par une pull request vers `main`, rejouée par la CI. Rien n'est fusionné sans l'accord du porteur du projet.
+- Une donnée fausse ? Suivez [`docs/CORRECTION_DONNEES.md`](docs/CORRECTION_DONNEES.md).
+- Règles de neutralité : aucun classement, aucune note, aucune opinion ; chaque chiffre porte sa source et sa date.
 
 ## Licence
 
-Le code est publié sous licence [AGPL-3.0](LICENSE). Les données affichées sont publiques : chacune indique son producteur, sa licence et sa date.
-
-## Contact
-
-Une erreur, une question, un retour de test : **repere0@protonmail.com**.
+Code sous AGPL-3.0 ([`LICENSE`](LICENSE)). Données reprises sous la licence de leur producteur (Licence Ouverte Etalab 2.0 le plus souvent), citée à côté de chaque chiffre.
