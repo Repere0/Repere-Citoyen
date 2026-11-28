@@ -9,8 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#39](https://github.com/Repere0/Repere-Citoyen/pull/39) fix(confidentialité) : tout ce que garde repere.profil, et tablette désactivée pour la bêta
-- [#38](https://github.com/Repere0/Repere-Citoyen/pull/38) feat(parlement) : filtrer les votes par nature, et dire ce qui manque sur un amendement
+- (rien)
 
 ### Issues ouvertes
 
@@ -18,19 +17,19 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`b556815`](https://github.com/Repere0/Repere-Citoyen/commit/b5568152d7f8dae615d060d06ec24bdd3a9a373b) 2026-11-28 — Merge pull request #39 from Repere0/fix/confidentialite-beta
+- [`0a62719`](https://github.com/Repere0/Repere-Citoyen/commit/0a627193e61ee551d2507edb8298d30c11d66e35) 2026-11-28 — Merge pull request #38 from Repere0/feat/parlement-filtre
+- [`4690809`](https://github.com/Repere0/Repere-Citoyen/commit/46908091b04f1f9c38719f9b4648d59234db0494) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`d059c9e`](https://github.com/Repere0/Repere-Citoyen/commit/d059c9eccc518a735f43c4df322069e64a766921) 2026-11-28 — Collecte du 28/11/2026
 - [`d685e26`](https://github.com/Repere0/Repere-Citoyen/commit/d685e263fe2332991c483eed002ea1eb9038c331) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`37ab987`](https://github.com/Repere0/Repere-Citoyen/commit/37ab98725ed2e88d24faf5afb3c723af87938016) 2026-11-28 — Merge pull request #40 from Repere0/docs/consolidation-beta
 - [`2f3b264`](https://github.com/Repere0/Repere-Citoyen/commit/2f3b264708ebb4fbfa2eee30d7971ef630c9a791) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`424f2eb`](https://github.com/Repere0/Repere-Citoyen/commit/424f2eb529dc3b4e0811a42134d427e1e13d1af3) 2026-11-28 — Collecte du 28/11/2026
 - [`ce8ea2b`](https://github.com/Repere0/Repere-Citoyen/commit/ce8ea2bb161b372694ca0caded4e4254be471bb8) 2026-11-28 — docs : consolidation pré-bêta (README, CLAUDE.md, association, correction des données, checklist, corpus IA)
+- [`96e27fa`](https://github.com/Repere0/Repere-Citoyen/commit/96e27fa01b886fce885ab30b580834704fe18d4b) 2026-11-28 — fix(confidentialité) : nommer tout ce que garde repere.profil ; tablette désactivée pour la bêta
+- [`d1602f5`](https://github.com/Repere0/Repere-Citoyen/commit/d1602f54baa146e3cbd063f556aacea19e48d0e5) 2026-11-28 — feat(parlement) : filtrer les votes par nature, et dire ce qui manque sur un amendement
 - [`54f0f9b`](https://github.com/Repere0/Repere-Citoyen/commit/54f0f9b9bb5ef22adfbc82cc60d79b596c0a2419) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`5a61fc3`](https://github.com/Repere0/Repere-Citoyen/commit/5a61fc3b6f4300365ce35e578597e62483317855) 2026-11-28 — Merge pull request #1 from Repere0/dependabot/github_actions/actions-1cd067a277
 - [`3e78cdf`](https://github.com/Repere0/Repere-Citoyen/commit/3e78cdf562acebf38e48d0f1f74e791113a51c05) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`1dbc619`](https://github.com/Repere0/Repere-Citoyen/commit/1dbc619e7de50957ece6b0881c9bb7fdc1a0f43c) 2026-11-28 — Merge pull request #37 from Repere0/feat/liens-reseaux
-- [`b137670`](https://github.com/Repere0/Repere-Citoyen/commit/b137670c20bd6352cb025897cc18d3dac401dda0) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`ae8ae16`](https://github.com/Repere0/Repere-Citoyen/commit/ae8ae160caed241380f29fb7f76e9f602628a8c9) 2026-11-28 — Merge pull request #36 from Repere0/docs/manifeste-gratuite
-- [`764b934`](https://github.com/Repere0/Repere-Citoyen/commit/764b9344db17e9770f4349fa635916990957249e) 2026-11-28 — feat : « Suivez Repère » (Instagram, X, LinkedIn) dans Réglages et en pied de l'accueil
-- [`9cfcf71`](https://github.com/Repere0/Repere-Citoyen/commit/9cfcf712be3e7dce05c5bc08579f1f758f497ce2) 2026-11-28 — docs : éditeur « L'équipe Repère », sans nom de personne (option B du porteur, 28/11/2026)
-- [`bb0572f`](https://github.com/Repere0/Repere-Citoyen/commit/bb0572fa18640448decb102b87554a12b8f6e517) 2026-11-28 — docs : manifeste de neutralité et de gratuité, éditeur nommé (décisions du porteur, 28/11/2026)
 
