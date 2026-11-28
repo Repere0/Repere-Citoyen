@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-11-28T14:42:33.211Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-11-28T15:16:24.548Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -4070,23 +4070,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-18
   - Lien : https://maisons-alfort.fr/le-sport-decouverte-du-mois-le-tennis-de-table-3/
   - Résumé : L’article Le Sport découverte du mois : le tennis de table ! est apparu en premier sur Maisons-Alfort.
-
-## Mandres-les-Roses (94047)
-
-- **Vigilance jaune « Pic de froid » dans le Val-de-Marne**
-  - Date : 2026-11-27
-  - Lien : https://www.mandreslesroses.fr/vigilance-jaune-pic-de-froid-dans-le-val-de-marne
-  - Résumé : Le Val-de-Marne est placé en vigilance jaune « Pic de froid » par Météo-France jusqu’au samedi 28 novembre midi. L’article Vigilance jaune « Pic de froid » dans le Val-de-Marne est apparu en premier sur Ville de Mandres les Roses.
-
-- **Commémoration du 5 décembre 2026**
-  - Date : 2026-11-25
-  - Lien : https://www.mandreslesroses.fr/commemoration-du-5-decembre-2026
-  - Résumé : La cérémonie commémorative de la Journée nationale d’hommage aux « Morts pour la France » pendant la guerre d’Algérie, du Maroc et de la Tunisie se tiendra à 11 h, sur la place du Général de Gaulle. L’article Commémoration du 5 décembre 2026 est apparu en premier sur Ville de Mandres les Roses.
-
-- **Vigilance – vols à la fausse qualité**
-  - Date : 2026-11-24
-  - Lien : https://www.mandreslesroses.fr/vigilance-vols-a-la-fausse-qualite-3
-  - Résumé : , se présentent à votre domicile sous divers prétextes ? Restez vigilant !
 
 ## Nogent-sur-Marne (94052)
 
