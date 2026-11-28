@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon-sombre.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0D1117"
+      "backgroundColor": "#09090B"
     },
     "ios": {
       "supportsTablet": false,
@@ -43,8 +43,8 @@
       "lang": "fr",
       "display": "standalone",
       "orientation": "portrait",
-      "backgroundColor": "#0D1117",
-      "themeColor": "#0D1117"
+      "backgroundColor": "#09090B",
+      "themeColor": "#09090B"
     },
     "plugins": [
       "expo-router",

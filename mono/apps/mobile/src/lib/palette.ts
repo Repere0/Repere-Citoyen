@@ -39,9 +39,11 @@ export type Neutres = {
 /* Refonte « premium » (porteur, 25/11/2026) : gris froids très doux, page gris pâle et cartes blanches, filets
    fins. Le blanc des cartes garde les contrastes mesurés des couleurs de vote (A2). Amplitude RGB sous 24 partout :
    l'interface reste neutre (invariant 7), sans amendement. */
+/* NEUTRALITÉ (porteur, 28/11/2026) : « zéro bleu dans l'interface ». Les gris froids (#111827, #5B6270) tiraient vers
+   le bleu : famille Zinc, gris purs. Contrastes calculés : encre sur sol 17,0:1, sourd sur carte 7,7:1 (AA : 4,5:1). */
 const NEUTRES_CLAIR: Neutres = {
-  sol: "#F9FAFB", carte: "#FFFFFF", encre: "#111827", sourd: "#5B6270",
-  trait: "#E5E7EB", voile: "#F3F4F6", blanc: "#ffffff", lien: "#111827",
+  sol: "#FAFAFA", carte: "#FFFFFF", encre: "#18181B", sourd: "#52525B",
+  trait: "#E4E4E7", voile: "#F4F4F5", blanc: "#ffffff", lien: "#18181B",
 };
 
 /* Neutres du sombre : même famille chaude que le clair (pas de bleu), mesurés
@@ -57,9 +59,13 @@ const NEUTRES_CLAIR: Neutres = {
    cran plus claires pour la profondeur. Le porteur citait les ardoises « 0F172A » et « 1E293B » : leur amplitude RGB (27 à 29)
    dépasse la limite des neutres (invariant 7), et le vote « pour » daltonien y tombait sous 3:1. Ces gris en sont
    le plus proche qui tient les deux (mesuré dans tests/theme.test.mjs). */
+/* NEUTRALITÉ (porteur, 28/11/2026) : le graphite #0D1117 se lisait « bleu foncé », une couleur qui peut passer pour
+   politique. Famille Zinc : sol Zinc-950, cartes Zinc-900, filets Zinc-700, texte #FAFAFA et #A1A1AA. Le porteur citait
+   aussi sol #18181B et cartes #27272A : MESURÉ, la carte #27272A fait tomber le vote « pour » daltonien à 2,87:1 (WCAG
+   1.4.11 : 3:1) et le gris secondaire sur les pastilles à 4,07:1 (AA : 4,5:1). Zinc-950/900 tient tout, mieux qu'avant. */
 const NEUTRES_SOMBRE: Neutres = {
-  sol: "#0D1117", carte: "#171D26", encre: "#F3F4F6", sourd: "#9CA3AF",
-  trait: "#2A313C", voile: "#212833", blanc: "#ffffff", lien: "#F3F4F6",
+  sol: "#09090B", carte: "#18181B", encre: "#FAFAFA", sourd: "#A1A1AA",
+  trait: "#3F3F46", voile: "#27272A", blanc: "#ffffff", lien: "#FAFAFA",
 };
 /* Pour le filet d'erreurs (ui/filet.tsx, 27/11/2026) : il s'affiche quand l'application a planté, donc sans le
    fournisseur de thème ; il prend ces neutres directement, selon le mode du système. */
@@ -80,8 +86,8 @@ const NUIT_CARTE: Neutres = {
    - surAutorite : le texte posé sur un bouton plein. */
 export type Accents = { autorite: string; texteAccent: string; civique: string; fondCivique: string; surAutorite: string };
 export const ACCENTS_PAR_MODE: Readonly<Record<Mode, Accents>> = Object.freeze({
-  clair: { autorite: "#111827", texteAccent: "#111827", civique: "#5B6270", fondCivique: "#F3F4F6", surAutorite: "#FFFFFF" },
-  sombre: { autorite: "#F3F4F6", texteAccent: "#F3F4F6", civique: "#9CA3AF", fondCivique: "#212833", surAutorite: "#0D1117" },
+  clair: { autorite: "#18181B", texteAccent: "#18181B", civique: "#52525B", fondCivique: "#F4F4F5", surAutorite: "#FFFFFF" },
+  sombre: { autorite: "#FAFAFA", texteAccent: "#FAFAFA", civique: "#A1A1AA", fondCivique: "#27272A", surAutorite: "#09090B" },
 });
 
 /* Les échelons : identiques dans les deux thèmes, sauf « France ». */
@@ -95,7 +101,8 @@ export const ECHELONS_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
    12:1. Clair : valeurs de main, inchangées. */
 export const TEINTES_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
   clair: { ville: "#dbeaee", agglo: "#e4f3f7", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8" },
-  sombre: { ville: "#1D2728", agglo: "#1C2B2C", dept: "#2E2218", region: "#281E31", france: "#1B212B" },
+  /* 28/11/2026 : recalculées sur la carte Zinc-900, même dose d'échelon qu'avant ; « France » devient un gris neutre. */
+  sombre: { ville: "#171D21", agglo: "#172126", dept: "#302118", region: "#1F192C", france: "#1F1F22" },
 };
 
 export const NEUTRES_PAR_MODE: Record<Mode, Neutres> = { clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE };
@@ -115,7 +122,7 @@ export const OMBRE_PAR_MODE = {
   /* Refonte « légère » (09/11/2026) : une ombre à peine visible. */
   /* Step Up (25/11/2026) : une ombre douce qui détache la carte du sol ivoire. */
   /* Premium (25/11/2026) : une ombre à peine là ; le filet fait le travail. */
-  clair: { shadowColor: "#111827", shadowOpacity: 0.04, shadowRadius: 12, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  clair: { shadowColor: "#18181B", shadowOpacity: 0.04, shadowRadius: 12, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
   /* DA premium (07/11/2026) : noir à 20 %, flou 20, décalage 5. Le clair, gardé par le banc
      de non-régression, n'est pas touché. */
   /* docs/historique/DESIGN.md (09/11/2026) : en sombre, la profondeur vient des surfaces et des filets, pas d'une ombre
