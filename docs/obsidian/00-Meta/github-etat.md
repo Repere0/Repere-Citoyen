@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#37](https://github.com/Repere0/Repere-Citoyen/pull/37) feat : « Suivez Repère » (Instagram, X, LinkedIn), masqué tant que les adresses manquent
 - [#1](https://github.com/Repere0/Repere-Citoyen/pull/1) ci: bump gitleaks/gitleaks-action from 2 to 3 in the actions group across 1 directory
 
 ### Issues ouvertes
@@ -18,7 +17,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1dbc619`](https://github.com/Repere0/Repere-Citoyen/commit/1dbc619e7de50957ece6b0881c9bb7fdc1a0f43c) 2026-11-28 — Merge pull request #37 from Repere0/feat/liens-reseaux
+- [`b137670`](https://github.com/Repere0/Repere-Citoyen/commit/b137670c20bd6352cb025897cc18d3dac401dda0) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`ae8ae16`](https://github.com/Repere0/Repere-Citoyen/commit/ae8ae160caed241380f29fb7f76e9f602628a8c9) 2026-11-28 — Merge pull request #36 from Repere0/docs/manifeste-gratuite
+- [`764b934`](https://github.com/Repere0/Repere-Citoyen/commit/764b9344db17e9770f4349fa635916990957249e) 2026-11-28 — feat : « Suivez Repère » (Instagram, X, LinkedIn) dans Réglages et en pied de l'accueil
 - [`9cfcf71`](https://github.com/Repere0/Repere-Citoyen/commit/9cfcf712be3e7dce05c5bc08579f1f758f497ce2) 2026-11-28 — docs : éditeur « L'équipe Repère », sans nom de personne (option B du porteur, 28/11/2026)
 - [`bb0572f`](https://github.com/Repere0/Repere-Citoyen/commit/bb0572fa18640448decb102b87554a12b8f6e517) 2026-11-28 — docs : manifeste de neutralité et de gratuité, éditeur nommé (décisions du porteur, 28/11/2026)
 - [`b7db7a7`](https://github.com/Repere0/Repere-Citoyen/commit/b7db7a7313c2dc79058685982bedb825000d90ac) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
@@ -30,7 +32,4 @@ genere: true
 - [`172c3d2`](https://github.com/Repere0/Repere-Citoyen/commit/172c3d269ebd67ae2a9083b42625336ad8d47115) 2026-11-28 — Collecte du 28/11/2026
 - [`aebe936`](https://github.com/Repere0/Repere-Citoyen/commit/aebe936a21d2a97e6c52ee49d078999eb6ec2b50) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`d27edac`](https://github.com/Repere0/Repere-Citoyen/commit/d27edacb7454278049d24a932df78b40f388629c) 2026-11-28 — Merge pull request #34 from Repere0/docs/coffre-obsidian
-- [`bec513e`](https://github.com/Repere0/Repere-Citoyen/commit/bec513ecbece4c0d387a3b3b383e3b6c8260db13) 2026-11-28 — docs : coffre Obsidian de la documentation (docs/obsidian) et sa synchro GitHub
-- [`ae5eea9`](https://github.com/Repere0/Repere-Citoyen/commit/ae5eea9e2e1070f5bd92549b6416e2679533f7f1) 2026-11-27 — Merge pull request #33 from Repere0/feat/ux-finances-hub
-- [`36308cd`](https://github.com/Repere0/Repere-Citoyen/commit/36308cd6900d2e5c22c47fe49d7893cf753bd73f) 2026-11-27 — fix(finances): la phrase du foyer ne se lit qu'une fois, dans la carte depliee
 
