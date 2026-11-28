@@ -56,6 +56,7 @@ import { OMBRE_INTERIEURE_CHAMP } from "../lib/palette";
 import { TableauDeBord } from "../ui/bureau/tableau-de-bord";
 import { HeroBureau } from "../ui/bureau/hero";
 import { useBureau } from "../lib/bureau";
+import { SuivezRepere } from "../ui/suivez-repere";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
    Dark Luxury en sombre). Il était sombre en toutes circonstances depuis le 30/10/2026. */
@@ -715,6 +716,8 @@ export default function Accueil() {
                     {cartes}
                   </>
                 )}
+                {/* 28/11/2026 (porteur) : « Suivez Repère » en pied de l'accueil ; rien tant qu'aucune adresse n'est réglée. */}
+                <SuivezRepere />
               </>
             )}
             {etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={72} /> : null}
