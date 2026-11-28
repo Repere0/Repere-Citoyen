@@ -224,7 +224,11 @@ for (const largeur of [360, 390, 430]) {
   verifier((mesure.etiquettes.match(/D'où vient cette information/g) || []).length >= 3, `${largeur}px : chaque réponse de l'accueil porte sa source`);
   verifier(/a voté (pour|contre|l'abstention)/.test(mesure.texte) && /députés ayant pris part au vote/.test(mesure.etiquettes),
     `${largeur}px : le vote du député s'affiche, et sa répartition se lit aussi en phrase`);
-  verifier(/a dépensé [\d\s]+€ par habitant/.test(mesure.texte), `${largeur}px : l'argent de la commune se dit en une phrase`);
+  /* 28/11/2026 (porteur) : la phrase « En 2025, X a dépensé N € par habitant. » redisait le chiffre héros et le
+     Repère du jour : retirée de l'ÉCRAN, gardée comme nom du titre de la carte pour le lecteur d'écran. */
+  const texteHeros = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-testid="reponse"]')].filter(e => e.offsetParent)[0]; return c ? c.innerText : ""; });
+  verifier(texteHeros && !/a dépensé [\d\s\u202f\u00a0]+€ par habitant/.test(texteHeros), `${largeur}px : la carte héros n'affiche plus la phrase qui redit son chiffre`);
+  verifier(/a dépensé [\d\s\u202f\u00a0]+€ par habitant/.test(mesure.etiquettes), `${largeur}px : le lecteur d'écran entend toujours l'argent de la commune en une phrase`);
   /* « Réponses d'abord » (30/09/2026) : une reponse, pas une rubrique ; jamais
      une donnee de presence, jamais « dernier ». */
   verifier(!/a participé|n'a pas participé|dernier vote/i.test(mesure.brut), `${largeur}px : aucune donnée de présence, aucun « dernier vote »`);
@@ -593,11 +597,11 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   const MARGE = 24;
   verifier(bas.length === 3 && bas[0] <= HAUTEUR - MARGE, `390 x ${HAUTEUR} : trois réponses, et la réponse héros finit ${MARGE} px au moins avant le bas de l'écran ${JSON.stringify(bas)}`);
   /* Le VRAI pli est le haut de la barre d'onglets (777 px à 390 x 844), pas le bas de l'écran : avant ce correctif, le
-     bouton de la carte héros finissait vers 820 px, caché dessous. Ce contrôle garde le bouton visible pour Meaux (nom
-     court). Un nom long sur deux lignes le repousse encore sous la barre : limite connue, C-7 en V1.1. */
+     bouton de la carte héros finissait vers 820 px, caché dessous. Ce contrôle garde le bouton visible pour Meaux. Depuis le retrait de la phrase
+     redondante (28/11), un nom long sur deux lignes (Boulogne-Billancourt) laisse aussi 25 px (mesuré). */
   const pli = await page.evaluate(() => { const t = [...document.querySelectorAll('[role="tablist"], [role="tab"]')].map(e => e.getBoundingClientRect().top); return t.length ? Math.round(Math.min(...t)) : null; });
   const basBouton = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-testid="reponse"]')].filter(e => e.offsetParent)[0]; return c ? Math.round(Math.max(...[...c.querySelectorAll('[role="button"]')].map(e => e.getBoundingClientRect().bottom))) : null; });
-  verifier(pli !== null && basBouton !== null && basBouton <= pli, `390 x ${HAUTEUR} : le bouton de la réponse héros est au-dessus de la barre d'onglets (bouton ${basBouton} px, barre ${pli} px)`);
+  verifier(pli !== null && basBouton !== null && basBouton <= pli - MARGE, `390 x ${HAUTEUR} : le bouton de la réponse héros finit ${MARGE} px au moins au-dessus de la barre d'onglets (bouton ${basBouton} px, barre ${pli} px ; 28/11 : 25 px mesurés pour Boulogne-Billancourt)`);
   await page.close();
 }
 

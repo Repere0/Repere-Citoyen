@@ -20,7 +20,7 @@ const hautDe = sel => page.evaluate(q => { const e = document.querySelector(q); 
 const [commune, parlement, pays] = [await hautDe('[data-testid="reponse"]'), await haut("AU PARLEMENT") ?? await haut("Au Parlement"), await haut("LE PAYS") ?? await haut("Le pays")];
 ok(commune !== null && parlement !== null && pays !== null && commune < parlement && parlement < pays, `commune : d'abord la commune, puis « Au Parlement », puis « Le pays » (${commune}, ${parlement}, ${pays})`);
 const reponses = await page.evaluate(() => [...document.querySelectorAll('[data-testid="reponse"]')].map(e => (e.innerText || "").replace(/\s+/g, " ").slice(0, 400)));
-ok(reponses.length === 3 && /par habitant/.test(reponses[0]) && /a voté|circonscriptions/.test(reponses[2]), "commune : le budget, puis ce que l'État finance, puis le vote du député");
+ok(reponses.length === 3 && /par habitant/i.test(reponses[0]) && /a voté|circonscriptions/.test(reponses[2]), "commune : le budget, puis ce que l'État finance, puis le vote du député");
 let t = await page.locator("body").innerText();
 ok(/Le maire propose le budget/.test(t) && /Le conseil municipal vote ce budget/.test(t) && !/Le conseil municipal le vote/.test(t), "commune : qui décide du budget se lit en deux étapes claires");
 /* Les boutons de suite des cartes : une seule couleur de fond (avant : le premier clair, les autres sombres). */
@@ -35,7 +35,7 @@ await aller("/chez-vous#paris");
 ok(await page.getByTestId("arrondissement-paris").count() === 1, "Paris : la carte « Votre arrondissement » est là");
 await page.getByRole("radio", { name: "11e arrondissement", exact: true }).click(); await page.waitForTimeout(600);
 t = await page.locator("body").innerText();
-ok(/Paris 11e/.test(t) && /la mairie du 11e arrondissement/.test(t) && /a dépensé [\d\s  ]+€ par habitant/.test(t), "Paris : le 11e choisi, sa mairie de proximité, et toujours les chiffres de Paris entier");
+ok(/Paris 11e/.test(t) && /la mairie du 11e arrondissement/.test(t) && await page.locator('[aria-label*="a dépensé"][aria-label*="par habitant"]').count() > 0, "Paris : le 11e choisi, sa mairie de proximité, et toujours les chiffres de Paris entier (phrase au lecteur d'écran, 28/11)");
 await page.getByRole("radio", { name: "3e arrondissement", exact: true }).click(); await page.waitForTimeout(600);
 ok(/la mairie de Paris Centre/.test(await page.locator("body").innerText()), "Paris : le 3e dépend de la mairie de Paris Centre");
 await aller("/chez-vous#meaux");

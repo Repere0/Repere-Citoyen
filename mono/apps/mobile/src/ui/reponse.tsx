@@ -48,9 +48,13 @@ export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, 
      sauter d'une reponse a l'autre. */
   return (
     <View testID="reponse" style={[s.carte, heros && s.carteHeros, { backgroundColor: couleurs.carte }]}>
-      {sur ? <Text style={TYPO.etiquette}>{sur}</Text> : null}
+      {/* 28/11/2026 (porteur) : sur la carte héros, la phrase redisait le chiffre (et le Repère du jour juste au-dessus) et
+          repoussait le bouton sous la barre d'onglets pour un nom long. Elle n'est plus affichée ; elle reste le NOM du
+          titre de la carte, pour que le lecteur d'écran entende une phrase entière et pas « 2 123 € » seul. */}
+      {heros && sur ? <Text style={TYPO.etiquette} {...niveauTitre(2)} accessibilityLabel={typo(phrase)}>{sur}</Text>
+        : sur ? <Text style={TYPO.etiquette}>{sur}</Text> : null}
       {heros ? preuve : null}
-      <Text style={heros ? s.phraseHeros : s.phrase} {...niveauTitre(2)}>{typo(phrase)}</Text>
+      {heros && sur ? null : <Text style={heros ? s.phraseHeros : s.phrase} {...niveauTitre(2)}>{typo(phrase)}</Text>}
       {heros ? null : preuve}
       {note ? (typeof note === "string" ? <Text style={TYPO.note}>{typo(note)}</Text> : note) : null}
       {sources ? <View style={{ flexDirection: "row", flexWrap: "wrap", marginVertical: -PAS * 2 }}>{sources}</View> : null}
