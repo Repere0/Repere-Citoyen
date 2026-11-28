@@ -1,10 +1,10 @@
 # Mentions légales de Repère
 
-Version du 23/11/2026. Ce texte est la version de l'application (Réglages, « Mentions légales ») et la version à publier en ligne pour les magasins d'applications. Toute modification se fait ici et dans `mono/apps/mobile/src/app/mentions-legales.tsx`.
+Version du 28/11/2026. Ce texte est la version de l'application (Réglages, « Mentions légales ») et la version à publier en ligne pour les magasins d'applications. Toute modification se fait ici et dans `mono/apps/mobile/src/app/mentions-legales.tsx`.
 
 ## Éditeur
 
-Repère, projet citoyen indépendant. Application d'information civique, gratuite et sans publicité, éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur (loi du 21 juin 2004, article 1-1, II).
+L'équipe Repère, projet citoyen indépendant. Application d'information civique, gratuite et sans publicité, éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur (loi du 21 juin 2004, article 1-1, II).
 
 Contact : repere0@protonmail.com
 

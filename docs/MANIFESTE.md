@@ -1,0 +1,61 @@
+# Le manifeste de Repère — neutralité et gratuité
+
+Adopté par le porteur le 28/11/2026. Chaque promesse renvoie à la règle qui la rend vérifiable : une promesse sans
+contrôle s'oublie. Éditeur : L'équipe Repère.
+
+## Ce que Repère est
+
+Repère est une application citoyenne, **neutre, gratuite et ouverte à tous**. Elle répond à des questions simples sur
+la vie publique (qui décide, qui a voté quoi, où va l'argent public) avec des faits publiés par des sources officielles,
+chacun accompagné de sa source et de sa date. Ses lecteurs sont tous les citoyens, dès 14 ans, et les professionnels
+qui ont besoin d'un fait vérifiable vite : journalistes, agents des collectivités, acteurs du secteur public.
+
+## Nos sept promesses
+
+**1. Des faits, jamais d'avis.** Repère ne dit pas ce qu'il faut penser d'un vote, d'un élu, d'un parti ou d'un budget.
+Une promesse n'est pas une position, une position n'est pas un vote, un vote n'est pas une action.
+*Contrôle : invariants 3 et 6, listes `MOTS_CLASSEMENT` et `MOTS_GAMIFICATION` vérifiées par le banc.*
+
+**2. Chaque chiffre dit d'où il vient.** Producteur, licence, date de publication et lien vers la donnée d'origine.
+Un calcul de Repère est annoncé comme un calcul, avec sa méthode. Une donnée absente produit une phrase vraie et un
+lien, jamais un zéro ni une forme vide. Repère ne calcule jamais à la place d'une source ce que la source publie
+elle-même (par exemple la position d'un groupe parlementaire : seule la position officielle est affichée).
+*Contrôle : invariants 4 et 5.*
+
+**3. Aucun classement.** Ni élus, ni partis, ni territoires ne sont notés, triés ou mis en concurrence. Une comparaison
+n'est permise que si elle est factuelle (« comme 412 communes sur 1 264 ») et annoncée comme un calcul.
+*Contrôle : invariant 3, ADR 0002.*
+
+**4. Une interface qui ne prend pas parti.** Les couleurs des groupes politiques servent à reconnaître un élu, jamais à
+juger un vote. Les couleurs des votes disent un fait (pour, contre, abstention), et la position est toujours écrite en
+toutes lettres. Aucun rouge automatique pour une hausse budgétaire.
+*Contrôle : invariant 7, `palette.ts`, ADR 0001, 0003 et 0014.*
+
+**5. La fraîcheur dite telle qu'elle est.** Une donnée ancienne n'est jamais présentée comme actuelle. Trois états,
+toujours distincts à l'écran : actuelle, publication précédente, impossible à vérifier.
+*Contrôle : invariant 9.*
+
+**6. Gratuit, définitivement, sans compte, sans traceur.** Repère est un bien commun : **aucun paywall, aucun
+abonnement, aucun compte obligatoire**, aucune publicité, aucune revente de données, aucune mesure d'audience. Ce que le
+lecteur règle (commune, confort de lecture, prénom facultatif) reste sur son appareil et n'est jamais transmis ; la
+commune consultée n'apparaît jamais dans une adresse envoyée au serveur (elle suit le `#`). Les hébergeurs (Cloudflare,
+Netlify) reçoivent, comme pour tout site, l'adresse IP de la visite : Repère ne le cache pas.
+Seule exception : Repère peut recevoir des **dons**, qui ne donnent accès à rien de plus.
+*Contrôle : invariants 1 et 2 ; aucun écran de paiement ni de compte (le banc vérifie qu'aucun ne survit au démarrage).*
+
+**7. Les erreurs se corrigent en public.** Chaque écran permet de signaler une erreur. Un texte rédigé par une IA
+(résumés « En clair ») n'est publié qu'après relecture humaine, et le dit à l'écran.
+*Contrôle : `valide: true` posé par le porteur seulement ; bouton « Signaler une erreur ».*
+
+## Ce que Repère ne fera jamais
+
+- Recommander un vote, un candidat ou un parti.
+- Collecter l'opinion politique de ses lecteurs (sondages, réactions, consultations).
+- Afficher le patrimoine d'un élu, ou des présences et absences.
+- Inventer une donnée pour combler un vide, ou calculer ce qu'une source publie déjà.
+- Faire payer l'accès à une information publique.
+
+## Ce qui reste à faire (dit franchement)
+
+- **Le financement** : quand les dons seront ouverts, un relevé public des sommes reçues et de leur usage.
+- **Le journal des corrections** : promis, mais sa présence en production n'a pas été vérifiée au 28/11/2026.

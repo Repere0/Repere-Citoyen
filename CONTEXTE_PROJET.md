@@ -406,8 +406,13 @@ Ne pas reproposer sans argument neuf.
   **Ce qui a été adopté le 26 août est autre chose** : un monorepo React/Vite dont
   la sortie est un dossier de fichiers statiques, sans serveur en production. Voir
   la section 14.
-- **Freemium maintenant.** Les cinq écrans d'abonnement sont en veille : un fil à
-  un fait ne se vend pas. Ils se rallument quand le contenu le justifie.
+- **Tout ce qui se paie (28/11/2026, décision définitive du porteur).** Repère est gratuit, sans compte et sans
+  paywall, définitivement : c'est un bien commun (`docs/MANIFESTE.md`). Seuls les dons sont permis, et ils ne donnent
+  accès à rien de plus. La formule payante envisagée le 12/08/2026 est abandonnée.
+- **Le nom d'une personne comme éditeur (28/11/2026, porteur, option B).** L'éditeur affiché est « L'équipe Repère »,
+  partout (mentions légales, manifeste). Aucune structure juridique n'existe : les mentions gardent donc, mot pour mot,
+  « éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur » (LCEN,
+  art. 1-1, II), sans quoi elles seraient inexactes. `conformite.test.mjs` garde les deux textes identiques et sans nom.
 
 ---
 
@@ -416,8 +421,8 @@ Ne pas reproposer sans argument neuf.
 `const BETA_RESTREINTE = true;` et
 `const EN_VEILLE = ["s-abo", "s-paiement", "s-compte-login", "s-compte-gestion", "s-notifs"];`
 
-Les nœuds marqués `data-veille` sont **retirés du DOM au démarrage**. Le banc
-vérifie qu'aucun ne survit au boot et qu'aucun écran ne parle encore d'un abonnement.
+Les nœuds marqués `data-veille` sont **retirés du DOM au démarrage**, et ne seront jamais rallumés : la gratuité est
+définitive (28/11/2026). Le banc vérifie qu'aucun ne survit au boot et qu'aucun écran ne parle de paiement.
 Attention : lire le code source donnerait l'impression que ces écrans existent — ils
 sont supprimés à l'exécution. **Mesurer le runtime, pas la source.**
 
