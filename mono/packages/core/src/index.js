@@ -16,6 +16,7 @@
  * pas non plus du DOM et sert aussi a l'application mobile. */
 export * from "./format.js";
 export * from "./votes.js";
+export * from "./nature-scrutin.js";
 export * from "./votesVides.js";
 export * from "./noms.js";
 export * from "./faits.js";

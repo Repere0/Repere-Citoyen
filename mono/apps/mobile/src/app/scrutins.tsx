@@ -37,7 +37,7 @@ import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
 import { feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt } from "@repere/core";
+import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 
@@ -295,6 +295,8 @@ export default function Scrutins() {
   /* V37 bloc 3 : la recherche globale ouvre un scrutin précis (paramètre n). */
   const [selection, setSelection] = useState<string | null>(params.n ?? null);
   const [recherche, setRecherche] = useState("");
+  /* 28/11/2026 (retour du testeur William A.) : filtrer par nature de ce qui est voté, lue dans le titre officiel. */
+  const [nature, setNature] = useState("tous");
   /* 13/11/2026 : un seul groupe ouvert a la fois — c'est ce qui garde l'ecran court. */
   const [ouvert, setOuvert] = useState<string | null>(null);
   const [chargementDetail, setChargementDetail] = useState(false);
@@ -352,11 +354,12 @@ export default function Scrutins() {
   const visibles = useMemo(() => {
     if (!index) return [];
     const q = recherche.trim().toLocaleLowerCase("fr");
+    const parNature = nature === "tous" ? index.scrutins : index.scrutins.filter(x => natureDuScrutin(x.t) === nature);
     const source = q
-      ? index.scrutins.filter(x => (x.n + " " + x.t + " " + x.ty).toLocaleLowerCase("fr").includes(q))
-      : index.scrutins.slice(-16);
+      ? parNature.filter(x => (x.n + " " + x.t + " " + x.ty).toLocaleLowerCase("fr").includes(q))
+      : parNature.slice(-16);
     return source.slice().reverse();
-  }, [index, recherche]);
+  }, [index, recherche, nature]);
 
   const qagVisibles = useMemo(() => {
     if (!qagIndex) return [];
@@ -498,7 +501,24 @@ export default function Scrutins() {
               style={s.recherche}
             />
 
-            <Text style={TYPO.etiquette}>{recherche ? `${visibles.length} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
+              accessibilityLabel="Filtrer par nature du vote">
+              {NATURES_SCRUTIN.map(n => {
+                const actif = n.cle === nature;
+                return (
+                  <Pressable key={n.cle} onPress={() => setNature(n.cle)} accessibilityRole="button" accessibilityState={{ selected: actif }} aria-pressed={actif}
+                    accessibilityLabel={`Afficher : ${n.libelle}`}
+                    style={({ pressed }) => [s.puce, actif && s.puceActive, pressed && enfonce(true)]}>
+                    <Text style={[TYPO.note, { color: actif ? couleurs.sol : couleurs.encre, fontWeight: "600" }]}>{n.libelle}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+
+            <Text style={TYPO.etiquette}>{recherche || nature !== "tous" ? `${visibles.length}${!recherche && visibles.length === 16 ? " derniers" : ""} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
+            {visibles.length === 0 ? (
+              <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
+            ) : null}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
               {visibles.map(x => (
                 <Pressable
@@ -529,6 +549,15 @@ export default function Scrutins() {
 
                 {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour CE scrutin,
                     jamais celle d'un autre texte ; la source officielle reste sous le détail. */}
+                {/* 28/11/2026 : la collecte ne reprend PAS le texte des amendements (seulement le titre du scrutin).
+                    On le dit, avec le lien officiel ; on ne reconstruit rien. Tâche de collecte au backlog V1.1. */}
+                {["amendement", "sous-amendement"].includes(natureDuScrutin(detail.t)) ? (
+                  <View style={s.absence} testID="amendement-contenu">
+                    <Text style={[TYPO.corps, { fontWeight: "700" }]}>Le contenu de cet amendement n'est pas encore repris par Repère</Text>
+                    <Text style={TYPO.note}>L'Assemblée nationale publie son texte et son exposé des motifs. Ouvrez la source officielle du scrutin, en bas de cette fiche, pour le lire.</Text>
+                  </View>
+                ) : null}
+
                 <ResumeClairDuVote scrutin={detail.n} lienOfficiel={/^https:\/\//.test(detail.url || "") ? detail.url : undefined} />
 
                 <Text style={TYPO.etiquette}>Position des groupes</Text>
@@ -571,6 +600,11 @@ const s = feuille(() => StyleSheet.create({
   },
   resumeNombre: { ...TYPO.stat, marginTop: PAS },
   resumePhrase: { fontSize: 16, lineHeight: 22, color: couleurs.sourd },
+  puce: {
+    minHeight: CIBLE, paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait,
+    alignItems: "center", justifyContent: "center", backgroundColor: couleurs.carte,
+  },
+  puceActive: { backgroundColor: couleurs.encre, borderColor: couleurs.encre },
   recherche: {
     minHeight: CIBLE, backgroundColor: couleurs.carte,
     borderRadius: RAYON.bloc, paddingHorizontal: PAS * 4, color: couleurs.encre, fontSize: 16,
