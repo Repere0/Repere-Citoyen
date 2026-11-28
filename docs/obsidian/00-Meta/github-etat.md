@@ -17,6 +17,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2d162b6`](https://github.com/Repere0/Repere-Citoyen/commit/2d162b6ee6f4e03b02ee4daac0eeaf4765ab8782) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`b556815`](https://github.com/Repere0/Repere-Citoyen/commit/b5568152d7f8dae615d060d06ec24bdd3a9a373b) 2026-11-28 — Merge pull request #39 from Repere0/fix/confidentialite-beta
 - [`0a62719`](https://github.com/Repere0/Repere-Citoyen/commit/0a627193e61ee551d2507edb8298d30c11d66e35) 2026-11-28 — Merge pull request #38 from Repere0/feat/parlement-filtre
 - [`4690809`](https://github.com/Repere0/Repere-Citoyen/commit/46908091b04f1f9c38719f9b4648d59234db0494) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
@@ -31,5 +32,4 @@ genere: true
 - [`54f0f9b`](https://github.com/Repere0/Repere-Citoyen/commit/54f0f9b9bb5ef22adfbc82cc60d79b596c0a2419) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`5a61fc3`](https://github.com/Repere0/Repere-Citoyen/commit/5a61fc3b6f4300365ce35e578597e62483317855) 2026-11-28 — Merge pull request #1 from Repere0/dependabot/github_actions/actions-1cd067a277
 - [`3e78cdf`](https://github.com/Repere0/Repere-Citoyen/commit/3e78cdf562acebf38e48d0f1f74e791113a51c05) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`1dbc619`](https://github.com/Repere0/Repere-Citoyen/commit/1dbc619e7de50957ece6b0881c9bb7fdc1a0f43c) 2026-11-28 — Merge pull request #37 from Repere0/feat/liens-reseaux
 
