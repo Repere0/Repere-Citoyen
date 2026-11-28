@@ -1,10 +1,15 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-11-28T10:20:18.510Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-11-28T14:42:33.211Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
 ## Annet-sur-Marne (77005)
+
+- **INFORMATION – INTERVENTION SUR LE RÉSEAU D’EAU…**
+  - Date : 2026-11-28
+  - Lien : https://www.annetsurmarne.com/2026/11/28/information-intervention-sur-le-reseau-deau/
+  - Résumé : Dans la continuité des travaux engagés le 25 novembre, une nouvelle intervention sur le réseau d’eau aura lieu mercredi 2 décembre, de 8h à 12h, sur la commune d’Annet-sur-Marne. Cette intervention pourra entraîner : Une baisse de pression d’environ 2 bars sur la majeure partie de la commune.
 
 - **INFO CIRCULATION – RD404…**
   - Date : 2026-11-26
@@ -15,11 +20,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-21
   - Lien : https://www.annetsurmarne.com/2026/11/21/coupure-deau-mercredi-25-novembre-2026-voir-la-carte-pour-les-secteurs-impactes-en-piece-jointe/
   - Résumé : Voir la carte pour les secteurs impactés en pièce jointe…
-
-- **Ouverture de la boîte du père noël…**
-  - Date : 2026-11-18
-  - Lien : https://www.annetsurmarne.com/2026/11/18/ouverture-de-la-boite-du-pere-noel-le-mercredi-02-decembre-a-17h-avec-animannet77-sur-la-place-de-leglise/
-  - Résumé : Ouverture de la boîte du père noël le mercredi 02 décembre à 17h avec Anim’Annet77 sur la place de l’église.
 
 ## Argentières (77007)
 
@@ -1944,20 +1944,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Auffargis (78030)
 
+- **Concert de Gospel à l’église d’Auffargis le 4 décembre**
+  - Date : 2026-11-28
+  - Lien : https://www.mairie-auffargis.com/divers/concert-de-gospel-a-leglise-dauffargis-le-4-decembre/
+  - Résumé : Venez nombreux au Concert de Gospel à l’église d’Auffargis vendredi 4 décembre à 20h30. Les dons recueillis seront reversés au Téléthon 2026.
+
+- **Soirée de théâtre vendredi 11 décembre au Foyer Rural d’Auffargis**
+  - Date : 2026-11-28
+  - Lien : https://www.mairie-auffargis.com/divers/soiree-de-theatre-vendredi-11-decembre-au-foyer-rural-dauffargis/
+  - Résumé : Le Tiroir à bonheurs, pièce de théâtre qui aborde avec sensibilité les questions du handicap, de la parentalité et de l’aidance produit par l’association Second Souffle, en collaboration avec la compagnie Les Charroyeurs de Songes, La représentation aura lieu le vendredi 11 décembre 2026 à 20h,…
+
 - **CATASTROPHE NATURELLE – RECENSEMENT DES SINISTRES 2026**
   - Date : 2026-11-24
   - Lien : https://www.mairie-auffargis.com/divers/catastrophe-naturelle-recensement-des-sinistres-2026/
   - Résumé : ⚠️ CATASTROPHE NATURELLE – RECENSEMENT DES SINISTRES 2026 Une première déclaration de demande de reconnaissance de l’état de catastrophe naturelle a été effectuée par la commune au titre de l’année 2026.
-
-- **Contes musicaux**
-  - Date : 2026-11-24
-  - Lien : https://www.mairie-auffargis.com/divers/contes-musicaux-2/
-  - Résumé : Samedi 28 novembre 2027 à 10h15 à la Bibliothèque d’Auffargis venez aux contes musicaux de l’Aidema. Un voyage plein d’étoiles pour nos enfants.
-
-- **Concert de Gospel à l’église d’Auffargis le 4 décembre**
-  - Date : 2026-11-24
-  - Lien : https://www.mairie-auffargis.com/divers/concert-de-gospel-a-leglise-dauffargis-le-4-decembre/
-  - Résumé : Venez nombreux au Concert de Gospel à l’église d’Auffargis vendredi 4 décembre à 20h30. Les dons recueillis seront reversés au Téléthon 2026.
 
 ## Aulnay-sur-Mauldre (78033)
 
@@ -2429,6 +2429,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Montfort-l'Amaury (78420)
 
+- **Fermeture pour pose des illuminations | Rue de Paris**
+  - Date : 2026-11-28
+  - Lien : https://www.montfortlamaury.fr/actualites/367-fermeture-rue-de-paris_30-11et01-12-26/
+  - Résumé : Lundi 30 novembre et mardi 1er décembre, un rideau lumineux sera posé rue du Paris entrainant sa fermeture à la circulation routière (section du 44 au 1).
+
 - **Noël boréal | Boîtes aux lettres du Père Noël et Mur scintillant**
   - Date : 2026-11-27
   - Lien : https://www.montfortlamaury.fr/agenda/boites-aux-lettres-et-mur-2026/
@@ -2438,11 +2443,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-27
   - Lien : https://www.montfortlamaury.fr/agenda/atelier-artistes-16-12-26/
   - Résumé : Mercredi 16 décembre, à la Maison du Tourisme et du Patrimoine, les lutins du Père Noël partagent leurs précieux conseils pour aider les enfants à fabriquer leur propre boule à neige, dans le cadre du Noël boréal !
-
-- **Visites-concerts | Un Noël des jouets au Belvédère**
-  - Date : 2026-11-26
-  - Lien : https://www.montfortlamaury.fr/agenda/noel-des-jouets-au-belvedere-12-12-26/
-  - Résumé : Samedi 12 décembre, dans le cadre d'un Noël boréal à Montfort l'Amaury, redécouvrez la Maison-Musée Maurice Ravel avec des yeux d'enfant, avant un concert de harpe en création mondiale. Places limitées, réservez vite !
 
 ## Morainvilliers (78431)
 
@@ -4444,6 +4444,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Cormeilles-en-Vexin (95177)
 
+- **LAEP – Planning de Décembre 2026**
+  - Date : 2026-11-28
+  - Lien : https://cormeilles-en-vexin.fr/laep-planning-de-decembre-2026/
+  - Résumé : 👉 Vous trouverez ci-dessous le planning du mois de Décembre 2026 de l’escale parentale itinérante.L’escale parentale itinérante, ou lieux d’accueil enfants-parents (LAEP), sont des lieux d’échanges et de jeux pour les enfants de 0 à 4 ans 👶accompagnés d’un adulte responsable 👩, en itinérance…
+
 - **🏠 Sécheresse : reconnaissance en catastrophe naturelle en cours**
   - Date : 2026-11-28
   - Lien : https://cormeilles-en-vexin.fr/%f0%9f%8f%a0-secheresse-reconnaissance-en-catastrophe-naturelle-en-cours/
@@ -4453,11 +4458,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-27
   - Lien : https://cormeilles-en-vexin.fr/ca-se-passe-ce-week-end-a-cormeilles-en-vexin-%f0%9f%98%83/
   - Résumé : SAMEDI 28 NOVEMBRE 2026 👉FABRICATION DE CADEAUX DE NOËL POUR LE VILLAGE🎄 🎅 Avis à tous les petits et grands lutins du village ! 💫 Cette année, préparons ensemble un Noël Magique !
-
-- **❄️VIGILANCE GRAND FROID A PARTIR DE MINUIT**
-  - Date : 2026-11-26
-  - Lien : https://cormeilles-en-vexin.fr/%e2%9d%84%ef%b8%8fvigilance-grand-froid-a-partir-de-minuit/
-  - Résumé : 🟡 #AlerteMétéo | Le département du Val-d’Oise est placé en vigilance jaune « grand froid » à compter de ce soir, à minuit, et pour toute la journée du 27 novembre 2026. 🟨 Demain, les températures maximales seront comprises entre 3 et 4 °C.
 
 ## Eaubonne (95203)
 
@@ -4684,6 +4684,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Livilliers (95341)
 
+- **Vœux du Maire et de l’équipe Municipale**
+  - Date : 2026-11-28
+  - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/voeux-du-maire-pour-lannee-2027/
+  - Résumé : 27/11/26 Monsieur le Maire et le Conseil municipal ont le plaisir de convier l’ensemble des habitants à la cérémonie des vœux de la commune. L’article Vœux du Maire et de l’équipe Municipale est apparu en premier sur Livilliers.
+
 - **La commune de Livilliers est désormais sur Illiwap !**
   - Date : 2026-11-27
   - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/la-commune-de-livilliers-est-desormais-sur-illiwap/
@@ -4693,11 +4698,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-22
   - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/recensement-de-la-population-2027/
   - Résumé : 22/11/26 Du 21 janvier au 20 février 2027, les habitants de Livilliers seront appelés à participer au recensement de la population organisé par l’Insee. L’article Recensement de la population 2027 est apparu en premier sur Livilliers.
-
-- **Les enfants de Livilliers au rendez-vous de la cérémonie du 11 Novembre**
-  - Date : 2026-11-21
-  - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/les-enfants-de-livilliers-au-rendez-vous-de-la-ceremonie-du-11-novembre/
-  - Résumé : ] L’article Les enfants de Livilliers au rendez-vous de la cérémonie du 11 Novembre est apparu en premier sur Livilliers.
 
 ## Longuesse (95348)
 

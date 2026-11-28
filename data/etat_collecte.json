@@ -1,5 +1,12 @@
 {
  "v": 1,
  "maj": "2026-11-28",
- "etapes": {}
+ "etapes": {
+  "plan de l'hemicycle non collecte (assemblee-nationale.fr) - l'hemicycle reste une disposition indicative": {
+   "message": "plan de l'hemicycle non collecte (assemblee-nationale.fr) - l'hemicycle reste une disposition indicative",
+   "depuis": "2026-11-28",
+   "vu_le": "2026-11-28",
+   "jours": 1
+  }
+ }
 }
