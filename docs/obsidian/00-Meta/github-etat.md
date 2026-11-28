@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`479a892`](https://github.com/Repere0/Repere-Citoyen/commit/479a892f452d3ecdd4ef83cd437692c1cde547df) 2026-11-28 — Merge pull request #44 from Repere0/fix/jauge-neutre
+- [`467ab24`](https://github.com/Repere0/Repere-Citoyen/commit/467ab2466bb8acf325f0e8ea6170b4ab07d7681f) 2026-11-28 — fix(neutralité) : jauge du budget sans indigo en sombre (invariant 7 amendé, [[0015-jauge-budget-sans-indigo|ADR 0015]])
+- [`580c47b`](https://github.com/Repere0/Repere-Citoyen/commit/580c47b3b15580f1c32373fdafdeeb544d52c122) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`7414acf`](https://github.com/Repere0/Repere-Citoyen/commit/7414acfc70cfe1ecc7765d027780e002a16515b5) 2026-11-28 — Merge pull request #43 from Repere0/fix/palette-neutre
 - [`b287f30`](https://github.com/Repere0/Repere-Citoyen/commit/b287f3083ffd65198f0a38eb8b0292ad0826fe4c) 2026-11-28 — tests : couleurs Zinc dans fix-web-web et quiz-ecran-web (valeurs figées en décimal, ratées par la recherche hexadécimale)
 - [`75036a4`](https://github.com/Repere0/Repere-Citoyen/commit/75036a435805395aaa1c5b17145db14685a250f7) 2026-11-28 — fix(neutralité) : palette Zinc, aucun gris bleuté dans l'interface (clair et sombre)
@@ -29,7 +32,4 @@ genere: true
 - [`7db628f`](https://github.com/Repere0/Repere-Citoyen/commit/7db628fc0ecfdf8c2aa2c68d0c5276bb149bf5b7) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`2d162b6`](https://github.com/Repere0/Repere-Citoyen/commit/2d162b6ee6f4e03b02ee4daac0eeaf4765ab8782) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`b556815`](https://github.com/Repere0/Repere-Citoyen/commit/b5568152d7f8dae615d060d06ec24bdd3a9a373b) 2026-11-28 — Merge pull request #39 from Repere0/fix/confidentialite-beta
-- [`0a62719`](https://github.com/Repere0/Repere-Citoyen/commit/0a627193e61ee551d2507edb8298d30c11d66e35) 2026-11-28 — Merge pull request #38 from Repere0/feat/parlement-filtre
-- [`4690809`](https://github.com/Repere0/Repere-Citoyen/commit/46908091b04f1f9c38719f9b4648d59234db0494) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`d059c9e`](https://github.com/Repere0/Repere-Citoyen/commit/d059c9eccc518a735f43c4df322069e64a766921) 2026-11-28 — Collecte du 28/11/2026
 
