@@ -3,7 +3,7 @@
  * interrupteurs. Tout ce qui est réglé ici s'écrit dans repere.profil, sur l'appareil, et nulle part ailleurs
  * (invariant 2) : aucune clé neuve. */
 import type { ReactNode } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, PAS, RAYON, TYPO, OMBRE, couleurs, feuille } from "../lib/theme";
@@ -17,6 +17,7 @@ import { enfonce } from "../ui/mouvement";
 import { Interrupteur } from "../ui/interrupteur";
 import { BoutonAvis } from "../ui/demo";
 import { ALERTES, LIBELLE_ALERTE } from "@repere/core";
+import { RESEAUX } from "../lib/reseaux";
 
 const ICONE_ALERTE: Record<string, Icone> = { votes: "megaphone-outline", budgets: "wallet-outline", elections: "calendar-outline", actus: "newspaper-outline" };
 
@@ -31,9 +32,9 @@ function Groupe({ titre, children }: { titre: string; children: ReactNode }) {
   );
 }
 
-function Ligne({ icone, texte, onPress, testID, role = "link" }: { icone: Icone; texte: string; onPress: () => void; testID?: string; role?: "link" | "button" }) {
+function Ligne({ icone, texte, onPress, testID, role = "link", etiquette }: { icone: Icone; texte: string; onPress: () => void; testID?: string; role?: "link" | "button"; etiquette?: string }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole={role} accessibilityLabel={texte} testID={testID}
+    <Pressable onPress={onPress} accessibilityRole={role} accessibilityLabel={etiquette || texte} testID={testID}
       style={({ pressed }) => [s.ligne, pressed && enfonce(true)]}>
       <Ionicons name={icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
       <Text style={[TYPO.corps, { flex: 1 }]}>{texte}</Text>
@@ -99,6 +100,18 @@ export default function Reglages() {
         <Filet />
         <Ligne icone="location-outline" texte="Changer de commune" onPress={() => router.push("/")} />
       </Groupe>
+
+      {/* 28/11/2026 (porteur) : les réseaux de Repère ; rien tant qu'aucune adresse n'est réglée (app.json). */}
+      {RESEAUX.length ? (
+        <Groupe titre="Suivez Repère">
+          {RESEAUX.map((r, i) => (
+            <View key={r.cle}>
+              {i ? <Filet /> : null}
+              <Ligne icone={r.icone} texte={r.nom} etiquette={r.etiquette} testID={`reseau-${r.cle}`} onPress={() => Linking.openURL(r.url)} />
+            </View>
+          ))}
+        </Groupe>
+      ) : null}
 
       <Groupe titre="Repère">
         {/* 17/11/2026 : l'avis par la messagerie du lecteur ; absent si aucune adresse n'est réglée. */}
