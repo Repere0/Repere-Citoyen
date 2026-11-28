@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#1](https://github.com/Repere0/Repere-Citoyen/pull/1) ci: bump gitleaks/gitleaks-action from 2 to 3 in the actions group across 1 directory
+- (rien)
 
 ### Issues ouvertes
 
@@ -17,6 +17,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5a61fc3`](https://github.com/Repere0/Repere-Citoyen/commit/5a61fc3b6f4300365ce35e578597e62483317855) 2026-11-28 — Merge pull request #1 from Repere0/dependabot/github_actions/actions-1cd067a277
+- [`3e78cdf`](https://github.com/Repere0/Repere-Citoyen/commit/3e78cdf562acebf38e48d0f1f74e791113a51c05) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`1dbc619`](https://github.com/Repere0/Repere-Citoyen/commit/1dbc619e7de50957ece6b0881c9bb7fdc1a0f43c) 2026-11-28 — Merge pull request #37 from Repere0/feat/liens-reseaux
 - [`b137670`](https://github.com/Repere0/Repere-Citoyen/commit/b137670c20bd6352cb025897cc18d3dac401dda0) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`ae8ae16`](https://github.com/Repere0/Repere-Citoyen/commit/ae8ae160caed241380f29fb7f76e9f602628a8c9) 2026-11-28 — Merge pull request #36 from Repere0/docs/manifeste-gratuite
@@ -30,6 +32,4 @@ genere: true
 - [`8e55312`](https://github.com/Repere0/Repere-Citoyen/commit/8e55312a1a671bdcf4b27175ef45ff97756a7a20) 2026-11-28 — fix(ux) : hotfix bêta H1 à H5 (audit du 28/11/2026)
 - [`cc5cb0c`](https://github.com/Repere0/Repere-Citoyen/commit/cc5cb0c51171e432f3333722ae3ff72356badd02) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`172c3d2`](https://github.com/Repere0/Repere-Citoyen/commit/172c3d269ebd67ae2a9083b42625336ad8d47115) 2026-11-28 — Collecte du 28/11/2026
-- [`aebe936`](https://github.com/Repere0/Repere-Citoyen/commit/aebe936a21d2a97e6c52ee49d078999eb6ec2b50) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`d27edac`](https://github.com/Repere0/Repere-Citoyen/commit/d27edacb7454278049d24a932df78b40f388629c) 2026-11-28 — Merge pull request #34 from Repere0/docs/coffre-obsidian
 
