@@ -253,10 +253,11 @@ export const REFLET_AVATAR = { clair: "rgba(255,255,255,0.22)", ombre: "rgba(0,0
    Clair (porteur, 09/11/2026, refonte « légère ») : tons pastel, bleu (salaires), vert sauge
    (investissements), gris clair (autres). Sous 3:1 sur la carte blanche (1,5 à 2,6:1) : la légende
    écrit chaque part, la couleur ne porte jamais seule le sens. L'émeraude reste réservée aux votes.
-   Sombre : or mat, indigo, ardoise (inchangé). */
+   Sombre : or mat, indigo, ardoise. 28/11/2026 (porteur, ADR 0015) : l'indigo 818CF8 des investissements était le bleu le
+   plus visible de l'application ; il devient le gris neutre Zinc-300 #D4D4D8 (12:1 sur la carte, 5,1:1 contre « autres »). */
 export const JAUGE_BUDGET_PAR_MODE = Object.freeze({
   clair: { salaires: "#8B9DC3", investissement: "#A3C9A8", autres: "#D3D3D3" },
-  sombre: { salaires: "#D4AF37", investissement: "#818CF8", autres: "#475569" },
+  sombre: { salaires: "#D4AF37", investissement: "#D4D4D8", autres: "#475569" },
 });
 
 /* LE BADGE « DÉCLARATION DE CANDIDATURE » (12/11/2026, demande du porteur : badge orange). Il dit que le nom vient

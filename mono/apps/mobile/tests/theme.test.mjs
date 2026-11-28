@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE } from "../src/lib/palette.ts";
+import { NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -381,4 +381,17 @@ test("neutralité — aucun neutre ni accent d'interface ne tire vers le bleu (2
     }
   }
   assert.deepEqual(fautes, [], fautes.join(" | "));
+});
+
+/* JAUGE DU BUDGET EN SOMBRE (porteur, 28/11/2026, ADR 0015) : l'indigo 818CF8 des investissements était le bleu le plus
+   visible de l'application. Remplacé par un gris neutre. Garde : il ne tire pas vers le bleu, il se voit sur la carte
+   (3:1, WCAG 1.4.11) et il se distingue du segment « autres » (3:1), la légende écrite portant toujours le sens. */
+test("jauge du budget (sombre) — investissements en gris neutre, visible et distinct des autres segments (ADR 0015)", () => {
+  const lum = h => { const c = hex(h).map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const r = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const j = JAUGE_BUDGET_PAR_MODE.sombre, carte = NEUTRES_PAR_MODE.sombre.carte;
+  const [rr, , bb] = hex(j.investissement);
+  assert.ok(bb - rr <= 9, `investissements ${j.investissement} tire vers le bleu (+${bb - rr})`);
+  assert.ok(r(j.investissement, carte) >= 3, `investissements sur la carte : ${r(j.investissement, carte).toFixed(2)}:1`);
+  assert.ok(r(j.investissement, j.autres) >= 3, `investissements contre autres : ${r(j.investissement, j.autres).toFixed(2)}:1`);
 });
