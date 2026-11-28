@@ -18,6 +18,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`d059c9e`](https://github.com/Repere0/Repere-Citoyen/commit/d059c9eccc518a735f43c4df322069e64a766921) 2026-11-28 — Collecte du 28/11/2026
+- [`d685e26`](https://github.com/Repere0/Repere-Citoyen/commit/d685e263fe2332991c483eed002ea1eb9038c331) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`37ab987`](https://github.com/Repere0/Repere-Citoyen/commit/37ab98725ed2e88d24faf5afb3c723af87938016) 2026-11-28 — Merge pull request #40 from Repere0/docs/consolidation-beta
 - [`2f3b264`](https://github.com/Repere0/Repere-Citoyen/commit/2f3b264708ebb4fbfa2eee30d7971ef630c9a791) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`424f2eb`](https://github.com/Repere0/Repere-Citoyen/commit/424f2eb529dc3b4e0811a42134d427e1e13d1af3) 2026-11-28 — Collecte du 28/11/2026
@@ -31,6 +33,4 @@ genere: true
 - [`764b934`](https://github.com/Repere0/Repere-Citoyen/commit/764b9344db17e9770f4349fa635916990957249e) 2026-11-28 — feat : « Suivez Repère » (Instagram, X, LinkedIn) dans Réglages et en pied de l'accueil
 - [`9cfcf71`](https://github.com/Repere0/Repere-Citoyen/commit/9cfcf712be3e7dce05c5bc08579f1f758f497ce2) 2026-11-28 — docs : éditeur « L'équipe Repère », sans nom de personne (option B du porteur, 28/11/2026)
 - [`bb0572f`](https://github.com/Repere0/Repere-Citoyen/commit/bb0572fa18640448decb102b87554a12b8f6e517) 2026-11-28 — docs : manifeste de neutralité et de gratuité, éditeur nommé (décisions du porteur, 28/11/2026)
-- [`b7db7a7`](https://github.com/Repere0/Repere-Citoyen/commit/b7db7a7313c2dc79058685982bedb825000d90ac) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`31d9f5f`](https://github.com/Repere0/Repere-Citoyen/commit/31d9f5f8f19b759c80c4eab5e4fd5540904b28a3) 2026-11-28 — Merge pull request #35 from Repere0/fix/hotfix-ux-beta
 
