@@ -394,4 +394,8 @@ test("jauge du budget (sombre) — investissements en gris neutre, visible et di
   assert.ok(bb - rr <= 9, `investissements ${j.investissement} tire vers le bleu (+${bb - rr})`);
   assert.ok(r(j.investissement, carte) >= 3, `investissements sur la carte : ${r(j.investissement, carte).toFixed(2)}:1`);
   assert.ok(r(j.investissement, j.autres) >= 3, `investissements contre autres : ${r(j.investissement, j.autres).toFixed(2)}:1`);
+  /* 28/11/2026, 19 h 14 (porteur) : « autres » perd aussi son ardoise bleutée (ADR 0015 complété). */
+  const [ra, , ba] = hex(j.autres);
+  assert.ok(ba - ra <= 9, `autres ${j.autres} tire vers le bleu (+${ba - ra})`);
+  assert.ok(r(j.autres, carte) >= 3, `autres sur la carte : ${r(j.autres, carte).toFixed(2)}:1`);
 });
