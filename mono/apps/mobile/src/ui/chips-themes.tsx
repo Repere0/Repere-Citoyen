@@ -23,6 +23,9 @@ export function ChipsThemes({ actif, choisir, themes }: { actif?: string | null;
         return (
           <Pressable key={t} onPress={() => (choisir ? choisir(on ? null : t) : router.push({ pathname: "/recherche", params: { theme: t } }))}
             accessibilityRole="button" accessibilityState={{ selected: on }}
+            /* 28/11/2026 (C-11) : accessibilityState n'émet aucun attribut ARIA sur le web ; aria-pressed annonce l'état
+               d'une puce-filtre. Rien en mode lien (sans `choisir`) : ce n'est pas une bascule. */
+            aria-pressed={choisir ? on : undefined}
             accessibilityLabel={choisir ? `Thème ${t}${on ? ", choisi : le retirer" : ""}` : `Thème ${t} : voir les votes et les questions liés`}
             style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
               borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait,
