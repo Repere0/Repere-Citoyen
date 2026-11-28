@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4052f01`](https://github.com/Repere0/Repere-Citoyen/commit/4052f01ecb22a97166ac812514ac18c948ace7f1) 2026-11-28 — Merge pull request #45 from Repere0/fix/jauge-ardoise
+- [`c519826`](https://github.com/Repere0/Repere-Citoyen/commit/c5198264fb2163f0f484d6f4f7f2c1e7fae893bf) 2026-11-28 — fix(neutralité) : segment « autres » de la jauge en gris pur, plus d'ardoise bleutée ([[0015-jauge-budget-sans-indigo|ADR 0015]] complété)
+- [`21f842e`](https://github.com/Repere0/Repere-Citoyen/commit/21f842e741f2da0103800940ce2118852a08ce8f) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`479a892`](https://github.com/Repere0/Repere-Citoyen/commit/479a892f452d3ecdd4ef83cd437692c1cde547df) 2026-11-28 — Merge pull request #44 from Repere0/fix/jauge-neutre
 - [`467ab24`](https://github.com/Repere0/Repere-Citoyen/commit/467ab2466bb8acf325f0e8ea6170b4ab07d7681f) 2026-11-28 — fix(neutralité) : jauge du budget sans indigo en sombre (invariant 7 amendé, [[0015-jauge-budget-sans-indigo|ADR 0015]])
 - [`580c47b`](https://github.com/Repere0/Repere-Citoyen/commit/580c47b3b15580f1c32373fdafdeeb544d52c122) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
@@ -29,7 +32,4 @@ genere: true
 - [`999df58`](https://github.com/Repere0/Repere-Citoyen/commit/999df585306df70ee05d22e6c03676afecdf254a) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`ab58e46`](https://github.com/Repere0/Repere-Citoyen/commit/ab58e466493a79c921dcdfdf82b86a540222f8ff) 2026-11-28 — Merge pull request #41 from Repere0/fix/quick-wins-beta
 - [`2624f2e`](https://github.com/Repere0/Repere-Citoyen/commit/2624f2e354d3e9b6d63e37424edd325f1bac87cf) 2026-11-28 — fix(bêta) : puces de thèmes annoncées au lecteur d'écran ; bouton de la carte héros sorti de sous la barre d'onglets
-- [`7db628f`](https://github.com/Repere0/Repere-Citoyen/commit/7db628fc0ecfdf8c2aa2c68d0c5276bb149bf5b7) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`2d162b6`](https://github.com/Repere0/Repere-Citoyen/commit/2d162b6ee6f4e03b02ee4daac0eeaf4765ab8782) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`b556815`](https://github.com/Repere0/Repere-Citoyen/commit/b5568152d7f8dae615d060d06ec24bdd3a9a373b) 2026-11-28 — Merge pull request #39 from Repere0/fix/confidentialite-beta
 

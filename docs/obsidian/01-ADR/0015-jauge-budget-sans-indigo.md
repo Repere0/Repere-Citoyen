@@ -12,7 +12,7 @@ tags: [adr]
 # ADR 0015 — La jauge du budget sans indigo (thème sombre)
 
 - Date : 28 novembre 2026
-- Statut : accepté (décision du porteur du 28/11/2026, 18:27)
+- Statut : accepté (décisions du porteur du 28/11/2026, 18:27 pour l'indigo, 19:14 pour l'ardoise)
 - Amende : invariant 7 (couleurs de la jauge du budget, thème sombre)
 - Précédent : refonte neutre de la palette, PR #43 (famille Zinc, « zéro bleu dans l'interface »)
 
@@ -34,16 +34,27 @@ Mesures (contraste WCAG) :
 
 Écarté : `#A1A1AA` (2,96:1 contre « autres », sous le seuil de 3:1).
 
+## Complément (28/11/2026, 19:14) : l'ardoise aussi
+
+Le porteur : « Si on enlève le bleu, on l'enlève jusqu'au bout. » Le segment « autres » du sombre passe de l'ardoise
+bleutée `#475569` au **gris pur `#6B6B6B`** :
+- sur la carte : 3,32:1 (l'ardoise faisait 2,34:1, sous le seuil de 3:1) ;
+- contre « investissements » `#D4D4D8` : 3,61:1 ;
+- contre « salaires » (or) : 2,53:1, différence portée aussi par la teinte et par la légende écrite.
+
+Écartés : `#52525B` (2,29:1 sur la carte), `#71717A` (bleu +9), `#78716C` (gris chaud : tenait les seuils, le gris pur a
+été préféré pour la neutralité stricte).
+
 ## Ce qui ne change pas
 
 - Le thème clair de la jauge (pastels `#8B9DC3`, `#A3C9A8`, `#D3D3D3`).
-- Les segments « salaires » (or) et « autres » (`#475569`) du sombre. Note : `#475569` est une ardoise légèrement
-  bleutée ; elle n'est pas visée par cette décision.
+- Le segment « salaires » (or) du sombre.
 - Les couleurs de vote, d'échelon et de groupe.
 
 ## Gardes
 
-- `apps/mobile/tests/theme.test.mjs` : le segment « investissements » du sombre ne tire pas vers le bleu, et tient 3:1
-  sur la carte et contre « autres » (vu rouge sur `#818CF8`).
+- `apps/mobile/tests/theme.test.mjs` : les segments « investissements » et « autres » du sombre ne tirent pas vers le
+  bleu et tiennent 3:1 sur la carte ; « investissements » tient 3:1 contre « autres » (vu rouge sur l'indigo, puis sur
+  l'ardoise).
 - `tests/invariants.test.mjs` : la liste des couleurs de la jauge.
 - `CLAUDE.md` (invariant 7) et `.claude/invariants.sha256` mis à jour dans la même PR.
