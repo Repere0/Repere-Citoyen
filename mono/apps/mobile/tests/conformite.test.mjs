@@ -53,6 +53,8 @@ test("app.json : chiffrement, suivi et identifiant conformes a la decision", () 
   assert.equal(expo.ios.privacyManifests.NSPrivacyTracking, false);
   assert.deepEqual(expo.ios.privacyManifests.NSPrivacyTrackingDomains, []);
   assert.deepEqual(expo.ios.privacyManifests.NSPrivacyCollectedDataTypes, []);
+  /* 28/11/2026 (porteur) : la bêta vise les téléphones ; aucune mise en page tablette n'est éprouvée. */
+  assert.equal(expo.ios.supportsTablet, false, "supportsTablet doit rester false tant qu'aucune tablette n'est éprouvée");
   /* L'identifiant d'application est un placeholder : il ne doit pas etre ecrit sans accord du porteur. */
   assert.equal("bundleIdentifier" in expo.ios, false);
 });
@@ -60,7 +62,9 @@ test("app.json : chiffrement, suivi et identifiant conformes a la decision", () 
 test("la politique de confidentialite existe, et l'ecran et le document disent la meme chose", () => {
   const doc = fs.readFileSync(path.join(DOCS, "privacy-policy.md"), "utf8");
   const ecran = fs.readFileSync(path.join(MOBILE, "src", "app", "confidentialite.tsx"), "utf8");
-  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas"]) {
+  /* 28/11/2026 (porteur) : tout ce que garde repere.profil est nommé (prénom, thèmes, points du quiz, sujets d'alerte),
+     et les deux hébergeurs qui voient l'adresse IP aussi. */
+  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas", "points du quiz", "sujets d'alerte", "thèmes d'intérêt", "adresse IP", "Netlify", "Cloudflare", "Version du 28/11/2026"]) {
     assert.ok(doc.includes(cle), `docs/privacy-policy.md ne contient pas « ${cle} »`);
     assert.ok(ecran.includes(cle), `confidentialite.tsx ne contient pas « ${cle} »`);
   }
