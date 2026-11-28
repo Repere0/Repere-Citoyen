@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4f7d915`](https://github.com/Repere0/Repere-Citoyen/commit/4f7d91512090e3901a2201e37cd501ed92abd02e) 2026-11-28 — Merge pull request #42 from Repere0/fix/commune-phrase-heros
+- [`cc98c78`](https://github.com/Repere0/Repere-Citoyen/commit/cc98c785c02bf506ffb76ef6a39b6c6d9889cbbd) 2026-11-28 — fix(commune) : retirer la phrase qui redit le chiffre héros ; le bouton tient au-dessus de la barre d'onglets
+- [`999df58`](https://github.com/Repere0/Repere-Citoyen/commit/999df585306df70ee05d22e6c03676afecdf254a) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`ab58e46`](https://github.com/Repere0/Repere-Citoyen/commit/ab58e466493a79c921dcdfdf82b86a540222f8ff) 2026-11-28 — Merge pull request #41 from Repere0/fix/quick-wins-beta
 - [`2624f2e`](https://github.com/Repere0/Repere-Citoyen/commit/2624f2e354d3e9b6d63e37424edd325f1bac87cf) 2026-11-28 — fix(bêta) : puces de thèmes annoncées au lecteur d'écran ; bouton de la carte héros sorti de sous la barre d'onglets
 - [`7db628f`](https://github.com/Repere0/Repere-Citoyen/commit/7db628fc0ecfdf8c2aa2c68d0c5276bb149bf5b7) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
@@ -29,7 +32,4 @@ genere: true
 - [`37ab987`](https://github.com/Repere0/Repere-Citoyen/commit/37ab98725ed2e88d24faf5afb3c723af87938016) 2026-11-28 — Merge pull request #40 from Repere0/docs/consolidation-beta
 - [`2f3b264`](https://github.com/Repere0/Repere-Citoyen/commit/2f3b264708ebb4fbfa2eee30d7971ef630c9a791) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`424f2eb`](https://github.com/Repere0/Repere-Citoyen/commit/424f2eb529dc3b4e0811a42134d427e1e13d1af3) 2026-11-28 — Collecte du 28/11/2026
-- [`ce8ea2b`](https://github.com/Repere0/Repere-Citoyen/commit/ce8ea2bb161b372694ca0caded4e4254be471bb8) 2026-11-28 — docs : consolidation pré-bêta (README, CLAUDE.md, association, correction des données, checklist, corpus IA)
-- [`96e27fa`](https://github.com/Repere0/Repere-Citoyen/commit/96e27fa01b886fce885ab30b580834704fe18d4b) 2026-11-28 — fix(confidentialité) : nommer tout ce que garde repere.profil ; tablette désactivée pour la bêta
-- [`d1602f5`](https://github.com/Repere0/Repere-Citoyen/commit/d1602f54baa146e3cbd063f556aacea19e48d0e5) 2026-11-28 — feat(parlement) : filtrer les votes par nature, et dire ce qui manque sur un amendement
 
