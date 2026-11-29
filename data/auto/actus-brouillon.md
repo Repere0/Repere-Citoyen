@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-11-28T15:16:24.548Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-11-29T14:42:36.796Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -462,6 +462,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Chelles (77108)
 
+- **Les exposants du mois**
+  - Date : 2026-11-29
+  - Lien : https://www.chelles.fr/les-exposants-du-mois_be/
+  - Résumé : Envie de produits uniques ou d'un cadeau original ? Les boutiques éphémères de Chelles accueillent chaque semaine des créateurs, artisans et producteurs différents.
+
 - **Grève nationale – Mardi 1er décembre 2026**
   - Date : 2026-11-27
   - Lien : https://www.chelles.fr/greve-nationale/
@@ -471,11 +476,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-24
   - Lien : https://www.chelles.fr/consultation-publique-blanchisserie-industrielle-localis-sdez/
   - Résumé : Du 30 novembre au 28 décembre 2026 inclus, une consultation publique est organisée concernant la demande d’enregistrement de la société LOCALIS – SDEZ, relative à la régularisation d’une blanchisserie industrielle située à Chelles.
-
-- **Réservations aux accueils de loisirs durant les vacances de Noël**
-  - Date : 2026-11-18
-  - Lien : https://www.chelles.fr/reservations-aux-accueils-de-loisirs-durant-les-vacances-de-noel/
-  - Résumé : Les réservations pour les accueils de loisirs des vacances de Noël ouvriront prochainement sur Mon espace chellois.
 
 ## Chessy (77111)
 
@@ -499,7 +499,7 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 - **La Parade des Tracteurs de Noël : LE TOP DEPART !**
   - Date : 2026-11-03
   - Lien : https://www.chevru.fr/actualites/votesparade/
-  - Résumé : Et si, cette année, nous commencions les fêtes tous ensemble, autour d’un événement que petits et grands ne sont pas près d’oublier ? Dimanche 29 novembre 2026, Chevru donnera le coup d’envoi d’un événement inédit : la première Parade des Tracteurs de Noël !
+  - Résumé : CLIQUES ICI POUR VOTER POUR TON TRACTEUR FAVORIS ! Et si, cette année, nous commencions les fêtes tous ensemble, autour d’un événement que petits et grands ne sont pas près d’oublier ?
 
 - **orages : VIGILANCE jaune (ALERTE LEVEE)**
   - Date : 2026-07-16
@@ -564,6 +564,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coulommes (77130)
 
+- **➡️ Le sapin est décoré…**
+  - Date : 2026-11-28
+  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-le-sapin-est-decore/
+  - Résumé : 🎄 Décembre se profile et les lutins du Père Noël sont déjà au travail. 🎅 En famille on sort boules et guirlandes et traditionnellement nos jeunes Coulommois prennent en charge la décoration du sapin de la mairie.
+
 - **🇫🇷 Newsletter de la Défense octobre-novembre 2026**
   - Date : 2026-11-23
   - Lien : https://coulommes.fr/%f0%9f%87%ab%f0%9f%87%b7-newsletter-de-la-defense-octobre-novembre-2026/
@@ -573,11 +578,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-23
   - Lien : https://coulommes.fr/%f0%9f%8e%84%f0%9f%8e%85-noel-en-fete-a-coulommes-%f0%9f%8e%81%e2%9c%a8/
   - Résumé : L’association Coulommes en Fête vous invite à son spectacle de Noël, le vendredi 11 décembre à partir de 18h, à la salle polyvalente. 🎭 Un joli moment de fête et de partage à vivre en famille !
-
-- **➡️​ Semaine Européenne de la Réduction des Déchets**
-  - Date : 2026-11-20
-  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-semaine-europeenne-de-la-reduction-des-dechets/
-  - Résumé : 📅 Mercredi 25 novembre, 9h30 à 18h30📅 Samedi 28 novembre, 10h30 à18h30 📍 Siège de COVALTRI77 : 25, rue des Longs Sillons à Coulommiers. À l’occasion de la Semaine Européenne de la Réduction des Déchets, COVALTRI 77, en partenariat avec le SMITOM NORD77, vous invite à deux journées dédiées au…
 
 ## Coulommiers (77131)
 
@@ -1432,15 +1432,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Mammès (77419)
 
-- **Concert Domkiris Experience**
-  - Date : 2026-11-28
-  - Lien : https://www.saint-mammes.com/concert-domkiris-experience/
-  - Résumé : Concert rock, folk, soul, R’n’B Dans le cadre du Weekend pour la transition, proposé par le Collectif 1000 Sabords. SAMEDI 28 – 20h30 – à la MLC GRAND CONCERT !!
-
 - **Exposition de peintures à La Canopée**
   - Date : 2026-11-28
   - Lien : https://www.saint-mammes.com/exposition-de-peintures-a-la-canopee/
   - Résumé : Présence des artistes les 28 et 29 novembre La résidence La Canopée vous propose une exposition de peintures de Laurence Martins et Marc Lecomte : du 28 novembre au 6 décembre de 14h à 17hprésence des artistes le samedi 28 et dimanche 29 novembre 6/7 rue de la Gare – 77670 Saint-Mammès (en face…
+
+- **Weekend de la transition**
+  - Date : 2026-11-27
+  - Lien : https://www.saint-mammes.com/fete-de-la-transition/
+  - Résumé : Du 27 au 29 novembre 2026, à Saint-Mammès Un weekend pour la transition !! Organisé par le Collectif 1000 Sabords à la MLC Vendredi 27 – 20h – à la MLC « Qu’est-ce qu’on attend ?
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -1949,15 +1949,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairie-auffargis.com/divers/concert-de-gospel-a-leglise-dauffargis-le-4-decembre/
   - Résumé : Venez nombreux au Concert de Gospel à l’église d’Auffargis vendredi 4 décembre à 20h30. Les dons recueillis seront reversés au Téléthon 2026.
 
+- **Marché de Noël à Auffargis**
+  - Date : 2026-11-28
+  - Lien : https://www.mairie-auffargis.com/divers/marche-de-noel-a-auffargis/
+  - Résumé : Les 5 et 6 décembre 2026, de 10h à 18h, au Foyer Rural d’Auffargis venez découvrir nos artistes et artisans locaux et trouver vos cadeaux de Noël pour petits et grands. Nous vous attendons nombreux.
+
 - **Soirée de théâtre vendredi 11 décembre au Foyer Rural d’Auffargis**
   - Date : 2026-11-28
   - Lien : https://www.mairie-auffargis.com/divers/soiree-de-theatre-vendredi-11-decembre-au-foyer-rural-dauffargis/
   - Résumé : Le Tiroir à bonheurs, pièce de théâtre qui aborde avec sensibilité les questions du handicap, de la parentalité et de l’aidance produit par l’association Second Souffle, en collaboration avec la compagnie Les Charroyeurs de Songes, La représentation aura lieu le vendredi 11 décembre 2026 à 20h,…
-
-- **CATASTROPHE NATURELLE – RECENSEMENT DES SINISTRES 2026**
-  - Date : 2026-11-24
-  - Lien : https://www.mairie-auffargis.com/divers/catastrophe-naturelle-recensement-des-sinistres-2026/
-  - Résumé : ⚠️ CATASTROPHE NATURELLE – RECENSEMENT DES SINISTRES 2026 Une première déclaration de demande de reconnaissance de l’état de catastrophe naturelle a été effectuée par la commune au titre de l’année 2026.
 
 ## Aulnay-sur-Mauldre (78033)
 
@@ -2562,6 +2562,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Rochefort-en-Yvelines (78522)
 
+- **Menus des cantines des écoles de Rochefort-en-Yvelines et de Longvilliers – semaines du 30 novembre au 4 décembre et du 7 au 11 décembre 2026**
+  - Date : 2026-11-29
+  - Lien : https://www.rey78.fr/actualites/menus-des-cantines-des-ecoles-de-rochefort-en-yvelines-et-de-longvilliers-semaine-du-30-novembre-au-4-decembre-et-du-7-au-11-decembre-2026/
+  - Résumé : 
+
 - **« Sea World » : Poissonnerie ambulante à Rochefort-en-Yvelines**
   - Date : 2026-11-27
   - Lien : https://www.rey78.fr/commerces/sea-world-poissonnerie-ambulante-a-rochefort-en-yvelines/
@@ -2570,11 +2575,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 - **Animations de Noël à la Bergerie Nationale de Rambouillet du 19 décembre 2026 au 3 janvier 2027**
   - Date : 2026-11-27
   - Lien : https://www.rey78.fr/agenda/animations-de-noel-a-la-bergerie-nationale-de-rambouillet-du-19-decembre-2026-au-3-janvier-2027/
-  - Résumé : 
-
-- **Atelier Répare Café à Saint-Arnoult-en-Yvelines – agenda 2027**
-  - Date : 2026-11-26
-  - Lien : https://www.rey78.fr/agenda/atelier-repare-cafe-a-saint-arnoult-en-yvelines-agenda-2027/
   - Résumé : 
 
 ## Saint-Cyr-l'École (78545)
@@ -4071,6 +4071,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://maisons-alfort.fr/le-sport-decouverte-du-mois-le-tennis-de-table-3/
   - Résumé : L’article Le Sport découverte du mois : le tennis de table ! est apparu en premier sur Maisons-Alfort.
 
+## Mandres-les-Roses (94047)
+
+- **Vigilance jaune « Pic de froid » dans le Val-de-Marne**
+  - Date : 2026-11-27
+  - Lien : https://www.mandreslesroses.fr/vigilance-jaune-pic-de-froid-dans-le-val-de-marne
+  - Résumé : Le Val-de-Marne est placé en vigilance jaune « Pic de froid » par Météo-France jusqu’au samedi 28 novembre midi. L’article Vigilance jaune « Pic de froid » dans le Val-de-Marne est apparu en premier sur Ville de Mandres les Roses.
+
+- **Commémoration du 5 décembre 2026**
+  - Date : 2026-11-25
+  - Lien : https://www.mandreslesroses.fr/commemoration-du-5-decembre-2026
+  - Résumé : La cérémonie commémorative de la Journée nationale d’hommage aux « Morts pour la France » pendant la guerre d’Algérie, du Maroc et de la Tunisie se tiendra à 11 h, sur la place du Général de Gaulle. L’article Commémoration du 5 décembre 2026 est apparu en premier sur Ville de Mandres les Roses.
+
+- **Vigilance – vols à la fausse qualité**
+  - Date : 2026-11-24
+  - Lien : https://www.mandreslesroses.fr/vigilance-vols-a-la-fausse-qualite-3
+  - Résumé : , se présentent à votre domicile sous divers prétextes ? Restez vigilant !
+
 ## Nogent-sur-Marne (94052)
 
 - **La Foire aux livres du Rotary > À lire et à partager**
@@ -4667,6 +4684,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Livilliers (95341)
 
+- **Foyer Rural de Livilliers : Fête de Noël**
+  - Date : 2026-11-29
+  - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/foyer-rural-de-livilliers-fete-de-noel/
+  - Résumé : 29/11/26 L’article Foyer Rural de Livilliers : Fête de Noël est apparu en premier sur Livilliers.
+
 - **Vœux du Maire et de l’équipe Municipale**
   - Date : 2026-11-28
   - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/voeux-du-maire-pour-lannee-2027/
@@ -4676,11 +4698,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-27
   - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/la-commune-de-livilliers-est-desormais-sur-illiwap/
   - Résumé : ] L’article La commune de Livilliers est désormais sur Illiwap ! est apparu en premier sur Livilliers.
-
-- **Recensement de la population 2027**
-  - Date : 2026-11-22
-  - Lien : https://livilliers.fr/vie-pratique/votre-commune/actualites/recensement-de-la-population-2027/
-  - Résumé : 22/11/26 Du 21 janvier au 20 février 2027, les habitants de Livilliers seront appelés à participer au recensement de la population organisé par l’Insee. L’article Recensement de la population 2027 est apparu en premier sur Livilliers.
 
 ## Longuesse (95348)
 

@@ -1,15 +1,15 @@
 {
- "execute_le": "2026-11-28T15:09:30Z",
+ "execute_le": "2026-11-29T14:35:56Z",
  "sources": [
   {
    "cle": "agenda_an",
    "titre": "Assemblee nationale — reunions (seance, commissions, enquetes)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip",
-   "tentee_le": "2026-11-28T15:09:30Z",
+   "tentee_le": "2026-11-29T14:35:56Z",
    "http": 200,
    "octets": 8951097,
-   "empreinte": "28f99b4a118bd3d4",
-   "secondes": 0.5,
+   "empreinte": "0fc927b16e92b83b",
+   "secondes": 2.4,
    "ok": true,
    "tentatives": [
     "ok"
@@ -19,11 +19,11 @@
    "cle": "senateurs",
    "titre": "Senat — base Senateurs (dernier etat connu, ODSEN_GENERAL)",
    "url": "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv",
-   "tentee_le": "2026-11-28T15:09:30Z",
+   "tentee_le": "2026-11-29T14:35:59Z",
    "http": 200,
    "octets": 443302,
    "empreinte": "365ec05e8c8a6014",
-   "secondes": 1.4,
+   "secondes": 3.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -33,11 +33,11 @@
    "cle": "organes_an",
    "titre": "Assemblee nationale — acteurs, mandats et organes (historique)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
-   "tentee_le": "2026-11-28T15:09:32Z",
+   "tentee_le": "2026-11-29T14:36:02Z",
    "http": 200,
-   "octets": 13753977,
-   "empreinte": "5f5727661c8dc440",
-   "secondes": 0.3,
+   "octets": 13754391,
+   "empreinte": "e5b02bb0d00a472b",
+   "secondes": 1.1,
    "ok": true,
    "tentatives": [
     "ok"
@@ -47,14 +47,13 @@
    "cle": "questions_gouvernement",
    "titre": "Assemblée nationale — Questions au Gouvernement",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_gouvernement/Questions_gouvernement.json.zip",
-   "tentee_le": "2026-11-28T15:10:28Z",
+   "tentee_le": "2026-11-29T14:36:04Z",
    "http": 200,
-   "octets": 5887962,
-   "empreinte": "13e62af3cb937d12",
-   "secondes": 53.7,
+   "octets": 5943723,
+   "empreinte": "b15b346764d293b0",
+   "secondes": 1.2,
    "ok": true,
    "tentatives": [
-    "invalide (archive zip invalide ou tronquee (716017 octets) : probablement une page d'erreur ou un telechargement interrompu)",
     "ok"
    ]
   },
@@ -62,11 +61,11 @@
    "cle": "scrutins_an",
    "titre": "Assemblee nationale — scrutins publics",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
-   "tentee_le": "2026-11-28T15:11:21Z",
+   "tentee_le": "2026-11-29T14:36:05Z",
    "http": 200,
    "octets": 31417025,
-   "empreinte": "0a78c0540bce5252",
-   "secondes": 0.3,
+   "empreinte": "b4a67cd3c531a5ec",
+   "secondes": 1.4,
    "ok": true,
    "tentatives": [
     "ok"
@@ -76,11 +75,11 @@
    "cle": "dossiers_an",
    "titre": "Assemblee nationale — dossiers legislatifs",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
-   "tentee_le": "2026-11-28T15:11:22Z",
+   "tentee_le": "2026-11-29T14:36:07Z",
    "http": 200,
    "octets": 11456912,
-   "empreinte": "dd4c1f0fd425cd81",
-   "secondes": 0.3,
+   "empreinte": "5e75479a1309b394",
+   "secondes": 1.2,
    "ok": true,
    "tentatives": [
     "ok"
@@ -90,11 +89,11 @@
    "cle": "circos_min",
    "titre": "Communes et cantons par circonscription legislative (ministere de l'Interieur, 2017)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4",
-   "tentee_le": "2026-11-28T15:11:23Z",
+   "tentee_le": "2026-11-29T14:36:08Z",
    "http": 200,
    "octets": 1682216,
    "empreinte": "46ff9b58d8ee4cb6",
-   "secondes": 1.5,
+   "secondes": 2.7,
    "ok": true,
    "tentatives": [
     "ok"
@@ -104,11 +103,11 @@
    "cle": "circos_bv",
    "titre": "Bureaux de vote et leur circonscription legislative (derive des resultats 2022)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b",
-   "tentee_le": "2026-11-28T15:11:24Z",
+   "tentee_le": "2026-11-29T14:36:11Z",
    "http": 200,
    "octets": 5302597,
    "empreinte": "49cf4eeff6b6f9b6",
-   "secondes": 1.6,
+   "secondes": 6.8,
    "ok": true,
    "tentatives": [
     "ok"
