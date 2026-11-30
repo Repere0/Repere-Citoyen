@@ -3,11 +3,11 @@
 Produit par `outils/echantillon_scrutins.py` a partir du fichier telecharge
 par la collecte quotidienne. **Ce document est engendre : ne le modifie pas a la main.**
 
-- Fichiers dans l'archive : **11288**
+- Fichiers dans l'archive : **11290**
 - Fichiers ouverts pour le tirage : **3000** (pas de 3)
 - Fichiers decrits : **3000** — tous ceux qui ont ete ouverts
-- Cles distinctes trouvees : **518**
-- Fichier montre en entier plus bas : `json/dossierParlementaire/DLR5L17N50198.json` (le plus riche de l'echantillon)
+- Cles distinctes trouvees : **503**
+- Fichier montre en entier plus bas : `json/dossierParlementaire/DLR5L17N50588.json` (le plus riche de l'echantillon)
 
 ## Arborescence des cles
 
@@ -65,7 +65,7 @@ une seule fois sont reprises a part, plus bas.
 | `document.auteurs.auteur[].acteur.acteurRef` | texte | 2897 | PA720704 · PA266797 |
 | `document.auteurs.auteur[].acteur.qualite` | texte | 2897 | auteur · rapporteur pour avis |
 | `document.auteurs.auteur[].organe.organeRef` | texte | 792 | PO59048 · PO419865 |
-| `document.organesReferents.organeRef` | texte | 1854 | PO420120 · PO59048 |
+| `document.organesReferents.organeRef` | texte | 1858 | PO420120 · PO59048 |
 | `document.coSignataires` | vide | 1520 |  |
 | `document.depotAmendements` | vide | 123 |  |
 | `document.divisions.division[]` | liste | 19 | de 2 a 10 entrees |
@@ -106,12 +106,12 @@ une seule fois sont reprises a part, plus bas.
 | `document.divisions.division[].depotAmendements` | vide | 39 |  |
 | `document.indexation.themes.@niveau` | texte | 19 | 1 |
 | `document.indexation.themes.theme.libelleTheme` | texte | 19 | LOIS DE FINANCES RECTIFICATIVES · SANTE PUBLIQUE |
-| `document.organesReferents` | vide | 301 |  |
+| `document.organesReferents` | vide | 297 |  |
 | `document.coSignataires.coSignataire[]` | liste | 606 | de 2 a 271 entrees |
-| `document.coSignataires.coSignataire[].acteur.acteurRef` | texte | 20883 | PA305 · PA885 |
-| `document.coSignataires.coSignataire[].dateCosignature` | texte | 20884 | 1999-12-23+01:00 · 2010-05-03+02:00 |
-| `document.coSignataires.coSignataire[].dateRetraitCosignature` | texte/vide | 20884 | 2025-02-17+01:00 · 2025-03-13+01:00 |
-| `document.coSignataires.coSignataire[].edite` | texte | 20884 | false · true |
+| `document.coSignataires.coSignataire[].acteur.acteurRef` | texte | 20902 | PA305 · PA885 |
+| `document.coSignataires.coSignataire[].dateCosignature` | texte | 20903 | 1999-12-23+01:00 · 2010-05-03+02:00 |
+| `document.coSignataires.coSignataire[].dateRetraitCosignature` | texte/vide | 20903 | 2025-02-17+01:00 · 2025-03-13+01:00 |
+| `document.coSignataires.coSignataire[].edite` | texte | 20903 | false · true |
 | `document.depotAmendements.amendementsSeance.amendable` | texte | 2057 | false · true |
 | `document.depotAmendements.amendementsSeance.dateLimiteDepot` | vide | 2057 |  |
 | `document.depotAmendements.amendementsCommission.commission.organeRef` | texte | 1187 | PO59051 · PO59048 |
@@ -180,363 +180,348 @@ une seule fois sont reprises a part, plus bas.
 | `dossierParlementaire.@xmlns` | texte | 394 | http://schemas.assemblee-nationale.fr/referentiel |
 | `dossierParlementaire.@xmlns:xsi` | texte | 394 | http://www.w3.org/2001/XMLSchema-instance |
 | `dossierParlementaire.@xsi:type` | texte | 394 | DossierLegislatif_Type · DossierResolutionAN |
-| `dossierParlementaire.uid` | texte | 394 | DLR5L11N19508 · DLR5L12N22585 |
-| `dossierParlementaire.legislature` | texte | 394 | 11 · 12 |
-| `dossierParlementaire.titreDossier.titre` | texte | 394 | Inscription automatique de la transposition des directives à l'ordre du jour · Déductibilité de la pension alimentaire |
-| `dossierParlementaire.titreDossier.titreChemin` | texte/vide | 394 | 0000740001 · pension_alimentaire_divorce |
-| `dossierParlementaire.titreDossier.senatChemin` | texte/vide | 394 | http://www.senat.fr/dossierleg/ppl00-074.html · http://www.senat.fr/dossierleg/ppl04-331.html |
-| `dossierParlementaire.procedureParlementaire.code` | texte | 394 | 7 · 2 |
-| `dossierParlementaire.procedureParlementaire.libelle` | texte | 394 | Projet ou proposition de loi constitutionnelle · Proposition de loi ordinaire |
-| `dossierParlementaire.initiateur.acteurs.acteur.acteurRef` | texte | 318 | PA2227 · PA228 |
-| `dossierParlementaire.initiateur.acteurs.acteur.mandatRef` | texte | 318 | PM89545 · PM303901 |
-| `dossierParlementaire.initiateur.organes.organe.organeRef.uid` | texte | 100 | PO78718 · PO846868 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[]` | liste | 99 | de 2 a 10 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 381 | Etape_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].uid` | texte | 381 | L11-SN1-19508 · L11-AN1-19508 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].codeActe` | texte | 381 | SN1 · AN1 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 381 | 1ère lecture (1ère assemblée saisie) · 1ère lecture (2ème assemblée saisie) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 380 | 1ère lecture · 2ème lecture |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].organeRef` | texte | 381 | PO78718 · PO44313 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].dateActe` | vide | 381 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 348 | de 2 a 8 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 959 | DepotInitiative_Type · Etape_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 959 | L11-VD115898DI · L11-SN1-COM-19508 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 959 | SN1-DEPOT · SN1-COM |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 959 | 1er dépôt d'une initiative. · Travaux des commissions |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 959 | 1er dépôt d'une initiative. · Travaux des commissions |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 959 | PO78718 · PO44313 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 959 | 2000-11-14T00:00:00.000+01:00 · 2001-06-14T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 436 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 350 | PIONSNR5S170B0074 · PIONANR5L11B3145 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 371 | Etape_Type · Decision_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 371 | L11-VD115899CF · L11-VD115900DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 371 | SN1-COM-FOND · SN1-DEBATS-DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 371 | Travaux de la commission saisie au fond · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 371 | Travaux de la commission saisie au fond · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 371 | PO211495 · PO78718 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 371 | 2001-06-14T00:00:00.000+02:00 · 2020-02-06T00:00:00.000+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 157 | de 2 a 29 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 624 | SaisieComFond_Type · NominRapporteurs_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 624 | L11-VD115899CFS · L11-VD115902 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 624 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 624 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 624 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 624 | PO211495 · PO211494 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 624 | 2000-11-14T00:00:00.000+01:00 · 2001-06-06T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 624 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 129 | PA1824 · PA2081 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 129 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 146 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 152 | RAPPSNR5S170B0360 · RAPPSNR5S190B0162 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 152 | PIONSNR5S194BTC0330 · PIONANR5L13BTC2566 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 54 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.fam_code` | texte | 50 | TSORTF03 · TSORTF01 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.libelle` | texte | 50 | adoptée sans modification · adoptée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.reunionRef` | texte/vide | 54 | RUSNR5L17S2025IDS28725 · RUANR5L17S2025IDS28628 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs` | vide | 49 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.typeTexte` | texte | 49 | BTA |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.refTexteAssocie` | texte | 49 | PIONSNR5S170BTA0103 · PIONSNR5S339BTA0059 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].provenance` | texte | 234 | PO78718 · PO44313 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].depotInitialLectureDefinitiveRef` | texte/vide | 234 | PIONANR5L15B5050 · PIONANR5L17B3059 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 160 | SaisieComFond_Type · DecisionMotionCensure_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 160 | L11-VD134040CFS · L12-VD115904CFS |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 160 | AN1-COM-FOND-SAISIE · AN2-COM-FOND-SAISIE |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 160 | Renvoi en commission au fond · Décision sur une motion de censure |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 160 | Renvoi en commission au fond · Décision sur une motion de censure |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 160 | PO59051 · PO59048 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte | 160 | 2001-06-14T00:00:00.000+02:00 · 2002-07-17T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 160 |  |
-| `dossierParlementaire.fusionDossier` | vide | 392 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 152 | de 2 a 24 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 462 | DiscussionSeancePublique_Type · Decision_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 462 | L12-VD131963S17941 · L12-VD132047DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 462 | SN1-DEBATS-SEANCE · SN1-DEBATS-DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 462 | Discussion en séance publique · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 462 | Discussion en séance publique · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 462 | PO78718 · PO384266 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 462 | 2006-01-24T00:00:00.000+01:00 · 2009-05-06T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 441 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte/vide | 396 | RUSNR5L12S2006IDS12977 · RUSNR5L13S2009IDS14593 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 267 | RUSNR5L12S2006IDS12977PT17941 · RUSNR5L13S2009IDS14593PT21323 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 129 | TSORTF01 · TSORTF05 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 129 | adoptée · modifiée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 80 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.typeTexte` | texte | 76 | BTA |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.refTexteAssocie` | texte | 76 | PIONSNR5S190BTA0054 · PIONSNR5S194BTA0079 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunionRef` | texte | 169 | RUANR5L13S2010IDC410902 · RUANR5L13S2010IDC410903 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].odjRef` | texte | 169 | RUANR5L13S2010IDC410902PT14148 · RUANR5L13S2010IDC410903PT14149 |
-| `dossierParlementaire.indexation.themes.@niveau` | texte | 1 | 1 |
-| `dossierParlementaire.indexation.themes.theme.libelleTheme` | texte | 1 | LOGEMENT ET HABITAT |
-| `dossierParlementaire.initiateur.acteurs.acteur[]` | liste | 53 | de 2 a 95 entrees |
-| `dossierParlementaire.initiateur.acteurs.acteur[].acteurRef` | texte | 638 | PA227076 · PA2774 |
-| `dossierParlementaire.initiateur.acteurs.acteur[].mandatRef` | texte | 638 | PM429906 · PM429910 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 21 | de 3 a 20 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 132 | SaisieComFond_Type · NominRapporteurs_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 132 | L14-VD169665CFS · L14-VD169990 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 132 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 132 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 132 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 132 | PO211495 · PO516754 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 132 | 2013-12-03T00:00:00.000+01:00 · 2014-05-21T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 132 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 16 | PA1447 · PA528 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 16 | rapporteur · rapporteur pour avis |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunion` | vide | 28 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 15 | RAPPSNR5S219B0547 · AVISSNR5S219B0532 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 15 | PIONSNR5S219BTC0548 · PRJLANR5L16BTC2600 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeMotion.fam_code` | texte | 1 | TMP03 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeMotion.libelle` | texte | 1 | Motions de renvoi en commission |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].auteurMotion` | texte | 1 | PA606171 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateRetrait` | vide | 1 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 17 | de 2 a 49 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 85 | PA703490 · PA303997 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 85 | rapporteur |
-| `dossierParlementaire.fusionDossier.cause` | texte | 2 | Dossier absorbé |
-| `dossierParlementaire.fusionDossier.dossierAbsorbantRef` | texte | 2 | DLR5L15N36017 · DLR5L15N40250 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs.voteRef` | texte | 50 | VTANR5L15V3506 · VTANR5L15V4417 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[]` | liste | 52 | 2 entree(s) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].typeTexte` | texte | 104 | BTA · TAP |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].refTexteAssocie` | texte | 104 | PIONANR5L15BTA0584 · PIONANR5L15TAP0584 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateur.acteurs.acteur.acteurRef` | texte | 17 | PA773441 · PA643210 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateur.acteurs.acteur.mandatRef` | texte | 17 | PM773491 · PM873637 |
+| `dossierParlementaire.uid` | texte | 394 | DLR5L11N19506 · DLR5L11N19545 |
+| `dossierParlementaire.legislature` | texte | 394 | 11 · 13 |
+| `dossierParlementaire.titreDossier.titre` | texte | 394 | Conditions d'éligibilité aux mandats électoraux · Journée nationale pour l'abolition de la peine de mort |
+| `dossierParlementaire.titreDossier.titreChemin` | texte/vide | 394 | 0000070001 · 0103740001 |
+| `dossierParlementaire.titreDossier.senatChemin` | texte/vide | 394 | http://www.senat.fr/dossierleg/ppl00-007.html · http://www.senat.fr/dossier-legislatif/ppl00-374.html |
+| `dossierParlementaire.procedureParlementaire.code` | texte | 394 | 2 · 5 |
+| `dossierParlementaire.procedureParlementaire.libelle` | texte | 394 | Proposition de loi ordinaire · Projet ou proposition de loi organique |
+| `dossierParlementaire.initiateur.acteurs.acteur.acteurRef` | texte | 330 | PA2607 · PA592 |
+| `dossierParlementaire.initiateur.acteurs.acteur.mandatRef` | texte | 330 | PM87228 · PM88780 |
+| `dossierParlementaire.initiateur.organes.organe.organeRef.uid` | texte | 108 | PO78718 · PO846796 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[]` | liste | 105 | de 2 a 8 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 400 | Etape_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].uid` | texte | 400 | L11-SN1-19506 · L11-AN1-19506 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].codeActe` | texte | 400 | SN1 · AN1 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 400 | 1ère lecture (1ère assemblée saisie) · 1ère lecture (2ème assemblée saisie) |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 400 | 1ère lecture · 2ème lecture |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].organeRef` | texte | 400 | PO78718 · PO44313 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].dateActe` | vide | 400 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 361 | de 2 a 7 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 997 | DepotInitiative_Type · Etape_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 997 | L11-VD115883DI · L11-SN1-COM-19506 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 997 | SN1-DEPOT · SN1-COM |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 997 | 1er dépôt d'une initiative. · Travaux des commissions |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 997 | 1er dépôt d'une initiative. · Travaux des commissions |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 997 | PO78718 · PO44313 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 997 | 2000-10-04T00:00:00.000+02:00 · 2001-05-17T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 448 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 364 | PIONSNR5S170B0007 · PIONANR5L11B3076 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 384 | Etape_Type · Decision_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 384 | L11-VD115884CF · L11-VD115885DEC |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 384 | SN1-COM-FOND · SN1-DEBATS-DEC |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 384 | Travaux de la commission saisie au fond · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 384 | Travaux de la commission saisie au fond · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 384 | PO211495 · PO78718 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 384 | 2001-05-17T00:00:00.000+02:00 · 2002-02-12T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 167 | de 2 a 29 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 681 | SaisieComFond_Type · NominRapporteurs_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 681 | L11-VD115884CFS · L11-VD115887 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 681 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 681 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 681 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 681 | PO211495 · PO59051 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 681 | 2000-10-04T00:00:00.000+02:00 · 2001-05-09T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 681 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 127 | PA1447 · PA592 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 127 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 155 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 162 | RAPPSNR5S170B0310 · RAPPSNR5S171B0214 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 162 | PIONSNR5S196BTC0397 · PIONSNR5S199BTC0276 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 56 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.fam_code` | texte | 55 | TSORTF02 · TSORTF03 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.libelle` | texte | 54 | adoptée avec modifications · adoptée sans modification |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.reunionRef` | texte/vide | 56 | RUANR5L16S2023IDS27179 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs` | vide | 55 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.typeTexte` | texte | 55 | BTA |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.refTexteAssocie` | texte | 55 | PIONSNR5S170BTA0092 · PIONSNR5S171BTA0061 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].provenance` | texte | 243 | PO78718 · PO44313 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].depotInitialLectureDefinitiveRef` | vide | 243 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 161 | SaisieComFond_Type · DecisionMotionCensure_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 161 | L11-VD134038CFS · L12-VD115889CFS |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 161 | AN1-COM-FOND-SAISIE · AN2-COM-FOND-SAISIE |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 161 | Renvoi en commission au fond · Décision sur une motion de censure |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 161 | Renvoi en commission au fond · Décision sur une motion de censure |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 161 | PO59051 · PO420120 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte | 161 | 2001-05-17T00:00:00.000+02:00 · 2002-07-17T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 161 |  |
+| `dossierParlementaire.fusionDossier` | vide | 394 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 28 | de 2 a 47 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 108 | PA99999999 · PA526 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 108 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunionRef` | texte | 197 | RUANR5L11S2002IDC230117 · RUANR5L14S2016IDC424629 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].odjRef` | texte | 197 | RUANR5L11S2002IDC230117PT9199 · RUANR5L14S2016IDC424629PT23099 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 165 | de 2 a 16 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 448 | DiscussionSeancePublique_Type · Decision_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 448 | L13-VD141425S20682 · L13-VD141445DEC |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 448 | SN1-DEBATS-SEANCE · SN1-DEBATS-DEC |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 448 | Discussion en séance publique · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 448 | Discussion en séance publique · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 448 | PO78718 · PO211492 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 448 | 2008-11-04T00:00:00.000+01:00 · 2010-04-29T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 426 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte | 380 | RUSNR5L13S2009IDS14249 · RUSNR5L13S2010IDS15174 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 245 | RUSNR5L13S2009IDS14249PT20682 · RUSNR5L13S2010IDS15174PT22623 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 135 | TSORTF01 · TSORTF05 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 135 | adoptée · modifiée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 81 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.typeTexte` | texte | 80 | BTA |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.refTexteAssocie` | texte | 80 | PIONSNR5S194BTA0010 · PIONSNR5S196BTA0093 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 19 | de 3 a 18 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 105 | SaisieComFond_Type · NominRapporteurs_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 105 | L13-VD151750CFS · L13-VD151752 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 105 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 105 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 105 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 105 | PO211492 · PO211495 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 105 | 2010-12-14T00:00:00.000+01:00 · 2011-04-26T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 105 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 17 | PA2538 · PA415467 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 17 | rapporteur · rapporteur pour avis |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunion` | vide | 19 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 14 | RAPPSNR5S197B0454 · AVISSNR5S197B0423 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 14 | PIONSNR5S197BTC0455 · PIONSNR5S299BTC0244 |
+| `dossierParlementaire.indexation.themes.@niveau` | texte | 2 | 1 |
+| `dossierParlementaire.indexation.themes.theme.libelleTheme` | texte | 2 | LOIS DE FINANCES RECTIFICATIVES · IMPOTS ET TAXES |
+| `dossierParlementaire.initiateur.acteurs.acteur[]` | liste | 44 | de 2 a 110 entrees |
+| `dossierParlementaire.initiateur.acteurs.acteur[].acteurRef` | texte | 535 | PA415446 · PA736158 |
+| `dossierParlementaire.initiateur.acteurs.acteur[].mandatRef` | texte | 535 | PM703678 · PM736414 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs.voteRef` | texte | 54 | VTANR5L15V3432 · VTANR5L15V3946 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[]` | liste | 55 | 2 entree(s) |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].typeTexte` | texte | 110 | BTA · TAP |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].refTexteAssocie` | texte | 110 | PIONANR5L15BTA0570 · PIONANR5L15TAP0570 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateur.acteurs.acteur.acteurRef` | texte | 15 | PA773441 · PA722190 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateur.acteurs.acteur.mandatRef` | texte | 15 | PM773491 · PM833697 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 15 | de 2 a 4 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 37 | PA721750 · PA429874 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 37 | PA720170 · PA720480 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 37 | rapporteur |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunion` | vide | 15 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 29 | RAPPSNR5S379B0420 · RAPPANR5L15B4977 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 29 | PIONSNR5S379BTC0421 · PIONSNR5S479BTC0280 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 26 | TCCMP02 · TCCMP01 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 26 | Désaccord · Accord |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | vide | 17 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 17 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 33 | Promulgation_Type · DepotRapport_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 33 | L15-VD207148PL · L17-VD230434 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 33 | PROM-PUB · AN-APPLI-RAPPORT |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 33 | Promulgation d'une loi · Rapport sur l'application des lois |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 33 | Promulgation d'une loi · Rapport sur l'application des lois |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 33 | PO717136 · PO419604 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte | 33 | 2022-03-02T00:00:00.000+01:00 · 2026-02-11T00:00:00.000+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 33 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteLoiRef` | texte | 21 | PIONANR5L15BTA0816 · PIONANR5L17BTA0027 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.typeJO` | texte | 32 | JO_LOI_DECRET |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.dateJO` | texte | 32 | 2022-03-03+01:00 · 2025-01-30+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.pageJO` | vide | 32 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.numJO` | texte | 32 | 52 · 25 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.urlLegifrance` | texte | 32 | http://www.legifrance.gouv.fr/WAspad/UnTexteDeJorf?numjo=MENX2105502L · http://www.legifrance.gouv.fr/WAspad/UnTexteDeJorf?numjo=TSSS2303466L |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.referenceNOR` | texte | 32 | MENX2105502L · TSSS2303466L |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.urlEcheancierLoi` | texte/vide | 32 | https://www.legifrance.gouv.fr/dossierlegislatif/JORFDOLE000043272782/?detailType=ECHEA... |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeLoi` | texte | 32 | 2022-296 · 2025-74 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.titreLoi` | texte | 32 | visant à démocratiser le sport en France · relative à l’instauration d’un nombre minimum de soignants par patient hospitalisé |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 1 | RINFANR5L17B2465 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 32 | RAPPANR5L15B4385 · RAPPSNR5S359B0776 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 30 | PIONANR5L15BTC4385 · PIONSNR5S359BTC0777 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 24 | TCCMP01 · TCD01 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 24 | Accord · Conforme |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | vide | 14 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 14 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 39 | Promulgation_Type · DepotRapport_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 39 | L15-VD202731PL · L17-VD224000 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 39 | PROM-PUB · AN-APPLI-RAPPORT |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 39 | Promulgation d'une loi · Rapport sur l'application des lois |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 39 | Promulgation d'une loi · Rapport sur l'application des lois |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 39 | PO717136 · PO420120 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte | 39 | 2021-08-02T00:00:00.000+02:00 · 2025-02-19T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 39 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteLoiRef` | texte | 27 | PIONSNR5S359BTA0142 · PIONANR5L17BTA0093 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.typeJO` | texte | 37 | JO_LOI_DECRET |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.dateJO` | texte | 37 | 2021-08-03+02:00 · 2025-05-22+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.pageJO` | vide | 37 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.numJO` | texte | 37 | 178 · 119 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.urlLegifrance` | texte | 37 | http://www.legifrance.gouv.fr/WAspad/UnTexteDeJorf?numjo=SSAX2103845L · http://www.legifrance.gouv.fr/WAspad/UnTexteDeJorf?numjo=INTX2204085L |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.infoJO.referenceNOR` | texte | 37 | SSAX2103845L · INTX2204085L |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.urlEcheancierLoi` | texte/vide | 37 | https://www.legifrance.gouv.fr/dossierlegislatif/JORFDOLE000043153878/?detailType=ECHEA... |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeLoi` | texte | 37 | 2021-1018 · 2025-444 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.titreLoi` | texte | 37 | LOI n° 2021-1018 du 2 août 2021 pour renforcer la prévention en santé au travail · visant à harmoniser le mode de scrutin aux élections municipales afin de garantir la vi... |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 1 | RINFANR5L17B0997 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAdopte` | vide | 1 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie[]` | liste | 1 | 2 entree(s) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie[].typeTexte` | texte | 2 | BTA · TAP |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie[].refTexteAssocie` | texte | 2 | PIONANR5L17BTA0007 · PIONANR5L17TAP0007 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odjRef` | texte | 4 | RUSNR5L17S2025IDS28725PT48311 · RUANR5L17S2025IDS28628PT48214 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 1 | VTSNR5L17V2215 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].casSaisine.fam_code` | texte | 14 | TSCCONT05 · TSCCONT07 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].casSaisine.libelle` | texte | 14 | Soixante députés au moins · De droit (article 61 alinéa 1 de la Constitution) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateurs` | vide | 12 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].motif` | texte | 14 | En application de l'article 61§2 de la Constitution |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].urlConclusion` | texte | 9 | http://www.conseil-constitutionnel.fr/decision/2025/2025878DC.htm · http://www.conseil-constitutionnel.fr/decision/2025/2025876DC.htm |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].numDecision` | texte | 9 | 878 · 876 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].anneeDecision` | texte | 9 | 2025 · 2026 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].contributionInternaute.dateOuverture` | texte | 6 | 2024-02-10+01:00 · 2024-04-04+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].contributionInternaute.dateFermeture` | texte | 6 | 2024-04-10+02:00 · 2024-05-14+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 12 | de 2 a 53 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 115 | PA719664 · PA720222 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 115 | rapporteur · rapporteur pour avis |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte | 68 | RUANR5L16S2024IDC451806 · RUANR5L16S2024IDC452723 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 68 | RUANR5L16S2024IDC451806PT34007 · RUANR5L16S2024IDC452723PT34059 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 295 | Etape_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.uid` | texte | 295 | L17-SN1-50135 · L17-SN1-50158 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.codeActe` | texte | 295 | SN1 · ANLUNI |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 295 | 1ère lecture (1ère assemblée saisie) · Lecture unique |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 225 | 1ère lecture · Débat |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.organeRef` | texte | 295 | PO78718 · PO838901 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.dateActe` | vide | 295 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 256 | de 2 a 4 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 537 | DepotInitiative_Type · Etape_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 537 | L17-VD220153DI · L17-SN1-COM-50135 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 537 | SN1-DEPOT · SN1-COM |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 537 | 1er dépôt d'une initiative. · Travaux des commissions |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 537 | 1er dépôt d'une initiative. · Travaux des commissions |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 537 | PO78718 · PO838901 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 537 | 2024-06-13T00:00:00.000+02:00 · 2024-06-27T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 266 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 269 | PIONSNR5S419B0691 · PIONSNR5S419B0711 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 258 | Etape_Type · DecisionMotionCensure_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 258 | L17-VD220154CF · L17-VD220217CF |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 258 | SN1-COM-FOND · ANLUNI-COM-FOND |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 258 | Travaux de la commission saisie au fond · Renvoi préalable à la CAE |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 258 | Travaux de la commission saisie au fond · Renvoi préalable à la CAE |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 258 | PO211495 · PO211493 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 258 | 2024-10-08T00:00:00.000+02:00 · 2025-02-20T00:00:00.000+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 22 | de 2 a 7 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 108 | SaisieComFond_Type · NominRapporteurs_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 108 | L17-VD220154CFS · L17-VD225604 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 108 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 108 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 108 | Renvoi en commission au fond · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 108 | PO211495 · PO419604 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 108 | 2024-06-13T00:00:00.000+02:00 · 2025-05-07T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 108 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 20 | PA775170 · PA719558 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 20 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 21 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 21 | RAPPSNR5S459B0597 · RAPPANR5L17B0308 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 21 | PIONSNR5S459BTC0598 · PNREANR5L17BTC0308 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 226 | SaisieComFond_Type · RenvoiPrealable_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 226 | L17-VD220217CFS · L17-VD220227CFS |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 226 | SN1-COM-FOND-SAISIE · ANLUNI-COM-CAE-SAISIE |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 226 | Renvoi en commission au fond · Renvoi préalable |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 226 | Renvoi en commission au fond · Renvoi préalable |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 226 | PO211493 · PO211495 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte | 226 | 2024-06-27T00:00:00.000+02:00 · 2024-07-10T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 226 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 39 | DepotInitiative_Type · Etape_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 39 | L17-VD220273DI · L17-AN20-MISINF-50203 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 39 | ANLUNI-DEPOT · AN20-MISINF |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 39 | 1er dépôt d'une initiative. · Mission d'information |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 39 | 1er dépôt d'une initiative. · Mission d'information |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 39 | PO838901 · PO846868 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 39 | 2024-07-22T00:00:00.000+02:00 · 2024-07-30T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 33 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.texteAssocie` | texte | 33 | PNREANR5L17B0006 · PNREANR5L17B0163 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].etudePLFRef` | texte | 57 | ETDR5L17PLF2025N6299 · ETDR5L17PLF2025N6301 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.etudePLFRef` | texte | 3 | ETDR5L17PLF2025N6312 · ETDR5L17PLF2025N6324 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 1 | VTANR5L17V693 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 1 | TSORTMOT02 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle` | texte | 1 | Motion rejetée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 1 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 1 | MIONANR5L17B0873-N5 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait` | vide | 1 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.fam_code` | texte | 1 | Art.49.3 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.libelle` | texte | 1 | Déclaration engageant la responsabilité du Gouvernement devant l'Assemblée nationale su... |
-| `dossierParlementaire.PLF.EtudePLF[]` | liste | 1 | 60 entree(s) |
-| `dossierParlementaire.PLF.EtudePLF[].uid` | texte | 50 | ETDR5L17PLF2025N6299 · ETDR5L17PLF2025N6301 |
-| `dossierParlementaire.PLF.EtudePLF[].organeRef` | texte | 50 | PO420120 · PO419604 |
-| `dossierParlementaire.PLF.EtudePLF[].texteAssocie` | texte | 50 | AVISANR5L17B0524-tI · AVISANR5L17B0524-tII |
-| `dossierParlementaire.PLF.EtudePLF[].rapporteur.acteurRef` | texte | 49 | PA842279 · PA719756 |
-| `dossierParlementaire.PLF.EtudePLF[].rapporteur.typeRapporteur` | texte | 49 | rapporteur pour avis |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.typeMission` | texte | 50 | mission principale |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.codeMission` | texte | 49 | SA · SE |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.libelleLong` | texte | 50 | Santé · Solidarité, insertion et égalité des chances |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.libelleCourt` | texte | 50 | Santé · Solidarité, insertion et égalité des chances |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.typeBudget` | texte | 50 | Budget général |
-| `dossierParlementaire.PLF.EtudePLF[].ordreDIQS` | texte | 50 | 42 · 45 |
-| `dossierParlementaire.PLF.EtudePLF[].ordreCommission` | texte | 50 | 1 · 2 |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.missions.mission.typeMission` | texte | 36 | mission secondaire · partie de mission |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.missions.mission.codeMission` | texte | 36 | YD · CB |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.missions.mission.libelleLong` | texte | 36 | Pensions · Création, transmission des savoirs et démocratisation de la culture |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.missions.mission.libelleCourt` | texte | 36 | Pensions · Création, transmission des savoirs et démocratisation de la culture |
-| `dossierParlementaire.PLF.EtudePLF[].missionMinefi.missions.mission.typeBudget` | texte | 36 | Compte spécial · Budget général |
-| `dossierParlementaire.PLF.EtudePLF[].rapporteur[]` | liste | 1 | 2 entree(s) |
-| `dossierParlementaire.PLF.EtudePLF[].rapporteur[].acteurRef` | texte | 2 | PA608826 · PA719272 |
-| `dossierParlementaire.PLF.EtudePLF[].rapporteur[].typeRapporteur` | texte | 2 | rapporteur pour avis |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].casSaisine.fam_code` | texte | 20 | TSCCONT05 · TSCCONT02 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].casSaisine.libelle` | texte | 20 | Soixante députés au moins · Premier Ministre |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateurs` | vide | 19 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].motif` | texte | 20 | En application de l'article 61§2 de la Constitution |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateurs.acteurRef` | texte | 1 | PA410 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].urlConclusion` | texte | 10 | http://www.conseil-constitutionnel.fr/decision/2025/2025883DC.htm · http://www.conseil-constitutionnel.fr/decision/2026/2026900DC.htm |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].numDecision` | texte | 10 | 883 · 900 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].anneeDecision` | texte | 10 | 2025 · 2026 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odjRef` | texte | 1 | RUANR5L16S2023IDS27179PT45827 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 2 | de 2 a 5 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 7 | PA608826 · PA793398 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 7 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte | 53 | RUANR5L17S2025IDC453833 · RUANR5L17S2025IDC455472 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 53 | RUANR5L17S2025IDC453833PT34672 · RUANR5L17S2025IDC455472PT35421 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.casSaisine.fam_code` | texte | 1 | TSCCONT05 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.casSaisine.libelle` | texte | 1 | Soixante députés au moins |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.initiateurs` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.motif` | texte | 1 | En application de l'article 61§2 de la Constitution |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 289 | Etape_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.uid` | texte | 289 | L16-SN1-49686 · L17-AN21-50157 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.codeActe` | texte | 289 | SN1 · AN21 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 289 | 1ère lecture (1ère assemblée saisie) · Débat |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 218 | 1ère lecture · Débat |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.organeRef` | texte | 289 | PO78718 · PO838901 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.dateActe` | vide | 289 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 244 | de 2 a 5 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 515 | DepotInitiative_Type · Etape_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 515 | L16-VD218838DI · L16-SN1-COM-49686 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 515 | SN1-DEPOT · SN1-COM |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 515 | 1er dépôt d'une initiative. · Travaux des commissions |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 515 | 1er dépôt d'une initiative. · Travaux des commissions |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 515 | PO78718 · PO838901 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 515 | 2024-03-27T00:00:00.000+01:00 · 2024-06-19T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 254 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 255 | PIONSNR5S419B0475 · PIONSNR5S419B0699 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 239 | Etape_Type · Decision_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 239 | L16-VD218839CF · L17-VD220221CF |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 239 | SN1-COM-FOND · AN1-COM-FOND |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 239 | Travaux de la commission saisie au fond · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 239 | Travaux de la commission saisie au fond · Décision |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 239 | PO211495 · PO211493 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 239 | 2025-01-18T00:00:00.000+01:00 · 2025-01-01T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 20 | de 3 a 7 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 97 | SaisieComFond_Type · NominRapporteurs_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 97 | L16-VD218839CFS · L17-VD222069 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 97 | SN1-COM-FOND-SAISIE · SN1-COM-FOND-NOMIN |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 97 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 97 | Renvoi en commission au fond · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 97 | PO211495 · PO419610 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 97 | 2024-03-27T00:00:00.000+01:00 · 2024-11-06T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 97 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 19 | PA828016 · PA719436 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 19 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 19 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 18 | RAPPSNR5S459B0115 · RAPPANR5L17B0477 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 18 | PIONSNR5S459BTC0116 · PIONANR5L17BTC0475 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 3 | SaisieComFond_Type · SaisieComAvis_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 3 | L17-VD227121CFS · L17-VD227414CAS |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 3 | AN2-COM-FOND-SAISIE · AN2-COM-AVIS-SAISIE |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 3 | Renvoi en commission au fond · Saisine pour avis d'une commission |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 3 | Renvoi en commission au fond · Saisine pour avis d'une commission |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 3 | PO419610 · PO419865 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte | 3 | 2025-07-09T00:00:00.000+02:00 · 2025-07-17T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 3 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 45 | DepotRapport_Type · Etape_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 45 | L17-VD220215 · L17-AN20-MISINF-50200 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 45 | AN21-APAN · AN20-MISINF |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 45 | Allocution du Président de l'Assemblée nationale · Mission d'information |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 45 | Allocution du Président de l'Assemblée nationale · Mission d'information |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 45 | PO838901 · PO846796 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte/vide | 45 | 2024-07-18T00:00:00.000+02:00 · 2024-08-30T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 39 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.texteAssocie` | texte | 39 | ALCNANR5L17B0002 · PNREANR5L17B0175 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.texteAdopte` | vide | 13 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 211 | SaisieComFond_Type · RenvoiPrealable_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 211 | L17-VD220221CFS · L17-VD220231CFS |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 211 | SN1-COM-FOND-SAISIE · AN1-COM-FOND-SAISIE |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 211 | Renvoi en commission au fond · Renvoi préalable |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 211 | Renvoi en commission au fond · Renvoi préalable |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 211 | PO211493 · PO211495 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte | 211 | 2024-06-19T00:00:00.000+02:00 · 2024-07-10T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 211 |  |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type` | texte | 1 | CreationOrganeTemporaire_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 1 | L17-VD220618 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid` | texte | 1 | L17-VD220615 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe` | texte | 1 | AN20-MISINF-CREA |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 1 | Création d'une mission d'information |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 1 | Création d'une mission d'information |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 1 | PO846868 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.organeRef` | texte | 1 | PO846796 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe` | texte | 1 | 2024-07-25T00:00:00.000+02:00 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 1 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.initiateurs.organeRef` | texte | 1 | PO846868 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunionRef` | texte | 44 | RUANR5L17S2025IDC453409 · RUANR5L17S2024IDC453350 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].odjRef` | texte | 44 | RUANR5L17S2025IDC453409PT34335 · RUANR5L17S2024IDC453350PT34336 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 13 | de 2 a 3 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 31 | DiscussionSeancePublique_Type · Decision_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 31 | L17-VD221097S48100 · L17-VD221206DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 31 | ANLUNI-DEBATS-SEANCE · ANLUNI-DEBATS-DEC |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 31 | Discussion en séance publique · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 31 | Discussion en séance publique · Décision |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 31 | PO838901 · PO415287 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 31 | 2024-10-09T00:00:00.000+02:00 · 2024-10-31T00:00:00.000+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 23 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte/vide | 23 | RUANR5L17S2025IDS28579 · RUANR5L17S2025IDS28617 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 17 | RUANR5L17S2025IDS28579PT48100 · RUANR5L17S2025IDS28617PT48135 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 6 | TSORTF01 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 6 | adoptée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs.voteRef` | texte | 3 | VTANR5L17V2 · VTANR5L17V1192 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.typeTexte` | texte | 4 | BTA |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.refTexteAssocie` | texte | 4 | RIONANR5L17BTA0001 · RIONANR5L17BTA0081 |
-| `dossierParlementaire.initiateur` | vide | 18 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.texteAdopte` | vide | 14 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.initiateurs.organeRef` | texte | 1 | PO846796 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 22 | de 2 a 7 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 56 | Etape_Type · DiscussionSeancePublique_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 56 | L17-VD220754RP · L17-VD222487CF |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 56 | ANLUNI-COM-CAE · ANLUNI-COM-FOND |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 56 | Renvoi préalable à la CAE · Travaux de la commission saisie au fond |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 56 | Renvoi préalable à la CAE · Travaux de la commission saisie au fond |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 56 | PO415287 · PO59047 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte/vide | 56 | 2024-10-31T00:00:00.000+01:00 · 2026-12-01T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 14 | de 2 a 6 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 61 | RenvoiPrealable_Type · NominRapporteurs_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 61 | L17-VD220754RPS · L17-VD221926 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 61 | ANLUNI-COM-CAE-SAISIE · ANLUNI-COM-CAE-NOMIN |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 61 | Renvoi préalable · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 61 | Renvoi préalable · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 61 | PO415287 · PO59047 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte | 61 | 2024-09-09T00:00:00.000+02:00 · 2024-10-30T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 61 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 12 | PA721896 · PA794810 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 12 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunion` | vide | 13 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte/vide | 22 | RUANR5L17S2025IDC453645 · RUANR5L17S2025IDC453648 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 21 | RUANR5L17S2025IDC453645PT34499 · RUANR5L17S2025IDC453648PT34477 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 12 | RAPPANR5L17B0635 · RAPPANR5L17B0555 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte/vide | 12 | PNREANR5L17BTC0635 · PNREANR5L17BTC0555 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 9 | SaisieComFond_Type · DecisionMotionCensure_Type |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 9 | L17-VD222487CFS · L17-VD222159CFS |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 9 | ANLUNI-COM-FOND-SAISIE · AN21-MOTION-VOTE |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 9 | Renvoi en commission au fond · Décision sur une motion de censure |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 9 | Renvoi en commission au fond · Décision sur une motion de censure |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 9 | PO59047 · PO419610 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte | 9 | 2024-11-27T00:00:00.000+01:00 · 2024-11-13T00:00:00.000+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 9 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 8 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.fam_code` | texte | 6 | TSORTF19 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.libelle` | texte | 6 | considérée comme définitive en application de l'article 151-7 du Règlement |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.reunionRef` | texte/vide | 8 | RUANR5L17S2025IDS28966 · RUANR5L17S2025IDS29266 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs` | vide | 6 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.typeTexte` | texte | 6 | BTA |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.refTexteAssocie` | texte | 6 | RIONANR5L17BTA0023 · RIONANR5L17BTA0021 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunionRef` | texte | 40 | RUANR5L17S2025IDC453470 · RUANR5L17S2025IDC453551 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].odjRef` | texte | 40 | RUANR5L17S2025IDC453470PT34381 · RUANR5L17S2025IDC453551PT34388 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 33 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte/vide | 32 | RUANR5L17S2025IDS28617 · RUANR5L17S2025IDS28618 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 26 | RUANR5L17S2025IDS28617PT48136 · RUANR5L17S2025IDS28618PT48144 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 6 | TSORTF07 · TSORTF01 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 6 | rejetée · adoptée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs.voteRef` | texte | 3 | VTANR5L17V217 · VTANR5L17V4243 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.typeTexte` | texte | 2 | BTA |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie.refTexteAssocie` | texte | 2 | PIONANR5L17BTA0005 · RIONANR5L17BTA0085 |
+| `dossierParlementaire.initiateur` | vide | 15 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 1 | VTANR5L17V519 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 1 | TSORTMOT01 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.libelle` | texte | 1 | Motion adoptée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateRetrait` | vide | 2 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.fam_code` | texte | 4 | Art.49.3 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.libelle` | texte | 4 | Déclaration engageant la responsabilité du Gouvernement devant l'Assemblée nationale su... |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 3 | VTANR5L17V694 · VTANR5L17V739 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 3 | TSORTMOT02 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle` | texte | 3 | Motion rejetée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 3 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 3 | MIONANR5L17B0622-N6 · MIONANR5L17B0622-N7 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait` | vide | 3 |  |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[]` | liste | 5 | de 2 a 3 entrees |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 12 | CreationOrganeTemporaire_Type · NominRapporteurs_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 12 | L17-VD220995 · L17-VD233837 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 12 | AN20-MISINF-CREA · AN20-MISINF-NOMIN |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 12 | Création d'une mission d'information · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 12 | Création d'une mission d'information · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 12 | PO847238 · PO848279 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte | 12 | 2024-09-19T00:00:00.000+02:00 · 2026-09-29T00:00:00.000+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].uid` | texte | 12 | L17-VD221323 · L17-VD221735 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].codeActe` | texte | 12 | AN20-COMENQ-CREA · AN20-COMENQ-NOMIN |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 12 | Création d'une commission d'enquête · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 12 | Création d'une commission d'enquête · Nomination de rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].organeRef` | texte | 12 | PO848581 · PO852507 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateActe` | texte | 12 | 2024-10-12T00:00:00.000+02:00 · 2024-10-22T00:00:00.000+02:00 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 12 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].initiateurs.organeRef` | texte | 3 | PO847238 · PO848279 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 3 | de 2 a 3 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 7 | PA642847 · PA1567 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 7 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 4 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 3 | RINFANR5L17B3199 · RAPPANR5L17B1200 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | vide | 3 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[]` | liste | 7 | de 3 a 7 entrees |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].@xsi:type` | texte | 32 | RenvoiPrealable_Type · NominRapporteurs_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].uid` | texte | 32 | L17-VD221016RPS · L17-VD221629 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].codeActe` | texte | 32 | ANLUNI-COM-CAE-SAISIE · ANLUNI-COM-CAE-NOMIN |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.nomCanonique` | texte | 32 | Renvoi préalable · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].libelleActe.libelleCourt` | texte | 32 | Renvoi préalable · Nomination de rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].organeRef` | texte | 32 | PO415287 · PO419610 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateActe` | texte | 32 | 2024-09-24T00:00:00.000+02:00 · 2024-10-16T00:00:00.000+02:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs` | vide | 32 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 5 | PA607553 · PA793816 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 5 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunion` | vide | 7 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].reunionRef` | texte | 11 | RUANR5L17S2025IDC453525 · RUANR5L17S2025IDC453603 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].odjRef` | texte | 11 | RUANR5L17S2025IDC453525PT34386 · RUANR5L17S2025IDC453525PT34517 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 7 | RAPPANR5L17B0533 · RAPPANR5L17B0627 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAdopte` | texte | 7 | PNREANR5L17BTC0533 · PNREANR5L17BTC0627 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 2 | PA719558 · PA795746 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 2 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].reunion` | vide | 5 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 2 | RAPPANR5L17B1248 · RAPPANR5L17B1479 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].texteAdopte` | vide | 2 |  |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 3 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[]` | liste | 2 | 2 entree(s) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].typeTexte` | texte | 4 | BTA · TAP |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].refTexteAssocie` | texte | 4 | RIONANR5L17BTA0039 · RIONANR5L17TAP0039 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 10 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 2 | VTANR5L17V1 · VTANR5L17V526 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 2 | TSORTMOT02 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.libelle` | texte | 2 | Motion rejetée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 2 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].dateRetrait` | vide | 2 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.reunionRef` | texte/vide | 8 | RUANR5L17S2025IDS28596 · RUANR5L17S2025IDS29066 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odjRef` | texte | 6 | RUANR5L17S2025IDS28596PT48139 · RUANR5L17S2025IDS29066PT48959 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef` | texte | 1 | PA774960 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur` | texte | 1 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 2 | 2 entree(s) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 4 | PA720552 · PA335054 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 4 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.fam_code` | texte | 2 | TSORTF19 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.statutConclusion.libelle` | texte | 2 | considérée comme définitive en application de l'article 151-7 du Règlement |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs` | vide | 2 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.typeTexte` | texte | 2 | BTA |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie.refTexteAssocie` | texte | 2 | RIONANR5L17BTA0019 · RIONANR5L17BTA0200 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 1 | 2 entree(s) |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 2 | PA794854 · PA795730 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 2 | rapporteur |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 2 | VTANR5L17V739 · VTANR5L17V791 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 2 | TSORTMOT02 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle` | texte | 2 | Motion rejetée |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 2 |  |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 2 | MIONANR5L17B0622-N7 · MIONANR5L17B0622-N8 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait` | vide | 2 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[]` | liste | 4 | 2 entree(s) |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].typeTexte` | texte | 8 | BTA · TAP |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].textesAssocies.texteAssocie[].refTexteAssocie` | texte | 8 | RIONANR5L17BTA0040 · RIONANR5L17TAP0040 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 1 | VTANR5L17V519 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 1 | TSORTMOT01 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.libelle` | texte | 1 | Motion adoptée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].texteAssocie` | texte | 2 | MIONANR5L17B0638-N2 · MIONANR5L17B0638-N3 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateRetrait` | vide | 2 |  |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].typeDeclaration.fam_code` | texte | 2 | Art.49.3 |
 | `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].typeDeclaration.libelle` | texte | 2 | Déclaration engageant la responsabilité du Gouvernement devant l'Assemblée nationale su... |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateurs.acteurRef` | texte | 2 | PA1828 · PA643210 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type` | texte | 1 | SaisieComFond_Type |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid` | texte | 1 | L17-VD228505CFS |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe` | texte | 1 | ANLUNI-COM-FOND-SAISIE |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique` | texte | 1 | Renvoi en commission au fond |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt` | texte | 1 | Renvoi en commission au fond |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef` | texte | 1 | PO419865 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe` | texte | 1 | 2025-10-29T00:00:00.000+01:00 |
-| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].initiateurs.organeRef` | texte | 3 | PO854014 · PO862599 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 3 | de 2 a 3 entrees |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 7 | PA721234 · PA842279 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 7 | rapporteur |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].contributionInternaute.dateOuverture` | texte | 2 | 2025-01-09+01:00 · 2025-03-07+01:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].contributionInternaute.dateFermeture` | texte | 2 | 2025-01-20+01:00 · 2025-05-22+02:00 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef` | texte | 1 | VTANR5L17V693 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code` | texte | 1 | TSORTMOT02 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle` | texte | 1 | Motion rejetée |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie` | texte | 1 | MIONANR5L17B0873-N5 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odjRef` | texte | 2 | RUANR5L17S2025IDS28966PT49001 · RUANR5L17S2025IDS29266PT49307 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code` | texte | 1 | TMRC01 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle` | texte | 1 | rejet du texte par la commission préalable |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs` | vide | 1 |  |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]` | liste | 1 | 2 entree(s) |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].acteurRef` | texte | 2 | PA720162 · PA342415 |
+| `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[].typeRapporteur` | texte | 2 | rapporteur |
 
 ## Cles vues UNE SEULE FOIS
 
@@ -549,26 +534,14 @@ comme facultatives.
 - `document.coSignataires.coSignataire[].organe.etApparentes`
 - `document.divisions.division.classification.sousType.libelleEdition`
 - `document.divisions.division.classification.sousType`
-- `dossierParlementaire.indexation.themes.@niveau`
-- `dossierParlementaire.indexation.themes.theme.libelleTheme`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeMotion.fam_code`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeMotion.libelle`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].auteurMotion`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].dateRetrait`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAdopte`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.textesAssocies.texteAssocie[]`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.fam_code`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].typeDeclaration.libelle`
-- `dossierParlementaire.PLF.EtudePLF[]`
-- `dossierParlementaire.PLF.EtudePLF[].rapporteur[]`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].initiateurs.acteurRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odjRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.casSaisine.fam_code`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.casSaisine.libelle`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.initiateurs`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.motif`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.@xsi:type`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.uid`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.codeActe`
@@ -578,17 +551,24 @@ comme facultatives.
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.dateActe`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs`
 - `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.initiateurs.organeRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.acteurRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur.typeRapporteur`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.@xsi:type`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.uid`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.codeActe`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.nomCanonique`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.libelleActe.libelleCourt`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.organeRef`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateActe`
-- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.fam_code`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.libelle`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odSeancejRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.voteRefs.voteRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.fam_code`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.decision.libelle`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.odSeancejRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.voteRefs.voteRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.fam_code`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.decision.libelle`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif.odSeancejRef`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.texteAssocie`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif.dateRetrait`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.fam_code`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].statutConclusion.libelle`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].voteRefs`
+- `dossierParlementaire.actesLegislatifs.acteLegislatif.actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].actesLegislatifs.acteLegislatif[].rapporteurs.rapporteur[]`
 
 ## Un fichier entier, listes tronquees a trois entrees
 
@@ -598,16 +578,16 @@ comme facultatives.
     "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
     "@xsi:type": "DossierLegislatif_Type",
-    "uid": "DLR5L17N50198",
+    "uid": "DLR5L17N50588",
     "legislature": "17",
     "titreDossier": {
-      "titre": "Projet de loi de finances pour 2025",
-      "titreChemin": "PLF2025",
-      "senatChemin": "http://www.senat.fr/dossier-legislatif/pjlf2025.html"
+      "titre": "Projet de loi de financement de la sécurité sociale pour 2025",
+      "titreChemin": "plfss_pour_2025",
+      "senatChemin": "https://www.senat.fr/dossier-legislatif/plfss2025.html"
     },
     "procedureParlementaire": {
-      "code": "3",
-      "libelle": "Projet de loi de finances de l'année"
+      "code": "4",
+      "libelle": "Projet de loi de financement de la sécurité sociale"
     },
     "initiateur": {
       "acteurs": {
@@ -617,13 +597,14 @@ comme facultatives.
             "mandatRef": "PM847741"
           },
           {
-            "acteurRef": "PA795144",
-            "mandatRef": "PM847769"
+            "acteurRef": "PA719914",
+            "mandatRef": "PM847681"
           },
           {
-            "acteurRef": "PA720878",
-            "mandatRef": "PM847701"
-          }
+            "acteurRef": "PA642868",
+            "mandatRef": "PM847683"
+          },
+          "... (4 entrees au total, tronque)"
         ]
       }
     },
@@ -631,7 +612,7 @@ comme facultatives.
       "acteLegislatif": [
         {
           "@xsi:type": "Etape_Type",
-          "uid": "L17-AN1-50198",
+          "uid": "L17-AN1-50588",
           "codeActe": "AN1",
           "libelleActe": {
             "nomCanonique": "1ère lecture (1ère assemblée saisie)",
@@ -643,7 +624,7 @@ comme facultatives.
             "acteLegislatif": [
               {
                 "@xsi:type": "DepotInitiative_Type",
-                "uid": "L17-VD221231DI",
+                "uid": "L17-VD221234DI",
                 "codeActe": "AN1-DEPOT",
                 "libelleActe": {
                   "nomCanonique": "1er dépôt d'une initiative.",
@@ -652,11 +633,11 @@ comme facultatives.
                 "organeRef": "PO838901",
                 "dateActe": "2024-10-10T00:00:00.000+02:00",
                 "actesLegislatifs": null,
-                "texteAssocie": "PRJLANR5L17B0324"
+                "texteAssocie": "PRJLANR5L17B0325"
               },
               {
                 "@xsi:type": "Etape_Type",
-                "uid": "L17-AN1-COM-50198",
+                "uid": "L17-AN1-COM-50588",
                 "codeActe": "AN1-COM",
                 "libelleActe": {
                   "nomCanonique": "Travaux des commissions",
@@ -668,112 +649,35 @@ comme facultatives.
                   "acteLegislatif": [
                     {
                       "@xsi:type": "Etape_Type",
-                      "uid": "L17-VD221232CF",
+                      "uid": "L17-VD221235CF",
                       "codeActe": "AN1-COM-FOND",
                       "libelleActe": {
                         "nomCanonique": "Travaux de la commission saisie au fond",
                         "libelleCourt": "Travaux de la commission saisie au fond"
-                      },
-                      "organeRef": "PO59048",
-                      "dateActe": null,
-                      "actesLegislatifs": {
-                        "acteLegislatif": [
-                          {
-                            "@xsi:type": "SaisieComFond_Type",
-                            "uid": "L17-VD221232CFS",
-                            "codeActe": "AN1-COM-FOND-SAISIE",
-                            "libelleActe": {
-                              "nomCanonique": "Renvoi en commission au fond",
-                              "libelleCourt": "Renvoi en commission au fond"
-                            },
-                            "organeRef": "PO59048",
-                            "dateActe": "2024-10-10T00:00:00.000+02:00",
-                            "actesLegislatifs": null
-                          },
-                          {
-                            "@xsi:type": "NominRapporteurs_Type",
-                            "uid": "L17-VD220278",
-                            "codeActe": "AN1-COM-FOND-NOMIN",
-                            "libelleActe": {
-                              "nomCanonique": "Nomination de rapporteur",
-                              "libelleCourt": "Nomination de rapporteur"
-                            },
-                            "organeRef": "PO59048",
-                            "dateActe": "2024-07-20T00:00:00.000+02:00",
-                            "actesLegislatifs": null,
-                            "rapporteurs": {
-                              "rapporteur": {
-                                "acteurRef": "PA942",
-                                "typeRapporteur": "rapporteur général"
-                              }
-                            },
-                            "reunion": null
-                          },
-                          {
-                            "@xsi:type": "NominRapporteurs_Type",
-                            "uid": "L17-VD221261",
-                            "codeActe": "AN1-COM-FOND-NOMIN",
-                            "libelleActe": {
-                              "nomCanonique": "Nomination de rapporteur budgétaire",
-                              "libelleCourt": "Nomination de rapporteur budgétaire"
-                            },
-                            "organeRef": "PO59048",
-                            "dateActe": "2024-07-29T00:00:00.000+02:00",
-                            "actesLegislatifs": null,
-                            "rapporteurs": {
-                              "rapporteur": [
-                                {
-                                  "acteurRef": "PA795454",
-                                  "typeRapporteur": "rapporteur spécial"
-                                },
-                                {
-                                  "acteurRef": "PA267763",
-                                  "typeRapporteur": "rapporteur spécial"
-                                },
-                                {
-                                  "acteurRef": "PA840685",
-                                  "typeRapporteur": "rapporteur spécial"
-                                },
-                                "... (53 entrees au total, tronque)"
-                              ]
-                            },
-                            "reunion": null
-                          },
-                          "... (16 entrees au total, tronque)"
-                        ]
-                      }
-                    },
-                    {
-                      "@xsi:type": "Etape_Type",
-                      "uid": "L17-VD220279CA",
-                      "codeActe": "AN1-COM-AVIS",
-                      "libelleActe": {
-                        "nomCanonique": "Travaux d'une commission saisie pour avis",
-                        "libelleCourt": "Travaux d'une commission saisie pour avis"
                       },
                       "organeRef": "PO420120",
                       "dateActe": null,
                       "actesLegislatifs": {
                         "acteLegislatif": [
                           {
-                            "@xsi:type": "SaisieComAvis_Type",
-                            "uid": "L17-VD220279CAS",
-                            "codeActe": "AN1-COM-AVIS-SAISIE",
+                            "@xsi:type": "SaisieComFond_Type",
+                            "uid": "L17-VD221235CFS",
+                            "codeActe": "AN1-COM-FOND-SAISIE",
                             "libelleActe": {
-                              "nomCanonique": "Saisine pour avis d'une commission",
-                              "libelleCourt": "Saisine pour avis d'une commission"
+                              "nomCanonique": "Renvoi en commission au fond",
+                              "libelleCourt": "Renvoi en commission au fond"
                             },
                             "organeRef": "PO420120",
-                            "dateActe": "2024-07-23T00:00:00.000+02:00",
+                            "dateActe": "2024-10-10T00:00:00.000+02:00",
                             "actesLegislatifs": null
                           },
                           {
                             "@xsi:type": "NominRapporteurs_Type",
-                            "uid": "L17-VD221750",
-                            "codeActe": "AN1-COM-AVIS-NOMIN",
+                            "uid": "L17-VD221353",
+                            "codeActe": "AN1-COM-FOND-NOMIN",
                             "libelleActe": {
-                              "nomCanonique": "Nomination de rapporteur budgétaire",
-                              "libelleCourt": "Nomination de rapporteur budgétaire"
+                              "nomCanonique": "Nomination de rapporteur",
+                              "libelleCourt": "Nomination de rapporteur"
                             },
                             "organeRef": "PO420120",
                             "dateActe": "2024-07-24T00:00:00.000+02:00",
@@ -781,29 +685,26 @@ comme facultatives.
                             "rapporteurs": {
                               "rapporteur": [
                                 {
-                                  "acteurRef": "PA842279",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6299"
+                                  "acteurRef": "PA794038",
+                                  "typeRapporteur": "rapporteur"
                                 },
                                 {
-                                  "acteurRef": "PA719756",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6301"
+                                  "acteurRef": "PA795318",
+                                  "typeRapporteur": "rapporteur"
                                 },
                                 {
-                                  "acteurRef": "PA719404",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6300"
+                                  "acteurRef": "PA795076",
+                                  "typeRapporteur": "rapporteur"
                                 },
-                                "... (4 entrees au total, tronque)"
+                                "... (5 entrees au total, tronque)"
                               ]
                             },
                             "reunion": null
                           },
                           {
                             "@xsi:type": "DiscussionCommission_Type",
-                            "uid": "L17-VD220627R34405",
-                            "codeActe": "AN1-COM-AVIS-REUNION",
+                            "uid": "L17-VD221351R34435",
+                            "codeActe": "AN1-COM-FOND-REUNION",
                             "libelleActe": {
                               "nomCanonique": "Réunion de commission",
                               "libelleCourt": "Réunion de commission"
@@ -812,107 +713,78 @@ comme facultatives.
                             "dateActe": "2024-07-24T09:30:00.000+02:00",
                             "actesLegislatifs": null,
                             "reunionRef": "RUANR5L17S2024IDC453234",
-                            "odjRef": "RUANR5L17S2024IDC453234PT34405"
+                            "odjRef": "RUANR5L17S2024IDC453234PT34435"
                           },
-                          "... (7 entrees au total, tronque)"
+                          "... (18 entrees au total, tronque)"
                         ]
                       }
                     },
                     {
                       "@xsi:type": "Etape_Type",
-                      "uid": "L17-VD220280CA",
+                      "uid": "L17-VD221238CA",
                       "codeActe": "AN1-COM-AVIS",
                       "libelleActe": {
                         "nomCanonique": "Travaux d'une commission saisie pour avis",
                         "libelleCourt": "Travaux d'une commission saisie pour avis"
                       },
-                      "organeRef": "PO419604",
+                      "organeRef": "PO59048",
                       "dateActe": null,
                       "actesLegislatifs": {
                         "acteLegislatif": [
                           {
                             "@xsi:type": "SaisieComAvis_Type",
-                            "uid": "L17-VD220280CAS",
+                            "uid": "L17-VD221238CAS",
                             "codeActe": "AN1-COM-AVIS-SAISIE",
                             "libelleActe": {
                               "nomCanonique": "Saisine pour avis d'une commission",
                               "libelleCourt": "Saisine pour avis d'une commission"
                             },
-                            "organeRef": "PO419604",
-                            "dateActe": "2024-07-23T00:00:00.000+02:00",
+                            "organeRef": "PO59048",
+                            "dateActe": "2024-10-10T00:00:00.000+02:00",
                             "actesLegislatifs": null
                           },
                           {
                             "@xsi:type": "NominRapporteurs_Type",
-                            "uid": "L17-VD220986",
+                            "uid": "L17-VD221325",
                             "codeActe": "AN1-COM-AVIS-NOMIN",
                             "libelleActe": {
-                              "nomCanonique": "Nomination de rapporteur budgétaire",
-                              "libelleCourt": "Nomination de rapporteur budgétaire"
+                              "nomCanonique": "Nomination de rapporteur",
+                              "libelleCourt": "Nomination de rapporteur"
                             },
-                            "organeRef": "PO419604",
-                            "dateActe": "2024-09-18T00:00:00.000+02:00",
+                            "organeRef": "PO59048",
+                            "dateActe": "2024-10-09T00:00:00.000+02:00",
                             "actesLegislatifs": null,
                             "rapporteurs": {
-                              "rapporteur": [
-                                {
-                                  "acteurRef": "PA841813",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6305"
-                                },
-                                {
-                                  "acteurRef": "PA793398",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6303"
-                                },
-                                {
-                                  "acteurRef": "PA720190",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6304"
-                                },
-                                "... (8 entrees au total, tronque)"
-                              ]
+                              "rapporteur": {
+                                "acteurRef": "PA408578",
+                                "typeRapporteur": "rapporteur pour avis"
+                              }
                             },
                             "reunion": null
                           },
                           {
-                            "@xsi:type": "NominRapporteurs_Type",
-                            "uid": "L17-VD221040",
-                            "codeActe": "AN1-COM-AVIS-NOMIN",
+                            "@xsi:type": "DepotRapport_Type",
+                            "uid": "L17-VD221759",
+                            "codeActe": "AN1-COM-AVIS-RAPPORT",
                             "libelleActe": {
-                              "nomCanonique": "Nomination de rapporteur budgétaire",
-                              "libelleCourt": "Nomination de rapporteur budgétaire"
+                              "nomCanonique": "Dépôt de rapport",
+                              "libelleCourt": "Dépôt de rapport"
                             },
-                            "organeRef": "PO419604",
-                            "dateActe": "2024-09-25T00:00:00.000+02:00",
+                            "organeRef": "PO59048",
+                            "dateActe": "2024-10-23T00:00:00.000+02:00",
                             "actesLegislatifs": null,
-                            "rapporteurs": {
-                              "rapporteur": [
-                                {
-                                  "acteurRef": "PA719272",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6307"
-                                },
-                                {
-                                  "acteurRef": "PA608826",
-                                  "typeRapporteur": "rapporteur pour avis",
-                                  "etudePLFRef": "ETDR5L17PLF2025N6307"
-                                }
-                              ]
-                            },
-                            "reunion": null
-                          },
-                          "... (11 entrees au total, tronque)"
+                            "texteAssocie": "AVISANR5L17B0480",
+                            "texteAdopte": null
+                          }
                         ]
                       }
-                    },
-                    "... (8 entrees au total, tronque)"
+                    }
                   ]
                 }
               },
               {
                 "@xsi:type": "Etape_Type",
-                "uid": "L17-AN1-DEBATS-50198",
+                "uid": "L17-AN1-DEBATS-50588",
                 "codeActe": "AN1-DEBATS",
                 "libelleActe": {
                   "nomCanonique": "Discussion en séance publique",
@@ -924,47 +796,47 @@ comme facultatives.
                   "acteLegislatif": [
                     {
                       "@xsi:type": "DiscussionSeancePublique_Type",
-                      "uid": "L17-VD221326S48108",
+                      "uid": "L17-VD221329S48154",
                       "codeActe": "AN1-DEBATS-SEANCE",
                       "libelleActe": {
                         "nomCanonique": "Discussion en séance publique",
                         "libelleCourt": "Discussion en séance publique"
                       },
                       "organeRef": "PO838901",
-                      "dateActe": "2024-10-21T00:00:00.000+02:00",
+                      "dateActe": "2024-10-28T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "reunionRef": "RUANR5L17S2025IDS28585",
-                      "odjRef": "RUANR5L17S2025IDS28585PT48108"
+                      "reunionRef": "RUANR5L17S2025IDS28620",
+                      "odjRef": "RUANR5L17S2025IDS28620PT48154"
                     },
                     {
                       "@xsi:type": "DiscussionSeancePublique_Type",
-                      "uid": "L17-VD221326S48110",
+                      "uid": "L17-VD221329S48155",
                       "codeActe": "AN1-DEBATS-SEANCE",
                       "libelleActe": {
                         "nomCanonique": "Discussion en séance publique",
                         "libelleCourt": "Discussion en séance publique"
                       },
                       "organeRef": "PO838901",
-                      "dateActe": "2024-10-22T00:00:00.000+02:00",
+                      "dateActe": "2024-10-28T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "reunionRef": "RUANR5L17S2025IDS28586",
-                      "odjRef": "RUANR5L17S2025IDS28586PT48110"
+                      "reunionRef": "RUANR5L17S2025IDS28621",
+                      "odjRef": "RUANR5L17S2025IDS28621PT48155"
                     },
                     {
                       "@xsi:type": "DiscussionSeancePublique_Type",
-                      "uid": "L17-VD221326S48111",
+                      "uid": "L17-VD221329S48158",
                       "codeActe": "AN1-DEBATS-SEANCE",
                       "libelleActe": {
                         "nomCanonique": "Discussion en séance publique",
                         "libelleCourt": "Discussion en séance publique"
                       },
                       "organeRef": "PO838901",
-                      "dateActe": "2024-10-22T00:00:00.000+02:00",
+                      "dateActe": "2024-10-29T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "reunionRef": "RUANR5L17S2025IDS28587",
-                      "odjRef": "RUANR5L17S2025IDS28587PT48111"
+                      "reunionRef": "RUANR5L17S2025IDS28625",
+                      "odjRef": "RUANR5L17S2025IDS28625PT48158"
                     },
-                    "... (24 entrees au total, tronque)"
+                    "... (10 entrees au total, tronque)"
                   ]
                 }
               }
@@ -973,7 +845,7 @@ comme facultatives.
         },
         {
           "@xsi:type": "Etape_Type",
-          "uid": "L17-SN1-50198",
+          "uid": "L17-SN1-50588",
           "codeActe": "SN1",
           "libelleActe": {
             "nomCanonique": "1ère lecture (2ème assemblée saisie)",
@@ -985,22 +857,22 @@ comme facultatives.
             "acteLegislatif": [
               {
                 "@xsi:type": "DepotInitiativeNavette_Type",
-                "uid": "L17-VD222358DIN",
+                "uid": "L17-VD222142DIN",
                 "codeActe": "SN1-DEPOT",
                 "libelleActe": {
                   "nomCanonique": "Dépôt d'une initiative en navette",
                   "libelleCourt": "Dépôt d'une initiative en navette"
                 },
                 "organeRef": "PO78718",
-                "dateActe": "2024-11-21T00:00:00.000+01:00",
+                "dateActe": "2024-11-08T00:00:00.000+01:00",
                 "actesLegislatifs": null,
-                "texteAssocie": "PRJLSNR5S459B0143",
+                "texteAssocie": "PRJLSNR5S459B0129",
                 "provenance": "PO838901",
                 "depotInitialLectureDefinitiveRef": null
               },
               {
                 "@xsi:type": "Etape_Type",
-                "uid": "L17-SN1-COM-50198",
+                "uid": "L17-SN1-COM-50588",
                 "codeActe": "SN1-COM",
                 "libelleActe": {
                   "nomCanonique": "Travaux des commissions",
@@ -1011,70 +883,70 @@ comme facultatives.
                 "actesLegislatifs": {
                   "acteLegislatif": {
                     "@xsi:type": "Etape_Type",
-                    "uid": "L17-VD222359CF",
+                    "uid": "L17-VD222143CF",
                     "codeActe": "SN1-COM-FOND",
                     "libelleActe": {
                       "nomCanonique": "Travaux de la commission saisie au fond",
                       "libelleCourt": "Travaux de la commission saisie au fond"
                     },
-                    "organeRef": "PO211494",
+                    "organeRef": "PO211493",
                     "dateActe": null,
                     "actesLegislatifs": {
                       "acteLegislatif": [
                         {
                           "@xsi:type": "SaisieComFond_Type",
-                          "uid": "L17-VD222359CFS",
+                          "uid": "L17-VD222143CFS",
                           "codeActe": "SN1-COM-FOND-SAISIE",
                           "libelleActe": {
                             "nomCanonique": "Renvoi en commission au fond",
                             "libelleCourt": "Renvoi en commission au fond"
                           },
-                          "organeRef": "PO211494",
-                          "dateActe": "2024-11-21T00:00:00.000+01:00",
+                          "organeRef": "PO211493",
+                          "dateActe": "2024-11-08T00:00:00.000+01:00",
                           "actesLegislatifs": null
                         },
                         {
                           "@xsi:type": "NominRapporteurs_Type",
-                          "uid": "L17-VD222371",
+                          "uid": "L17-VD222163",
                           "codeActe": "SN1-COM-FOND-NOMIN",
                           "libelleActe": {
                             "nomCanonique": "Nomination de rapporteur",
                             "libelleCourt": "Nomination de rapporteur"
                           },
-                          "organeRef": "PO211494",
+                          "organeRef": "PO211493",
                           "dateActe": null,
                           "actesLegislatifs": null,
                           "rapporteurs": {
                             "rapporteur": [
                               {
-                                "acteurRef": "PA429875",
+                                "acteurRef": "PA703498",
                                 "typeRapporteur": "rapporteur"
                               },
                               {
-                                "acteurRef": "PA736204",
+                                "acteurRef": "PA703515",
                                 "typeRapporteur": "rapporteur"
                               },
                               {
-                                "acteurRef": "PA382672",
+                                "acteurRef": "PA267081",
                                 "typeRapporteur": "rapporteur"
                               },
-                              "... (49 entrees au total, tronque)"
+                              "... (6 entrees au total, tronque)"
                             ]
                           },
                           "reunion": null
                         },
                         {
                           "@xsi:type": "DepotRapport_Type",
-                          "uid": "L17-VD222420",
+                          "uid": "L17-VD222169",
                           "codeActe": "SN1-COM-FOND-RAPPORT",
                           "libelleActe": {
                             "nomCanonique": "Dépôt de rapport",
                             "libelleCourt": "Dépôt de rapport"
                           },
-                          "organeRef": "PO211494",
-                          "dateActe": "2024-11-21T00:00:00.000+01:00",
+                          "organeRef": "PO211493",
+                          "dateActe": "2024-11-13T00:00:00.000+01:00",
                           "actesLegislatifs": null,
-                          "texteAssocie": "RAPPSNR5S459B0144",
+                          "texteAssocie": "RAPPSNR5S459B0138",
                           "texteAdopte": null
                         }
                       ]
@@ -1084,7 +956,7 @@ comme facultatives.
               },
               {
                 "@xsi:type": "Etape_Type",
-                "uid": "L17-SN1-DEBATS-50198",
+                "uid": "L17-SN1-DEBATS-50588",
                 "codeActe": "SN1-DEBATS",
                 "libelleActe": {
                   "nomCanonique": "Discussion en séance publique",
@@ -1096,39 +968,39 @@ comme facultatives.
                   "acteLegislatif": [
                     {
                       "@xsi:type": "DiscussionSeancePublique_Type",
-                      "uid": "L17-VD223349S48913",
+                      "uid": "L17-VD222454S48512",
                       "codeActe": "SN1-DEBATS-SEANCE",
                       "libelleActe": {
                         "nomCanonique": "Discussion en séance publique",
                         "libelleCourt": "Discussion en séance publique"
                       },
                       "organeRef": "PO78718",
-                      "dateActe": "2025-01-23T00:00:00.000+01:00",
+                      "dateActe": "2024-11-26T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "reunionRef": "RUSNR5L17S2025IDS29037",
-                      "odjRef": "RUSNR5L17S2025IDS29037PT48913"
+                      "reunionRef": "RUSNR5L17S2025IDS28817",
+                      "odjRef": "RUSNR5L17S2025IDS28817PT48512"
                     },
                     {
                       "@xsi:type": "Decision_Type",
-                      "uid": "L17-VD223350DEC",
+                      "uid": "L17-VD222455DEC",
                       "codeActe": "SN1-DEBATS-DEC",
                       "libelleActe": {
                         "nomCanonique": "Décision",
                         "libelleCourt": "Décision"
                       },
                       "organeRef": "PO78718",
-                      "dateActe": "2025-01-23T00:00:00.000+01:00",
+                      "dateActe": "2024-11-26T00:00:00.000+01:00",
                       "actesLegislatifs": null,
                       "statutConclusion": {
                         "fam_code": "TSORTF05",
                         "libelle": "modifié"
                       },
-                      "reunionRef": "RUSNR5L17S2025IDS29037",
+                      "reunionRef": "RUSNR5L17S2025IDS28817",
                       "voteRefs": null,
                       "textesAssocies": {
                         "texteAssocie": {
                           "typeTexte": "BTA",
-                          "refTexteAssocie": "PRJLSNR5S459BTA0039"
+                          "refTexteAssocie": "PRJLSNR5S459BTA0029"
                         }
                       }
                     }
@@ -1140,82 +1012,67 @@ comme facultatives.
         },
         {
           "@xsi:type": "Etape_Type",
-          "uid": "L17-CMP-50198",
+          "uid": "L17-CMP-50588",
           "codeActe": "CMP",
           "libelleActe": {
             "nomCanonique": "Commission Mixte Paritaire",
             "libelleCourt": "Commission Mixte Paritaire"
           },
-          "organeRef": "PO858713",
+          "organeRef": "PO851140",
           "dateActe": null,
           "actesLegislatifs": {
             "acteLegislatif": [
               {
-                "@xsi:type": "DepotInitiativeNavette_Type",
-                "uid": "L17-VD223360DIN",
-                "codeActe": "CMP-DEPOT",
-                "libelleActe": {
-                  "nomCanonique": "Dépôt d'un projet de loi",
-                  "libelleCourt": "Dépôt d'un projet de loi"
-                },
-                "organeRef": "PO858713",
-                "dateActe": "2025-01-24T00:00:00.000+01:00",
-                "actesLegislatifs": null,
-                "texteAssocie": "PRJLANR5L17B0851",
-                "provenance": "PO78718",
-                "depotInitialLectureDefinitiveRef": null
-              },
-              {
                 "@xsi:type": "RenvoiCMP_Type",
-                "uid": "L17-VD223362CMPS",
+                "uid": "L17-VD222458CMPS",
                 "codeActe": "CMP-SAISIE",
                 "libelleActe": {
                   "nomCanonique": "Convocation d'une CMP",
                   "libelleCourt": "Convocation d'une CMP"
                 },
-                "organeRef": "PO858713",
-                "dateActe": "2025-01-23T00:00:00.000+01:00",
+                "organeRef": "PO851140",
+                "dateActe": "2024-11-26T00:00:00.000+01:00",
                 "actesLegislatifs": null,
                 "initiateur": {
                   "acteurs": {
                     "acteur": {
-                      "acteurRef": "PA410",
-                      "mandatRef": "PM855580"
+                      "acteurRef": "PA368",
+                      "mandatRef": "PM847741"
                     }
                   }
                 }
               },
               {
                 "@xsi:type": "Etape_Type",
-                "uid": "L17-VD223362COM",
+                "uid": "L17-VD222458COM",
                 "codeActe": "CMP-COM",
                 "libelleActe": {
                   "nomCanonique": "Commission Mixte Paritaire",
                   "libelleCourt": "Commission Mixte Paritaire"
                 },
-                "organeRef": "PO858713",
+                "organeRef": "PO851140",
                 "dateActe": null,
                 "actesLegislatifs": {
                   "acteLegislatif": [
                     {
                       "@xsi:type": "NominRapporteurs_Type",
-                      "uid": "L17-VD223485",
+                      "uid": "L17-VD222479",
                       "codeActe": "CMP-COM-NOMIN",
                       "libelleActe": {
                         "nomCanonique": "Nomination de rapporteur",
                         "libelleCourt": "Nomination de rapporteur"
                       },
-                      "organeRef": "PO858713",
-                      "dateActe": "2025-01-30T00:00:00.000+01:00",
+                      "organeRef": "PO851140",
+                      "dateActe": "2024-11-27T00:00:00.000+01:00",
                       "actesLegislatifs": null,
                       "rapporteurs": {
                         "rapporteur": [
                           {
-                            "acteurRef": "PA795950",
+                            "acteurRef": "PA703498",
                             "typeRapporteur": "rapporteur"
                           },
                           {
-                            "acteurRef": "PA429875",
+                            "acteurRef": "PA794038",
                             "typeRapporteur": "rapporteur"
                           }
                         ]
@@ -1224,102 +1081,86 @@ comme facultatives.
                     },
                     {
                       "@xsi:type": "DepotRapport_Type",
-                      "uid": "L17-VD223507",
+                      "uid": "L17-VD222494",
                       "codeActe": "CMP-COM-RAPPORT-AN",
                       "libelleActe": {
                         "nomCanonique": "Dépôt du rapport d'une CMP",
                         "libelleCourt": "Dépôt du rapport d'une CMP"
                       },
                       "organeRef": "PO838901",
-                      "dateActe": "2025-01-31T00:00:00.000+01:00",
+                      "dateActe": "2024-11-27T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "texteAssocie": "RAPPANR5L17B0873",
-                      "texteAdopte": "PRJLANR5L17BTC0873"
+                      "texteAssocie": "RAPPANR5L17B0638",
+                      "texteAdopte": "PRJLANR5L17BTC0638"
                     },
                     {
                       "@xsi:type": "DepotRapport_Type",
-                      "uid": "L17-VD223996",
+                      "uid": "L17-VD222495",
                       "codeActe": "CMP-COM-RAPPORT-SN",
                       "libelleActe": {
                         "nomCanonique": "Dépôt du rapport d'une CMP",
                         "libelleCourt": "Dépôt du rapport d'une CMP"
                       },
                       "organeRef": "PO78718",
-                      "dateActe": "2025-01-31T00:00:00.000+01:00",
+                      "dateActe": "2024-11-27T00:00:00.000+01:00",
                       "actesLegislatifs": null,
-                      "texteAssocie": "RAPPSNR5S459B0296",
-                      "texteAdopte": null
+                      "texteAssocie": "RAPPSNR5S459B0168",
+                      "texteAdopte": "PRJLSNR5S459BTC0169"
                     }
                   ]
                 }
               },
-              "... (8 entrees au total, tronque)"
+              {
+                "@xsi:type": "Etape_Type",
+                "uid": "L17-CMP-DEBATS-AN-50975",
+                "codeActe": "CMP-DEBATS-AN",
+                "libelleActe": {
+                  "nomCanonique": "Discussion en séance publique",
+                  "libelleCourt": "Discussion en séance publique"
+                },
+                "organeRef": "PO838901",
+                "dateActe": null,
+                "actesLegislatifs": {
+                  "acteLegislatif": [
+                    {
+                      "@xsi:type": "DiscussionSeancePublique_Type",
+                      "uid": "L17-VD222665S48548",
+                      "codeActe": "CMP-DEBATS-AN-SEANCE",
+                      "libelleActe": {
+                        "nomCanonique": "Discussion en séance publique",
+                        "libelleCourt": "Discussion en séance publique"
+                      },
+                      "organeRef": "PO838901",
+                      "dateActe": "2024-12-04T00:00:00.000+01:00",
+                      "actesLegislatifs": null,
+                      "reunionRef": "RUANR5L17S2025IDS28742",
+                      "odjRef": "RUANR5L17S2025IDS28742PT48548"
+                    },
+                    {
+                      "@xsi:type": "DiscussionSeancePublique_Type",
+                      "uid": "L17-VD222665S48549",
+                      "codeActe": "CMP-DEBATS-AN-SEANCE",
+                      "libelleActe": {
+                        "nomCanonique": "Discussion en séance publique",
+                        "libelleCourt": "Discussion en séance publique"
+                      },
+                      "organeRef": "PO838901",
+                      "dateActe": "2024-12-04T00:00:00.000+01:00",
+                      "actesLegislatifs": null,
+                      "reunionRef": "RUANR5L17S2025IDS28742",
+                      "odjRef": "RUANR5L17S2025IDS28742PT48549"
+                    }
+                  ]
+                }
+              },
+              "... (7 entrees au total, tronque)"
             ]
           }
         },
-        "... (5 entrees au total, tronque)"
+        "... (7 entrees au total, tronque)"
       ]
     },
-    "fusionDossier": null,
-    "PLF": {
-      "EtudePLF": [
-        {
-          "uid": "ETDR5L17PLF2025N6299",
-          "organeRef": "PO420120",
-          "texteAssocie": "AVISANR5L17B0524-tI",
-          "rapporteur": {
-            "acteurRef": "PA842279",
-            "typeRapporteur": "rapporteur pour avis"
-          },
-          "missionMinefi": {
-            "typeMission": "mission principale",
-            "codeMission": "SA",
-            "libelleLong": "Santé",
-            "libelleCourt": "Santé",
-            "typeBudget": "Budget général"
-          },
-          "ordreDIQS": "42",
-          "ordreCommission": "1"
-        },
-        {
-          "uid": "ETDR5L17PLF2025N6301",
-          "organeRef": "PO420120",
-          "texteAssocie": "AVISANR5L17B0524-tII",
-          "rapporteur": {
-            "acteurRef": "PA719756",
-            "typeRapporteur": "rapporteur pour avis"
-          },
-          "missionMinefi": {
-            "typeMission": "mission principale",
-            "codeMission": "SE",
-            "libelleLong": "Solidarité, insertion et égalité des chances",
-            "libelleCourt": "Solidarité, insertion et égalité des chances",
-            "typeBudget": "Budget général"
-          },
-          "ordreDIQS": "45",
-          "ordreCommission": "2"
-        },
-        {
-          "uid": "ETDR5L17PLF2025N6300",
-          "organeRef": "PO420120",
-          "texteAssocie": "AVISANR5L17B0524-tIII",
-          "rapporteur": {
-            "acteurRef": "PA719404",
-            "typeRapporteur": "rapporteur pour avis"
-          },
-          "missionMinefi": {
-            "typeMission": "mission principale",
-            "codeMission": "TB",
-            "libelleLong": "Travail, emploi et administration des ministères sociaux",
-            "libelleCourt": "Travail, emploi et administration des ministères sociaux",
-            "typeBudget": "Budget général"
-          },
-          "ordreDIQS": "49",
-          "ordreCommission": "3"
-        },
-        "... (60 entrees au total, tronque)"
-      ]
-    }
+    "fusionDossier": null
   }
 }
 ```
