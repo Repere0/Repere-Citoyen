@@ -45,7 +45,9 @@ export function BandeauRepere({ faits, sources, onOuvrir }: {
   const fraiche = useFraiche();
   const reduit = useMouvementReduit();
   const { profil } = useProfil();
-  const lignes = (profil?.tailleTexte ?? 16) >= 22 ? 4 : 2;
+  /* 01/12/2026 (lot UX-12) : aux grands caractères, aucune limite : le fait se lit en entier (avant, 4 lignes ; le fait
+     d'un autre jour, plus long, était coupé). À 16 px, deux lignes, comme la maquette. */
+  const lignes = (profil?.tailleTexte ?? 16) >= 22 ? undefined : 2;
   const lueur = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!fraiche) { lueur.setValue(0); return undefined; }
