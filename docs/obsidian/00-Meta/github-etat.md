@@ -17,19 +17,19 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`281b201`](https://github.com/Repere0/Repere-Citoyen/commit/281b20162a6d9eaf9257090cd94272dce9f39543) 2026-12-01 — Merge pull request #50 from Repere0/feat/mega-patch-securite
+- [`f725054`](https://github.com/Repere0/Repere-Citoyen/commit/f72505466696a8473a252ae9b4d7788d7620d070) 2026-12-01 — Merge pull request #51 from Repere0/securite/correctif-manifeste-site
+- [`091668c`](https://github.com/Repere0/Repere-Citoyen/commit/091668cba034e650221f1a5f4de6a1661d825c81) 2026-12-01 — securite (correctif) : le site construit par la chaine porte son manifeste d'empreintes
+- [`1d0e78e`](https://github.com/Repere0/Repere-Citoyen/commit/1d0e78ece71ac8992c4a5e777bdb92be5d43ac86) 2026-12-01 — Merge pull request #49 from Repere0/securite/lot-d-docs
+- [`c464ea9`](https://github.com/Repere0/Repere-Citoyen/commit/c464ea9942e1ae8ddef5db0de6da1231a99bc8b7) 2026-12-01 — Merge pull request #48 from Repere0/securite/lot-c-ia
+- [`adedb66`](https://github.com/Repere0/Repere-Citoyen/commit/adedb667018d8df91816ac690bbcd74e148a7305) 2026-12-01 — Merge pull request #47 from Repere0/securite/lot-b-supply-chain
+- [`56de2d5`](https://github.com/Repere0/Repere-Citoyen/commit/56de2d58f6c7dec4254844997669267f9ddcd3cb) 2026-12-01 — Merge pull request #46 from Repere0/securite/lot-a-integrite
+- [`418ab6a`](https://github.com/Repere0/Repere-Citoyen/commit/418ab6a610fed82a4c0ea1682f20e095e5ba1f92) 2026-12-01 — securite (lot D) : en-tetes de securite sur Netlify, COOP/CORP, SECURITY.md et CLAUDE.md a jour, rapport final
+- [`90eacd5`](https://github.com/Repere0/Repere-Citoyen/commit/90eacd5b331f673eebfe24a25a1b15637138abcc) 2026-12-01 — securite (lot C) : resumes Mistral proteges de l'injection de consigne, liens sortants limites a https et mailto
+- [`69e004c`](https://github.com/Repere0/Repere-Citoyen/commit/69e004c8b9bf130fefb4a802b6ea7c64296d4142) 2026-12-01 — securite (lot B) : actions epinglees par SHA, portee @repere neutralisee, apps/api supprimee, alertes npm hautes a zero
+- [`d581e47`](https://github.com/Repere0/Repere-Citoyen/commit/d581e47eb2f0d786c564f2386ac5b65376017dd0) 2026-12-01 — securite (lot A) : integrite SHA-256 des donnees, liste blanche du bot testee, secrets par etape
+- [`0b77cd6`](https://github.com/Repere0/Repere-Citoyen/commit/0b77cd6bdbcc5f6aa1b1d2238e887fd5877745d6) 2026-11-30 — Collecte du 30/11/2026
+- [`ad22704`](https://github.com/Repere0/Repere-Citoyen/commit/ad2270466863d491408c3259cb309c00982752c8) 2026-11-29 — Collecte du 29/11/2026
+- [`cd2a4f0`](https://github.com/Repere0/Repere-Citoyen/commit/cd2a4f0e9b5b85012a315f950b84e36abe76a4f8) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
 - [`4052f01`](https://github.com/Repere0/Repere-Citoyen/commit/4052f01ecb22a97166ac812514ac18c948ace7f1) 2026-11-28 — Merge pull request #45 from Repere0/fix/jauge-ardoise
-- [`c519826`](https://github.com/Repere0/Repere-Citoyen/commit/c5198264fb2163f0f484d6f4f7f2c1e7fae893bf) 2026-11-28 — fix(neutralité) : segment « autres » de la jauge en gris pur, plus d'ardoise bleutée ([[0015-jauge-budget-sans-indigo|ADR 0015]] complété)
-- [`21f842e`](https://github.com/Repere0/Repere-Citoyen/commit/21f842e741f2da0103800940ce2118852a08ce8f) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`479a892`](https://github.com/Repere0/Repere-Citoyen/commit/479a892f452d3ecdd4ef83cd437692c1cde547df) 2026-11-28 — Merge pull request #44 from Repere0/fix/jauge-neutre
-- [`467ab24`](https://github.com/Repere0/Repere-Citoyen/commit/467ab2466bb8acf325f0e8ea6170b4ab07d7681f) 2026-11-28 — fix(neutralité) : jauge du budget sans indigo en sombre (invariant 7 amendé, [[0015-jauge-budget-sans-indigo|ADR 0015]])
-- [`580c47b`](https://github.com/Repere0/Repere-Citoyen/commit/580c47b3b15580f1c32373fdafdeeb544d52c122) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`7414acf`](https://github.com/Repere0/Repere-Citoyen/commit/7414acfc70cfe1ecc7765d027780e002a16515b5) 2026-11-28 — Merge pull request #43 from Repere0/fix/palette-neutre
-- [`b287f30`](https://github.com/Repere0/Repere-Citoyen/commit/b287f3083ffd65198f0a38eb8b0292ad0826fe4c) 2026-11-28 — tests : couleurs Zinc dans fix-web-web et quiz-ecran-web (valeurs figées en décimal, ratées par la recherche hexadécimale)
-- [`75036a4`](https://github.com/Repere0/Repere-Citoyen/commit/75036a435805395aaa1c5b17145db14685a250f7) 2026-11-28 — fix(neutralité) : palette Zinc, aucun gris bleuté dans l'interface (clair et sombre)
-- [`d657f13`](https://github.com/Repere0/Repere-Citoyen/commit/d657f13c229e4a1990a986d300c8940863f04a4c) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`4f7d915`](https://github.com/Repere0/Repere-Citoyen/commit/4f7d91512090e3901a2201e37cd501ed92abd02e) 2026-11-28 — Merge pull request #42 from Repere0/fix/commune-phrase-heros
-- [`cc98c78`](https://github.com/Repere0/Repere-Citoyen/commit/cc98c785c02bf506ffb76ef6a39b6c6d9889cbbd) 2026-11-28 — fix(commune) : retirer la phrase qui redit le chiffre héros ; le bouton tient au-dessus de la barre d'onglets
-- [`999df58`](https://github.com/Repere0/Repere-Citoyen/commit/999df585306df70ee05d22e6c03676afecdf254a) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`ab58e46`](https://github.com/Repere0/Repere-Citoyen/commit/ab58e466493a79c921dcdfdf82b86a540222f8ff) 2026-11-28 — Merge pull request #41 from Repere0/fix/quick-wins-beta
-- [`2624f2e`](https://github.com/Repere0/Repere-Citoyen/commit/2624f2e354d3e9b6d63e37424edd325f1bac87cf) 2026-11-28 — fix(bêta) : puces de thèmes annoncées au lecteur d'écran ; bouton de la carte héros sorti de sous la barre d'onglets
 
