@@ -83,7 +83,7 @@ export default function Avis() {
     ouvrirLien(lien);   /* src/lib/ouvrir-lien.ts garde ce comportement (mailto: par window.location sur le web) */
   };
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 6, maxWidth: 640, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Donner mon avis" }} />
       <View style={{ gap: PAS * 2 }}>

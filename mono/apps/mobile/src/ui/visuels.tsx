@@ -258,6 +258,27 @@ export function Repartition({ segments, total, position, qui, compact }: {
       {/* En 3 secondes : quelle couleur occupe la barre, donc quel camp l'a emporté ; le pourcentage est dedans. */}
       <BarreSegments hauteur={compact ? 28 : 32} etiquette={phrase}
         segments={segments.map(x => ({ cle: x.cle, valeur: x.nombre, couleur: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE], dedans: `${Math.round(x.part * 100)}\u00a0%` }))} />
+      {/* 01/12/2026 (méga-bench UX v2, UX-18) : sur l'accueil, la barre disait « 68 % · 22 % » sans dire quoi ; une ligne de
+          légende nomme chaque segment (la couleur seule ne porte pas l'information, WCAG 1.4.1). */}
+      {compact ? (
+        <View testID="legende-vote" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 2, rowGap: PAS, marginTop: -PAS }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {/* Les pourcentages de l'écran du vote : les premiers arrondis, le dernier complète à 100 (68 + 22 + 10, et non
+              68 + 22 + 9 : deux écrans ne disent jamais deux chiffres pour le même vote). */}
+          {(() => {
+            const vus = segments.filter(x => x.nombre > 0);
+            const pcts = vus.map(x => Math.round(x.part * 100));
+            if (pcts.length > 1) pcts[pcts.length - 1] = 100 - pcts.slice(0, -1).reduce((n, v) => n + v, 0);
+            return vus.map((x, i) => (
+              <View key={x.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE] }} />
+                {/* Le pourcentage est dans la barre quand le segment est assez large (BarreSegments, 14 % et plus) ;
+                    sinon, ici, pour qu'aucun chiffre ne manque. Une seule ligne à 390 px. */}
+                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pcts[i]}\u00a0%`}</Text>
+              </View>
+            ));
+          })()}
+        </View>
+      ) : null}
       {compact ? null : <View style={{ gap: PAS * 2 }}>
         {segments.map(x => (
           <View key={x.cle} style={s.legende}>

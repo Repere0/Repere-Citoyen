@@ -9,6 +9,7 @@
  * Les donnees d'une commune sont lues une fois (FournisseurCommune) et
  * partagees par les ecrans. La police de Repere est embarquee dans
  * l'application : aucune requete vers un hote tiers. */
+import { LienEvitement } from "../ui/reperes-web";
 import { AdresseCommune } from "../lib/adresse-web";
 import "../lib/donnees";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -115,6 +116,8 @@ export default function Coquille() {
               <View style={{ flex: 1, display: dressee ? "none" : "flex", flexDirection: bureau ? "row" : "column" }} testID="application" accessibilityElementsHidden={dressee} importantForAccessibility={dressee ? "no-hide-descendants" : "auto"}>
               {bureau ? <BarreLaterale /> : null}
               <View style={{ flex: 1 }} testID="pile">
+              {/* 01/12/2026 (UX-21) : « Aller au contenu », premier arrêt du clavier sur le web. */}
+              <LienEvitement />
               <Stack
                 screenOptions={{
                   headerStyle: { backgroundColor: couleurs.sol },
