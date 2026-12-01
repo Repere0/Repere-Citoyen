@@ -49,8 +49,8 @@ d'un `pnpm extract` (pour `data/`) et d'un `pnpm build` (pour le banc navigateur
 
 ## Les décisions qui ne se discutent pas
 
-1. **Aucun serveur applicatif en production.** `apps/api` sert au développement
-   seulement ; `data/` est publié tel quel par n'importe quel hébergeur statique.
+1. **Aucun serveur applicatif, nulle part.** `apps/api` a été supprimé le 01/12/2026 ;
+   `data/` est publié tel quel par n'importe quel hébergeur statique.
    Un serveur, ce sont des journaux d'accès — donc des adresses IP, donc de la
    donnée personnelle — et un hébergement à payer.
 2. **Aucune adresse ne porte un code de commune.** La maille est le département.
@@ -154,7 +154,6 @@ qui le garde — un invariant sans contrôle est une intention, pas une règle.
 ```
 apps/web            Preact + Vite. Écrans chargés à la demande.
                     public/ : service worker, manifeste, icônes de la PWA.
-apps/api            serveur de DÉVELOPPEMENT uniquement.
 packages/ui         jetons CSS et composants. Aucun composant « squelette ».
 packages/data-utils invariants, magasin IndexedDB, client de données.
 scripts/            extraction, copie de data/ et empreinte du service worker.

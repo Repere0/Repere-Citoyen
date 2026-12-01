@@ -686,7 +686,7 @@ test("architecture — le build ne dépend d'aucune commande propre à un systè
      sortie qui, lui, disait bien qu'il fallait regarder. */
   const propres = ["xcopy", "robocopy", "copy /", "del /", "powershell", "cmd /c",
                    "rm -rf", "cp -r", "mkdir -p", "&& :"];
-  for (const f of ["package.json", "apps/web/package.json", "apps/api/package.json",
+  for (const f of ["package.json", "apps/web/package.json",
                    "packages/ui/package.json", "packages/data-utils/package.json"]) {
     const scripts = JSON.parse(lire(f)).scripts || {};
     for (const [nom, cmd] of Object.entries(scripts)) {
@@ -745,7 +745,7 @@ test("banc — le balayage voit tout le depot, pas une copie amputee", () => {
    * contiennent chacun au moins une source, et le compte total ne s'effondre pas
    * en silence. */
   const balayes = sourcesEcrites();
-  const racines = ["apps/web/src", "apps/web/public", "apps/api", "packages/ui/src",
+  const racines = ["apps/web/src", "apps/web/public", "packages/ui/src",
                    "packages/data-utils/src", "packages/core/src", "apps/mobile/src", "scripts", "tests", "orchestrator"];
   for (const r of racines) {
     assert.ok(balayes.some(f => f.startsWith(r + "/")),

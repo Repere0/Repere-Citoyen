@@ -39,7 +39,6 @@ sources officielles ──► GitHub Actions (collecte.yml, chaque matin)
 |---|---|
 | `mono/apps/mobile` | **L'application.** Expo (React Native, TypeScript). Son export web est ce que voient les testeurs sur Cloudflare ; le même code donnera les applications iOS et Android. Tout nouvel écran se fait ici. |
 | `mono/apps/web` | **Ancien site** (Vite/Preact), encore construit par `outils/pipeline.sh` et publié avec les données sur Netlify. Gelé : aucun développement nouveau. |
-| `mono/apps/api` | Serveur d'essai local, non déployé. |
 
 ### Dette technique assumée : `app_repere_v18_20.html`
 

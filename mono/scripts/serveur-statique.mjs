@@ -1,7 +1,6 @@
 /* Serveur statique minimal pour previsualiser apps/web/dist comme en
- * production — sans le proxy /data->localhost:3001 de vite.config.js, qui
- * n'existe qu'en developpement (mono/apps/api) et fait echouer `vite preview`
- * sur les fichiers de donnees si ce serveur annexe ne tourne pas.
+ * production. (Avant le 01/12/2026, vite.config.js envoyait /data vers un serveur
+ * de developpement, mono/apps/api, supprime depuis : `vite dev` sert data/ lui-meme.)
  *
  * Usage : node scripts/serveur-statique.mjs [dossier] [port]
  */

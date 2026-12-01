@@ -63,10 +63,23 @@ export default defineConfig({
   publicDir: "public",
   server: {
     fs: { allow: [path.resolve("../..")] },
-    proxy: {
-      "/data": { target: "http://localhost:3001", changeOrigin: true },
-    },
   },
+  /* 01/12/2026 (mega-patch securite, lot B) : mono/apps/api (Fastify, jamais deploye, contraire a l'invariant 1)
+     est supprime. En developpement, /data/ est servi tel quel depuis ../../data par ce petit intercepteur : memes
+     fichiers statiques qu'en production, 404 pour un fichier absent, aucun serveur annexe a lancer. */
+  plugins: [{
+    name: "repere-donnees-statiques",
+    configureServer(serveur) {
+      const racine = path.resolve("../../data");
+      serveur.middlewares.use("/data", (req, res, suite) => {
+        const f = path.resolve(racine, "." + decodeURIComponent(req.url.split("?")[0]));
+        if (!f.startsWith(racine + path.sep)) { res.statusCode = 403; return res.end(); }
+        if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { res.statusCode = 404; return res.end(); }
+        res.setHeader("Content-Type", f.endsWith(".json") ? "application/json; charset=utf-8" : "application/octet-stream");
+        fs.createReadStream(f).pipe(res);
+      });
+    },
+  }],
   build: {
     target: "es2020",
     rollupOptions: {
