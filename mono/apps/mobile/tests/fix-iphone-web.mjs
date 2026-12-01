@@ -53,7 +53,7 @@ await page.getByRole("button", { name: /^5e circonscription$/ }).click();
 verifier(await page.getByRole("link", { name: /député de la 5e circonscription/ }).count() === 1, "Paris : après le choix, un seul député, celui de la 5e");
 
 /* 2. Calendrier : Matin, Après-midi, Soir, dans cet ordre */
-await page.getByRole("tab", { name: /Le calendrier/ }).first().click();
+await page.getByRole("tab", { name: /Calendrier/i }).first().click();
 await page.getByText("ESSAI — réunion du matin").first().waitFor({ timeout: 15000 });
 const ordre = await page.evaluate(() => {
   const corps = document.body.innerText;

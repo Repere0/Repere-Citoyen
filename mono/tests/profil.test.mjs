@@ -28,6 +28,9 @@ test("profil : toutes les valeurs listées sont acceptées", () => {
   for (const t of TAILLES_TEXTE) assert.equal(valideProfil({ tailleTexte: t }).tailleTexte, t);
   for (const e of ESPACEMENTS) assert.equal(valideProfil({ espacement: e }).espacement, e);
   for (const c of CONTRASTES) assert.equal(valideProfil({ contraste: c }).contraste, c);
+  /* 01/12/2026 (C6) : « Très élevé » retiré ; un profil gardé avec lui garde un contraste élevé. */
+  assert.equal(valideProfil({ contraste: "tres-eleve" }).contraste, "eleve");
+  assert.deepEqual(CONTRASTES, ["normal", "eleve"]);
 });
 
 test("zoom : « rue » ne garde que le local, « region » cache le national, « france » garde tout", () => {

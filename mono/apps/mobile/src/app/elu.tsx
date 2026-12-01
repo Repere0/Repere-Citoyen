@@ -30,7 +30,7 @@ import { useEffect, useState } from "react";
 import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, repartitionVote, titreLisible } from "@repere/core";
+import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, repartitionVote, titreLisible } from "@repere/core";
 import { BarreSegments, Repartition } from "../ui/visuels";
 import { Carte, Vide } from "../lib/composants";
 import { chargerEvenements } from "../lib/donnees";
@@ -53,6 +53,7 @@ import { useSelection } from "../lib/selection";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de } from "@repere/core";
 
 type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; institution?: string; lieu?: string };
 type Scrutin = { n: string; t: string; d: string; sl?: string; dec?: unknown };
@@ -155,6 +156,8 @@ function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
 export default function Elu() {
   const p = useLocalSearchParams<Params>();
   const nom = p.nom || "Élu";
+  /* 01/12/2026 (porteur) : le nom AFFICHÉ en casse d'usage ; `nom` reste la clé de recherche (memeNom, deputeParNom). */
+  const nomVu = nomPropre(nom);
   const echelon = p.echelon || "";
   const apparition = useApparition(0);
   const [ouvert, setOuvert] = useState<FaitElu | null>(null);
@@ -214,7 +217,7 @@ export default function Elu() {
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
       const partager = () => Share.share({
-        message: `${nom}${libelleRole ? `, ${libelleRole}` : ""}.${p.institution ? ` ${p.institution}.` : ""}\nRésumé Repère, à partir des données publiées. Le détail est dans l'application.`,
+        message: `${nomVu}${libelleRole ? `, ${libelleRole}` : ""}.${p.institution ? ` ${p.institution}.` : ""}\nRésumé Repère, à partir des données publiées. Le détail est dans l'application.`,
       });
 
       return (
@@ -229,7 +232,7 @@ export default function Elu() {
                 {/* Audit 5 s (V19) : pas d'etiquette quand le role la dit deja (« Assemblée nationale »
                     au-dessus de « À l'Assemblée nationale pour votre circonscription »). */}
                 <Question etiquette={libelleRole && (p.niveau || "") && libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? undefined : (p.niveau || LIBELLES.qui)}
-                  question={nom} sous={libelleRole || undefined} />
+                  question={nomVu} sous={libelleRole || undefined} />
               </View>
             </View>
             {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
@@ -261,7 +264,7 @@ export default function Elu() {
                         ))}
                       </View>
                     </View>
-                    <PourquoiJeVois etiquette={`le compte des votes de ${nom}`}
+                    <PourquoiJeVois etiquette={`le compte des votes ${de(nomVu)}`}
                       p={{ source: { texte: `Assemblée nationale, ses ${recents.length} derniers votes publiés`, lien: null },
                         calcul: "Repère compte les positions (pour, contre, abstention) de ces votes. Il n'y a pas d'autre calcul.",
                         ici: "Affiché parce que ce sont les votes publiés les plus récents de cet élu, dans sa fiche." }} />
@@ -285,7 +288,7 @@ export default function Elu() {
                 {!votes.length && etatVote === ETAT_VOTE.POSITION_ABSENTE ? (
                   <View style={{ gap: PAS * 2 }}>
                     <Pressable onPress={() => ouvrirLien(demandeVotesElu(nom).url)} accessibilityRole="button"
-                      accessibilityLabel={`Demander à ${nom} de publier ses votes : ouvre un message pré-rempli dans votre messagerie`}
+                      accessibilityLabel={`Demander à ${nomVu} de publier ses votes : ouvre un message pré-rempli dans votre messagerie`}
                       style={({ pressed }) => ({ minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
                         borderRadius: 999, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
                       <Ionicons name="mail-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -295,7 +298,7 @@ export default function Elu() {
                   </View>
                 ) : null}
                 {votes.length > SYNTHESE ? (
-                  <Lien texte={`Voir ses ${votes.length} votes publiés`} etiquette={`Voir les ${votes.length} votes publiés de ${nom}`} onPress={() => router.push("/vote")} />
+                  <Lien texte={`Voir ses ${votes.length} votes publiés`} etiquette={`Voir les ${votes.length} votes publiés ${de(nomVu)}`} onPress={() => router.push("/vote")} />
                 ) : null}
                 {votes.length ? (
                   <Text style={TYPO.micro}>Parmi les scrutins solennels publiés par l'Assemblée nationale et relevés par Repère.</Text>
@@ -333,13 +336,13 @@ export default function Elu() {
               ) : null}
             </Details>
             {/* NIVEAU 3 (« Tout voir ») : méthode, dates de relevé, source officielle. */}
-            <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nom} : méthode, sources, lien officiel`}
+            <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nomVu} : méthode, sources, lien officiel`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
               <Text style={TYPO.note}>Tout voir : méthode et sources</Text>
             </Pressable>
-            <ModaleExhaustif titre={`Fiche de ${nom}`} visible={tout} onFermer={() => setTout(false)} sections={[
+            <ModaleExhaustif titre={`Fiche ${de(nomVu)}`} visible={tout} onFermer={() => setTout(false)} sections={[
               { titre: "Comment Repère compte les votes", contenu: depute
-                  ? `Repère prend les votes publiés par l'Assemblée nationale où ${nom} a une position (pour, contre ou abstention), du plus récent au plus ancien, et affiche les ${SYNTHESE} premiers. Les scrutins sans position de ce député ne sont pas comptés.`
+                  ? `Repère prend les votes publiés par l'Assemblée nationale où ${nomVu} a une position (pour, contre ou abstention), du plus récent au plus ancien, et affiche les ${SYNTHESE} premiers. Les scrutins sans position de ce député ne sont pas comptés.`
                   : "Cette fonction ne vote pas au Parlement : Repère ne compte aucun vote." },
               { titre: "Le relevé des votes", contenu: releveVotes ? `Relevé le ${dateFr(releveVotes)}.` : "La date du relevé n'est pas publiée.", source: "Assemblée nationale" },
               { titre: "Le répertoire des élus", contenu: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie.", source: srcElus(r.srcElus ?? null)?.producteur },
@@ -361,7 +364,7 @@ export default function Elu() {
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />
             </Details>
-            <SignalerErreur contexte={`la fiche de ${nom}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
+            <SignalerErreur contexte={`la fiche ${de(nomVu)}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
 
             <Carte titre="D'où viennent ces informations">
               <PastilleSource source={srcElus(r.srcElus ?? null)} />

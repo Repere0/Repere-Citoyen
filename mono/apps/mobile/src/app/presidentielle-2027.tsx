@@ -37,6 +37,7 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de } from "@repere/core";
 
 type Onglet = "candidats" | "debats" | "meetings";
 type Partie = "etapes" | "regles" | "candidats" | "voter";
@@ -115,7 +116,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
         ) : null}
         {c.sources && c.sources.length ? (
           <Pressable onPress={() => setSources(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: sources }}
-            accessibilityLabel={`Sources de la candidature de ${nom} : ${sources ? "replier" : "déplier"}`}
+            accessibilityLabel={`Sources de la candidature ${de(nom)} : ${sources ? "replier" : "déplier"}`}
             style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 2, ...enfonce(pressed) })}>
             <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
             <Text style={TYPO.note}>{c.sources.length} sources</Text>
@@ -124,7 +125,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
         ) : null}
         {c.programmeUrl ? (
           <Pressable onPress={() => ouvrirLien(c.programmeUrl as string)} accessibilityRole="link"
-            accessibilityLabel={`Voir le programme de ${nom}, ouvre un site externe`}
+            accessibilityLabel={`Voir le programme ${de(nom)}, ouvre un site externe`}
             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
             <Text style={[TYPO.note, { color: couleurs.encre }]}>Programme ↗</Text>
           </Pressable>
@@ -132,7 +133,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
         {/* 14/11/2026 (porteur) : le site de campagne, lien seulement, affiché quand il existe. Aucun contenu repris. */}
         {c.siteCampagne ? (
           <Pressable onPress={() => ouvrirLien(c.siteCampagne as string)} accessibilityRole="link"
-            accessibilityLabel={`Site de campagne de ${nom}, ouvre un site externe`}
+            accessibilityLabel={`Site de campagne ${de(nom)}, ouvre un site externe`}
             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
             <Text style={[TYPO.note, { color: couleurs.encre }]}>Site de campagne ↗</Text>
           </Pressable>

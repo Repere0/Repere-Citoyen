@@ -31,6 +31,7 @@ import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme
 import { useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
 import { enfonce } from "./mouvement";
+import { de } from "@repere/core";
 
 /* La définition est « en gros » : la taille descend d'un cran quand elle est longue, pour tenir sans défiler. */
 const tailleEnonce = (n: number) => (n <= 80 ? 26 : n <= 130 ? 23 : n <= 170 ? 21 : 19);
@@ -290,7 +291,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
               <PartagerCarte etiquette={`Partager mon rang : ${monRang.nom}`} libelle="Partager" icone="share-outline"
                 /* 23/11/2026 (porteur, audit M5) : l'ancienne invitation était un défi comparatif (« peux-tu faire m. ? »), contraire à
                    l'invariant 3 (« mieux » non). Le quiz invite à jouer, il ne compare personne. */
-                repli={`J'ai atteint le rang de ${monRang.nom} au quiz civique de Repère. À ton avis ?`}
+                repli={`J'ai atteint le rang ${de(monRang.nom)} au quiz civique de Repère. À ton avis ?`}
                 rendu={ref => <QuizStory refCarte={ref} rang={monRang.nom} defi={"À ton avis\u00a0?"} />} />
             </View>
           </View>

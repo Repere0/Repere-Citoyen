@@ -59,7 +59,9 @@ test("B — la date de publication de la source est écrite dans le texte, pas s
   assert.match(absences, /export const projetsAucun = \(nom: string, exercices\?: string\[\], publieLe\?: string\)/, "projetsAucun reçoit la date de publication");
   assert.match(absences, /Données publiées le \$\{dateFr\(publieLe\)\}/, "la date est écrite dans le corps");
   assert.match(argent, /projetsAucun\(nom, [^)]*mis_a_jour_le[^)]*\)/, "argent.tsx passe mis_a_jour_le");
-  assert.match(chez, /projetsAucun\(nom, [^)]*mis_a_jour_le[^)]*\)/, "chez-vous.tsx passe mis_a_jour_le");
+  /* 01/12/2026 : la carte des projets a quitté l'accueil (méga-bench UX, accueil en 2 écrans) ; elle ne vit plus que dans
+     Finances (argent), qui passe la date, contrôlé ci-dessus. Garde : l'accueil ne réécrit pas un vide de projets. */
+  assert.doesNotMatch(chez, /projetsAucun\(/, "chez-vous.tsx ne montre plus les projets : un seul endroit, Finances");
 });
 
 test("B — l'écran « Argent » vide passe les exercices et affiche la pastille source avec sa date", () => {
@@ -69,8 +71,8 @@ test("B — l'écran « Argent » vide passe les exercices et affiche la pastill
   assert.match(bloc, /PastilleSource source=\{srcProjets\(d\)\}/, "la pastille doit être dans la branche vide, pas seulement dans la liste");
 });
 
-test("B — chez-vous passe aussi les exercices à l'état vide", () => {
-  assert.match(chez, /projetsAucun\(nom, [^)]*exercices[^)]*\)/, "chez-vous.tsx doit passer les exercices");
+test("B — Finances passe les exercices à l'état vide (la carte des projets a quitté l'accueil le 01/12/2026)", () => {
+  assert.match(argent, /projetsAucun\(nom, [^)]*exercices[^)]*\)/, "argent.tsx doit passer les exercices");
 });
 
 /* ── C. Vote solennel absent : un seul texte, dans le cœur partagé ─────────── */
@@ -113,7 +115,8 @@ test("vides — chez-vous : un vote présent n'est jamais rendu comme un vide", 
   const path = await import("node:path");
   const src = fs.readFileSync(path.join(import.meta.dirname, "..", "src", "app", "(onglets)", "chez-vous.tsx"), "utf8");
   assert.doesNotMatch(src, /vote && rep \?/, "la branche « vote » ne doit pas dépendre de la répartition");
-  assert.match(src, /preuve=\{rep \?/, "la répartition devient une preuve optionnelle");
+  /* 01/12/2026 (UX-18) : la répartition reste une preuve optionnelle, absente pour une commune partagée entre circonscriptions. */
+  assert.match(src, /preuve=\{rep && d\.nbCircos <= 1 \?/, "la répartition devient une preuve optionnelle");
 });
 
 /* La fiche d'un élu : pas de phrase « aucun vote » fixe, et le vote affiché est

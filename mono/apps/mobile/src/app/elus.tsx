@@ -33,6 +33,7 @@ import { BadgeGroupe } from "../ui/badge-groupe";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
+import { nomPropre } from "@repere/core";
 
 /* LES FILTRES PAR FONCTION (porteur, 09/11/2026). L'annuaire porte les députés et les exécutifs
    régionaux ; sénateurs et conseillers départementaux n'y sont pas encore : le filtre le dit. */
@@ -53,7 +54,7 @@ function LigneElu({ item, groupes }: { item: Fiche; groupes: TableGroupes | null
   const groupe = item.ref ? groupeDe(item.ref, groupes) : null;
   return (
     <CarteListe onPress={() => router.push({ pathname: "/annuaire-fiche", params: { ...item } })}
-      etiquette={`${item.nom}, ${item.fonction}, ${item.lieu}`} titre={item.nom}
+      etiquette={`${nomPropre(item.nom)}, ${item.fonction}, ${item.lieu}`} titre={nomPropre(item.nom)}
       gauche={<AvatarElu nom={item.nom} taille={44} groupe={groupe} echelon={item.ref ? "france" : "region"} dep={item.dep} cle={item.ref} />}>
       <Text style={TYPO.note}>{item.fonction} · {item.lieu}</Text>
       {groupe && groupe !== GROUPE_INCONNU ? <View style={{ flexDirection: "row" }}><BadgeGroupe groupe={groupe} /></View> : null}

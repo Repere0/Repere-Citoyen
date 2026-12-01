@@ -16,7 +16,7 @@ const lire = p => fs.readFileSync(path.join(RACINE, p), "utf8");
 
 test("onglets — chaque onglet porte l'intitule officiel de son ecran", () => {
   const src = lire("src/app/(onglets)/_layout.tsx");
-  const attendu = { "chez-vous": LIBELLES.aujourdhui, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances, "a-venir": LIBELLES.calendrier, outils: LIBELLES.outils };
+  const attendu = { "chez-vous": LIBELLES.aujourdhui, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances, "a-venir": LIBELLES.calendrierOnglet, outils: LIBELLES.outils };
   for (const [ecran, libelle] of Object.entries(attendu)) {
     const bloc = src.match(new RegExp(`name="${ecran}"[\\s\\S]*?\\/>|name="${ecran}"[\\s\\S]*?\\}\\)`));
     assert.ok(bloc, `onglet ${ecran} introuvable`);

@@ -10,7 +10,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
-import { chaineDecision, dateFr, listeFr, MAIRE_ABSENT, ordinal, phraseAdjoints, RNE_URL, LIBELLES } from "@repere/core";
+import { chaineDecision, de, dateFr, listeFr, MAIRE_ABSENT, modeElectionInterco, nomPropre, ordinal, phraseAdjoints, population, RNE_URL, LIBELLES, SOURCE_FLECHAGE } from "@repere/core";
 import { sansConseilDepartemental } from "@repere/core";
 import { Definitions, LienSortant, Segments } from "../../lib/composants";
 import { REGION_PAS_ARRIVEE } from "../../lib/absences";
@@ -72,8 +72,8 @@ export default function QuiDecide() {
         if (n.echelon === "ville") {
           return { ...n, photo: n.personne && choix ? { dep: d.dep, cle: "M" + choix.insee } : null, pied: n.personne
             ? <View style={{ gap: PAS }}>
-                <Text style={TYPO.note}><Segments s={phraseAdjoints(f.adjoints, f.maire.nom)} /></Text>
-                <Definitions s={phraseAdjoints(f.adjoints, f.maire.nom)} />
+                <Text style={TYPO.note}><Segments s={phraseAdjoints(f.adjoints, nomPropre(f.maire.nom))} /></Text>
+                <Definitions s={phraseAdjoints(f.adjoints, nomPropre(f.maire.nom))} />
               </View>
             : <Text style={TYPO.note}>{MAIRE_ABSENT.titre} {MAIRE_ABSENT.corps}</Text> };
         }
@@ -94,6 +94,12 @@ export default function QuiDecide() {
           const precisions = (n as { precisions?: string[] }).precisions || [];
           /* D20, lot L2 : le mot « intercommunalité » se definit sous la carte (bouton, cible 44 px). */
           /* D32 : un mandat termine que le RNE porte encore est dit, date et source a l'appui. */
+          /* 01/12/2026 (méga-bench UX, UX-02) : avant, « Vous ne l'élisez pas directement », FAUX dans les communes de
+             1 000 habitants et plus (fléchage, loi n° 2013-403). La règle exacte vient de @repere/core, avec sa source ;
+             métropole ou établissement territorial : aucune affirmation. Population : celle publiée avec les comptes. */
+          const comptes = (f as { comptes?: Record<string, number[]> }).comptes || {};
+          const dernier = Object.keys(comptes).sort().pop();
+          const election = modeElectionInterco({ interco: f.agglo && f.agglo.nom, population: dernier ? population(comptes[dernier]) : null });
           const termines = choix ? mandatsTerminesListes(choix.insee, (f as { agglo?: { delegues?: { nom?: string }[] } }).agglo?.delegues) : [];
           return { ...n, pied: (
             <View style={{ gap: PAS }}>
@@ -103,12 +109,13 @@ export default function QuiDecide() {
                   <LienSortant url={m.source} texte={`Source : ${m.sourceNom}`} />
                 </View>
               ))}
+              {election ? <LienSortant url={SOURCE_FLECHAGE.url} texte={SOURCE_FLECHAGE.texte} /> : null}
               <Definitions s={[{ t: "intercommunalité", mot: "intercommunalité" }]} />
             </View>
           ), note: [n.delegues === null
             ? "La source ne liste pas l'intercommunalité de cette commune. C'est la source qui est incomplète, pas la commune qui n'en a pas."
             : n.delegues
-            ? `Le Répertoire national des élus y liste ${n.delegues} élu${n.delegues > 1 ? "s" : ""} de ${d.nomCommune}. Vous ne l'élisez pas directement : ce sont des conseillers municipaux qui y siègent.`
+            ? `Le Répertoire national des élus y liste ${n.delegues} élu${n.delegues > 1 ? "s" : ""} ${de(d.nomCommune)}.${election ? ` ${election}` : ""}`
             : "Le Répertoire national des élus ne porte pas de délégué pour cette commune à son intercommunalité.", ...precisions].join(" ") };
         }
         if (n.echelon === "region" && !n.personne) {
@@ -204,7 +211,7 @@ export default function QuiDecide() {
             <View style={{ gap: PAS * 2 }}>
               <Text style={TYPO.etiquette}>L'État · Préfet de région</Text>
               <CarteElu nom={prefet.nom} role="Préfet de région" echelon="france"
-                libelle={`Voir la fiche de ${prefet.nom}, préfet de la région`}
+                libelle={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
                 surPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })} />
               {/* 14/11/2026 (porteur) : la précision reste écrite (elle évite une lecture fausse) mais discrète : petite, grise. */}
               <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>

@@ -66,7 +66,8 @@ function horsParis() {
   }
 }
 
-export function SemaineParlement({ sp, lu, nom, style }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object }) {
+/* 01/12/2026 (porteur, décision C8) : la carte vit dans l'onglet « Le calendrier » ; là, `ici` retire son lien vers lui-même. */
+export function SemaineParlement({ sp, lu, nom, style, ici = false }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean }) {
   const aller = () => router.push("/a-venir");
   if (!lu || !sp || !sp.institutions.length) {
     return (
@@ -74,7 +75,7 @@ export function SemaineParlement({ sp, lu, nom, style }: { sp: Semaine | null | 
         <AvecPicto picto="parlement"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Cette semaine au Parlement</Text></AvecPicto>
         <Text style={s.phrase}>{typo(AGENDA_PAS_ARRIVE.titre)}</Text>
         <Text style={TYPO.note}>{typo(AGENDA_PAS_ARRIVE.corps)}</Text>
-        <Suite onPress={aller} />
+        {ici ? null : <Suite onPress={aller} />}
       </View>
     );
   }
@@ -146,7 +147,7 @@ export function SemaineParlement({ sp, lu, nom, style }: { sp: Semaine | null | 
             <PastilleSource key={x.institution} court nom={x.institution === "Sénat" ? "Sénat" : "Assemblée"} source={srcAgenda(x.source)} />
           ))}
         </View>
-        <Suite onPress={aller} />
+        {ici ? null : <Suite onPress={aller} />}
       </View>
     </View>
   );

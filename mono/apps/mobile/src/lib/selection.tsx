@@ -19,6 +19,9 @@ type Valeur = {
   retenue: Retenue | null;
   retenir: (c: NonNullable<Choix>) => boolean;
   oublier: () => void;
+  /* 01/12/2026 (C1) : la commune pour laquelle le lecteur a répondu « Pas maintenant », pour cette session seulement. */
+  ecartee: string | null;
+  ecarter: (insee: string) => void;
   /* La commune gardee, pendant qu'on retrouve son nom dans la liste publiee : « en_cours », puis
      « echec » si la liste n'arrive pas (audit UI du 16/11/2026). Sans commune gardee : « aucune ». */
   restauration: Restauration;
@@ -28,7 +31,7 @@ type Valeur = {
 export type Restauration = "aucune" | "en_cours" | "echec" | "introuvable";
 
 const Contexte = createContext<Valeur>({
-  choix: null, choisir: () => {}, retenue: null, retenir: () => false, oublier: () => {},
+  choix: null, choisir: () => {}, retenue: null, retenir: () => false, oublier: () => {}, ecartee: null, ecarter: () => {},
   restauration: "aucune", relancer: () => {},
 });
 
@@ -41,6 +44,7 @@ export function FournisseurSelection({ children }: { children: ReactNode }) {
     return ok;
   }, []);
   const oublier = useCallback(() => { oublierMemoire(); setRetenue(lire()); }, []);
+  const [ecartee, ecarter] = useState<string | null>(null);
   /* V31 : la commune gardée redevient la commune choisie dès le démarrage, quel que soit
      l'écran d'entrée (lien direct compris). Son nom vient de la liste publiée. */
   const [restauration, setRestauration] = useState<Restauration>("aucune");
@@ -59,7 +63,7 @@ export function FournisseurSelection({ children }: { children: ReactNode }) {
     }).catch(() => { if (!annule) setRestauration("echec"); });
     return () => { annule = true; };
   }, [choix, retenue, essai]);
-  return <Contexte.Provider value={{ choix, choisir, retenue, retenir, oublier, restauration, relancer }}>{children}</Contexte.Provider>;
+  return <Contexte.Provider value={{ choix, choisir, retenue, retenir, oublier, ecartee, ecarter, restauration, relancer }}>{children}</Contexte.Provider>;
 }
 
 export const useSelection = () => useContext(Contexte);

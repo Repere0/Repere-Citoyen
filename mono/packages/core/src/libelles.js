@@ -25,6 +25,8 @@ export const LIBELLES = Object.freeze({
   /* Maquettes Stitch (09/11/2026) : l'onglet du budget, sur le téléphone. L'écran garde son titre. */
   finances: "Finances",
   calendrier: "Le calendrier",
+  /* 01/12/2026 (porteur, décision C10) : dans la barre d'onglets, « Calendrier » ; l'écran garde « Le calendrier ». */
+  calendrierOnglet: "Calendrier",
   /* 27/11/2026 (porteur) : le Hub des outils citoyens. */
   outils: "Outils",
   sources: "Sources",

@@ -14,6 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { ordinal } from "@repere/core";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
+import { de } from "@repere/core";
 
 export type DeputeCirco = { nom: string; circo: number; role?: string };
 
@@ -49,7 +50,7 @@ export function ChoixCirconscription({ personnes, ouvrirFiche }: { personnes: De
         </View>
       ) : null}
       {elu ? (
-        <Pressable onPress={() => ouvrirFiche(elu)} accessibilityRole="link" accessibilityLabel={`Voir la fiche de ${elu.nom}, député de la ${ordinal(elu.circo)} circonscription`}
+        <Pressable onPress={() => ouvrirFiche(elu)} accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(elu.nom)}, député de la ${ordinal(elu.circo)} circonscription`}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", gap: 2, ...enfonce(pressed) })}>
           <Text style={TYPO.reponse}>{elu.nom}</Text>
           <Text style={TYPO.note}>Député, {ordinal(elu.circo)} circonscription ›</Text>

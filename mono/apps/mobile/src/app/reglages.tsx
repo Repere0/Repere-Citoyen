@@ -19,6 +19,7 @@ import { BoutonAvis } from "../ui/demo";
 import { ALERTES, LIBELLE_ALERTE } from "@repere/core";
 import { RESEAUX } from "../lib/reseaux";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useSelection } from "../lib/selection";
 
 const ICONE_ALERTE: Record<string, Icone> = { votes: "megaphone-outline", budgets: "wallet-outline", elections: "calendar-outline", actus: "newspaper-outline" };
 
@@ -49,6 +50,7 @@ const Filet = () => <View style={{ height: 1, backgroundColor: couleurs.trait }}
 export default function Reglages() {
   const { choix, mode, setChoix } = useTheme();
   const { profil, modifier } = useProfil();
+  const { choix: commune, retenue, oublier } = useSelection();
   const { ouvrir: ouvrirBienvenue } = useBienvenue();
   const bas = useBasSur();
   const systeme = choix === "systeme";
@@ -100,6 +102,8 @@ export default function Reglages() {
           onPress={() => { modifier({ prenom: "" }); ouvrirBienvenue(); }} />
         <Filet />
         <Ligne icone="location-outline" texte="Changer de commune" onPress={() => router.push("/")} />
+        {/* 01/12/2026 (C1) : « Oublier » quitte l'accueil pour ici ; il n'existe que si une commune est retenue. */}
+        {retenue ? <><Filet /><Ligne icone="trash-outline" texte={commune && commune.insee === retenue.c ? `Oublier ${commune.nom} sur cet appareil` : "Oublier la commune retenue sur cet appareil"} onPress={oublier} role="button" /></> : null}
       </Groupe>
 
       {/* 28/11/2026 (porteur) : les réseaux de Repère ; rien tant qu'aucune adresse n'est réglée (app.json). */}

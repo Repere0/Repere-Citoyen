@@ -28,6 +28,7 @@ import { phrasePosition } from "./phrases.js";
 import { parHabitant } from "./visuels.js";
 import { visibleAuNiveau } from "./profil.js";
 import { GLOSSAIRE } from "./mots.js";
+import { de } from "./phrases.js";
 
 /* Échelon de chaque modèle : le vote et la circonscription sont nationaux (Assemblée) ;
    le budget et le maire sont locaux. Le réglage « Ma rue » écarte le national (profil.js). */
@@ -61,7 +62,7 @@ const trouve = (rapports, re) => (rapports || []).find(r => r && re.test(r.v || 
 const BUDGET = [
   { id: "b-recettes", source: "comptes", texte: c => c.hab.recettes !== null ? `En ${c.an}, ${c.nom} a encaissé ${eur(c.hab.recettes)} € par habitant.` : null },
   { id: "b-depenses", source: "comptes", texte: c => c.hab.depenses !== null ? `En ${c.an}, ${c.nom} a dépensé ${eur(c.hab.depenses)} € par habitant.` : null },
-  { id: "b-dette", source: "comptes", texte: c => c.hab.dette !== null ? `En ${c.an}, la dette de ${c.nom} s'élève à ${eur(c.hab.dette)} € par habitant.` : null },
+  { id: "b-dette", source: "comptes", texte: c => c.hab.dette !== null ? `En ${c.an}, la dette ${de(c.nom)} s'élève à ${eur(c.hab.dette)} € par habitant.` : null },
   { id: "b-investissement", source: "comptes", texte: c => c.hab.investissement !== null ? `En ${c.an}, ${c.nom} a consacré ${eur(c.hab.investissement)} € par habitant à l'investissement.` : null },
   { id: "b-salaires", source: "comptes", texte: c => c.hab.salaires !== null ? `En ${c.an}, ${c.nom} a versé ${eur(c.hab.salaires)} € par habitant à ses agents.` : null },
   { id: "b-impots", source: "comptes", texte: c => c.hab.impots !== null ? `En ${c.an}, les impôts et taxes représentent ${eur(c.hab.impots)} € par habitant à ${c.nom}.` : null },
@@ -76,8 +77,8 @@ const BUDGET = [
   { id: "b-part-salaires", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /salaires/); return r ? `Sur 100 € dépensés à ${c.nom} en ${c.an} : ${r.v}.` : null; } },
   { id: "b-part-investir", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /investir/); return r ? `Sur 100 € dépensés à ${c.nom} en ${c.an} : ${r.v}.` : null; } },
   { id: "b-part-impots", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /impôts/); return r ? `Sur 100 € encaissés à ${c.nom} : ${r.v}.` : null; } },
-  { id: "b-dette-recettes", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /mois de recettes/); return r ? `L'encours de dette de ${c.nom} représente ${r.v}.` : null; } },
-  { id: "b-annee", source: "comptes", texte: c => c.an ? `Les comptes les plus récents de ${c.nom} sont ceux de ${c.an}.` : null },
+  { id: "b-dette-recettes", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /mois de recettes/); return r ? `L'encours de dette ${de(c.nom)} représente ${r.v}.` : null; } },
+  { id: "b-annee", source: "comptes", texte: c => c.an ? `Les comptes les plus récents ${de(c.nom)} sont ceux de ${c.an}.` : null },
   /* Évolutions entre deux exercices de la MÊME commune (V52) : un calcul, annoncé comme tel.
      Refusé faute de donnée : dotations de l'État, capacité d'autofinancement, dépenses de
      fonctionnement, charges de personnel au sens du compte (la ligne « comptes » ne les porte pas). */
@@ -93,7 +94,7 @@ function evolution(c, cle, sujet, verbe, haut, bas) {
   const pct = Math.round((c.hab[cle] - p.hab[cle]) / p.hab[cle] * 100);
   if (pct === 0) return null;
   const sens = pct > 0 ? `${verbe === "a" ? "a" : "ont"} ${haut}` : `${verbe === "a" ? "a" : "ont"} ${bas}`;
-  return `${sujet} de ${c.nom} ${sens} de ${Math.abs(pct)} % entre ${p.an} et ${c.an}.`;
+  return `${sujet} ${de(c.nom)} ${sens} de ${Math.abs(pct)} % entre ${p.an} et ${c.an}.`;
 }
 
 /* L'exercice qui précède le dernier, avec ses montants par habitant, s'il existe. */
@@ -111,7 +112,7 @@ export function exercicePrecedent(comptes, an) {
 const ELUS = [
   { id: "e-circonscription", source: "elus", texte: c => c.vote && c.vote.circo ? `${c.nom} est dans la ${ordinal(c.vote.circo)} circonscription.` : null },
   { id: "e-partagee", source: "elus", texte: c => c.nbCircos > 1 ? `${c.nom} est partagée entre ${c.nbCircos} circonscriptions : votre député dépend de votre adresse.` : null },
-  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire de ${c.nom} est ${c.maire}.` : null },
+  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire ${de(c.nom)} est ${c.maire}.` : null },
   { id: "e-vote", source: "scrutin", texte: c => {
       const v = c.vote;
       if (!v || !v.sc || !v.sc.d) return null;

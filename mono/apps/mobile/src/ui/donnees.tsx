@@ -106,5 +106,7 @@ export function espacesFines(texte: string, taille: number = 16): ReactNode {
   const morceaux = texte.split(/[   ]/);
   if (morceaux.length < 2) return texte;
   const t = taille;
-  return morceaux.flatMap((m, i) => (i ? [<Text key={i} style={{ fontSize: t, letterSpacing: 0 }}>{" "}</Text>, m] : [m]));
+  /* 01/12/2026 (méga-bench UX, UX-08) : espace INSÉCABLE. Avec une espace ordinaire, « 2 495 € » se coupait en « 2 » /
+     « 495 € » quand le texte est grand (réglage A 26). */
+  return morceaux.flatMap((m, i) => (i ? [<Text key={i} style={{ fontSize: t, letterSpacing: 0 }}>{"\u00a0"}</Text>, m] : [m]));
 }

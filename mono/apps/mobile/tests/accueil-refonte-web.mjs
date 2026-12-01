@@ -31,7 +31,7 @@ verifier(await sous.evaluate(e => getComputedStyle(e).fontSize) === "16px", "le 
 const champ = page.getByLabel(/Où habitez-vous/);
 verifier(await champ.getAttribute("placeholder") === "Votre ville ou code postal", "le champ de recherche dit « Votre ville ou code postal » (plus d'exemple Melun)");
 /* 17/11/2026 (porteur) : sans commune, l'accueil ne contient QUE la recherche, quatre cartes et « Soutenir Repère ». */
-const cartes = ["Présidentielle 2027", "Le Parlement", "Mes élus", "Quiz civique"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
+const cartes = ["Présidentielle 2027", "Le Parlement", "Trouver mes élus", "Quiz civique"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
 const soutenir = page.getByTestId("soutenir-accueil");
 const ys = [await y(bonjour), await y(sous), await y(champ), await y(cartes[0]), await y(soutenir)];
 verifier(ys.every((v, i) => i === 0 || v > ys[i - 1]), "ordre : Bonjour, sous-titre, recherche, cartes, Soutenir (" + ys.map(Math.round).join(" < ") + ")");

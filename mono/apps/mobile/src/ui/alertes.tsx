@@ -54,13 +54,12 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
   /* Jamais demandé : une proposition, refusable en un geste. Rien ne bloque l'accueil. */
   if (sujets === null) return (
     <View style={carte} testID="alertes-proposition">
-      <View style={{ flexDirection: "row", gap: PAS * 3, alignItems: "flex-start" }}>
-        <Ionicons name="notifications-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-        <View style={{ flex: 1, gap: PAS }}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Être prévenu de ce qui change ?</Text>
-          <Text style={TYPO.note}>À chaque ouverture, Repère vous dit ce qui a été publié sur vos sujets. Rien n'est envoyé : tout reste sur cet appareil.</Text>
-        </View>
+      {/* 01/12/2026 (accueil en 2 écrans) : l'icône sur la ligne du titre, le texte sur toute la largeur. */}
+      <View style={{ flexDirection: "row", gap: PAS * 2, alignItems: "center" }}>
+        <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>Être prévenu de ce qui change ?</Text>
       </View>
+      <Text style={TYPO.note}>À chaque ouverture, Repère vous dit ce qui a été publié sur vos sujets. Rien n'est envoyé : tout reste sur cet appareil.</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         <Action plein texte="Choisir mes sujets" testID="alertes-choisir" onPress={() => { modifier({ alertes: ["votes", "budgets", "elections", "actus"] }); router.push("/reglages"); }} />
         <Action texte="Non merci" testID="alertes-refuser" onPress={() => modifier({ alertes: [] })} />

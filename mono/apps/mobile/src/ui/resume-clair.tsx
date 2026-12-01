@@ -25,6 +25,8 @@ export function ResumeClair({ resume, lienOfficiel }: { resume: Resume; lienOffi
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="sparkles-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>En clair</Text>
+        {/* 01/12/2026 (porteur, décision C4) : à côté des étincelles, « IA, relue » : seuls des textes validés s'affichent. */}
+        <Text style={TYPO.micro}>IA, relue</Text>
       </View>
       <Text style={TYPO.corps}>{r.texte}</Text>
       <Text style={TYPO.micro}>{mentionResume(r.producteur)}</Text>
@@ -46,18 +48,22 @@ type Affichable = { texte: string; producteur: string; url: string; releveLe: st
 /* LE BOUTON ET SA CARTE, COMMUNS (porteur, 27/11/2026 : « même bouton, mention différente »). Vote et texte de loi :
    texte d'IA validé, mentions « Généré par IA » et « Relu ». Budget : texte calculé, mention « Calculé par Repère ».
    La mention est toujours écrite : le lecteur sait d'où vient le texte. */
-type Explication = { texte: string; mentions: string[]; url: string; producteur: string; pied: string; indice: string; lien: string };
+/* 01/12/2026 (méga-bench UX, UX-04) : les étincelles disent « IA » ; un calcul de Repère porte une calculatrice. */
+type Explication = { texte: string; mentions: string[]; url: string; producteur: string; pied: string; indice: string; lien: string; icone?: "sparkles-outline" | "calculator-outline" };
 export function BoutonExplication({ e }: { e: Explication }) {
   const [ouvert, setOuvert] = useState(false);
+  const ia = (e.icone || "sparkles-outline") === "sparkles-outline";
   return (
     <View style={{ gap: PAS * 2 }}>
       <Pressable testID="expliquer-simplement" onPress={() => setOuvert(o => !o)} accessibilityRole="button"
-        accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel="Expliquer simplement"
+        accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel={ia ? "Expliquer simplement, IA, relue" : "Expliquer simplement"}
         accessibilityHint={ouvert ? "Replier l'explication" : e.indice}
         style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
           paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-        <Ionicons name="sparkles-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <Ionicons name={e.icone || "sparkles-outline"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>Expliquer simplement</Text>
+        {/* 01/12/2026 (C4) : les étincelles disent « IA, relue » ; un calcul (calculatrice) n'a pas cette mention. */}
+        {ia ? <Text style={[TYPO.micro, { color: couleurs.sourd }]}>IA, relue</Text> : null}
         <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
       {ouvert ? (
@@ -94,7 +100,7 @@ export function ExplicationBudget({ ex, nom, an, source }: { ex: unknown; nom: s
   const texte = explicationBudget(ex, { nom, an });
   if (!texte || !source || !source.url) return null;
   return <BoutonExplication e={{
-    texte, url: source.url, producteur: "OFGL", lien: "Lire les comptes officiels",
+    texte, url: source.url, producteur: "OFGL", lien: "Lire les comptes officiels", icone: "calculator-outline",
     mentions: [mentionCalcul(source.producteur || "OFGL", source.maj ? dateFr(source.maj) : null)],
     pied: source.licence ? `Licence : ${source.licence}` : "",
     indice: "Déplier une explication en mots simples, calculée par Repère à partir des comptes publiés",

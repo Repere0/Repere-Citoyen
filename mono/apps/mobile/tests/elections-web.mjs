@@ -45,22 +45,21 @@ try {
   const a = await accueilA(navigateur, [2026, 10, 31]);
   const n = jours(2026, 10, 31);
   verifier(n === 169, `calcul attendu : ${n} jours entre le 31/10/2026 et le 18/04/2027`);
-  verifier(a.texte.includes("Élection présidentielle"), "31/10/2026 : la carte « Élection présidentielle » s'affiche");
-  /* 07/11/2026 : la durée s'affiche en grand, la date à côté (« 169 » puis « jours · 18 avril 2027 »). */
-  verifier(a.texte.replace(/\s+/g, " ").includes(`${n} jours · 18 avril 2027`), `31/10/2026 : « ${n} jours · 18 avril 2027 »`);
-  verifier(a.texte.includes("Comment voter ?"), "31/10/2026 : le lien « Comment voter ? » est présent");
+  /* 01/12/2026 (porteur, accueil en 2 écrans) : la carte du rappel a quitté l'accueil d'une commune ; le rappel vit dans
+     le lien « Présidentielle 2027 » d'« Aller plus loin », sous la même règle (180 jours, lib/elections.ts). */
+  verifier(a.texte.includes(`Présidentielle 2027 · dans ${n} jours`), `31/10/2026 : « Présidentielle 2027 · dans ${n} jours »`);
   verifier(a.erreurs.length === 0, "31/10/2026 : aucune erreur JavaScript");
   await a.contexte.close();
 
   /* 1er octobre 2026 : 199 jours, au-delà des 180 : la carte est masquée. */
   const b = await accueilA(navigateur, [2026, 10, 1]);
   verifier(jours(2026, 10, 1) > 180, "calcul : 1er octobre 2026 est au-delà de 180 jours");
-  verifier(!b.texte.includes("Élection présidentielle"), "01/10/2026 (au-delà de 180 jours) : la carte est masquée");
+  verifier(b.texte.includes("Présidentielle 2027") && !/Présidentielle 2027 · dans/.test(b.texte), "01/10/2026 (au-delà de 180 jours) : le lien reste, sans compte à rebours");
   await b.contexte.close();
 
   /* 18 avril 2027 : le jour du scrutin. */
   const c = await accueilA(navigateur, [2027, 4, 18]);
-  verifier(c.texte.includes("aujourd'hui (18 avril 2027)"), "18/04/2027 : « aujourd'hui (18 avril 2027) »");
+  verifier(c.texte.includes("Présidentielle 2027 · aujourd'hui"), "18/04/2027 : « Présidentielle 2027 · aujourd'hui »");
   await c.contexte.close();
 } catch (e) {
   verifier(false, "parcours interrompu : " + e.message.split("\n")[0]);

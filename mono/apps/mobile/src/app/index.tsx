@@ -58,6 +58,7 @@ import { HeroBureau } from "../ui/bureau/hero";
 import { useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de, que } from "@repere/core";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
    Dark Luxury en sombre). Il était sombre en toutes circonstances depuis le 30/10/2026. */
@@ -96,7 +97,7 @@ const POSITION_MOT: Record<string, string> = { p: "Pour", c: "Contre", a: "Abste
    jamais un texte écrit à la main. Sans part des salaires, on garde le titre neutre. */
 const accroche = (a: Argent) => a.repartition
   ? `Sur 100 € dépensés à ${a.nom}, ${a.repartition.sal} € vont aux salaires des agents.`
-  : `L'argent de ${a.nom}`;
+  : `L'argent ${de(a.nom)}`;
 /* Sans commune retenue, la carte montre un exemple, dit comme tel : Melun. */
 const EXEMPLE = { insee: "77288", nom: "Melun" };
 /* COMMUNES RECENTES, POUR LA SESSION SEULEMENT (bloc D, 30/10/2026) : une variable en
@@ -160,7 +161,7 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
       {position ? <SensVote cle={position} texte={POSITION_MOT[position]} /> : <Text style={s.legende}>Le relevé de l'Assemblée ne donne pas de position vérifiable pour ce scrutin.</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
         <Text style={[s.legende, { flex: 1 }]}>{date} · {titre}</Text>
-        <PourquoiJeVois etiquette={exemple ? "l'exemple de vote" : `le vote de ${nom}`} couleur={D.encre} fond={D.voile}
+        <PourquoiJeVois etiquette={exemple ? "l'exemple de vote" : `le vote ${de(nom)}`} couleur={D.encre} fond={D.voile}
           p={{ source: { texte: exemple ? `Assemblée nationale, scrutin n° ${VOTE.n} du ${date}` : `Assemblée nationale, scrutin du ${date}`, lien },
             calcul: "Repère affiche la position du député et le décompte tels que l'Assemblée les publie pour ce scrutin. La position n'est retenue que si les deux relevés de l'Assemblée se correspondent ; sinon, aucune position n'est affichée.",
             ici: exemple ? "Exemple : affiché tant que votre commune n'est pas choisie, pour montrer la carte." : "Affiché parce que c'est le dernier vote publié de votre député." }} />
@@ -169,12 +170,12 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
         <BarreVote dec={dec} />
       </Details>
       <Pressable onPress={() => setTout(true)} accessibilityRole="button"
-        accessibilityLabel={`Tout voir sur le vote de ${nom} : scrutin, décompte, lecture, lien officiel`}
+        accessibilityLabel={`Tout voir sur le vote ${de(nom)} : scrutin, décompte, lecture, lien officiel`}
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : scrutin et lecture</Text>
       </Pressable>
-      <SignalerErreur contexte={`le vote de ${nom}`} donnee={`${date} · ${titre} · ${exemple ? "exemple" : nom}`} />
-      <ModaleExhaustif titre={`Vote de ${nom}`} visible={tout} onFermer={() => setTout(false)} sections={[
+      <SignalerErreur contexte={`le vote ${de(nom)}`} donnee={`${date} · ${titre} · ${exemple ? "exemple" : nom}`} />
+      <ModaleExhaustif titre={`Vote ${de(nom)}`} visible={tout} onFermer={() => setTout(false)} sections={[
         { titre: "Le scrutin", contenu: `${date} · ${titre}`, source: "Assemblée nationale" },
         { titre: "Le décompte", contenu: dec ? decompte(dec) : "Le décompte n'est pas publié pour ce scrutin." },
         { titre: "Comment Repère lit la position", contenu: exemple
@@ -199,7 +200,7 @@ const ACCES: { ouvrir: () => void; texte: string; sous: string; etiquette: strin
   { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle 2027", sous: "Élection de 2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", couleur: couleurs.dept },
   { ouvrir: () => router.push("/pour-vous"), texte: "Pour vous", sous: "Selon vos sujets", etiquette: "Pour vous : ce qui a été publié selon votre vue", icone: "bookmark", couleur: couleurs.region },
   { ouvrir: () => router.push("/scrutins"), texte: "Le Parlement", sous: "Assemblée et Sénat", etiquette: "Le Parlement : l'Assemblée nationale et le Sénat, leur composition et les votes publics", icone: "business", couleur: couleurs.france },
-  { ouvrir: () => router.push("/elus"), texte: "Mes élus", sous: "Du maire au député", etiquette: "Mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
+  { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", sous: "Du maire au député", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
 ];
 /* ACCUEIL SANS COMMUNE (17/11/2026, porteur) : la recherche, quatre cartes, « Soutenir Repère », rien d'autre.
    « Pour vous » cède sa place au quiz : sans commune, ce fil n'a rien à montrer (il reste dans « Aujourd'hui »),
@@ -443,7 +444,7 @@ export default function Accueil() {
                     <View style={{ flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", columnGap: PAS * 2 }}>
                       <Text style={s.chiffre}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text>
                       <Text style={s.legende}>par habitant · {argent.an}</Text>
-                      <PourquoiJeVois etiquette={`le montant de ${argent.nom}`} couleur={D.encre} fond={D.voile}
+                      <PourquoiJeVois etiquette={`le montant ${de(argent.nom)}`} couleur={D.encre} fond={D.voile}
                         p={{ source: { texte: `Observatoire des finances et de la gestion publique locales (OFGL), comptes ${argent.an}${(index as any)?.sources?.comptes?.maj ? `, publiés le ${dateFr((index as any).sources.comptes.maj)}` : ""}`, lien: urlComptes },
                           calcul: USAGE_PAR_HABITANT,
                           ici: `Affiché parce que ce sont les comptes publiés les plus récents pour ${argent.nom} (${argent.an}).` }} />
@@ -471,19 +472,19 @@ export default function Accueil() {
                             <PourquoiJeVois etiquette={`la comparaison à la commune médiane`} couleur={D.encre} fond={D.voile}
                               p={{ source: { texte: `Observatoire des finances et de la gestion publique locales (OFGL), comptes ${moyenne.an}`, lien: urlComptes },
                                 calcul: `Repère classe les ${moyenne.n.toLocaleString("fr-FR")} communes de la région pour ${moyenne.an} selon leur dépense par habitant. La médiane est celle de la commune du milieu : la moitié dépense moins, l'autre moitié plus. Repère calcule cette médiane ; l'OFGL ne la publie pas.`,
-                                ici: `Affiché parce que ${argent.nom} est la commune retenue et que ses comptes ${moyenne.an} sont publiés, comme ceux des communes de sa région.` }} />
+                                ici: `Affiché parce ${que(argent.nom)} est la commune retenue et que ses comptes ${moyenne.an} sont publiés, comme ceux des communes de sa région.` }} />
                           </View>
                         ) : null}
                         {argent.avant ? <Text style={s.contexte}>En {argent.avant.an} : {argent.avant.depenses.toLocaleString("fr-FR")} € par habitant</Text> : null}
                       </Details>
                     ) : null}
                     <Pressable onPress={() => setBudgetTout(true)} accessibilityRole="button"
-                      accessibilityLabel={`Tout voir sur le budget de ${argent.nom} : méthode, sources, lien officiel`}
+                      accessibilityLabel={`Tout voir sur le budget ${de(argent.nom)} : méthode, sources, lien officiel`}
                       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
                       <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : méthode et sources</Text>
                     </Pressable>
-                    <SignalerErreur contexte={`le budget de ${argent.nom}`} donnee={`${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}`} />
-                    <ModaleExhaustif titre={`Budget de ${argent.nom}`} visible={budgetTout} onFermer={() => setBudgetTout(false)} sections={[
+                    <SignalerErreur contexte={`le budget ${de(argent.nom)}`} donnee={`${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}`} />
+                    <ModaleExhaustif titre={`Budget ${de(argent.nom)}`} visible={budgetTout} onFermer={() => setBudgetTout(false)} sections={[
                       { titre: "Le montant", contenu: `${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}. ${USAGE_PAR_HABITANT}`, source: "Observatoire des finances et de la gestion publique locales (OFGL)" },
                       { titre: "La répartition", contenu: repartition ? `Sur 100 € dépensés : ${repartition.sal} € vont aux salaires des agents, ${repartition.inv} € aux investissements, ${repartition.aut} € aux autres dépenses.` : "Les comptes publiés ne permettent pas de calculer cette répartition.", source: "Observatoire des finances et de la gestion publique locales (OFGL)" },
                       { titre: "Comment Repère calcule", contenu: METHODE_COMPTES },

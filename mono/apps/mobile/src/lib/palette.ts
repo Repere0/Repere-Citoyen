@@ -99,10 +99,11 @@ export const ECHELONS_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
 /* Teintes d'échelon : fond de carte + quelques pour cent de l'échelon. Chacune
    reste sous l'amplitude 24 (invariant 7) et porte un texte encre à plus de
    12:1. Clair : valeurs de main, inchangées. */
+/* 01/12/2026 (C9) : teintes de la commune et de l'intercommunalité recalculées sur l'or et le gris, même dose. */
 export const TEINTES_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
-  clair: { ville: "#dbeaee", agglo: "#e4f3f7", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8" },
+  clair: { ville: "#EEE9DB", agglo: "#F0F0F0", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8" },
   /* 28/11/2026 : recalculées sur la carte Zinc-900, même dose d'échelon qu'avant ; « France » devient un gris neutre. */
-  sombre: { ville: "#171D21", agglo: "#172126", dept: "#302118", region: "#1F192C", france: "#1F1F22" },
+  sombre: { ville: "#1E1D1A", agglo: "#1F1F21", dept: "#302118", region: "#1F192C", france: "#1F1F22" },
 };
 
 export const NEUTRES_PAR_MODE: Record<Mode, Neutres> = { clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE };
