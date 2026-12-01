@@ -85,3 +85,8 @@ test("la garde attrape chaque faute sur un workflow fautif (preuve qu'elle n'est
   assert.deepEqual(nonEpingles(sain), []);
   assert.equal(nonEpingles(fautif).length, 1);
 });
+
+test("lot B : chaque action est epinglee sur un SHA complet (une etiquette @v7 se deplace, un SHA non)", () => {
+  const toutes = workflows.flatMap(w => nonEpingles(w.texte).map(f => `${w.nom} ${f}`));
+  assert.deepEqual(toutes, []);
+});

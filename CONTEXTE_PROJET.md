@@ -504,8 +504,8 @@ mesurés en local, au kilo-octet près.
 
 **Les décisions qui ne se rediscutent pas sans argument neuf :**
 
-1. **Aucun serveur applicatif en production.** `mono/apps/api` sert au
-   développement seulement. En production, `data/` est publié tel quel.
+1. **Aucun serveur applicatif, nulle part.** Le serveur de développement Fastify (ancien dossier apps/api) a été
+   supprimé le 01/12/2026 (méga-patch sécurité) : en développement comme en production, `data/` est servi tel quel.
 2. **Aucune adresse ne porte un code de commune.** Une seule fonction compose les
    adresses (`client.js`), et un contrôle vérifie qu'aucune autre ne le fait.
 3. **Deux caches de service worker, pas un.** La coquille est versionnée par le

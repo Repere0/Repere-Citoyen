@@ -79,7 +79,7 @@ jobs:
           [ -n "$CLOUDFLARE_DEPLOY_HOOK" ] && echo "crochet=oui" >> "$GITHUB_OUTPUT" || echo "crochet=non" >> "$GITHUB_OUTPUT"
 
       - name: Recuperer le depot
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # 16/11/2026 : depuis checkout v6, le jeton du workflow n'est plus un simple
         # http.extraheader de .git/config mais un fichier inclus (includeIf) que
         # `git config --unset-all` ne retire pas. Il l'emportait sur le jeton de l'App :
@@ -89,7 +89,7 @@ jobs:
           persist-credentials: false
 
       - name: Installer Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -170,7 +170,7 @@ jobs:
 
       - name: Garder les sorties d'essai (hors main)
         if: always() && env.HORS_MAIN == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: collectes-essai
           path: |
@@ -195,7 +195,7 @@ jobs:
         id: jeton
         if: steps.secrets.outputs.app == 'oui' && env.HORS_MAIN != 'true'
         continue-on-error: true
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.COLLECTE_APP_ID }}
           private-key: ${{ secrets.COLLECTE_APP_KEY }}

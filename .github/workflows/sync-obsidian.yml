@@ -50,7 +50,7 @@ jobs:
           COLLECTE_APP_ID: ${{ secrets.COLLECTE_APP_ID }}
         run: '[ -n "$COLLECTE_APP_ID" ] && echo "app=oui" >> "$GITHUB_OUTPUT" || echo "app=non" >> "$GITHUB_OUTPUT"'
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -67,7 +67,7 @@ jobs:
       - name: Jeton de l'App repere-collecte
         id: jeton
         if: steps.secrets.outputs.app == 'oui'
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.COLLECTE_APP_ID }}
           private-key: ${{ secrets.COLLECTE_APP_KEY }}
