@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CONSIGNES, codeDeSortie, genererLot, messages } from "../scripts/generer_resumes.mjs";
+import { CONSIGNES, codeDeSortie, genererLot, messages, CONSIGNE_DONNEE } from "../scripts/generer_resumes.mjs";
 import { controlerResume, publier } from "../scripts/resumes-clairs.mjs";
 import { preparerExplications, sourceVote } from "../scripts/sources-explications.mjs";
 
@@ -40,7 +40,9 @@ test("la consigne du vote est envoyée ; le brouillon porte sa clé et attend la
   let envoye = null;
   const fetchImpl = async (u, init) => { envoye = JSON.parse(init.body); return faux("Les députés ont voté sur la loi pour une montagne vivante : 376 pour, 92 contre et 4 abstentions.")(); };
   const c = await genererLot([{ type: "vote", cle: "scrutin:8421", texte: t, url: URL, producteur: "Assemblée nationale", scrutins: ["8421"] }], { cle: "k", fetchImpl, jour: "2026-11-27", sortie: d });
-  assert.equal(envoye.messages[0].content, CONSIGNES.vote);
+  /* 01/12/2026 (lot C) : la consigne du vote, mot pour mot, EN TETE ; la clause anti-injection ensuite. */
+  assert.ok(envoye.messages[0].content.startsWith(CONSIGNES.vote), envoye.messages[0].content);
+  assert.ok(envoye.messages[0].content.endsWith(CONSIGNE_DONNEE));
   assert.ok(c[0].ok, c[0].erreurs.join("|"));
   const f = JSON.parse(fs.readFileSync(path.join(d, "scrutin-8421.json"), "utf8"));
   assert.equal(f.cle, "scrutin:8421"); assert.equal(f.type, "vote"); assert.equal(f.valide, false);

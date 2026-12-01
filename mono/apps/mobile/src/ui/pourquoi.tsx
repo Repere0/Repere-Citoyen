@@ -2,10 +2,11 @@
  * chiffre ou d'un vote ouvre la même feuille que « Tout voir » : trois sections, la source,
  * le calcul, la raison de l'affichage ici. Chaque texte est écrit par le code qui l'affiche. */
 import { useState } from "react";
-import { Linking, Pressable, Text } from "react-native";
+import { Pressable, Text } from "react-native";
 import { CIBLE, couleurs, TYPO } from "../lib/theme";
 import { ModaleExhaustif } from "./modale-exhaustif";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export type Pourquoi = { source: { texte: string; lien?: string | null }; calcul: string; ici: string };
 
@@ -20,7 +21,7 @@ export function PourquoiJeVois({ p, etiquette, couleur, fond }: { p: Pourquoi; e
       </Pressable>
       <ModaleExhaustif titre="Pourquoi je vois ça" visible={ouvert} onFermer={() => setOuvert(false)} sections={[
         { titre: "Source", contenu: p.source.lien
-          ? <Pressable onPress={() => Linking.openURL(p.source.lien as string)} accessibilityRole="link" accessibilityLabel={`${p.source.texte}, ouvre un site externe`}
+          ? <Pressable onPress={() => ouvrirLien(p.source.lien as string)} accessibilityRole="link" accessibilityLabel={`${p.source.texte}, ouvre un site externe`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
               <Text style={TYPO.corps}>{p.source.texte} (site externe)</Text>
             </Pressable>

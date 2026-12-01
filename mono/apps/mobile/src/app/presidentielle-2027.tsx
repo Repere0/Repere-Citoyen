@@ -14,7 +14,7 @@
  * (Wikimedia Commons), rapprochée avec certitude, avec son crédit ; sinon les initiales sur fond neutre. */
 import { Details } from "../ui/details";
 import { useState } from "react";
-import { Linking, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack } from "expo-router";
 import { SquelettesListe } from "../ui/squelette";
@@ -36,6 +36,7 @@ import { Onglets } from "../ui/stitch";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Onglet = "candidats" | "debats" | "meetings";
 type Partie = "etapes" | "regles" | "candidats" | "voter";
@@ -50,7 +51,7 @@ const PAS_ARRIVE = { titre: "Ces données ne sont pas arrivées jusqu'à cet app
 
 function Ligne({ date, titre, sous, sourceUrl }: { date: string; titre: string; sous: string; sourceUrl: string }) {
   return (
-    <Pressable onPress={() => Linking.openURL(sourceUrl)} accessibilityRole="link"
+    <Pressable onPress={() => ouvrirLien(sourceUrl)} accessibilityRole="link"
       accessibilityLabel={`${titre}, ${dateFr(date.slice(0, 10))}, ${sous}. Ouvrir la source, site externe`}
       style={({ pressed }) => ({ flexDirection: "row", gap: PAS * 3, padding: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
       <View style={{ width: 96 }}>
@@ -122,7 +123,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
           </Pressable>
         ) : null}
         {c.programmeUrl ? (
-          <Pressable onPress={() => Linking.openURL(c.programmeUrl as string)} accessibilityRole="link"
+          <Pressable onPress={() => ouvrirLien(c.programmeUrl as string)} accessibilityRole="link"
             accessibilityLabel={`Voir le programme de ${nom}, ouvre un site externe`}
             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
             <Text style={[TYPO.note, { color: couleurs.encre }]}>Programme ↗</Text>
@@ -130,7 +131,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
         ) : null}
         {/* 14/11/2026 (porteur) : le site de campagne, lien seulement, affiché quand il existe. Aucun contenu repris. */}
         {c.siteCampagne ? (
-          <Pressable onPress={() => Linking.openURL(c.siteCampagne as string)} accessibilityRole="link"
+          <Pressable onPress={() => ouvrirLien(c.siteCampagne as string)} accessibilityRole="link"
             accessibilityLabel={`Site de campagne de ${nom}, ouvre un site externe`}
             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
             <Text style={[TYPO.note, { color: couleurs.encre }]}>Site de campagne ↗</Text>
@@ -138,7 +139,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
         ) : null}
       </View>
       {sources && c.sources ? c.sources.map(x => (
-        <Pressable key={x.url} onPress={() => Linking.openURL(x.url)} accessibilityRole="link"
+        <Pressable key={x.url} onPress={() => ouvrirLien(x.url)} accessibilityRole="link"
           accessibilityLabel={`Source : ${x.producteur}, ${dateFr(x.date)}, ouvre un site externe`}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
           <Text style={[TYPO.note, { color: couleurs.lien }]}>{x.producteur} · {dateFr(x.date)} ↗</Text>
@@ -190,7 +191,7 @@ export default function Presidentielle2027() {
             ))}
           </View>
         ) : null}
-        <Pressable onPress={() => Linking.openURL(DEMARCHES[0].url)} accessibilityRole="link"
+        <Pressable onPress={() => ouvrirLien(DEMARCHES[0].url)} accessibilityRole="link"
           accessibilityLabel={`${DEMARCHES[0].texte}, ouvre le site officiel service-public`}
           style={({ pressed }) => ({ minHeight: CIBLE + 4, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 6, backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>
           <Text style={{ fontSize: 16, fontFamily: POLICE.section, color: ACCENTS.surAutorite }}>Vérifier mon inscription</Text>
@@ -310,7 +311,7 @@ export default function Presidentielle2027() {
       ) : null}
 
       {d.meta ? (
-        <Pressable onPress={() => Linking.openURL(d.meta!.source.url)} accessibilityRole="link"
+        <Pressable onPress={() => ouvrirLien(d.meta!.source.url)} accessibilityRole="link"
           accessibilityLabel={`Source de la liste des candidats : ${d.meta.source.producteur}, relevé le ${dateFr(d.meta.lastUpdate)}, ouvre un site externe`}
           style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
           <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />

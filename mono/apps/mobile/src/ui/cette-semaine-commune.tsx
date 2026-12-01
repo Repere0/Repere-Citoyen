@@ -18,7 +18,7 @@
  * et un lien vers l'ecran Actualites (« Voir les dernières publications »).
  * Une date de publication dans le futur n'est pas montree avant ce jour. */
 import { useEffect, useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import { ageReleve, dateFr } from "@repere/core";
 import { actusFlux, chargerActuellesRss, chargerActusHebdo } from "../lib/donnees";
@@ -28,6 +28,7 @@ import { PartagerCarte } from "./partage/bouton-partage";
 import { ActuStory } from "./partage/variantes/actu.story";
 import { ilYa } from "./fraicheur";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Entree = { titre?: string; resume?: string; source?: string; source_nom?: string };
 type Fichier = { semaine?: string; date_publication?: string; communes?: Record<string, Entree> };
@@ -49,7 +50,7 @@ function ActuFlux({ x }: { x: ActuFluxEntree }) {
       <Text style={[TYPO.corps, { fontWeight: "600" }]}>{x.titre}</Text>
       {x.resume ? <Text style={TYPO.corps}>{x.resume}</Text> : null}
       <Text style={TYPO.micro}>Automatique · flux RSS officiel · publiée le {dateFr(x.date)} · {ilYa(ageReleve(x.date) as number)}</Text>
-      <Pressable onPress={() => Linking.openURL(x.lien)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(x.lien)} accessibilityRole="link"
         accessibilityLabel="Source : site de la mairie, ouvre un site externe"
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Source : site de la mairie</Text>
@@ -87,7 +88,7 @@ export function CetteSemaineCommune({ insee, nom }: { insee: string; nom: string
       <Text style={[TYPO.corps, { fontWeight: "600" }]}>{e!.titre}</Text>
       <Text style={TYPO.corps}>{e!.resume}</Text>
       <Text style={TYPO.micro}>Publiée le {dateFr(date as string)} · {ilYa(age as number)}</Text>
-      <Pressable onPress={() => Linking.openURL(e!.source as string)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(e!.source as string)} accessibilityRole="link"
         accessibilityLabel={`Source : ${e!.source_nom || "page officielle"}, ouvre un site externe`}
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Source : {e!.source_nom || "page officielle"}</Text>

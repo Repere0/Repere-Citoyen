@@ -3,12 +3,13 @@
  * (décision D2 du porteur) : aucune adresse n'est écrite dans le code. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
-import { Linking, ScrollView, Text } from "react-native";
+import { ScrollView, Text } from "react-native";
 import { Stack, router } from "expo-router";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Bouton, Carte } from "../lib/composants";
 import { Logo } from "../ui/logo";
 import { niveauTitre } from "../ui/titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL;
 const CORPS_AVIS = "Ce que j'ai aimé :\n\nCe qui m'a gêné :\n\nUne idée :\n";
@@ -28,8 +29,8 @@ export default function APropos() {
       </Carte>
       {CONTACT ? (
         <>
-          <Bouton texte="Signaler un bug" onPress={() => Linking.openURL(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} discret />
-          <Bouton texte="Donner mon avis" onPress={() => Linking.openURL(`mailto:${CONTACT}?subject=${encodeURIComponent("Feedback Repère")}&body=${encodeURIComponent(CORPS_AVIS)}`)} discret />
+          <Bouton texte="Signaler un bug" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} discret />
+          <Bouton texte="Donner mon avis" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Feedback Repère")}&body=${encodeURIComponent(CORPS_AVIS)}`)} discret />
         </>
       ) : (
         <Text style={TYPO.note}>Contact : bientôt disponible dans la bêta.</Text>

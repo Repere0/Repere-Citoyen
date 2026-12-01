@@ -2,12 +2,13 @@
  * Point gris neutre (POINT_ETAPE), trait fin, date puis libellé officiel, lien seulement s'il
  * existe. Aucun plafond de taille : le texte suit le Dynamic Type et Confort de lecture.
  * Liste vide : rien n'est rendu (pas de cadre vide, invariant 5). */
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { POINT_ETAPE } from "../lib/palette";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export type Etape = { date: string; fin?: string | null; libelle: string; lien: string | null };
 
@@ -28,7 +29,7 @@ export function Timeline({ etapes, etiquette }: { etapes: Etape[]; etiquette?: s
             <Text style={TYPO.donnee}>{quand(e)}</Text>
             <Text style={[TYPO.corps, { color: couleurs.encre }]}>{e.libelle}</Text>
             {e.lien ? (
-              <Pressable onPress={() => Linking.openURL(e.lien as string)} accessibilityRole="link"
+              <Pressable onPress={() => ouvrirLien(e.lien as string)} accessibilityRole="link"
                 accessibilityLabel={`${quand(e)} : ${e.libelle}. Ouvrir le document officiel, site externe`}
                 style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: 8, ...enfonce(pressed) })}>
                 <Ionicons name="document-text-outline" size={16} color={couleurs.lien} accessible={false} importantForAccessibility="no" />

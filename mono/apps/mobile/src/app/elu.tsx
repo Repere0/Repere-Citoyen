@@ -27,7 +27,7 @@ import { useBasSur } from "../ui/page";
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useEffect, useState } from "react";
-import { Animated, Linking, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
+import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, repartitionVote, titreLisible } from "@repere/core";
@@ -52,6 +52,7 @@ import { usePhotoElu } from "../lib/photos";
 import { useSelection } from "../lib/selection";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; institution?: string; lieu?: string };
 type Scrutin = { n: string; t: string; d: string; sl?: string; dec?: unknown };
@@ -125,12 +126,12 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
               <Text style={[TYPO.corps, { fontWeight: "600" }]} {...niveauTitre(2)}>Ce que change ce texte</Text>
               <Text style={TYPO.corps}>{resume.axes.replace(/\s*\n\s*/g, " ")}</Text>
               <Text style={TYPO.note}>Résumé de la rédaction Repère{resume.srcn ? `, d'après : ${resume.srcn}` : ""}.</Text>
-              {resume.src ? <Lien texte="Lire la source officielle" etiquette="Lire la source officielle, ouvre un site externe" onPress={() => Linking.openURL(resume.src as string)} /> : null}
+              {resume.src ? <Lien texte="Lire la source officielle" etiquette="Lire la source officielle, ouvre un site externe" onPress={() => ouvrirLien(resume.src as string)} /> : null}
             </View>
           ) : (
             <Text style={TYPO.note}>Repère n'a pas encore de résumé de ce texte. Le scrutin officiel donne le texte complet et le détail des votes.</Text>
           )}
-          {lien ? <Lien texte="Voir le scrutin sur le site de l'Assemblée" etiquette={`${lien.texte}, ouvre un site externe`} onPress={() => Linking.openURL(lien.url)} /> : null}
+          {lien ? <Lien texte="Voir le scrutin sur le site de l'Assemblée" etiquette={`${lien.texte}, ouvre un site externe`} onPress={() => ouvrirLien(lien.url)} /> : null}
           <Pressable onPress={onFermer} accessibilityRole="button"
             style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, marginTop: PAS * 2, ...enfonce(pressed) })}>
             <Text style={[TYPO.corps, { fontWeight: "500" }]}>Fermer</Text>
@@ -283,7 +284,7 @@ export default function Elu() {
                     Message neutre, sans destinataire deviné ; Repère n'envoie rien. */}
                 {!votes.length && etatVote === ETAT_VOTE.POSITION_ABSENTE ? (
                   <View style={{ gap: PAS * 2 }}>
-                    <Pressable onPress={() => Linking.openURL(demandeVotesElu(nom).url)} accessibilityRole="button"
+                    <Pressable onPress={() => ouvrirLien(demandeVotesElu(nom).url)} accessibilityRole="button"
                       accessibilityLabel={`Demander à ${nom} de publier ses votes : ouvre un message pré-rempli dans votre messagerie`}
                       style={({ pressed }) => ({ minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
                         borderRadius: 999, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
@@ -344,7 +345,7 @@ export default function Elu() {
               { titre: "Le répertoire des élus", contenu: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie.", source: srcElus(r.srcElus ?? null)?.producteur },
               { titre: "Ce que Repère n'affiche pas", contenu: "Le patrimoine des élus, et leur présence ou absence aux séances, ne figurent jamais." },
               { titre: "Lien officiel", contenu: lienElus
-                  ? <Pressable onPress={() => Linking.openURL(lienElus)} accessibilityRole="link" accessibilityLabel="Le répertoire des élus, sur le site officiel, ouvre un site externe"
+                  ? <Pressable onPress={() => ouvrirLien(lienElus)} accessibilityRole="link" accessibilityLabel="Le répertoire des élus, sur le site officiel, ouvre un site externe"
                       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
                       <Text style={TYPO.corps}>Le répertoire des élus, sur le site officiel (site externe)</Text>
                     </Pressable>

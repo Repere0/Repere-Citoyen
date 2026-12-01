@@ -10,7 +10,7 @@
  * Si une publication est parue, l'ecran le dit et propose la mise a jour ;
  * il ne recharge jamais de lui-meme ce que le lecteur est en train de lire. */
 import { useEffect, useState } from "react";
-import { AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ageReleve, dateFr } from "@repere/core";
@@ -20,6 +20,7 @@ import {
 import { useCommuneChoisie } from "../lib/useCommune";
 import { feuille, CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export function BandeauFraicheur() {
   const [e, setE] = useState(etatFraicheur());
@@ -81,7 +82,7 @@ export function DateDonnee({ quoi, date, url, testID, avant }: { quoi: string; d
   const jour = date ? String(date).slice(0, 10) : "";
   const age = ageReleve(jour);
   if (age === null || age < 0) return null;
-  const ouvrir = () => (url ? Linking.openURL(url) : router.push("/sources"));
+  const ouvrir = () => (url ? ouvrirLien(url) : router.push("/sources"));
   /* Refonte (porteur, 09/11/2026) : la source en tête d'écran est une icône d'information discrète ;
      le nom accessible dit toujours « Ouvrir la source ». */
   const lienSource = <Ionicons name="information-circle-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />;

@@ -9,11 +9,12 @@
  *   aucun courriel d'élu à ce jour.
  * - SignalerErreur : une ligne « Signaler une erreur » (icone d'alerte) qui ouvre la messagerie, avec le sujet et le
  *   texte de la donnée déjà remplis. */
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { LienSortant } from "../lib/composants";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL || null;
 const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,7 +24,7 @@ export function ContacterElu({ nom, courriel, lienSource, sourceNom }: {
 }) {
   if (courriel && COURRIEL.test(courriel)) {
     return (
-      <Pressable onPress={() => Linking.openURL(`mailto:${courriel}`)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(`mailto:${courriel}`)} accessibilityRole="link"
         accessibilityLabel={`Contacter ${nom} par courriel. Ouvre la messagerie.`}
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
         <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "500" }]}>Contacter {nom} ›</Text>
@@ -42,7 +43,7 @@ export function SignalerErreur({ contexte, donnee }: { contexte: string; donnee:
   const corps = encodeURIComponent(`Ce que j'ai vu dans Repère :\n${donnee}\n\nCe qui est exact, et la source :\n`);
   return (
     <View>
-      <Pressable onPress={() => Linking.openURL(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`)} accessibilityRole="link"
         accessibilityLabel={`Signaler une erreur sur ${contexte}. Ouvre la messagerie.`}
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

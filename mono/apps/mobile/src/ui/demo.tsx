@@ -1,16 +1,17 @@
 /* Bandeau « Version démo » et bouton « Laisser un avis » (17/11/2026). Logique pure : lib/avis.ts. */
-import { Linking, Platform, Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import Constants from "expo-constants";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { COURRIEL_AVIS, lienAvis, MODE_DEMO } from "../lib/avis";
 import { enfonce } from "./mouvement";
 import { router } from "expo-router";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export function ouvrirAvis() {
   if (!COURRIEL_AVIS) return;
   const navigateur = Platform.OS === "web" && typeof navigator !== "undefined" ? navigator.userAgent : null;
-  Linking.openURL(lienAvis(COURRIEL_AVIS, {
+  ouvrirLien(lienAvis(COURRIEL_AVIS, {
     version: Constants.expoConfig?.version || "inconnue", date: new Date(),
     plateforme: `${Platform.OS} ${String(Platform.Version ?? "")}`.trim(), navigateur,
   })).catch(() => {});

@@ -3,7 +3,7 @@
  * interrupteurs. Tout ce qui est réglé ici s'écrit dans repere.profil, sur l'appareil, et nulle part ailleurs
  * (invariant 2) : aucune clé neuve. */
 import type { ReactNode } from "react";
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, PAS, RAYON, TYPO, OMBRE, couleurs, feuille } from "../lib/theme";
@@ -18,6 +18,7 @@ import { Interrupteur } from "../ui/interrupteur";
 import { BoutonAvis } from "../ui/demo";
 import { ALERTES, LIBELLE_ALERTE } from "@repere/core";
 import { RESEAUX } from "../lib/reseaux";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 const ICONE_ALERTE: Record<string, Icone> = { votes: "megaphone-outline", budgets: "wallet-outline", elections: "calendar-outline", actus: "newspaper-outline" };
 
@@ -107,7 +108,7 @@ export default function Reglages() {
           {RESEAUX.map((r, i) => (
             <View key={r.cle}>
               {i ? <Filet /> : null}
-              <Ligne icone={r.icone} texte={r.nom} etiquette={r.etiquette} testID={`reseau-${r.cle}`} onPress={() => Linking.openURL(r.url)} />
+              <Ligne icone={r.icone} texte={r.nom} etiquette={r.etiquette} testID={`reseau-${r.cle}`} onPress={() => ouvrirLien(r.url)} />
             </View>
           ))}
         </Groupe>
