@@ -22,7 +22,7 @@ import {
   phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent,
 } from "@repere/core";
 import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants";
-import { PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
+import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
 import { srcComptes, srcComptesPublies, srcProjets } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -250,7 +250,8 @@ export default function Argent() {
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
           <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} /></DroiteEnTete> }} />
-          <Question etiquette="L'argent de la commune" question={`Où va l'argent ${de(nom)} ?`} />
+          {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
+          <Question question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : « Comptes OFGL » était un sigle sans la chose ; l'organisme est nommé dans la source. */}
           <DateDonnee quoi="Comptes" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
@@ -275,7 +276,7 @@ export default function Argent() {
                 <Resume geant phrase={hero.phrase} chiffre={hero.chiffre} legende={hero.legende} />
                 {vue === "cent" && hab && hab.depenses !== null ? (
                   <Text style={TYPO.note}>
-                    Soit <Text style={{ color: ACCENTS.texteAccent, fontFamily: POLICE.texteGras }}>{Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois</Text> et par habitant (calcul Repère : le total divisé par 12).
+                    Soit <Text style={{ color: ACCENTS.texteAccent, fontFamily: POLICE.texteGras }}>{Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois</Text> (calcul Repère).
                   </Text>
                 ) : null}
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
@@ -479,9 +480,11 @@ export default function Argent() {
                 const v = projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le);
                 return (
                   <View style={{ gap: PAS * 2 }} accessibilityRole="summary">
-                    <Text style={TYPO.note}>{v.titre}</Text>
+                    {/* La phrase courte, vraie ; la couverture exacte de la source est dans le repli (C11, 2 écrans au plus). */}
+                    <Text style={TYPO.note}>{`Aucun projet aidé par l'État n'est publié pour ${nom}${listerExercices(d.srcProjets && d.srcProjets.exercices) ? ` (${listerExercices(d.srcProjets && d.srcProjets.exercices)})` : ""}.`}</Text>
                     {/* Le lien de la doctrine du vide : la pastille de source, juste dessous, ouvre la donnée publique. */}
                     <Depli titre="Ce que couvre cette source">
+                      <Text style={TYPO.corps}>{v.titre}</Text>
                       <Text style={TYPO.corps}>{v.corps}</Text>
                       <LienSortant url={v.lien.url} texte={v.lien.texte} />
                     </Depli>

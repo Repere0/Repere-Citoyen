@@ -191,7 +191,7 @@ export function Tendance({ pct, an1, an2 }: { pct: number | null; an1: string; a
       style={s.tendance}>
       {/* 01/12/2026 (méga-bench UX v2, UX-14) : ce qui varie est nommé sur la ligne du pourcentage ; « ↑ 5,2 % » seul se
           confondait avec la hausse de la dette du Repère du jour. */}
-      <Text style={TYPO.note}><Text style={{ color: couleurs.encre, fontWeight: "700" }}>{`Dépenses par habitant ${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>{` par rapport à ${an1} · calcul Repère`}</Text>
+      <Text style={TYPO.note}><Text style={{ color: couleurs.encre, fontWeight: "700" }}>{`Dépenses ${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>{` depuis ${an1} · calcul Repère`}</Text>
     </View>
   );
 }
