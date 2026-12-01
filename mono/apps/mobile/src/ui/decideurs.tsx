@@ -4,7 +4,6 @@
  * disparaît. Chaque nom ouvre sa fiche. Partagé par l'accueil et « Aujourd'hui ». */
 import { Text, View } from "react-native";
 import { router } from "expo-router";
-import { ordinal } from "@repere/core";
 import { couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { AvatarElu, CreditPhotoElu } from "./avatar";
 import { Pression } from "./pression";
@@ -28,7 +27,9 @@ export function Decideurs({ maire, depute, circo, titre = "Vos décideurs", grou
 }) {
   const gens = [
     maire ? { nom: maire, role: "Maire", echelon: "ville" as const, niveau: "Votre commune", institution: "Conseil municipal", dep: photos?.maire?.dep, cle: photos?.maire?.cle } : null,
-    depute && circo ? { nom: depute, role: `Député, ${ordinal(circo)} circ.`, echelon: "france" as const, niveau: "L'Assemblée nationale", institution: "Assemblée nationale", dep: photos?.depute?.dep, cle: photos?.depute?.cle } : null,
+    depute && circo ? { nom: depute, /* 01/12/2026 (méga-bench UX v2, UX-25) : plus d'abréviation (« 1re circ. ») ; la circonscription est écrite en entier
+       dans « Au Parlement », juste en dessous. */
+      role: "Député", echelon: "france" as const, niveau: "L'Assemblée nationale", institution: "Assemblée nationale", dep: photos?.depute?.dep, cle: photos?.depute?.cle } : null,
   ].filter(Boolean) as { nom: string; role: string; echelon: "ville" | "france"; niveau: string; institution: string; dep?: string; cle?: string }[];
   if (!gens.length) return null;
   return (

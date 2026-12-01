@@ -45,8 +45,8 @@ async function page(largeur = 390) {
   const p = await page();
   await p.goto(BASE + "/chez-vous#barcy", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
   const accueil = esp(await p.locator("body").innerText());
-  /* Relevé sur l'ancien build : « Salaires 6 € Investir 81 € Autres 13 € » ; Finances : 7, 81, 12. */
-  ok(accueil.includes("Salaires 7 € Investir 81 € Autres 12 €"), "Barcy, « Chez vous » : 7 € de salaires, 81 € investis, 12 € d'autres, comme Finances");
+  /* Relevé sur l'ancien build : « Salaires 6 € Investir 81 € Autres 13 € » ; Finances : 7, 81, 12. */ /* 01/12/2026 (UX-22) : « Investissements ». */
+  ok(accueil.includes("Salaires 7 € Investissements 81 € Autres 12 €"), "Barcy, « Chez vous » : 7 € de salaires, 81 € investis, 12 € d'autres, comme Finances");
   await p.context().close();
 }
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
