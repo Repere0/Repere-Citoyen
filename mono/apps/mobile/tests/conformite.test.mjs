@@ -70,7 +70,8 @@ test("la politique de confidentialite existe, et l'ecran et le document disent l
   }
   /* 01/12/2026 (méga-bench UX v2, UX-30 ; C15) : la page décrit l'application telle qu'elle est. Depuis C1, la commune se
      retient par la question « Retenir … ? · Oui, retenir », pas par une case ; depuis le 28/11, aucun prénom n'est demandé. */
-  for (const perime of ["cochez", "Au premier lancement"]) {
+  /* 01/12/2026 (porteur) : aucune promesse d'un signalement que l'application ne fait pas. */
+  for (const perime of ["cochez", "Au premier lancement", "signalée dans l'application"]) {
     assert.ok(!doc.includes(perime), `docs/privacy-policy.md décrit encore « ${perime} »`);
     assert.ok(!ecran.includes(perime), `confidentialite.tsx décrit encore « ${perime} »`);
   }

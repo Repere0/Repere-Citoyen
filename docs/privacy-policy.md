@@ -36,7 +36,7 @@ Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander
 
 ## Modifications
 
-Toute modification de ce texte porte une nouvelle date en tête de page et est signalée dans l'application.
+Toute modification de ce texte porte une nouvelle date en tête de page. Cette page est susceptible d'évoluer.
 
 ## Avant publication (porteur, à faire)
 
