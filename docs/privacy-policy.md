@@ -1,18 +1,18 @@
 # Politique de confidentialité de Repère
 
-Version du 28/11/2026 (précédentes : 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
+Version du 1er décembre 2026 (précédentes : 28/11/2026, 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
 
 ## Ce que Repère ne fait pas
 
-- Repère ne crée aucun compte. Aucun nom, aucune adresse e-mail, aucun numéro de téléphone ne vous est demandé.
+- Repère ne crée aucun compte. Aucun nom, aucune adresse e-mail, aucun numéro de téléphone ne vous est demandé. Aucun prénom non plus : dans Réglages, « Choisir un prénom » permet d'en donner un si vous le souhaitez, et il ne quitte pas votre appareil.
 - Repère n'utilise aucun traceur, aucun cookie publicitaire et aucun outil de mesure d'audience à l'intérieur de l'application.
 - Repère ne vend, ne loue et ne partage aucune donnée. Repère n'envoie aucune notification.
 - Repère fonctionne sans connexion après le premier chargement des données.
 
 ## Ce qui est gardé sur votre appareil
 
-- Deux réglages peuvent être gardés, et seulement sur votre appareil : la commune que vous avez choisie, sous la forme de deux codes publics (le code du département et le code INSEE de la commune), sous la clé `repere.departement`, seulement si vous cochez « Retenir sur cet appareil » ; et votre profil de lecture, sous la clé `repere.profil`. Ce profil contient : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.
-- Le bouton « Oublier » efface cette information.
+- Deux réglages peuvent être gardés, et seulement sur votre appareil : la commune que vous avez choisie, sous la forme de deux codes publics (le code du département et le code INSEE de la commune), sous la clé `repere.departement`, seulement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix (« Pas maintenant » ne garde rien) ; et votre profil de lecture, sous la clé `repere.profil`. Ce profil contient : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.
+- Dans Réglages, « Oublier [votre commune] sur cet appareil » efface la commune. Le profil de lecture s'efface en supprimant l'application, ou, sur le web, en effaçant les données du site.
 - Les fichiers publics de Repère (élus, votes, comptes, calendrier) sont gardés dans le dossier de cache de l'application, pour fonctionner hors ligne. Ce sont des données publiques, pas des données qui vous concernent. Le système peut vider ce dossier à tout moment ; l'application les télécharge alors à nouveau.
 - Supprimer l'application efface tout ce qu'elle a gardé sur votre appareil. Sur la version web, effacer les données du site dans les réglages du navigateur a le même effet.
 
@@ -32,7 +32,7 @@ Les données sur les élus, les votes et les comptes sont publiques. Repère les
 
 ## Vos droits
 
-Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander, rectifier ou supprimer chez Repère. Pour effacer ce qui est gardé sur votre appareil, utilisez « Oublier » ou désinstallez l'application.
+Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander, rectifier ou supprimer chez Repère. Pour effacer ce qui est gardé sur votre appareil, utilisez « Oublier » dans Réglages pour la commune, ou supprimez l'application (sur le web : effacez les données du site).
 
 ## Modifications
 
