@@ -17,6 +17,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`8a0ee62`](https://github.com/Repere0/Repere-Citoyen/commit/8a0ee62d62272d94e6fc0ce39c58d591ff199a7b) 2026-12-01 — Collecte du 01/12/2026
+- [`20537e4`](https://github.com/Repere0/Repere-Citoyen/commit/20537e4722dd6548b7b09677aa0bd7881f9f5410) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`281b201`](https://github.com/Repere0/Repere-Citoyen/commit/281b20162a6d9eaf9257090cd94272dce9f39543) 2026-12-01 — Merge pull request #50 from Repere0/feat/mega-patch-securite
 - [`f725054`](https://github.com/Repere0/Repere-Citoyen/commit/f72505466696a8473a252ae9b4d7788d7620d070) 2026-12-01 — Merge pull request #51 from Repere0/securite/correctif-manifeste-site
 - [`091668c`](https://github.com/Repere0/Repere-Citoyen/commit/091668cba034e650221f1a5f4de6a1661d825c81) 2026-12-01 — securite (correctif) : le site construit par la chaine porte son manifeste d'empreintes
@@ -30,6 +32,4 @@ genere: true
 - [`d581e47`](https://github.com/Repere0/Repere-Citoyen/commit/d581e47eb2f0d786c564f2386ac5b65376017dd0) 2026-12-01 — securite (lot A) : integrite SHA-256 des donnees, liste blanche du bot testee, secrets par etape
 - [`0b77cd6`](https://github.com/Repere0/Repere-Citoyen/commit/0b77cd6bdbcc5f6aa1b1d2238e887fd5877745d6) 2026-11-30 — Collecte du 30/11/2026
 - [`ad22704`](https://github.com/Repere0/Repere-Citoyen/commit/ad2270466863d491408c3259cb309c00982752c8) 2026-11-29 — Collecte du 29/11/2026
-- [`cd2a4f0`](https://github.com/Repere0/Repere-Citoyen/commit/cd2a4f0e9b5b85012a315f950b84e36abe76a4f8) 2026-11-28 — Coffre Obsidian : synchro du 28/11/2026
-- [`4052f01`](https://github.com/Repere0/Repere-Citoyen/commit/4052f01ecb22a97166ac812514ac18c948ace7f1) 2026-11-28 — Merge pull request #45 from Repere0/fix/jauge-ardoise
 
