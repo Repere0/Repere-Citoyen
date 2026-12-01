@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`12dfae4`](https://github.com/Repere0/Repere-Citoyen/commit/12dfae4bfd3ff57c8fac14ddfed3d9b47a619e50) 2026-12-01 — Merge pull request #52 from Repere0/docs/bilan-securite
+- [`5f97690`](https://github.com/Repere0/Repere-Citoyen/commit/5f97690881609460d95d8bac08d3295501050ed7) 2026-12-01 — docs : bilan des fusions du meta-patch securite et verification apres fusion (01/12/2026)
+- [`cea1a13`](https://github.com/Repere0/Repere-Citoyen/commit/cea1a13dc8dc9356ba5ca3dd1a8fda7aa5eb7abd) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`8a0ee62`](https://github.com/Repere0/Repere-Citoyen/commit/8a0ee62d62272d94e6fc0ce39c58d591ff199a7b) 2026-12-01 — Collecte du 01/12/2026
 - [`20537e4`](https://github.com/Repere0/Repere-Citoyen/commit/20537e4722dd6548b7b09677aa0bd7881f9f5410) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`281b201`](https://github.com/Repere0/Repere-Citoyen/commit/281b20162a6d9eaf9257090cd94272dce9f39543) 2026-12-01 — Merge pull request #50 from Repere0/feat/mega-patch-securite
@@ -29,7 +32,4 @@ genere: true
 - [`418ab6a`](https://github.com/Repere0/Repere-Citoyen/commit/418ab6a610fed82a4c0ea1682f20e095e5ba1f92) 2026-12-01 — securite (lot D) : en-tetes de securite sur Netlify, COOP/CORP, SECURITY.md et CLAUDE.md a jour, rapport final
 - [`90eacd5`](https://github.com/Repere0/Repere-Citoyen/commit/90eacd5b331f673eebfe24a25a1b15637138abcc) 2026-12-01 — securite (lot C) : resumes Mistral proteges de l'injection de consigne, liens sortants limites a https et mailto
 - [`69e004c`](https://github.com/Repere0/Repere-Citoyen/commit/69e004c8b9bf130fefb4a802b6ea7c64296d4142) 2026-12-01 — securite (lot B) : actions epinglees par SHA, portee @repere neutralisee, apps/api supprimee, alertes npm hautes a zero
-- [`d581e47`](https://github.com/Repere0/Repere-Citoyen/commit/d581e47eb2f0d786c564f2386ac5b65376017dd0) 2026-12-01 — securite (lot A) : integrite SHA-256 des donnees, liste blanche du bot testee, secrets par etape
-- [`0b77cd6`](https://github.com/Repere0/Repere-Citoyen/commit/0b77cd6bdbcc5f6aa1b1d2238e887fd5877745d6) 2026-11-30 — Collecte du 30/11/2026
-- [`ad22704`](https://github.com/Repere0/Repere-Citoyen/commit/ad2270466863d491408c3259cb309c00982752c8) 2026-11-29 — Collecte du 29/11/2026
 
