@@ -47,3 +47,12 @@ test("C10 : « Calendrier » dans la barre d'onglets, « Le calendrier » en tit
   assert.match(s, /name="a-venir" options=\{\{ title: LIBELLES\.calendrier, tabBarLabel: etiquette\(LIBELLES\.calendrierOnglet\)/);
   assert.equal((await import("../../../packages/core/src/libelles.js")).LIBELLES.calendrierOnglet, "Calendrier");
 });
+
+test("C14 (seconde passe) : la commune est un gris neutre, distinct de toutes les couleurs de la jauge du budget", async () => {
+  const { JAUGE_BUDGET_PAR_MODE } = await import("../src/lib/palette.ts");
+  const hex = ECHELONS.ville.toLowerCase();
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  assert.ok(Math.max(r, g, b) - Math.min(r, g, b) <= 8, `la commune ${hex} n'est pas un gris`);
+  const jauge = Object.values(JAUGE_BUDGET_PAR_MODE).flatMap(m => Object.values(m)).map(c => String(c).toLowerCase());
+  assert.ok(!jauge.includes(hex), `la commune ${hex} reprend une couleur de la jauge (${jauge.join(", ")})`);
+});

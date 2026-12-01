@@ -40,7 +40,7 @@ test("theme — le clair garde les valeurs de l'application (aucune régression 
     { sol: "#FAFAFA", carte: "#FFFFFF", encre: "#18181B", sourd: "#52525B", trait: "#E4E4E7", voile: "#F4F4F5", lien: "#18181B" },
   );
   assert.deepEqual(TEINTES_PAR_MODE.clair, {
-    ville: "#EEE9DB", agglo: "#F0F0F0", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
+    ville: "#EAEAEA", agglo: "#F2F2F2", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
   });
   assert.deepEqual(ECHELONS_PAR_MODE.clair, { ...ECHELONS }, "le clair garde les cinq couleurs d'echelon, France comprise");
   assert.equal(OMBRE_PAR_MODE.clair.shadowColor, "#18181B");
