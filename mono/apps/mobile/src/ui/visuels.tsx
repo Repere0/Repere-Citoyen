@@ -189,8 +189,9 @@ export function Tendance({ pct, an1, an2 }: { pct: number | null; an1: string; a
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={`${sens.charAt(0).toUpperCase()}${sens.slice(1)} de ${texte} par habitant entre ${an1} et ${an2}. Calcul Repère.`}
       style={s.tendance}>
-      <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "700" }]}>{`${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>
-      <Text style={TYPO.note}>{`par rapport à ${an1} · calcul Repère`}</Text>
+      {/* 01/12/2026 (méga-bench UX v2, UX-14) : ce qui varie est nommé sur la ligne du pourcentage ; « ↑ 5,2 % » seul se
+          confondait avec la hausse de la dette du Repère du jour. */}
+      <Text style={TYPO.note}><Text style={{ color: couleurs.encre, fontWeight: "700" }}>{`Dépenses par habitant ${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>{` par rapport à ${an1} · calcul Repère`}</Text>
     </View>
   );
 }
@@ -503,7 +504,8 @@ const s = feuille(() => StyleSheet.create({
   ligneBarre: { flexDirection: "row", alignItems: "center", gap: PAS * 2 },
   pisteBarre: { flex: 1.2, height: 6, borderRadius: 3, backgroundColor: couleurs.voile, overflow: "hidden" },
   remplissageBarre: { height: 6, borderRadius: 3, backgroundColor: couleurs.encre },
-  tendance: { alignSelf: "flex-start", flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2, backgroundColor: couleurs.voile, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 2, paddingVertical: PAS },
+  /* 01/12/2026 (C11) : une ligne de texte, sans pastille de fond (deux lignes de moins dans Finances). */
+  tendance: { alignSelf: "flex-start" },
   variation: { flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte },
   variationFleche: { width: 56, height: 56, borderRadius: 28, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
   mois: { flexDirection: "row", flexWrap: "wrap", gap: 4 },

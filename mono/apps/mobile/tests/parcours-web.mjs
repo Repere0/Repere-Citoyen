@@ -303,7 +303,8 @@ for (const largeur of [360, 390, 430]) {
     if (/argent/.test(action)) {
       verifier(/Calculé par Repère · source/.test(m.texte), `${largeur}px · ${action} : les parts calculées se disent calculées`);
       /* 08/10/2026 (audit) : chaque carte de chiffres dit l'annee de ses comptes */
-      const titres = (m.brut.match(/(Où vont 100 € dépensés|D'où vient l'argent|Sa dette|Chaque jour, en moyenne)[^\n]*/g) || []);
+      /* 01/12/2026 (C11) : « Où vont 100 € dépensés » devient « Répartition » ; la moyenne par jour entre dans le détail du calcul. */
+      const titres = (m.brut.match(/(Répartition, comptes|Où vont 100 € dépensés|D'où vient l'argent|Sa dette|Chaque jour, en moyenne)[^\n]*/g) || []);
       verifier(titres.length > 0 && titres.every(t => /\d{4}/.test(t)), `${largeur}px · ${action} : chaque carte de chiffres porte l'année de ses comptes ${JSON.stringify(titres)}`);
       await page.getByRole("button", { name: "Détails du calcul" }).first().click();
       await page.getByText(/ce n'est pas un chiffre publié/).first().waitFor({ timeout: 5000 });
@@ -433,12 +434,13 @@ async function montantA100ms(reduit) {
   await page.evaluate(() => {
     window.__premier = null;
     new MutationObserver(() => {
-      const e = document.querySelector('[aria-label$="€ par jour"]');
+      /* 01/12/2026 (C11) : la moyenne par jour est entrée dans le détail du calcul ; le compteur mesuré est le chiffre héros. */
+      const e = document.querySelector('[aria-label$="par habitant et par an"]');
       if (e && window.__premier === null) window.__premier = e.innerText.split("\n")[0];
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   });
   await page.getByRole("button", { name: "Où va cet argent ?" }).first().click();
-  const cible = page.locator('[aria-label$="€ par jour"]').first();
+  const cible = page.locator('[aria-label$="par habitant et par an"]').first();
   await cible.waitFor({ timeout: 15000 });
   await page.waitForTimeout(100);
   const r = await cible.evaluate(e => ({ final: e.getAttribute("aria-label"), vu: e.innerText }));
