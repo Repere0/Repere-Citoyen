@@ -2,7 +2,7 @@
 // reçoit sur le web. Non vérifié ici : VoiceOver et TalkBack réels (à faire sur appareil, par le porteur).
 //   - un repère `main` visible par écran, la barre des rubriques dans un repère `navigation` (WCAG 1.3.1) ;
 //   - « Aller au contenu » au premier Tab, qui porte le focus dans `main` (WCAG 2.4.1) ;
-//   - le lien « Confidentialité » du premier écran se voit comme un lien (soulignement, WCAG 1.4.1) ;
+//   - le lien « Confidentialité » du premier écran se voit comme un lien, par sa forme (WCAG 1.4.1 ; jamais souligné) ;
 //   - la barre de vote de l'accueil nomme ses segments en toutes lettres (WCAG 1.4.1).
 // Usage : node apps/mobile/tests/a11y-web.mjs http://localhost:8811
 import { createRequire } from "node:module";
@@ -29,8 +29,9 @@ const reperes = page => page.evaluate(() => {
   const r = await reperes(page);
   verifier(r.mains === 1, `premier écran : un repère main visible (${r.mains})`);
   const lien = page.getByRole("link", { name: "Lire la page Confidentialité" });
-  const souligne = await lien.evaluate(e => [...e.querySelectorAll("*")].some(x => /underline/.test(getComputedStyle(x).textDecorationLine))).catch(() => false);
-  verifier(souligne, "premier écran : « Confidentialité » est souligné, comme un lien");
+  /* Un lien se reconnaît à sa forme (décision du porteur du 09/11/2026 : jamais de soulignement) : ici, deux icônes. */
+  const icones = await lien.evaluate(e => e.querySelectorAll("svg, [class*='icon'], div[style*='font-family: ionicons']").length + [...e.querySelectorAll("div")].filter(d => /ionicons/i.test(getComputedStyle(d).fontFamily)).length).catch(() => 0);
+  verifier(icones >= 2, `premier écran : « Confidentialité » porte la forme d'un lien (cadenas et chevron : ${icones})`);
   await page.keyboard.press("Tab");
   const premier = await page.evaluate(() => document.activeElement && (document.activeElement.getAttribute("aria-label") || document.activeElement.textContent));
   verifier(premier === "Aller au contenu", `premier Tab : « Aller au contenu » (reçu : « ${premier} »)`);

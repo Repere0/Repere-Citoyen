@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react";
 import { Platform, Pressable, Text } from "react-native";
 import { couleurs, PAS, POLICE, RAYON } from "../lib/theme";
+import { enfonce } from "./mouvement";
 
 /* Le `main` affiché : plusieurs écrans restent montés dans la pile, un seul est visible. */
 function mainVisible(): HTMLElement | null {
@@ -25,8 +26,8 @@ export function LienEvitement() {
     <Pressable testID="lien-evitement" accessibilityRole="button" accessibilityLabel="Aller au contenu"
       onFocus={() => setVu(true)} onBlur={() => setVu(false)}
       onPress={() => { const m = mainVisible(); if (m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus(); } }}
-      style={{ position: "absolute", top: PAS * 2, left: PAS * 2, zIndex: 100, opacity: vu ? 1 : 0, minHeight: 44, justifyContent: "center",
-        paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, backgroundColor: couleurs.encre, ...(vu ? {} : { pointerEvents: "none" as const }) }}>
+      style={({ pressed }) => ({ ...enfonce(pressed), position: "absolute", top: PAS * 2, left: PAS * 2, zIndex: 100, opacity: vu ? 1 : 0, minHeight: 44, justifyContent: "center",
+        paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, backgroundColor: couleurs.encre, ...(vu ? {} : { pointerEvents: "none" as const }) })}>
       <Text style={{ color: couleurs.sol, fontFamily: POLICE.texteMoyen, fontSize: 16 }}>Aller au contenu</Text>
     </Pressable>
   );
