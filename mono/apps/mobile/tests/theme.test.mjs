@@ -40,7 +40,7 @@ test("theme — le clair garde les valeurs de l'application (aucune régression 
     { sol: "#FAFAFA", carte: "#FFFFFF", encre: "#18181B", sourd: "#52525B", trait: "#E4E4E7", voile: "#F4F4F5", lien: "#18181B" },
   );
   assert.deepEqual(TEINTES_PAR_MODE.clair, {
-    ville: "#dbeaee", agglo: "#e4f3f7", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
+    ville: "#EEE9DB", agglo: "#F0F0F0", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
   });
   assert.deepEqual(ECHELONS_PAR_MODE.clair, { ...ECHELONS }, "le clair garde les cinq couleurs d'echelon, France comprise");
   assert.equal(OMBRE_PAR_MODE.clair.shadowColor, "#18181B");
@@ -230,7 +230,7 @@ test("theme — userInterfaceStyle exige expo-system-ui, et la dépendance est d
 
 /* LOGO DE REPERE (29/10/2026). L'icone iOS doit etre carree, 1024 px, sans
    transparence ; le fond du demarrage et de l'icone adaptative Android suit la
-   tuile du logo, et non l'ancien bleu-vert (#0e7490), qui jurait avec lui.
+   tuile du logo, et non l'ancien bleu-vert de la commune (retiré le 01/12/2026), qui jurait avec lui.
    Le logo est plein cadre (aucune tuile arrondie intégrée : iOS applique seul son masque). */
 test("logo — icone iOS carree 1024 px sans transparence ; fonds du demarrage et Android = tuile du logo", () => {
   const app = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "app.json"), "utf8")).expo;

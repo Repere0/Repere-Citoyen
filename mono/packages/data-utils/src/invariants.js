@@ -41,8 +41,11 @@ export const INVARIANTS = [
    une amplitude RGB (max - min des canaux) inférieure ou égale à AMPLITUDE_MAX :
    c'est ce qui garantit qu'aucun gris ne devient une couleur politique. */
 export const ECHELONS = Object.freeze({
-  ville:  "#0e7490",
-  agglo:  "#0891b2",
+  /* 01/12/2026 (porteur, décision C9 du méga-bench UX) : le bleu-sarcelle de la commune et de l'intercommunalité
+     enfreignait la règle « zéro bleu ». Commune : or ; intercommunalité : gris. Contrastes mesurés sur la carte :
+     or 4,86:1 sur blanc et 3,64:1 sur la carte sombre ; gris 4,74:1 et 3,74:1 (texte blanc des avatars : 4,5:1 au moins). */
+  ville:  "#8f6c0f",
+  agglo:  "#737373",
   dept:   "#b45309",
   region: "#6d28d9",
   france: "#1d1d1f",

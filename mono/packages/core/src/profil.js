@@ -11,7 +11,8 @@ import { nettoyerAlertes } from "./alertes.js";
 export const NIVEAUX_ZOOM = ["rue", "region", "france"];
 export const TAILLES_TEXTE = [16, 18, 22, 26];
 export const ESPACEMENTS = [1.5, 1.8, 2.1];
-export const CONTRASTES = ["normal", "eleve", "tres-eleve"];
+/* 01/12/2026 (porteur, décision C6) : « Très élevé » retiré : il ne faisait pas davantage que « Élevé ». */
+export const CONTRASTES = ["normal", "eleve"];
 /* D67 (V35) : auto = suit le système ; clair et sombre fixent le thème. */
 export const MODES = ["auto", "clair", "sombre"];
 
@@ -98,7 +99,8 @@ export function valideProfil(v) {
     niveauZoom: pris(niveau, NIVEAUX_ZOOM),
     tailleTexte: pris(src.tailleTexte, TAILLES_TEXTE),
     espacement: pris(src.espacement, ESPACEMENTS),
-    contraste: pris(src.contraste, CONTRASTES),
+    /* Un profil gardé avec « Très élevé » garde un contraste élevé, pas le contraste normal. */
+    contraste: pris(src.contraste === "tres-eleve" ? "eleve" : src.contraste, CONTRASTES),
     policeDyslexie: bool(src.policeDyslexie),
     animationsReduites: bool(src.animationsReduites),
     modeDaltonien: bool(src.modeDaltonien),

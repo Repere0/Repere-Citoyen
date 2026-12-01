@@ -4,7 +4,7 @@
  * Qui décide   -> qui-decide  (la chaine de decision de la commune)
  * Finances     -> finances    (l'ecran « Où va l'argent », en onglet)
  * Calendrier   -> a-venir     (le Parlement, semaine et mois)
- * L'annuaire des élus (elus) reste une route, sans onglet : « Mes élus » et « Aller plus loin » y mènent.
+ * L'annuaire des élus (elus) reste une route, sans onglet : « Trouver mes élus » et « Aller plus loin » y mènent.
  *
  * Le canevas dessine « Aujourd'hui » et « Calendrier » ; « Chez vous » n'a pas
  * d'ecran dessine : il ouvre « Qui decide », a confirmer par le porteur.
@@ -104,7 +104,8 @@ export default function Onglets() {
       />
       <Tabs.Screen name="qui-decide" options={{ title: LIBELLES.qui, tabBarLabel: etiquette(LIBELLES.qui), tabBarIcon: icone("business") }} />
       <Tabs.Screen name="finances" options={{ title: LIBELLES.argent, tabBarLabel: etiquette(LIBELLES.finances), tabBarIcon: icone("wallet") }} />
-      <Tabs.Screen name="a-venir" options={{ title: LIBELLES.calendrier, tabBarLabel: etiquette(LIBELLES.calendrier), tabBarIcon: icone("calendar") }} />
+      {/* 01/12/2026 (porteur, décision C10) : « Calendrier » dans la barre (le seul libellé sur deux lignes) ; l'écran garde « Le calendrier ». */}
+      <Tabs.Screen name="a-venir" options={{ title: LIBELLES.calendrier, tabBarLabel: etiquette(LIBELLES.calendrierOnglet), tabBarIcon: icone("calendar") }} />
       {/* 27/11/2026 (porteur) : le Hub des outils citoyens, cinquième onglet. */}
       <Tabs.Screen name="outils" options={{ title: LIBELLES.outils, tabBarLabel: etiquette(LIBELLES.outils), tabBarIcon: icone("apps") }} />
     </Tabs>

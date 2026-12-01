@@ -134,7 +134,7 @@ await controler("actu");
 
 /* 3. Calendrier (AgendaStory) */
 /* 01/12/2026 : la carte de la semaine (et son lien « Le calendrier ») a quitté l'accueil : on passe par l'onglet. */
-await p.getByRole("tab", { name: /Le calendrier/ }).first().click();
+await p.getByRole("tab", { name: /Calendrier/i }).first().click();
 await p.getByText(/Les séances annoncées/).first().waitFor({ timeout: 10000 });
 await p.waitForTimeout(800);
 await controler("calendrier");

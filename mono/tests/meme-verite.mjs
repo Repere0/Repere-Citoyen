@@ -189,10 +189,11 @@ async function texteApp(nav, { nom }) {
   await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await p.waitForLoadState("networkidle");
   let { t, n: feuilles } = await toutLire(p);
-  for (const action of ["Où va cet argent ?", "Comprendre ce vote", "Qui décide", "Le calendrier", "Sources"]) {
+  for (const action of ["Où va cet argent ?", "Comprendre ce vote", "Qui décide", "Calendrier", "Sources"]) {
     /* 11/11/2026 : « Qui décide » et « Le calendrier » ne sont plus doublés par des tuiles ; on les
        ouvre par leur onglet, comme le lecteur. */
-    const onglet = action === "Qui décide" || action === "Le calendrier";
+    /* 01/12/2026 (C10) : l'onglet s'appelle « Calendrier » dans la barre. */
+    const onglet = action === "Qui décide" || action === "Calendrier";
     const b = p.getByRole(onglet ? "tab" : "button", { name: action, exact: !onglet });
     if (!(await b.count())) continue;              /* absence dite par une phrase sur l'accueil */
     await b.first().click();
@@ -215,7 +216,7 @@ async function texteApp(nav, { nom }) {
     }
     /* Qui décide et Le calendrier sont des onglets (13/10/2026) : retour par la barre basse. */
     /* 16/11/2026 : « Où va cet argent ? » ouvre l'onglet Finances (fusion de /argent). */
-    if (action === "Qui décide" || action === "Le calendrier" || /argent/.test(action)) await p.getByText("Aujourd'hui", { exact: true }).last().click();
+    if (action === "Qui décide" || action === "Calendrier" || /argent/.test(action)) await p.getByText("Aujourd'hui", { exact: true }).last().click();
     else await p.getByRole("button", { name: "Revenir à l'écran Aujourd'hui" }).last().click();
     await p.waitForTimeout(500);
   }

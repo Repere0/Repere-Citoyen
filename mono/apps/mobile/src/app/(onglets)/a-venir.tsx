@@ -43,6 +43,7 @@ import { enfonce } from "../../ui/mouvement";
 import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
 import { TitreDepliable } from "../../ui/titre-depliable";
+import { SemaineParlement } from "../../ui/semaine";
 
 type Ev = { titre: string; debut: string; institution: string; categorie?: string; lieu?: string; description?: string; source: Record<string, string> };
 type Groupe = { jour: string; institution: string; titre: string; debut: string; debuts: string[]; fins?: (string | null)[]; seances: number;
@@ -242,6 +243,10 @@ export default function AVenir() {
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
           </View>
+
+          {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
+          {/* Sans aucun agenda arrivé, la phrase d'absence de l'écran (plus bas) suffit : pas deux fois. */}
+          {r.agendaLu ? <SemaineParlement sp={d.semaineParlement} lu={r.agendaLu} nom={d.nomCommune} ici /> : null}
 
           {!r.agendaLu ? (
             <Vide {...AGENDA_PAS_ARRIVE} action="Réessayer" onAction={reessayer} />

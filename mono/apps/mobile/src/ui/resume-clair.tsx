@@ -25,6 +25,8 @@ export function ResumeClair({ resume, lienOfficiel }: { resume: Resume; lienOffi
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="sparkles-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>En clair</Text>
+        {/* 01/12/2026 (porteur, décision C4) : à côté des étincelles, « IA, relue » : seuls des textes validés s'affichent. */}
+        <Text style={TYPO.micro}>IA, relue</Text>
       </View>
       <Text style={TYPO.corps}>{r.texte}</Text>
       <Text style={TYPO.micro}>{mentionResume(r.producteur)}</Text>
@@ -50,15 +52,18 @@ type Affichable = { texte: string; producteur: string; url: string; releveLe: st
 type Explication = { texte: string; mentions: string[]; url: string; producteur: string; pied: string; indice: string; lien: string; icone?: "sparkles-outline" | "calculator-outline" };
 export function BoutonExplication({ e }: { e: Explication }) {
   const [ouvert, setOuvert] = useState(false);
+  const ia = (e.icone || "sparkles-outline") === "sparkles-outline";
   return (
     <View style={{ gap: PAS * 2 }}>
       <Pressable testID="expliquer-simplement" onPress={() => setOuvert(o => !o)} accessibilityRole="button"
-        accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel="Expliquer simplement"
+        accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel={ia ? "Expliquer simplement, IA, relue" : "Expliquer simplement"}
         accessibilityHint={ouvert ? "Replier l'explication" : e.indice}
         style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
           paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
         <Ionicons name={e.icone || "sparkles-outline"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>Expliquer simplement</Text>
+        {/* 01/12/2026 (C4) : les étincelles disent « IA, relue » ; un calcul (calculatrice) n'a pas cette mention. */}
+        {ia ? <Text style={[TYPO.micro, { color: couleurs.sourd }]}>IA, relue</Text> : null}
         <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
       {ouvert ? (

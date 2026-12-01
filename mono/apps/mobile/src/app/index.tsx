@@ -200,7 +200,7 @@ const ACCES: { ouvrir: () => void; texte: string; sous: string; etiquette: strin
   { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle 2027", sous: "Élection de 2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", couleur: couleurs.dept },
   { ouvrir: () => router.push("/pour-vous"), texte: "Pour vous", sous: "Selon vos sujets", etiquette: "Pour vous : ce qui a été publié selon votre vue", icone: "bookmark", couleur: couleurs.region },
   { ouvrir: () => router.push("/scrutins"), texte: "Le Parlement", sous: "Assemblée et Sénat", etiquette: "Le Parlement : l'Assemblée nationale et le Sénat, leur composition et les votes publics", icone: "business", couleur: couleurs.france },
-  { ouvrir: () => router.push("/elus"), texte: "Mes élus", sous: "Du maire au député", etiquette: "Mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
+  { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", sous: "Du maire au député", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
 ];
 /* ACCUEIL SANS COMMUNE (17/11/2026, porteur) : la recherche, quatre cartes, « Soutenir Repère », rien d'autre.
    « Pour vous » cède sa place au quiz : sans commune, ce fil n'a rien à montrer (il reste dans « Aujourd'hui »),

@@ -73,8 +73,9 @@ const { semaineParlement, jourParis } = await import("../../../packages/core/src
 const servi = async f => { try { const r = await fetch(BASE + "/data/" + f); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEMAINE = semaineParlement({ agendaAN: await servi("agenda-an.json"), cal: await servi("calendrier-senat.json"), maintenant: new Date() });
 const lireSemaine = page => page.evaluate(() => {
-  const c = document.querySelector('[data-testid="semaine-parlement"]');
-  if (!c || !c.offsetParent) return null;
+  /* La carte visible : un écran caché de la pile peut en garder un exemplaire monté. */
+  const c = [...document.querySelectorAll('[data-testid="semaine-parlement"]')].find(e => e.offsetParent);
+  if (!c) return null;
   const reps = [...document.querySelectorAll('[data-testid="reponse"]')].filter(e => e.offsetParent);
   const ordre = { haut: Math.round(c.getBoundingClientRect().top), basReponses: reps.map(e => Math.round(e.getBoundingClientRect().bottom)) };
   return {
@@ -240,7 +241,7 @@ for (const largeur of [360, 390, 430]) {
   /* Spike du 30/09/2026 : la source devient discrete, mais un calcul se dit
      calcul A L'OEIL (invariant 4), pas seulement dans la feuille. */
   verifier(/Calcul Repère/.test(mesure.texte), `${largeur}px : un chiffre calculé se dit calculé sans ouvrir la feuille`);
-  verifier(/Le calendrier/.test(mesure.brut), `${largeur}px : la carte « ce qui arrive » est présente (ou sa phrase d'absence)`);
+  /* 01/12/2026 (C8) : la carte « ce qui arrive » vit dans l'onglet « Le calendrier », éprouvée plus bas. */
   /* LA SEMAINE AU PARLEMENT (PR B, 07/10/2026) : sous les trois reponses, jamais
      parmi elles ; nationale, dite comme telle ; ce qu'elle compte est recalcule
      ici depuis les fichiers SERVIS, par la meme fonction du socle. */
@@ -277,7 +278,8 @@ for (const largeur of [360, 390, 430]) {
     /* 11/11/2026 : « Qui décide » et « Le calendrier » sont des onglets ; leurs tuiles, qui les doublaient
        dans « Aller plus loin », sont retirées. Le geste du lecteur est l'onglet de la barre basse. */
     const onglet = action === "Qui décide" || action === "Le calendrier";
-    await page.getByRole(onglet ? "tab" : "button", { name: action, exact: !onglet }).first().click();
+    /* 01/12/2026 (C10) : dans la barre, l'onglet s'appelle « Calendrier » ; l'écran garde « Le calendrier ». */
+    await page.getByRole(onglet ? "tab" : "button", { name: action === "Le calendrier" ? "Calendrier" : action, exact: !onglet }).first().click();
     await page.getByText(question).first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(800);
     const m = await mesurer();
@@ -524,28 +526,27 @@ async function montantA100ms(reduit) {
    publie (jamais « aucune séance »), l'heure de Paris dite. Puis les deux
    institutions coupees : la phrase d'absence. */
 async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
-  /* 01/12/2026 : la carte de la semaine a quitté l'accueil du téléphone ; elle reste dans le tableau de bord (écran large). */
-  const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...(fuseau ? { timezoneId: fuseau } : {}) });
+  /* 01/12/2026 (porteur, décision C8) : la carte vit dans l'onglet « Le calendrier », au téléphone. */
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", ...(fuseau ? { timezoneId: fuseau } : {}) });
   await ctx.route("**/data/agenda-an.json", r => agenda ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(agenda) }) : r.abort());
   if (senatCoupe) await ctx.route("**/data/calendrier-senat.json", r => r.abort());
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  /* Commune retenue : le tableau de bord de l'écran large montre son agenda (widget-agenda). */
-  await page.addInitScript(() => localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" })));
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.locator('[data-testid="semaine-parlement"]').first().waitFor({ timeout: 15000 }).catch(() => {});
+  await chercher(page, COMMUNE.saisie);
+  await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
+  await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
+  await page.getByRole("tab", { name: /Calendrier/ }).first().click();
+  await page.locator('[data-testid="semaine-parlement"]:visible').first().waitFor({ timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(600);
-  const vu = await lireSemaine(page);
+  /* Sans aucun agenda arrivé, la carte s'efface : la phrase d'absence est celle de l'écran (une seule fois). */
+  const vu = (await lireSemaine(page)) || { jours: [], votes: 0, texte: await page.evaluate(() => document.body.innerText) };
   const m = await page.evaluate(() => ({ deborde: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }));
   await ctx.close();
   return { ...vu, ...m };
 }
-/* 01/12/2026 (C8, à valider par le porteur) : la carte « Cette semaine au Parlement » a quitté l'accueil ; elle
-   n'est plus affichée sur le téléphone (le tableau de bord de l'écran large la garde, mais une commune retenue ouvre
-   l'accueil de la commune). Ses cas fabriqués sont SUSPENDUS, et le disent à chaque passage, jusqu'à la décision :
-   carte rendue dans « Le calendrier », ou composant supprimé. */
-console.log("SUSPENDU semaine (cas fabriqués) : carte retirée de l'accueil, décision C8 attendue");
-if (false) {
+/* 01/12/2026 (porteur, décision C8) : la carte de la semaine est revenue, dans l'onglet « Le calendrier ». */
+{
   const J = k => jourParis(new Date(Date.now() + k * 864e5));
   const seance = (jour, heure, titre, description = null) => ({ debut: `${jour}T${heure}`, titre, description, categorie: "Séance publique" });
   const agenda = {

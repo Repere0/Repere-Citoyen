@@ -250,7 +250,7 @@ test("PWA — le manifeste declare des icones, et elles existent", () => {
   }
   const doc = lire("apps/web/index.html");
   assert.ok(/rel="icon"/.test(doc), "aucune icone d'onglet : chaque ouverture demande un /favicon.ico inexistant");
-  assert.equal(m.theme_color, JSON.parse('"#0e7490"'),
+  assert.equal(m.theme_color, JSON.parse('"#1d1d1f"'),
     "la couleur du manifeste doit etre un echelon gele");
 });
 
