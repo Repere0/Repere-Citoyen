@@ -47,3 +47,30 @@ test("sécurité : CSP stricte (aucun unsafe pour les scripts, empreinte du scri
   assert.match(t, /Referrer-Policy: no-referrer/);
   assert.match(t, /^\/\*$/m, "les en-têtes de sécurité valent pour toutes les adresses");
 });
+
+/* 01/12/2026 (mega-patch securite, lot D) : isolation d'origine, et LA MEME politique pour Netlify (ancien site et
+   donnees lues par le telephone), qui n'avait aucun en-tete de securite dans le depot. */
+test("sécurité : isolation d'origine (COOP, CORP) sur Cloudflare", async () => {
+  const { entetes } = await import("../scripts/cloudflare.mjs");
+  const t = entetes("<html><head></head></html>");
+  assert.match(t, /Cross-Origin-Opener-Policy: same-origin/);
+  assert.match(t, /Cross-Origin-Resource-Policy: same-origin/);
+});
+
+test("Netlify : _headers écrit au build du site, même bloc de sécurité que Cloudflare, sans CORS ouvert", async () => {
+  const { entetesSecurite } = await import("../scripts/cloudflare.mjs");
+  const { ecrireEntetesNetlify } = await import("../../../scripts/entetes-netlify.mjs");
+  const d = mkdtempSync(join(tmpdir(), "netlify-"));
+  writeFileSync(join(d, "index.html"), '<html><head><script type="module" src="/assets/a.js"></script><script>console.log(1)</script></head></html>');
+  ecrireEntetesNetlify(d);
+  const t = readFileSync(join(d, "_headers"), "utf8");
+  assert.ok(t.includes(entetesSecurite(readFileSync(join(d, "index.html"), "utf8")).join("\n")), "le bloc de sécurité est celui de Cloudflare");
+  assert.match(t, /frame-ancestors 'none'/); assert.match(t, /X-Frame-Options: DENY/); assert.match(t, /'sha256-/);
+  assert.doesNotMatch(t, /Access-Control-Allow-Origin/);
+  assert.match(t, /\/sw\.js\n  Cache-Control: no-cache/);
+});
+
+test("Netlify : le build du site appelle bien entetes-netlify.mjs (sinon _headers ne part jamais)", () => {
+  const web = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "web", "package.json"), "utf8"));
+  assert.match(web.scripts.build, /entetes-netlify\.mjs dist$/);
+});

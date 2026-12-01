@@ -78,9 +78,9 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 - **Source des données** : les blocs `REPERE_*` de `app_repere_v18_20.html`, lus
   par `mono/scripts/extract-html.js`. Ne jamais éditer un bloc à la main.
 - **Fil éditorial** : `data/evenements/*.md` (validés par le porteur) ; `data/auto/*.md` = brouillons machine, jamais affichés.
-- **`main` n'est PAS protégée (vérifié le 28/11/2026)** : tout passe quand même par une pull request, que
-  `.github/workflows/epreuve.yml` rejoue sans publier. Ne jamais fusionner ni
-  pousser sur `main` sans l'accord du porteur.
+- **`main` est protégée (ruleset actif depuis le 29/11/2026, lu par l'API le 01/12/2026)** : PR et contrôles
+  obligatoires, ni suppression ni force-push ; seule l'App `repere-collecte` passe outre, pour des données seulement
+  (`mono/scripts/garde-commit-bot.mjs`). Ne jamais fusionner ni pousser sur `main` sans l'accord du porteur. Sécurité : `docs/SECURITY-AUDIT.md`.
 - **Banc** : l'ordre exact est celui de la fin de `outils/pipeline.sh` (build de
   `mono/`, puis `pnpm test`, puis `test_repere.mjs` sur le fichier autonome).
   Jamais `playwright install` dans le conteneur (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`).

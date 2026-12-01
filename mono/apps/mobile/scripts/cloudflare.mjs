@@ -60,14 +60,26 @@ export function politique(html) {
     "frame-ancestors 'none'", "frame-src 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
   ].join("; ");
 }
-export function entetes(html) {
+/* Le bloc de securite, PARTAGE avec Netlify (mono/scripts/entetes-netlify.mjs, 01/12/2026) : une seule regle pour
+   les deux hebergeurs. COOP et CORP (01/12/2026, mega-patch securite) : aucune autre origine ne garde la main sur une
+   fenetre de Repere, et aucun site tiers ne peut charger nos fichiers en <img>/<script>. Pas de CORS ouvert : le
+   telephone lit Netlify hors navigateur, l'application web lit sa propre origine. HSTS : inutile sur pages.dev
+   (domaine .dev precharge HSTS), a ajouter le jour du domaine repere-citoyen.fr. */
+export function entetesSecurite(html) {
   return [
     "/*",
     `  Content-Security-Policy: ${politique(html)}`,
     "  X-Frame-Options: DENY",
     "  Referrer-Policy: no-referrer",
     "  X-Content-Type-Options: nosniff",
+    "  Cross-Origin-Opener-Policy: same-origin",
+    "  Cross-Origin-Resource-Policy: same-origin",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  ];
+}
+export function entetes(html) {
+  return [
+    ...entetesSecurite(html),
     "/sw.js", "  Cache-Control: no-cache, max-age=0, must-revalidate",
     "/", "  Cache-Control: no-cache",
     "/_expo/static/*", "  Cache-Control: public, max-age=31536000, immutable",
