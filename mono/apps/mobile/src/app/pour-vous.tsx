@@ -15,7 +15,7 @@ import { Pression } from "../ui/pression";
 import { Details } from "../ui/details";
 import { useEffect, useMemo, useState } from "react";
 import { router } from "expo-router";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ageReleve, dateFr, dernierExercice, parHabitant, THEMES, themesDuTexte, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins, chargerCommunesBeta, chargerDepartement, chargerEvenements, chargerIndex } from "../lib/donnees";
@@ -29,6 +29,7 @@ import { ilYa } from "../ui/fraicheur";
 import { SquelettesListe } from "../ui/squelette";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 const JOURS_SEMAINE = 7;
 const PAR_TRANCHE = 10;
@@ -224,7 +225,7 @@ function Ligne({ e }: { e: Entree }) {
   const style = { padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE };
   if (!e.lien) return <View style={style}>{contenu}</View>;
   return (
-    <Pression onPress={() => Linking.openURL(e.lien as string)} role="link"
+    <Pression onPress={() => ouvrirLien(e.lien as string)} role="link"
       etiquette={`${e.quoi} : ${e.titre}. Source : ${e.source}. Ouvre un site externe.`} style={[style, { minHeight: CIBLE }]}>
       {contenu}
     </Pression>

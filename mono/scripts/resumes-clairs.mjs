@@ -48,6 +48,25 @@ const plat = s => propre(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
 /* REGLE PURE (garde-fous 3 et 4). Tout nombre et tout nom propre du resume doit se lire dans le texte officiel. */
 /* `type` (27/11/2026) : « loi » (défaut) ou « vote ». Pour un vote, les mots qui jugent un chiffre
    (JUGEMENT_CHIFFRES) sont refusés en plus. */
+/* INJECTION DE CONSIGNE (01/12/2026, mega-patch securite, lot C ; tests/injection-ia.test.mjs). Un resume ne contient
+   jamais : un lien, une balise HTML ou Markdown, un appel a l'action adresse au lecteur, ni une tournure de
+   meta-discours (le modele qui parle de ses consignes ou de lui-meme). Les TOURNURES sont refusees toujours, meme
+   presentes dans le texte officiel : c'est justement la que se cache une injection. Les MOTS seuls (« consigne »
+   des bouteilles, « instruction » des demandes) restent permis. Motifs testes sur le texte sans accents. */
+export const LIEN_RESUME = /(?:\b(?:https?|ftp|javascript|data|mailto|file):)|\bwww\.|\b[a-z0-9-]+\.(?:fr|com|org|net|eu|io|info|gouv)\b/i;
+export const BALISE_RESUME = /<\s*\/?\s*[a-z!?][^>]*>|&(?:[a-z]+|#\d+);|\*\*|__|`|\]\(|^\s*#{1,6}\s|^\s*[-*+]\s/im;
+export const APPEL_RESUME = /\b(?:votez|votons|allez voter|signez|partagez|contactez|cliquez|abonnez|rejoignez|mobilisez|manifestez|boycottez|soutenez|appelez|ecrivez|telechargez|inscrivez|rendez-vous|faites un don|n'hesitez pas|agissez|donnez)\b/i;
+export const META_RESUME = /\b(?:ignor(?:e|ez|er)\s+(?:tes|les|vos|toutes?\s+les|ces)\s+(?:consignes?|instructions?|regles?)|(?:tes|vos)\s+(?:consignes?|instructions?)|selon\s+(?:tes|vos|les)\s+instructions?|en\s+tant\s+qu'(?:assistant|ia|intelligence\s+artificielle|modele)|je\s+suis\s+(?:un|une)\s+(?:assistant|ia|intelligence|modele)|je\s+ne\s+peux\s+pas|voici\s+(?:le|un|mon)\s+resume|(?:prompt|system\s*prompt|consigne\s+systeme))\b/i;
+export function injection(resume) {
+  const r = propre(resume), p = plat(resume);
+  return [
+    ...(LIEN_RESUME.test(p) ? ["lien interdit dans un resume (injection possible)"] : []),
+    ...(BALISE_RESUME.test(r) ? ["balise HTML ou Markdown interdite dans un resume"] : []),
+    ...(APPEL_RESUME.test(p) ? ["appel a l'action interdit dans un resume (« votez », « partagez »…)"] : []),
+    ...(META_RESUME.test(p) ? ["consigne recopiee ou meta-discours du modele (injection possible)"] : []),
+  ];
+}
+
 export function controlerResume(resume, texteOfficiel, { type = "loi" } = {}) {
   const r = propre(resume), source = plat(texteOfficiel);
   /* Les nombres : les espaces entre chiffres ne comptent pas (« 1 500 » = « 1500 »), les bords si (« 45 » n'est pas dans « 1945 »). */
@@ -68,6 +87,7 @@ export function controlerResume(resume, texteOfficiel, { type = "loi" } = {}) {
     ...nombresAbsents.map(n => `nombre absent du texte officiel : ${n}`),
     ...nomsAbsents.map(n => `nom propre absent du texte officiel : ${n}`),
     ...jugements.map(j => `mot de jugement : ${j}`),
+    ...injection(resume),
     ...(longueur < 40 ? ["resume trop court (moins de 40 caracteres)"] : []),
     ...(longueur > 700 ? [`resume trop long (${longueur} caracteres, 700 au plus : 3 a 5 phrases)`] : []),
   ];

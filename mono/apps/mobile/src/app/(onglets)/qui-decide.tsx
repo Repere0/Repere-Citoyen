@@ -7,7 +7,7 @@
  * Un niveau sans personne nommee par la source garde sa place et le dit.
  * L'ordre est un ordre de distance, pas d'importance : c'est ecrit. */
 import { useState } from "react";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { chaineDecision, dateFr, listeFr, MAIRE_ABSENT, ordinal, phraseAdjoints, RNE_URL, LIBELLES } from "@repere/core";
@@ -31,6 +31,7 @@ import { SignalerErreur } from "../../ui/contact";
 import { ChoixCirconscription } from "../../ui/choix-circonscription";
 import { enfonce } from "../../ui/mouvement";
 import { useMeta } from "../../lib/meta";
+import { ouvrirLien } from "../../lib/ouvrir-lien";
 
 /* L'AIGUILLEUR EN UN GESTE (maquette Stitch, 09/11/2026) : un sujet de la vie courante ouvre le
    niveau qui en décide. Les phrases reprennent celles de la chaîne (COMPETENCES, @repere/core) et
@@ -210,7 +211,7 @@ export default function QuiDecide() {
               <Details titre="Source et contrôle">
                 <View style={{ gap: PAS }}>
                   <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
-                  <Pressable onPress={() => Linking.openURL(prefet.url)} accessibilityRole="link"
+                  <Pressable onPress={() => ouvrirLien(prefet.url)} accessibilityRole="link"
                     accessibilityLabel="Voir la page de la préfecture de région (site officiel)"
                     style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
                     <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Page de la préfecture de région ↗</Text>

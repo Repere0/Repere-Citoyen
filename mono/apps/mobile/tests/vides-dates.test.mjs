@@ -36,9 +36,9 @@ test("A — le préfet dit que la date de nomination n'est pas contrôlée", () 
   assert.match(qui, /n'est pas contrôlée/, "l'écran doit dire ce qui n'est pas vérifié");
 });
 
-test("A — le préfet a un lien vers sa page source, ouvert par Linking", () => {
-  assert.match(qui, /import \{[^}]*\bLinking\b[^}]*\} from "react-native"/, "Linking doit être importé dans qui-decide.tsx");
-  assert.match(qui, /Linking\.openURL\(prefet\.url\)/, "le lien vers la page de la préfecture doit exister");
+test("A — le préfet a un lien vers sa page source, ouvert par ouvrirLien (https seulement, 01/12/2026)", () => {
+  assert.match(qui, /import \{ ouvrirLien \} from "\.\.\/\.\.\/lib\/ouvrir-lien"/, "ouvrirLien doit être importé dans qui-decide.tsx");
+  assert.match(qui, /ouvrirLien\(prefet\.url\)/, "le lien vers la page de la préfecture doit exister");
 });
 
 /* ── B. Projets aidés vides ───────────────────────────────────────────────── */

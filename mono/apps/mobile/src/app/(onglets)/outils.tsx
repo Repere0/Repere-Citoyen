@@ -3,7 +3,7 @@
  * n'envoie rien à ces services ; un lien n'ouvre le service que si le lecteur le touche. Pas de logo (marques de
  * l'État et des caisses, Repère ne leur est pas affilié) : un pictogramme décoratif par catégorie, et le nom écrit. */
 import { useMemo, useState } from "react";
-import { Linking, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import LISTE from "../../lib/outils-citoyens.json";
@@ -16,6 +16,7 @@ import { useTeinteOutil } from "../../lib/couleur-outil";
 import { Page, Question } from "../../ui/page";
 import { enfonce } from "../../ui/mouvement";
 import { niveauTitre } from "../../ui/titre";
+import { ouvrirLien } from "../../lib/ouvrir-lien";
 
 const OUTILS = LISTE.outils as Outil[];
 const ICONE: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -42,7 +43,7 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
      (un flexBasis en colonne fixe une HAUTEUR : 300 px de vide mesurés à 390 px). */
     <View testID={`outil-${o.id}`} style={{ ...(bureau ? { flexGrow: 1, flexBasis: 300 } : null), borderRadius: RAYON.carte, overflow: "hidden",
       backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, borderTopWidth: teinte ? 4 : 1, borderTopColor: teinte || couleurs.trait }}>
-      <Pressable onPress={() => Linking.openURL(o.url_web)} accessibilityRole="link" testID={`lien-${o.id}`}
+      <Pressable onPress={() => ouvrirLien(o.url_web)} accessibilityRole="link" testID={`lien-${o.id}`}
         accessibilityLabel={`${o.nom}, site officiel, ouvre un site externe`}
         style={({ pressed }) => ({ ...(bureau ? { flexGrow: 1 } : null), minHeight: CIBLE, gap: PAS * 2, padding: PAS * 4, ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
@@ -58,7 +59,7 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
         <Text style={[TYPO.note, bureau && { flexGrow: 1 }]}>{o.description_simple}</Text>
       </Pressable>
       {app ? (
-        <Pressable onPress={() => Linking.openURL(app.url)} accessibilityRole="link" testID={`app-${o.id}`}
+        <Pressable onPress={() => ouvrirLien(app.url)} accessibilityRole="link" testID={`app-${o.id}`}
           accessibilityLabel={`Télécharger l'application ${o.nom_app || o.nom}, ouvre ${app.vers}`}
           style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, flexDirection: "row", alignItems: "center", gap: PAS * 2,
             borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>

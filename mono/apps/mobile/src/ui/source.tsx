@@ -15,7 +15,7 @@
  * Le lecteur d'ecran entend le producteur et la date sans ouvrir la feuille. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useState } from "react";
-import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CALCUL_REPERE, dateFr, datePublication, ligneSource } from "@repere/core";
 import { useCommuneChoisie } from "../lib/useCommune";
@@ -24,6 +24,7 @@ import { Etiquette } from "./resume";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export type InfoSource = {
   producteur?: string; licence?: string; maj?: string; mention?: string; url?: string;
@@ -109,7 +110,7 @@ export function FeuilleSource({ source, visible, onFermer }: { source: InfoSourc
         </View>
 
         {source.url ? (
-          <Pressable onPress={() => Linking.openURL(source.url as string)} accessibilityRole="link"
+          <Pressable onPress={() => ouvrirLien(source.url as string)} accessibilityRole="link"
             accessibilityLabel={`${source.lienTexte || "Voir la donnée originale"}, ouvre un site externe`}
             style={({ pressed }) => [s.bouton, pressed && enfonce(true)]}>
             <Text style={s.boutonTexte}>{source.lienTexte || "Voir la donnée originale"} ↗</Text>

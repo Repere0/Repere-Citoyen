@@ -6,11 +6,12 @@
  * touchées) et donne trois gestes : réessayer, revenir à l'accueil, signaler (par la messagerie du lecteur, sans
  * traceur). */
 import Constants from "expo-constants";
-import { Linking, Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
+import { Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import type { ErrorBoundaryProps } from "expo-router";
 import { NEUTRES_FILET } from "../lib/palette";
 import { COURRIEL_AVIS, lienSignalement } from "../lib/avis";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export function FiletErreur({ error, retry }: ErrorBoundaryProps) {
   const c = NEUTRES_FILET[useColorScheme() === "dark" ? "sombre" : "clair"];
@@ -23,7 +24,7 @@ export function FiletErreur({ error, retry }: ErrorBoundaryProps) {
     if (!COURRIEL_AVIS) return;
     const lien = lienSignalement(COURRIEL_AVIS, { version: Constants.expoConfig?.version || "inconnue", date: new Date(), chemin, erreur: error?.message || String(error),
       navigateur: Platform.OS === "web" && typeof navigator !== "undefined" ? navigator.userAgent : null });
-    if (Platform.OS === "web" && typeof window !== "undefined") window.location.href = lien; else Linking.openURL(lien).catch(() => {});
+    ouvrirLien(lien);
   };
   const bouton = (texte: string, action: () => void, plein: boolean, id: string) => (
     <Pressable onPress={action} accessibilityRole="button" testID={id}

@@ -5,12 +5,13 @@
  * son crédit (CreditPhoto) affiché dessous. Jamais une photo de l'Assemblée (D1). Sans
  * photo : les initiales, selon la règle unique écrite plus bas (teinteAvatar). */
 import { useProfil } from "../lib/profil";
-import { Image, Linking, Pressable, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 import { usePhotoElu, type PhotoElu } from "../lib/photos";
 import { couleurs, OMBRE, POLICE, type Echelon } from "../lib/theme";
 import { bordureGroupe, couleurGroupe, GROUPE_INCONNU, texteSur } from "../lib/groupes";
 import { REFLET_AVATAR } from "../lib/palette";
 import { enfonce } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export function initiales(nom: string): string {
   const morceaux = nom.split(/\s+/).filter(Boolean);
@@ -82,7 +83,7 @@ export function CreditPhotoElu({ nom, dep, cle }: { nom: string; dep?: string | 
   if (!photo || profil?.masquerImages) return null;
   const page = photo.page && /^https:\/\//.test(photo.page) ? photo.page : null;
   return (
-    <Pressable disabled={!page} onPress={() => { if (page) Linking.openURL(page); }} accessibilityRole={page ? "link" : "text"}
+    <Pressable disabled={!page} onPress={() => { if (page) ouvrirLien(page); }} accessibilityRole={page ? "link" : "text"}
       accessibilityLabel={`Photo de ${nom} : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
       style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
       <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }} numberOfLines={2}>
@@ -101,7 +102,7 @@ export function CreditPhoto({ photo }: { photo: PhotoElu }) {
   const page = photo.page && /^https:\/\//.test(photo.page) ? photo.page : null;
   return (
     <View>
-    <Pressable disabled={!page} onPress={() => { if (page) Linking.openURL(page); }} accessibilityRole={page ? "link" : "text"}
+    <Pressable disabled={!page} onPress={() => { if (page) ouvrirLien(page); }} accessibilityRole={page ? "link" : "text"}
       accessibilityLabel={`Photo : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
       style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
       <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }} numberOfLines={2}>
@@ -109,7 +110,7 @@ export function CreditPhoto({ photo }: { photo: PhotoElu }) {
       </Text>
     </Pressable>
     {CONTACT ? (
-      <Pressable onPress={() => Linking.openURL(`mailto:${CONTACT}?subject=${encodeURIComponent("Retrait d'une photo")}`)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Retrait d'une photo")}`)} accessibilityRole="link"
         accessibilityLabel={`Photo sous licence libre, but informatif. Demander le retrait par courriel à ${CONTACT}`}
         style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
         <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }}>Photo sous licence libre, but informatif. Retrait sur demande : <Text>{CONTACT}</Text></Text>

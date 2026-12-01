@@ -13,7 +13,7 @@
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useState } from "react";
-import { FlatList, Linking, Modal, Pressable, Text, TextInput, View } from "react-native";
+import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
 import { Stack } from "expo-router";
 import {
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
@@ -41,6 +41,7 @@ import { SignalerErreur } from "../ui/contact";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Rapport = { l: string; v: string; d: string };
 /* Le sigle seul ne dit rien au lecteur : nom complet d'abord, sigle entre parenthèses (nom publié par la source). */
@@ -426,7 +427,7 @@ export default function Argent() {
 
           {/* LE DOCUMENT OFFICIEL (maquette Stitch) : les comptes publiés, en lien externe. */}
           {r.index?.sources?.comptes?.url ? (
-            <Pressable onPress={() => Linking.openURL(r.index.sources.comptes.url)} accessibilityRole="link"
+            <Pressable onPress={() => ouvrirLien(r.index.sources.comptes.url)} accessibilityRole="link"
               accessibilityLabel="Les comptes publiés par l'OFGL, ouvre un site externe"
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
               <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteGras }]}>Les comptes publiés, sur le site de l'OFGL ↗</Text>
