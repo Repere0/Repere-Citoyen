@@ -22,7 +22,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import {
   deriverAujourdhui, titreLisible, texteDe, phraseAdjoints, phraseCirconscription, phrasePosition, ordinal,
-  ligneScrutin, lienScrutin, metaScrutin, repartitionVote, ligneSource, phraseProjetLocal, euros, dateFr, rapports, sousTitreRapports, CALCUL_REPERE,
+  ligneScrutin, lienScrutin, metaScrutin, repartitionVote, ligneSource, phraseProjetLocal, euros, dateFr, rapports, sousTitreRapports, CALCUL_REPERE, nomPropre,
 } from "../packages/core/src/index.js";
 
 const require = createRequire(import.meta.url);
@@ -65,8 +65,10 @@ function attendus({ dep, insee, attendu }) {
      compare reste le meme, sa forme ecrite differe. On le dit ici, fait par
      fait, au lieu d'assouplir la comparaison pour tous. */
   const f = (nom, texte, texteApp) => faits.push({ nom, texte: net(texte), texteApp: texteApp ? net(texteApp) : null });
-  f("maire", fiche.maire.nom);
-  f("adjoints", texteDe(phraseAdjoints(fiche.adjoints, fiche.maire.nom)));
+  /* 01/12/2026 (décision n° 4 du porteur) : l'application écrit le nom en casse d'usage (« Jean-François Cope »), le site
+     tel que la source le publie (« Jean-François COPE ») : même fait, forme écrite différente, dite ici. */
+  f("maire", fiche.maire.nom, nomPropre(fiche.maire.nom));
+  f("adjoints", texteDe(phraseAdjoints(fiche.adjoints, fiche.maire.nom)), texteDe(phraseAdjoints(fiche.adjoints, nomPropre(fiche.maire.nom))));
   f("source des élus (producteur, licence, date)", ligneSource(index.sources.elus));
   if (d.dernierVote) {
     const v = d.dernierVote;
@@ -95,7 +97,8 @@ function attendus({ dep, insee, attendu }) {
     const p = d.dernierProjet.p;
     f("projet (intitulé)", p.intitule);
     f("projet (montant)", euros(p.subvention));
-    f("projet (année dite « en », avec son intitulé)", phraseProjetLocal(p, d.nomCommune), "« " + p.intitule + " » : " + euros(p.subvention) + " engagés par l'État en " + p.annee);
+    /* 01/12/2026 : la carte du projet a quitté l'accueil ; Finances dit la phrase du site, mot pour mot. */
+    f("projet (année dite « en », avec son intitulé)", phraseProjetLocal(p, d.nomCommune));
     f("source des projets (date)", ligneSource({ producteur: d.srcProjets.producteur, licence: d.srcProjets.licence, maj: d.srcProjets.mis_a_jour_le }));
     if (d.dernierVote) f("projet (phrase)", phraseProjetLocal(p, d.nomCommune));
   }
