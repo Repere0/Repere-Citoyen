@@ -69,7 +69,8 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
      de même largeur, chacune : la pastille, le mot, le montant. Les libellés s'alignent d'une ligne à l'autre. */
   const lignes: (SegmentBarre & { mot: string })[] = [
     { cle: "sal", mot: "Salaires", valeur: parts.sal, couleur: JAUGE.salaires },
-    { cle: "inv", mot: "Investir", valeur: parts.inv, couleur: JAUGE.investissement },
+    /* 01/12/2026 (méga-bench UX v2, UX-22) : trois noms ; « Investir » était un verbe parmi eux. */
+    { cle: "inv", mot: "Investissements", valeur: parts.inv, couleur: JAUGE.investissement },
     { cle: "aut", mot: "Autres", valeur: parts.aut, couleur: JAUGE.autres },
   ];
   return (
@@ -87,10 +88,12 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
       </View>
       <View style={{ flexDirection: "row", gap: PAS * 3 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {lignes.map(x => (
-          <View key={x.cle} style={{ flex: 1, gap: PAS }}>
+          /* La colonne prend la largeur de son mot, puis partage le reste : « Investissements » tient sur une ligne à 16 px.
+             Aux grands caractères, le mot passe à la ligne, jamais tronqué (UX-36 : « Salair… » à 26 px). */
+          <View key={x.cle} style={{ flexGrow: 1, flexShrink: 1, flexBasis: "auto", gap: PAS }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
               <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: x.couleur }} />
-              <Text numberOfLines={1} style={TYPO.note}>{x.mot}</Text>
+              <Text style={[TYPO.note, { flexShrink: 1 }]}>{x.mot}</Text>
             </View>
             <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{x.valeur}{"\u00a0"}€</Text>
           </View>
