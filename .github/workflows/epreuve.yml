@@ -55,6 +55,8 @@ jobs:
     steps:
       - name: Recuperer le depot
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Installer Python
         uses: actions/setup-python@v7

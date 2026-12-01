@@ -62,6 +62,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # 01/12/2026 (mega-patch securite) : le jeton (contents: write) n'est plus laisse dans .git/config, ou les
+          # scripts Node lances avec la cle Mistral pouvaient le lire. Il n'est remis qu'a l'etape qui pousse.
+          persist-credentials: false
 
       - name: Réglages du lancement
         id: reglages
@@ -164,6 +167,7 @@ jobs:
             echo "::error::Un brouillon porte valide: true : refusé."; exit 1; fi
           git add data/resumes
           git commit -q -m "Brouillons de résumés en clair du $(TZ=Europe/Paris date +%d/%m/%Y) (Mistral, valide: false)"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git push -q origin brouillons/resumes
           echo "Brouillons poussés sur brouillons/resumes : $(echo "$NOUVEAUX" | grep -c . ) nouveau(x)." >> "$GITHUB_STEP_SUMMARY"
           if [ "$(gh pr list --head brouillons/resumes --state open --json number --jq length)" = "0" ]; then

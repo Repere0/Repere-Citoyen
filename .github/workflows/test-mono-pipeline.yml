@@ -53,6 +53,8 @@ jobs:
     steps:
       - name: Recuperer le depot (branche isolee)
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Confirmer l'absence de toute etape de publication dans ce fichier
         run: |

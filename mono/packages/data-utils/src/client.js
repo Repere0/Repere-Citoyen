@@ -8,6 +8,7 @@
  * dérivent la même règle finissent toujours par diverger, et ici la règle est
  * un invariant — aucune adresse ne doit porter un code de commune.
  */
+import { sha256Hex } from "./empreinte.js";
 import { magasin, oublierMemoire } from "./store.js";
 import { adresseFautive } from "./invariants.js";
 
@@ -290,7 +291,53 @@ export const PHRASES = Object.freeze({
    « generation courante » — une donnee ancienne presentee comme actuelle.
    Quand le reseau echoue, sw.js rend sa copie en la MARQUANT (en-tete
    x-repere-secours) : ce client la sert, mais comme publication precedente. */
+/* INTEGRITE (01/12/2026, mega-patch securite, lot A, couche 3). Le manifeste `empreintes.json`, publie a cote des
+   donnees, donne l'empreinte SHA-256 de chaque fichier. Un fichier qui en differe, ou qui n'y figure pas, est refuse
+   (etat INVALIDE) : jamais affiche, jamais garde. Le manifeste est lu une fois par session, relu une fois si un
+   ecart apparait (une publication a pu paraitre pendant la session). Absent ou illisible : verification impossible,
+   le fichier est servi comme avant (limite ecrite dans docs/SECURITY-AUDIT.md). Ce controle attrape une copie
+   corrompue, partielle ou d'une autre generation ; il ne protege pas contre un attaquant maitre de l'origine,
+   c'est le role du manifeste commite dans Git, verifie au build (apps/mobile/scripts/miroir-donnees.mjs). */
+let manifesteEnCours = null, manifesteRelu = false;
+function manifesteSession(forcer = false) {
+  if (manifesteEnCours && !forcer) return manifesteEnCours;
+  manifesteEnCours = (async () => {
+    const ctrl = new AbortController();
+    const minuteur = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const rep = await fetch(`${BASE_DONNEES}/empreintes.json`, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
+      if (!rep.ok || (rep.headers.get("content-type") || "").indexOf("json") === -1) return null;
+      const m = JSON.parse(await rep.text());
+      return m && m.v === 1 && m.algorithme === "sha256" && m.fichiers && typeof m.fichiers === "object" ? m : null;
+    } catch { return null; } finally { clearTimeout(minuteur); }
+  })();
+  return manifesteEnCours;
+}
+async function verifierEmpreinte(url, texte) {
+  const prefixe = BASE_DONNEES + "/";
+  if (!url.startsWith(prefixe)) return;
+  const chemin = url.slice(prefixe.length);
+  /* index.json n'est pas verifie : il est lu a CHAQUE ouverture, avant tout choix, et le verifier chargerait le
+     manifeste sur le premier ecran (plafond 120 Ko, tests/runtime.test.mjs). Il ne porte que la generation et la
+     liste des departements ; chaque fichier de donnees affiche, lui, est verifie. */
+  if (chemin === "empreintes.json" || chemin === "index.json") return;
+  let m = await manifesteSession();
+  if (!m) return;
+  const h = await sha256Hex(texte);
+  if (m.fichiers[chemin] === h) return;
+  if (!manifesteRelu) {
+    manifesteRelu = true;
+    m = await manifesteSession(true);
+    if (!m || m.fichiers[chemin] === h) return;
+  }
+  const e = new Error(m.fichiers[chemin] ? `empreinte differente du manifeste : ${chemin}` : `fichier absent du manifeste d'empreintes : ${chemin}`);
+  e.etat = ETATS.INVALIDE;
+  throw e;
+}
+
 async function auReseau(url, delaiMs) {
+  /* lu en parallele du premier fichier de donnees : aucune attente ajoutee ; jamais pour l'index (voir ci-dessus) */
+  if (url !== adresseIndex() && url.startsWith(BASE_DONNEES + "/")) manifesteSession().catch(() => {});
   const ctrl = new AbortController();
   const minuteur = setTimeout(() => ctrl.abort(), delaiMs);
   let rep;
@@ -307,8 +354,10 @@ async function auReseau(url, delaiMs) {
     /* Une page d'erreur renvoyée en 200 par un hébergeur n'est pas un jeu de
        données. Le produit a déjà été cassé une fois par ce cas exact. */
     if (type.indexOf("json") === -1) { const e = new Error("type inattendu : " + type); e.etat = ETATS.INVALIDE; throw e; }
+    const texte = await rep.text();
+    await verifierEmpreinte(url, texte);
     let donnees;
-    try { donnees = await rep.json(); }
+    try { donnees = JSON.parse(texte); }
     catch (err) { const e = new Error("JSON illisible : " + err.message); e.etat = ETATS.INVALIDE; throw e; }
     return { donnees, secours: !!(rep.headers.get("x-repere-secours")) };
   } finally { clearTimeout(minuteur); }
@@ -675,6 +724,7 @@ async function chargerSocle(cle, url, delaiMs) {
    IndexedDB — n'est pas touche : c'est ce qui survit a une reouverture. */
 export function nouvelleSessionPourTest() {
   GENERATION = null; indexSession = null; indexEnCours = null; enVol.clear();
+  manifesteEnCours = null; manifesteRelu = false;
   indexVerifie = null; nouvelleParue = false; clesPrecedentes.clear();
   oublierMemoire();
   fileGenerations = Promise.resolve();
