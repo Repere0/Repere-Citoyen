@@ -52,18 +52,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
-    # POURQUOI ICI et pas dans l'etape : le bloc env: d'une etape n'est pas visible
-    # dans le if: de cette meme etape. Ecrit au niveau de l'etape, le test « le secret
-    # existe-t-il ? » etait toujours faux et le deploiement etait saute meme apres
-    # creation des secrets — une panne muette, la pire espece.
+    # SECRETS PAR ETAPE (01/12/2026, mega-patch securite, lot A). Ils etaient poses ici, au niveau du job, parce
+    # que le if: d'une etape ne lit pas l'env: de cette meme etape. Mais un secret de job est lisible par CHAQUE
+    # etape : collecte.py, pipeline.sh, `pnpm install`, `npm install playwright` et leurs scripts d'installation.
+    # Desormais l'etape « Secrets presents ? » recoit les secrets, n'ecrit que oui/non en sortie, et chaque secret
+    # n'est remis qu'a l'etape qui le consomme. Garde : mono/tests/workflows-securite.test.mjs.
     env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-      # Identifiant (non secret en soi) de l'App « repere-collecte », seule identite
-      # autorisee a contourner la protection de main. Au niveau du job pour la meme
-      # raison que les deux lignes au-dessus : le if: d'une etape ne lit pas son env.
-      COLLECTE_APP_ID: ${{ secrets.COLLECTE_APP_ID }}
-      CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
       # HORS_MAIN (V17) : vrai pour un declenchement manuel depuis une branche d'essai.
       # Garde les quatre etapes qui ecrivent dehors : jeton du bot, commit (qui fait
       # « git pull --rebase origin main » puis « git push »), publication Netlify en
@@ -72,6 +66,18 @@ jobs:
       HORS_MAIN: ${{ github.ref != 'refs/heads/main' }}
 
     steps:
+      - name: Secrets presents ?
+        id: secrets
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          COLLECTE_APP_ID: ${{ secrets.COLLECTE_APP_ID }}
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ] && echo "netlify=oui" >> "$GITHUB_OUTPUT" || echo "netlify=non" >> "$GITHUB_OUTPUT"
+          [ -n "$COLLECTE_APP_ID" ] && echo "app=oui" >> "$GITHUB_OUTPUT" || echo "app=non" >> "$GITHUB_OUTPUT"
+          [ -n "$CLOUDFLARE_DEPLOY_HOOK" ] && echo "crochet=oui" >> "$GITHUB_OUTPUT" || echo "crochet=non" >> "$GITHUB_OUTPUT"
+
       - name: Recuperer le depot
         uses: actions/checkout@v7
         # 16/11/2026 : depuis checkout v6, le jeton du workflow n'est plus un simple
@@ -115,6 +121,12 @@ jobs:
         env:
           # 12/11/2026 : les etapes non bloquantes y ecrivent leurs avertissements (avertir, pipeline.sh).
           REPERE_AVERTISSEMENTS: ${{ runner.temp }}/avertissements-collecte.txt
+
+      # INTEGRITE (01/12/2026, mega-patch securite, lot A ; decision du porteur : « liste des empreintes dans Git »).
+      # Le manifeste SHA-256 de ce qui part sur Netlify : publie a cote des donnees (lu par le client), ET commite par
+      # le bot (data/empreintes-publication.json) : le build Cloudflare refuse tout fichier de Netlify qui en differe.
+      - name: Empreintes des donnees publiees
+        run: node mono/scripts/empreintes.mjs site_engendre/data site_engendre/data/empreintes.json data/empreintes-publication.json
 
       # ALERTE (12/11/2026, decision du porteur) : une etape non bloquante qui avertit DEUX JOURS de suite
       # ouvre une issue. AVANT le commit : l'etat (data/etat_collecte.json) est enregistre par le bot.
@@ -181,7 +193,7 @@ jobs:
       # jeton du workflow, comme avant — l'etape suivante le dit.
       - name: Obtenir le jeton du bot de collecte
         id: jeton
-        if: env.COLLECTE_APP_ID != '' && env.HORS_MAIN != 'true'
+        if: steps.secrets.outputs.app == 'oui' && env.HORS_MAIN != 'true'
         continue-on-error: true
         uses: actions/create-github-app-token@v3
         with:
@@ -217,23 +229,11 @@ jobs:
           # enregistre, le fichier est nomme, et la publication (etape suivante,
           # independante) n'est pas bloquee. Un nouvel artefact legitime s'ajoute ici,
           # par une PR eprouvee.
-          hors_liste=""
-          while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            case "$f" in
-              data/journal_collecte.json|data/circos_ministere.xlsx|data/etat_collecte.json) ;;
-              data/auto/*.md) ;;
-              data/presidentielle-2027/*.json) ;;
-              docs/schema_*.md) ;;
-              outils/agenda_an.json|outils/evenements.json|outils/scrutins_an.json|outils/circos.json|outils/senateurs_idf.json) ;;
-              mono/scripts/deputes.json|mono/scripts/noms-communes.json|mono/scripts/projets.json|mono/scripts/scrutins.json|app_repere_v18_20.html) ;;
-              site_donnees/*) ;;
-              *) hors_liste="$hors_liste $f" ;;
-            esac
-          done < <(git -c core.quotePath=false diff --cached --name-only)
-          if [ -n "$hors_liste" ]; then
+          # LISTE BLANCHE (01/12/2026, mega-patch securite) : dans un script teste, plus en ligne ici.
+          # mono/scripts/garde-commit-bot.mjs, prouve par mono/tests/garde-commit-bot.test.mjs.
+          if ! git -c core.quotePath=false diff --cached --name-only | node mono/scripts/garde-commit-bot.mjs; then
             git reset -q
-            echo "::error::Le bot de collecte refuse d'enregistrer des chemins qui ne sont pas des sorties de la chaine :$hors_liste"
+            echo "::error::Le bot de collecte refuse d'enregistrer des chemins qui ne sont pas des sorties de donnees (liste ci-dessus)."
             exit 1
           fi
           if [ -n "$JETON_BOT" ]; then
@@ -258,11 +258,14 @@ jobs:
 
       - name: Publier sur Netlify
         id: deploy
-        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' && env.HORS_MAIN != 'true'
+        if: steps.secrets.outputs.netlify == 'oui' && env.HORS_MAIN != 'true'
         # continue-on-error : on veut que l'etape suivante puisse LIRE le resultat et
         # le dire. Le job est quand meme mis au rouge, plus bas, si la publication a
         # echoue — mais apres avoir explique pourquoi.
         continue-on-error: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           # SONDE PREALABLE. On a perdu deux soirees a deviner entre « le jeton est
           # mauvais » et « l'identifiant du site est mauvais ». L'API de Netlify tranche
@@ -284,7 +287,7 @@ jobs:
             *)   echo "::warning::Sonde inattendue (HTTP $CODE). Reseau ? Reessayer." ;;
           esac
           echo "node $(node --version)"
-          npx --yes netlify-cli --version || echo "version de netlify-cli illisible"
+          npx --yes netlify-cli@27.22.0 --version || echo "version de netlify-cli illisible"
           # POURQUOI CES TROIS PRECAUTIONS, ajoutees le 20/08/2026 apres une etape RESTEE
           # BLOQUEE au lieu d'echouer :
           #  1. --auth et --site en clair plutot que par variables d'environnement. Quand
@@ -307,7 +310,7 @@ jobs:
           # La sortie est recopiee, et le message d'erreur JSON de Netlify remonte en
           # ::error::. Aucun secret n'y figure : la CLI ne les imprime pas, et GitHub
           # masque de toute facon leurs valeurs.
-          timeout 300 npx --yes netlify-cli deploy \
+          timeout 300 npx --yes netlify-cli@27.22.0 deploy \
             --dir=site_engendre --prod --no-build \
             --auth "$NETLIFY_AUTH_TOKEN" --site "$NETLIFY_SITE_ID" \
             --message "Collecte du $(date -u +%d/%m/%Y)" 2>&1 | tee "$RUNNER_TEMP/deploiement-netlify.txt"
@@ -331,8 +334,10 @@ jobs:
       # donnees du jour. Sans le secret CLOUDFLARE_DEPLOY_HOOK, l'etape est sautee. L'adresse du crochet est un
       # secret : elle n'est jamais affichee.
       - name: Reconstruire l'application sur Cloudflare Pages
-        if: env.CLOUDFLARE_DEPLOY_HOOK != '' && steps.deploy.outcome == 'success' && env.HORS_MAIN != 'true'
+        if: steps.secrets.outputs.crochet == 'oui' && steps.deploy.outcome == 'success' && env.HORS_MAIN != 'true'
         continue-on-error: true
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
           CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST "$CLOUDFLARE_DEPLOY_HOOK")
           echo "crochet de deploiement Cloudflare Pages : HTTP $CODE"
@@ -360,7 +365,7 @@ jobs:
         # elle fait perdre le temps qu'on aurait passe a chercher.
         if: always()
         run: |
-          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+          if [ "${{ steps.secrets.outputs.netlify }}" != "oui" ]; then
             echo "::notice::Site reconstruit mais NON publie : les secrets NETLIFY_AUTH_TOKEN et/ou NETLIFY_SITE_ID sont absents."
           elif [ "${{ steps.deploy.outcome }}" = "success" ]; then
             echo "::notice::Site reconstruit, eprouve par le banc, et publie sur Netlify."

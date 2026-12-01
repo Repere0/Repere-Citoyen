@@ -40,9 +40,8 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    # SECRETS PAR ETAPE (01/12/2026, mega-patch securite, lot A) : plus au niveau du job, ou `npm ci` et les scripts
+    # d'installation de 587 paquets pouvaient les lire. Seules les etapes qui en ont besoin les recoivent.
     defaults:
       run:
         working-directory: mono/apps/mobile
@@ -50,6 +49,9 @@ jobs:
       - name: Secrets presents ?
         id: secrets
         working-directory: .
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice::Cloudflare Pages : secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID absents, rien n'est deploye (docs/hebergement-cloudflare.md)."
@@ -72,7 +74,8 @@ jobs:
 
       - name: Installer (verrou exact)
         if: steps.secrets.outputs.pret == 'oui'
-        run: npm ci --no-audit --no-fund
+        # --ignore-scripts : aucun script d'installation n'est execute (build web mesure le 01/12/2026 : inchange).
+        run: npm ci --no-audit --no-fund --ignore-scripts
 
       # MODE DEMO ET AVIS (17/11/2026, src/lib/avis.ts). Variables du depot (Settings > Secrets and variables >
       # Actions > Variables), pas des secrets : elles finissent dans le code servi. Par defaut : demo, et l'adresse
@@ -92,10 +95,16 @@ jobs:
       # commande repond que le projet existe deja : ce n'est pas une erreur.
       - name: Creer le projet Pages si besoin
         if: steps.secrets.outputs.pret == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.161.0 pages project create repere --production-branch=main || echo "projet deja present"
 
       - name: Deployer
         if: steps.secrets.outputs.pret == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           # 25/11/2026 : lancé à la main sur une autre branche que main, le déploiement est un APERÇU
           # (adresse <branche>.repere-enq.pages.dev), jamais la production.
