@@ -253,7 +253,7 @@ export default function Argent() {
           <Question etiquette="L'argent de la commune" question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : « Comptes OFGL » était un sigle sans la chose ; l'organisme est nommé dans la source. */}
-          <DateDonnee quoi="Comptes publiés" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
+          <DateDonnee quoi="Comptes" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
 
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
@@ -479,9 +479,14 @@ export default function Argent() {
                 const v = projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le);
                 return (
                   <View style={{ gap: PAS * 2 }} accessibilityRole="summary">
-                    <Text style={TYPO.corps}>{v.titre}</Text>
-                    <LienSortant url={v.lien.url} texte={v.lien.texte} />
-                    <Depli titre="Ce que couvre cette source"><Text style={TYPO.corps}>{v.corps}</Text></Depli>
+                    <Text style={TYPO.note}>{v.titre}</Text>
+                    {/* Le lien de la doctrine du vide : la pastille de source, juste dessous, ouvre la donnée publique. */}
+                    <Depli titre="Ce que couvre cette source">
+                      <Text style={TYPO.corps}>{v.corps}</Text>
+                      <LienSortant url={v.lien.url} texte={v.lien.texte} />
+                    </Depli>
+                    {/* La source et sa date, même quand rien n'est publié (invariant 4, vides-dates.test.mjs). */}
+                    <PastilleSource source={srcProjets(d)} />
                   </View>
                 );
               })()
