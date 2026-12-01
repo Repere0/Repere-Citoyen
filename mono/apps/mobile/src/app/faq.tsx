@@ -119,7 +119,7 @@ export default function Faq() {
   const [ouverte, setOuverte] = useState<string | null>(null);
   const basculer = (q: string) => setOuverte(o => (o === q ? null : q));
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, maxWidth: 640, width: "100%", alignSelf: "center" }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, maxWidth: 640, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Questions fréquentes" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Questions fréquentes</Text>
       <ScrollView horizontal focusable showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 3, paddingHorizontal: PAS * 4 }}

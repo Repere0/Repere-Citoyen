@@ -55,7 +55,7 @@ export default function Reglages() {
   const bas = useBasSur();
   const systeme = choix === "systeme";
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }}
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }}
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 6, maxWidth: 640, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Réglages" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Réglages</Text>

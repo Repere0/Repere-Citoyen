@@ -69,7 +69,8 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
      de même largeur, chacune : la pastille, le mot, le montant. Les libellés s'alignent d'une ligne à l'autre. */
   const lignes: (SegmentBarre & { mot: string })[] = [
     { cle: "sal", mot: "Salaires", valeur: parts.sal, couleur: JAUGE.salaires },
-    { cle: "inv", mot: "Investir", valeur: parts.inv, couleur: JAUGE.investissement },
+    /* 01/12/2026 (méga-bench UX v2, UX-22) : trois noms ; « Investir » était un verbe parmi eux. */
+    { cle: "inv", mot: "Investissements", valeur: parts.inv, couleur: JAUGE.investissement },
     { cle: "aut", mot: "Autres", valeur: parts.aut, couleur: JAUGE.autres },
   ];
   return (
@@ -87,10 +88,12 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
       </View>
       <View style={{ flexDirection: "row", gap: PAS * 3 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {lignes.map(x => (
-          <View key={x.cle} style={{ flex: 1, gap: PAS }}>
+          /* La colonne prend la largeur de son mot, puis partage le reste : « Investissements » tient sur une ligne à 16 px.
+             Aux grands caractères, le mot passe à la ligne, jamais tronqué (UX-36 : « Salair… » à 26 px). */
+          <View key={x.cle} style={{ flexGrow: 1, flexShrink: 1, flexBasis: "auto", gap: PAS }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
               <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: x.couleur }} />
-              <Text numberOfLines={1} style={TYPO.note}>{x.mot}</Text>
+              <Text style={[TYPO.note, { flexShrink: 1 }]}>{x.mot}</Text>
             </View>
             <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{x.valeur}{"\u00a0"}€</Text>
           </View>
@@ -189,8 +192,9 @@ export function Tendance({ pct, an1, an2 }: { pct: number | null; an1: string; a
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={`${sens.charAt(0).toUpperCase()}${sens.slice(1)} de ${texte} par habitant entre ${an1} et ${an2}. Calcul Repère.`}
       style={s.tendance}>
-      <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "700" }]}>{`${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>
-      <Text style={TYPO.note}>{`par rapport à ${an1} · calcul Repère`}</Text>
+      {/* 01/12/2026 (méga-bench UX v2, UX-14) : ce qui varie est nommé sur la ligne du pourcentage ; « ↑ 5,2 % » seul se
+          confondait avec la hausse de la dette du Repère du jour. */}
+      <Text style={TYPO.note}><Text style={{ color: couleurs.encre, fontWeight: "700" }}>{`Dépenses ${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>{` depuis ${an1} · calcul Repère`}</Text>
     </View>
   );
 }
@@ -254,6 +258,27 @@ export function Repartition({ segments, total, position, qui, compact }: {
       {/* En 3 secondes : quelle couleur occupe la barre, donc quel camp l'a emporté ; le pourcentage est dedans. */}
       <BarreSegments hauteur={compact ? 28 : 32} etiquette={phrase}
         segments={segments.map(x => ({ cle: x.cle, valeur: x.nombre, couleur: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE], dedans: `${Math.round(x.part * 100)}\u00a0%` }))} />
+      {/* 01/12/2026 (méga-bench UX v2, UX-18) : sur l'accueil, la barre disait « 68 % · 22 % » sans dire quoi ; une ligne de
+          légende nomme chaque segment (la couleur seule ne porte pas l'information, WCAG 1.4.1). */}
+      {compact ? (
+        <View testID="legende-vote" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 2, rowGap: PAS, marginTop: -PAS }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {/* Les pourcentages de l'écran du vote : les premiers arrondis, le dernier complète à 100 (68 + 22 + 10, et non
+              68 + 22 + 9 : deux écrans ne disent jamais deux chiffres pour le même vote). */}
+          {(() => {
+            const vus = segments.filter(x => x.nombre > 0);
+            const pcts = vus.map(x => Math.round(x.part * 100));
+            if (pcts.length > 1) pcts[pcts.length - 1] = 100 - pcts.slice(0, -1).reduce((n, v) => n + v, 0);
+            return vus.map((x, i) => (
+              <View key={x.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE] }} />
+                {/* Le pourcentage est dans la barre quand le segment est assez large (BarreSegments, 14 % et plus) ;
+                    sinon, ici, pour qu'aucun chiffre ne manque. Une seule ligne à 390 px. */}
+                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pcts[i]}\u00a0%`}</Text>
+              </View>
+            ));
+          })()}
+        </View>
+      ) : null}
       {compact ? null : <View style={{ gap: PAS * 2 }}>
         {segments.map(x => (
           <View key={x.cle} style={s.legende}>
@@ -503,7 +528,8 @@ const s = feuille(() => StyleSheet.create({
   ligneBarre: { flexDirection: "row", alignItems: "center", gap: PAS * 2 },
   pisteBarre: { flex: 1.2, height: 6, borderRadius: 3, backgroundColor: couleurs.voile, overflow: "hidden" },
   remplissageBarre: { height: 6, borderRadius: 3, backgroundColor: couleurs.encre },
-  tendance: { alignSelf: "flex-start", flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2, backgroundColor: couleurs.voile, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 2, paddingVertical: PAS },
+  /* 01/12/2026 (C11) : une ligne de texte, sans pastille de fond (deux lignes de moins dans Finances). */
+  tendance: { alignSelf: "flex-start" },
   variation: { flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte },
   variationFleche: { width: 56, height: 56, borderRadius: 28, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
   mois: { flexDirection: "row", flexWrap: "wrap", gap: 4 },

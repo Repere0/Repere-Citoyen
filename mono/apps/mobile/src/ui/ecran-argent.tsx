@@ -21,8 +21,8 @@ import {
   NOTE_EVOLUTION, NOTE_FINANCEMENT, nomDispositif, parHabitant, partReperee, perimetreChange, phraseEcartes,
   phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent,
 } from "@repere/core";
-import { Bouton, Carte, Definitions, Vide } from "../lib/composants";
-import { PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
+import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants";
+import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
 import { srcComptes, srcComptesPublies, srcProjets } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -36,6 +36,7 @@ import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
 import { Resume } from "../ui/resume";
 import { ExplicationBudget } from "./resume-clair";
 import { useSelection } from "../lib/selection";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreBudget, BarrePart, Compteur, DeuxAnnees, Depli, Financement, Mois, RepartitionCent, Tendance, VariationAnnuelle } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
 import { enfonce } from "../ui/mouvement";
@@ -149,6 +150,19 @@ function PasCeQueCaDit({ r, sujet }: { r?: Rapport; sujet: string }) {
   return <Depli titre={`Ce que ça ne veut pas dire (${sujet})`}><Text style={TYPO.corps}>{r.d}</Text></Depli>;
 }
 
+/* La note de méthode de la médiane, dans « Détails du calcul » (01/12/2026, C11). */
+function NoteMediane({ nom, valeur, index, dep, an }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string }) {
+  const m = useMoyenneDepenses(index, dep, an, true);
+  if (!m) return null;
+  const p = phrasesMoyenne(nom, valeur, m);
+  return (
+    <View style={{ gap: 2 }}>
+      <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "600" }]}>Comment est calculée la médiane ?</Text>
+      <Text style={TYPO.note}>{p.note}</Text>
+    </View>
+  );
+}
+
 /* La comparaison regionale (crochet : les fichiers des departements de la region sont lus
    une fois par session). Rien tant qu'elle n'est pas calculable : pas de place reservee. */
 function Comparaison({ nom, valeur, index, dep, an }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string }) {
@@ -157,10 +171,10 @@ function Comparaison({ nom, valeur, index, dep, an }: { nom: string; valeur: num
   const p = phrasesMoyenne(nom, valeur, m);
   return (
     <View style={{ gap: 2 }}>
-      <Text style={[TYPO.corps, { fontWeight: "600" }]}>{insecable(`${nom} : ${valeur.toLocaleString("fr-FR")} € · ${p.court}`)}</Text>
-      <Text style={TYPO.corps}>{p.position}</Text>
-      {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. */}
-      <Depli titre="Comment est calculée la médiane ?"><Text style={TYPO.corps}>{p.note}</Text></Depli>
+      {/* 01/12/2026 (C11) : le montant de la commune est le grand chiffre juste au-dessus ; il n'est pas répété ici. */}
+      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court)}</Text>{` · ${p.position}`}</Text>
+      {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. 01/12/2026 (C11) : dans « Détails du calcul »,
+          avec les autres calculs de la page (NoteMediane). */}
     </View>
   );
 }
@@ -170,7 +184,8 @@ function Comparaison({ nom, valeur, index, dep, an }: { nom: string; valeur: num
    vue : rien n'est retiré, et le site dit la même chose (meme-verite.mjs). */
 type Vue = "cent" | "evolution" | "recettes";
 const VUES: { cle: Vue; texte: string }[] = [
-  { cle: "cent", texte: "100 € citoyen" },
+  /* 01/12/2026 (UX-13) : « 100 € citoyen » ne disait rien ; « Sur 100 € » est la phrase de la page. */
+  { cle: "cent", texte: "Sur 100 €" },
   { cle: "evolution", texte: "Évolution" },
   { cle: "recettes", texte: "Recettes" },
 ];
@@ -227,23 +242,22 @@ export default function Argent() {
               chiffre: tendancePct !== null ? `${tendancePct > 0 ? "+" : ""}${tendancePct.toLocaleString("fr-FR")} %` : null,
               legende: precedent && ex ? `de dépenses par habitant, de ${precedent.an} à ${ex.an} (calcul Repère)` : "calcul Repère",
               phrase: precedent ? "" : "Une seule année de comptes publiée : il n'y a rien à comparer." }
-          : { titre: `Ce ${que(nom)} a dépensé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année.` : "" };
+          : /* 01/12/2026 (C11) : « Dépenses 2025 », comme sur l'accueil ; la question de l'écran nomme déjà la commune, et le
+             titre long passait sur deux lignes à côté de la pastille « Commune ». */
+          { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
           <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} /></DroiteEnTete> }} />
-          <Question etiquette="L'argent de la commune" question={`Où va l'argent ${de(nom)} ?`} />
+          {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
+          <Question question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
-          <DateDonnee quoi="Comptes OFGL" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
+          {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
+          <DateDonnee quoi="Comptes de l'OFGL" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
 
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
-          {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). Visible
-              dans toutes les vues ; les blocs détaillés restent dessous, avec leurs mises en garde. */}
-          {ex && rr.length >= 2 && ch ? <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} /> : null}
-          {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
-          {ex ? <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} /> : null}
 
           {!ex ? (
             <Vide icone="wallet-outline" {...(phraseEc ? comptesIncoherents(nom, phraseEc) : comptesAbsents(nom))} />
@@ -262,28 +276,24 @@ export default function Argent() {
                 <Resume geant phrase={hero.phrase} chiffre={hero.chiffre} legende={hero.legende} />
                 {vue === "cent" && hab && hab.depenses !== null ? (
                   <Text style={TYPO.note}>
-                    Soit <Text style={{ color: ACCENTS.texteAccent, fontFamily: POLICE.texteGras }}>{Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois</Text> et par habitant (calcul Repère : le montant annuel divisé par 12).
+                    Soit <Text style={{ color: ACCENTS.texteAccent, fontFamily: POLICE.texteGras }}>{Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois</Text> (calcul Repère).
                   </Text>
                 ) : null}
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}
                 {/* D23 (ADR 0002), A1 : la commune mediane de la region, un calcul annonce comme tel. */}
                 {vue === "cent" && hab && hab.depenses !== null ? <Comparaison nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} /> : null}
-                {vue === "cent" && hab && hab.salaires !== null && hab.investissement !== null ? (
-                  /* Audit 5 s (V19) : le detail se deplie ; le chiffre et la comparaison restent visibles. */
-                  <Depli titre="Ce que finance cet argent"><Text style={TYPO.corps}>Dont {hab.salaires.toLocaleString("fr-FR")} € par habitant pour vos agents (salaires) et {hab.investissement.toLocaleString("fr-FR")} € pour vos équipements (investissement).</Text></Depli>
-                ) : null}
+                {/* 01/12/2026 (C11) : « Ce que finance cet argent » retiré ici : la répartition sur 100 €, juste dessous, le dit
+                    avec les mêmes comptes. */}
                 {/* Deux chiffres PUBLIES, donc une source sans « calcul ». La moyenne
                     par jour (un calcul) vit dans sa propre carte, plus bas, avec sa
                     pastille « Calculé par Repère » : la mettre ici l'aurait fait passer
                     pour publiee (invariant 4, relecture du 30/09/2026). */}
-                <PastilleSource source={srcComptesPublies(d)} />
-                {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
-              </Carte>
-
-              {/* OU VA CHAQUE 100 € */}
-              {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? (
-                <Carte echelon="ville" titre={`Où vont 100 € dépensés, comptes ${ex.an}`}>
+                {/* OÙ VA CHAQUE 100 € — 01/12/2026 (porteur, C11 : 2 écrans au plus) : dans la carte du chiffre, sous un
+                    intertitre daté, au lieu d'une deuxième carte. */}
+                {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? (
+                <View style={{ gap: PAS * 3 }}>
+                  {/* Plus d'intertitre (marge pour la CI) : le titre de la carte, « Dépenses 2025 », date déjà ces comptes. */}
                   {/* 08/10/2026 (audit) : « Deux postes… » s'affichait avec une seule barre
                      (part des salaires absente) ; l'annee des comptes manquait au titre. */}
                   {/* Même vérité que le site (meme-verite.mjs) : la phrase vient de rapports() dans
@@ -291,7 +301,7 @@ export default function Argent() {
                   <Resume phrase={[rap(/salaires/)?.v, rap(/investir/)?.v].filter(Boolean).length
                       ? `Sur 100 € dépensés : ${[rap(/salaires/)?.v, rap(/investir/)?.v].filter(Boolean).join(", ")}.`
                       : ""}
-                    enClair="Le reste des dépenses n'est pas détaillé par la source.">
+                    >
                     {/* « Test des 3 secondes » (11/11/2026) : une seule barre épaisse, le montant dans chaque segment.
                        Si un des deux postes manque, les lignes d'avant, qui savent n'en montrer qu'un. */}
                     {/* 27/11/2026 : la répartition vient de repartitionDepenses (core), seule règle des trois écrans. */}
@@ -299,11 +309,28 @@ export default function Argent() {
                       ? <BarreBudget parts={repartition} />
                       : <RepartitionCent salaires={ch.partSalaires} investissement={ch.partInvestissement} />}
                   </Resume>
-                  <PasCeQueCaDit r={rap(/salaires/)} sujet="salaires" />
-                  <PasCeQueCaDit r={rap(/investir/)} sujet="investissements" />
+                  {/* 01/12/2026 (C11) : un seul repli pour les deux mises en garde (avant : deux replis à la suite). */}
+                  {rap(/salaires/) || rap(/investir/) ? (
+                    <Depli titre="Ce que ça ne veut pas dire">
+                      <Text style={TYPO.corps}>Le reste des dépenses (« Autres ») n'est pas détaillé par la source.</Text>
+                      {rap(/salaires/) ? <Text style={TYPO.corps}>{rap(/salaires/)?.d}</Text> : null}
+                      {rap(/investir/) ? <Text style={TYPO.corps}>{rap(/investir/)?.d}</Text> : null}
+                    </Depli>
+                  ) : null}
                   <PastilleSource source={srcComptes(d)} />
-                </Carte>
-              ) : null}
+                </View>
+                ) : null}
+                <PastilleSource source={srcComptesPublies(d)} />
+                {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
+              </Carte>
+
+              {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
+                  Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
+              {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). */}
+              <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
+              {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
+              <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
+
 
               {/* 12/11/2026 (audit des doublons) : le « Zoom : un projet cofinancé » est retiré. Il répétait, chiffre pour
                   chiffre, la première carte de « Les projets aidés par l'État », plus bas sur la même page. */}
@@ -371,21 +398,28 @@ export default function Argent() {
                 </Carte>
               ) : null}
 
-              {/* LE JOUR LE JOUR, POUR QUI VEUT LE VOIR COMPTER */}
-              {vue === "cent" && ch.parJour !== null ? (
-                <Carte echelon="ville" titre={`Chaque jour, en moyenne, en ${ex.an}`}>
-                  <Compteur valeur={ch.parJour} suffixe="€ par jour" />
-                  <PasCeQueCaDit r={rap(/par jour/)} sujet="dépense par jour" />
-                  <PastilleSource source={srcComptes(d)} />
-                </Carte>
-              ) : null}
-
-              {/* NIVEAU 3 : le calcul, pour qui veut aller au bout */}
+              {/* NIVEAU 3 : le calcul, pour qui veut aller au bout. 01/12/2026 (C11, 2 écrans au plus) : la moyenne par
+                  jour, un calcul, y entre ; sa carte prenait un demi-écran pour un chiffre dérivé. */}
               <Depli titre="Détails du calcul">
+                {vue === "cent" && ch.parJour !== null ? (
+                  <View style={{ gap: PAS }}>
+                    <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "600" }]}>{`Chaque jour, en moyenne, en ${ex.an} : ${ch.parJour.toLocaleString("fr-FR")}\u00a0€`}</Text>
+                    {rap(/par jour/) ? <Text style={TYPO.note}>{rap(/par jour/)?.d}</Text> : null}
+                  </View>
+                ) : null}
                 <Text style={TYPO.note}>{sousTitreRapports(ex.an, ex.ex)}</Text>
                 <Text style={TYPO.note}>{introRapports({ detailPlusBas: false })}</Text>
                 <Text style={[TYPO.note, { fontWeight: "500" }]}>{CALCUL_REPERE}</Text>
                 {phraseEc ? <Text style={TYPO.note}>{phraseEc}</Text> : null}
+                {vue === "cent" && hab && hab.depenses !== null ? <NoteMediane nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} /> : null}
+                {/* LE DOCUMENT OFFICIEL : 01/12/2026 (C11), dans le détail du calcul, avec les montants dont il est la source. */}
+              {r.index?.sources?.comptes?.url ? (
+                <Pressable onPress={() => ouvrirLien(r.index.sources.comptes.url)} accessibilityRole="link"
+                  accessibilityLabel="Les comptes publiés par l'OFGL, ouvre un site externe"
+                  style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+                  <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteGras }]}>Les comptes publiés, sur le site de l'OFGL ↗</Text>
+                </Pressable>
+              ) : null}
                 {/* Toutes les lignes, quelle que soit la vue choisie : le niveau 3 ne cache rien. */}
                 {rr.map(o => (
                   <View key={o.l} style={{ gap: 2 }}>
@@ -432,66 +466,45 @@ export default function Argent() {
             )
           ) : null}
 
-          {/* LE DOCUMENT OFFICIEL (maquette Stitch) : les comptes publiés, en lien externe. */}
-          {r.index?.sources?.comptes?.url ? (
-            <Pressable onPress={() => ouvrirLien(r.index.sources.comptes.url)} accessibilityRole="link"
-              accessibilityLabel="Les comptes publiés par l'OFGL, ouvre un site externe"
-              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteGras }]}>Les comptes publiés, sur le site de l'OFGL ↗</Text>
-            </Pressable>
-          ) : null}
 
           {/* LES PROJETS AIDES PAR L'ETAT */}
           <View style={{ gap: PAS * 3 }}>
-            <View style={{ flexDirection: "row", gap: PAS * 2, alignItems: "center" }}>
-              <Text style={[TYPO.question, { flex: 1 }]} {...niveauTitre(2)}>Les projets aidés par l'État</Text>
-            </View>
+            {/* 01/12/2026 (C11) : quand des projets sont publiés, la ligne « N projets aidés par l'État › » suffit ; le titre
+                reste pour les états vides, qui en ont besoin pour se comprendre. */}
+            {/* 01/12/2026 (C11) : plus de grand titre ; la ligne, ou la phrase d'absence, dit de quoi il s'agit. */}
             {!r.projetsLus ? (
               <Vide icone="construct-outline" {...PROJETS_PAS_ARRIVES} action="Réessayer" onAction={reessayer} />
             ) : !listeProjets.length ? (
-              <>
-                <Vide icone="construct-outline" {...projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le)} />
-                <PastilleSource source={srcProjets(d)} />
-              </>
+              (() => {
+                /* Doctrine du vide (invariant 5) : une phrase vraie et un lien, sans le grand encadré (C11, 2 écrans au plus). */
+                const v = projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le);
+                return (
+                  <View style={{ gap: PAS * 2 }} accessibilityRole="summary">
+                    {/* La phrase courte, vraie ; la couverture exacte de la source est dans le repli (C11, 2 écrans au plus). */}
+                    <Text style={TYPO.note}>{`Aucun projet aidé par l'État n'est publié pour ${nom}${listerExercices(d.srcProjets && d.srcProjets.exercices) ? ` (${listerExercices(d.srcProjets && d.srcProjets.exercices)})` : ""}.`}</Text>
+                    {/* Le lien de la doctrine du vide : la pastille de source, juste dessous, ouvre la donnée publique. */}
+                    <Depli titre="Ce que couvre cette source">
+                      <Text style={TYPO.corps}>{v.titre}</Text>
+                      <Text style={TYPO.corps}>{v.corps}</Text>
+                      <LienSortant url={v.lien.url} texte={v.lien.texte} />
+                    </Depli>
+                    {/* La source et sa date, même quand rien n'est publié (invariant 4, vides-dates.test.mjs). */}
+                    <PastilleSource source={srcProjets(d)} />
+                  </View>
+                );
+              })()
             ) : (
               <>
-                {projetsEnTete.map((p, i) => {
-                  const f = financementProjet(p);
-                  const cout = f && f.cout ? montantCourt(f.cout) : null;
-                  return (
-                    <Carte key={i} echelon="ville" titre={`${p.annee} · aide ${aideNommee(r.projets, p.dispositif)}`}>
-                      {/* 01/12/2026 (méga-bench UX, UX-07) : l'intitulé est celui de la source, recopié sans accents (« Securisation ») :
-                        il est donc CITÉ, entre guillemets, jamais repris comme un titre de Repère. */}
-                      <Text style={TYPO.reponse}>{`«\u00a0${p.intitule}\u00a0»`}</Text>
-                      {f && f.partPct !== null && cout ? (
-                        <Resume phrase={partReperee(f.partPct)
-                          ? `L'État finance ${partReperee(f.partPct)} de ce projet de ${cout.texte}.`
-                          : `Pour 100 € de ce projet de ${cout.texte}, ${f.partPct} € viennent de l'État.`}>
-                          <Financement subvention={f.subvention} cout={f.cout as number} partPct={f.partPct}
-                            subventionTexte={`${euros(f.subvention)} sur ${euros(f.cout as number)}`}
-                            resteTexte={`${euros(f.reste as number)}, financement non détaillé par la source`} />
-                        </Resume>
-                      ) : null}
-                      {/* Gardée malgré la répétition du montant : c'est la phrase du site, contrôlée par tests/meme-verite.mjs. */}
-                      <Text style={TYPO.note}>{phraseProjetLocal(p, nom)}</Text>
-                      {noteRattachement(p) ? <Text style={TYPO.note}>{noteRattachement(p)}</Text> : null}
-                      <Depli titre={`Qu'est-ce que l'aide ${p.dispositif} ?`}>
-                        <Text style={TYPO.corps}>{nomDispositif(r.projets, p.dispositif)} : l'une des aides de l'État à l'investissement des collectivités recensées par la Direction générale des collectivités locales.</Text>
-                        <Text style={TYPO.note}>{NOTE_FINANCEMENT}</Text>
-                      </Depli>
-                    </Carte>
-                  );
-                })}
-                {/* 13/11/2026 (porteur) : trois projets ici, le reste dans une feuille qui se cherche et se
-                    filtre. Les trois sont ceux dont la SUBVENTION publiée est la plus élevée — un fait sur des
-                    projets, pas un rang de personnes, de partis ou de territoires (invariant 3) — et l'écran le
-                    dit. Un projet sans montant publié n'est jamais mis devant : il n'a rien à y faire. */}
-                {listeProjets.length > PROJETS_EN_TETE ? (
-                  <>
-                    <Text style={TYPO.micro}>Les {PROJETS_EN_TETE} aides les plus élevées parmi les {listeProjets.length} publiées pour {nom}.</Text>
-                    <Bouton texte={`Voir tous les projets (${listeProjets.length})`} onPress={() => setTousProjets(true)} />
-                  </>
-                ) : null}
+                {/* 01/12/2026 (porteur, décision C11) : une ligne au lieu de trois cartes ; la liste complète, avec sa
+                    recherche et ses filtres, s'ouvre d'un geste (et chaque phrase de projet y est, meme-verite.mjs). */}
+                <Pressable onPress={() => setTousProjets(true)} accessibilityRole="button"
+                  accessibilityLabel={`Voir les ${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`}
+                  style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 4,
+                    borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+                  <Ionicons name="construct-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                  <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{`${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`}</Text>
+                  <Text style={[TYPO.corps, { color: couleurs.sourd }]}>›</Text>
+                </Pressable>
                 <PastilleSource source={srcProjets(d, true)} />
               </>
             )}

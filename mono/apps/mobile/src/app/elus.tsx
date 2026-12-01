@@ -129,7 +129,7 @@ export default function Elus() {
   return (
     <View style={{ flex: 1, backgroundColor: couleurs.sol }}>
       <Stack.Screen options={{ title: "Élus", headerRight: () => <BoutonPartageTexte titre="Mes élus" chemin="elus" source="Sources officielles, indiquées sur chaque fiche." /> }} />
-      <FlatList
+      <FlatList role="main"
         {...MARQUE_DEFILEMENT}
         data={etat === ETATS.SERVI && !ABSENTS[fonction] ? trouves : []}
         keyExtractor={f => f.id}
