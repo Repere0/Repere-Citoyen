@@ -93,8 +93,8 @@ la production reste sur la version en ligne.
 
 1. **Porteur** : 2FA sur GitHub, Netlify, Cloudflare et Expo ; membres du compte Expo ; jeton Cloudflare limité au
    seul projet Pages ; rotation des jetons Netlify et Cloudflare (saine après le lancement de la bêta).
-2. Après la première collecte post-fusion : vérifier que `data/empreintes-publication.json` est commité et que le
-   build Cloudflare suivant passe ; vérifier les en-têtes servis (ci-dessus).
+2. ~~Après la première collecte post-fusion : manifeste commité, build Cloudflare qui passe~~ : **fait le
+   01/12/2026** (§ 8). Reste au porteur : les en-têtes servis (`curl -I`, § 5).
 3. Non fait, à décider : veille de disponibilité de l'application et des empreintes servies (P2-3) ; fichier
    `sw.js` d'urgence prêt à déployer (P1-4) ; HSTS le jour de `repere-citoyen.fr` ; trois alertes npm **modérées**
    (`minimatch` via Expo), dont le seul correctif proposé ramène Expo au SDK 52 (refusé).
@@ -112,3 +112,30 @@ la production reste sur la version en ligne.
 | `mono/apps/mobile/tests/cloudflare.test.mjs` | CSP affaiblie, COOP/CORP absents, `_headers` Netlify non produit au build |
 
 Chaque garde a été vue rouge sur l'état fautif, ou cassée volontairement, avant d'être tenue pour bonne.
+
+## 8. Bilan des fusions et vérification après fusion (01/12/2026)
+
+**Fusions** (commits de fusion, règle du porteur du 23/11/2026), dans `feat/mega-patch-securite` :
+#46 (lot A), #47 (lot B), #48 (lot C), #49 (lot D), #51 (correctif : le site construit par la chaîne porte son
+manifeste, trouvé par l'épreuve de #50). Puis **#50 dans `main`** (`281b201`, 12 h 08 heure de Paris), avec l'accord
+du porteur et ses 8 contrôles verts : épreuve, mobile, CodeQL (Python, Actions, JavaScript/TypeScript), gitleaks,
+revue des dépendances. L'écart sur la liste blanche du bot (§ 4) a été validé par le porteur.
+
+**Vérifié sur `main` après la fusion, le même jour :**
+
+| Étape | Résultat | Preuve |
+|---|---|---|
+| Build Cloudflare déclenché par la fusion | **Échec attendu** : « aucun manifeste d'empreintes dans Git » | run 46633551565 |
+| Collecte relancée par la fusion (`collecte.yml` modifié) | **Verte**, 21 étapes ; secrets par étape, liste blanche et publication Netlify fonctionnent | run 46633552533 |
+| Manifeste commité par le bot | `data/empreintes-publication.json`, 558 fichiers, généré le 01/12/2026 à 11 h 23 UTC | commit `8a0ee62` |
+| Build Cloudflare déclenché par la collecte | **Vert** : 311 fichiers recopiés de Netlify, tous conformes au manifeste de Git ; 557 fichiers dans le manifeste client ; déployé | run 46636137403 |
+| Synchro du coffre Obsidian (checkout sans jeton) | Verte : le push passe par le jeton de l'App, remis à la seule étape qui pousse | commits `20537e4`, `cea1a13` |
+
+**Hors patch, constaté ce jour :** `senateurs.json` absent de la publication du 01/12. senat.fr ne répondait pas au
+runner (`ETIMEDOUT`) ; l'étape non bloquante l'a signalé, et l'onglet Sénat dit que la liste n'est pas disponible.
+Elle n'est pas remplacée en silence par la publication précédente (décision du porteur du 07/10/2026). L'alerte
+s'ouvre si cela dure deux jours.
+
+**Code gelé** (décision du porteur du 01/12/2026) : on attend les retours des testeurs de la bêta. Prochaine phase
+prévue : le panel UX des 15 profils, à la demande du porteur.
+
