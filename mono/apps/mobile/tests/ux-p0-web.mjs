@@ -79,13 +79,31 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   await choisir(page, nom);
   /* Première visite, question posée : la réponse héros (le chiffre) reste dans le premier écran. */
   const chiffre = await page.locator("[aria-label$='euros']").first().boundingBox().catch(() => null);
-  verifier(!!chiffre && chiffre.y + chiffre.height <= 844 - 90, `accueil de ${nom}, première visite : le chiffre est dans le premier écran (bas à ${chiffre ? Math.round(chiffre.y + chiffre.height) : "?"} px)`);
+  verifier(!!chiffre && chiffre.y + chiffre.height <= 844 - 90, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, première visite : le chiffre est dans le premier écran (bas à ${chiffre ? Math.round(chiffre.y + chiffre.height) : "?"} px)`);
   await page.getByRole("button", { name: "Pas maintenant" }).click(); await page.waitForTimeout(500);
   const c = await contenu(page);
   verifier(c.h > 0 && c.h <= 2 * 844, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom} : ${c.h} px, soit ${(c.h / 844).toFixed(1)} écran(s), pour 2 au plus`);
   verifier(!/ne compare jamais deux communes/.test(c.texte), `accueil de ${nom} : la promesse contredite a disparu`);
   verifier(/Aller plus loin/i.test(c.texte), `accueil de ${nom} : « Aller plus loin » reste là`);
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-accueil-${nom.toLowerCase()}.png` });
+  /* Le lecteur qui revient (le cas le plus long) : commune retenue, prénom gardé, la proposition d'alertes affichée. */
+  {
+    const r = await ecran({ prenom: "Test", tailleTexte: 16, espacement: 1.5, contraste: "normal" });
+    await choisir(r.page, nom);
+    await r.page.getByRole("button", { name: `Oui, retenir ${nom}` }).click(); await r.page.waitForTimeout(400);
+    await r.page.goto(BASE + "/", { waitUntil: "networkidle" }); await r.page.waitForTimeout(2000);
+    /* Règle mesurée : 2 écrans au plus une fois les questions en attente répondues (retenir, alertes) ; une question
+       posée une fois, qui disparaît à la réponse, est mesurée et écrite au journal, sans bloquer. */
+    const avec = (await contenu(r.page)).h;
+    /* Deux exemplaires dans le DOM (l'accueil général reste monté, caché, sous la page de la commune) : le visible. */
+    const proposee = await r.page.locator('[data-testid="alertes-proposition"]:visible').count() === 1;
+    console.log(`info  accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, rouvert, proposition d'alertes affichée : ${avec} px`);
+    verifier(proposee, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, commune retenue et rouverte : la proposition d'alertes est là`);
+    if (proposee) { await r.page.locator('[data-testid="alertes-refuser"]:visible').first().click(); await r.page.waitForTimeout(500); }
+    const h = (await contenu(r.page)).h;
+    verifier(h > 0 && h <= 2 * 844, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, commune retenue et rouverte, alertes répondues : ${h} px, pour ${2 * 844} au plus`);
+    await r.ctx.close();
+  }
   if (nom === "Amponville") {
     verifier(!/\bde Amponville|que Amponville/i.test(c.texte), "élision : jamais « de Amponville » ni « que Amponville » sur l'accueil");
     await onglet(page, "Finances");

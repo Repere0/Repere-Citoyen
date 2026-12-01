@@ -95,7 +95,7 @@ function SiteMairie({ insee }: { insee: string }) {
 }
 
 export default function ChezVous() {
-  const { choix } = useSelection();
+  const { choix, retenue } = useSelection();
   useMeta(choix && `${choix.nom} : budget, élus, projets et votes, avec leurs sources officielles.`);
   const { reessayer } = useCommuneChoisie();
   const COULEUR = useCouleurVote();
@@ -154,7 +154,7 @@ export default function ChezVous() {
              l'OFGL ; le nom du maire vient du RNE : deux sources, deux pastilles.
              « prépare / vote » est la regle du code general des collectivites. */}
           {d.exercice && hab && hab.depenses !== null ? (
-            <Reponse echelon="ville" heros sur={`Dépenses ${d.exercice.an} · par habitant`}
+            <Reponse echelon="ville" heros sur={`Dépenses ${d.exercice.an} · par habitant${choix && estParis(choix.insee) ? " · tout Paris" : ""}`}
               preuve={<View style={{ gap: PAS * 4 }}>
                 {/* 01/12/2026 (UX-08) : plafonné à 70 px. Le chiffre héros est déjà le plus grand texte de l'écran : au réglage A 26,
                     il ne tenait plus dans la largeur et le « € » passait seul à la ligne. Le reste du texte, lui, grandit. */}
@@ -192,7 +192,10 @@ export default function ChezVous() {
           {/* 28/11/2026 (hotfix H2) : les alertes locales (ADR 0013) vivent ici, une fois la commune choisie, juste après la
               réponse héros (qui reste entière dans le premier écran). Sur l'accueil, elles proposaient de « choisir mes
               sujets » avant toute commune ; et avec une commune gardée, l'accueil renvoie ici : elles n'y étaient jamais vues. */}
-          {choix ? <BandeauAlertes insee={choix.insee} /> : null}
+          {/* 01/12/2026 : proposée seulement pour une commune RETENUE. Les alertes se lisent « à chaque ouverture » : sans
+              commune retenue, l'ouverture suivante commence par la recherche et elles ne seraient jamais vues. Cela évite aussi
+              deux propositions à la suite (retenir, puis être prévenu) sur le premier écran. */}
+          {choix && retenue && retenue.c === choix.insee ? <BandeauAlertes insee={choix.insee} /> : null}
 
           {/* 13/11/2026 (porteur) : l'ordre suit les niveaux de décision, du plus proche au plus lointain. D'abord la
              commune (le budget, ce que l'État y finance, l'actualité locale), puis qui décide à chaque niveau, puis
@@ -226,7 +229,7 @@ export default function ChezVous() {
               preuve={rep && d.nbCircos <= 1 ? <View style={{ gap: PAS }}>{contexteVote}<Repartition compact segments={rep.segments} total={rep.total} position={vote.position} qui={vote.qui} /></View> : contexteVote}
               note={d.nbCircos > 1
                 /* 01/12/2026 : trois lignes au plus sur l'accueil ; le texte entier est sur « Comprendre ce vote ». */
-                ? <Text style={TYPO.note} numberOfLines={3}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
+                ? <Text style={TYPO.note} numberOfLines={2}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
                 /* DEUX LIGNES AU PLUS SUR L'ACCUEIL — 07/10/2026. Le vote affiche est
                    desormais le plus recent ; pour Meaux, son intitule officiel est plus
                    long et repoussait la troisieme reponse sous le pli (mesure CI : 861 px
@@ -263,12 +266,13 @@ export default function ChezVous() {
                 { t: "Le Parlement", i: "business-outline", o: () => router.push("/scrutins") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },
                 { t: "Élus", i: "people-outline", o: () => router.push("/elus") },
-                { t: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },
-                { t: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
+                { t: "Actualités", n: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },
+                { t: "Dictionnaire", n: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
                 { t: LIBELLES.sources, i: "link-outline", o: () => router.push("/sources") },
-              ] as { t: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (
+              ] as { t: string; n?: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (
+                /* Le nom accessible (n) peut être plus complet que le texte court ; il le contient toujours (WCAG 2.5.3). */
                 /* 01/12/2026 : des liens compacts (44 px) au lieu de tuiles de 92 px : la même liste, trois fois moins haute. */
-                <Pression key={x.t} onPress={x.o} etiquette={x.t}
+                <Pression key={x.t} onPress={x.o} etiquette={x.n || x.t}
                   style={{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.carte }}>
                   <Ionicons name={x.i} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
                   <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>{x.t}</Text>

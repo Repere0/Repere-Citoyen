@@ -45,7 +45,7 @@ export function ArrondissementParis() {
   return (
     <View testID="arrondissement-paris" style={{ gap: PAS, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>Votre arrondissement</Text>
-      <Text style={TYPO.note}>Les chiffres ci-dessus sont ceux de tout Paris (une commune, un budget). Votre arrondissement :</Text>
+      {/* 01/12/2026 : « tout Paris » est dit sur la réponse héros (chez-vous.tsx) ; la note répétée est retirée. */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }}
         accessibilityRole="radiogroup" accessibilityLabel="Arrondissement de Paris">
         <Puce texte="Tout Paris" actif={n === null} onPress={() => choisirArrondissement(null)} etiquette="Tout Paris, sans arrondissement" />
