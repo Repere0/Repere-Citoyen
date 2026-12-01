@@ -542,7 +542,7 @@ export default function Accueil() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: D.sol }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <FlatList
+      <FlatList role="main"
         {...MARQUE_DEFILEMENT}
         data={tout && !cherches.length ? toutes : trouvees}
         keyExtractor={l => l[0]}
@@ -661,7 +661,12 @@ export default function Accueil() {
                     <Text style={s.note}>Sans compte, sans traceur publicitaire.</Text>
                     <Pressable onPress={() => router.push("/confidentialite")} accessibilityRole="link" accessibilityLabel="Lire la page Confidentialité"
                       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-                      <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen }]}>Confidentialité</Text>
+                      {/* 01/12/2026 (UX-23) : un lien qui se voit comme un lien (cadenas et soulignement) ; le lien est de la
+                          couleur de l'encre, il ne se distinguait du texte que par la graisse (WCAG 1.4.1). */}
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+                        <Ionicons name="lock-closed-outline" size={14} color={D.lien} accessible={false} importantForAccessibility="no" />
+                        <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen, textDecorationLine: "underline" }]}>Confidentialité</Text>
+                      </View>
                     </Pressable>
                   </View>
                 ) : (
