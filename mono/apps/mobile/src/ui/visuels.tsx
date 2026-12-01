@@ -69,7 +69,8 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
      de même largeur, chacune : la pastille, le mot, le montant. Les libellés s'alignent d'une ligne à l'autre. */
   const lignes: (SegmentBarre & { mot: string })[] = [
     { cle: "sal", mot: "Salaires", valeur: parts.sal, couleur: JAUGE.salaires },
-    { cle: "inv", mot: "Investir", valeur: parts.inv, couleur: JAUGE.investissement },
+    /* 01/12/2026 (méga-bench UX v2, UX-22) : trois noms ; « Investir » était un verbe parmi eux. */
+    { cle: "inv", mot: "Investissements", valeur: parts.inv, couleur: JAUGE.investissement },
     { cle: "aut", mot: "Autres", valeur: parts.aut, couleur: JAUGE.autres },
   ];
   return (
@@ -87,10 +88,12 @@ export function BarreBudget({ parts }: { parts: { sal: number; inv: number; aut:
       </View>
       <View style={{ flexDirection: "row", gap: PAS * 3 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {lignes.map(x => (
-          <View key={x.cle} style={{ flex: 1, gap: PAS }}>
+          /* La colonne prend la largeur de son mot, puis partage le reste : « Investissements » tient sur une ligne à 16 px.
+             Aux grands caractères, le mot passe à la ligne, jamais tronqué (UX-36 : « Salair… » à 26 px). */
+          <View key={x.cle} style={{ flexGrow: 1, flexShrink: 1, flexBasis: "auto", gap: PAS }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
               <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: x.couleur }} />
-              <Text numberOfLines={1} style={TYPO.note}>{x.mot}</Text>
+              <Text style={[TYPO.note, { flexShrink: 1 }]}>{x.mot}</Text>
             </View>
             <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{x.valeur}{"\u00a0"}€</Text>
           </View>
@@ -189,8 +192,9 @@ export function Tendance({ pct, an1, an2 }: { pct: number | null; an1: string; a
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={`${sens.charAt(0).toUpperCase()}${sens.slice(1)} de ${texte} par habitant entre ${an1} et ${an2}. Calcul Repère.`}
       style={s.tendance}>
-      <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "700" }]}>{`${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>
-      <Text style={TYPO.note}>{`par rapport à ${an1} · calcul Repère`}</Text>
+      {/* 01/12/2026 (méga-bench UX v2, UX-14) : ce qui varie est nommé sur la ligne du pourcentage ; « ↑ 5,2 % » seul se
+          confondait avec la hausse de la dette du Repère du jour. */}
+      <Text style={TYPO.note}><Text style={{ color: couleurs.encre, fontWeight: "700" }}>{`Dépenses ${pct > 0 ? "↑" : "↓"} ${texte}`}</Text>{` depuis ${an1} · calcul Repère`}</Text>
     </View>
   );
 }
@@ -524,7 +528,8 @@ const s = feuille(() => StyleSheet.create({
   ligneBarre: { flexDirection: "row", alignItems: "center", gap: PAS * 2 },
   pisteBarre: { flex: 1.2, height: 6, borderRadius: 3, backgroundColor: couleurs.voile, overflow: "hidden" },
   remplissageBarre: { height: 6, borderRadius: 3, backgroundColor: couleurs.encre },
-  tendance: { alignSelf: "flex-start", flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2, backgroundColor: couleurs.voile, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 2, paddingVertical: PAS },
+  /* 01/12/2026 (C11) : une ligne de texte, sans pastille de fond (deux lignes de moins dans Finances). */
+  tendance: { alignSelf: "flex-start" },
   variation: { flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte },
   variationFleche: { width: 56, height: 56, borderRadius: 28, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
   mois: { flexDirection: "row", flexWrap: "wrap", gap: 4 },

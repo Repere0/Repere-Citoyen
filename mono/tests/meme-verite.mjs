@@ -204,7 +204,8 @@ async function texteApp(nav, { nom }) {
     /* 13/11/2026 : « Où va cet argent » ne montre plus que les trois aides les plus élevées, et range les
        autres derriere « Voir tous les projets (N) » (decision du porteur). La MEME VERITE est toujours la :
        elle est a un geste. Le controle fait ce geste, pour continuer a exiger TOUTES les phrases de projet. */
-    const tous = p.getByRole("button", { name: /^Voir tous les projets/ });
+    /* 01/12/2026 (C11) : la ligne « 22 projets aidés par l'État › » remplace les trois cartes et ouvre la même liste. */
+    const tous = p.getByRole("button", { name: /^Voir les \d+ projets? aidés? par l'État/ });
     if (await tous.count()) {
       await tous.first().click();
       await p.waitForTimeout(900);

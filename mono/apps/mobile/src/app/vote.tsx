@@ -153,7 +153,7 @@ export default function Vote() {
             <Pressable onPress={() => router.push({ pathname: "/elu", params: parametresFiche })}
               accessibilityRole="button" accessibilityLabel={`Voir la fiche ${de(parametresFiche.nom)}`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Voir la fiche de {parametresFiche.nom} ›</Text>
+              <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>{`Voir la fiche ${de(parametresFiche.nom)} ›`}</Text>
             </Pressable>
           ) : null}
           <Pressable onPress={() => router.push("/partager")} accessibilityRole="button"

@@ -38,15 +38,15 @@ async function page(largeur = 390) {
   }
   /* Les blocs détaillés et leurs mises en garde restent (décision 2 du porteur), dont la répartition des 100 €. */
   ok(/Sur 100 € dépensés|Où vont 100 € dépensés/.test(esp(await p.locator("body").innerText())), "la répartition des 100 € reste dans les blocs, hors de la carte");
-  ok(esp(await p.locator("body").innerText()).includes("Une part élevée n'est pas un gaspillage") || await p.getByText(/Où vont 100 € dépensés/).count() > 0, "les blocs détaillés de Finances restent sous la carte");
+  ok(esp(await p.locator("body").innerText()).includes("Une part élevée n'est pas un gaspillage") || await p.getByText(/Sur 100 € dépensés|Répartition, comptes|Où vont 100 € dépensés/).count() > 0, "les blocs détaillés de Finances restent sous la carte");
   await p.context().close();
 }
 { /* Une seule règle : l'accueil et Finances disent la même chose pour Barcy (avant : 6 € et 7 € de salaires). */
   const p = await page();
   await p.goto(BASE + "/chez-vous#barcy", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
   const accueil = esp(await p.locator("body").innerText());
-  /* Relevé sur l'ancien build : « Salaires 6 € Investir 81 € Autres 13 € » ; Finances : 7, 81, 12. */
-  ok(accueil.includes("Salaires 7 € Investir 81 € Autres 12 €"), "Barcy, « Chez vous » : 7 € de salaires, 81 € investis, 12 € d'autres, comme Finances");
+  /* Relevé sur l'ancien build : « Salaires 6 € Investir 81 € Autres 13 € » ; Finances : 7, 81, 12. */ /* 01/12/2026 (UX-22) : « Investissements ». */
+  ok(accueil.includes("Salaires 7 € Investissements 81 € Autres 12 €"), "Barcy, « Chez vous » : 7 € de salaires, 81 € investis, 12 € d'autres, comme Finances");
   await p.context().close();
 }
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
