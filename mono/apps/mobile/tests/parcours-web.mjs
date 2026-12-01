@@ -304,7 +304,7 @@ for (const largeur of [360, 390, 430]) {
       verifier(/Calculé par Repère · source/.test(m.texte), `${largeur}px · ${action} : les parts calculées se disent calculées`);
       /* 08/10/2026 (audit) : chaque carte de chiffres dit l'annee de ses comptes */
       /* 01/12/2026 (C11) : « Où vont 100 € dépensés » devient « Répartition » ; la moyenne par jour entre dans le détail du calcul. */
-      const titres = (m.brut.match(/(Répartition, comptes|Où vont 100 € dépensés|D'où vient l'argent|Sa dette|Chaque jour, en moyenne)[^\n]*/g) || []);
+      const titres = (m.brut.match(/(Dépenses \d{4}|Répartition, comptes|Où vont 100 € dépensés|D'où vient l'argent|Sa dette|Chaque jour, en moyenne)[^\n]*/g) || []);
       verifier(titres.length > 0 && titres.every(t => /\d{4}/.test(t)), `${largeur}px · ${action} : chaque carte de chiffres porte l'année de ses comptes ${JSON.stringify(titres)}`);
       await page.getByRole("button", { name: "Détails du calcul" }).first().click();
       await page.getByText(/ce n'est pas un chiffre publié/).first().waitFor({ timeout: 5000 });

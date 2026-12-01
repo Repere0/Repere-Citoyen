@@ -253,8 +253,8 @@ export default function Argent() {
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           <Question question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
-          {/* 01/12/2026 (UX-13) : « Comptes OFGL » était un sigle sans la chose ; l'organisme est nommé dans la source. */}
-          <DateDonnee quoi="Comptes" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
+          {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
+          <DateDonnee quoi="Comptes de l'OFGL" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
 
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
@@ -293,7 +293,7 @@ export default function Argent() {
                     intertitre daté, au lieu d'une deuxième carte. */}
                 {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? (
                 <View style={{ gap: PAS * 3 }}>
-                  <Text style={TYPO.etiquette} {...niveauTitre(3)}>{`Répartition, comptes ${ex.an}`}</Text>
+                  {/* Plus d'intertitre (marge pour la CI) : le titre de la carte, « Dépenses 2025 », date déjà ces comptes. */}
                   {/* 08/10/2026 (audit) : « Deux postes… » s'affichait avec une seule barre
                      (part des salaires absente) ; l'annee des comptes manquait au titre. */}
                   {/* Même vérité que le site (meme-verite.mjs) : la phrase vient de rapports() dans
