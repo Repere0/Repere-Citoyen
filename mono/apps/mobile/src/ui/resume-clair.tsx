@@ -2,7 +2,7 @@
  * resumes-clairs.json (seulement des résumés validés par le porteur, scripts/resumes-clairs.mjs). Tant que `resume` n'est pas validé (core `resumeAffichable`), l'écran dit
  * « Pas encore de résumé » et renvoie vers le texte officiel (invariant 5). La mention IA est toujours écrite. */
 import { useEffect, useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr, explicationBudget, mentionCalcul, mentionGeneration, mentionRelecture, mentionResume, PAS_DE_RESUME, resumeAffichable, resumeDesDossiers, resumePour } from "@repere/core";
 import { chargerResumesClairs } from "../lib/donnees";
@@ -10,6 +10,7 @@ import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Vide } from "../lib/composants";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Resume = { valide?: boolean; valide_le?: string | null; modele?: string; resume?: string; source?: { producteur?: string; url?: string; releve_le?: string } } | null | undefined;
 
@@ -27,7 +28,7 @@ export function ResumeClair({ resume, lienOfficiel }: { resume: Resume; lienOffi
       </View>
       <Text style={TYPO.corps}>{r.texte}</Text>
       <Text style={TYPO.micro}>{mentionResume(r.producteur)}</Text>
-      <Pressable onPress={() => Linking.openURL(r.url)} accessibilityRole="link"
+      <Pressable onPress={() => ouvrirLien(r.url)} accessibilityRole="link"
         accessibilityLabel={`Lire le texte officiel${r.producteur ? ` (${r.producteur})` : ""}, ouvre un site externe`}
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.lien }]}>Lire le texte officiel ↗</Text>
@@ -63,7 +64,7 @@ export function BoutonExplication({ e }: { e: Explication }) {
         <View testID="explication" style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
           <Text style={[TYPO.corps, { color: couleurs.encre }]}>{e.texte}</Text>
           {e.mentions.map(m => <Text key={m} style={TYPO.micro}>{m}</Text>)}
-          <Pressable onPress={() => Linking.openURL(e.url)} accessibilityRole="link"
+          <Pressable onPress={() => ouvrirLien(e.url)} accessibilityRole="link"
             accessibilityLabel={`${e.lien}${e.producteur ? ` (${e.producteur})` : ""}, ouvre un site externe`}
             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
             <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.lien }]}>{e.lien} ↗</Text>

@@ -29,7 +29,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pression } from "../../ui/pression";
 import { useEffect, useState } from "react";
-import { Linking, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { actusFlux, chargerActuellesRss, chargerMairies } from "../../lib/donnees";
 import { router, Stack } from "expo-router";
 import {
@@ -68,6 +68,7 @@ import { DataBadge } from "../../ui/donnees";
 import { useCouleurVote } from "../../lib/couleur-vote";
 import { niveauTitre } from "../../ui/titre";
 import { BandeauAlertes } from "../../ui/alertes";
+import { ouvrirLien } from "../../lib/ouvrir-lien";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
 /* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
@@ -90,7 +91,7 @@ function SiteMairie({ insee }: { insee: string }) {
     return () => { vivant = false; };
   }, [insee]);
   if (!site || avecFlux) return null;
-  return <Plus texte="Site officiel de la mairie" onPress={() => Linking.openURL(site)} />;
+  return <Plus texte="Site officiel de la mairie" onPress={() => ouvrirLien(site)} />;
 }
 
 /* Une étape de la décision du budget : son numéro, ce qui se passe, et qui (ou comment). */

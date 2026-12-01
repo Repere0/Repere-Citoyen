@@ -47,6 +47,7 @@ function reponse(status, type, texte, secours = false) {
     status, ok: status >= 200 && status < 300,
     headers: { get: h => (h.toLowerCase() === "content-type" ? type : h.toLowerCase() === "x-repere-secours" && secours ? "1" : null) },
     json: async () => JSON.parse(texte),
+    text: async () => texte,
   };
 }
 const index = gen => ({ v: 1, genere_le: gen.slice(0, 10), build: { construit_le: gen }, departements: [{ code: "77" }] });

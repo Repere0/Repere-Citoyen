@@ -126,7 +126,9 @@ test("tout fichier entier servi a l'application arrive jusqu'a dist/data", async
      Les autres (par departement, par lot) sont prises en charge par les boucles du miroir. */
   const entieres = [...new Set([...client.matchAll(/\$\{BASE_DONNEES\}\/([A-Za-z0-9_.-]+\.json)\b/g)].map(m => m[1]))];
   assert.ok(entieres.length >= 20, `trop peu d'adresses lues dans client.js (${entieres.length}) : la lecture a change de forme`);
-  const couvertes = new Set([...FICHIERS, ...PRODUITES_PAR_EXTRACTION]);
+  /* 01/12/2026 (mega-patch securite) : le manifeste d'empreintes est calcule par build-web.mjs sur dist/data. */
+  const PRODUITES_PAR_LE_BUILD = ["empreintes.json"];
+  const couvertes = new Set([...FICHIERS, ...PRODUITES_PAR_EXTRACTION, ...PRODUITES_PAR_LE_BUILD]);
   const orphelines = entieres.filter(f => !couvertes.has(f));
   assert.deepEqual(orphelines, [],
     "ces fichiers sont demandes par l'application mais n'arrivent jamais dans dist/data : "

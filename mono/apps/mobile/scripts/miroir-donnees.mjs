@@ -3,8 +3,9 @@
 // Sans cela, la version Vercel affiche des erreurs sur ces ecrans. Copie, au moment du build, de fichiers
 // publics deja publies par Repere ; au runtime, l'application ne lit toujours que sa propre origine
 // (invariant 1 et 2). Un fichier absent n'arrete jamais le build : l'ecran applique la doctrine du vide.
-import { existsSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { ecarts } from "../../../scripts/empreintes.mjs";
 
 export const BASE_PUBLIQUE = "https://repereapp.netlify.app/data";
 export const FICHIERS = [
@@ -35,15 +36,22 @@ async function lire(base, chemin, fetchFn) {
   } catch (e) { return { statut: 0, erreur: String(e.message || e) }; }
 }
 
-export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch } = {}) {
-  const bilan = { copies: [], manquants: [] };
+/* INTEGRITE (01/12/2026, mega-patch securite, lot A). Avec `manifeste` (data/empreintes-publication.json, lu dans
+   Git par build-web.mjs), un fichier recu n'est pose que si son empreinte SHA-256 est celle que la collecte a
+   commitee. Sinon il va dans `bilan.alteres`, n'est jamais copie, et verdictMiroir bloque la production. */
+export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, manifeste = null } = {}) {
+  const bilan = { copies: [], manquants: [], alteres: [] };
   const poser = (chemin, t) => {
     const f = join(dossier, chemin); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, t); bilan.copies.push(chemin);
   };
   const prendre = async chemin => {
     if (existsSync(join(dossier, chemin))) return "present";
     const r = await lire(base, chemin, fetchFn);
-    if (r.t !== undefined) { poser(chemin, r.t); return "copie"; }
+    if (r.t !== undefined) {
+      const e = manifeste ? ecarts(manifeste, { [chemin]: r.t }) : [];
+      if (e.length) { bilan.alteres.push(...e); return "altere"; }
+      poser(chemin, r.t); return "copie";
+    }
     bilan.manquants.push(`${chemin} (${r.statut || r.erreur})`); return r.statut;
   };
   for (const f of FICHIERS) await prendre(f);
@@ -58,6 +66,18 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch } 
   return bilan;
 }
 
+/* Le manifeste commite par le bot (data/empreintes-publication.json). Absent : null (le build decide). Present mais
+   illisible, d'un autre algorithme ou vide : erreur. Un manifeste douteux n'est jamais traite comme une absence. */
+export function chargerManifeste(fichier) {
+  if (!existsSync(fichier)) return null;
+  let m;
+  try { m = JSON.parse(readFileSync(fichier, "utf8")); } catch (e) { throw new Error(`manifeste illisible (${fichier}) : ${e.message}`); }
+  const valeurs = m && m.fichiers && typeof m.fichiers === "object" ? Object.values(m.fichiers) : [];
+  if (m?.v !== 1 || m?.algorithme !== "sha256" || !valeurs.length || !valeurs.every(v => /^[0-9a-f]{64}$/.test(v)))
+    throw new Error(`manifeste invalide (${fichier}) : attendu v 1, sha256, au moins une empreinte de 64 caracteres hexadecimaux`);
+  return m;
+}
+
 /* LE BUILD DE PRODUCTION REFUSE UNE APPLICATION VIDE (23/11/2026, audit pré-bêta M7).
    Un fichier absent n'arrête pas le build (doctrine du vide : l'écran le dit). Mais si la MOITIÉ au moins des
    fichiers attendus manque, ce n'est plus un fichier absent : Netlify est injoignable ou a publié autre chose, et
@@ -65,6 +85,7 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch } 
    conteneur de développement (Netlify refusé) : 0 copié, 123 introuvables, build « réussi ». Ici, en CI : échec. */
 export function verdictMiroir(bilan) {
   const manquent = FICHIERS.filter(f => bilan.manquants.some(m => m.startsWith(f + " ")));
-  const bloquant = manquent.length * 2 >= FICHIERS.length;
-  return { bloquant, manquent };
+  const alteres = bilan.alteres || [];
+  const bloquant = manquent.length * 2 >= FICHIERS.length || alteres.length > 0;
+  return { bloquant, manquent, alteres };
 }

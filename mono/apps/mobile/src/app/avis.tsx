@@ -2,7 +2,7 @@
  * Le bout du chemin est la messagerie du lecteur (mailto, lib/avis.ts) : il relit, efface ce qu'il veut, envoie.
  * Repère n'envoie rien et ne garde rien (invariants 1 et 2) : les réponses vivent le temps de l'écran. */
 import { useState } from "react";
-import { Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Stack } from "expo-router";
 import Constants from "expo-constants";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -13,6 +13,7 @@ import { useBasSur } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { Vide } from "../lib/composants";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 const NOMS_NOTE = ["", "Pas du tout", "Un peu", "Moyennement", "Beaucoup", "Énormément"];
 
@@ -79,8 +80,7 @@ export default function Avis() {
     /* Sur le web (26/11/2026) : react-native-web ouvrait mailto: par window.open(…, "_blank"), qui laisse un onglet
        vide sur ordinateur et peut ne rien ouvrir dans l'application installée sur l'écran d'accueil d'un iPhone.
        Une adresse mailto: posée sur la page ouvre la messagerie sans quitter Repère. */
-    if (Platform.OS === "web" && typeof window !== "undefined") { window.location.href = lien; return; }
-    Linking.openURL(lien).catch(() => {});
+    ouvrirLien(lien);   /* src/lib/ouvrir-lien.ts garde ce comportement (mailto: par window.location sur le web) */
   };
   return (
     <ScrollView {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"

@@ -16,7 +16,7 @@ import { noterArrondissement } from "../lib/arrondissement";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { espacesFines } from "../ui/donnees";
 import { useEffect, useMemo, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
@@ -57,6 +57,7 @@ import { TableauDeBord } from "../ui/bureau/tableau-de-bord";
 import { HeroBureau } from "../ui/bureau/hero";
 import { useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
    Dark Luxury en sombre). Il était sombre en toutes circonstances depuis le 30/10/2026. */
@@ -180,7 +181,7 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
           ? "Cet exemple est figé : scrutin n° " + VOTE.n + ", vérifié le 30/10/2026. Repère ne l'affiche pas comme le vote d'un député de votre commune."
           : "Repère n'affiche la position d'un député que si les deux relevés de l'Assemblée nationale se correspondent. Sinon, la carte ne montre aucune position." },
         { titre: "Lien officiel", contenu: lien
-          ? <Pressable onPress={() => Linking.openURL(lien)} accessibilityRole="link" accessibilityLabel="Le scrutin sur le site de l'Assemblée nationale, ouvre un site externe"
+          ? <Pressable onPress={() => ouvrirLien(lien)} accessibilityRole="link" accessibilityLabel="Le scrutin sur le site de l'Assemblée nationale, ouvre un site externe"
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
               <Text style={TYPO.corps}>Le scrutin sur le site de l'Assemblée nationale (site externe)</Text>
             </Pressable>
@@ -488,13 +489,13 @@ export default function Accueil() {
                       { titre: "Comment Repère calcule", contenu: METHODE_COMPTES },
                       { titre: "La comparaison", contenu: comparaison ? comparaison.note : "Pas de commune médiane calculable pour ce budget." },
                       { titre: "Source officielle", contenu: urlComptes
-                        ? <Pressable onPress={() => Linking.openURL(urlComptes)} accessibilityRole="link" accessibilityLabel="Les comptes publiés, sur le site de l'OFGL, ouvre un site externe"
+                        ? <Pressable onPress={() => ouvrirLien(urlComptes)} accessibilityRole="link" accessibilityLabel="Les comptes publiés, sur le site de l'OFGL, ouvre un site externe"
                             style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
                             <Text style={TYPO.corps}>Les comptes publiés, sur le site de l'OFGL (site externe)</Text>
                           </Pressable>
                         : "Aucun lien officiel publié." },
                     ]} />
-                    <Pressable onPress={() => { if (urlComptes) Linking.openURL(urlComptes); }} accessibilityRole="link"
+                    <Pressable onPress={() => { if (urlComptes) ouvrirLien(urlComptes); }} accessibilityRole="link"
                       accessibilityLabel="Source : comptes des communes publiés par l'OFGL, ouvre un site externe. Médiane et parts calculées par Repère."
                       style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", ...enfonce(pressed) })}>
                       <Text style={[s.legende, { fontSize: 14 }]}>Source : OFGL · médiane et parts : calcul Repère</Text>

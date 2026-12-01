@@ -7,7 +7,7 @@
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { useState, type ReactNode } from "react";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, router } from "expo-router";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -15,6 +15,7 @@ import { Bouton } from "../lib/composants";
 import { ResumeClair } from "../ui/resume-clair";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 /* Exemple fourni par le porteur (12/11/2026), limité à ce que dit sa source : « Projet de loi de finances pour 2027. Première
    partie. Adopté par l'Assemblée nationale le 4 novembre 2026. 503 pour, 0 contre, 67 abstentions. » Il illustre la forme ; il
@@ -144,7 +145,7 @@ export default function Faq() {
           <ResumeClair resume={EXEMPLE_EN_CLAIR} lienOfficiel={EXEMPLE_EN_CLAIR.source.url} />
         </Question>
       </View>
-      {CONTACT ? <Bouton texte="Signaler un bug" onPress={() => Linking.openURL(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} /> : null}
+      {CONTACT ? <Bouton texte="Signaler un bug" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} /> : null}
     </ScrollView>
   );
 }

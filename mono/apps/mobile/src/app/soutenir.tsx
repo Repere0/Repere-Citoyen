@@ -8,7 +8,7 @@
  * Les promesses écrites ici sont vérifiables dans l'application : pas de publicité, pas de traceur, pas de
  * compte. Si l'une d'elles cessait d'être vraie, c'est cette page qu'il faudrait corriger en premier. */
 import { useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Stack, router } from "expo-router";
 import { enfonce } from "../ui/mouvement";
 import { lienPublic } from "../lib/adresse-publique";
@@ -17,6 +17,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Carte } from "../lib/composants";
 import { Page, Question } from "../ui/page";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 /* SOUTENIR AUTREMENT, DÈS AUJOURD'HUI (porteur, 26/11/2026) : en attendant le don, trois gestes qui ne coûtent rien et
    ne collectent rien. Aucun compteur de partages, aucun remerciement chiffré (invariant 6 : rien ne récompense un
@@ -75,7 +76,7 @@ export default function Soutenir() {
           etiquette="Suggérer une amélioration" action={() => router.push("/avis")} />
         <Geste id="soutien-github" icone="logo-github" titre="Contribuer au code"
           corps="Le code de Repère est public sur GitHub : on peut le lire, signaler un problème ou proposer une correction."
-          etiquette="Contribuer au code sur GitHub (ouvre le site GitHub)" action={() => { Linking.openURL(DEPOT).catch(() => {}); }} />
+          etiquette="Contribuer au code sur GitHub (ouvre le site GitHub)" action={() => { ouvrirLien(DEPOT).catch(() => {}); }} />
       </Carte>
 
       {/* Bouton ÉTEINT, et qui dit pourquoi : ni lien de paiement, ni collecte, tant que l'association n'existe pas. */}

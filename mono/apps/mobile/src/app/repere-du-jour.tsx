@@ -5,7 +5,7 @@
  * commune, même jour, même résultat que le bandeau. Rien n'est calculé ici.
  * Le pied dit les sources réellement affichées et la date de publication (D147). */
 import { useState, type ReactNode } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { router, Stack } from "expo-router";
@@ -23,6 +23,7 @@ import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { RepereDuJourStory } from "../ui/partage-repere-du-jour";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 
 /* REFONTE DU 13/11/2026 (porteur : « le contenu ne sert à rien, le partage n'a aucun intérêt ») — « LA MINUTE CITOYENNE ».
  *
@@ -119,7 +120,7 @@ export default function RepereDuJourEcran() {
                 rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={affichables.map(x => x.f)} sources={sources} />} />
               <View style={{ flexDirection: "row", gap: PAS * 3 }}>
                 {(liensDePartage(textePartage, lien) as { reseau: string; url: string }[]).map(x => (
-                  <Pressable key={x.reseau} onPress={() => Linking.openURL(x.url)} accessibilityRole="link" accessibilityLabel={`Partager sur ${x.reseau}, ouvre ${x.reseau}`}
+                  <Pressable key={x.reseau} onPress={() => ouvrirLien(x.url)} accessibilityRole="link" accessibilityLabel={`Partager sur ${x.reseau}, ouvre ${x.reseau}`}
                     style={({ pressed }) => ({ flex: 1, minHeight: CIBLE, borderRadius: 12, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
                     <Text style={{ color: couleurs.encre, fontFamily: POLICE.section }}>{x.reseau}</Text>
                   </Pressable>

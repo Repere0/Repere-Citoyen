@@ -59,9 +59,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # 01/12/2026 (mega-patch securite) : le jeton (contents: write) n'est plus laisse dans .git/config, ou les
+          # scripts Node lances avec la cle Mistral pouvaient le lire. Il n'est remis qu'a l'etape qui pousse.
+          persist-credentials: false
 
       - name: Réglages du lancement
         id: reglages
@@ -142,7 +145,7 @@ jobs:
 
       - name: Garder les textes et le compte rendu (7 jours)
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: resumes-${{ github.run_id }}
           path: |
@@ -164,6 +167,7 @@ jobs:
             echo "::error::Un brouillon porte valide: true : refusé."; exit 1; fi
           git add data/resumes
           git commit -q -m "Brouillons de résumés en clair du $(TZ=Europe/Paris date +%d/%m/%Y) (Mistral, valide: false)"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git push -q origin brouillons/resumes
           echo "Brouillons poussés sur brouillons/resumes : $(echo "$NOUVEAUX" | grep -c . ) nouveau(x)." >> "$GITHUB_STEP_SUMMARY"
           if [ "$(gh pr list --head brouillons/resumes --state open --json number --jq length)" = "0" ]; then

@@ -6,7 +6,7 @@
  * reecrite : elle vient de @repere/core. */
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { ReactNode } from "react";
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ligneSource, motsDuTexte, CALCUL_REPERE } from "@repere/core";
 import { router } from "expo-router";
 import { ACCENTS, feuille, couleurs, CIBLE, PAS, RAYON, OMBRE, TYPO, type Echelon, POLICE } from "./theme";
@@ -14,6 +14,7 @@ import { NIVEAU_NOM, pointEchelon } from "./niveaux";
 import { Pression } from "../ui/pression";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
+import { ouvrirLien } from "./ouvrir-lien";
 
 /* Refonte du 30/09/2026 : l'echelon se dit par un point de couleur devant l'etiquette.
    07/11/2026 (refonte globale, demande du porteur) : le filet de 4 px a gauche revient,
@@ -114,7 +115,7 @@ export function Texte({ children, fort, sourd }: { children: ReactNode; fort?: b
 export function LienSortant({ url, texte, etiquette }: { url: string; texte: string; etiquette?: string }) {
   return (
     <Pressable
-      onPress={() => Linking.openURL(url)}
+      onPress={() => ouvrirLien(url)}
       accessibilityRole="link"
       accessibilityLabel={(etiquette || texte) + ", ouvre un site externe"}
       style={({ pressed }) => [s.lien, pressed && enfonce(true)]}

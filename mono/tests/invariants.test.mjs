@@ -382,12 +382,15 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
      licence RELEVEE a la collecte et sa date dedans.
      La dix-huitieme, /paris-arrondissements.json, est ajoutee le 17/11/2026 : circonscriptions et maires
      de chaque arrondissement de Paris (scripts/collecte-paris-arrondissements.mjs). Fichier entier, sans
-     code d'arrondissement dans l'adresse ; chaque partie porte sa source et sa date (controle ci-dessous). */
+     code d'arrondissement dans l'adresse ; chaque partie porte sa source et sa date (controle ci-dessous).
+     La dix-neuvieme, /empreintes.json, est ajoutee le 01/12/2026 (mega-patch securite, lot A) : ce n'est PAS une
+     donnee affichee mais le manifeste SHA-256 des fichiers publies ; le client s'en sert pour REFUSER un fichier
+     altere. Il n'affiche aucun chiffre, il n'a donc pas de source a declarer (tests/empreintes-client.test.mjs). */
   const client = lire("packages/data-utils/src/client.js");
   const composees = [...client.matchAll(/\$\{BASE_DONNEES\}(\/[A-Za-z0-9_${}./-]*)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(composees)].sort(),
     ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/decoupage-idf.json", "/departments/${d}.json",
-     "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/mairies-idf.json",
+     "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/mairies-idf.json",
      "/paris-arrondissements.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins.json", "/scrutins/${d}.json", "/senateurs.json"],
     "client.js compose une adresse de donnees inattendue : " + composees.join(", "));
   const sources = existe("data/index.json") ? (JSON.parse(lire("data/index.json")).sources || {}) : {};
@@ -683,7 +686,7 @@ test("architecture — le build ne dépend d'aucune commande propre à un systè
      sortie qui, lui, disait bien qu'il fallait regarder. */
   const propres = ["xcopy", "robocopy", "copy /", "del /", "powershell", "cmd /c",
                    "rm -rf", "cp -r", "mkdir -p", "&& :"];
-  for (const f of ["package.json", "apps/web/package.json", "apps/api/package.json",
+  for (const f of ["package.json", "apps/web/package.json",
                    "packages/ui/package.json", "packages/data-utils/package.json"]) {
     const scripts = JSON.parse(lire(f)).scripts || {};
     for (const [nom, cmd] of Object.entries(scripts)) {
@@ -742,7 +745,7 @@ test("banc — le balayage voit tout le depot, pas une copie amputee", () => {
    * contiennent chacun au moins une source, et le compte total ne s'effondre pas
    * en silence. */
   const balayes = sourcesEcrites();
-  const racines = ["apps/web/src", "apps/web/public", "apps/api", "packages/ui/src",
+  const racines = ["apps/web/src", "apps/web/public", "packages/ui/src",
                    "packages/data-utils/src", "packages/core/src", "apps/mobile/src", "scripts", "tests", "orchestrator"];
   for (const r of racines) {
     assert.ok(balayes.some(f => f.startsWith(r + "/")),
