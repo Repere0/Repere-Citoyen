@@ -55,7 +55,9 @@ jobs:
   mobile:
     runs-on: ubuntu-24.04
     # 26/11/2026 : 25 min ne suffisaient plus (tous les tests verts, coupé pendant le dépôt des captures).
-    timeout-minutes: 35
+    # 01/12/2026 : 35 min coupées pendant les parcours (PR #53 : la semaine au Parlement et le lecteur qui revient
+    # ajoutés ; durées mesurées 21 et 34 min avant eux). Dépôt public : minutes gratuites.
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: mono
