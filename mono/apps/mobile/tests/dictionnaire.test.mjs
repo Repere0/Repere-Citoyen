@@ -19,7 +19,8 @@ const ICI = path.dirname(fileURLToPath(import.meta.url));
 test("le dictionnaire est atteignable depuis « Aujourd'hui », dans « Aller plus loin »", () => {
   const src = fs.readFileSync(path.join(ICI, "..", "src", "app", "(onglets)", "chez-vous.tsx"), "utf8");
   const debut = src.indexOf('<Etiquette texte="Aller plus loin"');
-  const fin = src.indexOf("{choix ? <CarteMemoire");
+  /* 01/12/2026 : la carte « Retenir » est montée en tête ; la section se termine au lien du site de la mairie. */
+  const fin = src.indexOf("{choix ? <SiteMairie");
   assert.ok(debut > 0 && fin > debut, "section « Aller plus loin » introuvable : le garde ne prouve rien");
   const section = src.slice(debut, fin);
   assert.match(section, /router\.push\("\/dictionnaire"\)/, "le dictionnaire n'a pas de porte d'entree depuis « Aujourd'hui »");

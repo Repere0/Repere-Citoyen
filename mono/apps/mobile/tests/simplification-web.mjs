@@ -132,7 +132,7 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await choisirCommune(page, "Melun");
   await page.getByText("Qui décide", { exact: true }).last().click();
   await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
-  await page.getByRole("link", { name: /^Voir la fiche de .*, À l'Assemblée nationale/ }).first().click();
+  await page.getByRole("link", { name: /^Voir la fiche (de |d').*, À l'Assemblée nationale/ }).first().click();
   await page.getByText("derniers votes publiés", { exact: false }).first().waitFor({ timeout: 15000 });
   const barre = await page.getByLabel(/derniers votes publiés\. Calcul Repère/).count();
   verifier(barre >= 1, "fiche d'élu : la barre des derniers votes est là, annoncée comme un calcul Repère");
@@ -149,7 +149,7 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await choisirCommune(page, "Melun");
   await page.getByText("Qui décide", { exact: true }).last().click();
   await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
-  await page.getByRole("link", { name: /^Voir la fiche de .*, À l'Assemblée nationale/ }).first().click();
+  await page.getByRole("link", { name: /^Voir la fiche (de |d').*, À l'Assemblée nationale/ }).first().click();
   const bouton = page.getByRole("button", { name: /^Demander à .* de publier ses votes/ });
   await bouton.waitFor({ timeout: 15000 });
   verifier(await bouton.count() === 1, "fiche d'élu sans position : le bouton « Demander à cet élu de publier ses votes »");

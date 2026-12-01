@@ -23,6 +23,7 @@ import { Hemicycle } from "../hemicycle";
 import { SemaineParlement } from "../semaine";
 import { enfonce } from "../mouvement";
 import { niveauTitre } from "../titre";
+import { de } from "@repere/core";
 
 /* ---------- briques ---------- */
 
@@ -166,7 +167,7 @@ function Budget() {
   if (!pret || !hab || hab.depenses === null) {
     return (
       <Widget testID="widget-budget" titre="Le budget de votre commune">
-        <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>{pret ? `Les comptes de ${pret.d.nomCommune} ne sont pas publiés dans les données de Repère.` : "Tapez votre commune dans la recherche : ses dépenses par habitant s'afficheront ici, avec leur source."}</Text>
+        <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>{pret ? `Les comptes ${de(pret.d.nomCommune)} ne sont pas publiés dans les données de Repère.` : "Tapez votre commune dans la recherche : ses dépenses par habitant s'afficheront ici, avec leur source."}</Text>
       </Widget>
     );
   }
@@ -179,7 +180,7 @@ function Budget() {
     { cle: "Autres dépenses", valeur: rep.aut, couleur: JAUGE.autres },
   ] : null;
   return (
-    <Widget testID="widget-budget" interactif titre={`Budget de ${pret.d.nomCommune}, ${pret.d.exercice.an}`} source={source}
+    <Widget testID="widget-budget" interactif titre={`Budget ${de(pret.d.nomCommune)}, ${pret.d.exercice.an}`} source={source}
       lien={{ texte: "Le budget en détail", aller: () => router.push("/finances") }}>
       <View style={{ gap: PAS }}>
         {/* hors échelle : chiffre clé du bureau, 48 px en demi-gras (porteur : impactant mais fin). */}

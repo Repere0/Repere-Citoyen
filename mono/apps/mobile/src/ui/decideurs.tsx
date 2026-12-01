@@ -9,6 +9,7 @@ import { couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { AvatarElu, CreditPhotoElu } from "./avatar";
 import { Pression } from "./pression";
 import { niveauTitre } from "./titre";
+import { nomPropre } from "@repere/core";
 
 /* « J.-F. Copé » : l'initiale du prénom (composé ou non), puis le nom. Le nom entier reste dans le nom accessible. */
 export function nomCourt(nom: string): string {
@@ -40,7 +41,7 @@ export function Decideurs({ maire, depute, circo, titre = "Vos décideurs", grou
             style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: 48 }}>
             <AvatarElu nom={g.nom} taille={36} echelon={g.echelon} groupe={g.echelon === "france" ? groupeDepute : null} dep={g.dep} cle={g.cle} />
             <View>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{nomCourt(g.nom)}</Text>
+              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{nomCourt(nomPropre(g.nom))}</Text>
               <Text style={[TYPO.micro, { color: couleurs.sourd }]}>{g.role}</Text>
             </View>
           </Pression>

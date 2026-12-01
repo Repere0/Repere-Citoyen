@@ -21,6 +21,8 @@ import { useApparition, useCompteur } from "./mouvement";
 import { pointEchelon } from "../lib/niveaux";
 import { enfonce } from "./mouvement";
 import { Repliable } from "./repliable";
+import { nomInterco, nomPropre } from "@repere/core";
+import { de } from "@repere/core";
 
 const largeur = (v: Animated.Value, pct: number) =>
   v.interpolate({ inputRange: [0, 1], outputRange: ["0%", `${Math.max(0, Math.min(100, pct))}%`] });
@@ -399,11 +401,11 @@ export function CarteElu({ nom, role, echelon, groupe, dep, cle, surPress, libel
   surPress: () => void; libelle?: string;
 }) {
   return (
-    <Pressable onPress={surPress} accessibilityRole="link" accessibilityLabel={libelle ?? `Voir la fiche de ${nom}, ${role}`}
+    <Pressable onPress={surPress} accessibilityRole="link" accessibilityLabel={libelle ?? `Voir la fiche ${de(nomPropre(nom))}, ${role}`}
       style={({ pressed }) => [s.carteElu, enfonce(pressed)]}>
       <AvatarElu nom={nom} taille={40} echelon={echelon} groupe={groupe} dep={dep} cle={cle} />
       <View style={{ flex: 1 }}>
-        <Text style={TYPO.reponse}>{nom}</Text>
+        <Text style={TYPO.reponse}>{nomPropre(nom)}</Text>
         <Text style={TYPO.note}>{role}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
@@ -458,9 +460,9 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
               <CarteElu nom={n.personne.nom} role={n.personne.role} echelon={n.echelon} groupe={n.groupe} dep={n.photo?.dep} cle={n.photo?.cle}
                 surPress={() => surNom(n)} />
             ) : n.personne ? (
-              <Text style={compact ? [TYPO.corps, { fontWeight: "600" }] : TYPO.reponse}>{n.personne.nom}</Text>
+              <Text style={compact ? [TYPO.corps, { fontWeight: "600" }] : TYPO.reponse}>{nomPropre(n.personne.nom)}</Text>
             ) : (
-              <Text style={compact ? TYPO.corps : TYPO.reponse}>{n.institution}</Text>
+              <Text style={compact ? TYPO.corps : TYPO.reponse}>{n.echelon === "agglo" ? nomInterco(n.institution) : n.institution}</Text>
             )}
             {!compact && n.personne && surNom ? <CreditPhotoElu nom={n.personne.nom} dep={n.photo?.dep} cle={n.photo?.cle} /> : null}
             {!compact && n.personne && !surNom ? <Text style={TYPO.note}>{n.personne.role}</Text> : null}

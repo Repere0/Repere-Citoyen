@@ -18,6 +18,7 @@ import { dateFr } from "./format.js";
 import { memeNom } from "./noms.js";
 import { positionsFiables, REFUS_APPARIEMENT } from "./votes.js";
 import { POSITION_NON_PORTEE } from "./phrases.js";
+import { de } from "./phrases.js";
 
 export const ETAT_VOTE = Object.freeze({
   RELEVE_NON_LU: "releve-non-lu",
@@ -79,10 +80,10 @@ export function copieVoteVide(etat, { nom = "", releve, portee, elu = false } = 
     case ETAT_VOTE.RELEVE_INCOHERENT:
       return { titre: REFUS_APPARIEMENT.titre, corps: REFUS_APPARIEMENT.corps, lien };
     case ETAT_VOTE.CIRCO_INCONNUE:
-      return { titre: nom ? `Repère ne connaît pas la circonscription de ${nom}.` : "Repère ne connaît pas la circonscription de cette commune.",
+      return { titre: nom ? `Repère ne connaît pas la circonscription ${de(nom)}.` : "Repère ne connaît pas la circonscription de cette commune.",
         corps: "Le fichier du ministère de l'Intérieur que Repère lit ne donne pas de circonscription pour cette commune. Repère ne devine pas.", lien };
     case ETAT_VOTE.CIRCO_SANS_DEPUTE:
-      return { titre: nom ? `Le fichier des députés ne porte aucun député pour la circonscription de ${nom}.` : "Le fichier des députés ne porte aucun député pour cette circonscription.",
+      return { titre: nom ? `Le fichier des députés ne porte aucun député pour la circonscription ${de(nom)}.` : "Le fichier des députés ne porte aucun député pour cette circonscription.",
         corps: "Ce n'est pas une absence de vote : la donnée manque dans le fichier que Repère lit. Repère ne devine pas le député.", lien };
     case ETAT_VOTE.CIRCO_PARTAGEE:
       /* Pas un état de donnée : une règle de rattachement. Aucun député n'est nommé. */
@@ -103,7 +104,7 @@ export function copieVoteVide(etat, { nom = "", releve, portee, elu = false } = 
           ].join("\n"),
           lien };
       }
-      return { titre: elu && nom ? `Aucune position de ${nom} n'est enregistrée dans les scrutins consultés.`
+      return { titre: elu && nom ? `Aucune position ${de(nom)} n'est enregistrée dans les scrutins consultés.`
           : "Aucune position de député de cette commune n'est enregistrée dans les scrutins consultés.",
         corps: [
           `Ce que couvrent les données : ${portee}.`,

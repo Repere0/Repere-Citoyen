@@ -161,11 +161,13 @@ export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-
   );
 }
 
-export function Bouton({ texte, onPress, discret }: { texte: string; onPress: () => void; discret?: boolean }) {
+export function Bouton({ texte, onPress, discret, etiquette }: { texte: string; onPress: () => void; discret?: boolean; etiquette?: string }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      /* Nom accessible plus complet que le texte visible, qui doit y figurer en entier (WCAG 2.5.3). */
+      accessibilityLabel={etiquette}
       style={({ pressed }) => [s.bouton, discret && s.boutonDiscret, pressed && enfonce(true)]}
     >
       <Text style={[s.boutonTexte, discret && { color: couleurs.encre }]}>{texte}</Text>

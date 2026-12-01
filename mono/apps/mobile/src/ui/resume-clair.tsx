@@ -46,7 +46,8 @@ type Affichable = { texte: string; producteur: string; url: string; releveLe: st
 /* LE BOUTON ET SA CARTE, COMMUNS (porteur, 27/11/2026 : « même bouton, mention différente »). Vote et texte de loi :
    texte d'IA validé, mentions « Généré par IA » et « Relu ». Budget : texte calculé, mention « Calculé par Repère ».
    La mention est toujours écrite : le lecteur sait d'où vient le texte. */
-type Explication = { texte: string; mentions: string[]; url: string; producteur: string; pied: string; indice: string; lien: string };
+/* 01/12/2026 (méga-bench UX, UX-04) : les étincelles disent « IA » ; un calcul de Repère porte une calculatrice. */
+type Explication = { texte: string; mentions: string[]; url: string; producteur: string; pied: string; indice: string; lien: string; icone?: "sparkles-outline" | "calculator-outline" };
 export function BoutonExplication({ e }: { e: Explication }) {
   const [ouvert, setOuvert] = useState(false);
   return (
@@ -56,7 +57,7 @@ export function BoutonExplication({ e }: { e: Explication }) {
         accessibilityHint={ouvert ? "Replier l'explication" : e.indice}
         style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
           paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-        <Ionicons name="sparkles-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <Ionicons name={e.icone || "sparkles-outline"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>Expliquer simplement</Text>
         <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
@@ -94,7 +95,7 @@ export function ExplicationBudget({ ex, nom, an, source }: { ex: unknown; nom: s
   const texte = explicationBudget(ex, { nom, an });
   if (!texte || !source || !source.url) return null;
   return <BoutonExplication e={{
-    texte, url: source.url, producteur: "OFGL", lien: "Lire les comptes officiels",
+    texte, url: source.url, producteur: "OFGL", lien: "Lire les comptes officiels", icone: "calculator-outline",
     mentions: [mentionCalcul(source.producteur || "OFGL", source.maj ? dateFr(source.maj) : null)],
     pied: source.licence ? `Licence : ${source.licence}` : "",
     indice: "Déplier une explication en mots simples, calculée par Repère à partir des comptes publiés",

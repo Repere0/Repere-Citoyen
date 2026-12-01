@@ -9,6 +9,7 @@
  * départements (Blandy, Marolles-en-Brie, Mondreville, Saint-Martin-des-Champs) : ceux-là, et seulement
  * ceux-là, prennent le département en suffixe (« blandy-77 », « blandy-91 »). */
 import { departementDe } from "./recherche.js";
+import { de } from "./phrases.js";
 
 export function slugNom(nom) {
   return String(nom ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -48,7 +49,7 @@ export function inseeDepuisHash(hash, table) {
 const ECRANS = {
   "/chez-vous": nom => (nom ? `Aujourd'hui à ${nom}` : "Aujourd'hui"),
   "/qui-decide": nom => (nom ? `Qui décide à ${nom}` : "Qui décide"),
-  "/finances": nom => (nom ? `Finances de ${nom}` : "Finances"),
+  "/finances": nom => (nom ? `Finances ${de(nom)}` : "Finances"),
   "/a-venir": nom => (nom ? `Calendrier, ${nom}` : "Calendrier"),
   "/argent": nom => (nom ? `Où va l'argent à ${nom}` : "Où va l'argent"),
   "/vote": () => "Votre député",

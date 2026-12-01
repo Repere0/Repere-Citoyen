@@ -27,6 +27,7 @@ export * from "./resumes.js";
 export * from "./paris.js";
 export * from "./adresse.js";
 export * from "./phrases.js";
+export { que, nomPropre, nomInterco, typeInterco, modeElectionInterco, SOURCE_FLECHAGE } from "./langue.js";
 export * from "./phrases-comptes.js";
 export * from "./source.js";
 export * from "./visuels.js";

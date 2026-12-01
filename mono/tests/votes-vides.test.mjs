@@ -154,7 +154,7 @@ test("copie — la circonscription inconnue n'invente aucune cause que la source
    avant correction. */
 test("copie — position absente d'un élu : le titre nomme la personne et le périmètre consulté", () => {
   const c = copieVoteVide(ETAT_VOTE.POSITION_ABSENTE, { elu: true, nom: "Ada Test", releve: "2026-10-28", portee: "P" });
-  assert.equal(c.titre, "Aucune position de Ada Test n'est enregistrée dans les scrutins consultés.");
+  assert.equal(c.titre, "Aucune position d'Ada Test n'est enregistrée dans les scrutins consultés.");
   assert.doesNotMatch(c.titre, /Aucun vote/);
 });
 

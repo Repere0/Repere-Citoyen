@@ -1,0 +1,144 @@
+/* PATCH UX P0 ET LANGUE (01/12/2026, porteur ; méga-bench UX du 01/12/2026, UX-01 à UX-08, UX-12).
+ * Usage : node apps/mobile/tests/ux-p0-web.mjs http://localhost:8811 [dossier-captures]
+ * Ce qui est vérifié, dans un vrai navigateur, à 390 x 844 :
+ *   - C1 : la question « Retenir … sur cet appareil ? » est EN TÊTE, dans le premier écran ; « Oui » garde la commune
+ *     (elle revient au rechargement) ; « Pas maintenant » ne garde rien ;
+ *   - l'accueil tient en 2 hauteurs d'écran au plus (Melun, Paris, Amponville) ;
+ *   - la phrase « ne compare jamais deux communes » a disparu ;
+ *   - l'intercommunalité : fléchage dit pour Melun (1 000 habitants et plus), ordre du tableau pour Amponville ;
+ *   - la langue : « d'Amponville », « Kadir Mebarek », nom d'intercommunalité lisible ;
+ *   - à 26 px, le chiffre héros tient sur une ligne et le Repère du jour n'est pas coupé. */
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.cwd() + "/")("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+const CAP = process.argv[3] || null;
+let echecs = 0;
+const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
+const nav = await chromium.launch();
+const ecran = async (profil) => {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "dark", locale: "fr-FR" });
+  if (profil) await ctx.addInitScript(p => localStorage.setItem("repere.profil", p), JSON.stringify(profil));
+  const page = await ctx.newPage();
+  return { ctx, page };
+};
+const choisir = async (page, nom) => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  if (!(await page.getByLabel(/Où habitez-vous/).isVisible().catch(() => false))) await page.getByRole("button", { name: "Chercher une commune" }).first().click();
+  await page.getByLabel(/Où habitez-vous/).fill(nom);
+  await page.waitForTimeout(800);
+  await page.getByRole("button", { name: new RegExp("^" + nom) }).first().click();
+  await page.waitForTimeout(1500);
+};
+/* Le conteneur qui défile, sous le centre de l'écran (l'application ne fait pas défiler la page elle-même). */
+const contenu = page => page.evaluate(() => {
+  let e = document.elementFromPoint(195, 420);
+  while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement;
+  return e ? { h: e.scrollHeight, texte: e.innerText } : { h: 0, texte: document.body.innerText };
+});
+const onglet = async (page, nom) => { await page.getByText(nom, { exact: true }).last().click(); await page.waitForTimeout(1200); };
+const dep = page => page.evaluate(() => localStorage.getItem("repere.departement"));
+
+/* 1. C1 : la question en tête ; « Oui » retient, le rechargement retrouve la commune */
+{
+  const { ctx, page } = await ecran();
+  await choisir(page, "Melun");
+  const q = page.getByTestId("question-retenir");
+  verifier(await q.isVisible().catch(() => false), "C1 : « Retenir Melun sur cet appareil ? » est posée après le choix");
+  const b = await q.boundingBox().catch(() => null);
+  /* Le vrai pli est le haut de la barre d'onglets, pas le bas de l'écran : le bouton « Oui » doit finir au-dessus. */
+  const pli = await page.evaluate(() => { const t = [...document.querySelectorAll('[role="tablist"], [role="tab"]')].map(e => e.getBoundingClientRect().top); return t.length ? Math.round(Math.min(...t)) : 844; });
+  const oui = await page.getByRole("button", { name: "Oui, retenir Melun" }).boundingBox().catch(() => null);
+  verifier(!!b && !!oui && oui.y + oui.height <= pli, `C1 : la question et son bouton « Oui » sont dans le premier écran (bouton à ${oui ? Math.round(oui.y + oui.height) : "?"} px, barre d'onglets à ${pli} px)`);
+  verifier(await dep(page) === null, "C1 : avant la réponse, rien n'est gardé sur l'appareil");
+  if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-question-retenir.png` });
+  await page.getByRole("button", { name: "Oui, retenir Melun" }).click();
+  await page.waitForTimeout(500);
+  verifier(/77288/.test(String(await dep(page))), "C1 : « Oui » garde la commune (repere.departement)");
+  await page.reload({ waitUntil: "networkidle" }); await page.waitForTimeout(1800);
+  const t = (await contenu(page)).texte;
+  verifier(!/Aucune commune n'est choisie/.test(t) && /Melun/.test(t), "C1 : au rechargement, Melun est retrouvée");
+  verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : une commune retenue n'est plus redemandée");
+  await page.goto(BASE + "/reglages", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+  verifier(await page.getByRole("button", { name: /Oublier Melun sur cet appareil/ }).isVisible().catch(() => false), "C1 : « Oublier Melun » est dans Réglages");
+  await ctx.close();
+}
+/* 2. « Pas maintenant » ne garde rien, et ne redemande pas dans la session */
+{
+  const { ctx, page } = await ecran();
+  await choisir(page, "Melun");
+  await page.getByRole("button", { name: "Pas maintenant" }).click(); await page.waitForTimeout(400);
+  verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : « Pas maintenant » retire la question");
+  verifier(await dep(page) === null, "C1 : « Pas maintenant » ne garde rien");
+  await onglet(page, "Finances"); await onglet(page, "Aujourd'hui");
+  verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : la question ne revient pas dans la session");
+  await ctx.close();
+}
+/* 3. L'accueil en 2 écrans au plus, la langue, la phrase retirée */
+for (const nom of ["Melun", "Paris", "Amponville"]) {
+  const { ctx, page } = await ecran();
+  await choisir(page, nom);
+  /* Première visite, question posée : la réponse héros (le chiffre) reste dans le premier écran. */
+  const chiffre = await page.locator("[aria-label$='euros']").first().boundingBox().catch(() => null);
+  verifier(!!chiffre && chiffre.y + chiffre.height <= 844 - 90, `accueil de ${nom}, première visite : le chiffre est dans le premier écran (bas à ${chiffre ? Math.round(chiffre.y + chiffre.height) : "?"} px)`);
+  await page.getByRole("button", { name: "Pas maintenant" }).click(); await page.waitForTimeout(500);
+  const c = await contenu(page);
+  verifier(c.h > 0 && c.h <= 2 * 844, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom} : ${c.h} px, soit ${(c.h / 844).toFixed(1)} écran(s), pour 2 au plus`);
+  verifier(!/ne compare jamais deux communes/.test(c.texte), `accueil de ${nom} : la promesse contredite a disparu`);
+  verifier(/Aller plus loin/i.test(c.texte), `accueil de ${nom} : « Aller plus loin » reste là`);
+  if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-accueil-${nom.toLowerCase()}.png` });
+  if (nom === "Amponville") {
+    verifier(!/\bde Amponville|que Amponville/i.test(c.texte), "élision : jamais « de Amponville » ni « que Amponville » sur l'accueil");
+    await onglet(page, "Finances");
+    const f = (await contenu(page)).texte;
+    verifier(/d'Amponville/i.test(f) && !/\bde Amponville/i.test(f), "élision : « Où va l'argent d'Amponville ? »");
+    verifier(/qu'Amponville a dépensé/i.test(f), "élision : « Ce qu'Amponville a dépensé »");
+  }
+  if (nom === "Melun") {
+    await onglet(page, "Qui décide");
+    const q = (await contenu(page)).texte;
+    verifier(/suffrage universel direct/.test(q) && /fléchés/.test(q), "intercommunalité (1 000 habitants et plus) : élus au suffrage universel direct, fléchage");
+    verifier(!/Vous ne l'élisez pas directement/.test(q), "intercommunalité : la phrase fausse a disparu");
+    verifier(/Communauté d'agglomération Melun Val de Seine/i.test(q), "intercommunalité : le nom se lit (« Communauté d'agglomération Melun Val de Seine »)");
+    verifier(/Kadir Mebarek/.test(q) && !/MEBAREK/.test(q), "nom propre : « Kadir Mebarek », jamais « MEBAREK »");
+    if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-qui-decide-melun.png` });
+  }
+  await ctx.close();
+}
+/* 3 bis. Moins de 1 000 habitants avec une intercommunalité publiée : Boissettes (440 habitants, CA Melun Val de Seine) */
+{
+  const { ctx, page } = await ecran();
+  await choisir(page, "Boissettes");
+  await onglet(page, "Qui décide");
+  const q = (await contenu(page)).texte;
+  verifier(/ordre du tableau/.test(q) && !/pas directement/.test(q) && !/suffrage universel direct/.test(q), "intercommunalité (moins de 1 000 habitants) : « ordre du tableau », pas de fléchage");
+  await ctx.close();
+}
+/* 3 ter. Les deux étapes du budget sont passées dans Finances */
+{
+  const { ctx, page } = await ecran();
+  await choisir(page, "Melun");
+  verifier(!(await page.getByTestId("etapes-budget").first().isVisible().catch(() => false)), "accueil : les étapes du budget n'y sont plus");
+  await onglet(page, "Finances");
+  verifier(/Le maire propose le budget/.test((await contenu(page)).texte), "Finances : « Le maire propose le budget », avec le nom du maire");
+  await ctx.close();
+}
+/* 4. À 26 px (André) : le chiffre héros tient sur une ligne ; le Repère du jour n'est pas coupé */
+{
+  const { ctx, page } = await ecran({ niveauZoom: "france", tailleTexte: 26, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false, mode: "sombre", themes: [], prenom: "", points: 0, alertes: null });
+  await choisir(page, "Melun");
+  await page.getByRole("button", { name: "Pas maintenant" }).click().catch(() => {});
+  await page.waitForTimeout(400);
+  const m = await page.evaluate(() => {
+    const chiffre = [...document.querySelectorAll("[aria-label$='euros']")][0];
+    const lh = chiffre ? parseFloat(getComputedStyle(chiffre).lineHeight) : 0;
+    const texte = [...document.querySelectorAll("div")].filter(d => /augmenté de|par habitant|comptes/.test(d.textContent || "") && d.closest("[aria-label='Ouvrir le Repère du jour']")).sort((a, b) => a.textContent.length - b.textContent.length)[0];
+    return { h: chiffre ? chiffre.getBoundingClientRect().height : -1, lh, coupe: texte ? texte.scrollHeight > texte.clientHeight + 2 : null };
+  });
+  verifier(m.h > 0 && m.h <= m.lh * 1.3, `26 px : le chiffre héros tient sur une ligne (${Math.round(m.h)} px pour une ligne de ${Math.round(m.lh)} px)`);
+  verifier(m.coupe === false, "26 px : le Repère du jour n'est pas coupé");
+  if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-a26.png` });
+  await ctx.close();
+}
+await nav.close();
+console.log(echecs ? `${echecs} échec(s)` : "ux p0 : zéro échec");
+process.exit(echecs ? 1 : 0);

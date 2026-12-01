@@ -12,6 +12,7 @@ import { bordureGroupe, couleurGroupe, GROUPE_INCONNU, texteSur } from "../lib/g
 import { REFLET_AVATAR } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de } from "@repere/core";
 
 export function initiales(nom: string): string {
   const morceaux = nom.split(/\s+/).filter(Boolean);
@@ -84,7 +85,7 @@ export function CreditPhotoElu({ nom, dep, cle }: { nom: string; dep?: string | 
   const page = photo.page && /^https:\/\//.test(photo.page) ? photo.page : null;
   return (
     <Pressable disabled={!page} onPress={() => { if (page) ouvrirLien(page); }} accessibilityRole={page ? "link" : "text"}
-      accessibilityLabel={`Photo de ${nom} : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
+      accessibilityLabel={`Photo ${de(nom)} : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
       style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
       <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }} numberOfLines={2}>
         Photo de {nom} : {photo.auteur} · {photo.licence} · Wikimedia Commons (recadrée)

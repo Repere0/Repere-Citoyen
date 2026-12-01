@@ -18,17 +18,23 @@ const hauteur = () => page.evaluate(() => Math.max(...[...document.querySelector
 await aller("/chez-vous#meaux");
 const hautDe = sel => page.evaluate(q => { const e = document.querySelector(q); return e ? e.getBoundingClientRect().top : null; }, sel);
 const [commune, parlement, pays] = [await hautDe('[data-testid="reponse"]'), await haut("AU PARLEMENT") ?? await haut("Au Parlement"), await haut("LE PAYS") ?? await haut("Le pays")];
-ok(commune !== null && parlement !== null && pays !== null && commune < parlement && parlement < pays, `commune : d'abord la commune, puis « Au Parlement », puis « Le pays » (${commune}, ${parlement}, ${pays})`);
+/* 01/12/2026 (porteur, accueil en 2 écrans) : « Le pays » a quitté l'accueil de la commune. */
+ok(commune !== null && parlement !== null && pays === null && commune < parlement, `commune : d'abord la commune, puis « Au Parlement », et plus de « Le pays » (${commune}, ${parlement}, ${pays})`);
 const reponses = await page.evaluate(() => [...document.querySelectorAll('[data-testid="reponse"]')].map(e => (e.innerText || "").replace(/\s+/g, " ").slice(0, 400)));
-ok(reponses.length === 3 && /par habitant/i.test(reponses[0]) && /a voté|circonscriptions/.test(reponses[2]), "commune : le budget, puis ce que l'État finance, puis le vote du député");
+/* 01/12/2026 : le projet aidé par l'État est dans Finances ; deux réponses restent. */
+ok(reponses.length === 2 && /par habitant/i.test(reponses[0]) && /a voté|circonscriptions/.test(reponses[1]), "commune : le budget, puis le vote du député");
 let t = await page.locator("body").innerText();
-ok(/Le maire propose le budget/.test(t) && /Le conseil municipal vote ce budget/.test(t) && !/Le conseil municipal le vote/.test(t), "commune : qui décide du budget se lit en deux étapes claires");
 /* Les boutons de suite des cartes : une seule couleur de fond (avant : le premier clair, les autres sombres). */
 const fonds = await page.evaluate(() => [...document.querySelectorAll('[data-testid="reponse"] [role="button"]')]
   .filter(b => (b.innerText || "").trim().length > 3 && b.getBoundingClientRect().width > 150 && b.getBoundingClientRect().height >= 44).map(b => getComputedStyle(b).backgroundColor));
 ok(fonds.length >= 2 && new Set(fonds).size === 1, `commune : les boutons des cartes ont le même fond (${[...new Set(fonds)].join(" | ")}, ${fonds.length} boutons)`);
 const bulle = await page.getByRole("button", { name: "Ouvrir le Repère du jour" }).first().evaluate(e => { const x = [...e.querySelectorAll("*")].filter(n => !n.children.length && (n.innerText || "").length > 20)[0]; return x ? { coupe: x.scrollWidth > x.clientWidth + 1, texte: x.innerText } : null; }).catch(() => null);
 ok(!bulle || (!bulle.coupe && !/…$/.test(bulle.texte)), "commune : la bulle du Repère du jour montre le fait entier" + (bulle ? ` (« ${bulle.texte.slice(0, 50)} »)` : " (aucun fait ce jour)"));
+
+/* 01/12/2026 : les deux étapes du budget sont dans Finances (ui/etape-budget.tsx). */
+await aller("/finances#meaux");
+t = await page.locator("body").innerText();
+ok(/Le maire propose le budget/.test(t) && /Le conseil municipal vote ce budget/.test(t) && !/Le conseil municipal le vote/.test(t), "Finances : qui décide du budget se lit en deux étapes claires");
 
 /* 2. Paris : la ville entière, et un arrondissement au choix. */
 await aller("/chez-vous#paris");

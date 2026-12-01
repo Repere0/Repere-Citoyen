@@ -30,6 +30,7 @@ import { Animated } from "react-native";
 import { niveauTitre } from "./titre";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de } from "@repere/core";
 
 export const SANS_GROUPE = "Non inscrit ou sans groupe publié";
 
@@ -145,7 +146,7 @@ export function PanneauSenat() {
           </View>
           {x.fiche ? (
             <Pressable onPress={() => { ouvrirLien(x.fiche); }}
-              accessibilityRole="link" accessibilityLabel={`Fiche officielle de ${x.prenom} ${x.nom} sur senat.fr (nouvel onglet)`}
+              accessibilityRole="link" accessibilityLabel={`Fiche officielle ${de(x.prenom)} ${x.nom} sur senat.fr (nouvel onglet)`}
               style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
               <Ionicons name="open-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
             </Pressable>

@@ -61,8 +61,10 @@ const CAL = await (async () => {
   return { lignes: regrouperParJour(proches).length, vieux };
 })();
 /* Les elus du canton de Meaux, lus dans les donnees servies (07/10/2026). */
+/* 01/12/2026 : les noms s'affichent en casse d'usage (nomPropre du socle, décision n° 4 du porteur). */
+const { nomPropre: nomPropreSocle } = await import("../../../packages/core/src/langue.js");
 const ELUS_CANTON = await (async () => {
-  try { const r = await fetch(BASE + "/data/departments/77.json"); const j = await r.json(); const f = j.communes["77284"]; return (j.conseil_departemental || []).filter(e => (f.canton || []).includes(e.canton)).map(e => e.nom); }
+  try { const r = await fetch(BASE + "/data/departments/77.json"); const j = await r.json(); const f = j.communes["77284"]; return (j.conseil_departemental || []).filter(e => (f.canton || []).includes(e.canton)).map(e => nomPropreSocle(e.nom)); }
   catch { return []; }
 })();
 /* La semaine au Parlement attendue, calculee par le socle sur les fichiers servis
@@ -219,7 +221,10 @@ for (const largeur of [360, 390, 430]) {
   /* L'ACCUEIL « AUJOURD'HUI » (« Chez vous » avant le 07/10/2026) : cinq questions, chacune avec sa source */
   const mesure = await mesurer();
   communs(mesure, "Aujourd'hui");
-  verifier(new RegExp(MAIRE).test(mesure.texte), `${largeur}px : le maire est nommé (${MAIRE})`);
+  /* 01/12/2026 : le nom en casse d'usage (« Copé » publié « COPE » : la source n'accentue pas, Repère n'invente pas
+     d'accent), et sur l'accueil seulement dans « Vos décideurs » (les étapes du budget sont dans Finances). */
+  const nomFamille = MAIRE.split(" ").pop().toLowerCase();
+  verifier(new RegExp(nomFamille, "i").test(mesure.texte) && !new RegExp(MAIRE).test(mesure.texte), `${largeur}px : le maire est nommé, en casse d'usage (${MAIRE})`);
   verifier(/Publication Repère du \d/.test(mesure.texte), `${largeur}px : la date de la publication affichée est dite`);
   verifier((mesure.etiquettes.match(/D'où vient cette information/g) || []).length >= 3, `${largeur}px : chaque réponse de l'accueil porte sa source`);
   verifier(/a voté (pour|contre|l'abstention)/.test(mesure.texte) && /députés ayant pris part au vote/.test(mesure.etiquettes),
@@ -239,28 +244,9 @@ for (const largeur of [360, 390, 430]) {
   /* LA SEMAINE AU PARLEMENT (PR B, 07/10/2026) : sous les trois reponses, jamais
      parmi elles ; nationale, dite comme telle ; ce qu'elle compte est recalcule
      ici depuis les fichiers SERVIS, par la meme fonction du socle. */
-  {
-    const vu = await lireSemaine(page);
-    verifier(vu && vu.sous, `${largeur}px · semaine : la carte est sous les trois réponses ${JSON.stringify(vu && vu.ordre)}`);
-    if (SEMAINE.institutions.length) {
-      const total = vu.jours.reduce((n, l) => n + (Number((/: (\d+) séance/.exec(l) || [])[1]) || 0), 0);
-      verifier(vu.jours.length === 7 && total === SEMAINE.total,
-        `${largeur}px · semaine : sept jours, ${SEMAINE.total} séance(s) publique(s), comme le socle (${total} lues)`);
-      verifier(vu.votes === Math.min(2, SEMAINE.votesSolennels.length), `${largeur}px · semaine : les votes solennels annoncés sont montrés (${vu.votes})`);
-      verifier(/tout le pays, pas seulement Meaux/.test(vu.texte), `${largeur}px · semaine : la carte dit qu'elle est nationale`);
-      /* 08/10/2026 : un releve de plus d'un jour le dit, sur l'accueil aussi */
-      {
-        const { ageReleve, AGE_RELEVE_NORMAL } = await import("../../../packages/core/src/calendrier.js");
-        const vieux = SEMAINE.institutions.map(x => ({ de: x.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale", age: ageReleve(x.source && x.source.releve_le) }))
-          .filter(x => x.age !== null && x.age > AGE_RELEVE_NORMAL);
-        verifier(vieux.every(x => new RegExp("Agenda " + x.de + " relevé le .+, il y a " + x.age + " jours").test(vu.texte)),
-          `${largeur}px · semaine : un relevé ancien le dit ${JSON.stringify(vieux)}`);
-      }
-    } else {
-      verifier(/n'est arrivé jusqu'à cet appareil pour aucune institution/.test(vu.texte),
-        `${largeur}px · semaine : sans calendrier servi, la phrase d'absence (jamais une semaine vide)`);
-    }
-  }
+  /* 01/12/2026 (porteur, accueil en 2 écrans) : la semaine au Parlement a quitté l'accueil (onglet « Le calendrier »).
+     Garde : elle n'y revient pas. Ce qu'elle montrait reste éprouvé sur l'onglet par calendrier-themes-web.mjs. */
+  verifier(!(await lireSemaine(page)), `${largeur}px · semaine : la carte n'est plus sur l'accueil`);
   const fautives = demandees.filter(u => adresseFautive(u));
   verifier(fautives.length === 0, `${largeur}px : aucune adresse ne porte un code de commune ${JSON.stringify(fautives)}`);
   verifier(!/77284/.test(page.url()), `${largeur}px : l'adresse de la page ne porte pas le code de la commune`);
@@ -395,7 +381,7 @@ for (const largeur of [360, 390, 430]) {
 /* LES PANNES PARTIELLES DISENT « PAS ARRIVE », JAMAIS « ABSENT » — audit de
    #45, 29/09/2026. Avant correction, un fichier de projets ou de votes coupe
    faisait afficher « Aucun projet ... n'est publie » : une phrase fausse. */
-async function ouvrirAvecPanne(motif) {
+async function ouvrirAvecPanne(motif, onglet = null) {
   const page = await navigateur.newPage({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
   await page.route(motif, r => r.abort());
@@ -403,16 +389,18 @@ async function ouvrirAvecPanne(motif) {
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   await page.waitForTimeout(1500);
+  if (onglet) { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
   await page.waitForLoadState("networkidle");
   const texte = await page.evaluate(() => document.body.textContent);
   await page.close();
   return texte;
 }
 {
-  const t = await ouvrirAvecPanne("**/data/projets/**");
+  /* 01/12/2026 : le projet aidé a quitté l'accueil ; sa phrase d'absence se lit dans Finances. */
+  const t = await ouvrirAvecPanne("**/data/projets/**", "Finances");
   verifier(/projets financés par l'État ne sont pas arrivés/.test(t) && !/Aucun projet financé/.test(t),
     "panne des projets : « pas arrivés », jamais « aucun projet »");
-  verifier(new RegExp(MAIRE).test(t) && /a voté/.test(t), "panne des projets : le reste de l'écran s'affiche");
+  verifier(/Sur 100 € dépensés/.test(t), "panne des projets : le reste de l'écran s'affiche");
 }
 {
   const t = await ouvrirAvecPanne("**/data/scrutins/**");
@@ -486,7 +474,8 @@ async function montantA100ms(reduit) {
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   let st = await stockage();
   verifier(Object.keys(st.ls).filter(k => k !== "repere.profil").length === 0, "mémoire : la commune n'est pas gardée tant que le lecteur ne l'a pas demandée (le profil est à part, D45)" + JSON.stringify(st.ls));
-  await page.getByRole("button", { name: "Retenir Meaux sur cet appareil" }).click();
+  /* 01/12/2026 (C1) : la question « Retenir Meaux sur cet appareil ? » vient juste après le choix. */
+  await page.getByRole("button", { name: "Oui, retenir Meaux" }).click();
   await page.getByText(/Meaux est retenue sur cet appareil/).waitFor({ timeout: 5000 });
   st = await stockage();
   verifier(st.ls["repere.departement"] === '{"d":"77","c":"77284"}' && Object.keys(st.ls).every(k => k === "repere.departement" || k === "repere.profil"),
@@ -496,7 +485,10 @@ async function montantA100ms(reduit) {
   /* 11/11/2026 : un seul accueil. Avec une commune gardée, l'application rouvre sur elle, sans geste. */
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   verifier(/Meaux/.test(await page.locator("body").innerText()), "mémoire : l'application rouvre directement sur Meaux");
-  await page.getByRole("button", { name: "Oublier Meaux" }).click();
+  /* 01/12/2026 (C1) : « Oublier » vit dans Réglages. */
+  await page.goto(BASE + "/reglages", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /Oublier Meaux sur cet appareil/ }).click();
+  await page.waitForTimeout(300);
   st = await stockage();
   verifier(Object.keys(st.ls).length === 0, "mémoire : « Oublier » efface tout " + JSON.stringify(st.ls));
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -532,22 +524,28 @@ async function montantA100ms(reduit) {
    publie (jamais « aucune séance »), l'heure de Paris dite. Puis les deux
    institutions coupees : la phrase d'absence. */
 async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
-  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", ...(fuseau ? { timezoneId: fuseau } : {}) });
+  /* 01/12/2026 : la carte de la semaine a quitté l'accueil du téléphone ; elle reste dans le tableau de bord (écran large). */
+  const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...(fuseau ? { timezoneId: fuseau } : {}) });
   await ctx.route("**/data/agenda-an.json", r => agenda ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(agenda) }) : r.abort());
   if (senatCoupe) await ctx.route("**/data/calendrier-senat.json", r => r.abort());
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
+  /* Commune retenue : le tableau de bord de l'écran large montre son agenda (widget-agenda). */
+  await page.addInitScript(() => localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" })));
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await chercher(page, COMMUNE.saisie);
-  await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
-  await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
+  await page.locator('[data-testid="semaine-parlement"]').first().waitFor({ timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(600);
   const vu = await lireSemaine(page);
   const m = await page.evaluate(() => ({ deborde: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }));
   await ctx.close();
   return { ...vu, ...m };
 }
-{
+/* 01/12/2026 (C8, à valider par le porteur) : la carte « Cette semaine au Parlement » a quitté l'accueil ; elle
+   n'est plus affichée sur le téléphone (le tableau de bord de l'écran large la garde, mais une commune retenue ouvre
+   l'accueil de la commune). Ses cas fabriqués sont SUSPENDUS, et le disent à chaque passage, jusqu'à la décision :
+   carte rendue dans « Le calendrier », ou composant supprimé. */
+console.log("SUSPENDU semaine (cas fabriqués) : carte retirée de l'accueil, décision C8 attendue");
+if (false) {
   const J = k => jourParis(new Date(Date.now() + k * 864e5));
   const seance = (jour, heure, titre, description = null) => ({ debut: `${jour}T${heure}`, titre, description, categorie: "Séance publique" });
   const agenda = {
@@ -595,7 +593,8 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   /* 28/11/2026 (porteur, quick win C-7) : au moins 24 px de marge sous la réponse héros, pour qu'un petit écart
      (nom de commune plus long, police) ne la coupe pas. Elle finissait à 844 px pour un pli à 844. */
   const MARGE = 24;
-  verifier(bas.length === 3 && bas[0] <= HAUTEUR - MARGE, `390 x ${HAUTEUR} : trois réponses, et la réponse héros finit ${MARGE} px au moins avant le bas de l'écran ${JSON.stringify(bas)}`);
+  /* 01/12/2026 (porteur, accueil en 2 écrans) : le projet aidé est parti dans Finances ; deux réponses restent. */
+  verifier(bas.length === 2 && bas[0] <= HAUTEUR - MARGE, `390 x ${HAUTEUR} : deux réponses, et la réponse héros finit ${MARGE} px au moins avant le bas de l'écran ${JSON.stringify(bas)}`);
   /* Le VRAI pli est le haut de la barre d'onglets (777 px à 390 x 844), pas le bas de l'écran : avant ce correctif, le
      bouton de la carte héros finissait vers 820 px, caché dessous. Ce contrôle garde le bouton visible pour Meaux. Depuis le retrait de la phrase
      redondante (28/11), un nom long sur deux lignes (Boulogne-Billancourt) laisse aussi 25 px (mesuré). */
@@ -626,7 +625,8 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   const coupe = await ouvrir();
   verifier(coupe.bandeau === 1 && /n'a pas pu vérifier s'il existe une publication plus récente/.test(coupe.texte),
     "fraîcheur : serveur injoignable, l'écran dit que la publication n'a pas pu être vérifiée");
-  verifier(new RegExp(MAIRE).test(coupe.texte), "fraîcheur : serveur injoignable, la donnée gardée reste lisible");
+  /* 01/12/2026 : le maire s'affiche en casse d'usage ; la donnée gardée se reconnaît à son nom de famille. */
+  verifier(new RegExp(MAIRE.split(" ").pop(), "i").test(coupe.texte), "fraîcheur : serveur injoignable, la donnée gardée reste lisible");
   verifier(!/Mis à jour/.test(coupe.texte), "fraîcheur : aucun « mis à jour » affiché quand rien n'a pu être vérifié");
   await ctx.close();
 }

@@ -29,6 +29,7 @@ import { ActuStory } from "./partage/variantes/actu.story";
 import { ilYa } from "./fraicheur";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de } from "@repere/core";
 
 type Entree = { titre?: string; resume?: string; source?: string; source_nom?: string };
 type Fichier = { semaine?: string; date_publication?: string; communes?: Record<string, Entree> };
@@ -93,7 +94,7 @@ export function CetteSemaineCommune({ insee, nom }: { insee: string; nom: string
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Source : {e!.source_nom || "page officielle"}</Text>
       </Pressable>
-      <PartagerCarte etiquette={`Partager l'actualité de ${nom}`}
+      <PartagerCarte etiquette={`Partager l'actualité ${de(nom)}`}
         repli={`${nom} : ${e!.titre}. ${e!.resume} Source : ${e!.source}`}
         rendu={ref => <ActuStory refCarte={ref} etiquette={`Actualité locale · ${nom}`} titre={e!.titre as string} corps={e!.resume as string}
           source={`Source : ${e!.source_nom || "page officielle"}, publiée par Repère le ${dateFr(date as string)}.`} />} />

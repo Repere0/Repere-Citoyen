@@ -35,16 +35,16 @@ import { router, Stack } from "expo-router";
 import {
   dateFr, datePublication, decompte, euros, financementProjet, montantCourt, ordinal, parHabitant, phrasePosition,
   repartitionVote, texteDe,
-  titreLisible, LIBELLES, copieVoteVide, ETAT_VOTE, estParis, departementDeIndex, repartitionDepenses } from "@repere/core";
+  titreLisible, nomPropre, LIBELLES, copieVoteVide, ETAT_VOTE, estParis, departementDeIndex, repartitionDepenses } from "@repere/core";
 import { Vide } from "../../lib/composants";
-import { CarteMemoire } from "../../cartes/CarteMemoire";
+import { QuestionRetenir } from "../../cartes/CarteMemoire";
 import { useSelection } from "../../lib/selection";
 import { useMeta } from "../../lib/meta";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import {
   PROJETS_PAS_ARRIVES, projetsAucun,
 } from "../../lib/absences";
-import { srcComptesPublies, srcElus, srcProjets, srcScrutins, srcVote } from "../../lib/sources";
+import { srcComptes, srcComptesPublies, srcElus, srcScrutins, srcVote } from "../../lib/sources";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { ArrondissementParis } from "../../ui/arrondissement-paris";
 import { AvecDonnees, Page } from "../../ui/page";
@@ -54,14 +54,13 @@ import { repereDuJourPour } from "../../lib/repere-jour";
 import { Etiquette } from "../../ui/resume";
 import { Plus, Reponse, typo } from "../../ui/reponse";
 import { BarrePart, Repartition } from "../../ui/visuels";
-import { SemaineParlement } from "../../ui/semaine";
 import { DateDonnee } from "../../ui/fraicheur";
 import { CetteSemaineCommune, aujourdhui } from "../../ui/cette-semaine-commune";
 import { SignalerErreur } from "../../ui/contact";
 
 /* VOS DÉCIDEURS (maquette Stitch, 09/11/2026) : composant partagé avec l'accueil (ui/decideurs). */
 import { Decideurs } from "../../ui/decideurs";
-import { RappelElection } from "../../ui/rappel-election";
+import { prochaineElection } from "../../lib/elections";
 import { BarreBudget, ChiffreQuiCompte } from "../../ui/visuels";
 import { deputeParNom, groupeDe, useGroupes } from "../../lib/groupes";
 import { DataBadge } from "../../ui/donnees";
@@ -69,6 +68,7 @@ import { useCouleurVote } from "../../lib/couleur-vote";
 import { niveauTitre } from "../../ui/titre";
 import { BandeauAlertes } from "../../ui/alertes";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
+import { de } from "@repere/core";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
 /* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
@@ -92,22 +92,6 @@ function SiteMairie({ insee }: { insee: string }) {
   }, [insee]);
   if (!site || avecFlux) return null;
   return <Plus texte="Site officiel de la mairie" onPress={() => ouvrirLien(site)} />;
-}
-
-/* Une étape de la décision du budget : son numéro, ce qui se passe, et qui (ou comment). */
-function EtapeBudget({ n, titre, detail }: { n: number; titre: string; detail?: string | null }) {
-  return (
-    /* 26/11/2026 (porteur) : le rond (24 px, la hauteur d'une ligne de titre) s'aligne sur le titre, pas sur le bloc. */
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: PAS * 3 }} accessible accessibilityLabel={`Étape ${n} : ${titre}${detail ? `. ${detail}` : ""}`}>
-      <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
-        <Text style={[TYPO.note, { fontFamily: POLICE.section, color: couleurs.encre }]}>{n}</Text>
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{titre}</Text>
-        {detail ? <Text style={TYPO.note}>{detail}</Text> : null}
-      </View>
-    </View>
-  );
 }
 
 export default function ChezVous() {
@@ -143,6 +127,7 @@ export default function ChezVous() {
       /* La répartition de 100 € : la règle unique de core (27/11/2026 ; avant, sur les montants par habitant arrondis :
          Barcy affichait 6 € de salaires ici et 7 € sur Finances). */
       const parts = d.exercice ? repartitionDepenses(d.exercice.ex) : null;
+      const rappel = prochaineElection(new Date());
       return (
         <Page sansDate>
           {/* VARIANTE A (porteur, 11/11/2026) : le nom de la commune en grand titre, le territoire au-dessus,
@@ -163,8 +148,6 @@ export default function ChezVous() {
           <View style={{ paddingBottom: PAS / 2 }}>
             <BandeauRepere faits={repereDuJour} sources={sourcesRepere} onOuvrir={() => router.push("/repere-du-jour")} />
           </View>
-          {/* PARIS (13/11/2026) : la Ville entière, et le choix d'un arrondissement, avant les chiffres. */}
-          {choix && estParis(choix.insee) ? <ArrondissementParis /> : null}
           {/* Pas d'étiquette « Votre commune » : le titre de la page est la commune, et la réponse héros doit tenir
              dans le premier écran. Les rubriques suivantes, elles, sont nommées (« Au Parlement », « Le pays »). */}
           {/* 1. QUI DECIDE, ET AVEC QUEL ARGENT — montant par habitant PUBLIE par
@@ -173,36 +156,39 @@ export default function ChezVous() {
           {d.exercice && hab && hab.depenses !== null ? (
             <Reponse echelon="ville" heros sur={`Dépenses ${d.exercice.an} · par habitant`}
               preuve={<View style={{ gap: PAS * 4 }}>
-                <ChiffreQuiCompte valeur={hab.depenses} etiquette={`${hab.depenses.toLocaleString("fr-FR")} euros`} style={[TYPO.chiffre, { fontSize: TYPO.chiffre.fontSize * 1.75, lineHeight: TYPO.chiffre.lineHeight * 1.6, letterSpacing: -2 }]}
+                {/* 01/12/2026 (UX-08) : plafonné à 70 px. Le chiffre héros est déjà le plus grand texte de l'écran : au réglage A 26,
+                    il ne tenait plus dans la largeur et le « € » passait seul à la ligne. Le reste du texte, lui, grandit. */}
+                <ChiffreQuiCompte valeur={hab.depenses} etiquette={`${hab.depenses.toLocaleString("fr-FR")} euros`} style={[TYPO.chiffre, { fontSize: Math.min(TYPO.chiffre.fontSize * 1.75, 70), lineHeight: Math.min(TYPO.chiffre.lineHeight * 1.6, 72), letterSpacing: -2 }]}
                   suffixe={<Text style={{ fontSize: TYPO.chiffre.fontSize, color: couleurs.sourd }}>{"\u00a0"}€</Text>} />
                 {parts ? <BarreBudget parts={parts} /> : null}
               </View>}
               phrase={`En ${d.exercice.an}, ${nom} a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant.`}
-              note={<View style={{ gap: PAS * 3 }}>
-                {/* 13/11/2026 (porteur) : « Le maire, X, prépare le budget » / « Le conseil municipal le vote » étaient lus
-                    comme une phrase bancale et un pronom sans objet. Deux étapes numérotées, dans les mots de la loi
-                    (code général des collectivités territoriales, art. L. 2312-1 : proposé par le maire, voté par le conseil). */}
-                {/* Le nom du maire tel que le répertoire des élus le publie : Repère ne réécrit pas un nom. Pas de troisième
-                    ligne : la réponse héros doit tenir entière dans le premier écran (tests/parcours-web.mjs). */}
-                <EtapeBudget n={1} titre="Le maire propose le budget" detail={maire} />
-                <EtapeBudget n={2} titre="Le conseil municipal vote ce budget" />
-              </View>}
+              /* 01/12/2026 : les deux étapes du budget sont dans Finances (ui/etape-budget.tsx), sous le total. */
               sources={<>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
+                {/* 01/12/2026 (invariant 4) : « Sur 100 € dépensés » est un calcul de Repère ; la carte du projet aidé, qui
+                    portait seule la mention « Calcul Repère » sur l'accueil, est partie : la répartition l'annonce elle-même. */}
+                {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
                 {maire ? <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} /> : null}
               </>}
               partage={{
-                titre: `Les dépenses de ${nom}`,
+                titre: `Les dépenses ${de(nom)}`,
                 texte: `À ${nom}, ${d.exercice.an}, la commune a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant. Le maire propose ce budget ; le conseil municipal le vote.`,
                 sourceUrl: srcComptesPublies(d)?.url,
               }}
               suite={{ texte: "Où va cet argent ?", onPress: () => router.navigate("/finances") }} />
           ) : (
             <Reponse echelon="ville"
-              phrase={`Les comptes de ${nom} ne permettent pas de dire combien la commune dépense par habitant.`}
+              phrase={`Les comptes ${de(nom)} ne permettent pas de dire combien la commune dépense par habitant.`}
               suite={{ texte: "Pourquoi ?", onPress: () => router.navigate("/finances") }} />
           )}
+          {/* 01/12/2026 (C1) : retenir la commune, demandé juste après le choix, dans le premier écran : SOUS la réponse
+              héros, pour que le chiffre reste entier au-dessus (mesuré par parcours-web.mjs et ux-p0-web.mjs). */}
+          {choix ? <QuestionRetenir choix={choix} /> : null}
 
+          {/* PARIS (13/11/2026) : la Ville entière ET le choix d'un arrondissement. 01/12/2026 : le choix vient APRÈS le chiffre
+              de tout Paris, qui reste ainsi dans le premier écran (accueil en 2 écrans au plus). */}
+          {choix && estParis(choix.insee) ? <ArrondissementParis /> : null}
           {/* 28/11/2026 (hotfix H2) : les alertes locales (ADR 0013) vivent ici, une fois la commune choisie, juste après la
               réponse héros (qui reste entière dans le premier écran). Sur l'accueil, elles proposaient de « choisir mes
               sujets » avant toute commune ; et avec une commune gardée, l'accueil renvoie ici : elles n'y étaient jamais vues. */}
@@ -212,43 +198,8 @@ export default function ChezVous() {
              commune (le budget, ce que l'État y finance, l'actualité locale), puis qui décide à chaque niveau, puis
              le Parlement (le vote du député et la semaine, ensemble), enfin le pays (la présidentielle). Avant :
              budget, vote, projet, décideurs, présidentielle, Parlement. */}
-          {/* 2. CE QUE L'ETAT FINANCE ICI — la part se dit en mots pres d'un repere
-             vrai, sinon en euros ; le cout est arrondi dans la phrase et exact
-             dans la note. */}
-          {!r.projetsLus ? (
-            <Vide icone="construct-outline" {...PROJETS_PAS_ARRIVES} action="Réessayer" onAction={reessayer} />
-          ) : projet && f ? (
-            /* Refonte (porteur, 09/11/2026) : la carte la plus visuelle possible. Le montant de l'aide en grand
-               (IBM Plex Mono), la barre de la part de l'État, une ligne de description. Le montant est celui
-               de l'AIDE de l'État, jamais présenté comme le coût du projet. */
-            <Reponse echelon="ville"
-              phrase={f.partPct !== null && cout
-                ? `L'État finance ${f.partPct} % du coût annoncé d'un projet à ${nom}.`
-                : `L'État apporte une aide à un projet à ${nom}.`}
-              preuve={
-                <View style={{ gap: PAS }}>
-                  <View style={{ flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", columnGap: PAS * 2 }}>
-                    {/* 26 / 30 px : la 3e réponse de Meaux reste dans le premier écran de 844 px (mesuré). */}
-                    <Text style={TYPO.stat}>{euros(f.subvention)}</Text>
-                    <Text style={TYPO.note}>{cout ? `d'aide, sur ${cout.texte} annoncés` : "d'aide de l'État"}</Text>
-                  </View>
-                  {f.partPct !== null ? <BarrePart sansLibelle part={f.partPct} libelle="Part de l'État dans le coût annoncé" valeur={`${f.partPct} € sur 100 €`} /> : null}
-                </View>}
-              note={<Text style={TYPO.note} numberOfLines={1}>{typo(`« ${projet.p.intitule} » : ${euros(f.subvention)} engagés par l'État en ${projet.p.annee}${f.cout ? ` sur ${euros(f.cout)} annoncés` : ""}.`)}</Text>}
-              sources={<PastilleSource court source={srcProjets(d, f.partPct !== null)} />}
-              partage={{
-                titre: `Une information sur ${nom}`,
-                texte: f.partPct !== null && cout
-                  ? `À ${nom} : l'État finance ${euros(f.subvention)} d'un projet de ${cout.texte}. Cela représente ${f.partPct} % du coût annoncé.`
-                  : `À ${nom} : l'État apporte ${euros(f.subvention)} à un projet.`,
-                sourceUrl: srcProjets(d, f.partPct !== null)?.url,
-              }}
-              suite={{ texte: nbProjets > 1 ? `${nbProjets} projets aidés` : "Le projet", onPress: () => router.navigate("/finances") }} />
-          ) : (
-            <Reponse echelon="ville" phrase={projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le).titre} note={projetsAucun(nom, d.srcProjets && d.srcProjets.exercices, d.srcProjets && d.srcProjets.mis_a_jour_le).corps}
-              sources={<PastilleSource court source={srcProjets(d)} />} />
-          )}
-
+          {/* 01/12/2026 (porteur, méga-bench UX : l'accueil en 2 écrans au plus) : la carte « ce que l'État finance ici »
+              quitte l'accueil ; les projets aidés restent entiers dans Finances, à un geste (« Où va cet argent ? »). */}
           {/* D31 : l'actu locale de la semaine (communes pilotes), avec la commune. */}
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
 
@@ -257,16 +208,7 @@ export default function ChezVous() {
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
-          <Pression onPress={() => router.push("/qui-decide")} etiquette="Tous les niveaux qui décident pour vous : commune, intercommunalité, département, région, État"
-            style={{ minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte }}>
-            <Ionicons name="layers-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-            <View style={{ flex: 1 }}>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Tous les niveaux qui décident</Text>
-              <Text style={TYPO.note}>Commune, intercommunalité, département, région, État</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          </Pression>
-
+          {/* 01/12/2026 : « Tous les niveaux qui décident » retiré : c'est l'onglet « Qui décide », juste en dessous. */}
           <Etiquette texte="Au Parlement" />
           {/* 3. A L'ASSEMBLEE NATIONALE — une position, jamais une presence ; une
              date, jamais « dernier » ; plusieurs circonscriptions, jamais UN depute. */}
@@ -279,9 +221,12 @@ export default function ChezVous() {
               phrase={d.nbCircos > 1
                 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions. Votre député dépend de votre adresse.`
                 : `Le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui))}`}
-              preuve={rep ? <View style={{ gap: PAS }}>{contexteVote}<Repartition compact segments={rep.segments} total={rep.total} position={vote.position} qui={vote.qui} /></View> : contexteVote}
+              /* 01/12/2026 (UX-18) : commune partagée entre plusieurs circonscriptions : pas de barre. Elle décrivait le vote d'UN
+                 député pris en exemple et se lisait comme le vote de la commune ; elle reste sur « Comprendre ce vote ». */
+              preuve={rep && d.nbCircos <= 1 ? <View style={{ gap: PAS }}>{contexteVote}<Repartition compact segments={rep.segments} total={rep.total} position={vote.position} qui={vote.qui} /></View> : contexteVote}
               note={d.nbCircos > 1
-                ? `Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`
+                /* 01/12/2026 : trois lignes au plus sur l'accueil ; le texte entier est sur « Comprendre ce vote ». */
+                ? <Text style={TYPO.note} numberOfLines={3}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
                 /* DEUX LIGNES AU PLUS SUR L'ACCUEIL — 07/10/2026. Le vote affiche est
                    desormais le plus recent ; pour Meaux, son intitule officiel est plus
                    long et repoussait la troisieme reponse sous le pli (mesure CI : 861 px
@@ -301,23 +246,20 @@ export default function ChezVous() {
           ) : (
             <Vide icone="stats-chart-outline" {...copieVoteVide(d.etatVote, { nom, releve: srcScrutins(d)?.releve, portee: d.srcScrutins && d.srcScrutins.portee })} />
           )}
-          {/* LA SEMAINE AU PARLEMENT : juste sous le vote du député, dans la même rubrique (13/11/2026). Elle reste
-             sous les trois réponses (tests/parcours-web.mjs) et dit qu'elle est nationale (ui/semaine.tsx). */}
-          <SemaineParlement sp={d.semaineParlement} lu={r.agendaLu} nom={nom} />
-
-          <Etiquette texte="Le pays" />
-          <RappelElection />
+          {/* 01/12/2026 : la semaine au Parlement (onglet « Le calendrier ») et « Le pays » (Présidentielle, dans « Aller plus
+              loin ») quittent l'accueil, ramené de 3,7 à moins de 2 hauteurs d'écran (mesure : apps/mobile/tests/ux-p0-web.mjs). */}
           </View>
 
           {/* ALLER PLUS LOIN — liens simples. « Actualités » reste : c'est le seul acces a son
              ecran (tests/parcours.test.mjs, aucune impasse), meme vide. Le retirer est une
              decision produit (BLOCAGES.md, section 15). */}
-          <View style={{ gap: PAS * 3, marginTop: PAS * 4, marginBottom: PAS * 4 }}>
+          <View style={{ gap: PAS * 2, marginTop: PAS * 2, marginBottom: PAS * 2 }}>
             <Etiquette texte="Aller plus loin" />
-            {/* 07/11/2026 : des tuiles à icône, deux par ligne, au lieu d'une liste de liens. */}
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
               {([
-                { t: "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
+                /* 01/12/2026 : le rappel de l'élection (V37) a quitté l'accueil ; le lien le garde, dans la même règle
+                   (lib/elections.ts : seulement dans les 180 jours, dates sourcées). */
+                { t: rappel && rappel.election.type === "presidentielle" ? `Présidentielle 2027 · ${rappel.jours === 0 ? "aujourd'hui" : rappel.jours === 1 ? "dans 1 jour" : `dans ${rappel.jours} jours`}` : "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
                 { t: "Le Parlement", i: "business-outline", o: () => router.push("/scrutins") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },
                 { t: "Élus", i: "people-outline", o: () => router.push("/elus") },
@@ -325,19 +267,21 @@ export default function ChezVous() {
                 { t: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
                 { t: LIBELLES.sources, i: "link-outline", o: () => router.push("/sources") },
               ] as { t: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (
+                /* 01/12/2026 : des liens compacts (44 px) au lieu de tuiles de 92 px : la même liste, trois fois moins haute. */
                 <Pression key={x.t} onPress={x.o} etiquette={x.t}
-                  style={{ width: "47%", minWidth: 140, flexGrow: 1, minHeight: 92, gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, justifyContent: "space-between" }}>
-                  <Ionicons name={x.i} size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-                  <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{x.t}</Text>
+                  style={{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.carte }}>
+                  <Ionicons name={x.i} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                  <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>{x.t}</Text>
                 </Pression>
               ))}
             </View>
             {choix ? <SiteMairie insee={choix.insee} /> : null}
           </View>
 
-          {choix ? <CarteMemoire choix={choix} /> : null}
-          <Text style={TYPO.note}>Repère ne classe ni ne note personne, et ne compare jamais deux communes.</Text>
-          <SignalerErreur contexte={`la fiche de ${nom}`} donnee={`Fiche commune : ${nom}`} />
+          {/* 01/12/2026 (méga-bench UX, UX-03 ; porteur) : « et ne compare jamais deux communes » retiré. Finances montre la
+              médiane d'Île-de-France, comparaison factuelle annoncée comme calcul (ADR 0002) : la phrase était fausse. */}
+          <Text style={TYPO.note}>Repère ne classe ni ne note personne.</Text>
+          <SignalerErreur contexte={`la fiche ${de(nom)}`} donnee={`Fiche commune : ${nom}`} />
         </Page>
       );
     }} />

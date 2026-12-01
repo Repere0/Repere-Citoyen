@@ -37,6 +37,7 @@ import { libelleGroupe } from "../ui/badge-groupe";
 import { deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { enfonce } from "../ui/mouvement";
+import { de } from "@repere/core";
 
 type FaitVote = { cle: string; type: string; sc: { t: string; d: string; n: string; s: string; dec?: Record<string, string>; dl?: string; dr?: string; dm?: string; dq?: number; et?: { d: string; f?: string; l: string }[] }; position?: string; qui: string; circo: number; ref?: string };
 
@@ -150,7 +151,7 @@ export default function Vote() {
           </Carte>
           {parametresFiche ? (
             <Pressable onPress={() => router.push({ pathname: "/elu", params: parametresFiche })}
-              accessibilityRole="button" accessibilityLabel={`Voir la fiche de ${parametresFiche.nom}`}
+              accessibilityRole="button" accessibilityLabel={`Voir la fiche ${de(parametresFiche.nom)}`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
               <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Voir la fiche de {parametresFiche.nom} ›</Text>
             </Pressable>

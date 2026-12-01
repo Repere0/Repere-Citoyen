@@ -42,6 +42,9 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { de, que } from "@repere/core";
+import { EtapesBudget } from "./etape-budget";
+import { nomPropre } from "@repere/core";
 
 type Rapport = { l: string; v: string; d: string };
 /* Le sigle seul ne dit rien au lecteur : nom complet d'abord, sigle entre parenthèses (nom publié par la source). */
@@ -114,7 +117,9 @@ function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe }: {
             const cout = f && f.cout ? montantCourt(f.cout) : null;
             return (
               <Carte echelon="ville" titre={`${p.annee} · aide ${nomDe(p.dispositif)}`}>
-                <Text style={TYPO.reponse}>{p.intitule}</Text>
+                {/* 01/12/2026 (méga-bench UX, UX-07) : l'intitulé est celui de la source, recopié sans accents (« Securisation ») :
+                        il est donc CITÉ, entre guillemets, jamais repris comme un titre de Repère. */}
+                      <Text style={TYPO.reponse}>{`«\u00a0${p.intitule}\u00a0»`}</Text>
                 {f && f.partPct !== null && cout ? (
                   <Text style={TYPO.note}>{`${euros(f.subvention)} de l'État sur ${euros(f.cout as number)}.`}</Text>
                 ) : null}
@@ -179,7 +184,7 @@ const variation = (m1: number, m2: number) => {
 export default function Argent() {
   const selection = useSelection();
   const nomMeta = selection.choix?.nom || null;
-  useMeta(nomMeta && `Où va l'argent de ${nomMeta} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
+  useMeta(nomMeta && `Où va l'argent ${de(nomMeta)} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
   const { reessayer } = useCommuneChoisie();
   const [vue, setVue] = useState<Vue>("cent");
   const [tousProjets, setTousProjets] = useState(false);
@@ -216,19 +221,19 @@ export default function Argent() {
          le dit. Un chiffre absent reste `null` : la carte n'affiche alors pas de nombre (invariant 5). */
       const eur = (v: number | null | undefined) => (typeof v === "number" ? `${v.toLocaleString("fr-FR")} €` : null);
       const hero = vue === "recettes"
-        ? { titre: `Ce que ${nom} a encaissé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.recettes), legende: "par habitant et par an", phrase: rec ? `${rec.texte} au total sur l'année.` : "" }
+        ? { titre: `Ce ${que(nom)} a encaissé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.recettes), legende: "par habitant et par an", phrase: rec ? `${rec.texte} au total sur l'année.` : "" }
         : vue === "evolution"
-          ? { titre: `L'évolution des dépenses de ${nom}`,
+          ? { titre: `L'évolution des dépenses ${de(nom)}`,
               chiffre: tendancePct !== null ? `${tendancePct > 0 ? "+" : ""}${tendancePct.toLocaleString("fr-FR")} %` : null,
               legende: precedent && ex ? `de dépenses par habitant, de ${precedent.an} à ${ex.an} (calcul Repère)` : "calcul Repère",
               phrase: precedent ? "" : "Une seule année de comptes publiée : il n'y a rien à comparer." }
-          : { titre: `Ce que ${nom} a dépensé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année.` : "" };
+          : { titre: `Ce ${que(nom)} a dépensé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={`${LIBELLES.argent} de ${nom}`} chemin="argent" source={ligneSource(d.srcComptes)} /></DroiteEnTete> }} />
-          <Question etiquette="L'argent de la commune" question={`Où va l'argent de ${nom} ?`} />
+          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} /></DroiteEnTete> }} />
+          <Question etiquette="L'argent de la commune" question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           <DateDonnee quoi="Comptes OFGL" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
 
@@ -237,6 +242,8 @@ export default function Argent() {
           {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). Visible
               dans toutes les vues ; les blocs détaillés restent dessous, avec leurs mises en garde. */}
           {ex && rr.length >= 2 && ch ? <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} /> : null}
+          {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
+          {ex ? <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} /> : null}
 
           {!ex ? (
             <Vide icone="wallet-outline" {...(phraseEc ? comptesIncoherents(nom, phraseEc) : comptesAbsents(nom))} />
@@ -305,7 +312,7 @@ export default function Argent() {
               {vue === "recettes" && ch.partImpots !== null ? (
                 <Carte echelon="ville" titre={`D'où vient l'argent, comptes ${ex.an}`}>
                   <Resume phrase={partReperee(ch.partImpots)
-                      ? `${String(partReperee(ch.partImpots)).replace(/^./, (c: string) => c.toUpperCase())} de ce que ${nom} encaisse vient des impôts et taxes.`
+                      ? `${String(partReperee(ch.partImpots)).replace(/^./, (c: string) => c.toUpperCase())} de ce ${que(nom)} encaisse vient des impôts et taxes.`
                       : `Sur 100 € encaissés, ${ch.partImpots} € viennent des impôts et taxes.`}
                     enClair={partReperee(ch.partImpots) && rap(/impôts/)?.v ? `Sur 100 € encaissés, ${rap(/impôts/)?.v}.` : null}>
                     <BarrePart part={ch.partImpots} libelle="Impôts et taxes" valeur={rap(/impôts/)?.v || ""} />
@@ -453,7 +460,9 @@ export default function Argent() {
                   const cout = f && f.cout ? montantCourt(f.cout) : null;
                   return (
                     <Carte key={i} echelon="ville" titre={`${p.annee} · aide ${aideNommee(r.projets, p.dispositif)}`}>
-                      <Text style={TYPO.reponse}>{p.intitule}</Text>
+                      {/* 01/12/2026 (méga-bench UX, UX-07) : l'intitulé est celui de la source, recopié sans accents (« Securisation ») :
+                        il est donc CITÉ, entre guillemets, jamais repris comme un titre de Repère. */}
+                      <Text style={TYPO.reponse}>{`«\u00a0${p.intitule}\u00a0»`}</Text>
                       {f && f.partPct !== null && cout ? (
                         <Resume phrase={partReperee(f.partPct)
                           ? `L'État finance ${partReperee(f.partPct)} de ce projet de ${cout.texte}.`
@@ -491,7 +500,7 @@ export default function Argent() {
             nomDe={code => aideNommee(r.projets, code)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
-          <SignalerErreur contexte={`l'argent de ${nom}`} donnee={`Argent de la commune : ${nom}`} />
+          <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>
       );
     }} />
