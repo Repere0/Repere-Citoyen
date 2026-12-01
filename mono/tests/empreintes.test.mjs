@@ -43,3 +43,13 @@ test("ecarts : un octet change, un fichier hors manifeste, tout est signale ; un
   assert.equal(ecarts(m, { "a.json": "{ }" })[0].raison, "empreinte differente");
   assert.equal(ecarts(m, { "b.json": "{}" })[0].raison, "absent du manifeste");
 });
+
+/* 01/12/2026, trouve par l'epreuve de la PR #50 : le site construit par la chaine n'avait pas encore son manifeste
+   quand le banc le parcourait ; le client le demandait, 404, et runtime.test.mjs refusait l'erreur de console. Le
+   build du site ecrit donc son propre manifeste (la collecte le recalcule ensuite sur le meme dossier). */
+test("le build du site ecrit dist/data/empreintes.json, apres la copie des donnees et avant l'empreinte du service worker", async () => {
+  const { readFileSync } = await import("node:fs");
+  const build = JSON.parse(readFileSync(new URL("../apps/web/package.json", import.meta.url), "utf8")).scripts.build;
+  const i = build.indexOf("copier-donnees.mjs"), j = build.indexOf("empreintes.mjs dist/data dist/data/empreintes.json"), k = build.indexOf("empreinte-sw.mjs");
+  assert.ok(i >= 0 && j > i && k > j, build);
+});

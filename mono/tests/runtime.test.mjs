@@ -12,6 +12,7 @@ import path from "node:path";
 import http from "node:http";
 import { adresseFautive, MOTS_A_ACCENTS } from "../packages/data-utils/src/invariants.js";
 import { dernierExercice } from "../packages/core/src/comptes.js";
+import { manifeste } from "../scripts/empreintes.mjs";
 
 /* COPIE VOLONTAIRE DE dateFr (packages/ui/src/composants.jsx) — ce fichier de
    controle tourne en Node pur, sans transformation JSX, et composants.jsx en
@@ -133,6 +134,15 @@ let servies = [];
 const serveur = http.createServer((req, rep) => {
   const p0 = decodeURIComponent(req.url.split("?")[0]);
   servies.push(req.url);
+  /* 01/12/2026 (mega-patch securite) : ce banc PUBLIE lui-meme de nouvelles donnees en cours de route (fixtures,
+     « nouvelle publication »). Comme la collecte en production, il publie donc le manifeste d'empreintes qui va
+     avec : calcule a la demande sur l'etat reel de dist/data. Sans cela, le client refuserait — a juste titre —
+     chaque fichier reecrit (tests/empreintes-client.test.mjs prouve ce refus). */
+  if (p0 === "/data/empreintes.json") {
+    const corps = Buffer.from(JSON.stringify(manifeste(path.join(DIST, "data"))));
+    rep.writeHead(200, { "content-type": "application/json", "content-length": corps.length });
+    return rep.end(corps);
+  }
   const f = path.join(DIST, p0 === "/" ? "index.html" : p0);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
     rep.writeHead(404, { "content-type": "application/json" });
