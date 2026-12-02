@@ -18,6 +18,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ac55cd2`](https://github.com/Repere0/Repere-Citoyen/commit/ac55cd25c05570d500271157033e232aed9f5768) 2026-12-02 — Collecte du 02/12/2026
+- [`879e5bc`](https://github.com/Repere0/Repere-Citoyen/commit/879e5bc4c6b58de11935731f2b859d587c6a4ed1) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`f842e3c`](https://github.com/Repere0/Repere-Citoyen/commit/f842e3ccf174a7faf3a62a91f4b0fc969508611c) 2026-12-02 — Fusion #66 : pastilles « Ce que ça décide pour vous » et étape 1 de l'accueil sur ordinateur
 - [`11b414f`](https://github.com/Repere0/Repere-Citoyen/commit/11b414f72485cf186cd0c73d2f7f7e72f0d52dd1) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`d460c4c`](https://github.com/Repere0/Repere-Citoyen/commit/d460c4cf96021433aed171d5db0d2707861548ec) 2026-12-02 — Fusion #65 : collecte nocturne des autres élus locaux (RNE), étape 1
@@ -31,6 +33,4 @@ genere: true
 - [`654629a`](https://github.com/Repere0/Repere-Citoyen/commit/654629ae80dfd8367e5323f3bbedc2be53a91a38) 2026-12-02 — Qui décide V2 : chaque anneau porte son nom
 - [`6dffda5`](https://github.com/Repere0/Repere-Citoyen/commit/6dffda51241700890e03d67ab3f36e1e0bda1980) 2026-12-02 — Élus : les maires relevés chaque nuit portent leur date, et le tableau de santé le sait
 - [`d85f09a`](https://github.com/Repere0/Repere-Citoyen/commit/d85f09ac3c9fb8aa74d51191f0c2ca99d9f7d3ba) 2026-12-02 — Santé des données : un tableau qui sépare date de la source, date du relevé et fait le plus récent
-- [`f045c80`](https://github.com/Repere0/Repere-Citoyen/commit/f045c800dd47c2c98c29a6f1e10b3503ff5da9dc) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`9a63653`](https://github.com/Repere0/Repere-Citoyen/commit/9a63653b46ef3538062639aaf4b96e6da0d7f8f5) 2026-12-02 — Fusion de la PR #62 : Qui décide en cercles, Calendrier en frise
 
