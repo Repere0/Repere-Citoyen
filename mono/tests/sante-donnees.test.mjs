@@ -62,3 +62,22 @@ test("santé — les maires relevés chaque jour (rne.py) ont leur propre ligne 
   assert.equal(m.collectee, true);
   assert.equal(l.find(x => x.cle === "elus (autres que les maires)").source, "2026-08-11");
 });
+
+test("santé — les autres élus relevés (rne_elus.py) ont leur ligne ; un département gardé à la version figée est une anomalie dite", () => {
+  const locaux = { releve_le: "2026-12-02", intercos_maj: "2026-11-20", departements_maj: "2026-11-20", regions_maj: "2026-11-20",
+    departements_gardes: { "77": { nom: "Seine-et-Marne", raison: "1 canton(s) du relevé non retrouvé(s) (X)" } }, departements_gardes_ailleurs: 3, regions_gardees: {} };
+  const index = { sources: { elus: { producteur: "Ministère de l'Intérieur", maj: "2026-08-11", maires_maj: "2026-11-20", maires_releves_le: "2026-12-02", locaux } } };
+  const l = etatDesSources({ index, journal: JOURNAL, evenements: null, aujourdhui: "2026-12-02" });
+  const a = l.find(x => x.cle === "elus (intercommunalités, départements, régions)");
+  assert.ok(a, "ligne des autres élus absente");
+  assert.equal(a.source, "2026-11-20");
+  assert.equal(a.releve, "2026-12-02");
+  assert.equal(a.collectee, true);
+  assert.match(a.etat, /anomalie : version du 2026-08-11 gardée pour Seine-et-Marne \(77\) : 1 canton\(s\) du relevé non retrouvé\(s\) \(X\) ; 3 autre\(s\) département\(s\) hors bêta/);
+  const repli = l.find(x => x.cle === "elus (version figée, repli)");
+  assert.ok(repli, "la version figée reste listée, comme repli");
+  assert.equal(repli.source, "2026-08-11");
+  /* Sans anomalie : rien d'inventé. */
+  const ok = etatDesSources({ index: { sources: { elus: { ...index.sources.elus, locaux: { ...locaux, departements_gardes: {}, departements_gardes_ailleurs: 0 } } } }, journal: JOURNAL, evenements: null, aujourdhui: "2026-12-02" });
+  assert.equal(ok.find(x => x.cle === "elus (intercommunalités, départements, régions)").etat, "collectée chaque jour (outils/rne_elus.py)");
+});
