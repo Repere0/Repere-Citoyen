@@ -160,7 +160,10 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   const m = await page.evaluate(() => {
     const chiffre = [...document.querySelectorAll("[aria-label$='euros']")][0];
     const lh = chiffre ? parseFloat(getComputedStyle(chiffre).lineHeight) : 0;
-    const texte = [...document.querySelectorAll("div")].filter(d => /augmenté de|par habitant|comptes/.test(d.textContent || "") && d.closest("[aria-label='Ouvrir le Repère du jour']")).sort((a, b) => a.textContent.length - b.textContent.length)[0];
+    /* 01/12/2026 (lot UX-12) : le fait change chaque jour ; on lit le texte le plus long du bandeau, quel qu'il soit
+       (avant : un motif sur « augmenté de », « par habitant » ou « comptes », qui ne trouvait rien un jour de vote). */
+    const bandeau = [...document.querySelectorAll("[aria-label='Ouvrir le Repère du jour']")].find(e => e.offsetParent);
+    const texte = bandeau ? [...bandeau.querySelectorAll("div")].filter(d => !d.children.length && (d.textContent || "").length > 20).sort((a, b) => b.textContent.length - a.textContent.length)[0] : null;
     return { h: chiffre ? chiffre.getBoundingClientRect().height : -1, lh, coupe: texte ? texte.scrollHeight > texte.clientHeight + 2 : null };
   });
   verifier(m.h > 0 && m.h <= m.lh * 1.3, `26 px : le chiffre héros tient sur une ligne (${Math.round(m.h)} px pour une ligne de ${Math.round(m.lh)} px)`);
