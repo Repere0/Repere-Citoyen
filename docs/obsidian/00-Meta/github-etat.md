@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#59](https://github.com/Repere0/Repere-Citoyen/pull/59) feat(ux) : Repère du jour utile (lot UX-12, C13)
 - [#58](https://github.com/Repere0/Repere-Citoyen/pull/58) fix(ux) : la commune en gris (lot UX-11, C14)
 
 ### Issues ouvertes
@@ -18,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`e559996`](https://github.com/Repere0/Repere-Citoyen/commit/e559996410ef5180669e4aec884b4a1e9aa8da90) 2026-12-02 — Fusion de la PR #59 : mot du jour sans parti ni groupe (lot UX-12, C13)
+- [`a6fb576`](https://github.com/Repere0/Repere-Citoyen/commit/a6fb576f7332a46f5d31a00acae6f89e38f9377b) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
+- [`03a518c`](https://github.com/Repere0/Repere-Citoyen/commit/03a518ca43cbbd59eb027e1c3ff35f5ea3d8e6f2) 2026-12-02 — Merge branch 'main' into feat/ux-repere-du-jour
 - [`300594f`](https://github.com/Repere0/Repere-Citoyen/commit/300594fe33ff77691c2a30deacd3d1cd9392b7ba) 2026-12-02 — Fusion de la PR #56 : vos élus d'abord (lot UX-9, C12)
 - [`6077218`](https://github.com/Repere0/Repere-Citoyen/commit/607721841f9b5117c65e7a26f1b2344c77fdecfe) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`c80d8af`](https://github.com/Repere0/Repere-Citoyen/commit/c80d8af41b19c19d8a346b54b3fe1911fe7def19) 2026-12-02 — Collecte du 02/12/2026
@@ -30,7 +32,4 @@ genere: true
 - [`387e983`](https://github.com/Repere0/Repere-Citoyen/commit/387e983066fc4eef4f123455d6dcd347656fabd5) 2026-12-01 — Fusion de la PR #55 : Finances en 2 écrans (lot UX-8, C11)
 - [`292dccf`](https://github.com/Repere0/Repere-Citoyen/commit/292dccf640bf7932e6138061a9f3012de561f613) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`0ce209b`](https://github.com/Repere0/Repere-Citoyen/commit/0ce209b42252202bd6ca8f2a4cd970c6df79c8ab) 2026-12-01 — Merge branch 'main' into feat/ux-finances-deux-ecrans
-- [`1b978e4`](https://github.com/Repere0/Repere-Citoyen/commit/1b978e4c4a0c5e11fbaba1e2923c4e622ce55368) 2026-12-01 — Fusion de la PR #54 : voix et confidentialité (lot UX-7)
-- [`9901eb2`](https://github.com/Repere0/Repere-Citoyen/commit/9901eb2e61be1bf9bfb6ff0810343985df48b805) 2026-12-01 — fix(confidentialité): retirer la promesse « signalée dans l'application » (décision du porteur) ; « Cette page est susceptible d'évoluer. »
-- [`9f85f73`](https://github.com/Repere0/Repere-Citoyen/commit/9f85f73b2da0916ed8e129c98773dc3d5f3019ed) 2026-12-01 — fix(ux): Finances — l'OFGL reste nommé ; plus de marge pour la CI
 
