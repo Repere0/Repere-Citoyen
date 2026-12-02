@@ -99,7 +99,7 @@ export default function Reglages() {
         {/* 14/11/2026 (porteur) : le prénom est vidé, la bienvenue le redemande ; rien d'autre ne bouge. */}
         <Ligne icone="person-outline" role="button" testID="changer-prenom"
           texte={profil?.prenom ? `Changer de prénom (${profil.prenom})` : "Choisir un prénom"}
-          onPress={() => { modifier({ prenom: "" }); ouvrirBienvenue(); }} />
+          onPress={() => { modifier({ prenom: "", prenomRepondu: false }); ouvrirBienvenue(); }} />
         <Filet />
         <Ligne icone="location-outline" texte="Changer de commune" onPress={() => router.push("/")} />
         {/* 01/12/2026 (C1) : « Oublier » quitte l'accueil pour ici ; il n'existe que si une commune est retenue. */}

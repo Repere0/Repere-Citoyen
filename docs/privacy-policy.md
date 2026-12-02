@@ -1,6 +1,6 @@
 # Politique de confidentialité de Repère
 
-Version du 1er décembre 2026 (précédentes : 28/11/2026, 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
+Version du 2 décembre 2026 (précédentes : 01/12/2026, 28/11/2026, 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
 
 ## Ce que Repère ne fait pas
 
@@ -11,7 +11,7 @@ Version du 1er décembre 2026 (précédentes : 28/11/2026, 23/11/2026, 17/11/202
 
 ## Ce qui est gardé sur votre appareil
 
-- Deux réglages peuvent être gardés, et seulement sur votre appareil : la commune que vous avez choisie, sous la forme de deux codes publics (le code du département et le code INSEE de la commune), sous la clé `repere.departement`, seulement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix (« Pas maintenant » ne garde rien) ; et votre profil de lecture, sous la clé `repere.profil`. Ce profil contient : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.
+- Deux réglages peuvent être gardés, et seulement sur votre appareil : la commune que vous avez choisie, sous la forme de deux codes publics (le code du département et le code INSEE de la commune), sous la clé `repere.departement`, seulement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix (« Pas maintenant » ne garde rien) ; et votre profil de lecture, sous la clé `repere.profil`. Ce profil contient : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, le prénom si vous en avez donné un, et le seul fait d'avoir répondu à la question du prénom (oui ou non), pour ne pas la reposer. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.
 - Dans Réglages, « Oublier [votre commune] sur cet appareil » efface la commune. Le profil de lecture s'efface en supprimant l'application, ou, sur le web, en effaçant les données du site.
 - Les fichiers publics de Repère (élus, votes, comptes, calendrier) sont gardés dans le dossier de cache de l'application, pour fonctionner hors ligne. Ce sont des données publiques, pas des données qui vous concernent. Le système peut vider ce dossier à tout moment ; l'application les télécharge alors à nouveau.
 - Supprimer l'application efface tout ce qu'elle a gardé sur votre appareil. Sur la version web, effacer les données du site dans les réglages du navigateur a le même effet.

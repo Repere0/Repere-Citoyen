@@ -13,6 +13,7 @@
  * 77-1, scrutin 8706, verifie le 30/10/2026), annonce lui aussi comme un exemple.
  * Le partage n'est plus sur l'accueil : il est sur les ecrans de contexte (src/ui/partage). */
 import { noterArrondissement } from "../lib/arrondissement";
+import { CartePrenom } from "../cartes/CarteMemoire";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { espacesFines } from "../ui/donnees";
 import { useEffect, useMemo, useState } from "react";
@@ -95,6 +96,13 @@ const nombre = (x: unknown) => { const n = Number(x); return Number.isFinite(n) 
 const POSITION_MOT: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 /* NIVEAU 1 DU BUDGET (V28, bloc 3) : la phrase-conclusion est un calcul sur les montants lus,
    jamais un texte écrit à la main. Sans part des salaires, on garde le titre neutre. */
+/* Onboarding V1.1 (02/12/2026) : les trois preuves de l'écran d'arrivée, du plus proche au plus lointain. */
+const PREUVES: { i: keyof typeof Ionicons.glyphMap; t: string }[] = [
+  { i: "people-outline", t: "Qui décide, de la mairie à l'Assemblée" },
+  { i: "wallet-outline", t: "Où va l'argent de votre commune" },
+  { i: "checkbox-outline", t: "Ce que vote votre député" },
+];
+
 const accroche = (a: Argent) => a.repartition
   ? `Sur 100 € dépensés à ${a.nom}, ${a.repartition.sal} € vont aux salaires des agents.`
   : `L'argent ${de(a.nom)}`;
@@ -596,7 +604,7 @@ export default function Accueil() {
             {/* 14/11/2026 (porteur, refonte de l'accueil, après le test iPhone). De haut en bas : « Bonjour », le sous-titre,
                 LA RECHERCHE (l'action n°1, toujours ouverte), le quiz, les quatre accès, les thèmes. Pendant une recherche,
                 tout ce qui n'est pas la recherche s'efface : les résultats viennent juste sous le champ.
-                « Bonjour » : le prénom vient de repere.profil, jamais du réseau ; sans prénom, « Citoyen ». */}
+                « Bonjour » : le prénom vient de repere.profil, jamais du réseau ; sans prénom, la promesse (V1.1). */}
             {/* 17/11/2026 : en mode démo, une ligne discrète au-dessus de tout, avec « Laisser un avis ». */}
             <BandeauDemo />
             {/* 28/11/2026 (porteur, hotfix H2, accroche A) : à la première ouverture, plus de trois écrans avant la valeur.
@@ -610,8 +618,22 @@ export default function Accueil() {
                 </>
               ) : (
                 <>
-                  <Text style={s.accrocheA} testID="accroche" {...niveauTitre(1)}>De votre mairie à l'Assemblée.</Text>
-                  <Text style={s.sousTitre}>Qui décide, qui vote quoi, où va l'argent public. Chaque fait avec sa source.</Text>
+                  {/* 02/12/2026 (porteur, onboarding V1.1) : une vraie promesse avant de demander la ville (retour d'un
+                      testeur : « trop brutal »), SANS écran de plus : la promesse, trois preuves et la recherche tiennent
+                      ensemble dans le premier écran (gardé par onboarding-web.mjs). Les preuves disent ce que Repère montre
+                      aujourd'hui, rien de plus : pas de « conséquences concrètes » qu'il n'affiche pas. */}
+                  <Text style={s.accrocheA} testID="accroche" {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
+                  <Text style={s.sousTitre}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date.</Text>
+                  {premiere ? (
+                    <View style={{ gap: PAS * 2, marginTop: PAS * 2 }} accessibilityRole="list">
+                      {PREUVES.map(p => (
+                        <View key={p.t} testID="preuve" accessibilityRole="listitem" style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
+                          <Ionicons name={p.i} size={20} color={D.sourd} accessible={false} importantForAccessibility="no" />
+                          <Text style={[s.sousTitre, { flex: 1, color: D.encre }]}>{p.t}</Text>
+                        </View>
+                      ))}
+                    </View>
+                  ) : null}
                 </>
               )}
             </View>
@@ -653,12 +675,14 @@ export default function Accueil() {
                     <Bouton texte={`Oublier ${nomRetenue}`} discret onPress={oublier} />
                   </Carte>
                 ) : null}
+                {/* 02/12/2026 (onboarding V1.1, ADR 0017) : le prénom, proposé quand le lecteur revient, jamais avant. */}
+                <CartePrenom />
 
                 {/* 28/11/2026 (hotfix H2) : sans commune, la ligne de confidentialité sous la recherche, et PAS de carte
                     d'alertes : elle proposait de « choisir mes sujets » avant même d'avoir une commune (audit du jour). */}
                 {premiere ? (
                   <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", columnGap: PAS * 2 }}>
-                    <Text style={s.note}>Sans compte, sans traceur publicitaire.</Text>
+                    <Text style={s.note}>Pendant la bêta : les communes d'Île-de-France. Sans compte, sans traceur publicitaire.</Text>
                     <Pressable onPress={() => router.push("/confidentialite")} accessibilityRole="link" accessibilityLabel="Lire la page Confidentialité"
                       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
                       {/* 01/12/2026 (UX-23) : un lien qui se voit comme un lien, par sa forme (un cadenas), jamais par un

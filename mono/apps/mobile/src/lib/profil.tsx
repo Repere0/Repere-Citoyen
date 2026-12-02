@@ -24,6 +24,8 @@ export type Profil = {
   themes: string[];
   /* 13/11/2026 (ADR 0009) : prénom facultatif, pour le « Bonjour » de l'accueil. Vide = pas de prénom. */
   prenom: string;
+  /* 02/12/2026 (ADR 0017) : la question du prénom a eu sa réponse, avec ou sans prénom. */
+  prenomRepondu: boolean;
   /* 13/11/2026 (ADR 0010) : les points du quiz civique. Jamais transmis, jamais comparés. */
   points: number;
   /* 25/11/2026 (ADR 0013) : sujets d'alerte ; null = jamais demandé, [] = refusé. */
@@ -64,7 +66,9 @@ export function useEtatProfil(): Etat {
   /* 14/11/2026 (porteur, ADR 0011) : « absent » = AUCUN PRÉNOM GARDÉ, et plus « aucun profil gardé ». Un téléphone qui
      gardait un profil d'avant le 13/11 (réglages, points) n'était jamais « absent » : il ne voyait donc jamais la
      question du prénom. Tant que c'est vrai, la coquille dresse la barrière de bienvenue devant tout le reste. */
-  return { profil, absent: !(profil && profil.prenom), enregistrer, passer, modifier };
+  /* 02/12/2026 (porteur, ADR 0017) : « absent » = la question du prénom n'a pas eu de réponse. Un prénom gardé, ou
+     « Pas de prénom » / « Non merci » (prenomRepondu), y répondent : plus de « Citoyen » gardé à la place d'un prénom. */
+  return { profil, absent: !(profil && (profil.prenom || profil.prenomRepondu)), enregistrer, passer, modifier };
 }
 
 const Contexte = createContext<Etat>({

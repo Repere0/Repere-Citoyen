@@ -6,7 +6,7 @@ export async function passerBienvenue(page) {
   await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
   if (!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false))) return false;
   /* 28/11/2026 (hotfix H2) : la bienvenue ne se pose plus qu'à la demande, et n'a plus qu'un écran : le prénom. */
-  await page.getByRole("button", { name: /^Passer, sans/ }).click();
+  await page.getByRole("button", { name: /^Continuer sans prénom/ }).click();
   await page.getByTestId("barriere-bienvenue").waitFor({ state: "detached", timeout: 10000 });
   await page.waitForLoadState("networkidle").catch(() => {});
   return true;

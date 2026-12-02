@@ -145,7 +145,10 @@ test("la barriere du prenom est posee par la coquille, sans aucune redirection n
   const accueil = lire(join(ICI, "..", "src", "app", "index.tsx"));
   assert.doesNotMatch(accueil, /\/bienvenue/, "l'accueil ne redirige plus vers /bienvenue : la barriere vit dans _layout.tsx");
   const coque = lire(join(ICI, "..", "src", "app", "_layout.tsx"));
-  assert.match(coque, /const barriere = !\(etatProfil\.profil && etatProfil\.profil\.prenom\)/, "la barriere tient a un seul fait : pas de prenom gardé");
+  /* 02/12/2026 (ADR 0017) : la barriere tient a un seul fait, la question du prenom sans reponse, decide une fois (lib/profil.tsx). */
+  assert.match(coque, /const barriere = etatProfil\.absent;/, "la barriere tient a un seul fait : la question du prenom sans reponse");
+  const profil = lire(join(ICI, "..", "src", "lib", "profil.tsx"));
+  assert.match(profil, /absent: !\(profil && \(profil\.prenom \|\| profil\.prenomRepondu\)\)/, "absent = ni prenom ni reponse (ADR 0017)");
   assert.match(coque, /testID="barriere-bienvenue"/, "la barriere doit etre reperable");
   assert.match(coque, /<Bienvenue \/>/, "la barriere montre l'ecran de bienvenue");
   assert.doesNotMatch(coque, /router\.(replace|push)\(/, "la coque ne navigue pas : un ordre au lancement se perd sur iPhone");

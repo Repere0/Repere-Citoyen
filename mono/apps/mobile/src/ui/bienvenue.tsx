@@ -3,7 +3,9 @@
  * 28/11/2026 (porteur, accroche A) : la première ouverture ne passe plus par ici. L'accueil EST l'onboarding (l'accroche,
  * puis la recherche de commune) : l'audit du jour mesurait trois écrans avant toute valeur, et la commune toujours pas
  * choisie à la fin. Cet écran ne se pose plus que si le lecteur le demande (« Personnaliser » sur un lien partagé,
- * Réglages) : une seule question, le prénom, facultatif. « Passer » donne « Citoyen » (porteur, 14/11).
+ * Réglages, carte du prénom) : une seule question, le prénom, facultatif.
+ * 02/12/2026 (porteur, onboarding V1.1, ADR 0017) : « Passer » ne garde plus « Citoyen » (un masculin par défaut, qui
+ * faisait croire à un prénom donné). « Pas de prénom » ne garde AUCUN prénom, seulement que la question a sa réponse.
  *
  * Les réglages déjà gardés sur l'appareil (lecture, thèmes, points) ne sont PAS remis à zéro : seul le prénom change.
  * Le prénom reste sur l'appareil, jamais transmis (invariant 2). Ce qui n'est pas un prénom n'est pas gardé.
@@ -18,9 +20,6 @@ import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme
 import { enfonce, useApparition } from "./mouvement";
 import { niveauTitre } from "./titre";
 
-/* Le prénom donné à qui passe la question (porteur, 14/11/2026). */
-export const PRENOM_PAR_DEFAUT = "Citoyen";
-
 export function Bienvenue() {
   const { enregistrer, profil } = useProfil();
   const marges = useSafeAreaInsets();
@@ -32,7 +31,7 @@ export function Bienvenue() {
 
   const terminer = (p: string) => {
     /* Rien d'autre que le prénom ne change. Dès qu'il est gardé, la coquille retire cet écran : pas de navigation. */
-    enregistrer({ ...(profil ?? { ...PROFIL_DEFAUT, mode: MODE_INITIAL }), prenom: p || PRENOM_PAR_DEFAUT } as Parameters<typeof enregistrer>[0]);
+    enregistrer({ ...(profil ?? { ...PROFIL_DEFAUT, mode: MODE_INITIAL }), prenom: p, prenomRepondu: true } as Parameters<typeof enregistrer>[0]);
   };
 
   const bouton = (texte: string, action: () => void, id?: string) => (
@@ -65,12 +64,12 @@ export function Bienvenue() {
                 style={{ minHeight: CIBLE + 12, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: refuse ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte,
                   paddingHorizontal: PAS * 6, fontSize: 20, fontFamily: POLICE.titre, color: couleurs.encre, textAlign: "center" }} />
               <Text style={[TYPO.note, { textAlign: "center" }]} accessibilityLiveRegion="polite">
-                {refuse ? "Un prénom : des lettres, un espace ou un trait d'union. Il ne sera pas gardé tel quel." : `Il reste sur cet appareil et n'est jamais envoyé. Sans prénom, Repère vous appellera « ${PRENOM_PAR_DEFAUT} ».`}
+                {refuse ? "Un prénom : des lettres, un espace ou un trait d'union. Il ne sera pas gardé tel quel." : "Il reste sur cet appareil et n'est jamais envoyé. Vous pourrez le changer dans Réglages."}
               </Text>
             </View>
             <View style={{ gap: PAS * 2 }}>
               {bouton("Continuer", () => terminer(prenom), "continuer-1")}
-              {discret("Passer", "Passer, sans donner de prénom", () => terminer(PRENOM_PAR_DEFAUT))}
+              {discret("Pas de prénom", "Continuer sans prénom", () => terminer(""))}
             </View>
         </>
 

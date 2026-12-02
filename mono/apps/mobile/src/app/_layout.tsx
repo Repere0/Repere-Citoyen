@@ -88,7 +88,8 @@ export default function Coquille() {
      (« /finances#melun ») ouvre son contenu ; la page montre un bandeau, et « Personnaliser » pose la bienvenue
      par-dessus (lib/bienvenue.tsx). Mesuré avant : trois écrans avant de voir le contenu d'un lien. */
   const chemin = usePathname();
-  const barriere = !(etatProfil.profil && etatProfil.profil.prenom);
+  /* 02/12/2026 (ADR 0017) : la règle « la question du prénom attend sa réponse » vit dans lib/profil.tsx, une seule fois. */
+  const barriere = etatProfil.absent;
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
      guidé en 3 étapes, ui/bureau/) ; la bienvenue au prénom ne se pose que si on la demande (Réglages). */
