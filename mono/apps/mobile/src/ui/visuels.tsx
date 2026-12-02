@@ -403,6 +403,38 @@ function GrilleDecide({ decide }: { decide: string }) {
   );
 }
 
+/* « CE QUE ÇA DÉCIDE POUR VOUS » — les pastilles (02/12/2026, porteur, D-3 validée ; table :
+   claude/Repere_Table_Competences_Pictos_02_12_2026.md). Visibles même niveau replié : les TROIS PREMIERS éléments de la
+   phrase source (COMPETENCES et ses variantes franciliennes, @repere/core), dans son ordre, sans rien ajouter ni juger ;
+   le pictogramme est celui de la grille (ICONES_COMPETENCE), gris. Un qualificatif de la phrase (« souvent ») reste.
+   Métropole du Grand Paris : aucune pastille (l'EPT n'est pas nommé par les données ; la phrase le dit). */
+const PHRASE_MGP = /^des politiques menées à l'échelle de toute la métropole/;
+export function pastillesDecide(decide: string | undefined): string[] {
+  if (!decide || PHRASE_MGP.test(decide)) return [];
+  return elementsDecide(decide).slice(0, 3);
+}
+function Pastilles({ decide }: { decide: string }) {
+  const items = pastillesDecide(decide);
+  if (!items.length) return null;
+  return (
+    <View testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: PAS }}>
+      <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+        {items.map(x => {
+          const icone = (ICONES_COMPETENCE.find(([re]) => re.test(x)) || [null, "ellipse-outline"])[1] as keyof typeof Ionicons.glyphMap;
+          return (
+            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 3, minHeight: 32,
+              borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+              <Ionicons name={icone} size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.note, { color: couleurs.encre }]}>{x.charAt(0).toUpperCase() + x.slice(1)}</Text>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 /* ── La chaine des echelons, de chez vous a l'Assemblee ────────────────── */
 /* L'icône de chaque niveau : ce qu'il gère au quotidien (école, déchets, routes, transports, lois). */
 const ICONE_NIVEAU: Record<Echelon, keyof typeof Ionicons.glyphMap> = {
@@ -492,6 +524,8 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
             {!compact && n.personne && surNom ? <CreditPhotoElu nom={n.personne.nom} dep={n.photo?.dep} cle={n.photo?.cle} /> : null}
             {!compact && n.personne && !surNom ? <Text style={TYPO.note}>{n.personne.role}</Text> : null}
             {!compact && deplie && n.decide ? <GrilleDecide decide={n.decide} /> : null}
+            {/* 02/12/2026 (D-3) : replié, le niveau montre ses trois pastilles ; déplié, la grille complète les remplace. */}
+            {!compact && !deplie && n.decide ? <Pastilles decide={n.decide} /> : null}
             {/* La note reste visible, repliée ou non : elle porte les précisions qui empêchent une
                 lecture fausse (en Île-de-France, les transports relèvent d'Île-de-France Mobilités). */}
             {!compact && n.note ? <Repliable texte={n.note} style={TYPO.note} /> : null}

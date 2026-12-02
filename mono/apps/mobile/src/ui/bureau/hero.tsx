@@ -2,7 +2,9 @@
  * Une phrase qui dit ce qu'est Repère, la recherche de commune (la même que sur le téléphone, passée en enfant),
  * la date des données (invariant 9) et « Faire le tour » : trois étapes côte à côte, ouvertes d'office à la première
  * visite. Les fermer écrit le profil sans prénom (passer) : elles ne se rouvrent plus d'elles-mêmes, mais le bouton
- * reste. Sur téléphone, ce composant ne fait que rendre ses enfants. */
+ * reste. Sur téléphone, ce composant ne fait que rendre ses enfants.
+ * 02/12/2026 (porteur, D-1) : l'étape 1 de la bienvenue s'ouvre aussi sur grand écran et écrit le profil ; le tour ne
+ * s'ouvre donc plus de lui-même (l'étape 1 dit déjà ce qu'est Repère) : « Faire le tour » le propose à la demande. */
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
