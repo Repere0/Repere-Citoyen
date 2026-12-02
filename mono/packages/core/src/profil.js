@@ -32,6 +32,9 @@ export const PROFIL_DEFAUT = {
   /* 13/11/2026 (porteur, ADR 0009) : le prénom que le lecteur a bien voulu donner, pour un « Bonjour ». Facultatif,
      vide par défaut, gardé sur l'appareil seulement, jamais transmis. */
   prenom: "",
+  /* 02/12/2026 (porteur, ADR 0017) : la question du prénom a eu sa réponse (« Non merci » sur la carte, ou « Pas de
+     prénom »). Un booléen et rien d'autre : ni date, ni compteur. Faux tant qu'on n'a pas répondu. */
+  prenomRepondu: false,
   /* 13/11/2026 (ADR 0010) : les points du quiz civique, sur l'appareil seulement. */
   points: 0,
   /* 25/11/2026 (ADR 0013) : les sujets d'alerte choisis ; null tant que la question n'a pas été posée. */
@@ -109,6 +112,7 @@ export function valideProfil(v) {
     /* D57 (V31) : thèmes d'intérêt, parmi THEMES, sans doublon. */
     themes: Array.isArray(src.themes) ? [...new Set(src.themes)].filter(t => THEMES.includes(t)) : [],
     prenom: nettoyerPrenom(src.prenom),
+    prenomRepondu: bool(src.prenomRepondu),
     points: nettoyerPoints(src.points),
     alertes: nettoyerAlertes(src.alertes),
   };

@@ -152,3 +152,12 @@ test("alertes : liste fixe, null gardé, nouveautés des 7 derniers jours seulem
   assert.deepEqual(nouveautes({ sujets: ["actus"], aujourdhui: "2026-11-25", scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }] }), [], "un sujet non choisi ne remonte pas");
   assert.deepEqual(nouveautes({ sujets: null, aujourdhui: "2026-11-25", scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }] }), []);
 });
+
+/* 02/12/2026 (porteur, ADR 0017) : « prenomRepondu » garde que la question du prénom a eu sa réponse (« Non merci » sur la
+   carte, ou « Pas de prénom »). Un booléen, faux par défaut ; aucune autre valeur n'est gardée. */
+test("profil : prenomRepondu est un booléen, faux par défaut (ADR 0017)", () => {
+  assert.equal(PROFIL_DEFAUT.prenomRepondu, false);
+  assert.equal(valideProfil({ prenomRepondu: true }).prenomRepondu, true);
+  assert.equal(valideProfil({ prenomRepondu: "oui" }).prenomRepondu, false);
+  assert.equal(valideProfil({ prenomRepondu: true, prenom: "" }).prenom, "");
+});

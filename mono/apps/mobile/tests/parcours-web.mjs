@@ -134,7 +134,7 @@ for (const largeur of [360, 390, 430]) {
      donne à la demande (onboarding-web.mjs le vérifie). */
   await page.getByTestId("accroche").waitFor({ timeout: 10000 });
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "premier lancement : pas de barrière, l'accueil d'abord");
-  verifier((await page.getByTestId("accroche").innerText()).trim() === "De votre mairie à l'Assemblée.", "accueil : l'accroche A");
+  verifier((await page.getByTestId("accroche").innerText()).trim() === "La vie publique, près de chez vous.", "accueil : l'accroche A");
   verifier(await page.evaluate(() => localStorage.getItem("repere.profil")) === null, "premier lancement : rien n'est gardé sur l'appareil");
 
   await chercher(page, COMMUNE.saisie);

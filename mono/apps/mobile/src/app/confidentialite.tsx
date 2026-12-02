@@ -22,7 +22,7 @@ export default function Confidentialite() {
     <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "Confidentialité" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Confidentialité</Text>
-      <Text style={TYPO.corps}>Version du 1er décembre 2026.</Text>
+      <Text style={TYPO.corps}>Version du 2 décembre 2026.</Text>
 
       <Carte titre="Ce que Repère ne fait pas">
         <Puce>Repère ne crée aucun compte. Aucune adresse e-mail, aucun numéro de téléphone, aucun nom de famille ne vous est demandé. Aucun prénom non plus : dans Réglages, « Choisir un prénom » permet d'en donner un si vous le souhaitez, et il ne quitte pas votre appareil.</Puce>
@@ -32,7 +32,7 @@ export default function Confidentialite() {
       </Carte>
 
       <Carte titre="Ce qui est gardé sur votre appareil">
-        <Puce>Deux réglages peuvent être gardés sur cet appareil, et seulement là : la commune que vous avez choisie (deux codes publics, sous la clé repere.departement, uniquement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix ; « Pas maintenant » ne garde rien) et votre profil de lecture (sous la clé repere.profil) : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.</Puce>
+        <Puce>Deux réglages peuvent être gardés sur cet appareil, et seulement là : la commune que vous avez choisie (deux codes publics, sous la clé repere.departement, uniquement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix ; « Pas maintenant » ne garde rien) et votre profil de lecture (sous la clé repere.profil) : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, le prénom si vous en avez donné un, et le seul fait d'avoir répondu à la question du prénom (oui ou non), pour ne pas la reposer. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.</Puce>
         <Puce>Dans Réglages, « Oublier [votre commune] sur cet appareil » efface la commune. Le profil de lecture s'efface en supprimant l'application, ou, sur le web, en effaçant les données du site.</Puce>
         <Puce>Les fichiers publics de Repère (élus, votes, comptes, calendrier) sont gardés dans le dossier de cache de l'application, pour fonctionner hors ligne. Ce sont des données publiques. Le système peut vider ce dossier à tout moment ; l'application les télécharge alors à nouveau.</Puce>
         <Puce>Supprimer l'application efface tout ce qu'elle a gardé sur votre appareil. Sur la version web, effacer les données du site dans les réglages du navigateur a le même effet.</Puce>

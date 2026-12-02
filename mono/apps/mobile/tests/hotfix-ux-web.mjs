@@ -41,10 +41,10 @@ async function ouvrir(chemin, { profil = null, commune = null } = {}) {
   const { contexte, page, erreurs } = await ouvrir("/");
   const barriere = await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false);
   verifier(!barriere, "H2 · première ouverture : aucune barrière de bienvenue par-dessus l'accueil");
-  const h1 = page.getByRole("heading", { name: "De votre mairie à l'Assemblée." });
+  const h1 = page.getByRole("heading", { name: "La vie publique, près de chez vous." });
   verifier(await h1.count() === 1, "H2 · l'accroche A est le titre de l'accueil");
   const texte = await page.locator("body").innerText();
-  verifier(texte.includes("Qui décide, qui vote quoi, où va l'argent public. Chaque fait avec sa source."), "H2 · le sous-titre de l'accroche A");
+  verifier(texte.includes("Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date."), "H2 · le sous-titre de l'accroche A");
   const champ = page.getByPlaceholder("Votre ville ou code postal");
   const boite = await champ.boundingBox();
   verifier(boite && boite.y + boite.height <= 844 * 0.6, `H2 · la recherche de commune est dans le haut de l'écran (finit à ${boite && Math.round(boite.y + boite.height)} px sur 844)`);
