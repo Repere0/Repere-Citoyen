@@ -11,7 +11,6 @@ genere: true
 
 - [#59](https://github.com/Repere0/Repere-Citoyen/pull/59) feat(ux) : Repère du jour utile (lot UX-12, C13)
 - [#58](https://github.com/Repere0/Repere-Citoyen/pull/58) fix(ux) : la commune en gris (lot UX-11, C14)
-- [#56](https://github.com/Repere0/Repere-Citoyen/pull/56) feat(ux) : l'annuaire s'ouvre sur vos élus (lot UX-9, C12)
 
 ### Issues ouvertes
 
@@ -19,8 +18,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`300594f`](https://github.com/Repere0/Repere-Citoyen/commit/300594fe33ff77691c2a30deacd3d1cd9392b7ba) 2026-12-02 — Fusion de la PR #56 : vos élus d'abord (lot UX-9, C12)
+- [`6077218`](https://github.com/Repere0/Repere-Citoyen/commit/607721841f9b5117c65e7a26f1b2344c77fdecfe) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`c80d8af`](https://github.com/Repere0/Repere-Citoyen/commit/c80d8af41b19c19d8a346b54b3fe1911fe7def19) 2026-12-02 — Collecte du 02/12/2026
+- [`bfa8a3f`](https://github.com/Repere0/Repere-Citoyen/commit/bfa8a3f4215e4a232ff9f519c5bc85dc436489ab) 2026-12-02 — test(vos-élus): attendre l'écran plutôt que « networkidle » (expiré en CI sur l'annuaire de 2 318 fiches)
 - [`0bf6378`](https://github.com/Repere0/Repere-Citoyen/commit/0bf6378c494619bba2b773628fa472d72d9a09b8) 2026-12-01 — Coffre Obsidian : synchro du 02/12/2026
+- [`7c9235f`](https://github.com/Repere0/Repere-Citoyen/commit/7c9235fb22c30e43833765aa99167011955f1852) 2026-12-01 — Merge remote-tracking branch 'origin/main' into feat/ux-vos-elus
 - [`0e0e9dd`](https://github.com/Repere0/Repere-Citoyen/commit/0e0e9dd2f62ec53f11ad620383b88898c618be00) 2026-12-01 — Fusion de la PR #57 : accessibilité web (lot UX-10)
 - [`fda47e7`](https://github.com/Repere0/Repere-Citoyen/commit/fda47e7da80abf0f22f7d8bdfda1ff830c422e1b) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`e50c843`](https://github.com/Repere0/Repere-Citoyen/commit/e50c843f97b79b490794ae5f338eab9fd531dc1e) 2026-12-01 — Merge remote-tracking branch 'origin/main' into fix/ux-a11y-web
@@ -30,8 +33,4 @@ genere: true
 - [`1b978e4`](https://github.com/Repere0/Repere-Citoyen/commit/1b978e4c4a0c5e11fbaba1e2923c4e622ce55368) 2026-12-01 — Fusion de la PR #54 : voix et confidentialité (lot UX-7)
 - [`9901eb2`](https://github.com/Repere0/Repere-Citoyen/commit/9901eb2e61be1bf9bfb6ff0810343985df48b805) 2026-12-01 — fix(confidentialité): retirer la promesse « signalée dans l'application » (décision du porteur) ; « Cette page est susceptible d'évoluer. »
 - [`9f85f73`](https://github.com/Repere0/Repere-Citoyen/commit/9f85f73b2da0916ed8e129c98773dc3d5f3019ed) 2026-12-01 — fix(ux): Finances — l'OFGL reste nommé ; plus de marge pour la CI
-- [`5e7dbfb`](https://github.com/Repere0/Repere-Citoyen/commit/5e7dbfb04c8a47d68dc20ba2f04da1e2dcd68a24) 2026-12-01 — ci(mobile): 70 min (l'installation de WebKit varie de 1 à 33 min selon le runner)
-- [`5e0e28c`](https://github.com/Repere0/Repere-Citoyen/commit/5e0e28c611d7de189f256dcd18dd48c9a8dde3ff) 2026-12-01 — fix(ux): Finances — marge pour la CI (Amponville mesurée à 1 739 px en CI) : phrases plus courtes, sans étiquette
-- [`a592080`](https://github.com/Repere0/Repere-Citoyen/commit/a5920803c9bede85b2c9e5be65dfdb3d80a37dc1) 2026-12-01 — fix(ux): « Confidentialité » reconnu à sa forme (cadenas, chevron), jamais souligné (décision du 09/11) ; retour d'appui du lien d'évitement
-- [`a5d9f07`](https://github.com/Repere0/Repere-Citoyen/commit/a5d9f07aaec495338d7f53c11946edf86de2bc70) 2026-12-01 — fix(ux): Finances — la pastille de source reste sur l'état vide des projets ; Amponville sous 2 écrans
 
