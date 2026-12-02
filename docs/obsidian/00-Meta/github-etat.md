@@ -19,6 +19,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c80d8af`](https://github.com/Repere0/Repere-Citoyen/commit/c80d8af41b19c19d8a346b54b3fe1911fe7def19) 2026-12-02 — Collecte du 02/12/2026
+- [`0bf6378`](https://github.com/Repere0/Repere-Citoyen/commit/0bf6378c494619bba2b773628fa472d72d9a09b8) 2026-12-01 — Coffre Obsidian : synchro du 02/12/2026
 - [`0e0e9dd`](https://github.com/Repere0/Repere-Citoyen/commit/0e0e9dd2f62ec53f11ad620383b88898c618be00) 2026-12-01 — Fusion de la PR #57 : accessibilité web (lot UX-10)
 - [`fda47e7`](https://github.com/Repere0/Repere-Citoyen/commit/fda47e7da80abf0f22f7d8bdfda1ff830c422e1b) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`e50c843`](https://github.com/Repere0/Repere-Citoyen/commit/e50c843f97b79b490794ae5f338eab9fd531dc1e) 2026-12-01 — Merge remote-tracking branch 'origin/main' into fix/ux-a11y-web
@@ -32,6 +34,4 @@ genere: true
 - [`5e0e28c`](https://github.com/Repere0/Repere-Citoyen/commit/5e0e28c611d7de189f256dcd18dd48c9a8dde3ff) 2026-12-01 — fix(ux): Finances — marge pour la CI (Amponville mesurée à 1 739 px en CI) : phrases plus courtes, sans étiquette
 - [`a592080`](https://github.com/Repere0/Repere-Citoyen/commit/a5920803c9bede85b2c9e5be65dfdb3d80a37dc1) 2026-12-01 — fix(ux): « Confidentialité » reconnu à sa forme (cadenas, chevron), jamais souligné (décision du 09/11) ; retour d'appui du lien d'évitement
 - [`a5d9f07`](https://github.com/Repere0/Repere-Citoyen/commit/a5d9f07aaec495338d7f53c11946edf86de2bc70) 2026-12-01 — fix(ux): Finances — la pastille de source reste sur l'état vide des projets ; Amponville sous 2 écrans
-- [`9f2b84d`](https://github.com/Repere0/Repere-Citoyen/commit/9f2b84d834415f02e9e514f2cfbe449c45568bdd) 2026-12-01 — fix(ux): accessibilité web — repères de page, lien d'évitement, lien visible, barre de vote libellée (lot UX-10)
-- [`add0480`](https://github.com/Repere0/Repere-Citoyen/commit/add0480cc4f1b994d9f7434fc5734071166e8588) 2026-12-01 — test(budget-clair): « Investissements » dans la jauge (UX-22)
 
