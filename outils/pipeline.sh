@@ -343,8 +343,8 @@ python3 outils/rne.py --produire \
 
 # LES AUTRES ELUS LOCAUX, RELEVES A LA SOURCE (02/12/2026, porteur : « la meme methode que pour les maires »).
 # Ecrit mono/scripts/elus-locaux.json (delegues a l'intercommunalite, conseil departemental, conseil regional) et
-# annonce l'en-tete reel de chaque table. ETAPE 1 : releve et description seulement ; extract-html.js ne l'adopte
-# pas encore (il le fera quand les en-tetes reels auront ete lus dans le journal). Le bloc fige reste en place.
+# annonce l'en-tete reel de chaque table. ETAPE 2 (02/12/2026) : extract-html.js l'adopte section par section ;
+# un departement dont les cantons ne se rapprochent pas tous par leur nom garde le bloc fige, et l'index le dit.
 python3 outils/rne_elus.py --produire \
   || avertir "autres elus locaux non releves - le bloc fige reste en place"
 

@@ -37,11 +37,33 @@ export const srcVote = (d: Ouvert, sc: { n: string }): InfoSource | null => {
 /* 02/12/2026 (audit de fraîcheur) : les MAIRES et le nombre d'adjoints sont relevés chaque jour à la source (outils/rne.py ;
    l'index porte maires_maj et maires_releves_le). Les autres élus viennent encore du bloc daté `maj`. La date du bloc
    seule disait les maires plus anciens qu'ils ne le sont : chaque date est écrite pour ce qu'elle couvre (invariant 4). */
+/* 02/12/2026 (RNE, étape 2) : les intercommunalités, conseils départementaux et régionaux sont relevés chaque nuit
+   (outils/rne_elus.py ; l'index porte `locaux`). Une section non relevée, ou un département dont le relevé n'a pas pu
+   être rapproché canton par canton, garde la version figée, et la phrase le dit pour lui seul. */
+const SECTIONS_LOCAUX: [string, string][] = [["intercos_maj", "Intercommunalités"], ["departements_maj", "conseils départementaux"], ["regions_maj", "conseils régionaux"]];
+const enListe = (l: string[]) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} et ${l[l.length - 1]}`;
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+function texteAutresElus(s: Ouvert): string {
+  const L = s.locaux;
+  if (!L) return ` Autres élus : version du ${dateFr(s.maj)}.`;
+  const releves = SECTIONS_LOCAUX.filter(([k]) => L[k]), figees = SECTIONS_LOCAUX.filter(([k]) => !L[k]);
+  let t = "";
+  /* Les sections relevées, groupées par date de publication : une date, une phrase. */
+  const parDate = new Map<string, string[]>();
+  for (const [k, nom] of releves) parDate.set(L[k], [...(parDate.get(L[k]) || []), nom]);
+  for (const [maj, noms] of parDate) t += ` ${majuscule(enListe(noms.map(n => n.toLowerCase())))} : table publiée le ${dateFr(maj)}${L.releve_le ? `, relevée par Repère le ${dateFr(L.releve_le)}` : ""}.`;
+  if (figees.length) t += ` ${majuscule(enListe(figees.map(([, n]) => n.toLowerCase())))} : version du ${dateFr(s.maj)}.`;
+  for (const [code, g] of Object.entries(L.departements_gardes || {}) as [string, { nom?: string | null }][]) {
+    t += ` Conseil départemental ${g && g.nom ? `de ${g.nom} (${code})` : `du département ${code}`} : version du ${dateFr(s.maj)}, son relevé n'a pas pu être rapproché canton par canton.`;
+  }
+  for (const code of Object.keys(L.regions_gardees || {})) t += ` Conseil régional de la région ${code} : version du ${dateFr(s.maj)}.`;
+  return t;
+}
 export const srcElus = (s: Ouvert): InfoSource | null => s ? {
   producteur: s.producteur, licence: s.licence, maj: s.maj, url: s.url,
   usage: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie." + (s.maires_maj
-    ? ` Maires et adjoints : table publiée le ${dateFr(s.maires_maj)}${s.maires_releves_le ? `, relevée par Repère le ${dateFr(s.maires_releves_le)}` : ""}. Autres élus : version du ${dateFr(s.maj)}.`
-    : ""),
+    ? ` Maires et adjoints : table publiée le ${dateFr(s.maires_maj)}${s.maires_releves_le ? `, relevée par Repère le ${dateFr(s.maires_releves_le)}` : ""}.`
+    : "") + (s.maires_maj || s.locaux ? texteAutresElus(s) : ""),
 } : null;
 export const srcAgenda = (s: Ouvert): InfoSource | null => s ? {
   producteur: s.producteur_affiche || s.producteur, licence: s.licence, url: s.url, releve: s.releve_le,

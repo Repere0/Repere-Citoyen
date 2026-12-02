@@ -220,10 +220,24 @@ test("tout conteneur de défilement vertical porte le marqueur iOS", () => {
 
 /* ─── 02/12/2026 (audit de fraîcheur) : les maires relevés chaque jour portent LEUR date ─────────────────────────
  * outils/rne.py relève les maires chaque nuit ; la source des élus ne doit pas les dater du bloc figé. */
-test("source des élus : la date des maires relevés (maires_maj) est écrite à côté de celle du bloc", () => {
-  const src = lire(join(ICI, "..", "src", "lib", "sources.ts"));
-  const corps = /export const srcElus[\s\S]*?\n\} : null;/.exec(src);
-  assert.ok(corps, "srcElus introuvable");
-  assert.match(corps[0], /maires_maj/, "srcElus doit lire maires_maj");
-  assert.match(corps[0], /Autres élus : version du/, "la date du bloc doit rester dite pour ce qu'elle couvre");
+test("source des élus : chaque date est écrite pour ce qu'elle couvre (maires, autres élus, replis)", async () => {
+  const { srcElus } = await import("../src/lib/sources.ts");
+  const base = { producteur: "Ministère de l'Intérieur", licence: "ODbL 1.0", maj: "2026-08-11", url: "https://x",
+    maires_maj: "2026-11-20", maires_releves_le: "2026-12-02" };
+  /* Sans relevé des autres élus : le bloc daté du 11/08 pour eux. */
+  assert.match(srcElus(base).usage, /Maires et adjoints : table publiée le 20 novembre 2026, relevée par Repère le 2 décembre 2026\. Autres élus : version du 11 août 2026\./);
+  /* Relevé complet : une seule date pour les trois, rien de la version figée. */
+  const locaux = { releve_le: "2026-12-02", intercos_maj: "2026-11-20", departements_maj: "2026-11-20", regions_maj: "2026-11-20",
+    departements_gardes: {}, departements_gardes_ailleurs: 0, regions_gardees: {} };
+  const u = srcElus({ ...base, locaux }).usage;
+  assert.match(u, /Intercommunalités, conseils départementaux et conseils régionaux : table publiée le 20 novembre 2026, relevée par Repère le 2 décembre 2026\./);
+  assert.doesNotMatch(u, /11 août/);
+  /* Un département gardé : la version figée est dite, pour lui seul, avec la raison en clair. */
+  const g = srcElus({ ...base, locaux: { ...locaux, departements_gardes: { "77": { nom: "Seine-et-Marne", raison: "1 canton(s) du relevé non retrouvé(s) (X)" }, "93": { nom: null, raison: "absent du relevé" } } } }).usage;
+  assert.match(g, /Conseil départemental de Seine-et-Marne \(77\) : version du 11 août 2026, son relevé n'a pas pu être rapproché canton par canton\./);
+  assert.match(g, /Conseil départemental du département 93 : version du 11 août 2026/, "un département sans nom garde son code, aucun nom inventé");
+  assert.match(g, /Intercommunalités, conseils départementaux et conseils régionaux : table publiée le 20 novembre 2026/, "les autres départements restent datés du relevé");
+  /* Une section non relevée garde sa date. */
+  const r = srcElus({ ...base, locaux: { ...locaux, regions_maj: null } }).usage;
+  assert.match(r, /Intercommunalités et conseils départementaux : table publiée le 20 novembre 2026, relevée par Repère le 2 décembre 2026\. Conseils régionaux : version du 11 août 2026\./);
 });

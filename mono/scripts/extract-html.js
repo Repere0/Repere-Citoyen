@@ -468,6 +468,91 @@ function dateDe(bloc, i) {
   return Array.isArray(bloc) ? bloc[i] : bloc;
 }
 
+/* LES AUTRES ELUS DU RELEVE — ETAPE 2 (02/12/2026, porteur : « nom + departement ; si un canton ne peut pas etre
+ * rapproche avec certitude, on garde la version du 11 aout pour ce departement, et on note l'anomalie »).
+ *
+ * outils/rne_elus.py ecrit chaque nuit scripts/elus-locaux.json (tables du RNE). Ici, chaque section remplace le
+ * bloc fige quand elle est sure, et seulement alors :
+ *   - INTERCOMMUNALITE, commune par commune : les delegues du releve ; une commune listee sous deux
+ *     intercommunalites (SIREN differents) garde le bloc, pour ne jamais melanger leurs delegues.
+ *   - DEPARTEMENT, departement par departement : le bloc ne connait PAS les codes officiels des cantons
+ *     (RNE.ccan et RNE.depcan sont des index dans RNE.cn, une liste de NOMS). Le rapprochement se fait donc par nom
+ *     de canton normalise. Il faut que TOUS les cantons du releve soient retrouves, sans doublon, et que chaque
+ *     canton du bloc ait au moins un elu : sinon le departement garde le bloc, et la raison est publiee
+ *     (index.sources.elus.locaux.departements_gardes) et lue par le tableau de sante des donnees.
+ *   - REGION : le releve remplace le bloc, sauf s'il porte moins de la moitie des elus du bloc (table tronquee).
+ * L'appartenance d'une commune a un canton (RNE.ccan) reste celle du bloc : les cantons n'ont pas ete redecoupes
+ * depuis 2015. */
+export function normCanton(t) {
+  return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[\u2019'`\u2010-\u2014-]/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+}
+export function dateIso(t) {
+  const x = String(t || "").trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(x);
+  if (m) return m[1] + "-" + m[2] + "-" + m[3];
+  m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);
+  return m ? m[3] + "-" + m[2] + "-" + m[1] : null;
+}
+const personneReleve = p => ({ nom: (p && p.nom) || "Nom non renseigné", fonction: (p && p.fonction) || "", debut: dateIso(p && p.debut) });
+const parRang = (a, b) => rangFonction(a.fonction) - rangFonction(b.fonction);
+const exemples = (l, n = 5) => l.slice(0, n).join(", ") + (l.length > n ? ", ..." : "");
+
+export function intercoReleve(e) {
+  if (!e || e.multiple || !Array.isArray(e.delegues) || !e.delegues.length) return null;
+  return { nom: e.epci || null, delegues: e.delegues.map(personneReleve).sort(parRang) };
+}
+
+/* cn : RNE.cn (noms) ; dcan : RNE.depcan[dep] (index de canton du bloc) ; releves : lignes du releve pour ce
+   departement. Renvoie { conseil } (cantons en index du bloc, comme avant) ou { garde: "raison" }. */
+export function conseilDepartementalReleve(cn, dcan, releves) {
+  const cantons = [...new Set((dcan || []).filter(i => i != null))];
+  if (!cantons.length) return { garde: "aucun canton dans la version du 11/08" };
+  if (!Array.isArray(releves) || !releves.length) return { garde: "absent du relevé" };
+  const parNom = new Map(), doublons = new Set();
+  for (const i of cantons) {
+    const k = normCanton(cn[i]);
+    if (!k) continue;
+    if (parNom.has(k) && parNom.get(k) !== i) doublons.add(k);
+    parNom.set(k, i);
+  }
+  const nonRetrouves = new Set(), vus = new Set(), conseil = [];
+  for (const p of releves) {
+    const k = normCanton(p.canton_nom);
+    const i = k && !doublons.has(k) ? parNom.get(k) : undefined;
+    if (i === undefined) { nonRetrouves.add(p.canton_nom || "(sans nom)"); continue; }
+    vus.add(i);
+    conseil.push({ ...personneReleve(p), canton: i });
+  }
+  const sansElu = cantons.filter(i => !vus.has(i)).map(i => cn[i] || "(sans nom)");
+  const raisons = [];
+  if (nonRetrouves.size) raisons.push(nonRetrouves.size + " canton(s) du relevé non retrouvé(s) (" + exemples([...nonRetrouves]) + ")");
+  if (sansElu.length) raisons.push(sansElu.length + " canton(s) sans élu dans le relevé (" + exemples(sansElu) + ")");
+  return raisons.length ? { garde: raisons.join(" ; ") } : { conseil: conseil.sort(parRang) };
+}
+
+export function conseilRegionalReleve(bloc, releves) {
+  if (!Array.isArray(releves) || !releves.length) return { garde: "absent du relevé" };
+  const avant = (bloc || []).length;
+  if (avant && releves.length < avant / 2) return { garde: "relevé maigre (" + releves.length + " élus, " + avant + " dans la version du 11/08)" };
+  return { elus: releves.map(personneReleve).sort(parRang) };
+}
+
+function releveElusLocaux() {
+  const f = path.join(ICI, "elus-locaux.json");
+  if (!fs.existsSync(f)) { console.warn("::warning::elus-locaux.json absent : intercommunalites, departements et regions restent ceux du bloc fige (voir outils/rne_elus.py)"); return null; }
+  let d;
+  try { d = JSON.parse(fs.readFileSync(f, "utf8")); }
+  catch (e) { console.warn("::warning::elus-locaux.json illisible (" + e.message + ") : bloc fige conserve"); return null; }
+  const s = d && d.source;
+  if (!s || !s.producteur || !s.licence || !s.url || !s.releve_le || !s.tables) {
+    console.warn("::warning::elus-locaux.json sans provenance complete : bloc fige conserve");
+    return null;
+  }
+  console.log("autres elus           : releve RNE du " + s.releve_le + " (" + Object.entries(s.tables).map(([k, t]) => k + " modifiee le " + t.modifie).join(", ") + ")");
+  return d;
+}
+
 /* HEALTH CHECKS DU BUILD — mission phase 3.2, §11.
  *
  * TROIS CLASSES, PAS UNE SEULE — le probleme historique de cette chaine est
@@ -563,6 +648,17 @@ async function extraire() {
   /* Lu AVANT la boucle qui remplit les paquets : c'est elle qui s'en sert. */
   const officiels = nomsOfficiels();
   const maires = releveMaires();
+  const locaux = releveElusLocaux();
+  const bilanLocaux = { intercos: 0, intercosGardees: 0, intercosMultiples: 0, departements: [], departementsGardes: {}, regions: [], regionsGardees: {} };
+  const intercoDe = (insee, duBloc) => {
+    if (!locaux || !locaux.epci) return duBloc;
+    const e = locaux.epci[insee];
+    const r = intercoReleve(e);
+    if (r) { bilanLocaux.intercos++; return r; }
+    if (e && e.multiple) bilanLocaux.intercosMultiples++;
+    if (duBloc) bilanLocaux.intercosGardees++;
+    return duBloc;
+  };
   const normNom = t => (t || "").normalize("NFKD").replace(/[^A-Za-z]/g, "").toUpperCase();
   let mairesChanges = 0, adjointsInconnus = 0, adjointsDifferents = 0;
   const exemplesAdjoints = [];
@@ -595,6 +691,7 @@ async function extraire() {
         .sort((a, b) => rangFonction(a.fonction) - rangFonction(b.fonction));
       agglo = { nom: (RNE.e || [])[ecc[0]] || null, delegues };
     }
+    agglo = intercoDe(insee, agglo);
 
     /* CANTON — necessaire pour filtrer le conseil departemental cote client
        (voir QuiDecide.jsx) sans jamais transmettre le conseil entier par
@@ -650,7 +747,7 @@ async function extraire() {
         adjoints: Number.isInteger(r.adjoints) ? r.adjoints : null,
         circo: circos[insee] !== undefined ? circos[insee] : null,
         comptes: communesOfgl[insee] ? communesOfgl[insee].ex : null,
-        agglo: null,
+        agglo: intercoDe(insee, null),
         canton: null,
       };
       ajoutees.push(insee);
@@ -1024,6 +1121,11 @@ async function extraire() {
     paquet.conseil_departemental = ligne
       .map((l, i) => ({ ...personneDe(RNE, l, dateDe(ddep, i)), canton: dcan[i] != null ? dcan[i] : null }))
       .sort((a, b) => rangFonction(a.fonction) - rangFonction(b.fonction));
+    if (locaux && locaux.departements) {
+      const r = conseilDepartementalReleve(RNE.cn || [], dcan, locaux.departements[depRne]);
+      if (r.conseil) { paquet.conseil_departemental = r.conseil; bilanLocaux.departements.push(d); }
+      else bilanLocaux.departementsGardes[d] = r.garde;
+    }
 
     /* NOMS DE CANTONS — seulement ceux que ce departement utilise (son
        conseil, plus les cantons de ses propres communes), jamais la table
@@ -1093,13 +1195,47 @@ async function extraire() {
   const codesRegionUtilises = new Set(
     (index.departements || []).map(d => d.region_code).filter(Boolean));
   let nbRegionsEcrites = 0, totalElusRegions = 0, totalOctetsRegions = 0;
+  const regionsAEcrire = [];
   for (const code of codesRegionUtilises) {
     const ligne = (RNE.reg || {})[code];
     if (!ligne || !ligne.length) continue;
     const dreg = (RNE.dreg || {})[code];
-    const elus = ligne
+    let elus = ligne
       .map((l, i) => personneDe(RNE, l, dateDe(dreg, i)))
       .sort((a, b) => rangFonction(a.fonction) - rangFonction(b.fonction));
+    if (locaux && locaux.regions) {
+      const r = conseilRegionalReleve(ligne, locaux.regions[code]);
+      if (r.elus) { elus = r.elus; bilanLocaux.regions.push(code); }
+      else bilanLocaux.regionsGardees[code] = r.garde;
+    }
+    regionsAEcrire.push([code, elus]);
+  }
+  /* LE BILAN DU RELEVE DES AUTRES ELUS, publie dans l'index (invariant 4 : chaque date pour ce qu'elle couvre).
+     Les raisons de repli ne sont publiees que pour les departements de la beta (premier ecran : 120 Ko) ; le
+     journal du build les donne toutes. */
+  if (locaux && index.sources.elus) {
+    const t = locaux.source.tables || {};
+    const gardesBeta = Object.fromEntries(Object.entries(bilanLocaux.departementsGardes).filter(([d]) => BETA.includes(d))
+      .map(([d, raison]) => [d, { nom: (noms && noms.territoires && noms.territoires[d] && noms.territoires[d].nom) || null, raison }]));
+    index.sources.elus.locaux = {
+      releve_le: locaux.source.releve_le,
+      intercos_maj: locaux.epci && t.epci ? t.epci.modifie : null,
+      departements_maj: locaux.departements && t.cd ? t.cd.modifie : null,
+      regions_maj: locaux.regions && t.cr ? t.cr.modifie : null,
+      departements_gardes: gardesBeta,
+      departements_gardes_ailleurs: Object.keys(bilanLocaux.departementsGardes).length - Object.keys(gardesBeta).length,
+      regions_gardees: bilanLocaux.regionsGardees,
+    };
+    ecrire(path.join(SORTIE, "index.json"), index);
+    const g = Object.entries(bilanLocaux.departementsGardes);
+    console.log("::notice title=elus-locaux::intercommunalites : " + bilanLocaux.intercos + " communes du releve, "
+      + bilanLocaux.intercosGardees + " gardees a la version figee (dont " + bilanLocaux.intercosMultiples + " sous plusieurs intercommunalites) ; "
+      + "departements : " + bilanLocaux.departements.length + " du releve, " + g.length + " gardes"
+      + (g.length ? " (" + g.slice(0, 12).map(([d, r]) => d + " : " + r).join(" | ") + (g.length > 12 ? " | ..." : "") + ")" : "")
+      + " ; regions : " + bilanLocaux.regions.length + " du releve, " + Object.keys(bilanLocaux.regionsGardees).length + " gardees"
+      + (Object.keys(bilanLocaux.regionsGardees).length ? " (" + Object.entries(bilanLocaux.regionsGardees).map(([c, r]) => c + " : " + r).join(" | ") + ")" : ""));
+  }
+  for (const [code, elus] of regionsAEcrire) {
     const octets = ecrire(path.join(SORTIE, "elus-regions", code + ".json"), {
       v: 1,
       source: index.sources.elus,

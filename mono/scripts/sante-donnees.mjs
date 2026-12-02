@@ -51,6 +51,19 @@ export function etatDesSources({ index, journal, evenements, aujourdhui }) {
         collectee: true, age: jours(s.maires_maj, aujourdhui), etat: "collectée chaque jour (outils/rne.py)" });
       ligne.cle = "elus (autres que les maires)";
     }
+    /* 02/12/2026 (RNE, étape 2) : intercommunalités, conseils départementaux et régionaux relevés chaque nuit par
+       outils/rne_elus.py. La version figée ne sert plus que de repli ; un repli est une ANOMALIE, dite avec sa raison. */
+    const L = cle === "elus" ? s.locaux : null;
+    if (L && (L.intercos_maj || L.departements_maj || L.regions_maj)) {
+      const maj = [L.intercos_maj, L.departements_maj, L.regions_maj].filter(Boolean).sort()[0];
+      const gardes = Object.entries(L.departements_gardes || {}).map(([d, g]) => `${g && g.nom ? `${g.nom} (${d})` : d} : ${(g && g.raison) || "raison non publiée"}`);
+      if (L.departements_gardes_ailleurs) gardes.push(`${L.departements_gardes_ailleurs} autre(s) département(s) hors bêta`);
+      for (const [r, raison] of Object.entries(L.regions_gardees || {})) gardes.push(`région ${r} : ${raison}`);
+      lignes.push({ cle: "elus (intercommunalités, départements, régions)", producteur: ligne.producteur, source: maj, releve: L.releve_le || null,
+        collectee: true, age: jours(maj, aujourdhui),
+        etat: "collectée chaque jour (outils/rne_elus.py)" + (gardes.length ? ` ; anomalie : version du ${s.maj} gardée pour ${gardes.join(" ; ")}` : "") });
+      ligne.cle = "elus (version figée, repli)";
+    }
   }
   return lignes;
 }
