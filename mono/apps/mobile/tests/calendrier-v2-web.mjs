@@ -40,6 +40,7 @@ await demain.click();
 await page.waitForTimeout(800);
 const apres = await page.locator("body").innerText();
 verifier(/1 rendez-vous publié ce jour-là/.test(apres), "le toucher sur demain affiche ce jour-là (1 rendez-vous)");
+verifier(await demain.getAttribute("aria-selected") === "true" && await jours.nth(0).getAttribute("aria-selected") === "false", "le jour choisi est marqué dans la bande, aujourd'hui ne l'est plus");
 verifier(/ESSAI Projet de loi de finances/.test(apres) && !/ESSAI Proposition de loi sur le logement/.test(apres), "seul le rendez-vous de ce jour est affiché");
 if (CAP) await page.screenshot({ path: `${CAP}/calendrier-v2.png` });
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " (" + erreurs[0] + ")" : ""));

@@ -150,6 +150,7 @@ jobs:
           node apps/mobile/tests/voix-web.mjs http://localhost:8811
           node apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811
           node apps/mobile/tests/refonte-pouvoirs-web.mjs http://localhost:8811
+          node apps/mobile/tests/calendrier-v2-web.mjs http://localhost:8811
           node apps/mobile/tests/hemicycle-web.mjs http://localhost:8811
           node apps/mobile/tests/fondu-web.mjs http://localhost:8811
           node apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811

@@ -67,7 +67,8 @@ function horsParis() {
 }
 
 /* 01/12/2026 (porteur, décision C8) : la carte vit dans l'onglet « Le calendrier » ; là, `ici` retire son lien vers lui-même. */
-export function SemaineParlement({ sp, lu, nom, style, ici = false }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean }) {
+/* `choisirJour` (02/12/2026, Calendrier V2) : donné, chaque jour de la bande devient un bouton qui affiche ce jour-là. */
+export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour, jourChoisi }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean; choisirJour?: (iso: string) => void; jourChoisi?: string | null }) {
   const aller = () => router.push("/a-venir");
   if (!lu || !sp || !sp.institutions.length) {
     return (
@@ -114,8 +115,10 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false }: { sp: Sema
           le lecteur d'ecran ; a l'oeil, des points (jamais plus de 4). */}
       <View style={s.bande}>
         {sp.jours.map((j, i) => (
-          <View key={j.date} testID="semaine-jour" accessible accessibilityLabel={libelleJour(j)}
-            style={[s.jour, i === 0 && s.jourAujourdhui]}>
+          <Pressable key={j.date} testID="semaine-jour" accessible disabled={!choisirJour} onPress={choisirJour ? () => choisirJour(j.date) : undefined}
+            accessibilityRole={choisirJour ? "button" : undefined} aria-selected={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
+            accessibilityLabel={choisirJour ? `${libelleJour(j)} Afficher ce jour.` : libelleJour(j)}
+            style={({ pressed }) => [s.jour, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
             <Text style={[s.jourNom, i === 0 && s.encre]}>{i === 0 ? "Auj." : jourCourt(j.date)}</Text>
             <Text style={s.jourNum}>{Number(j.date.slice(8, 10))}</Text>
             <View style={s.points}>
@@ -123,7 +126,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false }: { sp: Sema
                 ? Array.from({ length: Math.min(j.seances, 4) }, (_, k) => <View key={k} style={s.point} />)
                 : <Text style={s.jourNom}>{j.annonce ? "–" : "?"}</Text>}
             </View>
-          </View>
+          </Pressable>
         ))}
       </View>
 
