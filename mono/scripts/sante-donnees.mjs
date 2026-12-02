@@ -44,6 +44,13 @@ export function etatDesSources({ index, journal, evenements, aujourdhui }) {
       : ligne.age !== null && ligne.age > SEUIL_ANCIENNE ? `ancienne (plus de ${SEUIL_ANCIENNE} jours)`
       : source || releve ? "non collectée chaque jour" : "date non publiée";
     lignes.push(ligne);
+    /* Les MAIRES (et le nombre d'adjoints) sont relevés chaque jour par outils/rne.py, hors du journal de collecte :
+       l'index porte alors leur date propre (maires_maj, maires_releves_le). Le reste des élus garde la date du bloc. */
+    if (cle === "elus" && s.maires_maj) {
+      lignes.push({ cle: "elus (maires et adjoints)", producteur: ligne.producteur, source: s.maires_maj, releve: s.maires_releves_le || null,
+        collectee: true, age: jours(s.maires_maj, aujourdhui), etat: "collectée chaque jour (outils/rne.py)" });
+      ligne.cle = "elus (autres que les maires)";
+    }
   }
   return lignes;
 }

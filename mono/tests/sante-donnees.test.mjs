@@ -51,3 +51,14 @@ test("santé — le tableau écrit « non publiée », jamais une date à la pla
 test("santé — une publication annuelle se dit annuelle, pas « ancienne »", () => {
   assert.equal(par("comptes").etat, "publication annuelle du producteur");
 });
+
+test("santé — les maires relevés chaque jour (rne.py) ont leur propre ligne et leur propre date", () => {
+  const index = { sources: { elus: { producteur: "Ministère de l'Intérieur", maj: "2026-08-11", maires_maj: "2026-11-20", maires_releves_le: "2026-12-02" } } };
+  const l = etatDesSources({ index, journal: JOURNAL, evenements: null, aujourdhui: "2026-12-02" });
+  const m = l.find(x => x.cle === "elus (maires et adjoints)");
+  assert.ok(m, "ligne des maires absente");
+  assert.equal(m.source, "2026-11-20");
+  assert.equal(m.releve, "2026-12-02");
+  assert.equal(m.collectee, true);
+  assert.equal(l.find(x => x.cle === "elus (autres que les maires)").source, "2026-08-11");
+});
