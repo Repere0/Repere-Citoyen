@@ -6,7 +6,7 @@
  * du lecteur (COMPETENCES, @repere/core — les memes phrases que le site).
  * Un niveau sans personne nommee par la source garde sa place et le dit.
  * L'ordre est un ordre de distance, pas d'importance : c'est ecrit. */
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
@@ -30,7 +30,8 @@ import { mandatsTerminesListes } from "../../lib/mandats-termines";
 import { useDecoupage } from "../../lib/decoupage";
 import { SignalerErreur } from "../../ui/contact";
 import { ChoixCirconscription } from "../../ui/choix-circonscription";
-import { enfonce } from "../../ui/mouvement";
+import { enfonce, useMouvementReduit } from "../../ui/mouvement";
+import { defilerVers } from "../../ui/defiler";
 import { useMeta } from "../../lib/meta";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 
@@ -63,6 +64,8 @@ export default function QuiDecide() {
   const [sujet, setSujet] = useState<string | null>(null);
   /* 02/12/2026 (refonte) : le niveau touché dans la légende des cercles ; null = tous. */
   const [niveauVu, setNiveauVu] = useState<Echelon | null>(null);
+  const ancre = useRef<ComponentRef<typeof View>>(null);
+  const reduit = useMouvementReduit();
   const basculer = (e: Echelon) => setOuverts(o => { const n = new Set(o); if (n.has(e)) n.delete(e); else n.add(e); return n; });
   /* V59 (bloc 1.1) : le nom de l'intercommunalité vient du découpage officiel quand la fiche ne le porte pas. */
   const decoupage = useDecoupage(choix ? choix.insee : null);
@@ -167,14 +170,15 @@ export default function QuiDecide() {
             sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
           {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
           <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
-            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) setOuverts(o => new Set(o).add(e)); }} />
+            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(o => new Set(o).add(e)); defilerVers(ancre, reduit); } }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
+          <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }}
             accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
             {SUJETS.map(x => {
               const on = sujet === x.cle;
               return (
-                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) setOuverts(o => new Set(o).add(x.echelon)); }}
+                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(o => new Set(o).add(x.echelon)); defilerVers(ancre, reduit); } }}
                   accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
@@ -185,6 +189,8 @@ export default function QuiDecide() {
               );
             })}
           </ScrollView>
+          {/* 02/12/2026 (porteur) : l'ancre du défilement. Un niveau ou un sujet choisi amène ici, en douceur. */}
+          <View ref={ancre} testID="ancre-niveaux" style={{ gap: PAS * 3 }}>
           {(() => {
             const x = SUJETS.find(y => y.cle === sujet);
             if (!x) return null;
@@ -209,6 +215,7 @@ export default function QuiDecide() {
           <Chaine niveaux={niveauVu ? visibles.filter(n => n.echelon === niveauVu) : sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} surNom={n => router.push({ pathname: "/elu", params: {
             nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
             niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
+          </View>
           <PastilleSource source={srcElus(r.srcElus ? { ...r.srcElus, url: r.srcElus.url || RNE_URL } : null)} />
           {/* 12/11/2026 (porteur) : le préfet est une carte comme les autres élus ; la source et le contrôle
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
