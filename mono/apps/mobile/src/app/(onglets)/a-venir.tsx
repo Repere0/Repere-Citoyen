@@ -17,8 +17,8 @@
  *
  * Par journee, @repere/core (regrouperParJour) : meme regle que le site. */
 import { DroiteEnTete } from "../../ui/reglages";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useRef, useState, type ComponentRef } from "react";
+import { Animated, Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import {
   ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous,
@@ -40,7 +40,8 @@ import { PartagerCarte } from "../../ui/partage/bouton-partage";
 import { AgendaStory } from "../../ui/partage/variantes/agenda.story";
 import { messageAgenda } from "../../ui/partage/messages";
 import { BoutonPartageTexte, ligneSource } from "../../ui/partage/partager-texte";
-import { enfonce } from "../../ui/mouvement";
+import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
+import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
 import { TitreDepliable } from "../../ui/titre-depliable";
@@ -86,6 +87,21 @@ function rangLundi(iso: string): number {
   return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
 }
 
+/* 02/12/2026 (porteur : « plus ludique ») : le nœud du jour apparaît sur la frise, l'un après l'autre, d'un léger
+   rebond d'échelle. Un mouvement pour lire, jamais une récompense (invariant 6) ; immobile avec « Réduire les
+   animations » (useApparition le respecte). Remonté à chaque nouveau jour affiché (clé = la date). */
+function NoeudJour({ iso, rang }: { iso: string; rang: number }) {
+  const a = useApparition(Math.min(rang, 6) * 90);
+  return (
+    <Animated.View testID="noeud-jour" accessible={false} importantForAccessibility="no-hide-descendants"
+      style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.france, alignItems: "center", justifyContent: "center",
+        opacity: a, transform: [{ scale: a.interpolate({ inputRange: [0, 0.7, 1], outputRange: [0.5, 1.08, 1] }) }] }}>
+      <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 16, lineHeight: 18, color: couleurs.encre }}>{Number(iso.slice(8, 10))}</Text>
+      <Text style={{ fontSize: 12, lineHeight: 14, color: couleurs.sourd }}>{MOIS_COURTS[Number(iso.slice(5, 7)) - 1]}</Text>
+    </Animated.View>
+  );
+}
+
 function Ligne({ g, resumes }: { g: Groupe; resumes: unknown }) {
   /* espaces insecables dans chaque heure : « 21 h 30 » ne se coupe jamais (vu sur capture) */
   /* debut et fin de chaque seance, au meme rang. Fin absente : on l'ecrit, on ne la
@@ -102,12 +118,14 @@ function Ligne({ g, resumes }: { g: Groupe; resumes: unknown }) {
     <View testID="cal-ligne" style={{ flexDirection: "row", gap: PAS * 3 }}>
       {/* 26/11/2026 (porteur) : l'icône posée SUR le fil — le fil passe derrière, centré, sans coupure ; le rond a un
           filet pour se détacher du fil. */}
-      <View style={{ alignItems: "center", width: 32 }}>
-        <View style={{ position: "absolute", top: 0, bottom: 0, width: 2, left: 15, backgroundColor: couleurs.trait }} />
-        <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, alignItems: "center", justifyContent: "center" }}>
+      {/* 02/12/2026 (porteur : « des icônes plus grosses pour différencier les types ») : 40 px et un pictogramme de 20,
+          sans couleur nouvelle (invariant 7 : une couleur coderait un sens ; le type reste écrit sous le titre). */}
+      <View style={{ alignItems: "center", width: 40 }}>
+        <View style={{ position: "absolute", top: 0, bottom: 0, width: 2, left: 19, backgroundColor: couleurs.trait }} />
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, alignItems: "center", justifyContent: "center" }}>
           {/* 02/12/2026 (refonte) : le pictogramme dit le TYPE de réunion, d'après la catégorie publiée par la source ; sans
               catégorie reconnue, celui de l'institution. L'institution reste écrite sous le titre. */}
-          <Ionicons name={/^Séance publique$/.test(g.categorie || "") ? "mic-outline" : /commission/i.test(g.categorie || "") ? "people-outline" : g.institution === "Sénat" ? "library-outline" : "business-outline"} size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          <Ionicons name={/^Séance publique$/.test(g.categorie || "") ? "mic-outline" : /commission/i.test(g.categorie || "") ? "people-outline" : g.institution === "Sénat" ? "library-outline" : "business-outline"} size={20} testID="picto-seance" color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
       </View>
       <View style={{ flex: 1, gap: 2, paddingTop: PAS, paddingBottom: PAS * 4 }}>
@@ -174,7 +192,10 @@ export default function AVenir() {
   /* Par defaut la liste montre les deux prochaines semaines (une ligne par texte et par
      jour) ; un jour touche la restreint a ce jour, « Deux semaines » revient en arriere. */
   const [choisi, setChoisi] = useState(false);
-  const choisirJour = (c: string) => { setJour(c); setChoisi(true); };
+  /* 02/12/2026 (porteur) : un jour touché amène à la frise, en douceur (« Réduire les animations » : d'un coup). */
+  const ancreFrise = useRef<ComponentRef<typeof Text>>(null);
+  const reduit = useMouvementReduit();
+  const choisirJour = (c: string) => { setJour(c); setChoisi(true); defilerVers(ancreFrise, reduit); };
   const [mois, setMois] = useState(false);
   /* 13/11/2026 : avec le vrai agenda de l'Assemblée (17 rendez-vous sur deux semaines), l'écran mesurait 6 269 px de
      haut. La liste montre les trois premiers jours ; les suivants s'ouvrent d'un geste. */
@@ -309,7 +330,7 @@ export default function AVenir() {
                 </View>
               ) : null}
 
-              <Text style={[TYPO.corps, { fontWeight: "600" }]}>{choisi && etiquetteJour ? `${etiquetteJour}. ` : ""}{phrase}</Text>
+              <Text ref={ancreFrise} testID="ancre-frise" style={[TYPO.corps, { fontWeight: "600" }]}>{choisi && etiquetteJour ? `${etiquetteJour}. ` : ""}{phrase}</Text>
               {choisi ? (
                 <Pressable onPress={() => setChoisi(false)} accessibilityRole="button" accessibilityLabel="Revenir à la liste des deux prochaines semaines"
                   style={({ pressed }) => [secondaire.bouton, pressed && enfonce(true)]}>
@@ -318,15 +339,12 @@ export default function AVenir() {
               ) : null}
 
               {/* V35 bloc 2 (D68) : un bloc par jour (« Mardi 3 novembre »), puis la source. */}
-              {(choisi || suite ? parJour(montres) : parJour(montres).slice(0, JOURS_OUVERTS)).map(([iso, items]) => (
+              {(choisi || suite ? parJour(montres) : parJour(montres).slice(0, JOURS_OUVERTS)).map(([iso, items], rang) => (
                 <View key={iso} testID="jour-frise">
                 <Carte echelon="france">
                   {/* 02/12/2026 (refonte) : le jour devient un nœud de la frise, un rond avec son numéro et son mois. */}
                   <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-                    <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.france, alignItems: "center", justifyContent: "center" }}>
-                      <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 16, lineHeight: 18, color: couleurs.encre }}>{Number(iso.slice(8, 10))}</Text>
-                      <Text style={{ fontSize: 12, lineHeight: 14, color: couleurs.sourd }}>{MOIS_COURTS[Number(iso.slice(5, 7)) - 1]}</Text>
-                    </View>
+                    <NoeudJour iso={iso} rang={rang} />
                     <Text {...niveauTitre(2)} style={[TYPO.corps, { flex: 1, fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
                   </View>
                   {parMoment(items).map(([moment, liste]) => (
