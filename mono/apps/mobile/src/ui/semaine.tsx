@@ -116,7 +116,8 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
       <View style={s.bande}>
         {sp.jours.map((j, i) => (
           <Pressable key={j.date} testID="semaine-jour" accessible disabled={!choisirJour} onPress={choisirJour ? () => choisirJour(j.date) : undefined}
-            accessibilityRole={choisirJour ? "button" : undefined} aria-selected={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
+            accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
+            aria-pressed={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
             accessibilityLabel={choisirJour ? `${libelleJour(j)} Afficher ce jour.` : libelleJour(j)}
             style={({ pressed }) => [s.jour, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
             <Text style={[s.jourNom, i === 0 && s.encre]}>{i === 0 ? "Auj." : jourCourt(j.date)}</Text>
