@@ -217,3 +217,13 @@ test("tout conteneur de défilement vertical porte le marqueur iOS", () => {
     "ces conteneurs defilent verticalement sans le marqueur iOS : " + oublies.join(" ; ")
     + ". Ajoutez {...MARQUE_DEFILEMENT} (lib/defilement-ios.ts).");
 });
+
+/* ─── 02/12/2026 (audit de fraîcheur) : les maires relevés chaque jour portent LEUR date ─────────────────────────
+ * outils/rne.py relève les maires chaque nuit ; la source des élus ne doit pas les dater du bloc figé. */
+test("source des élus : la date des maires relevés (maires_maj) est écrite à côté de celle du bloc", () => {
+  const src = lire(join(ICI, "..", "src", "lib", "sources.ts"));
+  const corps = /export const srcElus[\s\S]*?\n\} : null;/.exec(src);
+  assert.ok(corps, "srcElus introuvable");
+  assert.match(corps[0], /maires_maj/, "srcElus doit lire maires_maj");
+  assert.match(corps[0], /Autres élus : version du/, "la date du bloc doit rester dite pour ce qu'elle couvre");
+});
