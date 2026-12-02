@@ -25,6 +25,7 @@ import {
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
+import { prochaineElection } from "../../lib/elections";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { AGENDA_PAS_ARRIVE, AGENDA_VIDE } from "../../lib/absences";
 import { srcAgenda } from "../../lib/sources";
@@ -54,6 +55,7 @@ const INSTITUTIONS = ["Assemblée nationale", "Sénat"];
 const de = (i: string) => (i === "Sénat" ? "du Sénat" : "de l'Assemblée nationale");
 const nbsp = (t: string) => t.replace(/ ([?!:;])/g, " $1");
 const LETTRES = ["L", "M", "M", "J", "V", "S", "D"];
+const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
 /* Dates en texte « AAAA-MM-JJ », calculees en UTC : aucun decalage de fuseau. */
 function decaler(iso: string, n: number): string {
@@ -106,7 +108,9 @@ function Ligne({ g, resumes }: { g: Groupe; resumes: unknown }) {
       <View style={{ alignItems: "center", width: 32 }}>
         <View style={{ position: "absolute", top: 0, bottom: 0, width: 2, left: 15, backgroundColor: couleurs.trait }} />
         <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, alignItems: "center", justifyContent: "center" }}>
-          <Ionicons name={g.institution === "Sénat" ? "library-outline" : "business-outline"} size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          {/* 02/12/2026 (refonte) : le pictogramme dit le TYPE de réunion, d'après la catégorie publiée par la source ; sans
+              catégorie reconnue, celui de l'institution. L'institution reste écrite sous le titre. */}
+          <Ionicons name={/^Séance publique$/.test(g.categorie || "") ? "mic-outline" : /commission/i.test(g.categorie || "") ? "people-outline" : g.institution === "Sénat" ? "library-outline" : "business-outline"} size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
       </View>
       <View style={{ flex: 1, gap: 2, paddingTop: PAS, paddingBottom: PAS * 4 }}>
@@ -319,8 +323,16 @@ export default function AVenir() {
 
               {/* V35 bloc 2 (D68) : un bloc par jour (« Mardi 3 novembre »), puis la source. */}
               {(choisi || suite ? parJour(montres) : parJour(montres).slice(0, JOURS_OUVERTS)).map(([iso, items]) => (
-                <Carte key={iso} echelon="france">
-                  <Text {...niveauTitre(2)} style={[TYPO.corps, { fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
+                <View key={iso} testID="jour-frise">
+                <Carte echelon="france">
+                  {/* 02/12/2026 (refonte) : le jour devient un nœud de la frise, un rond avec son numéro et son mois. */}
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
+                    <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.france, alignItems: "center", justifyContent: "center" }}>
+                      <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 16, lineHeight: 18, color: couleurs.encre }}>{Number(iso.slice(8, 10))}</Text>
+                      <Text style={{ fontSize: 12, lineHeight: 14, color: couleurs.sourd }}>{MOIS_COURTS[Number(iso.slice(5, 7)) - 1]}</Text>
+                    </View>
+                    <Text {...niveauTitre(2)} style={[TYPO.corps, { flex: 1, fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
+                  </View>
                   {parMoment(items).map(([moment, liste]) => (
                     <View key={moment} style={{ gap: PAS * 4 }}>
                       <Text {...niveauTitre(2)} style={[TYPO.etiquette, { paddingTop: PAS * 2 }]}>{moment}</Text>
@@ -328,6 +340,7 @@ export default function AVenir() {
                     </View>
                   ))}
                 </Carte>
+                </View>
               ))}
               {!choisi && !suite && parJour(montres).length > JOURS_OUVERTS ? (
                 <Pressable onPress={() => setSuite(true)} accessibilityRole="button"
@@ -341,6 +354,25 @@ export default function AVenir() {
                   {lues.map(x => <PastilleSource key={x.institution} nom={x.institution === "Sénat" ? "Sénat" : "Assemblée"} source={srcAgenda(x.source)} />)}
                 </View>
               ) : null}
+              {/* 02/12/2026 (refonte) : le jalon de la prochaine élection, au pied de la frise, d'après lib/elections.ts (sources
+                  officielles, fenêtre de 180 jours). Un fait daté, pas un compte à gagner (invariant 6). */}
+              {(() => {
+                const pe = prochaineElection(new Date());
+                if (!pe || !pe.election.date) return null;
+                return (
+                  <View testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}, dans ${pe.jours} jours.`}
+                    style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+                    <View style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.encre, alignItems: "center", justifyContent: "center" }}>
+                      <Ionicons name="checkbox-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={TYPO.etiquette}>Prochaine élection</Text>
+                      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.encre }]}>{pe.election.titre}</Text>
+                      <Text style={TYPO.note}>{`${dateFr(pe.election.date)} · dans ${pe.jours} jours`}</Text>
+                    </View>
+                  </View>
+                );
+              })()}
               <DateDonnee quoi="Relevé de l'agenda" date={releveAncien} testID="maj-agenda" />
               {/* V34 bloc 7 (audit) : la mention passe sous la liste, pour que le premier rendez-vous ne soit pas repousse sous la barre d'onglets. */}
               <Text style={TYPO.note}>Sous réserve de modification : l'agenda peut changer, le site officiel fait foi.</Text>

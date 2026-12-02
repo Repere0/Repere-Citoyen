@@ -22,6 +22,7 @@ import { deputeParNom, groupeDe, useGroupes } from "../../lib/groupes";
 import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
 import { CarteElu, Chaine, type Niveau } from "../../ui/visuels";
+import { CerclesPouvoirs } from "../../ui/cercles-pouvoirs";
 import { Details } from "../../ui/details";
 import { prefetDeRegion } from "../../lib/prefet";
 import { useSelection } from "../../lib/selection";
@@ -60,6 +61,8 @@ export default function QuiDecide() {
   /* Accordéon : seul l'échelon le plus proche est ouvert au départ (maquette Stitch). */
   const [ouverts, setOuverts] = useState<Set<Echelon>>(() => new Set<Echelon>(["ville"]));
   const [sujet, setSujet] = useState<string | null>(null);
+  /* 02/12/2026 (refonte) : le niveau touché dans la légende des cercles ; null = tous. */
+  const [niveauVu, setNiveauVu] = useState<Echelon | null>(null);
   const basculer = (e: Echelon) => setOuverts(o => { const n = new Set(o); if (n.has(e)) n.delete(e); else n.add(e); return n; });
   /* V59 (bloc 1.1) : le nom de l'intercommunalité vient du découpage officiel quand la fiche ne le porte pas. */
   const decoupage = useDecoupage(choix ? choix.insee : null);
@@ -162,13 +165,16 @@ export default function QuiDecide() {
           {/* 12/11/2026 (audit des doublons) : plus d'étiquette « Qui décide », déjà le titre de l'écran et la question. */}
           <Question question={`Qui décide pour ${d.nomCommune} ?`}
             sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
+          {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
+          <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
+            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) setOuverts(o => new Set(o).add(e)); }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }}
             accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
             {SUJETS.map(x => {
               const on = sujet === x.cle;
               return (
-                <Pressable key={x.cle} onPress={() => { setSujet(on ? null : x.cle); if (!on) setOuverts(o => new Set(o).add(x.echelon)); }}
+                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) setOuverts(o => new Set(o).add(x.echelon)); }}
                   accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
@@ -193,14 +199,14 @@ export default function QuiDecide() {
           })()}
           {/* Refonte (porteur, 09/11/2026) : un sujet choisi filtre la frise sur son niveau ; le toucher
               à nouveau montre de nouveau tous les niveaux. */}
-          {sujet ? (
-            <Pressable onPress={() => setSujet(null)} accessibilityRole="button" accessibilityLabel="Montrer tous les niveaux"
+          {sujet || niveauVu ? (
+            <Pressable onPress={() => { setSujet(null); setNiveauVu(null); }} accessibilityRole="button" accessibilityLabel="Montrer tous les niveaux"
               style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
               <Ionicons name="close-circle-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               <Text style={[TYPO.note, { color: couleurs.encre }]}>Montrer tous les niveaux</Text>
             </Pressable>
           ) : null}
-          <Chaine niveaux={sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} surNom={n => router.push({ pathname: "/elu", params: {
+          <Chaine niveaux={niveauVu ? visibles.filter(n => n.echelon === niveauVu) : sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} surNom={n => router.push({ pathname: "/elu", params: {
             nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
             niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
           <PastilleSource source={srcElus(r.srcElus ? { ...r.srcElus, url: r.srcElus.url || RNE_URL } : null)} />
