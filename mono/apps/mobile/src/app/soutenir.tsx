@@ -80,7 +80,7 @@ export default function Soutenir() {
       </Carte>
 
       {/* Bouton ÉTEINT, et qui dit pourquoi : ni lien de paiement, ni collecte, tant que l'association n'existe pas. */}
-      <View accessible accessibilityRole="button" accessibilityState={{ disabled: true }} testID="don-eteint"
+      <View accessible accessibilityRole="button" accessibilityState={{ disabled: true }} aria-disabled={true} testID="don-eteint"
         accessibilityLabel="Faire un don : bientôt disponible, en attente de la création de l'association"
         style={{ minHeight: CIBLE + 8, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center",
           backgroundColor: couleurs.voile, borderWidth: 1, borderColor: couleurs.trait }}>

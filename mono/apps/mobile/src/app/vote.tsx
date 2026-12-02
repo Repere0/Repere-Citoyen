@@ -123,7 +123,7 @@ export default function Vote() {
             <Text style={TYPO.section}><Segments s={phrasePosition(vote.position, vote.qui)} /></Text>
             <View style={{ gap: PAS }}>
               {/* Deux lignes au plus ; le titre officiel entier reste lisible d'un geste (jamais réécrit). */}
-              <Pressable onPress={() => setTitreEntier(v => !v)} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]} accessibilityRole="button" accessibilityState={{ expanded: titreEntier }}
+              <Pressable onPress={() => setTitreEntier(v => !v)} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]} accessibilityRole="button" accessibilityState={{ expanded: titreEntier }} aria-expanded={titreEntier}
                 accessibilityLabel={`${dossier ? dossier.intitule : titreLisible(vote.sc.t)}. ${titreEntier ? "Réduire le titre" : "Afficher le titre entier"}`}>
                 <Text style={[TYPO.corps, { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 23 }]} numberOfLines={titreEntier ? undefined : 2}>
                   {dossier ? dossier.intitule : titreLisible(vote.sc.t)}
@@ -203,7 +203,7 @@ export default function Vote() {
               ) : null}
               <Timeline etapes={toutesEtapes ? etapes : etapes.slice(-ETAPES_VISIBLES)} etiquette="Les étapes de ce texte, de la plus ancienne à la plus récente" />
               {etapes.length > ETAPES_VISIBLES ? (
-                <Pressable onPress={() => setToutesEtapes(v => !v)} accessibilityRole="button" accessibilityState={{ expanded: toutesEtapes }}
+                <Pressable onPress={() => setToutesEtapes(v => !v)} accessibilityRole="button" accessibilityState={{ expanded: toutesEtapes }} aria-expanded={toutesEtapes}
                   style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
                   <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>{toutesEtapes ? "Afficher seulement les plus récentes" : `Voir les ${etapes.length} étapes`}</Text>
                 </Pressable>

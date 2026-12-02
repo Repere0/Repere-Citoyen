@@ -48,7 +48,7 @@ function Accordeon({ e, premier }: { e: Entree; premier?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   return (
     <View style={{ borderTopWidth: premier ? 0 : 1, borderColor: couleurs.voile }}>
-      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }}
+      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
         accessibilityLabel={e.titre} accessibilityHint={ouvert ? "Replier la réponse" : "Déplier la réponse"}
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingVertical: PAS * 2, ...enfonce(pressed) })}>
         <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>

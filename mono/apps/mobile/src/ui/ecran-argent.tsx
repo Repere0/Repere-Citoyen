@@ -87,7 +87,7 @@ function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe }: {
                 const on = dispositif === code;
                 return (
                   <Pressable key={String(code)} onPress={() => setDispositif(code as string | null)} accessibilityRole="button"
-                    accessibilityState={{ selected: on }} accessibilityLabel={code ? `Filtrer sur les aides ${nomDe(code as string)}` : "Toutes les aides"}
+                    accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={code ? `Filtrer sur les aides ${nomDe(code as string)}` : "Toutes les aides"}
                     style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille,
                       borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
                     <Text style={[TYPO.note, on ? { color: couleurs.encre, fontFamily: POLICE.titre } : null]}>{code ? String(code) : "Toutes"}</Text>

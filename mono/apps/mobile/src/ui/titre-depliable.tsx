@@ -23,7 +23,7 @@ export function TitreDepliable({ texte, style, testID }: { texte: string; style:
       <Text testID={testID} style={style} numberOfLines={long && !ouvert ? 2 : undefined}>{texte}</Text>
       {long ? (
         <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
-          accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} accessibilityState={{ expanded: ouvert }}
+          accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
           <Text style={[TYPO.note, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>{ouvert ? "Réduire" : "Lire tout"}</Text>
         </Pressable>

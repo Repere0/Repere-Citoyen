@@ -73,7 +73,7 @@ export function EnClair({ mot, texte }: { mot: string; texte?: string }) {
   return (
     <View style={{ alignSelf: "flex-start", zIndex: ouvert ? 20 : 0 }}>
       <Pressable onPress={() => setOuvert(o => !o)} onHoverIn={() => setOuvert(true)} onHoverOut={() => setOuvert(false)}
-        accessibilityRole="button" accessibilityLabel={`En clair : ${def.titre}`} accessibilityState={{ expanded: ouvert }}
+        accessibilityRole="button" accessibilityLabel={`En clair : ${def.titre}`} accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
         style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS, minHeight: CIBLE, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{texte || def.titre}</Text>
         <Ionicons name="help-circle-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />

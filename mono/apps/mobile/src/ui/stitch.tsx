@@ -97,7 +97,7 @@ export function Onglets<T extends string>({ valeurs, actif, choisir, etiquette }
       {valeurs.map(v => {
         const on = v.cle === actif;
         return (
-          <Pressable key={v.cle} onPress={() => choisir(v.cle)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+          <Pressable key={v.cle} onPress={() => choisir(v.cle)} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on}
             accessibilityLabel={v.texte}
             style={({ pressed }) => [s.segment, on && s.segmentActif, pressed && enfonce(true)]}>
             <Text numberOfLines={2} style={[s.segmentTexte, on && { color: couleurs.encre, fontFamily: POLICE.section }]}>{v.texte}</Text>

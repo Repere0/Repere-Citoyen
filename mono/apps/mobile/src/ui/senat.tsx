@@ -114,7 +114,7 @@ export function PanneauSenat() {
         <View style={s.legende}>
           {groupes.map(g => (
             <Pressable key={g.sigle} onPress={() => setChoisi(c => (c === g.sigle ? null : g.sigle))} accessibilityRole="button"
-              accessibilityState={{ selected: choisi === g.sigle }}
+              accessibilityState={{ selected: choisi === g.sigle }} aria-pressed={choisi === g.sigle}
               accessibilityLabel={`${g.libelle || g.sigle}, ${g.sieges} sénateurs. ${choisi === g.sigle ? "Montrer tous les sénateurs" : "Ne montrer que ce groupe"}`}
               style={({ pressed }) => [s.item, { opacity: choisi && choisi !== g.sigle ? 0.4 : pressed ? 0.7 : 1 }]}>
               <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle) }]} />

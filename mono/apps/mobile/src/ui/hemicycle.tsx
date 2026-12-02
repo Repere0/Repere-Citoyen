@@ -94,7 +94,7 @@ export function Hemicycle() {
       <View style={s.legende}>
         {parts.map(p => (
           <Pressable key={p.groupe} onPress={() => setChoisi(c => (c === p.groupe ? null : p.groupe))} accessibilityRole="button"
-            accessibilityState={{ selected: choisi === p.groupe }}
+            accessibilityState={{ selected: choisi === p.groupe }} aria-pressed={choisi === p.groupe}
             accessibilityLabel={`${p.groupe === GROUPE_INCONNU ? "Groupe non publié" : p.groupe}, ${p.sieges} députés. ${choisi === p.groupe ? "Retirer la mise en évidence" : "Mettre en évidence"}`}
             style={({ pressed }) => [s.item, { opacity: choisi && choisi !== p.groupe ? 0.4 : pressed ? 0.7 : 1 }]}>
             <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe) }, cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
