@@ -341,6 +341,13 @@ python3 outils/ofgl.py --produire \
 python3 outils/rne.py --produire \
   || avertir "maires non releves - le bloc fige reste en place"
 
+# LES AUTRES ELUS LOCAUX, RELEVES A LA SOURCE (02/12/2026, porteur : « la meme methode que pour les maires »).
+# Ecrit mono/scripts/elus-locaux.json (delegues a l'intercommunalite, conseil departemental, conseil regional) et
+# annonce l'en-tete reel de chaque table. ETAPE 1 : releve et description seulement ; extract-html.js ne l'adopte
+# pas encore (il le fera quand les en-tetes reels auront ete lus dans le journal). Le bloc fige reste en place.
+python3 outils/rne_elus.py --produire \
+  || avertir "autres elus locaux non releves - le bloc fige reste en place"
+
 APP=$(ls -1 app_repere_v18_*.html | grep -v '\.bak$' | sort -V | tail -1)
 echo "application retenue (fichier autonome) : $APP"
 rm -rf site_engendre
@@ -533,6 +540,7 @@ banc "collecte" python3 outils/test_collecte.py
 # Heure de fin des seances (13/10/2026) : l'agenda normalise recopie la fin publiee
 # par la source, et ne la devine jamais. Le controle tourne sur un agenda factice.
 banc "agenda : heure de fin" python3 outils/test_agenda_an.py
+banc "autres élus locaux (RNE)" python3 -m unittest outils/test_rne_elus.py
 banc "scrutins : de quoi parle le texte" python3 outils/test_scrutins_an_dossier.py
 banc "liens sortants : robot, reseau simule" python3 outils/test_verifier_liens.py
 banc "teaser des scrutins : etat annonce" bash outils/test_teaser_scrutins_etat.sh
