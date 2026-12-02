@@ -1,18 +1,5 @@
 {
  "v": 1,
  "maj": "2026-12-02",
- "etapes": {
-  "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus": {
-   "message": "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus",
-   "depuis": "2026-12-02",
-   "vu_le": "2026-12-02",
-   "jours": 1
-  },
-  "senateurs non collectes (senat.fr) - l'onglet Senat dira que la liste n'est pas disponible": {
-   "message": "senateurs non collectes (senat.fr) - l'onglet Senat dira que la liste n'est pas disponible",
-   "depuis": "2026-12-02",
-   "vu_le": "2026-12-02",
-   "jours": 1
-  }
- }
+ "etapes": {}
 }
