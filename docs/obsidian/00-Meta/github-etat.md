@@ -9,7 +9,8 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#65](https://github.com/Repere0/Repere-Citoyen/pull/65) Collecte : les autres élus locaux relevés à la source (étape 1)
+- [#64](https://github.com/Repere0/Repere-Citoyen/pull/64) Qui décide V2 : chaque anneau porte son nom
 
 ### Issues ouvertes
 
@@ -17,6 +18,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`481241a`](https://github.com/Repere0/Repere-Citoyen/commit/481241a179a0aa8dfeccc26044c476863ac57003) 2026-12-02 — Fusion de la PR #63 : dates propres des élus et tableau de santé des données
+- [`6dffda5`](https://github.com/Repere0/Repere-Citoyen/commit/6dffda51241700890e03d67ab3f36e1e0bda1980) 2026-12-02 — Élus : les maires relevés chaque nuit portent leur date, et le tableau de santé le sait
+- [`d85f09a`](https://github.com/Repere0/Repere-Citoyen/commit/d85f09ac3c9fb8aa74d51191f0c2ca99d9f7d3ba) 2026-12-02 — Santé des données : un tableau qui sépare date de la source, date du relevé et fait le plus récent
+- [`f045c80`](https://github.com/Repere0/Repere-Citoyen/commit/f045c800dd47c2c98c29a6f1e10b3503ff5da9dc) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`9a63653`](https://github.com/Repere0/Repere-Citoyen/commit/9a63653b46ef3538062639aaf4b96e6da0d7f8f5) 2026-12-02 — Fusion de la PR #62 : Qui décide en cercles, Calendrier en frise
 - [`2036200`](https://github.com/Repere0/Repere-Citoyen/commit/203620004d11b1c6cf1f50b96819ba2bbfb46e01) 2026-12-02 — Qui décide : les cercles autour de chez vous ; Calendrier : un nœud par jour et le jalon de la prochaine élection
 - [`a6dc12a`](https://github.com/Repere0/Repere-Citoyen/commit/a6dc12a5a8edd1139617ec0fbc1e21d76f3aee77) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
@@ -28,8 +33,4 @@ genere: true
 - [`bd8f9de`](https://github.com/Repere0/Repere-Citoyen/commit/bd8f9de28e2fcb1e4cebcc7e7558851d3b9a741e) 2026-12-02 — Fusion de la PR #60 : onboarding V1.1, une promesse avant la ville, le prénom après la valeur ([[0017-reponse-prenom|ADR 0017]])
 - [`7b81190`](https://github.com/Repere0/Repere-Citoyen/commit/7b81190b9c318ebf5420848dd2310c75161306ca) 2026-12-02 — parcours-citoyen-web : viser le texte visible de Finances (la preuve « Où va l'argent de votre commune » de l'accueil reste montée sous la pile)
 - [`e311ff4`](https://github.com/Repere0/Repere-Citoyen/commit/e311ff428378fe43bc78480584ae8df675b16481) 2026-12-02 — Onboarding V1.1 : une promesse avant la ville, le prénom après la valeur ([[0017-reponse-prenom|ADR 0017]])
-- [`e04eec7`](https://github.com/Repere0/Repere-Citoyen/commit/e04eec7f9a69a0909a357d62652b2cad53783154) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`85dd1b8`](https://github.com/Repere0/Repere-Citoyen/commit/85dd1b8a3da210384bc54e0027dcc0914bbefe08) 2026-12-02 — Fusion de la PR #58 : commune et intercommunalité en gris (lot UX-11, C14)
-- [`46d3c35`](https://github.com/Repere0/Repere-Citoyen/commit/46d3c35801fff121477461038be35dd08055d745) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`4ce8c5c`](https://github.com/Repere0/Repere-Citoyen/commit/4ce8c5c56b8c1e5461a60076a094294308016459) 2026-12-02 — Merge branch 'main' into fix/ux-couleur-commune
 

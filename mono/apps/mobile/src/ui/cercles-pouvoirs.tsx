@@ -15,16 +15,26 @@ import { enfonce, useApparition } from "./mouvement";
 
 const ORDRE: Echelon[] = ["ville", "agglo", "dept", "region", "france"];
 const EPAISSEUR = 3;
-const PAS_ANNEAU = 18;
+const PAS_ANNEAU = 20;
 const CENTRE = 56;
 
-function Anneau({ e, rang }: { e: Echelon; rang: number }) {
+/* 02/12/2026 (V2) : chaque anneau porte son nom, posé sur son trait en haut du dessin, sur le fond de la page : on lit
+   le niveau sans aller chercher la légende. Les noms s'échelonnent du centre vers l'extérieur, comme les anneaux. */
+const NOMS: Record<Echelon, string> = { ville: "Commune", agglo: "Interco", dept: "Département", region: "Région", france: "Parlement" };
+
+function Anneau({ e, rang, exterieur }: { e: Echelon; rang: number; exterieur: number }) {
   const apparition = useApparition(rang * 60);
   const diametre = CENTRE + (rang + 1) * PAS_ANNEAU * 2;
   return (
-    <Animated.View testID="anneau" style={{ position: "absolute", width: diametre, height: diametre, borderRadius: diametre / 2,
-      borderWidth: EPAISSEUR, borderColor: couleurs[e], opacity: apparition,
-      transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }} />
+    <>
+      <Animated.View testID="anneau" style={{ position: "absolute", width: diametre, height: diametre, borderRadius: diametre / 2,
+        borderWidth: EPAISSEUR, borderColor: couleurs[e], opacity: apparition,
+        transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }} />
+      <Animated.Text testID="nom-anneau" style={{ position: "absolute", top: (exterieur - diametre) / 2 - 8, paddingHorizontal: 4,
+        backgroundColor: couleurs.sol, color: couleurs.encre, fontSize: 12, lineHeight: 14, fontFamily: POLICE.texteGras, opacity: apparition }}>
+        {NOMS[e]}
+      </Animated.Text>
+    </>
   );
 }
 
@@ -38,7 +48,7 @@ export function CerclesPouvoirs({ niveaux, actif, choisir }: {
     <View testID="cercles-pouvoirs" style={{ gap: PAS * 3 }}>
       <View testID="dessin-anneaux" accessible={false} importantForAccessibility="no-hide-descendants"
         style={{ height: exterieur, alignItems: "center", justifyContent: "center" }}>
-        {[...ORDRE].reverse().map(e => <Anneau key={e} e={e} rang={ORDRE.indexOf(e)} />)}
+        {[...ORDRE].reverse().map(e => <Anneau key={e} e={e} rang={ORDRE.indexOf(e)} exterieur={exterieur} />)}
         <View style={{ width: CENTRE, height: CENTRE, borderRadius: CENTRE / 2, backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center" }}>
           <Ionicons name="location" size={26} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>

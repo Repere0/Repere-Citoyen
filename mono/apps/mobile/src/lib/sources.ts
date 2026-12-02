@@ -2,7 +2,7 @@
  * attendent. Les methodes et les usages sont ecrits ici, une fois, en francais
  * courant : la feuille les montre sous « Comment Repère l'utilise »
  * (invariant 4 : un calcul se dit calcul). */
-import { lienScrutin } from "@repere/core";
+import { dateFr, lienScrutin } from "@repere/core";
 import type { InfoSource } from "../ui/source";
 import type { Ouvert } from "./useCommune";
 
@@ -34,9 +34,14 @@ export const srcVote = (d: Ouvert, sc: { n: string }): InfoSource | null => {
   const l = d.base ? lienScrutin(d.base, sc) : null;
   return l ? { ...base, url: l.url, lienTexte: l.texte } : base;
 };
+/* 02/12/2026 (audit de fraîcheur) : les MAIRES et le nombre d'adjoints sont relevés chaque jour à la source (outils/rne.py ;
+   l'index porte maires_maj et maires_releves_le). Les autres élus viennent encore du bloc daté `maj`. La date du bloc
+   seule disait les maires plus anciens qu'ils ne le sont : chaque date est écrite pour ce qu'elle couvre (invariant 4). */
 export const srcElus = (s: Ouvert): InfoSource | null => s ? {
   producteur: s.producteur, licence: s.licence, maj: s.maj, url: s.url,
-  usage: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie.",
+  usage: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie." + (s.maires_maj
+    ? ` Maires et adjoints : table publiée le ${dateFr(s.maires_maj)}${s.maires_releves_le ? `, relevée par Repère le ${dateFr(s.maires_releves_le)}` : ""}. Autres élus : version du ${dateFr(s.maj)}.`
+    : ""),
 } : null;
 export const srcAgenda = (s: Ouvert): InfoSource | null => s ? {
   producteur: s.producteur_affiche || s.producteur, licence: s.licence, url: s.url, releve: s.releve_le,

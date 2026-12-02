@@ -1,0 +1,64 @@
+/* SANTÉ DES DONNÉES (02/12/2026) : trois dates jamais confondues (source, relevé, fait le plus récent), et une source
+ * non collectée jamais dite « à jour ». Usage : node --test tests/sante-donnees.test.mjs */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { etatDesSources, tableau, SEUIL_ANCIENNE } from "../scripts/sante-donnees.mjs";
+
+const INDEX = { sources: {
+  elus: { producteur: "Ministère de l'Intérieur", maj: "2026-08-11" },
+  comptes: { producteur: "OFGL", maj: "2026-07-29" },
+  deputes: { producteur: "Assemblée nationale", releve_le: "2026-12-01" },
+  evenements: { producteur: "Repère", maj: "2026-12-01" },
+  territoires: [{ producteur: "x" }],
+} };
+const JOURNAL = { execute_le: "2026-12-02T00:26:02Z", sources: [{ cle: "organes_an", ok: true }] };
+const EVENEMENTS = { r: [{ d: "2026-07-20" }, { d: "2026-08-14" }] };
+const etat = () => etatDesSources({ index: INDEX, journal: JOURNAL, evenements: EVENEMENTS, aujourdhui: "2026-12-02" });
+const par = cle => etat().find(l => l.cle === cle);
+
+test("santé — une source non collectée et datée d'août n'est jamais dite à jour", () => {
+  const e = par("elus");
+  assert.equal(e.collectee, false);
+  assert.equal(e.source, "2026-08-11");
+  assert.equal(e.releve, null, "aucune date de relevé inventée");
+  assert.equal(e.age, 113);
+  assert.match(e.etat, new RegExp(`ancienne \\(plus de ${SEUIL_ANCIENNE} jours\\)`));
+});
+
+test("santé — une source collectée garde sa date de relevé, sans date de source inventée", () => {
+  const d = par("deputes");
+  assert.equal(d.collectee, true);
+  assert.equal(d.source, null);
+  assert.equal(d.releve, "2026-12-01");
+  assert.equal(d.etat, "collectée chaque jour");
+});
+
+test("santé — un fil republié le 01/12 mais dont le dernier fait date du 14/08 est mesuré sur le fait", () => {
+  const f = par("evenements");
+  assert.equal(f.source, "2026-12-01");
+  assert.equal(f.faitRecent, "2026-08-14");
+  assert.equal(f.age, 110);
+  assert.match(f.etat, /ancienne/);
+});
+
+test("santé — le tableau écrit « non publiée », jamais une date à la place d'une autre", () => {
+  const t = tableau(etat(), "2026-12-02");
+  assert.match(t, /\| elus \| 2026-08-11 \| non publiée \| — \| 113 \|/);
+  assert.match(t, /\| deputes \| non publiée \| 2026-12-01 \|/);
+  assert.ok(!t.includes("territoires"), "une liste de producteurs sans date n'est pas une ligne");
+});
+
+test("santé — une publication annuelle se dit annuelle, pas « ancienne »", () => {
+  assert.equal(par("comptes").etat, "publication annuelle du producteur");
+});
+
+test("santé — les maires relevés chaque jour (rne.py) ont leur propre ligne et leur propre date", () => {
+  const index = { sources: { elus: { producteur: "Ministère de l'Intérieur", maj: "2026-08-11", maires_maj: "2026-11-20", maires_releves_le: "2026-12-02" } } };
+  const l = etatDesSources({ index, journal: JOURNAL, evenements: null, aujourdhui: "2026-12-02" });
+  const m = l.find(x => x.cle === "elus (maires et adjoints)");
+  assert.ok(m, "ligne des maires absente");
+  assert.equal(m.source, "2026-11-20");
+  assert.equal(m.releve, "2026-12-02");
+  assert.equal(m.collectee, true);
+  assert.equal(l.find(x => x.cle === "elus (autres que les maires)").source, "2026-08-11");
+});
