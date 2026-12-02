@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#58](https://github.com/Repere0/Repere-Citoyen/pull/58) fix(ux) : la commune en gris (lot UX-11, C14)
+- (rien)
 
 ### Issues ouvertes
 
@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`85dd1b8`](https://github.com/Repere0/Repere-Citoyen/commit/85dd1b8a3da210384bc54e0027dcc0914bbefe08) 2026-12-02 — Fusion de la PR #58 : commune et intercommunalité en gris (lot UX-11, C14)
+- [`46d3c35`](https://github.com/Repere0/Repere-Citoyen/commit/46d3c35801fff121477461038be35dd08055d745) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
+- [`4ce8c5c`](https://github.com/Repere0/Repere-Citoyen/commit/4ce8c5c56b8c1e5461a60076a094294308016459) 2026-12-02 — Merge branch 'main' into fix/ux-couleur-commune
 - [`e559996`](https://github.com/Repere0/Repere-Citoyen/commit/e559996410ef5180669e4aec884b4a1e9aa8da90) 2026-12-02 — Fusion de la PR #59 : mot du jour sans parti ni groupe (lot UX-12, C13)
 - [`a6fb576`](https://github.com/Repere0/Repere-Citoyen/commit/a6fb576f7332a46f5d31a00acae6f89e38f9377b) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`03a518c`](https://github.com/Repere0/Repere-Citoyen/commit/03a518ca43cbbd59eb027e1c3ff35f5ea3d8e6f2) 2026-12-02 — Merge branch 'main' into feat/ux-repere-du-jour
@@ -29,7 +32,4 @@ genere: true
 - [`0e0e9dd`](https://github.com/Repere0/Repere-Citoyen/commit/0e0e9dd2f62ec53f11ad620383b88898c618be00) 2026-12-01 — Fusion de la PR #57 : accessibilité web (lot UX-10)
 - [`fda47e7`](https://github.com/Repere0/Repere-Citoyen/commit/fda47e7da80abf0f22f7d8bdfda1ff830c422e1b) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
 - [`e50c843`](https://github.com/Repere0/Repere-Citoyen/commit/e50c843f97b79b490794ae5f338eab9fd531dc1e) 2026-12-01 — Merge remote-tracking branch 'origin/main' into fix/ux-a11y-web
-- [`387e983`](https://github.com/Repere0/Repere-Citoyen/commit/387e983066fc4eef4f123455d6dcd347656fabd5) 2026-12-01 — Fusion de la PR #55 : Finances en 2 écrans (lot UX-8, C11)
-- [`292dccf`](https://github.com/Repere0/Repere-Citoyen/commit/292dccf640bf7932e6138061a9f3012de561f613) 2026-12-01 — Coffre Obsidian : synchro du 01/12/2026
-- [`0ce209b`](https://github.com/Repere0/Repere-Citoyen/commit/0ce209b42252202bd6ca8f2a4cd970c6df79c8ab) 2026-12-01 — Merge branch 'main' into feat/ux-finances-deux-ecrans
 
