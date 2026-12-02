@@ -54,6 +54,12 @@ const ouvrir = async chemin => {
   const l0 = await page.locator('[data-testid="legende-niveau"]:visible').first().boundingBox().catch(() => null);
   verifier(l0 && l0.y < pli, `qui décide : la légende commence dans le premier écran (${l0 && Math.round(l0.y)} px)`);
   verifier(/Aucun niveau ne commande aux autres/.test(await page.locator("body").innerText()), "qui décide : la phrase « Aucun niveau ne commande aux autres »");
+  /* V2 (02/12/2026) : chaque anneau porte son nom, lisible sans la légende. */
+  const noms = await page.locator('[data-testid="nom-anneau"]:visible').allInnerTexts();
+  verifier(noms.length === 5 && ["Commune", "Interco", "Département", "Région", "Parlement"].every(n => noms.includes(n)), `qui décide : chaque anneau porte son nom (${noms.join(", ")})`);
+  const boites = await page.locator('[data-testid="nom-anneau"]:visible').evaluateAll(es => es.map(e => e.getBoundingClientRect()).map(r => [r.top, r.bottom]));
+  const tri = boites.sort((a, b) => a[0] - b[0]);
+  verifier(tri.every((b, i) => i === 0 || b[0] >= tri[i - 1][1] - 0.5), "qui décide : les noms des anneaux ne se chevauchent pas");
   const legende = page.locator('[data-testid="legende-niveau"]:visible');
   verifier(await legende.count() === 5, `qui décide : une légende de cinq niveaux (${await legende.count()})`);
   const hauteurs = await legende.evaluateAll(es => es.map(e => e.getBoundingClientRect().height));
