@@ -29,7 +29,10 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
   verifier(await page.getByTestId("barre-laterale").isVisible(), "1440 px : la barre latérale est là");
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "1440 px : pas de barrière au prénom sur l'accueil");
   verifier(await page.getByPlaceholder(/Votre ville ou code postal/).isVisible(), "1440 px : la recherche de commune est visible");
-  verifier(await page.getByTestId("tour-guide").isVisible(), "première visite : le tour guidé est proposé");
+  /* 02/12/2026 (D-1) : l'étape 1 tient lieu de présentation ; le tour ne s'ouvre plus de lui-même, il reste à un geste. */
+  verifier(await page.getByTestId("tour-guide").count() === 0, "première visite, après l'étape 1 : le tour ne double pas la présentation");
+  await page.getByTestId("faire-le-tour").click(); await page.waitForTimeout(300);
+  verifier(await page.getByTestId("tour-guide").isVisible(), "« Faire le tour » l'ouvre");
   if (CAP) await page.screenshot({ path: CAP + "/bureau-accueil.png" });
   /* Seconde passe (porteur, 25/11/2026) : pas une colonne centrée, un bloc d'accueil, une grille qui prend la largeur. */
   verifier(await page.getByTestId("hero").isVisible(), "le bloc d'accueil (hero) est là");

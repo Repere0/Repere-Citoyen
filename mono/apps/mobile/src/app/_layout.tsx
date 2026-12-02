@@ -93,7 +93,7 @@ export default function Coquille() {
   const barriere = etatProfil.absent;
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
-     guidé en 3 étapes, ui/bureau/) ; la bienvenue au prénom ne se pose que si on la demande (Réglages). */
+     guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
   const { bureau } = useBureau();
   useEffect(() => { poserStylesWeb(); }, []);
   const cheminAvant = useRef<string | null>(null);
@@ -101,7 +101,8 @@ export default function Coquille() {
   useEffect(() => { fondreEcran(cheminAvant.current, chemin, reduit); cheminAvant.current = chemin; }, [chemin, reduit]);
   /* La commune retenue À L'OUVERTURE (lue une fois) : une commune retenue pendant la session ne rouvre rien. */
   const [sansCommune] = useState(() => lireCommune() === null);
-  const dressee = bienvenueDressee(barriere, chemin, demandee, sansCommune) && (!bureau || demandee);
+  /* 02/12/2026 (porteur, D-1) : le même parcours partout. Sur grand écran aussi, la première ouverture passe par l'étape 1. */
+  const dressee = bienvenueDressee(barriere, chemin, demandee, sansCommune);
   /* 28/11/2026 (hotfix H2) : le premier chemin de la session dit si le lecteur est arrivé par un lien partagé. */
   const [premierChemin] = useState(chemin);
   const bienvenue = useMemo(() => ({ ouvrir: () => setDemandee(true), parLien: premierChemin !== "/" }), [premierChemin]);
