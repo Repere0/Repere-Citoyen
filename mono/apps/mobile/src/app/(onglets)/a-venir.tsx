@@ -142,7 +142,7 @@ function Case({ iso, jour, nb, onPress, taille }: { iso: string; jour: string; n
   const numero = Number(iso.slice(8, 10));
   const grand = taille === "semaine";
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: choisi }}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: choisi }} aria-pressed={choisi}
       accessibilityLabel={`${jourFr(iso) || numero}, ${nb} élément${nb > 1 ? "s" : ""}`}
       style={({ pressed }) => ({ flex: 1, minHeight: grand ? 58 : 42, alignItems: "center", justifyContent: "center", gap: 4, ...enfonce(pressed) })}>
       {grand ? <Text style={{ fontSize: 14, color: couleurs.sourd, fontWeight: "500" }}>{LETTRES[rangLundi(iso)]}</Text> : null}
@@ -288,7 +288,7 @@ export default function AVenir() {
                 </Text>
               ) : null}
 
-              <Pressable onPress={() => setMois(m => !m)} accessibilityRole="button" accessibilityState={{ expanded: mois }}
+              <Pressable onPress={() => setMois(m => !m)} accessibilityRole="button" accessibilityState={{ expanded: mois }} aria-expanded={mois}
                 accessibilityLabel={mois ? "Masquer le calendrier du mois" : "Choisir un jour dans le mois"}
                 style={({ pressed }) => [secondaire.bouton, { flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
                 <Ionicons name="calendar-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />

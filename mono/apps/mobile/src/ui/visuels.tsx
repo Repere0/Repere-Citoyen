@@ -502,7 +502,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
                 et le departement 4,38:1 — sous le seuil AA de 4,5:1 (mesure du
                 30/09/2026, controle « contraste AA » du parcours). */}
             {ouverts && basculer && !compact ? (
-              <Pressable onPress={() => basculer(n.echelon)} accessibilityRole="button" accessibilityState={{ expanded: deplie }}
+              <Pressable onPress={() => basculer(n.echelon)} accessibilityRole="button" accessibilityState={{ expanded: deplie }} aria-expanded={deplie}
                 accessibilityLabel={`${n.niveau}${n.lieu ? ", " + n.lieu : ""} : ${deplie ? "replier" : "déplier"} ce que ce niveau décide`}
                 style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                 <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>
@@ -544,7 +544,7 @@ export function Depli({ titre, children }: { titre: string; children: ReactNode 
   return (
     <View>
       <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
-        accessibilityState={{ expanded: ouvert }} style={({ pressed }) => [s.depli, pressed && enfonce(true)]}>
+        accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} style={({ pressed }) => [s.depli, pressed && enfonce(true)]}>
         <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500", flex: 1 }]}>{titre.replace(/ ([?!:;])/g, "\u00a0$1")}</Text>
         <Text style={[TYPO.note, { color: couleurs.lien }]} accessibilityElementsHidden importantForAccessibility="no">{ouvert ? "−" : "+"}</Text>
       </Pressable>

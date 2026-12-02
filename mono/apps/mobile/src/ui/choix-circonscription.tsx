@@ -25,7 +25,7 @@ export function ChoixCirconscription({ personnes, ouvrirFiche }: { personnes: De
   const elu = liste.find(p => p.circo === choisie) || null;
   return (
     <View style={{ gap: PAS * 3 }}>
-      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }}
+      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
         accessibilityLabel={`Choisir une circonscription, parmi ${liste.length}`}
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
           borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
@@ -39,7 +39,7 @@ export function ChoixCirconscription({ personnes, ouvrirFiche }: { personnes: De
             const on = p.circo === choisie;
             return (
               <Pressable key={p.circo} onPress={() => { setChoisie(on ? null : p.circo); setOuvert(false); }} accessibilityRole="button"
-                accessibilityState={{ selected: on }} accessibilityLabel={`${ordinal(p.circo)} circonscription${on ? ", choisie" : ""}`}
+                accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${ordinal(p.circo)} circonscription${on ? ", choisie" : ""}`}
                 style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 3,
                   borderRadius: RAYON.pastille, borderWidth: 2, borderColor: on ? couleurs.encre : "transparent",
                   backgroundColor: on ? couleurs.voile : couleurs.carte, ...enfonce(pressed) })}>

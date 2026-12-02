@@ -158,7 +158,7 @@ export default function Elus() {
               {FILTRES.map(o => {
                 const on = fonction === o.cle;
                 return (
-                  <Pressable key={o.cle} onPress={() => setFonction(o.cle)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+                  <Pressable key={o.cle} onPress={() => setFonction(o.cle)} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on}
                     accessibilityLabel={o.texte}
                     style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: 999,
                       borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: on ? couleurs.encre : couleurs.carte, ...enfonce(pressed) })}>

@@ -96,7 +96,7 @@ export default function Dictionnaire() {
       <View accessibilityRole="tablist" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {[null, ...CATEGORIES].map(c => (
           <Pressable key={c ?? "toutes"} onPress={() => setCategorie(c)} accessibilityRole="tab"
-            accessibilityState={{ selected: categorie === c }} accessibilityLabel={c ? `Catégorie ${c}` : "Toutes les catégories"}
+            accessibilityState={{ selected: categorie === c }} aria-selected={categorie === c} accessibilityLabel={c ? `Catégorie ${c}` : "Toutes les catégories"}
             style={({ pressed }) => [chip(categorie === c), pressed && enfonce(true)]}>
             <Text style={{ fontFamily: POLICE.texteMoyen, color: categorie === c ? couleurs.sol : couleurs.encre }}>{c ?? "Toutes"}</Text>
           </Pressable>
@@ -105,13 +105,13 @@ export default function Dictionnaire() {
 
       {/* Lettres : une seule rangee, seules les lettres presentes. */}
       <View accessibilityRole="tablist" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <Pressable onPress={() => setLettre(null)} accessibilityRole="tab" accessibilityState={{ selected: lettre === null }}
+        <Pressable onPress={() => setLettre(null)} accessibilityRole="tab" accessibilityState={{ selected: lettre === null }} aria-selected={lettre === null}
           accessibilityLabel="Tous les mots" style={({ pressed }) => [chip(lettre === null), pressed && enfonce(true)]}>
           <Text style={{ fontWeight: "700", color: lettre === null ? couleurs.sol : couleurs.encre }}>Tous</Text>
         </Pressable>
         {lettres.map(l => (
           <Pressable key={l} onPress={() => setLettre(lettre === l ? null : l)} accessibilityRole="tab"
-            accessibilityState={{ selected: lettre === l }} accessibilityLabel={`Lettre ${l}`}
+            accessibilityState={{ selected: lettre === l }} aria-selected={lettre === l} accessibilityLabel={`Lettre ${l}`}
             style={({ pressed }) => [chip(lettre === l), { width: 44, paddingHorizontal: 0 }, pressed && enfonce(true)]}>
             <Text style={{ fontWeight: "800", fontSize: 16, color: lettre === l ? couleurs.sol : couleurs.encre }}>{l}</Text>
           </Pressable>

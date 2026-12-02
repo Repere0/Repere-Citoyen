@@ -115,7 +115,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
           </View>
         ) : null}
         {c.sources && c.sources.length ? (
-          <Pressable onPress={() => setSources(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: sources }}
+          <Pressable onPress={() => setSources(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: sources }} aria-expanded={sources}
             accessibilityLabel={`Sources de la candidature ${de(nom)} : ${sources ? "replier" : "déplier"}`}
             style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 2, ...enfonce(pressed) })}>
             <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />

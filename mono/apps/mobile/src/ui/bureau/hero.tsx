@@ -47,7 +47,7 @@ export function HeroBureau({ actif, logo = false, children }: { actif: boolean; 
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 4, flexWrap: "wrap" }}>
         <View style={{ flex: 1, minWidth: 420, maxWidth: 720 }}>{children}</View>
-        <Pressable onPress={() => setTour(!ouvert)} accessibilityRole="button" testID="faire-le-tour" accessibilityState={{ expanded: ouvert }}
+        <Pressable onPress={() => setTour(!ouvert)} accessibilityRole="button" testID="faire-le-tour" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
           style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: PAS * 2,
             paddingHorizontal: PAS * 6, borderRadius: RAYON.bloc, backgroundColor: hovered || ouvert ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
           <Ionicons name={ouvert ? "close-outline" : "compass-outline"} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
