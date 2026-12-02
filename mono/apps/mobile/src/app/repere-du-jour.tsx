@@ -55,8 +55,9 @@ export default function RepereDuJourEcran() {
       const producteurs = [...new Set(affichables.map(x => x.src.producteur).filter(Boolean))];
       const publie = datePublication(r.index);
       const maintenant = new Date();
-      const dateDuJour = maintenant.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-      const jourLong = maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      const dateDuJour = maintenant.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).replace(/^1 /, "1er ");
+      /* 01/12/2026 (méga-bench UX v2, UX-33) : « mardi 1er décembre », jamais « mardi 1 décembre ». */
+      const jourLong = maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }).replace(/ 1 /, " 1er ");
       const premier = affichables[0] || null;
       const suite = premier ? suiteDuFait(premier.f) as { contexte: string; action: string; chemin: "/argent" | "/vote" | "/qui-decide" } | null : null;
       const mot = motDuJour(maintenant) as { cle: string; titre: string; corps: string } | null;

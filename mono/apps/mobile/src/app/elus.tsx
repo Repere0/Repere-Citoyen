@@ -33,7 +33,9 @@ import { BadgeGroupe } from "../ui/badge-groupe";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
-import { nomPropre } from "@repere/core";
+import { chaineDecision, memeNom, nomPropre, ordinal } from "@repere/core";
+import { useSelection } from "../lib/selection";
+import { useCommuneChoisie } from "../lib/useCommune";
 
 /* LES FILTRES PAR FONCTION (porteur, 09/11/2026). L'annuaire porte les députés et les exécutifs
    régionaux ; sénateurs et conseillers départementaux n'y sont pas encore : le filtre le dit. */
@@ -59,6 +61,39 @@ function LigneElu({ item, groupes }: { item: Fiche; groupes: TableGroupes | null
       <Text style={TYPO.note}>{item.fonction} · {item.lieu}</Text>
       {groupe && groupe !== GROUPE_INCONNU ? <View style={{ flexDirection: "row" }}><BadgeGroupe groupe={groupe} /></View> : null}
     </CarteListe>
+  );
+}
+
+/* VOS ÉLUS D'ABORD (01/12/2026, porteur, décision C12 du méga-bench UX v2). Avec une commune choisie, l'annuaire s'ouvre
+   sur ses élus : le maire, les conseillers départementaux du canton, la présidence de région, le ou les députés, tels
+   que « Qui décide » les lit (chaineDecision, @repere/core), dans l'ordre de distance. Un élu que l'annuaire publie
+   ouvre sa fiche ; les autres ouvrent « Qui décide », où leur source est écrite. */
+function VosElus({ fiches }: { fiches: Fiche[] }) {
+  const { choix } = useSelection();
+  const { r } = useCommuneChoisie();
+  if (!choix || !r || !r.pret) return null;
+  const niveaux = chaineDecision({ fiche: r.d.fiche, paquet: r.paquet, index: r.index, deputes: r.deputes, elusRegion: r.elusRegion, dep: r.d.dep }) as
+    { niveau: string; personne?: { nom: string; role: string } | null; personnes?: { nom: string; role: string }[] }[];
+  const lignes = niveaux.flatMap(n => (n.personnes && n.personnes.length ? n.personnes : n.personne ? [n.personne] : [])
+    /* Le député : « Député, 1re circonscription », plutôt que la phrase de « Qui décide » répétée. */
+    .map((p: { nom: string; role: string; circo?: number }) => ({ ...p, role: n.niveau === "Assemblée nationale" && p.circo ? `Député, ${ordinal(p.circo)} circonscription` : p.role, niveau: n.niveau })));
+  if (!lignes.length) return null;
+  return (
+    <View style={{ gap: PAS * 2 }} testID="vos-elus">
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>{`Vos élus à ${choix.nom}`}</Text>
+      {lignes.map(l => {
+        const fiche = fiches.find(f => memeNom(f.nom, l.nom));
+        return (
+          <CarteListe key={`${l.niveau}-${l.nom}`} titre={nomPropre(l.nom)}
+            etiquette={`${nomPropre(l.nom)}, ${l.role}, ${l.niveau}`}
+            gauche={<AvatarElu nom={l.nom} taille={44} echelon={l.niveau === "Commune" ? "ville" : l.niveau === "Département" ? "dept" : l.niveau === "Région" ? "region" : "france"} />}
+            onPress={() => (fiche ? router.push({ pathname: "/annuaire-fiche", params: { ...fiche } }) : router.navigate("/qui-decide"))}>
+            <Text style={TYPO.note}>{l.role} · {l.niveau}</Text>
+          </CarteListe>
+        );
+      })}
+      <Text style={[TYPO.etiquette, { marginTop: PAS * 3 }]} {...niveauTitre(2)}>Tout l'annuaire</Text>
+    </View>
   );
 }
 
@@ -94,7 +129,7 @@ export default function Elus() {
   return (
     <View style={{ flex: 1, backgroundColor: couleurs.sol }}>
       <Stack.Screen options={{ title: "Élus", headerRight: () => <BoutonPartageTexte titre="Mes élus" chemin="elus" source="Sources officielles, indiquées sur chaque fiche." /> }} />
-      <FlatList
+      <FlatList role="main"
         {...MARQUE_DEFILEMENT}
         data={etat === ETATS.SERVI && !ABSENTS[fonction] ? trouves : []}
         keyExtractor={f => f.id}
@@ -108,6 +143,7 @@ export default function Elus() {
             <DatePublication />
             <Text style={TYPO.affiche} {...niveauTitre(1)}>Élus</Text>
             <Text style={TYPO.note}>Les députés et les exécutifs régionaux publiés par Repère. Chaque nom porte sa source.</Text>
+            <VosElus fiches={fiches} />
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
               borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
               <Loupe couleur={couleurs.sourd} />

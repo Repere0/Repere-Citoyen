@@ -240,6 +240,23 @@ test("repere du jour — histoire : un jour sur trois, troisième place ; sans e
     const vus = new Set(Array.from({ length: 60 }, (_, i) => motDuJour(new Date(2026, 10, 1 + i)).cle));
     assert.ok(vus.size > 10, `le mot change d'un jour à l'autre (${vus.size} mots en 60 jours)`);
   });
+  /* 01/12/2026 (porteur, décision C13 du méga-bench UX v2) : le mot du jour du 1er décembre 2026 était « UDI ». Le mot du
+     jour est un concept civique, jamais un parti ni un groupe politique : sur deux ans de tirages, aucun. */
+  test("mot du jour — jamais un parti ni un groupe politique (C13)", () => {
+    const partiOuGroupe = cle => /^(Parti politique|Mouvement politique|Sigle du groupe parlementaire)/.test(GLOSSAIRE[cle].corps);
+    const tires = Array.from({ length: 730 }, (_, i) => motDuJour(new Date(2026, 0, 1 + i)).cle);
+    const fautifs = [...new Set(tires.filter(partiOuGroupe))];
+    assert.deepEqual(fautifs, [], `partis ou groupes tirés : ${fautifs.join(", ")}`);
+    assert.notEqual(motDuJour(new Date(2026, 11, 1, 12)).cle, "udi");
+    assert.ok(new Set(tires).size > 30, "le tirage garde de la variété");
+  });
+  /* 01/12/2026 (UX-15) : « Les comptes les plus récents d'Amponville sont ceux de 2025 » n'est pas un fait du jour. */
+  test("repère du jour — jamais « les comptes les plus récents … sont ceux de … » (UX-15)", () => {
+    for (let i = 0; i < 120; i++) {
+      const faits = faitsDuJour(CONTEXTE(new Date(2026, 0, 1 + i, 12)));
+      assert.ok(!faits.some(f => /comptes les plus récents/.test(f.texte)), `jour ${i} : ${faits.map(f => f.texte).join(" | ")}`);
+    }
+  });
   test("suite d'un fait — chaque source mène à l'écran qui l'explique ; l'histoire n'a pas de suite", () => {
     assert.equal(suiteDuFait({ source: "comptes" }).chemin, "/argent");
     assert.equal(suiteDuFait({ source: "comptes-calcul" }).chemin, "/argent");

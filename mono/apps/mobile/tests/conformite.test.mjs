@@ -64,9 +64,16 @@ test("la politique de confidentialite existe, et l'ecran et le document disent l
   const ecran = fs.readFileSync(path.join(MOBILE, "src", "app", "confidentialite.tsx"), "utf8");
   /* 28/11/2026 (porteur) : tout ce que garde repere.profil est nommé (prénom, thèmes, points du quiz, sujets d'alerte),
      et les deux hébergeurs qui voient l'adresse IP aussi. */
-  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas", "points du quiz", "sujets d'alerte", "thèmes d'intérêt", "adresse IP", "Netlify", "Cloudflare", "Version du 28/11/2026"]) {
+  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas", "points du quiz", "sujets d'alerte", "thèmes d'intérêt", "adresse IP", "Netlify", "Cloudflare", "Version du 1er décembre 2026", "Oui, retenir", "Choisir un prénom"]) {
     assert.ok(doc.includes(cle), `docs/privacy-policy.md ne contient pas « ${cle} »`);
     assert.ok(ecran.includes(cle), `confidentialite.tsx ne contient pas « ${cle} »`);
+  }
+  /* 01/12/2026 (méga-bench UX v2, UX-30 ; C15) : la page décrit l'application telle qu'elle est. Depuis C1, la commune se
+     retient par la question « Retenir … ? · Oui, retenir », pas par une case ; depuis le 28/11, aucun prénom n'est demandé. */
+  /* 01/12/2026 (porteur) : aucune promesse d'un signalement que l'application ne fait pas. */
+  for (const perime of ["cochez", "Au premier lancement", "signalée dans l'application"]) {
+    assert.ok(!doc.includes(perime), `docs/privacy-policy.md décrit encore « ${perime} »`);
+    assert.ok(!ecran.includes(perime), `confidentialite.tsx décrit encore « ${perime} »`);
   }
   /* Step Up (25/11/2026) : la roue (ui/reglages.tsx) ouvre l'écran Réglages (app/reglages.tsx), qui porte les liens. */
   assert.ok(fs.readFileSync(path.join(MOBILE, "src", "ui", "reglages.tsx"), "utf8").includes('"/reglages"'), "la roue n'ouvre plus l'écran Réglages");

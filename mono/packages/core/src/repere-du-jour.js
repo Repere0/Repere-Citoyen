@@ -29,6 +29,7 @@ import { parHabitant } from "./visuels.js";
 import { visibleAuNiveau } from "./profil.js";
 import { GLOSSAIRE } from "./mots.js";
 import { de } from "./phrases.js";
+import { nomPropre } from "./langue.js";
 
 /* Échelon de chaque modèle : le vote et la circonscription sont nationaux (Assemblée) ;
    le budget et le maire sont locaux. Le réglage « Ma rue » écarte le national (profil.js). */
@@ -78,7 +79,8 @@ const BUDGET = [
   { id: "b-part-investir", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /investir/); return r ? `Sur 100 € dépensés à ${c.nom} en ${c.an} : ${r.v}.` : null; } },
   { id: "b-part-impots", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /impôts/); return r ? `Sur 100 € encaissés à ${c.nom} : ${r.v}.` : null; } },
   { id: "b-dette-recettes", source: "comptes-calcul", texte: c => { const r = trouve(c.rapports, /mois de recettes/); return r ? `L'encours de dette ${de(c.nom)} représente ${r.v}.` : null; } },
-  { id: "b-annee", source: "comptes", texte: c => c.an ? `Les comptes les plus récents ${de(c.nom)} sont ceux de ${c.an}.` : null },
+  /* 01/12/2026 (méga-bench UX v2, UX-15) : « Les comptes les plus récents d'Amponville sont ceux de 2025 » est retiré :
+     ce n'est pas un fait, c'est une date ; une petite commune le recevait comme fait du jour. */
   /* Évolutions entre deux exercices de la MÊME commune (V52) : un calcul, annoncé comme tel.
      Refusé faute de donnée : dotations de l'État, capacité d'autofinancement, dépenses de
      fonctionnement, charges de personnel au sens du compte (la ligne « comptes » ne les porte pas). */
@@ -112,7 +114,7 @@ export function exercicePrecedent(comptes, an) {
 const ELUS = [
   { id: "e-circonscription", source: "elus", texte: c => c.vote && c.vote.circo ? `${c.nom} est dans la ${ordinal(c.vote.circo)} circonscription.` : null },
   { id: "e-partagee", source: "elus", texte: c => c.nbCircos > 1 ? `${c.nom} est partagée entre ${c.nbCircos} circonscriptions : votre député dépend de votre adresse.` : null },
-  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire ${de(c.nom)} est ${c.maire}.` : null },
+  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire ${de(c.nom)} est ${nomPropre(c.maire)}.` : null },
   { id: "e-vote", source: "scrutin", texte: c => {
       const v = c.vote;
       if (!v || !v.sc || !v.sc.d) return null;
@@ -285,8 +287,11 @@ export function raccourcirFait(texte, { max = 60, visible = max } = {}) {
 
 /* Le mot du jour : un mot du dictionnaire, le même pour tout le monde le même jour. Tirage par empreinte de la
    date, jamais une mesure ni un choix éditorial. */
+/* 01/12/2026 (porteur, décision C13) : jamais un parti ni un groupe politique en mot du jour (le 1er décembre 2026, c'était
+   « UDI ») ; ils restent dans le dictionnaire, où on les cherche. Reconnus à leur définition, qui le dit en tête. */
+export const estPartiOuGroupe = entree => /^(Parti politique|Mouvement politique|Sigle du groupe parlementaire)/.test(String(entree && entree.corps || ""));
 export function motDuJour(date) {
-  const cles = Object.keys(GLOSSAIRE).sort();
+  const cles = Object.keys(GLOSSAIRE).filter(c => !estPartiOuGroupe(GLOSSAIRE[c])).sort();
   if (!cles.length) return null;
   const cle = cles[empreinte("mot:" + cleDuJour(date)) % cles.length];
   return { cle, titre: GLOSSAIRE[cle].titre, corps: GLOSSAIRE[cle].corps };
