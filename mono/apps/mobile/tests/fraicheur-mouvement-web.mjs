@@ -32,7 +32,7 @@ await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 {
   const ctxSouris = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
   const p2 = await ctxSouris.newPage();
-  await p2.goto(BASE + "/", { waitUntil: "networkidle" });
+  await p2.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(p2);
   /* 28/11/2026 (hotfix H2) : plus d'écrans de bienvenue au premier lancement ; le retour d'appui se vérifie sur le lien
      « Confidentialité » de l'accueil, posé avec la même règle (enfonce). */
   const terminer = p2.getByRole("link", { name: "Lire la page Confidentialité" });

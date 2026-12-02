@@ -8,6 +8,7 @@
  *   5. Soutenir : les trois gestes sans paiement ;
  *   6. tout du long : aucune erreur JavaScript, aucune adresse demandée ne porte un code de commune (invariant 2).
  * Usage : node apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811 */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
 let chromium;
@@ -24,7 +25,7 @@ page.on("pageerror", e => erreurs.push(e.message));
 page.on("request", r => demandees.push(r.url()));
 
 /* 1. Arrivée */
-await page.goto(BASE + "/", { waitUntil: "networkidle" });
+await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
 /* 28/11/2026 (hotfix H2) : plus de bienvenue à la première ouverture ; l'accueil dit l'accroche A. */
 await page.getByTestId("accroche").waitFor({ timeout: 15000 });
 verifier(true, "arrivée : l'accueil s'ouvre directement, avec l'accroche");

@@ -19,6 +19,7 @@
  *   node ../../scripts/serveur-statique.mjs dist-web 8811 &
  *   node tests/parcours-web.mjs http://localhost:8811 [dossier-captures]
  */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import fs from "node:fs";
@@ -127,15 +128,16 @@ for (const largeur of [360, 390, 430]) {
   const page = await navigateur.newPage({ viewport: { width: largeur, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const demandees = [];
   page.on("request", r => demandees.push(r.url()));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
 
   /* 28/11/2026 (porteur, hotfix H2) : premier lancement sans profil -> l'accueil EST l'onboarding. Pas de barrière,
      l'accroche A, et rien n'est gardé sur l'appareil tant que le lecteur n'a rien choisi. Le prénom, facultatif, se
      donne à la demande (onboarding-web.mjs le vérifie). */
   await page.getByTestId("accroche").waitFor({ timeout: 10000 });
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "premier lancement : pas de barrière, l'accueil d'abord");
-  verifier((await page.getByTestId("accroche").innerText()).trim() === "La vie publique, près de chez vous.", "accueil : l'accroche A");
-  verifier(await page.evaluate(() => localStorage.getItem("repere.profil")) === null, "premier lancement : rien n'est gardé sur l'appareil");
+  /* 02/12/2026 (onboarding en 3 étapes) : après « Commencer », l'étape 2 ; seule la réponse au prénom est gardée. */
+  verifier((await page.getByTestId("accroche").innerText()).trim() === "Où habitez-vous ?", "accueil : l'étape 2, « Où habitez-vous ? »");
+  verifier(await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("repere.profil") || "null"); return !!p && p.prenom === "" && p.prenomRepondu === true && localStorage.getItem("repere.departement") === null; }), "premier lancement : ni prénom ni commune gardés, seulement la réponse à l'étape 1");
 
   await chercher(page, COMMUNE.saisie);
   const resultat = page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first();
@@ -328,7 +330,7 @@ for (const largeur of [360, 390, 430]) {
      un accueil caché sous l'autre est justement le defaut. Le contrôle vient AVANT
      l'attente de l'accueil visible, pour que l'échec dise « deux accueils », pas « délai ». */
   await page.waitForTimeout(400);
-  const accueils = await page.getByText("Où habitez-vous ?").count();
+  const accueils = await page.getByPlaceholder("Votre ville ou code postal").count();
   verifier(accueils === 1, `${largeur}px : un seul accueil après « Revenir à l'accueil » (trouvé : ${accueils})`);
   await page.getByText("Où habitez-vous ?").filter({ visible: true }).first().waitFor({ timeout: 5000 });
   verifier(true, `${largeur}px : retour à l'accueil`);
@@ -339,7 +341,7 @@ for (const largeur of [360, 390, 430]) {
 {
   const page = await navigateur.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, "bassevelle");
   await page.getByRole("button", { name: /^Bassevelle,/ }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
@@ -357,7 +359,7 @@ for (const largeur of [360, 390, 430]) {
 {
   const page = await navigateur.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, "bassevelle");
   await page.getByRole("button", { name: /^Bassevelle,/ }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
@@ -373,7 +375,7 @@ for (const largeur of [360, 390, 430]) {
 {
   const page = await navigateur.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, "Lyon");
   await page.waitForTimeout(800);
   const t = await page.evaluate(() => document.body.innerText);
@@ -388,7 +390,7 @@ async function ouvrirAvecPanne(motif, onglet = null) {
   const page = await navigateur.newPage({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
   await page.route(motif, r => r.abort());
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   await page.waitForTimeout(1500);
@@ -424,7 +426,7 @@ async function montantA100ms(reduit) {
   const ctx = await navigateur.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: reduit ? "reduce" : "no-preference" });
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   /* Depuis le spike du 30/09/2026, le compteur anime vit sur l'ecran « Où va l'argent ». */
@@ -472,7 +474,7 @@ async function montantA100ms(reduit) {
     ls: Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])),
     ss: sessionStorage.length, cookies: document.cookie,
   }));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
@@ -485,36 +487,38 @@ async function montantA100ms(reduit) {
   verifier(st.ls["repere.departement"] === '{"d":"77","c":"77284"}' && Object.keys(st.ls).every(k => k === "repere.departement" || k === "repere.profil"),
     "mémoire : deux codes publics pour la commune, et seul « repere.profil » à côté (ADR 0006) " + JSON.stringify(st.ls));
   verifier(st.ss === 0 && st.cookies === "", "mémoire : ni sessionStorage, ni cookie");
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  /* 11/11/2026 : un seul accueil. Avec une commune gardée, l'application rouvre sur elle, sans geste. */
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
+  /* 02/12/2026 (onboarding en 3 étapes) : avec une commune gardée, l'application rouvre sur l'accueil (le tableau de
+     bord) ; Meaux y est, à un geste. */
+  await page.getByRole("button", { name: /^Voir ce qui se passe à Meaux/ }).first().click({ timeout: 15000 });
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
-  verifier(/Meaux/.test(await page.locator("body").innerText()), "mémoire : l'application rouvre directement sur Meaux");
+  verifier(/Meaux/.test(await page.locator("body").innerText()), "mémoire : l'accueil rouvre avec Meaux, à un geste");
   /* 01/12/2026 (C1) : « Oublier » vit dans Réglages. */
   await page.goto(BASE + "/reglages", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /Oublier Meaux sur cet appareil/ }).click();
   await page.waitForTimeout(300);
   st = await stockage();
-  verifier(Object.keys(st.ls).length === 0, "mémoire : « Oublier » efface tout " + JSON.stringify(st.ls));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  verifier(Object.keys(st.ls).filter(k => k !== "repere.profil").length === 0, "mémoire : « Oublier » efface la commune " + JSON.stringify(st.ls));
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await ouvrirRecherche(page);
-  await page.getByText("Où habitez-vous ?").waitFor({ timeout: 10000 });
+  await page.getByText("Où habitez-vous ?").first().waitFor({ timeout: 10000 });
   verifier(await page.getByText("Votre commune, sur cet appareil").count() === 0, "mémoire : oubliée, elle n'est plus proposée");
   /* Une valeur trafiquee n'est jamais affichee : elle est effacee. */
   await page.evaluate(() => localStorage.setItem("repere.departement", '{"d":"77","c":"<script>"}'));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await ouvrirRecherche(page);
-  await page.getByText("Où habitez-vous ?").waitFor({ timeout: 10000 });
+  await page.getByText("Où habitez-vous ?").first().waitFor({ timeout: 10000 });
   st = await stockage();
-  verifier(Object.keys(st.ls).length === 0 && await page.getByText("Votre commune, sur cet appareil").count() === 0,
+  verifier(Object.keys(st.ls).filter(k => k !== "repere.profil").length === 0 && await page.getByText("Votre commune, sur cet appareil").count() === 0,
     "mémoire : une valeur mal formée est effacée, jamais affichée");
   /* Un departement qui n'est pas celui de la commune (07/10/2026) : « 97 » pour
      97101 passait, parce que seuls les deux premiers chiffres etaient compares. */
   await page.evaluate(() => localStorage.setItem("repere.departement", '{"d":"97","c":"97101"}'));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await ouvrirRecherche(page);
-  await page.getByText("Où habitez-vous ?").waitFor({ timeout: 10000 });
+  await page.getByText("Où habitez-vous ?").first().waitFor({ timeout: 10000 });
   st = await stockage();
-  verifier(Object.keys(st.ls).length === 0 && await page.getByText("Votre commune, sur cet appareil").count() === 0,
+  verifier(Object.keys(st.ls).filter(k => k !== "repere.profil").length === 0 && await page.getByText("Votre commune, sur cet appareil").count() === 0,
     "mémoire : un département qui n'est pas celui de la commune (97 pour 97101) est effacé");
   const fautives = demandees.filter(u => adresseFautive(u) || /77284/.test(u));
   verifier(fautives.length === 0, "mémoire : aucune requête ne porte le code de la commune " + JSON.stringify(fautives));
@@ -534,7 +538,7 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   if (senatCoupe) await ctx.route("**/data/calendrier-senat.json", r => r.abort());
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
@@ -584,7 +588,7 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   const HAUTEUR = Number(process.env.REPERE_HAUTEUR_PLI || 844);
   const page = await navigateur.newPage({ viewport: { width: 390, height: HAUTEUR }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await chercher(page, COMMUNE.saisie);
   await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
@@ -615,7 +619,7 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
   const ouvrir = async () => {
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
     await chercher(page, COMMUNE.saisie);
     await page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first().click();
     await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });

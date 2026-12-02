@@ -8,6 +8,7 @@
  *   H4 — « Élections présidentielles » (singulier), promesse « Personne ne sait que vous êtes là » (inexacte).
  *   H5 — EcoS, Dem, DR et UDR avaient la même couleur dans l'hémicycle.
  * Usage : node apps/mobile/tests/hotfix-ux-web.mjs http://localhost:8811 [dossier de captures] */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 
@@ -39,20 +40,24 @@ async function ouvrir(chemin, { profil = null, commune = null } = {}) {
 /* ── H2 + H4 (accueil) : la toute première ouverture ─────────────────────────────────────────────── */
 {
   const { contexte, page, erreurs } = await ouvrir("/");
+  /* 02/12/2026 (porteur, onboarding en 3 étapes) : la décision H2 (« aucune barrière ») est remplacée : l'étape 1 couvre
+     l'accueil (la promesse, le prénom facultatif, « Commencer »), puis l'étape 2 est la recherche. */
   const barriere = await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false);
-  verifier(!barriere, "H2 · première ouverture : aucune barrière de bienvenue par-dessus l'accueil");
-  const h1 = page.getByRole("heading", { name: "La vie publique, près de chez vous." });
-  verifier(await h1.count() === 1, "H2 · l'accroche A est le titre de l'accueil");
+  verifier(barriere, "H2 · première ouverture : l'étape 1 (bienvenue) couvre l'accueil");
+  verifier(await page.getByRole("heading", { name: "La vie publique, près de chez vous." }).count() === 1, "H2 · la promesse est le titre de l'étape 1");
+  await passerBienvenue(page);
+  const h1 = page.getByRole("heading", { name: "Où habitez-vous ?" });
+  verifier(await h1.count() === 1, "H2 · étape 2 : « Où habitez-vous ? » est le titre de l'accueil");
   const texte = await page.locator("body").innerText();
-  verifier(texte.includes("Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date."), "H2 · le sous-titre de l'accroche A");
   const champ = page.getByPlaceholder("Votre ville ou code postal");
   const boite = await champ.boundingBox();
   verifier(boite && boite.y + boite.height <= 844 * 0.6, `H2 · la recherche de commune est dans le haut de l'écran (finit à ${boite && Math.round(boite.y + boite.height)} px sur 844)`);
   verifier(!texte.includes("Choisir mes sujets"), "H2 · sans commune, pas de carte d'alertes « Choisir mes sujets »");
   verifier(texte.includes("Sans compte, sans traceur publicitaire."), "H2 · la ligne de confidentialité est sous la recherche");
   verifier(!texte.includes("Personne ne sait que vous êtes là"), "H4 · la promesse inexacte a disparu");
-  const profil = await page.evaluate(() => localStorage.getItem("repere.profil"));
-  verifier(profil === null, "H2 · rien n'est gardé sur l'appareil tant que le lecteur n'a rien choisi");
+  const profil = JSON.parse(await page.evaluate(() => localStorage.getItem("repere.profil")) || "null");
+  verifier(profil && profil.prenom === "" && profil.prenomRepondu === true, "H2 · « Commencer » sans prénom : seule la réponse est gardée, aucun prénom");
+  verifier(await page.evaluate(() => localStorage.getItem("repere.departement")) === null, "H2 · aucune commune gardée tant que le lecteur ne l'a pas demandé");
   if (CAP) await page.screenshot({ path: `${CAP}/hotfix-accueil.png` });
   /* Le parcours entier en un écran : taper, choisir, arriver chez soi. */
   const parcours = await (async () => {

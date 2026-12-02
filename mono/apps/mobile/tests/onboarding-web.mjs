@@ -26,26 +26,45 @@ const nouveau = async () => {
 };
 const lireProfil = page => page.evaluate(() => JSON.parse(localStorage.getItem("repere.profil") || "null"));
 
-/* 1. Première ouverture : l'accueil, l'accroche, la recherche ; rien de gardé */
+/* 1. ÉTAPE 1 (02/12/2026, porteur, onboarding en 3 étapes) : à la première ouverture, l'écran de bienvenue couvre
+   l'accueil : le logo, la promesse, « Comment doit-on vous appeler ? » (facultatif), « Commencer ». Rien n'est gardé
+   avant « Commencer ». ÉTAPE 2 : l'accueil devient « Où habitez-vous ? », avec une illustration et la recherche. */
 {
   const { contexte, page, erreurs } = await nouveau();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.getByTestId("accroche").waitFor({ timeout: 10000 });
-  verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "première ouverture : aucune barrière de bienvenue");
-  verifier((await page.getByTestId("accroche").innerText()).trim() === "La vie publique, près de chez vous.", "première ouverture : la promesse (V1.1, 02/12/2026)");
-  verifier(await page.getByLabel(/Où habitez-vous/).isVisible(), "première ouverture : la recherche de commune est là");
-  /* V1.1 (02/12/2026, porteur) : la promesse, ses trois preuves et la recherche, dans le PREMIER écran (390 × 844). */
-  const preuves = page.getByTestId("preuve");
-  verifier(await preuves.count() === 3, `première ouverture : trois preuves de valeur (${await preuves.count()})`);
-  for (const loc of [page.getByTestId("accroche"), preuves.last(), page.getByLabel(/Où habitez-vous/)]) {
-    const b = await loc.boundingBox({ timeout: 3000 }).catch(() => null);
-    verifier(b && b.y + b.height <= 844, `premier écran : visible sans défiler (bas à ${b && Math.round(b.y + b.height)} px)`);
-  }
-  verifier(!(await page.getByLabel(/Votre prénom/).isVisible().catch(() => false)), "première ouverture : aucun champ prénom avant la commune");
+  await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+  verifier(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false), "étape 1 : la bienvenue couvre l'accueil à la première ouverture");
+  verifier((await page.getByTestId("promesse").innerText().catch(() => "")).trim() === "La vie publique, près de chez vous.", "étape 1 : la promesse");
+  verifier(await page.getByTestId("logo-bienvenue").count() === 1, "étape 1 : le logo");
+  verifier(await page.getByText("Comment doit-on vous appeler ?").count() === 1, "étape 1 : la question du prénom, facultative");
+  const commencer = await page.getByRole("button", { name: /^Commencer/ }).boundingBox({ timeout: 3000 }).catch(() => null);
+  verifier(commencer && commencer.height >= 48 && commencer.y + commencer.height <= 844, `étape 1 : « Commencer », 48 px au moins, dans le premier écran (${commencer && Math.round(commencer.height)} px, bas à ${commencer && Math.round(commencer.y + commencer.height)} px)`);
+  verifier(await lireProfil(page) === null, "étape 1 : rien n'est gardé avant « Commencer »");
+  if (CAP) await page.screenshot({ path: `${CAP}/etape-1.png` });
+  await page.getByRole("button", { name: /^Commencer/ }).click().catch(() => {});
+  await page.getByTestId("barriere-bienvenue").waitFor({ state: "detached", timeout: 10000 }).catch(() => {});
+  const p = await lireProfil(page);
+  verifier(p && p.prenom === "" && p.prenomRepondu === true, `« Commencer » sans prénom : aucun prénom gardé, la réponse gardée (${JSON.stringify(p && [p.prenom, p.prenomRepondu])})`);
+  await page.waitForTimeout(800);
+  verifier((await page.getByTestId("accroche").innerText().catch(() => "")).trim() === "Où habitez-vous ?", "étape 2 : « Où habitez-vous ? »");
+  verifier(await page.getByTestId("illustration-commune").isVisible().catch(() => false), "étape 2 : une illustration");
+  const champ = await page.getByLabel(/Où habitez-vous/).boundingBox({ timeout: 3000 }).catch(() => null);
+  verifier(champ && champ.y + champ.height <= 844, `étape 2 : la recherche dans le premier écran (bas à ${champ && Math.round(champ.y + champ.height)} px)`);
+  if (CAP) await page.screenshot({ path: `${CAP}/etape-2.png` });
   verifier(!(await page.getByTestId("bandeau-decouverte").isVisible().catch(() => false)), "ouverture directe : pas de bandeau « Personnaliser » (réservé aux liens partagés)");
-  verifier(await lireProfil(page) === null, "première ouverture : rien n'est gardé sur l'appareil");
-  if (CAP) await page.screenshot({ path: `${CAP}/accueil-premiere.png` });
   verifier(erreurs.length === 0, "première ouverture : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
+  await contexte.close();
+}
+
+/* 1 bis. Étape 1 avec un prénom : il est gardé, nettoyé, et l'étape 2 dit bonjour. */
+{
+  const { contexte, page } = await nouveau();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+  await page.getByLabel(/Votre prénom/).fill(" marie ").catch(() => {});
+  await page.getByRole("button", { name: /^Commencer/ }).click().catch(() => {});
+  await page.getByTestId("bonjour").waitFor({ timeout: 10000 }).catch(() => {});
+  verifier((await page.getByTestId("bonjour").innerText().catch(() => "")).trim() === "Bonjour marie", "étape 2 : « Bonjour marie »");
   await contexte.close();
 }
 
@@ -55,7 +74,7 @@ const lireProfil = page => page.evaluate(() => JSON.parse(localStorage.getItem("
   await page.goto(BASE + "/reglages", { waitUntil: "networkidle" });
   await page.getByTestId("changer-prenom").click();
   await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 });
-  verifier(await page.getByText("Comment souhaitez-vous qu'on vous appelle ?").count() === 1, "à la demande : la question du prénom, un seul écran");
+  verifier(await page.getByText("Comment doit-on vous appeler ?").count() === 1, "à la demande : la question du prénom, un seul écran");
   for (const nom of [/^Continuer$/, /^Continuer sans prénom/]) {
     const b = await page.getByRole("button", { name: nom }).boundingBox({ timeout: 3000 }).catch(() => null);
     verifier(b && b.height >= 44, `bienvenue : cible tactile de 44 px au moins (${String(nom)} : ${b && Math.round(b.height)} px)`);
@@ -126,35 +145,31 @@ for (const [saisie, quoi] of [[null, "« Passer »"], ["12345", "une saisie refu
   await contexte.close();
 }
 
-/* 5. La carte du prénom (V1.1, 02/12/2026) : jamais à la première ouverture ; à la suivante si la commune est retenue,
-   sans prénom ni réponse, une fois la question des alertes réglée (une seule proposition à la fois). « Non merci » est
-   définitif. */
+/* 5. ÉTAPE 3 (02/12/2026) : une fois la commune choisie et retenue, l'accueil est le tableau de bord : « Bonjour »,
+   la commune, et les quatre cartes (Présidentielle 2027, Le Parlement, Trouver mes élus, Outils). */
 {
   const { contexte, page } = await nouveau();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await passerBienvenue(page);
   await page.getByLabel(/Où habitez-vous/).fill("Melun");
-  await page.getByRole("button", { name: /^Melun/ }).first().click();
-  await page.getByTestId("question-retenir").waitFor({ timeout: 15000 });
-  await page.getByRole("button", { name: /^Oui, retenir Melun/ }).click();
   await page.waitForTimeout(800);
-  verifier(await page.getByTestId("carte-prenom").count() === 0, "carte du prénom : absente à la première ouverture, même commune retenue");
-  /* La question des alertes réglée (« Pas maintenant » garde []), comme un lecteur qui y a déjà répondu. */
-  await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("repere.profil") || "{}"); p.alertes = []; localStorage.setItem("repere.profil", JSON.stringify(p)); });
+  await page.getByRole("button", { name: /^Melun/ }).first().click();
+  await page.getByTestId("question-retenir").waitFor({ timeout: 15000 }).catch(() => {});
+  verifier(await page.getByTestId("question-retenir").isVisible().catch(() => false), "étape 2 : la commune choisie, Repère propose de la retenir");
+  await page.getByRole("button", { name: /^Oui, retenir Melun/ }).click().catch(() => {});
+  await page.waitForTimeout(600);
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.getByTestId("carte-prenom").waitFor({ timeout: 15000 }).catch(() => {});
-  verifier(await page.getByTestId("carte-prenom").isVisible().catch(() => false), "carte du prénom : proposée à l'ouverture suivante");
-  if (CAP) await page.screenshot({ path: `${CAP}/carte-prenom.png` });
-  const b = await page.getByTestId("carte-prenom").boundingBox().catch(() => null);
-  verifier(b && b.y + b.height <= 844 * 2, `carte du prénom : dans les deux premiers écrans (bas à ${b && Math.round(b.y + b.height)} px)`);
-  await page.getByRole("button", { name: /^Non merci/ }).click();
-  await page.waitForTimeout(500);
-  const p = await lireProfil(page);
-  verifier(p && p.prenomRepondu === true && p.prenom === "", "« Non merci » : la réponse est gardée, aucun prénom");
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.waitForTimeout(2500);
-  verifier(await page.getByTestId("carte-prenom").count() === 0, "« Non merci » : la carte ne revient pas");
+  await page.getByTestId("bonjour").waitFor({ timeout: 10000 }).catch(() => {});
+  verifier(await page.getByTestId("bonjour").isVisible().catch(() => false), "étape 3 : l'accueil dit bonjour");
+  verifier(await page.getByTestId("illustration-commune").count() === 0, "étape 3 : plus d'illustration de recherche");
+  for (const t of ["Présidentielle 2027", "Le Parlement", "Trouver mes élus", "Outils"]) {
+    const b = await page.getByRole("link", { name: new RegExp("^" + t) }).first().boundingBox({ timeout: 3000 }).catch(() => null);
+    verifier(b && b.y < 844, `étape 3 : la carte « ${t} » commence dans le premier écran (${b && Math.round(b.y)} px)`);
+  }
+  await page.waitForTimeout(1500);
+  if (CAP) await page.screenshot({ path: `${CAP}/etape-3.png` });
   const cles = await page.evaluate(() => Object.keys(localStorage));
-  verifier(cles.every(k => k === "repere.profil" || k === "repere.departement"), "carte du prénom : aucune autre clé (" + cles.join(", ") + ")");
+  verifier(cles.every(k => k === "repere.profil" || k === "repere.departement"), "aucune autre clé (" + cles.join(", ") + ")");
   await contexte.close();
 }
 

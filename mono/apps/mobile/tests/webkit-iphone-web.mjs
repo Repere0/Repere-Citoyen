@@ -14,6 +14,7 @@
  * donc pas reproduire le bug du porteur. Ici, on envoie de vrais gestes (molette et doigt).
  *
  * Usage : node apps/mobile/tests/webkit-iphone-web.mjs http://localhost:8811 [dossier de captures] */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const require_ = createRequire(process.cwd() + "/");
 const { webkit, devices } = require_("playwright");
@@ -41,7 +42,7 @@ const neuf = async (init) => {
 /* ───── 1. LE LOGO : combien d'elements concentriques, et de quelle couleur ───── */
 {
   const { ctx, page, erreurs } = await neuf();
-  await page.goto(BASE + "/", { waitUntil: "load" });
+  await page.goto(BASE + "/", { waitUntil: "load" }); await passerBienvenue(page);
   await page.getByRole("heading", { name: "Repère" }).waitFor({ timeout: 30000 });
   await page.waitForTimeout(1200);
   if (CAP) await page.screenshot({ path: `${CAP}/webkit-logo.png` });
@@ -75,7 +76,7 @@ const neuf = async (init) => {
 /* ───── 2. L'ONBOARDING (28/11/2026, hotfix H2) : l'accueil EST l'onboarding ───── */
 {
   const { ctx, page, erreurs } = await neuf();
-  await page.goto(BASE + "/", { waitUntil: "load" });
+  await page.goto(BASE + "/", { waitUntil: "load" }); await passerBienvenue(page);
   await page.waitForTimeout(4000);
   const url = page.url();
   dit("adresse apres 4 s : " + url);

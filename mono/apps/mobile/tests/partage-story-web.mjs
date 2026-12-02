@@ -17,6 +17,7 @@
  * (captureRef). Dans un navigateur, cette capture echoue et l'application partage le
  * texte seul (use-partage-story.ts). La mise en page est la meme ; le moteur de rendu
  * de l'image, non. A verifier sur appareil. */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import fs from "node:fs";
@@ -120,7 +121,7 @@ async function controler(nom) {
   verifier(!m.horsZone.length, `${nom} : aucun texte dans les zones masquées par Instagram${m.horsZone.length ? " : " + JSON.stringify(m.horsZone) : ""}`);
 }
 
-await p.goto(BASE + "/", { waitUntil: "networkidle" });
+await p.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(p);
 await p.getByLabel(/Où habitez-vous/).fill("meaux");
 await p.getByRole("button", { name: /^Meaux,/ }).first().click();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });

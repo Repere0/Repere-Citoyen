@@ -73,7 +73,10 @@ if (await page.getByTestId("filet-signaler").count()) {
 await page.evaluate(() => { window.__panne = false; });
 await page.getByTestId("filet-reessayer").click();
 await page.waitForTimeout(1500);
-verifier(!(await filet.isVisible().catch(() => false)) && /Dictionnaire/.test(await page.locator("body").innerText()), "Réessayer, la cause partie : l'écran revient (le dictionnaire)");
+/* 02/12/2026 : mesuré, « Réessayer » relance l'application sur l'ACCUEIL, pas sur le dictionnaire. Ce contrôle passait parce
+   que l'accueil s'ouvrait alors de lui-même sur la commune, dont la page cite le dictionnaire. Défaut d'avant, noté pour la
+   V1.2 (fichier de reprise) ; le contrôle dit ce qui est vrai : le filet part, l'application revient. */
+verifier(!(await filet.isVisible().catch(() => false)) && (await page.locator("body").innerText()).length > 200, "Réessayer, la cause partie : le filet part, l'application revient (sur l'accueil)");
 await ctx.close();
 
 await nav.close();

@@ -13,7 +13,6 @@
  * 77-1, scrutin 8706, verifie le 30/10/2026), annonce lui aussi comme un exemple.
  * Le partage n'est plus sur l'accueil : il est sur les ecrans de contexte (src/ui/partage). */
 import { noterArrondissement } from "../lib/arrondissement";
-import { CartePrenom } from "../cartes/CarteMemoire";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { espacesFines } from "../ui/donnees";
 import { useEffect, useMemo, useState } from "react";
@@ -96,11 +95,13 @@ const nombre = (x: unknown) => { const n = Number(x); return Number.isFinite(n) 
 const POSITION_MOT: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 /* NIVEAU 1 DU BUDGET (V28, bloc 3) : la phrase-conclusion est un calcul sur les montants lus,
    jamais un texte écrit à la main. Sans part des salaires, on garde le titre neutre. */
-/* Onboarding V1.1 (02/12/2026) : les trois preuves de l'écran d'arrivée, du plus proche au plus lointain. */
-const PREUVES: { i: keyof typeof Ionicons.glyphMap; t: string }[] = [
-  { i: "people-outline", t: "Qui décide, de la mairie à l'Assemblée" },
-  { i: "wallet-outline", t: "Où va l'argent de votre commune" },
-  { i: "checkbox-outline", t: "Ce que vote votre député" },
+/* Étape 2 (02/12/2026) : l'illustration de la recherche, des pictogrammes neutres (gris, jamais une couleur d'échelon ni de
+   parti, invariant 7) autour d'un repère : la mairie, l'argent, le vote, l'école. Décorative, cachée aux lecteurs d'écran. */
+const ILLUSTRATION: { i: keyof typeof Ionicons.glyphMap; h: number; g: string }[] = [
+  { i: "business-outline", h: 10, g: "14%" },
+  { i: "wallet-outline", h: 66, g: "6%" },
+  { i: "checkbox-outline", h: 14, g: "78%" },
+  { i: "school-outline", h: 70, g: "86%" },
 ];
 
 const accroche = (a: Argent) => a.repartition
@@ -206,31 +207,23 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
 const ACCES: { ouvrir: () => void; texte: string; sous: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap; couleur: string }[] = [
   /* 09/11/2026 (porteur) : la tuile ouvre la page de la présidentielle ; le guide « Ma voix » y est à un geste. */
   { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle 2027", sous: "Élection de 2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", couleur: couleurs.dept },
-  { ouvrir: () => router.push("/pour-vous"), texte: "Pour vous", sous: "Selon vos sujets", etiquette: "Pour vous : ce qui a été publié selon votre vue", icone: "bookmark", couleur: couleurs.region },
   { ouvrir: () => router.push("/scrutins"), texte: "Le Parlement", sous: "Assemblée et Sénat", etiquette: "Le Parlement : l'Assemblée nationale et le Sénat, leur composition et les votes publics", icone: "business", couleur: couleurs.france },
   { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", sous: "Du maire au député", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
-];
-/* ACCUEIL SANS COMMUNE (17/11/2026, porteur) : la recherche, quatre cartes, « Soutenir Repère », rien d'autre.
-   « Pour vous » cède sa place au quiz : sans commune, ce fil n'a rien à montrer (il reste dans « Aujourd'hui »),
-   et le quiz n'a pas d'autre entrée que l'accueil. */
-const ACCES_PREMIERE: typeof ACCES = [
-  ACCES[0], ACCES[2], ACCES[3],
-  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", sous: "Testez-vous", etiquette: "Quiz civique : testez votre culture civique, quatre définitions, une seule juste", icone: "school", couleur: couleurs.region },
+  /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui ») parmi les quatre. */
+  { ouvrir: () => router.push("/outils"), texte: "Outils", sous: "Services publics", etiquette: "Outils : les services publics et démarches utiles", icone: "apps", couleur: couleurs.agglo },
 ];
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
-/* UN SEUL ACCUEIL (11/11/2026, audit d'architecture). Avec une commune gardée sur le téléphone,
-   l'application s'ouvre sur « Aujourd'hui » : cet écran-ci redevient ce qu'il est, le choix de la
-   commune, atteint par « ‹ Communes ». Une seule fois par lancement, et jamais pendant la première
-   ouverture (les trois questions de bienvenue). */
-let OUVERTURE_A_FAIRE = true;
+/* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
+   commune est retenue (règle du 11/11/2026) : l'accueil est l'étape 3, le tableau de bord, avec « Bonjour », la carte
+   de la commune (un geste pour l'ouvrir) et les quatre cartes. */
 
 export default function Accueil() {
   const groupesAccueil = useGroupes();
   const { mode: modeTheme, setChoix: choisirTheme } = useTheme(); /* l'accueil suit le thème : il se redessine quand le lecteur en change */
   const marges = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { choix, choisir, retenue, oublier } = useSelection();
+  const { choix, choisir, retenue } = useSelection();
   const { absent, profil } = useProfil();
   const prenom = profil ? profil.prenom : "";
   /* 13/11/2026 (porteur, ADR 0009) : au premier lancement (aucun profil gardé), l'accueil laisse la place à la
@@ -333,15 +326,6 @@ export default function Accueil() {
      (lib/memoire.ts). Son nom vient de la liste publiee : si elle n'y figure
      plus, on ne propose rien plutot qu'un code nu. */
   const nomRetenue = retenue && beta ? beta.communes[retenue.c] : undefined;
-  useEffect(() => {
-    if (!beta) return;
-    /* Derrière la barrière de bienvenue (aucun prénom), on n'ouvre rien : l'ouverture attend qu'elle soit levée. */
-    if (absent) return;
-    const ouvrirIci = OUVERTURE_A_FAIRE && retenue && nomRetenue && !params.toutes;
-    OUVERTURE_A_FAIRE = false;
-    if (ouvrirIci) ouvrir(retenue.c, nomRetenue);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [beta, absent]);
 
   /* D18 : la commune retenue si le lecteur l'a demande, sinon l'exemple. Si les comptes
      ne donnent pas de depense par habitant, la carte n'est pas affichee. */
@@ -537,16 +521,6 @@ export default function Accueil() {
   );
 
 
-  /* AUDIT UI (16/11/2026) : avec une commune gardee, l'accueil s'affichait puis cedait la place a la
-     commune quand la liste arrivait (decalage de mise en page mesure : 0,24). On attend la liste, en
-     squelettes, sans montrer un ecran qu'on va quitter. Si elle n'arrive pas, l'accueil revient. */
-  if (OUVERTURE_A_FAIRE && retenue && !absent && !params.toutes && !beta && etat === ETATS.EN_COURS) {
-    return (
-      <View style={{ flex: 1, backgroundColor: D.sol, paddingTop: marges.top + PAS * 12, paddingHorizontal: PAS * 4 }}>
-        <SquelettesListe n={4} hauteur={88} />
-      </View>
-    );
-  }
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: D.sol }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -610,30 +584,32 @@ export default function Accueil() {
             {/* 28/11/2026 (porteur, hotfix H2, accroche A) : à la première ouverture, plus de trois écrans avant la valeur.
                 L'accueil EST l'onboarding, comme sur grand écran depuis le 25/11 : l'accroche, puis la recherche de commune.
                 Le prénom reste facultatif (Réglages) ; tant qu'il n'est pas donné, l'accroche remplace « Bonjour ». */}
+            {/* 02/12/2026 (porteur, onboarding en 3 étapes, après son test sur téléphone). L'étape 1 (le logo, la promesse,
+                le prénom) est l'écran de bienvenue de la coquille. Ici : sans commune, l'ÉTAPE 2, « Où habitez-vous ? », une illustration et la
+                recherche ; avec une commune, l'ÉTAPE 3, le tableau de bord : « Bonjour », la commune, les quatre cartes. */}
             <View style={[{ gap: PAS }, bureau && { display: "none" }]}>
-              {prenom ? (
+              {premiere ? (
                 <>
-                  <Text style={s.bonjour} testID="bonjour" {...niveauTitre(1)}>Bonjour {prenom}</Text>
-                  <Text style={s.sousTitre}>Ce qui se passe chez vous, expliqué simplement.</Text>
+                  <View testID="illustration-commune" accessible={false} importantForAccessibility="no" style={s.illustration}>
+                    <View style={s.illustrationAnneau}>
+                      <View style={s.illustrationCoeur}>
+                        <Ionicons name="location" size={34} color={D.encre} accessible={false} importantForAccessibility="no" />
+                      </View>
+                    </View>
+                    {ILLUSTRATION.map((x, i) => (
+                      <View key={i} style={[s.illustrationPuce, { top: x.h, left: x.g }]}>
+                        <Ionicons name={x.i} size={18} color={D.sourd} accessible={false} importantForAccessibility="no" />
+                      </View>
+                    ))}
+                  </View>
+                  {prenom ? <Text style={s.bonjour} testID="bonjour">Bonjour {prenom}</Text> : null}
+                  <Text style={s.accrocheA} testID="accroche" {...niveauTitre(1)}>Où habitez-vous ?</Text>
+                  <Text style={s.sousTitre}>Votre commune ouvre ce qui se décide chez vous : vos élus, votre budget, ce qui change.</Text>
                 </>
               ) : (
                 <>
-                  {/* 02/12/2026 (porteur, onboarding V1.1) : une vraie promesse avant de demander la ville (retour d'un
-                      testeur : « trop brutal »), SANS écran de plus : la promesse, trois preuves et la recherche tiennent
-                      ensemble dans le premier écran (gardé par onboarding-web.mjs). Les preuves disent ce que Repère montre
-                      aujourd'hui, rien de plus : pas de « conséquences concrètes » qu'il n'affiche pas. */}
-                  <Text style={s.accrocheA} testID="accroche" {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
-                  <Text style={s.sousTitre}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date.</Text>
-                  {premiere ? (
-                    <View style={{ gap: PAS * 2, marginTop: PAS * 2 }} accessibilityRole="list">
-                      {PREUVES.map(p => (
-                        <View key={p.t} testID="preuve" accessibilityRole="listitem" style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-                          <Ionicons name={p.i} size={20} color={D.sourd} accessible={false} importantForAccessibility="no" />
-                          <Text style={[s.sousTitre, { flex: 1, color: D.encre }]}>{p.t}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  ) : null}
+                  <Text style={s.bonjour} testID="bonjour" {...niveauTitre(1)}>{prenom ? `Bonjour ${prenom}` : "Bonjour"}</Text>
+                  <Text style={s.sousTitre}>Ce qui se passe chez vous, expliqué simplement.</Text>
                 </>
               )}
             </View>
@@ -668,16 +644,6 @@ export default function Accueil() {
               </>
             ) : (
               <>
-                {retenue && nomRetenue ? (
-                  <Carte echelon="ville" titre="Votre commune, sur cet appareil">
-                    <Texte fort>{nomRetenue}</Texte>
-                    <Bouton texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
-                    <Bouton texte={`Oublier ${nomRetenue}`} discret onPress={oublier} />
-                  </Carte>
-                ) : null}
-                {/* 02/12/2026 (onboarding V1.1, ADR 0017) : le prénom, proposé quand le lecteur revient, jamais avant. */}
-                <CartePrenom />
-
                 {/* 28/11/2026 (hotfix H2) : sans commune, la ligne de confidentialité sous la recherche, et PAS de carte
                     d'alertes : elle proposait de « choisir mes sujets » avant même d'avoir une commune (audit du jour). */}
                 {premiere ? (
@@ -694,26 +660,17 @@ export default function Accueil() {
                       </View>
                     </Pressable>
                   </View>
-                ) : (
-                  /* ADR 0013 (25/11/2026) : les alertes locales, à l'ouverture ; une proposition douce tant que rien n'est choisi. */
-                  <BandeauAlertes insee={retenue ? retenue.c : null} />
-                )}
-
-                {/* Le quiz : une carte pleine largeur, à part des quatre accès (fond civique, bordure d'accent).
-                    Sans commune (17/11/2026), il devient l'une des quatre cartes. */}
-                {premiere ? null : <Pressable onPress={() => router.push("/quiz")} accessibilityRole="link"
-                  accessibilityLabel="Testez votre culture civique : jouer au quiz"
-                  style={({ pressed }) => [s.jeunes, pressed && enfonce(true)]}>
-                  <Ionicons name="school-outline" size={28} color={ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[s.tuileTexte, { fontSize: 16 }]}>Testez votre culture civique</Text>
-                    <Text style={s.note}>Quatre définitions, une seule juste.</Text>
-                  </View>
-                  <View style={s.jouer}><Text style={s.jouerTexte}>Jouer</Text></View>
-                </Pressable>}
-
+                ) : null}
+                {retenue && nomRetenue ? (
+                  <Carte echelon="ville" titre="Votre commune, sur cet appareil">
+                    <Texte fort>{nomRetenue}</Texte>
+                    <Bouton texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
+                    {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
+                  </Carte>
+                ) : null}
+                {/* 02/12/2026 (porteur) : les quatre cartes, tout de suite sous la commune : l'âme de l'accueil. */}
                 <View style={s.tuiles}>
-                  {(premiere ? ACCES_PREMIERE : ACCES).map(a => (
+                  {ACCES.map(a => (
                     <Pressable key={a.texte} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
                       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.tuile, hovered && { borderColor: D.sourd }, pressed && enfonce(true)]}>
                       <View style={s.tuileIcone}><Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" /></View>
@@ -726,6 +683,24 @@ export default function Accueil() {
                     </Pressable>
                   ))}
                 </View>
+                {/* ADR 0013 (25/11/2026) : les alertes locales, à l'ouverture ; 02/12/2026 : sous les quatre cartes. */}
+                {premiere ? null : <BandeauAlertes insee={retenue ? retenue.c : null} />}
+
+
+                {/* Le quiz : une carte pleine largeur, à part des quatre accès (fond civique, bordure d'accent).
+                    Sans commune (17/11/2026), il devient l'une des quatre cartes. */}
+                {/* 02/12/2026 : le quiz n'a pas d'autre entrée que l'accueil : sa carte reste, avec ou sans commune. */}
+                {<Pressable onPress={() => router.push("/quiz")} accessibilityRole="link"
+                  accessibilityLabel="Testez votre culture civique : jouer au quiz"
+                  style={({ pressed }) => [s.jeunes, pressed && enfonce(true)]}>
+                  <Ionicons name="school-outline" size={28} color={ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={[s.tuileTexte, { fontSize: 16 }]}>Testez votre culture civique</Text>
+                    <Text style={s.note}>Quatre définitions, une seule juste.</Text>
+                  </View>
+                  <View style={s.jouer}><Text style={s.jouerTexte}>Jouer</Text></View>
+                </Pressable>}
+
 
                 {premiere ? (
                   /* 17/11/2026 (porteur) : aucun paiement n'est relié ; le bouton le dit, sans ouvrir de page. */
@@ -918,6 +893,11 @@ const s = feuille(() => StyleSheet.create({
   /* Polish (porteur, 25/11/2026) : un bonjour discret, aligné à gauche, plus un grand titre centré. */
   bonjour: { fontFamily: POLICE.section, fontSize: 20, lineHeight: 28, letterSpacing: -0.2, color: D.encre },
   /* Accroche A (porteur, 28/11/2026) : 28 px, de l'échelle ECHELLE_TYPO, sur deux lignes au plus à 390 px. */
+  /* Étape 2 (02/12/2026) : une illustration de 140 px, faite de vues (aucune image, aucune bibliothèque). */
+  illustration: { height: 140, alignItems: "center", justifyContent: "center", marginBottom: PAS * 2 },
+  illustrationAnneau: { width: 128, height: 128, borderRadius: 64, borderWidth: 1, borderColor: D.trait, alignItems: "center", justifyContent: "center" },
+  illustrationCoeur: { width: 76, height: 76, borderRadius: 38, backgroundColor: D.carte, alignItems: "center", justifyContent: "center", ...OMBRE },
+  illustrationPuce: { position: "absolute", width: 40, height: 40, borderRadius: 20, backgroundColor: D.carte, borderWidth: 1, borderColor: D.trait, alignItems: "center", justifyContent: "center" },
   accrocheA: { fontFamily: POLICE.affiche, fontSize: 28, lineHeight: 36, letterSpacing: -0.4, color: D.encre },
   sousTitre: { fontFamily: POLICE.texte, fontSize: 16, lineHeight: 24, color: D.sourd },
   jouer: { minHeight: 36, paddingHorizontal: PAS * 4, borderRadius: 999, backgroundColor: D.encre, alignItems: "center", justifyContent: "center" },
