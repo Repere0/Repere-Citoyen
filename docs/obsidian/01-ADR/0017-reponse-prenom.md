@@ -48,3 +48,20 @@ choix. Le lecteur le change dans Réglages.
 - `apps/mobile/tests/onboarding-web.mjs` : la promesse, trois preuves et la recherche dans le premier écran à 390 × 844 ;
   aucun champ prénom avant la commune ; « Pas de prénom » ne garde aucun prénom ; la carte absente à la première
   ouverture, présente à la suivante, « Non merci » définitif ; aucune autre clé de stockage (vu rouge avant le code).
+
+## Amendement du 2 décembre 2026 (après-midi) : l'onboarding en trois étapes
+
+Après son test sur téléphone, le porteur a jugé l'écran unique trop fonctionnel (« on a perdu l'âme de l'application »)
+et a décidé un parcours en trois étapes :
+
+1. à la première ouverture de l'accueil (question du prénom sans réponse, aucune commune retenue), l'écran de bienvenue :
+   le logo, la promesse, « Comment doit-on vous appeler ? » (facultatif), « Commencer » ;
+2. l'accueil devient « Où habitez-vous ? », avec une illustration et la recherche ; la commune choisie, Repère propose
+   de la retenir ;
+3. l'accueil, tableau de bord : « Bonjour », la commune, et quatre cartes (Présidentielle 2027, Le Parlement, Trouver
+   mes élus, Outils).
+
+La carte du prénom proposée au retour disparaît : le prénom se demande à l'étape 1. `prenomRepondu` garde le même sens
+(« Commencer » sans prénom y répond) ; l'invariant 2 ne change pas. Un lien partagé ouvre toujours son contenu (ADR 0012).
+Ce qui a été accepté en connaissance de cause : le prénom est demandé avant la première valeur (la spécification du
+matin le déconseillait ; facultatif, un seul geste, « Commencer » sans rien écrire suffit).
