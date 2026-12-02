@@ -13,6 +13,11 @@ import { REFLET_AVATAR } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
+import Ionicons from "@expo/vector-icons/Ionicons";
+
+/* 01/12/2026 (méga-bench UX v2, UX-38) : un binôme (« Denis Jullemier et Nathalie Beaulnes-Sereni ») donnait « DB », des
+   initiales de personne qui n'existe pas. Deux personnes : un pictogramme de binôme, pas des lettres. */
+export const estBinome = (nom: string) => { const b = nom.split(/\s+et\s+/); return b.length === 2 && b.every(x => x.trim().length > 0); };
 
 export function initiales(nom: string): string {
   const morceaux = nom.split(/\s+/).filter(Boolean);
@@ -58,7 +63,9 @@ export function Avatar({ nom, taille = 64, photo, groupe, echelon }: {
         borderWidth: 2, borderColor: bordureGroupe(fond), alignItems: "center", justifyContent: "center" }}>
         <View style={{ position: "absolute", width: taille * 1.3, height: taille * 1.3, borderRadius: taille, backgroundColor: REFLET_AVATAR.clair, top: -taille * 0.75, left: -taille * 0.55 }} />
         <View style={{ position: "absolute", width: taille * 1.3, height: taille * 1.3, borderRadius: taille, backgroundColor: REFLET_AVATAR.ombre, bottom: -taille * 0.8, right: -taille * 0.6 }} />
-        <Text style={{ color: texteSur(fond), fontFamily: POLICE.titre, fontSize: Math.round(taille * 0.375) }}>{initiales(nom)}</Text>
+        {estBinome(nom)
+          ? <Ionicons name="people" size={Math.round(taille * 0.45)} color={texteSur(fond)} accessible={false} importantForAccessibility="no" />
+          : <Text style={{ color: texteSur(fond), fontFamily: POLICE.titre, fontSize: Math.round(taille * 0.375) }}>{initiales(nom)}</Text>}
       </View>
     </View>
   );

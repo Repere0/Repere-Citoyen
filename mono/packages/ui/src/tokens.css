@@ -11,8 +11,8 @@
  */
 :root {
   /* les cinq échelons — GELÉS, ne pas modifier */
-  --e-ville:  #8f6c0f;
-  --e-agglo:  #737373;
+  --e-ville:  #707070;
+  --e-agglo:  #8a8a8a;
   --e-dept:   #b45309;
   --e-region: #6d28d9;
   --e-france: #1d1d1f;
