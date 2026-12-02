@@ -34,7 +34,8 @@ async function accueilA(navigateur, [annee, mois, jour]) {
   await page.clock.setFixedTime(new Date(annee, mois - 1, jour, 12, 0, 0));
   const erreurs = [];
   page.on("pageerror", e => erreurs.push(e.message));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
+  /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Aujourd'hui ». */
+  await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
   await page.waitForTimeout(2500);
   const texte = await page.locator("body").innerText();
   return { contexte, texte, erreurs };

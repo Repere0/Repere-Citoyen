@@ -103,6 +103,10 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     await choisir(r.page, nom);
     await r.page.getByRole("button", { name: `Oui, retenir ${nom}` }).click(); await r.page.waitForTimeout(400);
     await r.page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(r.page); await r.page.waitForTimeout(2000);
+    /* 02/12/2026 (onboarding en 3 étapes) : l'application rouvre sur le tableau de bord ; la commune est à un geste.
+       La longueur du tableau de bord est écrite au journal ; la règle des 2 écrans reste celle de l'accueil de la commune. */
+    console.log(`info  tableau de bord, ${nom} retenue : ${(await contenu(r.page)).h} px`);
+    await r.page.getByRole("button", { name: new RegExp("^Voir ce qui se passe à " + nom) }).first().click(); await r.page.waitForTimeout(2000);
     /* Règle mesurée : 2 écrans au plus une fois les questions en attente répondues (retenir, alertes) ; une question
        posée une fois, qui disparaît à la réponse, est mesurée et écrite au journal, sans bloquer. */
     const avec = (await contenu(r.page)).h;

@@ -46,7 +46,8 @@ const reperes = page => page.evaluate(() => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(p => { localStorage.setItem("repere.profil", p); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); }, PROFIL);
   const page = await ctx.newPage();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(2500);
+  /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Aujourd'hui ». */
+  await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   for (const onglet of ["Aujourd'hui", "Finances", "Outils"]) {
     if (onglet !== "Aujourd'hui") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
     const r = await reperes(page);
