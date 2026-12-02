@@ -17,6 +17,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9233343`](https://github.com/Repere0/Repere-Citoyen/commit/923334377487c5f534af8296c91a14598f4954c0) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`2232ed7`](https://github.com/Repere0/Repere-Citoyen/commit/2232ed746d2c78d416a659689102aedb15efa24a) 2026-12-02 — Fusion #69 : RNE étape 2, intercommunalités, conseils départementaux et régionaux du relevé, repli par département
 - [`4a3d6b7`](https://github.com/Repere0/Repere-Citoyen/commit/4a3d6b798742433f09cb5748235b27f457248673) 2026-12-02 — Fusion #70 : accessibilité web, chaque état annoncé au lecteur d'écran, avec une garde
 - [`c9c0b3f`](https://github.com/Repere0/Repere-Citoyen/commit/c9c0b3ff77a8a0126624fd769c524e871ad5172f) 2026-12-02 — autres-elus.test.mjs : lancé par pnpm test (epreuve, pipeline.sh), pas inscrit en double dans mobile.yml (évite un conflit avec #70)
@@ -31,5 +32,4 @@ genere: true
 - [`ac55cd2`](https://github.com/Repere0/Repere-Citoyen/commit/ac55cd25c05570d500271157033e232aed9f5768) 2026-12-02 — Collecte du 02/12/2026
 - [`930d688`](https://github.com/Repere0/Repere-Citoyen/commit/930d688a4cf9ad67697db7eb778628e559251c66) 2026-12-02 — Fusion de main (#65, #66) dans feat/calendrier-v2 : conflit de mobile.yml, les deux tests gardés
 - [`879e5bc`](https://github.com/Repere0/Repere-Citoyen/commit/879e5bc4c6b58de11935731f2b859d587c6a4ed1) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`f842e3c`](https://github.com/Repere0/Repere-Citoyen/commit/f842e3ccf174a7faf3a62a91f4b0fc969508611c) 2026-12-02 — Fusion #66 : pastilles « Ce que ça décide pour vous » et étape 1 de l'accueil sur ordinateur
 
