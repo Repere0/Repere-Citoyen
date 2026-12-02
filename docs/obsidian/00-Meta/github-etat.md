@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9a63653`](https://github.com/Repere0/Repere-Citoyen/commit/9a63653b46ef3538062639aaf4b96e6da0d7f8f5) 2026-12-02 — Fusion de la PR #62 : Qui décide en cercles, Calendrier en frise
+- [`2036200`](https://github.com/Repere0/Repere-Citoyen/commit/203620004d11b1c6cf1f50b96819ba2bbfb46e01) 2026-12-02 — Qui décide : les cercles autour de chez vous ; Calendrier : un nœud par jour et le jalon de la prochaine élection
+- [`a6dc12a`](https://github.com/Repere0/Repere-Citoyen/commit/a6dc12a5a8edd1139617ec0fbc1e21d76f3aee77) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`8027573`](https://github.com/Repere0/Repere-Citoyen/commit/80275732966fff0e75c9069cdbd7968882948d6a) 2026-12-02 — Fusion de la PR #61 : onboarding en 3 étapes, tableau de bord avec les quatre cartes
 - [`cb5fde8`](https://github.com/Repere0/Repere-Citoyen/commit/cb5fde846e2bac12712cecdc358d10c52d094238) 2026-12-02 — voix-web : une particule de nom de famille ne s'élide pas (« Guillaume de Almeida Chaves »)
 - [`8e80431`](https://github.com/Repere0/Repere-Citoyen/commit/8e804310e2c2ca48876cbb49b4d0d0572767e7d7) 2026-12-02 — Bancs : l'accueil rouvre sur le tableau de bord, plus sur la commune
@@ -29,7 +32,4 @@ genere: true
 - [`85dd1b8`](https://github.com/Repere0/Repere-Citoyen/commit/85dd1b8a3da210384bc54e0027dcc0914bbefe08) 2026-12-02 — Fusion de la PR #58 : commune et intercommunalité en gris (lot UX-11, C14)
 - [`46d3c35`](https://github.com/Repere0/Repere-Citoyen/commit/46d3c35801fff121477461038be35dd08055d745) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`4ce8c5c`](https://github.com/Repere0/Repere-Citoyen/commit/4ce8c5c56b8c1e5461a60076a094294308016459) 2026-12-02 — Merge branch 'main' into fix/ux-couleur-commune
-- [`e559996`](https://github.com/Repere0/Repere-Citoyen/commit/e559996410ef5180669e4aec884b4a1e9aa8da90) 2026-12-02 — Fusion de la PR #59 : mot du jour sans parti ni groupe (lot UX-12, C13)
-- [`a6fb576`](https://github.com/Repere0/Repere-Citoyen/commit/a6fb576f7332a46f5d31a00acae6f89e38f9377b) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`03a518c`](https://github.com/Repere0/Repere-Citoyen/commit/03a518ca43cbbd59eb027e1c3ff35f5ea3d8e6f2) 2026-12-02 — Merge branch 'main' into feat/ux-repere-du-jour
 
