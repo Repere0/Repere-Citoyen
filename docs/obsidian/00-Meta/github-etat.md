@@ -17,6 +17,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`24674b5`](https://github.com/Repere0/Repere-Citoyen/commit/24674b5f8302ccaf236c498bcb8ddd54ad666b0b) 2026-12-02 — Collecte du 02/12/2026
+- [`dedefd3`](https://github.com/Repere0/Repere-Citoyen/commit/dedefd31ad3d3be1aa0060976197cd12d69cc2aa) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`9233343`](https://github.com/Repere0/Repere-Citoyen/commit/923334377487c5f534af8296c91a14598f4954c0) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`2232ed7`](https://github.com/Repere0/Repere-Citoyen/commit/2232ed746d2c78d416a659689102aedb15efa24a) 2026-12-02 — Fusion #69 : RNE étape 2, intercommunalités, conseils départementaux et régionaux du relevé, repli par département
 - [`4a3d6b7`](https://github.com/Repere0/Repere-Citoyen/commit/4a3d6b798742433f09cb5748235b27f457248673) 2026-12-02 — Fusion #70 : accessibilité web, chaque état annoncé au lecteur d'écran, avec une garde
@@ -30,6 +32,4 @@ genere: true
 - [`e4fa857`](https://github.com/Repere0/Repere-Citoyen/commit/e4fa8573b2b6b3ce7e2a0957f882f8498931cb7d) 2026-12-02 — Fusion #68 : checklist bêta à jour (accueil en trois étapes, Qui décide, calendrier V2)
 - [`21c1e21`](https://github.com/Repere0/Repere-Citoyen/commit/21c1e2143f4fa5621ed3ae0ee4b785a48858e020) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`ac55cd2`](https://github.com/Repere0/Repere-Citoyen/commit/ac55cd25c05570d500271157033e232aed9f5768) 2026-12-02 — Collecte du 02/12/2026
-- [`930d688`](https://github.com/Repere0/Repere-Citoyen/commit/930d688a4cf9ad67697db7eb778628e559251c66) 2026-12-02 — Fusion de main (#65, #66) dans feat/calendrier-v2 : conflit de mobile.yml, les deux tests gardés
-- [`879e5bc`](https://github.com/Repere0/Repere-Citoyen/commit/879e5bc4c6b58de11935731f2b859d587c6a4ed1) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 
