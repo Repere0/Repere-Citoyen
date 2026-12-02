@@ -40,7 +40,8 @@ verifier(true, "recherche : « melun » trouve Melun, l'écran de la commune s'o
 
 /* 3. Finances */
 await page.getByRole("tab", { name: /Finances/ }).first().click();
-await page.getByText(/Où va l'argent/).first().waitFor({ timeout: 15000 });
+/* 02/12/2026 : l'accueil, resté monté sous la pile, dit aussi « Où va l'argent de votre commune » (preuve de l'onboarding V1.1) : on vise le texte visible. */
+await page.locator("text=/Où va l'argent/ >> visible=true").first().waitFor({ timeout: 15000 });
 await page.waitForTimeout(1200);
 const texteFinances = await page.locator("body").innerText();
 verifier(/\d[\d   ]*\s?€/.test(texteFinances), "finances : un montant en euros est affiché");
