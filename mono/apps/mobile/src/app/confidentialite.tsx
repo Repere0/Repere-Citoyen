@@ -1,5 +1,5 @@
 /* « CONFIDENTIALITÉ » — 30/10/2026. Le même texte que docs/privacy-policy.md (version
- * du 28/11/2026). Ouvert depuis les réglages. Toute modification se fait dans les deux
+ * du 01/12/2026, à valider par le porteur avant publication : décision C15). Ouvert depuis les réglages. Toute modification se fait dans les deux
  * fichiers à la fois. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
@@ -19,21 +19,21 @@ const Puce = ({ children }: { children: string }) => (
 export default function Confidentialite() {
   const bas = useBasSur();
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "Confidentialité" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Confidentialité</Text>
-      <Text style={TYPO.corps}>Version du 28/11/2026.</Text>
+      <Text style={TYPO.corps}>Version du 1er décembre 2026.</Text>
 
       <Carte titre="Ce que Repère ne fait pas">
-        <Puce>Repère ne crée aucun compte. Aucune adresse e-mail, aucun numéro de téléphone, aucun nom de famille ne vous est demandé. Au premier lancement, Repère propose de donner un prénom : c'est facultatif, et il ne quitte pas votre appareil.</Puce>
+        <Puce>Repère ne crée aucun compte. Aucune adresse e-mail, aucun numéro de téléphone, aucun nom de famille ne vous est demandé. Aucun prénom non plus : dans Réglages, « Choisir un prénom » permet d'en donner un si vous le souhaitez, et il ne quitte pas votre appareil.</Puce>
         <Puce>Repère n'utilise aucun traceur, aucun cookie publicitaire et aucun outil de mesure d'audience dans l'application.</Puce>
         <Puce>Repère ne vend, ne loue et ne partage aucune donnée. Repère n'envoie aucune notification.</Puce>
         <Puce>Repère fonctionne sans connexion après le premier chargement des données.</Puce>
       </Carte>
 
       <Carte titre="Ce qui est gardé sur votre appareil">
-        <Puce>Deux réglages peuvent être gardés sur cet appareil, et seulement là : la commune que vous avez choisie (deux codes publics, sous la clé repere.departement, uniquement si vous cochez « Retenir sur cet appareil ») et votre profil de lecture (sous la clé repere.profil) : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.</Puce>
-        <Puce>Le bouton « Oublier » efface cette information.</Puce>
+        <Puce>Deux réglages peuvent être gardés sur cet appareil, et seulement là : la commune que vous avez choisie (deux codes publics, sous la clé repere.departement, uniquement si vous répondez « Oui, retenir » à la question « Retenir [votre commune] sur cet appareil ? », posée juste après le choix ; « Pas maintenant » ne garde rien) et votre profil de lecture (sous la clé repere.profil) : vos réglages de lecture (taille, contraste, espacement, police, animations, daltonisme, images, mode clair ou sombre), les thèmes d'intérêt que vous avez choisis, les sujets d'alerte que vous avez choisis (affichés dans l'application, sans notification), les points du quiz civique, et le prénom si vous en avez donné un. Rien de ces réglages ni de la commune n'est envoyé : ils ne quittent jamais votre appareil.</Puce>
+        <Puce>Dans Réglages, « Oublier [votre commune] sur cet appareil » efface la commune. Le profil de lecture s'efface en supprimant l'application, ou, sur le web, en effaçant les données du site.</Puce>
         <Puce>Les fichiers publics de Repère (élus, votes, comptes, calendrier) sont gardés dans le dossier de cache de l'application, pour fonctionner hors ligne. Ce sont des données publiques. Le système peut vider ce dossier à tout moment ; l'application les télécharge alors à nouveau.</Puce>
         <Puce>Supprimer l'application efface tout ce qu'elle a gardé sur votre appareil. Sur la version web, effacer les données du site dans les réglages du navigateur a le même effet.</Puce>
       </Carte>
@@ -52,7 +52,7 @@ export default function Confidentialite() {
       </Carte>
 
       <Carte titre="Vos droits">
-        <Text style={TYPO.note}>Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander, rectifier ou supprimer chez Repère. Pour effacer ce qui est gardé sur votre appareil, utilisez « Oublier » ou désinstallez l'application.</Text>
+        <Text style={TYPO.note}>Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander, rectifier ou supprimer chez Repère. Pour effacer ce qui est gardé sur votre appareil, utilisez « Oublier » dans Réglages pour la commune, ou supprimez l'application (sur le web : effacez les données du site).</Text>
       </Carte>
     </ScrollView>
   );

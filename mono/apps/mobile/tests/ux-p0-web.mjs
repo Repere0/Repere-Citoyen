@@ -86,6 +86,16 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   verifier(!/ne compare jamais deux communes/.test(c.texte), `accueil de ${nom} : la promesse contredite a disparu`);
   verifier(/Aller plus loin/i.test(c.texte), `accueil de ${nom} : « Aller plus loin » reste là`);
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-accueil-${nom.toLowerCase()}.png` });
+  /* 01/12/2026 (porteur, décision C11) : Finances aussi en 2 écrans au plus, le chiffre héros d'abord. */
+  {
+    await onglet(page, "Finances");
+    const f = await contenu(page);
+    verifier(f.h > 0 && f.h <= 2 * 844, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : ${f.h} px, soit ${(f.h / 844).toFixed(1)} écran(s), pour 2 au plus`);
+    const chiffreF = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
+    verifier(!!chiffreF && chiffreF.y + chiffreF.height <= 777, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : le chiffre héros est dans le premier écran (bas à ${chiffreF ? Math.round(chiffreF.y + chiffreF.height) : "?"} px)`);
+    if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-finances-${nom.toLowerCase()}.png` });
+    await onglet(page, "Aujourd'hui");
+  }
   /* Le lecteur qui revient (le cas le plus long) : commune retenue, prénom gardé, la proposition d'alertes affichée. */
   {
     const r = await ecran({ prenom: "Test", tailleTexte: 16, espacement: 1.5, contraste: "normal" });
@@ -109,7 +119,8 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     await onglet(page, "Finances");
     const f = (await contenu(page)).texte;
     verifier(/d'Amponville/i.test(f) && !/\bde Amponville/i.test(f), "élision : « Où va l'argent d'Amponville ? »");
-    verifier(/qu'Amponville a dépensé/i.test(f), "élision : « Ce qu'Amponville a dépensé »");
+    /* 01/12/2026 (C11) : le titre « Ce qu'Amponville a dépensé » devient « Dépenses 2025 » ; l'élision reste gardée par la
+       question de l'écran, ci-dessus, et par voix-web.mjs sur tous les écrans. */
   }
   if (nom === "Melun") {
     await onglet(page, "Qui décide");
@@ -156,6 +167,11 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     return { h: chiffre ? chiffre.getBoundingClientRect().height : -1, lh, coupe: texte ? texte.scrollHeight > texte.clientHeight + 2 : null };
   });
   verifier(m.h > 0 && m.h <= m.lh * 1.3, `26 px : le chiffre héros tient sur une ligne (${Math.round(m.h)} px pour une ligne de ${Math.round(m.lh)} px)`);
+  /* 01/12/2026 (C11) : à 26 px, le chiffre des Finances reste dans le premier écran (avant : sous la barre d'onglets). */
+  await onglet(page, "Finances");
+  const f26 = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
+  verifier(!!f26 && f26.y + f26.height <= 777, `26 px · Finances : le chiffre héros est dans le premier écran (bas à ${f26 ? Math.round(f26.y + f26.height) : "?"} px)`);
+  await onglet(page, "Aujourd'hui");
   verifier(m.coupe === false, "26 px : le Repère du jour n'est pas coupé");
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-a26.png` });
   await ctx.close();

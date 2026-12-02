@@ -31,11 +31,14 @@ export function Resume({ phrase, chiffre, legende, enClair, children, geant }: {
 }) {
   return (
     <View style={{ gap: PAS * 3 }}>
-      <Text style={TYPO.reponse}>{phrase}</Text>
+      {/* 01/12/2026 (C11) : le chiffre héros (geant) passe AVANT sa phrase : aux grands caractères, la phrase le
+          repoussait hors du premier écran. */}
+      {!geant ? <Text style={TYPO.reponse}>{phrase}</Text> : null}
       {chiffre ? (
         <View accessible accessibilityLabel={`${chiffre}${legende ? ", " + legende : ""}`}>
           {(() => {
-            const style = geant ? [TYPO.chiffre, { fontSize: TYPO.chiffre.fontSize * 1.75, lineHeight: TYPO.chiffre.lineHeight * 1.6, letterSpacing: -2 }] : TYPO.stat;
+            /* Plafonné à 70 px, comme sur l'accueil (UX-08) : au réglage A 26, il ne tenait plus dans la largeur. */
+            const style = geant ? [TYPO.chiffre, { fontSize: Math.min(TYPO.chiffre.fontSize * 1.75, 70), lineHeight: Math.min(TYPO.chiffre.lineHeight * 1.6, 72), letterSpacing: -2 }] : TYPO.stat;
             /* Le chiffre héros d'un montant entier (« 4 493 € ») se révèle en 0,5 s ; tout autre format s'affiche tel quel. */
             const m = geant && typeof chiffre === "string" ? /^(\d[\d\s\u202f\u00a0]*)(\D*)$/.exec(chiffre) : null;
             const nombre = m ? Number(m[1].replace(/[\s\u202f\u00a0]/g, "")) : NaN;
@@ -46,6 +49,7 @@ export function Resume({ phrase, chiffre, legende, enClair, children, geant }: {
           {legende ? <Text style={TYPO.note}>{legende}</Text> : null}
         </View>
       ) : null}
+      {geant && phrase ? <Text style={TYPO.reponse}>{phrase}</Text> : null}
       {children}
       {/* 09/11/2026 : le cartouche « En clair » des maquettes Stitch (ui/stitch.tsx). */}
       <EnClair texte={enClair} />

@@ -29,6 +29,7 @@ import { parHabitant } from "./visuels.js";
 import { visibleAuNiveau } from "./profil.js";
 import { GLOSSAIRE } from "./mots.js";
 import { de } from "./phrases.js";
+import { nomPropre } from "./langue.js";
 
 /* Échelon de chaque modèle : le vote et la circonscription sont nationaux (Assemblée) ;
    le budget et le maire sont locaux. Le réglage « Ma rue » écarte le national (profil.js). */
@@ -113,7 +114,7 @@ export function exercicePrecedent(comptes, an) {
 const ELUS = [
   { id: "e-circonscription", source: "elus", texte: c => c.vote && c.vote.circo ? `${c.nom} est dans la ${ordinal(c.vote.circo)} circonscription.` : null },
   { id: "e-partagee", source: "elus", texte: c => c.nbCircos > 1 ? `${c.nom} est partagée entre ${c.nbCircos} circonscriptions : votre député dépend de votre adresse.` : null },
-  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire ${de(c.nom)} est ${c.maire}.` : null },
+  { id: "e-maire", source: "elus", texte: c => c.maire ? `Le maire ${de(c.nom)} est ${nomPropre(c.maire)}.` : null },
   { id: "e-vote", source: "scrutin", texte: c => {
       const v = c.vote;
       if (!v || !v.sc || !v.sc.d) return null;

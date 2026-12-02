@@ -10,6 +10,7 @@
  * d'ecran dessine : il ouvre « Qui decide », a confirmer par le porteur.
  * Les ecrans de detail (argent, vote, fiche, partage, dictionnaire...) restent
  * dans la pile, au-dessus de la barre. */
+import { useNavigationOnglets } from "../../ui/reperes-web";
 import { Platform, StyleSheet, Text, View, type ColorValue } from "react-native";
 import { InvitationInstallation } from "../../ui/invitation-installation";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -64,6 +65,8 @@ export default function Onglets() {
      qui descendaient de 6 px sous la barre d'accueil (mesuré avec une marge de 34 px, tests/marges-ios-web.mjs). */
   const marges = useSafeAreaInsets();
   const { bureau } = useBureau();
+  /* 01/12/2026 (UX-21) : la barre des rubriques est un repère de navigation sur le web. */
+  useNavigationOnglets();
   const hauteurBarre = 72 + marges.bottom;
   const [hauteurInvitation, setHauteurInvitation] = useState(0);
   return (

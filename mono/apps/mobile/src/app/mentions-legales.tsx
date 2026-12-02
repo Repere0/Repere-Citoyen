@@ -27,7 +27,7 @@ const HEBERGEURS = [
 export default function MentionsLegales() {
   const bas = useBasSur();
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "Mentions légales" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Mentions légales</Text>
       <Text style={TYPO.corps}>Version du 28/11/2026.</Text>
