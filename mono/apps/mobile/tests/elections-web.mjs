@@ -2,6 +2,7 @@
 // Usage : node apps/mobile/tests/elections-web.mjs http://localhost:8811   (depuis mono/)
 // L'horloge du navigateur est fixée (page.clock) : la carte doit apparaître à 180 jours ou moins, avec
 // le compte exact, et disparaître au-delà. Le compte attendu est calculé ici, pas recopié d'un rendu.
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");
 const { chromium } = require("playwright");
@@ -33,7 +34,7 @@ async function accueilA(navigateur, [annee, mois, jour]) {
   await page.clock.setFixedTime(new Date(annee, mois - 1, jour, 12, 0, 0));
   const erreurs = [];
   page.on("pageerror", e => erreurs.push(e.message));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await page.waitForTimeout(2500);
   const texte = await page.locator("body").innerText();
   return { contexte, texte, erreurs };

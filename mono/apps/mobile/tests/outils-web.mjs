@@ -1,4 +1,5 @@
 // Le Hub des outils citoyens (27/11/2026). Usage : node apps/mobile/tests/outils-web.mjs http://localhost:8811
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -87,7 +88,7 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
 }
 { /* Ordinateur : la barre latérale mène au Hub ; l'app ouvre le site officiel. */
   const { ctx, page } = await ouvrir({ largeur: 1440 });
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1500);
   const entree = page.getByRole("link", { name: /^Outils$/ }).first();
   ok(await entree.count() === 1, "1440 px : une entrée « Outils » dans la barre latérale");
   if (await entree.count()) { await entree.click(); await page.waitForTimeout(1200); }

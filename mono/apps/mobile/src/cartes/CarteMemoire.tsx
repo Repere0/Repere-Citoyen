@@ -8,8 +8,6 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Bouton, Texte } from "../lib/composants";
 import { useSelection, type Choix } from "../lib/selection";
-import { useBienvenue } from "../lib/bienvenue";
-import { useProfil } from "../lib/profil";
 import { PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 
 export function QuestionRetenir({ choix }: { choix: NonNullable<Choix> }) {
@@ -37,25 +35,3 @@ export function QuestionRetenir({ choix }: { choix: NonNullable<Choix> }) {
   );
 }
 
-/* LA CARTE DU PRÉNOM (02/12/2026, porteur, onboarding V1.1, ADR 0017).
- * Le prénom se propose APRÈS la première valeur : jamais à la première ouverture, seulement quand le lecteur revient
- * (une commune retenue dès l'ouverture, qui ouvre sur l'accueil et sa carte « Votre commune »), sans prénom ni réponse,
- * et une fois la question des alertes réglée — une seule proposition à la fois. « Choisir un prénom » ouvre l'écran existant ; « Non merci » est définitif
- * (prenomRepondu). Le prénom reste sur l'appareil, jamais transmis (invariant 2). */
-export function CartePrenom() {
-  const { retenue, revient } = useSelection();
-  const { profil, absent, modifier } = useProfil();
-  const { ouvrir } = useBienvenue();
-  if (!revient || !absent || !profil || profil.alertes === null || !retenue) return null;
-  return (
-    <View testID="carte-prenom" accessibilityRole="summary"
-      style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
-      <Text accessibilityRole="header" style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>Comment doit-on vous appeler ?</Text>
-      <Texte sourd>Pour vous dire bonjour. Facultatif : votre prénom reste sur cet appareil et n'est jamais envoyé.</Texte>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
-        <Bouton texte="Choisir un prénom" onPress={ouvrir} />
-        <Bouton texte="Non merci" etiquette="Non merci, pas de prénom" discret onPress={() => modifier({ prenomRepondu: true })} />
-      </View>
-    </View>
-  );
-}

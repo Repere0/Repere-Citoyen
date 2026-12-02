@@ -2,6 +2,7 @@
  * l'application mobile inchangée (barre d'onglets, pas de barre latérale). Chaque widget dit quelque chose (doctrine
  * du vide) ; le tour guidé se passe et ne revient pas ; aucune clé de stockage ajoutée.
  * Usage : node apps/mobile/tests/bureau-web.mjs http://localhost:8811 [dossier-captures] */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -23,7 +24,7 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
 /* 1. Grand écran, première visite : pas de barrière au prénom, la recherche au centre, le tour guidé. */
 {
   const { contexte, page, erreurs } = await ouvrir(1440, 900, null);
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await page.getByTestId("tableau-de-bord").waitFor({ timeout: 15000 });
   verifier(await page.getByTestId("barre-laterale").isVisible(), "1440 px : la barre latérale est là");
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "1440 px : pas de barrière au prénom sur l'accueil");
@@ -84,7 +85,7 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
 /* 2 bis. Avec une commune : la grille complète, 8 + 4, 6 + 6, 8 + 4 en xl ; en lg, 8 et 4 s'empilent, 6 + 6 reste. */
 for (const [larg, large] of [[1440, true], [1100, false]]) {
   const { contexte, page } = await ouvrir(larg, 900, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] }, { d: "77", c: "77284" });
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(2000);
   await page.getByTestId("barre-accueil").click();
   const td = page.getByTestId("tableau-de-bord").last();
   await td.waitFor({ timeout: 15000 }); await page.waitForTimeout(800);
@@ -118,7 +119,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
   verifier(await page.getByTestId("barre-laterale").count() === 0, "390 px : pas de barre latérale");
   verifier(await page.getByRole("tab").count() >= 4, "390 px : la barre d'onglets est là");
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1200);
   verifier(await page.getByTestId("tableau-de-bord").count() === 0, "390 px : l'accueil mobile, pas le tableau de bord");
   await contexte.close();
 }

@@ -1,4 +1,5 @@
 // Le quiz a son propre écran, atteignable depuis l'accueil (12/11/2026). Usage : node apps/mobile/tests/quiz-ecran-web.mjs http://localhost:8811
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -7,8 +8,9 @@ const ok = (c, m) => { console.log((c ? "ok    " : "ECHEC ") + m); if (!c) echec
 const nav = await chromium.launch();
 const page = await (await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
 await page.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: true, modeDaltonien: false, masquerImages: false , points: 0})));
-await page.goto(BASE + "/", { waitUntil: "networkidle" });
-await page.getByRole("link", { name: /^Quiz civique/ }).first().click();
+await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
+/* 02/12/2026 : la carte du quiz, pleine largeur, sous les quatre cartes de l'accueil. */
+await page.getByRole("link", { name: /^Testez votre culture civique/ }).first().click();
 await page.getByRole("radio").first().waitFor({ timeout: 15000 });
 ok(/\/quiz$/.test(page.url()), "la carte de l'accueil ouvre /quiz (" + page.url() + ")");
 ok(await page.getByRole("radio").count() === 4, "quatre propositions");

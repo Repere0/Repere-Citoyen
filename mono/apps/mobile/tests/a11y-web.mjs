@@ -5,6 +5,7 @@
 //   - le lien « Confidentialité » du premier écran se voit comme un lien, par sa forme (WCAG 1.4.1 ; jamais souligné) ;
 //   - la barre de vote de l'accueil nomme ses segments en toutes lettres (WCAG 1.4.1).
 // Usage : node apps/mobile/tests/a11y-web.mjs http://localhost:8811
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -25,7 +26,7 @@ const reperes = page => page.evaluate(() => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(p => localStorage.setItem("repere.profil", p), PROFIL);
   const page = await ctx.newPage();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1500);
   const r = await reperes(page);
   verifier(r.mains === 1, `premier écran : un repère main visible (${r.mains})`);
   const lien = page.getByRole("link", { name: "Lire la page Confidentialité" });
@@ -45,7 +46,7 @@ const reperes = page => page.evaluate(() => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(p => { localStorage.setItem("repere.profil", p); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); }, PROFIL);
   const page = await ctx.newPage();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(2500);
   for (const onglet of ["Aujourd'hui", "Finances", "Outils"]) {
     if (onglet !== "Aujourd'hui") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
     const r = await reperes(page);

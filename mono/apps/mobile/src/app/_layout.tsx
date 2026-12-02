@@ -9,6 +9,7 @@
  * Les donnees d'une commune sont lues une fois (FournisseurCommune) et
  * partagees par les ecrans. La police de Repere est embarquee dans
  * l'application : aucune requete vers un hote tiers. */
+import { lire as lireCommune } from "../lib/memoire";
 import { LienEvitement } from "../ui/reperes-web";
 import { AdresseCommune } from "../lib/adresse-web";
 import "../lib/donnees";
@@ -98,7 +99,9 @@ export default function Coquille() {
   const cheminAvant = useRef<string | null>(null);
   const reduit = !!etatProfil.profil?.animationsReduites;
   useEffect(() => { fondreEcran(cheminAvant.current, chemin, reduit); cheminAvant.current = chemin; }, [chemin, reduit]);
-  const dressee = bienvenueDressee(barriere, chemin, demandee) && (!bureau || demandee);
+  /* La commune retenue À L'OUVERTURE (lue une fois) : une commune retenue pendant la session ne rouvre rien. */
+  const [sansCommune] = useState(() => lireCommune() === null);
+  const dressee = bienvenueDressee(barriere, chemin, demandee, sansCommune) && (!bureau || demandee);
   /* 28/11/2026 (hotfix H2) : le premier chemin de la session dit si le lecteur est arrivé par un lien partagé. */
   const [premierChemin] = useState(chemin);
   const bienvenue = useMemo(() => ({ ouvrir: () => setDemandee(true), parLien: premierChemin !== "/" }), [premierChemin]);
@@ -163,7 +166,7 @@ export default function Coquille() {
               </View>
               {barriere ? (
                 <View testID="barriere-bienvenue" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 10, backgroundColor: fonds.sol, display: dressee ? "flex" : "none" }}>
-                  <Bienvenue />
+                  <Bienvenue accueil={!demandee} />
                 </View>
               ) : null}
               <Demarrage />

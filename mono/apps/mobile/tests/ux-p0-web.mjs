@@ -8,6 +8,7 @@
  *   - l'intercommunalité : fléchage dit pour Melun (1 000 habitants et plus), ordre du tableau pour Amponville ;
  *   - la langue : « d'Amponville », « Kadir Mebarek », nom d'intercommunalité lisible ;
  *   - à 26 px, le chiffre héros tient sur une ligne et le Repère du jour n'est pas coupé. */
+import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -22,7 +23,7 @@ const ecran = async (profil) => {
   return { ctx, page };
 };
 const choisir = async (page, nom) => {
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   if (!(await page.getByLabel(/Où habitez-vous/).isVisible().catch(() => false))) await page.getByRole("button", { name: "Chercher une commune" }).first().click();
   await page.getByLabel(/Où habitez-vous/).fill(nom);
   await page.waitForTimeout(800);
@@ -101,7 +102,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     const r = await ecran({ prenom: "Test", tailleTexte: 16, espacement: 1.5, contraste: "normal" });
     await choisir(r.page, nom);
     await r.page.getByRole("button", { name: `Oui, retenir ${nom}` }).click(); await r.page.waitForTimeout(400);
-    await r.page.goto(BASE + "/", { waitUntil: "networkidle" }); await r.page.waitForTimeout(2000);
+    await r.page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(r.page); await r.page.waitForTimeout(2000);
     /* Règle mesurée : 2 écrans au plus une fois les questions en attente répondues (retenir, alertes) ; une question
        posée une fois, qui disparaît à la réponse, est mesurée et écrite au journal, sans bloquer. */
     const avec = (await contenu(r.page)).h;
