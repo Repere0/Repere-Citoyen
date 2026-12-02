@@ -15,7 +15,9 @@ async function ouvrir(commune) {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await ctx.addInitScript(([p, c]) => { localStorage.setItem("repere.profil", p); if (c) localStorage.setItem("repere.departement", c); }, [PROFIL, commune ? JSON.stringify(commune) : null]);
   const page = await ctx.newPage();
-  await page.goto(BASE + "/elus", { waitUntil: "networkidle" });
+  /* « load », puis l'attente de l'écran : en CI, l'annuaire (2 318 fiches) n'atteint pas toujours « networkidle » en 30 s. */
+  await page.goto(BASE + "/elus", { waitUntil: "load", timeout: 60000 });
+  await page.getByText(/élus? affichés?/).first().waitFor({ timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(2500);
   return { ctx, page };
 }
