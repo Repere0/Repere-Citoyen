@@ -17,6 +17,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1f480c4`](https://github.com/Repere0/Repere-Citoyen/commit/1f480c48d0a8518ee58717a0ec53127fe26c6bcd) 2026-12-02 — Fusion #71 : Cloudflare publie les données de la collecte, vérifiées par le manifeste
+- [`ef887f9`](https://github.com/Repere0/Repere-Citoyen/commit/ef887f9e34120628bdcf6232a3145dd28cd9f3c1) 2026-12-02 — Cloudflare : la production publie les données de la collecte (maires, comptes, autres élus), vérifiées par le manifeste
+- [`69bab8e`](https://github.com/Repere0/Repere-Citoyen/commit/69bab8ef4d5bd5570a8eb0060a659d68ffdf54eb) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`24674b5`](https://github.com/Repere0/Repere-Citoyen/commit/24674b5f8302ccaf236c498bcb8ddd54ad666b0b) 2026-12-02 — Collecte du 02/12/2026
 - [`dedefd3`](https://github.com/Repere0/Repere-Citoyen/commit/dedefd31ad3d3be1aa0060976197cd12d69cc2aa) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`9233343`](https://github.com/Repere0/Repere-Citoyen/commit/923334377487c5f534af8296c91a14598f4954c0) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
@@ -29,7 +32,4 @@ genere: true
 - [`b5f0806`](https://github.com/Repere0/Repere-Citoyen/commit/b5f080614f122ef92415a7ed7bcada3debd206a1) 2026-12-02 — Fusion #67 : Calendrier V2 et état « choisi » annoncé au lecteur d'écran (Qui décide, calendrier)
 - [`e2e8e97`](https://github.com/Repere0/Repere-Citoyen/commit/e2e8e978c3e5bb88dd0a867d5594618d95096ba8) 2026-12-02 — RNE, étape 2 : les intercommunalités, conseils départementaux et régionaux viennent du relevé de la nuit
 - [`13a6ca1`](https://github.com/Repere0/Repere-Citoyen/commit/13a6ca12b50a5ee8e630e9b1b60bbb8ceee279e7) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`e4fa857`](https://github.com/Repere0/Repere-Citoyen/commit/e4fa8573b2b6b3ce7e2a0957f882f8498931cb7d) 2026-12-02 — Fusion #68 : checklist bêta à jour (accueil en trois étapes, Qui décide, calendrier V2)
-- [`21c1e21`](https://github.com/Repere0/Repere-Citoyen/commit/21c1e2143f4fa5621ed3ae0ee4b785a48858e020) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`ac55cd2`](https://github.com/Repere0/Repere-Citoyen/commit/ac55cd25c05570d500271157033e232aed9f5768) 2026-12-02 — Collecte du 02/12/2026
 
