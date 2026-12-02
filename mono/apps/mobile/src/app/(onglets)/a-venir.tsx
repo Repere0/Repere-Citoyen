@@ -51,9 +51,6 @@ type Groupe = { jour: string; institution: string; titre: string; debut: string;
   categorie: string | null; lieu: string | null; points: string[] | null; textesLibres: string[]; dossiers?: string[] };
 
 const JOURS_OUVERTS = 3;
-const INSTITUTIONS = ["Assemblée nationale", "Sénat"];
-const de = (i: string) => (i === "Sénat" ? "du Sénat" : "de l'Assemblée nationale");
-const nbsp = (t: string) => t.replace(/ ([?!:;])/g, " $1");
 const LETTRES = ["L", "M", "M", "J", "V", "S", "D"];
 const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
@@ -223,7 +220,6 @@ export default function AVenir() {
           : dernierPasse
             ? `Pas d'événement à venir. Dernier événement : ${dateFr(dernierPasse.debut.slice(0, 10))}.`
             : "Rien de publié dans les deux prochaines semaines pour ce filtre. Repère n'affiche que ce qui est annoncé ou publié.");
-      const manquantes = lues.length ? INSTITUTIONS.filter(i => !lues.some(x => x.institution === i)) : [];
       /* Un seul repere de fraicheur, pour l'ecran : le plus ancien des agendas lus. */
       const ages = lues.map(x => ageReleve(x.source && x.source.releve_le)).filter((a): a is number => a !== null);
       const plusAncien = ages.length ? Math.max(...ages) : null;
@@ -250,15 +246,15 @@ export default function AVenir() {
 
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
           {/* Sans aucun agenda arrivé, la phrase d'absence de l'écran (plus bas) suffit : pas deux fois. */}
-          {r.agendaLu ? <SemaineParlement sp={d.semaineParlement} lu={r.agendaLu} nom={d.nomCommune} ici /> : null}
+          {/* 02/12/2026 (Calendrier V2) : un toucher sur un jour de la bande affiche ce jour-là sur la frise. */}
+          {r.agendaLu ? <SemaineParlement sp={d.semaineParlement} lu={r.agendaLu} nom={d.nomCommune} ici choisirJour={choisirJour} jourChoisi={choisi ? jour : null} /> : null}
 
           {!r.agendaLu ? (
             <Vide {...AGENDA_PAS_ARRIVE} action="Réessayer" onAction={reessayer} />
           ) : (
             <>
-              {manquantes.map(i => (
-                <Text key={i} style={TYPO.note}>{nbsp(`Le calendrier ${de(i)} n'est pas arrivé jusqu'ici : il n'est pas affiché, et rien n'est inventé à sa place.`)}</Text>
-              ))}
+              {/* 02/12/2026 (Calendrier V2) : l'institution absente est dite UNE fois, dans le bandeau de la semaine (ui/semaine),
+                  qui est toujours affiché quand un agenda est arrivé. Plus de seconde phrase ici. */}
 
               {/* 13/11/2026 (porteur : « trop complexe ») — L'ÉCRAN S'OUVRE SUR UNE RÉPONSE : le prochain rendez-vous, et
                   dans combien de temps. La frise des jours, le mois et les compteurs des filtres ne sont plus affichés

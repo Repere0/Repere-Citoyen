@@ -175,7 +175,7 @@ export default function QuiDecide() {
               const on = sujet === x.cle;
               return (
                 <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) setOuverts(o => new Set(o).add(x.echelon)); }}
-                  accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
+                  accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
                     backgroundColor: on ? ACCENTS.autorite : couleurs.carte, ...enfonce(pressed) })}>

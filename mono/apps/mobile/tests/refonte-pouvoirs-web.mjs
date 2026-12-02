@@ -69,6 +69,14 @@ const ouvrir = async chemin => {
   await legende.nth(2).click().catch(() => {});
   await page.waitForTimeout(800);
   verifier(await page.getByRole("button", { name: "Montrer tous les niveaux" }).isVisible().catch(() => false), "qui décide : un toucher sur un niveau montre sa carte, et « Montrer tous les niveaux » revient");
+  // 02/12/2026 : sur le web, accessibilityState n'émet aucun attribut ; l'état « choisi » d'un bouton passe par aria-pressed.
+  const pressee = async l => await l.getAttribute("aria-pressed");
+  verifier(await pressee(legende.nth(2)) === "true" && await pressee(legende.nth(0)) === "false", `qui décide : le niveau choisi est annoncé au lecteur d'écran (aria-pressed ${await pressee(legende.nth(2))} / ${await pressee(legende.nth(0))})`);
+  const puces = page.getByRole("button", { name: /: qui s'en occupe \?$/ });
+  verifier(await puces.count() === 4, `qui décide : quatre puces de sujet (${await puces.count()})`);
+  await puces.nth(0).click().catch(() => {});
+  await page.waitForTimeout(400);
+  verifier(await pressee(puces.nth(0)) === "true" && await pressee(puces.nth(1)) === "false", `qui décide : la puce de sujet choisie est annoncée au lecteur d'écran (aria-pressed ${await pressee(puces.nth(0))} / ${await pressee(puces.nth(1))})`);
   console.log(`info  qui décide, Melun : ${hAvant} px`);
   verifier(erreurs.length === 0, "qui décide : aucune erreur JavaScript" + (erreurs[0] ? " (" + erreurs[0] + ")" : ""));
   await ctx.close();
