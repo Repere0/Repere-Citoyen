@@ -21,6 +21,9 @@ const verifier = (ok, texte) => {
 const MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre";
 /* Sigles publiés tels quels (organismes, dispositifs) : ce ne sont pas des noms de personnes en capitales. */
 const SIGLES = new Set(["OFGL", "DSIL", "DPV", "DETR", "DSID", "RNE", "INSEE", "ANTS", "UDI", "DGCL", "CAF", "URSSAF", "SNCF", "RATP", "TVA", "PLU", "PDF", "QAG", "LFI", "UDR", "LIOT", "GDR", "EPR"]);
+/* Noms de personnes dont la particule ne s'élide pas : ils s'écrivent comme l'état civil, publié par le RNE ou le Sénat
+   (02/12/2026 : « Guillaume de Almeida Chaves », revenu avec senateurs.json, faisait échouer la garde). */
+const PARTICULES = ["de Almeida"];
 const FAUTES = [
   { nom: "élision manquée (de, que devant une voyelle)", re: /(?<![\p{L}'’])(de|que|De|Que) (?=[AEIOUYÉÈÊËÎÏÔÛÙÂÀaeiouyéèêëîïôûùâà])[\p{L}-]+/gu },
   { nom: "nom propre en capitales de la source", re: /\b\p{Lu}[\p{Ll}-]+(?: \p{Lu}[\p{Ll}-]+)* \p{Lu}{3,}(?:-\p{Lu}{2,})*\b(?![\p{Ll}])/gu },
@@ -64,7 +67,7 @@ for (const commune of ["Amponville", "Melun"]) {
   verifier(lus.length >= 10, `${commune} : ${lus.length} écrans lus`);
   for (const f of FAUTES) {
     const trouves = [];
-    for (const [ecran, texte] of lus) for (const m of texte.matchAll(f.re)) if (!SIGLES.has(m[0].split(" ").pop().split("-")[0])) trouves.push(`${ecran} : « ${texte.slice(Math.max(0, m.index - 25), m.index + m[0].length + 10).replace(/\s+/g, " ")} »`);
+    for (const [ecran, texte] of lus) for (const m of texte.matchAll(f.re)) if (!SIGLES.has(m[0].split(" ").pop().split("-")[0]) && !PARTICULES.includes(m[0])) trouves.push(`${ecran} : « ${texte.slice(Math.max(0, m.index - 25), m.index + m[0].length + 10).replace(/\s+/g, " ")} »`);
     verifier(trouves.length === 0, `${commune} · ${f.nom} : ${trouves.length ? [...new Set(trouves)].slice(0, 6).join(" | ") : "aucune"}`);
   }
   await ctx.close();
