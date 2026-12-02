@@ -3,9 +3,9 @@
 // Sans cela, la version Vercel affiche des erreurs sur ces ecrans. Copie, au moment du build, de fichiers
 // publics deja publies par Repere ; au runtime, l'application ne lit toujours que sa propre origine
 // (invariant 1 et 2). Un fichier absent n'arrete jamais le build : l'ecran applique la doctrine du vide.
-import { existsSync, mkdirSync, writeFileSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { ecarts } from "../../../scripts/empreintes.mjs";
+import { existsSync, mkdirSync, writeFileSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+import { ecarts, sha256, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 
 export const BASE_PUBLIQUE = "https://repereapp.netlify.app/data";
 export const FICHIERS = [
@@ -25,6 +25,26 @@ export const FICHIERS = [
   "hemicycle-plan.json", "senateurs.json",
 ];
 const LOTS = ["scrutins-details", "questions-gouvernement"];
+/* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
+   releves (maires.json, comptes-*.json, elus-locaux.json) n'existent pas : l'extraction y retombe sur le bloc fige.
+   Ces fichiers-la doivent donc etre ceux de la collecte, conformes au manifeste de Git ; la garde `conformite`
+   refuse la production sinon. */
+export const PRODUITS_COLLECTE = ["index.json", "communes-beta.json", "comptes-regions.json", "departments/", "elus-regions/"];
+const estProduit = chemin => PRODUITS_COLLECTE.some(p => p.endsWith("/") ? chemin.startsWith(p) : chemin === p);
+
+function fichiersDe(dossier) {
+  const out = [];
+  const parcourir = d => {
+    for (const n of readdirSync(d).sort()) {
+      const f = join(d, n);
+      if (statSync(f).isDirectory()) { parcourir(f); continue; }
+      const chemin = relative(dossier, f).split(sep).join("/");
+      if (chemin !== NOM_MANIFESTE) out.push(chemin);
+    }
+  };
+  if (existsSync(dossier)) parcourir(dossier);
+  return out;
+}
 const MAX_LOTS = 400;
 
 async function lire(base, chemin, fetchFn) {
@@ -40,7 +60,7 @@ async function lire(base, chemin, fetchFn) {
    Git par build-web.mjs), un fichier recu n'est pose que si son empreinte SHA-256 est celle que la collecte a
    commitee. Sinon il va dans `bilan.alteres`, n'est jamais copie, et verdictMiroir bloque la production. */
 export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, manifeste = null } = {}) {
-  const bilan = { copies: [], manquants: [], alteres: [] };
+  const bilan = { copies: [], manquants: [], alteres: [], remplaces: [], perimes: [] };
   const poser = (chemin, t) => {
     const f = join(dossier, chemin); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, t); bilan.copies.push(chemin);
   };
@@ -54,6 +74,19 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
     }
     bilan.manquants.push(`${chemin} (${r.statut || r.erreur})`); return r.statut;
   };
+  /* REMPLACER (02/12/2026) : un fichier deja la (produit par l'extraction locale) mais dont l'empreinte differe du
+     manifeste de Git n'est pas celui que la collecte a publie. On prend celui de Netlify, s'il est conforme ;
+     sinon il reste local et va dans `perimes`, ce qui bloque la production (verdictMiroir). */
+  if (manifeste && manifeste.fichiers) {
+    for (const chemin of fichiersDe(dossier)) {
+      const attendu = manifeste.fichiers[chemin];
+      if (!attendu || sha256(readFileSync(join(dossier, chemin))) === attendu) continue;
+      const r = await lire(base, chemin, fetchFn);
+      if (r.t === undefined) { bilan.perimes.push(`${chemin} (${r.statut || r.erreur})`); continue; }
+      if (ecarts(manifeste, { [chemin]: r.t }).length) { bilan.perimes.push(`${chemin} (empreinte differente chez ${base})`); continue; }
+      writeFileSync(join(dossier, chemin), r.t); bilan.remplaces.push(chemin);
+    }
+  }
   for (const f of FICHIERS) await prendre(f);
   const depts = existsSync(join(dossier, "departments")) ? readdirSync(join(dossier, "departments")).filter(f => f.endsWith(".json")) : [];
   for (const d of depts) await prendre(`photos-elus/${d}`);
@@ -86,6 +119,25 @@ export function chargerManifeste(fichier) {
 export function verdictMiroir(bilan) {
   const manquent = FICHIERS.filter(f => bilan.manquants.some(m => m.startsWith(f + " ")));
   const alteres = bilan.alteres || [];
-  const bloquant = manquent.length * 2 >= FICHIERS.length || alteres.length > 0;
-  return { bloquant, manquent, alteres };
+  const perimes = bilan.perimes || [];
+  const bloquant = manquent.length * 2 >= FICHIERS.length || alteres.length > 0 || perimes.length > 0;
+  return { bloquant, manquent, alteres, perimes };
+}
+
+/* GARDE FINALE DE LA PRODUCTION (02/12/2026). Apres le miroir : chaque fichier produit avec les releves
+   (PRODUITS_COLLECTE) doit etre au manifeste de Git et lui etre conforme, et l'index doit porter la date des
+   maires releves (sources.elus.maires_maj). Sinon l'application partirait avec les elus du bloc fige. */
+export function conformite(dossier, manifeste) {
+  const erreurs = [];
+  const f = (manifeste && manifeste.fichiers) || {};
+  for (const chemin of fichiersDe(dossier)) {
+    if (!estProduit(chemin)) continue;
+    if (!f[chemin]) erreurs.push(`${chemin} : absent du manifeste`);
+    else if (sha256(readFileSync(join(dossier, chemin))) !== f[chemin]) erreurs.push(`${chemin} : empreinte differente`);
+  }
+  try {
+    const idx = JSON.parse(readFileSync(join(dossier, "index.json"), "utf8"));
+    if (!(idx && idx.sources && idx.sources.elus && idx.sources.elus.maires_maj)) erreurs.push("index.json sans sources.elus.maires_maj : les maires seraient ceux du bloc fige");
+  } catch (e) { erreurs.push("index.json illisible ou absent (" + e.message + ")"); }
+  return { erreurs };
 }

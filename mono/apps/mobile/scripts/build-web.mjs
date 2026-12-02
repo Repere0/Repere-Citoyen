@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appliquer } from "./pwa.mjs";
 import { allegerPolices } from "./polices-web.mjs";
-import { miroir, verdictMiroir, chargerManifeste, FICHIERS, BASE_PUBLIQUE } from "./miroir-donnees.mjs";
+import { miroir, verdictMiroir, chargerManifeste, conformite, FICHIERS, BASE_PUBLIQUE } from "./miroir-donnees.mjs";
 import { manifeste as calculerManifeste, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 import { writeFileSync } from "node:fs";
 import { ecrireSeo } from "./seo.mjs";
@@ -52,6 +52,8 @@ const pres = join(app, "..", "..", "..", "data", "presidentielle-2027");
 if (existsSync(pres) && !existsSync(join(dist, "data", "presidentielle-2027"))) cpSync(pres, join(dist, "data", "presidentielle-2027"), { recursive: true });
 const m = await miroir(join(dist, "data"), { manifeste: manifesteGit });
 console.log(`Donnees publiques completees : ${m.copies.length} fichier(s) copie(s)` + (m.manquants.length ? `, ${m.manquants.length} introuvable(s) : ${m.manquants.slice(0, 8).join(", ")}` : ""));
+console.log(`Donnees de la collecte : ${m.remplaces.length} fichier(s) extrait(s) remplace(s) par ceux de la collecte (verifies par le manifeste de Git)`
+  + (m.perimes.length ? `, ${m.perimes.length} NON remplace(s) : ${m.perimes.slice(0, 8).join(", ")}` : ""));
 {
   const v = verdictMiroir(m);
   if (v.alteres.length) {
@@ -59,11 +61,26 @@ console.log(`Donnees publiques completees : ${m.copies.length} fichier(s) copie(
       + v.alteres.slice(0, 8).map(a => `${a.chemin} (${a.raison})`).join(", ") + ". Rien n'est deploye.");
     process.exit(1);
   }
-  if (v.bloquant) {
+  if (v.perimes.length) {
+    const msg = `${v.perimes.length} fichier(s) produit(s) avec les releves de la nuit n'ont pas pu etre pris de ${BASE_PUBLIQUE} (${v.perimes.slice(0, 5).join(", ")}) : la production partirait avec les donnees du bloc fige.`;
+    if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); process.exit(1); }
+    console.warn("ATTENTION (hors CI, le build continue) : " + msg);
+  }
+  if (v.bloquant && !v.perimes.length) {
     const msg = `${v.manquent.length} fichiers publics sur ${FICHIERS.length} introuvables (${v.manquent.slice(0, 5).join(", ")}…) : ${BASE_PUBLIQUE} est-il joignable ?`;
     if (process.env.CI) { console.error("ECHEC : l'application partirait sans ses donnees. " + msg); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   }
+}
+/* GARDE FINALE (02/12/2026) : ce qui part en production est ce que la collecte a publie, et l'index porte la date
+   des maires releves. Mesure avant ce correctif : maires, comptes et autres elus du bloc fige depuis au moins le 28/11. */
+if (manifesteGit) {
+  const c = conformite(join(dist, "data"), manifesteGit);
+  if (c.erreurs.length) {
+    const msg = `${c.erreurs.length} ecart(s) avec la collecte : ${c.erreurs.slice(0, 6).join(" ; ")}`;
+    if (process.env.CI) { console.error("ECHEC : " + msg + ". Rien n'est deploye."); process.exit(1); }
+    console.warn("ATTENTION (hors CI, le build continue) : " + msg);
+  } else console.log("Conformite a la collecte : index, departements et regions identiques au manifeste de Git, maires releves dates");
 }
 /* Le manifeste servi au client : TOUS les fichiers de dist/data (extraction + copies verifiees), lu par
    packages/data-utils/src/client.js pour refuser une copie corrompue ou d'une autre generation. */
