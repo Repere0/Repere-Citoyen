@@ -80,3 +80,60 @@ test("integrite : le manifeste de Git est lu tel quel ; absent = null ; mal form
   writeFileSync(join(d, "vide.json"), JSON.stringify({ v: 1, algorithme: "sha256", fichiers: {} }));
   assert.throws(() => chargerManifeste(join(d, "vide.json")), /manifeste/);
 });
+
+/* LA PRODUCTION PUBLIE CE QUE LA COLLECTE A PUBLIE (02/12/2026, porteur : option A).
+   Mesure : le build Cloudflare refait l'extraction SANS les relevés de la nuit (maires.json, comptes-communes.json,
+   elus-locaux.json : produits par la collecte, ignorés par git). Le journal le disait (« maires.json absent : les
+   maires restent ceux du bloc fige ») depuis au moins le 28/11, et le miroir ne copiait que les fichiers ABSENTS :
+   index.json, departments/* et elus-regions/* partaient donc du bloc figé au 11/08. Désormais, avec le manifeste de
+   Git, tout fichier local dont l'empreinte diffère du manifeste est REMPLACÉ par celui de Netlify, vérifié. */
+test("collecte : un fichier extrait localement qui diffère du manifeste est remplacé par celui de Netlify, vérifié", async () => {
+  const d = dossier();
+  writeFileSync(join(d, "index.json"), '{"bloc":"11/08"}');
+  writeFileSync(join(d, "departments", "77.json"), '{"bloc":1}');
+  writeFileSync(join(d, "local-seulement.json"), '{"x":1}');
+  const serveur = { "index.json": '{"releve":"20/11"}', "departments/77.json": '{"releve":1}' };
+  const m = { v: 1, algorithme: "sha256", fichiers: { "index.json": h('{"releve":"20/11"}'), "departments/77.json": h('{"releve":1}') } };
+  const b = await miroir(d, { fetchFn: faux(serveur), manifeste: m });
+  assert.equal(readFileSync(join(d, "index.json"), "utf8"), '{"releve":"20/11"}', "l'index de la collecte remplace celui du bloc");
+  assert.equal(readFileSync(join(d, "departments", "77.json"), "utf8"), '{"releve":1}');
+  assert.equal(readFileSync(join(d, "local-seulement.json"), "utf8"), '{"x":1}', "un fichier hors manifeste n'est pas touché");
+  assert.deepEqual(b.remplaces.sort(), ["departments/77.json", "index.json"]);
+  assert.deepEqual(b.perimes, []);
+});
+
+test("collecte : un fichier extrait qui ne peut pas être remplacé (absent ou falsifié chez Netlify) bloque la production", async () => {
+  const d = dossier();
+  writeFileSync(join(d, "index.json"), '{"bloc":"11/08"}');
+  const m = { v: 1, algorithme: "sha256", fichiers: { "index.json": h('{"releve":"20/11"}'), "departments/77.json": h("{}") } };
+  const absent = await miroir(d, { fetchFn: faux({}), manifeste: m });
+  assert.equal(readFileSync(join(d, "index.json"), "utf8"), '{"bloc":"11/08"}');
+  assert.deepEqual(absent.perimes.map(p => p.split(" ")[0]), ["index.json"], "departments/77.json est déjà conforme : rien à faire");
+  assert.equal(verdictMiroir(absent).bloquant, true, "la production ne part pas avec un index du bloc figé");
+  const faussee = await miroir(d, { fetchFn: faux({ "index.json": '{"faux":1}' }), manifeste: m });
+  assert.equal(readFileSync(join(d, "index.json"), "utf8"), '{"bloc":"11/08"}', "un index falsifié n'est jamais posé");
+  assert.equal(verdictMiroir(faussee).bloquant, true);
+});
+
+test("collecte : sans manifeste (poste local), rien n'est remplacé", async () => {
+  const d = dossier(); writeFileSync(join(d, "index.json"), '{"bloc":1}');
+  const b = await miroir(d, { fetchFn: faux({ "index.json": '{"releve":1}' }) });
+  assert.equal(readFileSync(join(d, "index.json"), "utf8"), '{"bloc":1}');
+  assert.deepEqual(b.remplaces, []);
+});
+
+test("garde finale : la production refuse un index sans la date des maires relevés, ou des fichiers non conformes au manifeste", async () => {
+  const { conformite } = await import("../scripts/miroir-donnees.mjs");
+  const d = dossier();
+  writeFileSync(join(d, "departments", "77.json"), "{}");
+  writeFileSync(join(d, "index.json"), JSON.stringify({ sources: { elus: { maj: "2026-08-11" } } }));
+  const m = { v: 1, algorithme: "sha256", fichiers: { "departments/77.json": h("{}") } };
+  const sansMaires = conformite(d, m);
+  assert.match(sansMaires.erreurs.join(" "), /index\.json sans sources\.elus\.maires_maj/);
+  assert.match(sansMaires.erreurs.join(" "), /index\.json : absent du manifeste/);
+  const idx = JSON.stringify({ sources: { elus: { maj: "2026-08-11", maires_maj: "2026-11-20" } } });
+  writeFileSync(join(d, "index.json"), idx);
+  assert.deepEqual(conformite(d, { ...m, fichiers: { ...m.fichiers, "index.json": h(idx) } }).erreurs, []);
+  writeFileSync(join(d, "departments", "77.json"), '{"autre":1}');
+  assert.match(conformite(d, { ...m, fichiers: { ...m.fichiers, "index.json": h(idx) } }).erreurs.join(" "), /departments\/77\.json : empreinte differente/);
+});
