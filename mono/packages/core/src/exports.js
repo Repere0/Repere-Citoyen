@@ -3,6 +3,12 @@
 import { dateFr } from "./format.js";
 
 const libellesBudget = ["Recettes", "Dépenses", "Encours de dette", "Investissements", "Salaires", "Impôts et taxes"];
+const colonnesSource = source => ({
+  source_producteur: source?.producteur_affiche || source?.producteur || "",
+  source_licence: source?.licence || "",
+  source_mise_a_jour: source?.releve_le || source?.maj || "",
+  source_url: source?.url || "",
+});
 const estObjet = v => v !== null && typeof v === "object" && !Array.isArray(v);
 
 function valeurCellule(v) {
@@ -23,7 +29,7 @@ export function genererCSV(lignes, { colonnes, separateur = "," } = {}) {
     throw new TypeError("Les colonnes CSV doivent être des chaînes.");
   }
   const cellule = v => {
-    const texte = valeurCellule(v);
+    const texte = valeurCellule(v).replace(/\\r\\n|\\r|\\n/g, "\\r\\n");
     return texte.includes(separateur) || /["\r\n]/.test(texte)
       ? '"' + texte.replace(/"/g, '""') + '"'
       : texte;
@@ -60,6 +66,7 @@ export function exporterBudgets(commune, { agregats = libellesBudget } = {}) {
         nature: typeof agregat === "string" ? agregat : agregat?.libelle || "",
         montant_euros: typeof montant === "number" ? montant : "",
         montant_par_habitant_euros: typeof parHabitant === "number" ? parHabitant : "",
+        ...colonnesSource(commune.source),
       });
     });
   }
@@ -70,7 +77,9 @@ export function exporterBudgets(commune, { agregats = libellesBudget } = {}) {
  * Les entrées absentes ne sont pas transformées en zéro. */
 export function exporterVotes(groupe, scrutins = []) {
   const nomGroupe = typeof groupe === "string" ? groupe : groupe?.nom;
-  const liste = Array.isArray(scrutins) ? scrutins : scrutins?.scrutins;
+  const paquet = scrutins;
+  const liste = Array.isArray(paquet) ? paquet : paquet?.scrutins;
+  const source = colonnesSource(paquet?.source);
   if (!nomGroupe || !Array.isArray(liste)) return [];
   return liste.flatMap(scrutin => {
     const g = (scrutin?.groupes || []).find(x => x && (x.nom === nomGroupe || x.ref === groupe?.ref));
@@ -84,7 +93,8 @@ export function exporterVotes(groupe, scrutins = []) {
       pour: g.pour ?? "",
       contre: g.contre ?? "",
       abstentions: g.abstentions ?? "",
-      source: scrutin.url || scrutin.u || "",
+      source: scrutin.url || scrutin.u || source.source_url,
+      ...source,
     }];
   });
 }
@@ -100,7 +110,8 @@ export function exporterElus(commune) {
     prenom: elu?.prenom || "",
     fonction: elu?.fonction || elu?.mandat || "",
     groupe: elu?.groupe || elu?.groupePolitique?.nom || "",
-    source: elu?.source?.url || elu?.url || "",
+    source: elu?.source?.url || elu?.url || commune?.source?.url || "",
+    ...colonnesSource(elu?.source || commune?.source),
   }));
 }
 
