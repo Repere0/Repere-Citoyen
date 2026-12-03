@@ -15,6 +15,7 @@
  * Les chargeurs (reseau, cache) vivent dans @repere/data-utils, qui ne depend
  * pas non plus du DOM et sert aussi a l'application mobile. */
 export * from "./format.js";
+export * from "./exports.js";
 export * from "./votes.js";
 export * from "./nature-scrutin.js";
 export * from "./votesVides.js";
