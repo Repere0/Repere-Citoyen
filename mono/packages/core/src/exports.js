@@ -29,7 +29,7 @@ export function genererCSV(lignes, { colonnes, separateur = "," } = {}) {
     throw new TypeError("Les colonnes CSV doivent être des chaînes.");
   }
   const cellule = v => {
-    const texte = valeurCellule(v).replace(/\\r\\n|\\r|\\n/g, "\\r\\n");
+    const texte = valeurCellule(v).replace(/\r\n|\r|\n/g, "\r\n");
     return texte.includes(separateur) || /["\r\n]/.test(texte)
       ? '"' + texte.replace(/"/g, '""') + '"'
       : texte;
