@@ -20,14 +20,15 @@ const PROFIL = { prenom: "Test", niveauZoom: "france", tailleTexte: 16, espaceme
 const DEPARTEMENT = { d: "77", c: "77288" };
 /* Chemin, titre attendu contenant, et ce que la source doit contenir (vide = pas de contrôle de source). */
 const ECRANS = [
-  { chemin: "argent", titre: "Où va l'argent de Melun", source: "Source : " },
+  /* La carte budget (03/12/2026) partage l'adresse publique de l'écran, « /finances » (adresse-web.mjs). */
+  { chemin: "argent", lien: "finances", titre: "Où va l'argent de Melun", source: "Source : " },
   { chemin: "actus", titre: "Actualités", source: "Source : sources officielles" },
   { chemin: "a-venir", titre: "Le calendrier", source: "Source : " },
 ];
 
 const navigateur = await chromium.launch();
 try {
-  for (const { chemin, titre, source } of ECRANS) {
+  for (const { chemin, lien, titre, source } of ECRANS) {
     const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await contexte.addInitScript(([profil, dep]) => {
       if (!sessionStorage.getItem("amorce")) {
@@ -47,13 +48,17 @@ try {
       await bouton.waitFor({ state: "visible", timeout: 15000 });
       verifier(true, `${chemin} : le bouton « Partager » est dans l'en-tête`);
       await bouton.click();
+      /* Hotfix partage (03/12/2026) : là où l'écran a une carte (Finances), l'icône ouvre la feuille ; « Autres » passe
+         par la même chaîne de partage, après la capture de la carte. */
+      const autres = page.getByRole("button", { name: "Partager avec une autre application" });
+      if (await autres.count()) { await autres.click(); await page.waitForFunction(() => window.__partages.length > 0, null, { timeout: 15000 }).catch(() => {}); }
       await page.waitForTimeout(500);
       const recus = await page.evaluate(() => window.__partages);
       verifier(recus.length === 1, `${chemin} : un partage est remis au navigateur`);
       const message = recus.length ? JSON.stringify(recus[0]) : "";
       verifier(message.includes(titre), `${chemin} : le titre de la page est dans le message (« ${titre} »)`);
       const url = recus.length ? String(recus[0].url || "") : "";
-      verifier(url.startsWith(`${BASE}/${chemin}`), `${chemin} : le lien est l'adresse https de l'écran (${url})`);
+      verifier(url.startsWith(`${BASE}/${lien || chemin}`), `${chemin} : le lien est l'adresse https de l'écran (${url})`);
       verifier(!message.includes("repere://"), `${chemin} : plus aucun lien repere://`);
       verifier(!/77288|Melun"?\s*$/.test(message.replace(titre, "")) && !message.includes("77288"), `${chemin} : aucun code de commune dans le lien ou le message`);
       /* La source du message est celle que l'écran montre. Le calendrier tire ses sources de l'agenda de

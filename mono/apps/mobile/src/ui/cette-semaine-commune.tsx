@@ -25,7 +25,7 @@ import { actusFlux, chargerActuellesRss, chargerActusHebdo } from "../lib/donnee
 import { Carte } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
 import { PartagerCarte } from "./partage/bouton-partage";
-import { ActuStory } from "./partage/variantes/actu.story";
+import { CartePartage } from "./partage/carte-partage";
 import { ilYa } from "./fraicheur";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
@@ -96,7 +96,7 @@ export function CetteSemaineCommune({ insee, nom }: { insee: string; nom: string
       </Pressable>
       <PartagerCarte etiquette={`Partager l'actualité ${de(nom)}`}
         repli={`${nom} : ${e!.titre}. ${e!.resume} Source : ${e!.source}`}
-        rendu={ref => <ActuStory refCarte={ref} etiquette={`Actualité locale · ${nom}`} titre={e!.titre as string} corps={e!.resume as string}
+        rendu={ref => <CartePartage type="actu" refCarte={ref} etiquette={`Actualité locale · ${nom}`} titre={e!.titre as string} corps={e!.resume as string}
           source={`Source : ${e!.source_nom || "page officielle"}, publiée par Repère le ${dateFr(date as string)}.`} />} />
     </View>
   ) : null;

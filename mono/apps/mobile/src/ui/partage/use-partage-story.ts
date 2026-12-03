@@ -8,7 +8,8 @@
 import { useRef, useState, type ComponentRef } from "react";
 import { Platform, View } from "react-native";
 import { captureRef } from "react-native-view-shot";
-import { partager as partagerChaine, type Resultat } from "./partager";
+import { MESSAGE_RESULTAT, partager as partagerChaine, type Resultat } from "./partager";
+import { messageStory } from "./reseaux";
 
 const LARGEUR = 1080, HAUTEUR = 1920;
 
@@ -23,7 +24,11 @@ export function usePartageStory(repli: string, lien?: string) {
   const carte = useRef<ComponentRef<typeof View>>(null);
   const prete = useRef<string | null>(null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
-  const partager = async () => {
+  /* « Instagram », « TikTok »… : l'application visée par une story ; l'écran dit alors de l'ouvrir si l'image a dû être
+     enregistrée (ordinateur, navigateur sans partage de fichier). */
+  const [reseau, setReseau] = useState<string | null>(null);
+  const partager = async (pour?: string) => {
+    setReseau(pour ?? null);
     const image = async () => {
       if (prete.current) return prete.current;
       if (Platform.OS === "web") return captureWeb(carte.current as unknown as HTMLElement);
@@ -35,5 +40,6 @@ export function usePartageStory(repli: string, lien?: string) {
     prete.current = null;
     setResultat(r);
   };
-  return { carte, partager, resultat };
+  const message = !resultat ? "" : reseau && resultat.startsWith("telecharge") ? messageStory(reseau) : MESSAGE_RESULTAT[resultat];
+  return { carte, partager, resultat, message };
 }

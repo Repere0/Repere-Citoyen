@@ -54,7 +54,9 @@ async function scenario(nom, mode) {
   const bouton = page.getByRole("button", { name: "Partager en image, pour une story" });
   try { await bouton.waitFor({ state: "visible", timeout: 15000 }); } catch { verifier(false, `${nom} : le bouton « En image » est visible`); await ctx.close(); return; }
   const attente = mode === "aucun" ? page.waitForEvent("download", { timeout: 15000 }).catch(() => null) : null;
+  /* Hotfix partage (03/12/2026) : le bouton ouvre la feuille ; « Autres » passe par la même chaîne de partage. */
   await bouton.click();
+  await page.getByRole("button", { name: "Partager avec une autre application" }).click();
   await page.waitForTimeout(4000);
   const recus = await page.evaluate(() => window.__partages);
   if (mode === "fichier") {

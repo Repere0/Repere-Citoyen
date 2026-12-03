@@ -10,14 +10,15 @@ import { CarteStory, Etiquette, tailleTitre } from "../carte-story";
 export function ActuStory({ refCarte, titre, corps, source, etiquette = "Ce qui s'est passé au Parlement", date }: {
   refCarte: RefObject<ComponentRef<typeof View> | null>; titre: string; corps: string; source: string; etiquette?: string; date?: string;
 }) {
-  const P = NEUTRES_CARTE.ivoire;
+  /* Hotfix partage (porteur, 03/12/2026) : « affiche », grande typo sur le fond nuit (les tons de l'application, aucun bleu). */
+  const P = NEUTRES_CARTE.nuit;
   const phrase = corps.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? corps;
-  const t = tailleTitre(titre, 38);
+  const t = tailleTitre(titre, 46);
   return (
-    <CarteStory refCarte={refCarte} fond="ivoire" filet source={source} invitation="Les faits, leurs sources"
-      etiquette={<Etiquette fond="ivoire" texte={etiquette} droite={date} />}
+    <CarteStory refCarte={refCarte} fond="nuit" filet source={source} invitation="Les faits, leurs sources"
+      etiquette={<Etiquette texte={etiquette} droite={date} />}
       corps={<>
-        <Text numberOfLines={7} style={{ fontFamily: POLICE.affiche, fontSize: t, lineHeight: Math.round(t * 1.12), letterSpacing: -0.6, color: P.encre }}>{titre}</Text>
+        <Text numberOfLines={7} style={{ fontFamily: POLICE.affiche, fontSize: t, lineHeight: Math.round(t * 1.12), letterSpacing: -1, color: P.encre }}>{titre}</Text>
         {phrase && phrase !== titre ? <Text numberOfLines={3} style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 16, lineHeight: 22 }}>{phrase}</Text> : null}
       </>} />
   );

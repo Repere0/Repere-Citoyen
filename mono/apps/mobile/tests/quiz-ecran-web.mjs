@@ -61,7 +61,7 @@ const profil = await page.evaluate(() => JSON.parse(localStorage.getItem("repere
 ok(profil && profil.points === justes * 10, `${justes} réponse(s) juste(s) = ${justes * 10} points dans repere.profil (${profil && profil.points})`);
 const apres = await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)));
 ok(apres.every(k => ["repere.departement", "repere.profil"].includes(k)), "aucune clé de stockage en plus pour les points (invariant 2) : " + apres.join(","));
-ok(await page.getByRole("button", { name: /^Partager mon rang/ }).count() === 1, "fin de manche : le partage du rang");
+ok(await page.getByRole("button", { name: /^Partager mon score : \d sur 5/ }).count() === 1, "fin de manche : le partage du score (hotfix partage, 03/12/2026)");
 /* ─── 13/11/2026 (porteur) : la progression vers le rang suivant, et la liste des rangs ─── */
 const prog = (await page.getByTestId("quiz-progression").innerText()).replace(/\s+/g, " ").trim();
 ok(/^\d+ pts \/ 51 pts pour Apprenti \d+ %$/.test(prog), "fin de manche : la jauge vers le rang suivant (« " + prog + " »)");
