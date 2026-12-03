@@ -10,7 +10,9 @@ let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
 const nav = await chromium.launch();
 async function ouvrir(reduit) {
-  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
+  /* Un vrai téléphone (écran tactile) : depuis le 03/12/2026, une souris passe à 150 ms (survol, lib/bureau.ts) ;
+     le doigt garde les 200 ms. Sans hasTouch, Chromium annonce une souris même à 390 px. */
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(r => {
     localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", mode: "clair", alertes: [], animationsReduites: r }));
     localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" }));
