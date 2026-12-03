@@ -14,6 +14,7 @@
  * Couleurs trop proches : contour sur le second groupe (groupesACerner).
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { compositionGroupes, groupesACerner, groupesDansLaSalle, siegesDuPlan, siegesHemicycle } from "@repere/core";
@@ -26,7 +27,8 @@ import { niveauTitre } from "./titre";
 
 type Part = { groupe: string; sieges: number };
 
-export function Hemicycle() {
+/* « siVide » (refonte desktop, 03/12/2026) : ce qui s'affiche quand la table des groupes manque, au lieu de rien. */
+export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
   const fichier = useFichierGroupes();
   const plan = usePlanHemicycle();
   const [largeur, setLargeur] = useState(0);
@@ -46,7 +48,7 @@ export function Hemicycle() {
   }, [fichier, vraiPlan, reels]);
   const total = parts.reduce((a, p) => a + p.sieges, 0);
   const arc = useMemo(() => (vraiPlan ? [] : siegesHemicycle(total, 12, 0.35)), [total, vraiPlan]);
-  if (!fichier || !total) return null;
+  if (!fichier || !total) return <>{siVide}</>;
 
   /* Deux couleurs trop proches (DEM/EPR, LIOT/Inconnu…) : le second groupe est cerné de la couleur
      du texte (blanc en sombre, encre en clair), sans toucher à la palette (invariant 7). */
