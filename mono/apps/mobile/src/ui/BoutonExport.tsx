@@ -1,4 +1,5 @@
 import { Pressable, Text, Platform } from "react-native";
+import { enfonce } from "./mouvement";
 
 type Props = {
   csv: string;
@@ -27,6 +28,7 @@ export function BoutonExport({ csv, nomFichier, libelle = "Exporter en CSV", des
       accessibilityLabel={libelle}
       disabled={desactive || Platform.OS !== "web"}
       onPress={telecharger}
+      style={({ pressed }) => enfonce(pressed)}
     >
       <Text>{libelle}</Text>
     </Pressable>
