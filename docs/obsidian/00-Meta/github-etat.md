@@ -17,6 +17,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9219f8c`](https://github.com/Repere0/Repere-Citoyen/commit/9219f8ca0747b6679c03ac7a78b5a96432e32f11) 2026-12-03 — Collecte du 03/12/2026
+- [`7dc99af`](https://github.com/Repere0/Repere-Citoyen/commit/7dc99af066db11401855e73cdc954169b3a22bfe) 2026-12-03 — Coffre Obsidian : synchro du 03/12/2026
 - [`a753dad`](https://github.com/Repere0/Repere-Citoyen/commit/a753dad5ffa4002da4cbbf6eeeec2a1dcd6df6b0) 2026-12-03 — Fusion #75 : hotfix partage V1.2 (CartePartage, feuille vers les réseaux)
 - [`5b09a0d`](https://github.com/Repere0/Repere-Citoyen/commit/5b09a0dbab4af6f278031f7e1f33e9f3b1957eae) 2026-12-03 — fix(partage): carte budget par l'icône d'en-tête de Finances (règle des 2 écrans)
 - [`eb5ec8c`](https://github.com/Repere0/Repere-Citoyen/commit/eb5ec8c13d074c125739df3f258f4dcbc41a9ec1) 2026-12-03 — fix(partage): CartePartage unique, feuille de partage vers les réseaux, carte vote au format story
@@ -30,6 +32,4 @@ genere: true
 - [`625e485`](https://github.com/Repere0/Repere-Citoyen/commit/625e4858c0e79050945e6fab9ec08e4e1d0024d4) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
 - [`65f6f78`](https://github.com/Repere0/Repere-Citoyen/commit/65f6f789e6a5013707fff9084320c73bde2cd9c3) 2026-12-02 — Fusion #72 : Qui décide et calendrier, un choix amène à ce qu'il montre, anneaux touchables, légende compacte, frise animée
 - [`d13da76`](https://github.com/Repere0/Repere-Citoyen/commit/d13da76fd111a61dd016f64db0342dbc8d15bd1b) 2026-12-02 — Merge remote-tracking branch 'origin/main' into fix/ux-hotfix-interactions
-- [`3358225`](https://github.com/Repere0/Repere-Citoyen/commit/33582259613381152a48a40006a018fb5f458431) 2026-12-02 — Coffre Obsidian : synchro du 02/12/2026
-- [`1019530`](https://github.com/Repere0/Repere-Citoyen/commit/10195302645379211711ea1e4417d00b44cef757) 2026-12-02 — Qui décide et calendrier : un choix amène à ce qu'il montre, les anneaux se touchent, la légende tient en deux rangées
 
