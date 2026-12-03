@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-02T18:12:38.816Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-03T05:44:40.475Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -544,6 +544,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2025-10-10
   - Lien : https://www.citry.fr/actualites/nutrition-la-chasse-aux-idees-recues/
   - Résumé : L’article NUTRITION : la chasse aux idées reçues est apparu en premier sur MAIRIE DE CITRY.
+
+## Conches-sur-Gondoire (77124)
+
+- **Accompagnement scolaire**
+  - Date : 2026-11-30
+  - Lien : https://www.conches-sur-gondoire.fr/actualites/accompagnement-scolaire/
+  - Résumé : L’article Accompagnement scolaire est apparu en premier sur Mairie de Conches sur Gondoire.
+
+- **Communiqué du Maire**
+  - Date : 2026-11-26
+  - Lien : https://www.conches-sur-gondoire.fr/actualites/communique/
+  - Résumé : En début de semaine, nous avions demandé […] L’article Communiqué du Maire est apparu en premier sur Mairie de Conches sur Gondoire.
+
+- **SIETREM : changement de bac**
+  - Date : 2026-11-23
+  - Lien : https://www.conches-sur-gondoire.fr/actualites/sietrem-changement-de-bac/
+  - Résumé : 🗑️ Votre bac ne correspond plus à vos besoins ? Votre bac est devenu trop petit ou trop grand ?
 
 ## Coulommes (77130)
 
@@ -1398,6 +1415,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Mammès (77419)
 
+- **Prochain conseil municipal**
+  - Date : 2026-12-03
+  - Lien : https://www.saint-mammes.com/prochain-conseil-municipal/
+  - Résumé : Jeudi 3 décembre 2026 à 20h00 – salle du conseil ➜ Ordre du jour à consulter sur la page dédiée L’article Prochain conseil municipal est apparu en premier sur Village de Saint-Mammès.
+
 - **Don du sang**
   - Date : 2026-12-01
   - Lien : https://www.saint-mammes.com/don-du-sang/
@@ -1407,11 +1429,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.saint-mammes.com/ccmsl-boites-de-noel-solidaires/
   - Résumé : 𝘖𝘧𝘧𝘳𝘦𝘻 𝘶𝘯 𝘱𝘦𝘶 𝘥𝘦 𝘤𝘩𝘢𝘭𝘦𝘶𝘳, 𝘣𝘦𝘢𝘶𝘤𝘰𝘶𝘱 𝘥𝘦 𝘥𝘰𝘶𝘤𝘦𝘶𝘳 𝘦𝘵 𝘶𝘯𝘦 𝘣𝘦𝘭𝘭𝘦 𝘥𝘰𝘴𝘦 𝘥𝘦 𝘴𝘰𝘭𝘪𝘥𝘢𝘳𝘪𝘵𝘦́ ! 𝗦𝗢𝗟𝗜𝗗𝗔𝗥𝗜𝗧𝗘 / 𝗕𝗼𝗶̂𝘁𝗲 𝗱𝗲 𝗡𝗼𝗲̈𝗹 À l’approche des fêtes de fin d’année, la magie de Noël prend tout son sens lorsqu’elle se partage.
-
-- **Coupure d’électricité programmée**
-  - Date : 2026-11-26
-  - Lien : https://www.saint-mammes.com/coupure-delectricite-programmee/
-  - Résumé : Coupure d’électricité programmée Pour répondre aux besoins de sa clientèle, Enedis a prévu de réaliser sur le réseau de distribution des travaux qui entraîneront une ou plusieurs coupures d’électricité : Vendredi 11 décembre 2026 de 09h00 à 09h30 Quartiers ou lieux-dits impactés : 1 au 3, 8, 12…
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -2335,10 +2352,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairieleslogesenjosas.fr/actualite/bibliotheque-infos-et-horaires-vacances-de-noel/
   - Résumé : Durant les vacances de Noël, la bibliothèque vous accueille avec de nouveaux jours et horaires : Samedi 19 décembre 2026 : 10h30 – 12h30 Mardi 22 décembre 2026 : 16h – 18h Mercredi 23 décembre 2026 : 16h – 18h30 Mardi 29 décembre 2026 : 16h – 18h Mercredi 30 décembre 2026 : 16h – 18h30 Reprise…
 
-- **Braderie Hiver et Fêtes**
+- **Soirée Développement Durable avec le film « Les Saisons »**
   - Date : 2026-11-26
-  - Lien : https://www.mairieleslogesenjosas.fr/evenement/braderie-hiver-et-fetes-3/
-  - Résumé : fr et site internet de la médiathèque.
+  - Lien : https://www.mairieleslogesenjosas.fr/evenement/soiree-developpement-durable-avec-le-film-les-saisons/
+  - Résumé : Le documentaire captivant intitulé « Les Saisons » sera projeté lors d'une soirée dédiée au Développement Durable qui ravira petits et grands : Vendredi 4 décembre 202620h - Espace Denise PotierLes Loges-en-JosasEntrée libre Le film de Jacques Perrin et Jacques Cluzaud nous entraîne dans un…
 
 ## Mareil-sur-Mauldre (78368)
 
@@ -2635,10 +2652,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.sartrouville.fr/evenement/concert-de-noel-de-lema/
   - Résumé : Le concert de Noël met en lumière le travail effectué depuis la rentrée par les élèves artistes mais aussi par les équipes pédagogiques du conservatoire. La programmation éclectique est l'opportunité de voir évoluer les prestations d'ensembles vocaux, instrumentaux ainsi que les différents…
 
-- **Spectacle : « Non je ne serai pas le Père Noël »**
-  - Date : 2026-11-27
-  - Lien : https://www.sartrouville.fr/evenement/spectacle-non-je-ne-serai-pas-le-pere-noel/
-  - Résumé : Pièce interactive et musicale des Wonderbiches. Joël est sûr d’une chose : quand il sera grand, il ne fera pas le même métier que son papa !
+- **Marché de Noël – Résidence Les Oiseaux**
+  - Date : 2026-11-25
+  - Lien : https://www.sartrouville.fr/evenement/marche-de-noel-residence-les-oiseaux/
+  - Résumé : L'équipe du jours et les seniors résidant de l'EHPAD Les Oiseaux vous donne rendez-vous le samedi 12 décembre, de 10h30 à 17h, pour un marché de Noël en collaboration avec l'association les Oiseaux ! Au programme ventes de créations faits mains et collation.
 
 ## Tessancourt-sur-Aubette (78609)
 
@@ -3479,27 +3496,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saulx-les-Chartreux (91587)
 
-- **Note d’information travaux voirie**
-  - Date : 2026-11-27
-  - Lien : https://www.saulxleschartreux.fr/actualites/note-dinformation-travaux-voirie-2/
-  - Résumé : Fermeture de la rue de la Division Leclerc Pour plus d'informations, consultez notre note
-
-- **Note d’information travaux voirie**
-  - Date : 2026-11-27
-  - Lien : https://www.saulxleschartreux.fr/actualites/note-dinformation-travaux-voirie/
-  - Résumé : Travaux dans la Grande rue.
-
 - **CONSEIL MUNICIPAL**
   - Date : 2026-11-26
   - Lien : https://www.saulxleschartreux.fr/actualites/conseil-municipal/
   - Résumé : Le prochain conseil municipal se tiendra jeudi 3 décembre à 19h à l’Hôtel de ville dans la salle des mariages.
 
-## Savigny-sur-Orge (91589)
+- **Vivez le Nouvel An 2027 en musique !**
+  - Date : 2026-11-25
+  - Lien : https://www.saulxleschartreux.fr/actualites/vivez-le-nouvel-an-2027-en-musique/
+  - Résumé : À vos agendas ! Comme chaque année, la Communauté d’agglomération Paris-Saclay, en partenariat avec l’Opéra de Massy, vous offre trois concerts exceptionnels de l’Orchestre de l’Opéra de Massy le vendredi 1er janvier 2027.
 
-- **Grève – Point de situation**
-  - Date : 2026-11-30
-  - Lien : https://www.savigny.org/actualites/greve-point-de-situation/
-  - Résumé : Le mouvement national de grève du mardi 1er décembre 2026 impactera certains services de nos écoles. En raison du mouvement national de grève prévu mardi 1er décembre plusieurs services seront perturbés dans les écoles de Savigny-sur-Orge.
+- **VigiEau : chaque geste compte, préservons nos ressources !**
+  - Date : 2026-11-20
+  - Lien : https://www.saulxleschartreux.fr/actualites/vigieau-chaque-geste-compte-preservons-nos-ressources/
+  - Résumé : Face au passage en seuil de vigilance sécheresse sur les bassins de la Seine, de la Marne et de l'Oise, aucune restriction n'est imposée pour le moment, mais la mobilisation de tous est essentielle. Afin d’éviter le passage à un niveau d’alerte supérieur, adoptons dès maintenant quelques…
+
+## Savigny-sur-Orge (91589)
 
 - **Travaux ligne C – préparez votre voyage**
   - Date : 2026-11-30
@@ -3510,6 +3522,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.savigny.org/actualites/papilles-dor-4-laureats-2027/
   - Résumé : Quatre commerces saviniens ont été récompensés à l’occasion de la 27ᵉ édition des Papilles d’Or. Une belle reconnaissance de leur savoir-faire et de la qualité de leurs produits, qui invite à (re)découvrir les talents gourmands de notre commune !
+
+- **Quotient familial 2027**
+  - Date : 2026-11-09
+  - Lien : https://www.savigny.org/actualites/quotient-familial-2027/
+  - Résumé : Le quotient familial doit être renouvelé chaque année afin d’adapter les tarifs des services municipaux à la situation de chaque foyer. La campagne 2027 se déroule du 1er décembre 2026 au 31 janvier 2027.
 
 ## Le Val-Saint-Germain (91630)
 
@@ -3794,15 +3811,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.gagny.fr/actualite/subventions-2027-pour-les-associations/
   - Résumé : Déposez votre dossier avant le 31 janvier 2027
 
-- **Votre programme cinéma de décembre**
-  - Date : 2026-12-01
-  - Lien : https://www.gagny.fr/evenement/votre-programme-cinema-decembre/
-  - Résumé : Retrouvez le programme complet de vos séances
-
 - **Don de sang en décembre**
   - Date : 2026-11-24
   - Lien : https://www.gagny.fr/evenement/don-de-sang-en-decembre/
   - Résumé : Rendez-vous mercredi 16 décembre
+
+- **Patinoire et grande roue**
+  - Date : 2026-11-16
+  - Lien : https://www.gagny.fr/evenement/patinoire-et-grande-roue-2026/
+  - Résumé : Du 18 décembre 2026 au 3 janvier 2027 !
 
 ## Neuilly-Plaisance (93049)
 

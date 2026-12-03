@@ -56,25 +56,25 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse[].ville` | texte/vide | 2805 | Paris 07 SP · Cenon |
 | `acteur.adresses.adresse[].valElec` | texte/vide | 6200 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
-| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98328 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.mandats.mandat[].@xsi:type` | texte | 98328 | MandatSimple_Type · MandatMission_Type |
-| `acteur.mandats.mandat[].uid` | texte | 98328 | PM391145 · PM15423365 |
-| `acteur.mandats.mandat[].acteurRef` | texte | 98328 | PA1001 · PA1002 |
-| `acteur.mandats.mandat[].legislature` | texte/vide | 98328 | 13 · 14 |
-| `acteur.mandats.mandat[].typeOrgane` | texte | 98328 | DELEGBUREAU · GOUVERNEMENT |
-| `acteur.mandats.mandat[].dateDebut` | texte | 98328 | 2007-06-28 · 2010-03-22 |
-| `acteur.mandats.mandat[].datePublication` | texte/vide | 98328 | 2010-03-23 · 2012-06-27 |
-| `acteur.mandats.mandat[].dateFin` | texte/vide | 98328 | 2008-10-08 · 2010-11-13 |
-| `acteur.mandats.mandat[].preseance` | texte/vide | 98328 | 24 · 50 |
-| `acteur.mandats.mandat[].nominPrincipale` | texte | 98328 | 0 · 1 |
-| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98328 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98328 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98328 | Membre · membre |
-| `acteur.mandats.mandat[].organes.organeRef` | texte | 98207 | PO391141 · PO384206 |
-| `acteur.mandats.mandat[].libelle` | texte/vide | 6032 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
-| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6032 | PM773756 · PM789978 |
-| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6032 | PM769451 · PM786854 |
-| `acteur.mandats.mandat[].suppleants` | vide | 4892 |  |
+| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98344 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.mandats.mandat[].@xsi:type` | texte | 98344 | MandatSimple_Type · MandatMission_Type |
+| `acteur.mandats.mandat[].uid` | texte | 98344 | PM391145 · PM15423365 |
+| `acteur.mandats.mandat[].acteurRef` | texte | 98344 | PA1001 · PA1002 |
+| `acteur.mandats.mandat[].legislature` | texte/vide | 98344 | 13 · 14 |
+| `acteur.mandats.mandat[].typeOrgane` | texte | 98344 | DELEGBUREAU · GOUVERNEMENT |
+| `acteur.mandats.mandat[].dateDebut` | texte | 98344 | 2007-06-28 · 2010-03-22 |
+| `acteur.mandats.mandat[].datePublication` | texte/vide | 98344 | 2010-03-23 · 2012-06-27 |
+| `acteur.mandats.mandat[].dateFin` | texte/vide | 98344 | 2008-10-08 · 2010-11-13 |
+| `acteur.mandats.mandat[].preseance` | texte/vide | 98344 | 24 · 50 |
+| `acteur.mandats.mandat[].nominPrincipale` | texte | 98344 | 0 · 1 |
+| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98344 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98344 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98344 | Membre · membre |
+| `acteur.mandats.mandat[].organes.organeRef` | texte | 98223 | PO391141 · PO384206 |
+| `acteur.mandats.mandat[].libelle` | texte/vide | 6033 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
+| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6033 | PM773756 · PM789978 |
+| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6033 | PM769451 · PM786854 |
+| `acteur.mandats.mandat[].suppleants` | vide | 4896 |  |
 | `acteur.mandats.mandat[].chambre` | vide | 3349 |  |
 | `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3349 | Auvergne-Rhône-Alpes · Hauts-de-France |
 | `acteur.mandats.mandat[].election.lieu.regionType` | texte/vide | 3349 | Métropolitain · Collectivités d'outre-mer et Nouvelle-Calédonie |
@@ -122,12 +122,12 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse.codePostal` | texte | 31 | 75355 |
 | `acteur.adresses.adresse.ville` | texte | 31 | Paris 07 SP |
 | `acteur.mandats.mandat[].organes.organeRef[]` | liste/texte | 410 | de 2 a 7 entrees · PO702890 · PO702892 |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 129 | de 2 a 6 entrees |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 462 | M. · Mme |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 462 | Thomas · Bernard |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 462 | Jacquelin · Combes |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 462 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 462 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 130 | de 2 a 6 entrees |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 467 | M. · Mme |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 467 | Thomas · Bernard |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 467 | Jacquelin · Combes |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 467 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 467 |  |
 | `acteur.adresses.@xmlns:xsi` | texte | 77 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.adresses.@xsi:nil` | texte | 77 | true |
 | `acteur.mandats.mandat.@xmlns:xsi` | texte | 5 | http://www.w3.org/2001/XMLSchema-instance |
@@ -148,7 +148,6 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.mandats.mandat.libelle` | texte | 1 | La préparation du débat national sur les énergies |
 | `acteur.mandats.mandat.missionSuivanteRef` | vide | 1 |  |
 | `acteur.mandats.mandat.missionPrecedenteRef` | vide | 1 |  |
-| `acteur.mandats.mandat[].collaborateurs[]` | liste/vide | 6 | 2 entree(s) |
 | `acteur.mandats.mandat.suppleants` | vide | 4 |  |
 | `acteur.mandats.mandat.chambre` | vide | 4 |  |
 | `acteur.mandats.mandat.election.lieu.region` | texte/vide | 4 | Pays de la Loire · Ile-de-France |
@@ -171,6 +170,7 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin` | vide | 1 |  |
 | `acteur.etatCivil.infoNaissance.dateNais.@xmlns:xsi` | texte | 17 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.etatCivil.infoNaissance.dateNais.@xsi:nil` | texte | 17 | true |
+| `acteur.mandats.mandat[].collaborateurs[]` | liste/vide | 3 | 2 entree(s) |
 
 ## Cles vues UNE SEULE FOIS
 
