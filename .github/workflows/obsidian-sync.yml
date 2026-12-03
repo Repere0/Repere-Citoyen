@@ -73,6 +73,12 @@ jobs:
         run: |
           EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$EXISTING" ]; then
+            git fetch origin main
+            COMMITS="$(git rev-list --count origin/main..HEAD)"
+            if [ "$COMMITS" -eq 0 ]; then
+              echo "Aucun changement à proposer."
+              exit 0
+            fi
             gh pr create --base main --head "$BRANCH" --title "[Obsidian-Cerveau-Numerique] Mise à jour du coffre" --body "Synchronisation quotidienne des métadonnées GitHub et génération du fichier de reprise. Les issues ne sont copiées qu'au moyen de métadonnées publiques, sans corps ni auteur. Cette PR est destinée à la relecture; aucune fusion automatique."
           else
             echo "PR #$EXISTING mise à jour par la branche d'automatisation."
