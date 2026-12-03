@@ -24,12 +24,23 @@ const ETAPES = [
   { icone: "document-text-outline", titre: "D'où viennent les chiffres", corps: "Chaque chiffre dit sa source et sa date. Repère ne donne pas d'avis : il montre, vous jugez." },
 ] as const;
 
-export function HeroBureau({ actif, logo = false, children }: { actif: boolean; logo?: boolean; children: ReactNode }) {
+export function HeroBureau({ actif, logo = false, compact = false, children }: { actif: boolean; logo?: boolean; compact?: boolean; children: ReactNode }) {
   const { profil, passer } = useProfil();
   const { mode } = useTheme();
   const [tour, setTour] = useState<boolean | null>(null);
   if (!actif) return <>{children}</>;
   const ouvert = tour ?? !profil;
+  /* LE COCKPIT (refonte desktop, porteur, 03/12/2026) : commune retenue, l'en-tête tient sur une ligne (salut,
+     recherche, date) pour que les deux lignes de widgets restent entières à 1 440 x 900. */
+  if (compact) return (
+    <View testID="hero" style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
+      <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 32 /* hors échelle : titre du cockpit, porteur 03/12/2026 */, lineHeight: 40, letterSpacing: -0.8, color: couleurs.encre }} {...niveauTitre(1)}>
+        {profil?.prenom ? `Bonjour ${profil.prenom}` : "Votre tableau de bord"}
+      </Text>
+      <View style={{ flex: 1, maxWidth: 560 }}>{children}</View>
+      <DatePublication />
+    </View>
+  );
   const fermer = () => { if (!profil) passer(); setTour(false); };
   return (
     <View testID="hero" style={{ gap: PAS * 8, paddingTop: PAS * 10, paddingBottom: PAS * 2 }}>

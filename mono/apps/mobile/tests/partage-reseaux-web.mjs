@@ -63,7 +63,7 @@ for (const [nom, opts] of [["téléphone 390", { largeur: 390, telephone: true }
     await feuille.getByLabel(`Partager sur ${reseau}`, { exact: false }).first().click();
     await page.waitForTimeout(300);
     const url = await page.evaluate(() => window.__ouverts.pop() || "");
-    verifier(url.startsWith(debut) && /Meaux/.test(decodeURIComponent(url)) && /\/finances/.test(decodeURIComponent(url)), `${nom} : ${reseau} ouvre son lien de partage, texte et adresse (${url.slice(0, 60)})`);
+    verifier(url.startsWith(debut) && /Meaux/.test(decodeURIComponent(url)) && /\/(finances|chez-vous)/.test(decodeURIComponent(url)) /* ordinateur : /finances mène à Ma commune (03/12/2026) */, `${nom} : ${reseau} ouvre son lien de partage, texte et adresse (${url.slice(0, 60)})`);
   }
 
   /* Instagram : téléphone, l'image va à la feuille de partage ; ordinateur, elle est enregistrée et l'écran le dit. */

@@ -21,6 +21,10 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
   return { contexte, page, erreurs };
 };
 
+/* Le défilement de la PAGE : le plus grand dépassement d'un conteneur qui défile et qui couvre plus de 60 % de la
+   largeur de la fenêtre (un panneau de colonne qui défile seul n'en couvre jamais autant). */
+const depassement = page => page.evaluate(() => { let pire = 0; for (const e of document.querySelectorAll("*")) { const r = e.getBoundingClientRect(); if (r.width > window.innerWidth * 0.6 && e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) pire = Math.max(pire, e.scrollHeight - e.clientHeight); } return pire; });
+
 /* 1. Grand écran, première visite : pas de barrière au prénom, la recherche au centre, le tour guidé. */
 {
   const { contexte, page, erreurs } = await ouvrir(1440, 900, null);
@@ -42,15 +46,16 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
   verifier(Math.round((await page.getByTestId("barre-laterale").boundingBox()).width) === 240, "la barre latérale fait 240 px");
   const entrees = await page.locator('[data-testid="barre-laterale"] [data-testid^="barre-"][role="link"]').evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
-  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Qui décide", "Finances", "Le Parlement", "Le calendrier", "Quiz", "Outils", "Réglages", "Soutenir"]), "les dix entrées, dans l'ordre : " + entrees.join(", "));
+  /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
+  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils", "Réglages", "Soutenir"]), "les neuf entrées, dans l'ordre : " + entrees.join(", "));
   verifier(await page.getByTestId("hero-logo").isVisible(), "première visite : le logo en tête");
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;
   verifier(Math.abs(await x("dep-92") - await x("dep-95")) < 2 && Math.abs(await x("dep-91") - await x("dep-92")) < 2, "carte : les cases d'une même colonne sont alignées");
-  /* Décision 2 : deux colonnes, 8 à gauche (commune, scrutins), 4 à droite (Repère du jour, agenda, raccourcis). */
-  const g = await page.getByTestId("colonnes-8").boundingBox(), dr = await page.getByTestId("colonnes-4").boundingBox();
-  const r = dr.width / g.width;
-  verifier(Math.abs(g.y - dr.y) < 2 && dr.x > g.x && r > 0.45 && r < 0.55, `xl : colonne de 8 et colonne de 4 côte à côte (rapport ${r.toFixed(2)})`);
+  /* Cockpit (décision 4) : ligne 1 en 4 + 4 + 4, trois cartes de même largeur sur la même ligne. */
+  const l1 = await page.getByTestId("colonnes-4").evaluateAll(es => es.slice(0, 3).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
+  verifier(l1.length === 3 && l1.every(([, y]) => Math.abs(y - l1[0][1]) < 2) && l1.every(([, , w]) => Math.abs(w - l1[0][2]) < 3) && l1[0][0] < l1[1][0] && l1[1][0] < l1[2][0],
+    `xl : ligne 1 en trois cartes égales côte à côte (${JSON.stringify(l1)})`);
   await page.getByTestId("tour-passer").click(); await page.waitForTimeout(400);
   verifier(await page.getByTestId("tour-guide").count() === 0, "« J'ai compris » ferme le tour guidé");
   await page.reload({ waitUntil: "networkidle" }); await page.getByTestId("tableau-de-bord").waitFor({ timeout: 15000 });
@@ -61,7 +66,7 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
   /* Doctrine du vide : chaque widget porte une phrase sous son titre. */
   const widgets = page.locator('[data-testid^="widget-"]:not([data-testid="widget-source"])');
   const n = await widgets.count();
-  verifier(n === 5, `sans commune : carte, scrutins, Repère du jour, agenda, raccourcis (${n})`);
+  verifier(n === 5, `sans commune : carte, qui décide, derniers votes, agenda, le saviez-vous (${n})`);
   for (let i = 0; i < n; i++) {
     const t = (await widgets.nth(i).innerText()).trim().split("\n").filter(Boolean);
     verifier(t.length >= 2, `widget ${await widgets.nth(i).getAttribute("data-testid")} : il dit quelque chose (« ${(t[1] || "").slice(0, 40)} »)`);
@@ -80,13 +85,14 @@ const ouvrir = async (largeur, hauteur, profil, commune = null) => {
   verifier(await page.getByTestId("barre-laterale").isVisible(), "1440 px, onglet : barre latérale");
   verifier(await page.getByRole("tab").count() === 0, "1440 px, onglet : plus de barre d'onglets en bas");
   verifier(await page.locator('[data-testid="barre-quidecide"][aria-current="page"]').count() === 1, "l'entrée « Qui décide » est marquée comme page courante");
-  /* Pages de détail : deux colonnes de lecture sur ordinateur. */
+  /* Pages de détail (hors écrans en panneaux) : deux colonnes de lecture sur ordinateur. */
+  await page.goto(BASE + "/sources", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   const colonnes = await page.evaluate(() => { const e = document.querySelector('[data-bureau-colonnes="1"]'); return e ? getComputedStyle(e).columnCount : null; });
   verifier(colonnes === "2", `page de détail : deux colonnes de lecture (column-count ${colonnes})`);
   await contexte.close();
 }
 
-/* 2 bis. Avec une commune : en xl, une rangée 8 + 4 ; en lg (moins de 1280 px), la colonne de 4 passe sous celle de 8. */
+/* 2 bis. Avec une commune : le cockpit. En xl, ligne 1 en 4 + 4 + 4 et ligne 2 en 8 + 4 ; en lg, les cartes passent à la ligne. */
 for (const [larg, large] of [[1440, true], [1100, false]]) {
   const { contexte, page } = await ouvrir(larg, 900, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] }, { d: "77", c: "77284" });
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(2000);
@@ -94,16 +100,19 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   const td = page.getByTestId("tableau-de-bord").last();
   await td.waitFor({ timeout: 15000 }); await page.waitForTimeout(800);
   const spans = await td.locator('[data-testid="rangee"]').evaluateAll(rs => rs.map(r => [...r.children].map(c => c.getAttribute("data-testid")).join("+")));
-  const attendu = large ? ["colonnes-8+colonnes-4"] : ["colonnes-8", "colonnes-4"];
+  const attendu = ["colonnes-4+colonnes-4+colonnes-4", "colonnes-8+colonnes-4"];
   verifier(JSON.stringify(spans) === JSON.stringify(attendu), `${larg} px : rangées ${spans.join(" | ")}`);
-  const dans = async (col, ids) => (await td.getByTestId(col).locator('[data-testid^="widget-"]:not([data-testid="widget-source"])').evaluateAll(l => l.map(e => e.getAttribute("data-testid")))).join(",") === ids.join(",");
-  verifier(await dans("colonnes-8", ["widget-commune", "widget-scrutin"]), `${larg} px : à gauche, « Ma commune » puis les derniers scrutins`);
-  verifier(await dans("colonnes-4", ["widget-repere-jour", "widget-agenda", "widget-raccourcis"]), `${larg} px : à droite, Repère du jour, agenda, raccourcis`);
+  const ids = await td.locator('[data-testid^="widget-"]:not([data-testid="widget-source"])').evaluateAll(l => l.map(e => e.getAttribute("data-testid")));
+  verifier(JSON.stringify(ids) === JSON.stringify(["widget-commune", "widget-qui-decide", "widget-votes", "widget-agenda", "widget-mot"]), `${larg} px : les cinq widgets du cockpit, dans l'ordre (${ids.join(", ")})`);
   verifier(await td.getByTestId("chiffre-cle").isVisible(), `${larg} px : le chiffre clé de la commune est visible`);
+  if (!large) {
+    const [a, c] = await Promise.all(["widget-commune", "widget-votes"].map(id => td.getByTestId(id).boundingBox()));
+    verifier(c.y > a.y + 10, `lg : la troisième carte passe à la ligne (${Math.round(a.y)} → ${Math.round(c.y)})`);
+  }
   if (large && CAP) await page.screenshot({ path: CAP + "/bureau-accueil-commune.png" });
   if (large) {
     /* Décision 4 : au survol, fond légèrement changé, main, transition de 150 ms. Jamais sur téléphone (pointer: fine). */
-    const carte = td.getByTestId("widget-repere-jour");
+    const carte = td.getByTestId("widget-mot");
     const avant = await carte.evaluate(e => getComputedStyle(e).boxShadow);
     await carte.hover(); await page.waitForTimeout(250);
     const [apres, curseur, duree] = await carte.evaluate(e => { const c = getComputedStyle(e); return [c.boxShadow, c.cursor, c.transitionDuration]; });
@@ -126,35 +135,69 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   await contexte.close();
 }
 
-/* 2 quater. Le Parlement en deux panneaux (décision 5) : en xl, la liste à gauche, le détail à droite, sans changer de
-   page ; en lg, la liste puis le détail, comme sur téléphone. Scrutins servis par le test (absents du conteneur). */
+/* 2 quater. Le Parlement (décision 8) : dès 1024 px, l'hémicycle à gauche (60 %), le fil des votes à droite (40 %) ;
+   un vote cliqué s'ouvre dans le panneau de droite, sans changer d'adresse ; « Tous les votes » ramène au fil.
+   Scrutins servis par le test (absents du conteneur). */
 {
   const SOURCE = { producteur_affiche: "Assemblée nationale (essai)", licence: "Licence Ouverte 2.0", url: "https://exemple.invalid", releve_le: "2026-11-28" };
-  const scrutins = ["101", "102", "103"].map((n, i) => ({ n, d: `2026-11-${10 + i}`, t: `l'ensemble du projet de loi relatif à l'essai numéro ${n} (première lecture).`, ty: "scrutin public solennel", s: "adopté",
+  const scrutins = Array.from({ length: 14 }, (_, i) => String(101 + i)).map((n, i) => ({ n, d: `2026-11-${String(10 + i).padStart(2, "0")}`, t: `l'ensemble du projet de loi relatif à l'essai numéro ${n} (première lecture).`, ty: "scrutin public solennel", s: "adopté",
     dec: { pour: 300, contre: 200, abstentions: 10 }, url: "https://exemple.invalid/scrutin/" + n, lot: 0 }));
-  const index = { v: 2, source: SOURCE, total_source: 3, total_publics: 3, taille_lot: 64, scrutins };
+  const index = { v: 2, source: SOURCE, total_source: 14, total_publics: 14, taille_lot: 64, scrutins };
   const paquet = { v: 2, source: SOURCE, lot: 0, scrutins: scrutins.map(x => ({ ...x, u: "VTS" + x.n, groupes: [] })) };
-  for (const [larg, large] of [[1440, true], [1100, false]]) {
+  for (const larg of [1440, 1100]) {
     const { contexte, page, erreurs } = await ouvrir(larg, 900, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] }, { d: "77", c: "77284" });
     await page.route("**/scrutins-index.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(index) }));
     await page.route("**/scrutins-details/0000.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(paquet) }));
     await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" });
     const cartes = page.locator('[aria-label^="Scrutin n°"]');
     await cartes.first().waitFor({ timeout: 20000 });
-    await page.getByTestId("fiche-scrutin").waitFor({ timeout: 10000 });
-    const l = await page.getByTestId("liste-scrutins").boundingBox(), f = await page.getByTestId("fiche-scrutin").boundingBox();
-    if (large) {
-      verifier(f.x >= l.x + l.width - 1 && f.y < l.y + l.height, `xl : la liste à gauche, le détail à droite (liste ${Math.round(l.x)}–${Math.round(l.x + l.width)}, détail dès ${Math.round(f.x)})`);
-      const url = page.url();
-      await cartes.nth(2).click(); await page.waitForTimeout(500);
-      verifier(page.url() === url && (await page.getByTestId("fiche-scrutin").innerText()).includes("101"), "xl : un clic dans la liste change le détail, sans changer de page");
+    const g = await page.getByTestId("panneau-hemicycle").boundingBox(), d = await page.getByTestId("panneau-votes").boundingBox();
+    const r = d.width / g.width;
+    verifier(d.x > g.x + g.width - 1 && r > 0.6 && r < 0.72, `${larg} px : hémicycle à gauche, votes à droite, 60 / 40 (rapport ${r.toFixed(2)})`);
+    verifier(await page.getByTestId("fiche-scrutin").count() === 0, `${larg} px : d'abord le fil des votes`);
+    const url = page.url();
+    await cartes.nth(2).click(); await page.waitForTimeout(600);
+    const fiche = page.getByTestId("panneau-votes").getByTestId("fiche-scrutin");
+    verifier(page.url() === url && await fiche.isVisible() && (await fiche.innerText()).includes("112"), `${larg} px : le vote s'ouvre dans le panneau de droite, sans changer de page`);
+    await page.getByTestId("retour-fil").click(); await page.waitForTimeout(300);
+    verifier(await page.getByTestId("liste-scrutins").isVisible(), `${larg} px : « Tous les votes » ramène au fil`);
+    if (larg === 1440) {
+      verifier(await depassement(page) === 0, `1440 x 900, Parlement : la page ne défile pas (dépasse de ${await depassement(page)} px)`);
       if (CAP) await page.screenshot({ path: CAP + "/bureau-parlement.png" });
-    } else {
-      verifier(f.y >= l.y + l.height - 1, `lg : le détail sous la liste (${Math.round(l.y + l.height)}, ${Math.round(f.y)})`);
     }
     verifier(erreurs.length === 0, `${larg} px, Parlement : aucune erreur JavaScript` + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
     await contexte.close();
   }
+}
+
+/* 2 quinquies. Zéro défilement de page à 1 440 x 900 (décision 2), et la mise en page de chaque écran clé. */
+{
+  const { contexte, page, erreurs } = await ouvrir(1440, 900, { prenom: "Test", animationsReduites: true, mode: "sombre", alertes: [] }, { d: "77", c: "77284" });
+  for (const chemin of ["/", "/chez-vous", "/qui-decide", "/quiz"]) {
+    await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
+    const dep = await depassement(page);
+    verifier(dep === 0, `1440 x 900, ${chemin} : la page ne défile pas (dépasse de ${dep} px)`);
+    if (CAP) await page.screenshot({ path: `${CAP}/bureau-${chemin === "/" ? "cockpit" : chemin.slice(1)}.png` });
+    if (chemin === "/chez-vous") {
+      const w = await page.getByTestId("colonnes-commune").locator(':scope > [data-testid^="colonne-"]').evaluateAll(es => es.map(e => e.getBoundingClientRect().width));
+      const t = w.reduce((a, b) => a + b, 0);
+      verifier(w.length === 3 && Math.abs(w[0] / t - 0.3) < 0.02 && Math.abs(w[1] / t - 0.4) < 0.02, `Ma commune : trois colonnes 30 / 40 / 30 (${w.map(x => Math.round(x / t * 100)).join(" / ")})`);
+      verifier(await page.getByTestId("tuile-dette").isVisible() && await page.getByTestId("chiffre-heros").isVisible(), "Ma commune : le chiffre héros et la dette par habitant, sans défiler");
+    }
+    if (chemin === "/qui-decide") {
+      await page.getByTestId("legende-niveau").nth(2).click(); await page.waitForTimeout(300);
+      verifier(/Département|départemental/i.test(await page.getByTestId("panneau-detail-niveau").innerText()), "Qui décide : un cercle choisi montre son détail à droite");
+    }
+    if (chemin === "/quiz") {
+      const pos = await page.getByTestId("quiz-reponses").locator('[role="radio"]').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.height)]; }));
+      const xs = new Set(pos.map(p => p[0])), ys = new Set(pos.map(p => p[1]));
+      verifier(pos.length === 4 && xs.size === 2 && ys.size === 2 && pos.every(p => p[2] >= 96), `Quiz : réponses en grille 2 x 2, 96 px de haut (${JSON.stringify(pos)})`);
+    }
+  }
+  await page.goto(BASE + "/finances", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  verifier(/\/chez-vous/.test(page.url()), `/finances mène à Ma commune sur ordinateur (${page.url().replace(BASE, "")})`);
+  verifier(erreurs.length === 0, "1440 px, écrans clés : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
+  await contexte.close();
 }
 
 /* 3. Mobile : rien ne change. */
@@ -165,6 +208,20 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   verifier(await page.getByRole("tab").count() >= 4, "390 px : la barre d'onglets est là");
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1200);
   verifier(await page.getByTestId("tableau-de-bord").count() === 0, "390 px : l'accueil mobile, pas le tableau de bord");
+  await contexte.close();
+}
+/* 3 bis. Refonte desktop (03/12/2026) : à 390 px, aucun écran en panneaux ; /finances reste l'écran du budget. */
+{
+  const { contexte, page } = await ouvrir(390, 844, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] }, { d: "77", c: "77284" });
+  for (const [chemin, id] of [["/chez-vous", "page-commune"], ["/qui-decide", "page-qui-decide"], ["/scrutins", "page-parlement"]]) {
+    await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+    verifier(await page.getByTestId(id).count() === 0, `390 px, ${chemin} : l'écran mobile, pas les panneaux`);
+  }
+  await page.goto(BASE + "/finances", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  verifier(/\/finances/.test(page.url()), "390 px : /finances reste l'écran du budget");
+  await page.goto(BASE + "/quiz", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  const xs = await page.locator('[role="radio"]').evaluateAll(es => new Set(es.map(e => Math.round(e.getBoundingClientRect().x))).size);
+  verifier(xs === 1, `390 px, quiz : réponses en liste verticale (${xs} colonne)`);
   await contexte.close();
 }
 

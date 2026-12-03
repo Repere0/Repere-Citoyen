@@ -33,8 +33,7 @@ import { DateDonnee } from "../ui/fraicheur";
 import { phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
 import { PastilleSource } from "../ui/source";
 import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
-import { PartagerCarte } from "../ui/partage/bouton-partage";
-import { CartePartage } from "../ui/partage/carte-partage";
+import { PartageBudget } from "./partage/partage-budget";
 import { Resume } from "../ui/resume";
 import { ExplicationBudget } from "./resume-clair";
 import { useSelection } from "../lib/selection";
@@ -253,13 +252,9 @@ export default function Argent() {
         <Page sansDate>
           {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
               jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
-          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null ? (
-            <PartagerCarte enTete etiquette={`Partager : ${LIBELLES.argent} ${de(nom)}`}
-              repli={`${LIBELLES.argent} ${de(nom)} : ${Math.round(hab.depenses).toLocaleString("fr-FR")} € dépensés par habitant en ${ex.an}. ${ligneSource(d.srcComptes)}`}
-              rendu={ref => <CartePartage type="budget" refCarte={ref} commune={nom} an={ex.an} parHabitant={hab.depenses as number} parts={repartition}
-                /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes. */
-                source={`Source : ${(p => /\(([^)]+)\)/.exec(p)?.[1] || p)((r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur || "OFGL")}, comptes ${ex.an}. Parts sur 100 € : calcul Repère.`} />} />
-          ) : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
+          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null
+            ? <PartageBudget nom={nom} exercice={ex} srcComptes={d.srcComptes} producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} />
+            : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           <Question question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}

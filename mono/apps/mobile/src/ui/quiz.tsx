@@ -28,6 +28,7 @@ import { PartagerCarte } from "./partage/bouton-partage";
 import { CartePartage } from "./partage/carte-partage";
 import { COULEURS_QUIZ } from "../lib/palette";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { useBureau } from "../lib/bureau";
 import { useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
 import { enfonce } from "./mouvement";
@@ -154,7 +155,12 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
 
   const total = questions.length;
   const q = questions[rang];
-  const cadre = { flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: PAS * 3, paddingBottom: marges.bottom + PAS * 4, gap: PAS * 4, maxWidth: 560, width: "100%" as const, alignSelf: "center" as const };
+  /* QUIZ SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 11 et 12) : une grande carte centrée (760 px),
+     les quatre réponses en grille 2 x 2, gros boutons lettrés A B C D. Couleurs neutres ; vert et rouge du quiz
+     seulement après la réponse, avec la coche et le mot (ADR 0009). Sur téléphone, la liste, comme avant. */
+  const { bureau } = useBureau();
+  const cadre = { flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: PAS * 3, paddingBottom: marges.bottom + PAS * 4, gap: PAS * 4, maxWidth: 560, width: "100%" as const, alignSelf: "center" as const,
+    ...(bureau ? { maxWidth: 760, flexGrow: 0, marginVertical: PAS * 8, padding: PAS * 10, borderRadius: RAYON.carte, backgroundColor: couleurs.carte } : null) };
   if (!q) return <View style={cadre}><Text style={TYPO.note}>Le quiz n'a pas de question à poser pour le moment.</Text></View>;
 
   const repondu = choix !== null;
@@ -312,7 +318,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
             style={{ fontFamily: POLICE.affiche, color: couleurs.encre, letterSpacing: -0.3, fontSize: tailleEnonce(q.enonce.length), lineHeight: Math.round(tailleEnonce(q.enonce.length) * 1.28) }}>{q.enonce}</Text>
         </View>
 
-        <View accessibilityRole="radiogroup" style={{ gap: PAS * 2 }}>
+        <View accessibilityRole="radiogroup" testID="quiz-reponses" style={bureau ? { flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 } : { gap: PAS * 2 }}>
           {q.propositions.map((p, i) => {
             const estChoix = choix === i;
             const etat = !repondu ? "attente" : p.juste ? "juste" : estChoix ? "faux" : "autre";
@@ -323,10 +329,15 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
               <Pressable key={p.cle} onPress={() => repondre(i)} disabled={repondu} accessibilityRole="radio" testID={`quiz-carte-${etat}`}
                 accessibilityState={{ selected: estChoix, disabled: repondu }} aria-checked={estChoix}
                 accessibilityLabel={`${p.texte}${etat === "juste" ? (estChoix ? ". Juste." : ". C'était le mot juste.") : etat === "faux" ? ". Faux." : ""}`}
-                style={({ pressed }) => ({ minHeight: CIBLE + 12, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, paddingHorizontal: PAS * 4,
+                style={({ pressed }) => ({ minHeight: bureau ? 96 : CIBLE + 12, ...(bureau ? { width: "48.5%" } : null), flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, paddingHorizontal: PAS * 4,
                   borderRadius: RAYON.bloc, backgroundColor: fond, borderWidth: 1, borderColor: plein ? fond : couleurs.trait,
                   opacity: etat === "autre" ? 0.5 : pressed ? 0.75 : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
-                <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: 16, lineHeight: 22, color: encre }}>{p.texte}</Text>
+                {bureau ? (
+                  <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: plein ? "transparent" : couleurs.voile }}>
+                    <Text style={{ fontFamily: POLICE.titre, fontSize: 16, color: encre }}>{"ABCD"[i]}</Text>
+                  </View>
+                ) : null}
+                <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: bureau ? 20 : 16, lineHeight: bureau ? 28 : 22, color: encre }}>{p.texte}</Text>
                 {plein ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
                     <Text style={{ fontFamily: POLICE.texteGras, fontSize: 14, color: encre }}>{etat === "juste" ? "Juste" : "Faux"}</Text>

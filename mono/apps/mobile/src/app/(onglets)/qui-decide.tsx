@@ -9,7 +9,9 @@
 import { useRef, useState, type ComponentRef } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { useBureau } from "../../lib/bureau";
+import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { chaineDecision, de, dateFr, listeFr, MAIRE_ABSENT, modeElectionInterco, nomPropre, ordinal, phraseAdjoints, population, RNE_URL, LIBELLES, SOURCE_FLECHAGE } from "@repere/core";
 import { sansConseilDepartemental } from "@repere/core";
 import { Definitions, LienSortant, Segments } from "../../lib/composants";
@@ -63,7 +65,11 @@ export default function QuiDecide() {
   const [ouverts, setOuverts] = useState<Set<Echelon>>(() => new Set<Echelon>(["ville"]));
   const [sujet, setSujet] = useState<string | null>(null);
   /* 02/12/2026 (refonte) : le niveau touché dans la légende des cercles ; null = tous. */
-  const [niveauVu, setNiveauVu] = useState<Echelon | null>(null);
+  /* Refonte desktop (03/12/2026) : le cercle touché dans le cockpit arrive en paramètre (« ?niveau=dept »). */
+  const params = useLocalSearchParams<{ niveau?: string }>();
+  const NIVEAUX_CONNUS: Echelon[] = ["ville", "agglo", "dept", "region", "france"];
+  const [niveauVu, setNiveauVu] = useState<Echelon | null>(NIVEAUX_CONNUS.includes(params.niveau as Echelon) ? params.niveau as Echelon : null);
+  const { bureau } = useBureau();
   const ancre = useRef<ComponentRef<typeof View>>(null);
   const reduit = useMouvementReduit();
   const basculer = (e: Echelon) => setOuverts(o => { const n = new Set(o); if (n.has(e)) n.delete(e); else n.add(e); return n; });
@@ -162,6 +168,76 @@ export default function QuiDecide() {
       });
       const visibles = niveaux;
       const prefet = prefetDeRegion(d.dep);
+      /* Le préfet de région : la même carte, avec sa source, sur téléphone et sur ordinateur. */
+      const blocPrefet = prefet ? (
+            <View style={{ gap: PAS * 2 }}>
+              <Text style={TYPO.etiquette}>L'État · Préfet de région</Text>
+              <CarteElu nom={prefet.nom} role="Préfet de région" echelon="france"
+                libelle={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
+                surPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })} />
+              {/* 14/11/2026 (porteur) : la précision reste écrite (elle évite une lecture fausse) mais discrète : petite, grise. */}
+              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>
+              <Details titre="Source et contrôle">
+                <View style={{ gap: PAS }}>
+                  <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
+                  <Pressable onPress={() => ouvrirLien(prefet.url)} accessibilityRole="link"
+                    accessibilityLabel="Voir la page de la préfecture de région (site officiel)"
+                    style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+                    <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Page de la préfecture de région ↗</Text>
+                  </Pressable>
+                </View>
+              </Details>
+            </View>
+          ) : null;
+      /* QUI DÉCIDE SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 9 et 10) : les cercles et les sujets à
+         gauche ; à droite, le détail d'UN niveau (la commune par défaut), ouvert, sans défilement de la page. */
+      if (bureau) {
+        const sujetChoisi = SUJETS.find(y => y.cle === sujet);
+        const vu: Echelon = niveauVu ?? (sujetChoisi ? sujetChoisi.echelon : "ville");
+        const mgp = estMetropoleGrandParis(f && f.agglo);
+        const srcSujet = sujetChoisi && sujetChoisi.source ? sujetChoisi.source(mgp, d.dep) : null;
+        return (
+          <EcranBureau testID="page-qui-decide">
+            <Stack.Screen options={{ title: LIBELLES.qui }} />
+            <Colonnes parts={[5, 5]} testID="colonnes-qui-decide">
+              <Panneau nu testID="panneau-cercles">
+                <Question question={`Qui décide pour ${d.nomCommune} ?`}
+                  sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
+                <CerclesPouvoirs echelle={1.5} niveaux={visibles} actif={vu} choisir={e => { setSujet(null); setNiveauVu(e); }} />
+                <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }} accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
+                  {SUJETS.map(x => {
+                    const on = sujet === x.cle;
+                    return (
+                      <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); }}
+                        accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
+                        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
+                          borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
+                          backgroundColor: on ? ACCENTS.autorite : couleurs.carte, ...enfonce(pressed) })}>
+                        <Ionicons name={x.icone} size={18} color={on ? ACCENTS.surAutorite : ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
+                        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: on ? ACCENTS.surAutorite : couleurs.encre }]}>{x.texte}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </Panneau>
+              <Panneau testID="panneau-detail-niveau">
+                {sujetChoisi ? (
+                  <View style={{ gap: PAS }}>
+                    <EnClair texte={sujetChoisi.reponse(mgp, d.dep)} />
+                    {srcSujet ? <LienSortant url={srcSujet.url} texte={`Source : ${srcSujet.producteur}`} /> : null}
+                  </View>
+                ) : null}
+                <Chaine niveaux={visibles.filter(n => n.echelon === vu)} ouverts={new Set<Echelon>([vu])} basculer={() => {}} surNom={n => router.push({ pathname: "/elu", params: {
+                  nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
+                  niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
+                <PastilleSource source={srcElus(r.srcElus ? { ...r.srcElus, url: r.srcElus.url || RNE_URL } : null)} />
+                {vu === "region" ? blocPrefet : null}
+              </Panneau>
+            </Colonnes>
+          </EcranBureau>
+        );
+      }
       return (
         <Page>
           <Stack.Screen options={{ title: LIBELLES.qui }} />
@@ -220,26 +296,7 @@ export default function QuiDecide() {
           {/* 12/11/2026 (porteur) : le préfet est une carte comme les autres élus ; la source et le contrôle
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}
-          {prefet ? (
-            <View style={{ gap: PAS * 2 }}>
-              <Text style={TYPO.etiquette}>L'État · Préfet de région</Text>
-              <CarteElu nom={prefet.nom} role="Préfet de région" echelon="france"
-                libelle={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
-                surPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })} />
-              {/* 14/11/2026 (porteur) : la précision reste écrite (elle évite une lecture fausse) mais discrète : petite, grise. */}
-              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>
-              <Details titre="Source et contrôle">
-                <View style={{ gap: PAS }}>
-                  <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
-                  <Pressable onPress={() => ouvrirLien(prefet.url)} accessibilityRole="link"
-                    accessibilityLabel="Voir la page de la préfecture de région (site officiel)"
-                    style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-                    <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Page de la préfecture de région ↗</Text>
-                  </Pressable>
-                </View>
-              </Details>
-            </View>
-          ) : null}
+          {blocPrefet}
           <SignalerErreur contexte={`qui décide pour ${d.nomCommune}`} donnee={`Qui décide : ${d.nomCommune}`} />
         </Page>
       );

@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useBureau } from "../lib/bureau";
+import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
 import { Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SquelettesListe } from "../ui/squelette";
@@ -371,15 +372,157 @@ export default function Scrutins() {
     return source.slice().reverse();
   }, [qagIndex, qagRecherche]);
 
-  const choisir = (n: string) => { setSelection(n); setDetail(null); setOuvert(null); };
+  const [ficheOuverte, setFicheOuverte] = useState(false);
+  const choisir = (n: string) => { setSelection(n); setDetail(null); setOuvert(null); setFicheOuverte(true); };
   /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
      gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
-  const { large: panneaux } = useBureau();
+  /* LE PARLEMENT SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décision 8) : dès 1 024 px, l'hémicycle en
+     grand à gauche (60 %), le fil des votes à droite (40 %) qui défile seul ; un vote cliqué s'ouvre DANS le panneau
+     de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
+  const { bureau: panneaux } = useBureau();
+  const liste = index ? (<>
+            <View style={s.resumeEntete}>
+              <Text style={TYPO.etiquette}>Dernier scrutin</Text>
+              <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
+              <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
+            </View>
+
+            <TextInput
+              value={recherche}
+              onChangeText={setRecherche}
+              placeholder="Rechercher un scrutin ou un texte"
+              placeholderTextColor={couleurs.sourd}
+              accessibilityLabel="Rechercher un scrutin"
+              style={s.recherche}
+            />
+
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
+              accessibilityLabel="Filtrer par nature du vote">
+              {NATURES_SCRUTIN.map(n => {
+                const actif = n.cle === nature;
+                return (
+                  <Pressable key={n.cle} onPress={() => setNature(n.cle)} accessibilityRole="button" accessibilityState={{ selected: actif }} aria-pressed={actif}
+                    accessibilityLabel={`Afficher : ${n.libelle}`}
+                    style={({ pressed }) => [s.puce, actif && s.puceActive, pressed && enfonce(true)]}>
+                    <Text style={[TYPO.note, { color: actif ? couleurs.sol : couleurs.encre, fontWeight: "600" }]}>{n.libelle}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+
+            <Text style={TYPO.etiquette}>{recherche || nature !== "tous" ? `${visibles.length}${!recherche && visibles.length === 16 ? " derniers" : ""} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
+            {visibles.length === 0 ? (
+              <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
+            ) : null}
+            <ScrollView horizontal={!panneaux} showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
+              {visibles.map(x => (
+                <Pressable
+                  key={x.n}
+                  onPress={() => choisir(x.n)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
+                  style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
+                >
+                  <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}</Text>
+                  <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+  </>) : null;
+  const fiche = (<>
+            {chargementDetail ? (
+              <SquelettesListe n={2} hauteur={88} />
+            ) : detail ? (
+              <View style={s.detail}>
+                <Text style={TYPO.etiquette}>{detail.ty} · {dateFr(detail.d)} · scrutin n° {detail.n}</Text>
+                <Text style={s.detailTitre}>{titreLisible(detail.t)}</Text>
+
+                <View style={s.blocLecture}>
+                  <Text style={TYPO.etiquette}>En bref</Text>
+                  <Text style={s.phraseResultat}>{resultatDecompteCourt(detail.dec)}</Text>
+                  <StatutVote detail={detail} />
+                </View>
+
+                {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour CE scrutin,
+                    jamais celle d'un autre texte ; la source officielle reste sous le détail. */}
+                {/* 28/11/2026 : la collecte ne reprend PAS le texte des amendements (seulement le titre du scrutin).
+                    On le dit, avec le lien officiel ; on ne reconstruit rien. Tâche de collecte au backlog V1.1. */}
+                {["amendement", "sous-amendement"].includes(natureDuScrutin(detail.t)) ? (
+                  <View style={s.absence} testID="amendement-contenu">
+                    <Text style={[TYPO.corps, { fontWeight: "700" }]}>Le contenu de cet amendement n'est pas encore repris par Repère</Text>
+                    <Text style={TYPO.note}>L'Assemblée nationale publie son texte et son exposé des motifs. Ouvrez la source officielle du scrutin, en bas de cette fiche, pour le lire.</Text>
+                  </View>
+                ) : null}
+
+                <ResumeClairDuVote scrutin={detail.n} lienOfficiel={/^https:\/\//.test(detail.url || "") ? detail.url : undefined} />
+
+                <Text style={TYPO.etiquette}>Position des groupes</Text>
+                <Text style={TYPO.note}>Touchez un groupe pour voir les députés dont la position est publiée.</Text>
+                <View style={s.grille}>
+                  {detail.groupes.map(g => (
+                    <GroupeCellule key={g.ref} groupe={g} ouvert={ouvert === g.ref}
+                      onPress={() => setOuvert(o => (o === g.ref ? null : g.ref))} />
+                  ))}
+                </View>
+                {(() => { const g = detail.groupes.find(x => x.ref === ouvert); return g ? <PositionsDuGroupe groupe={g} onFermer={() => setOuvert(null)} /> : null; })()}
+
+                <PastilleSource court source={{
+                  producteur: index?.source.producteur_affiche,
+                  licence: index?.source.licence,
+                  url: detail.url,
+                  releve: index?.source.releve_le,
+                  usage: "Repère reprend les positions individuelles publiées par l'Assemblée nationale pour ce scrutin. Les non-votants et les mises au point ne sont pas republies.",
+                }} />
+              </View>
+            ) : null}
+  </>);
   const choisirQag = (uid: string) => { setQagSelection(uid); setQagDetail(null); };
 
+  const enTete = <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonPartageTexte titre="Le Parlement : les derniers votes" chemin="scrutins" source="Source : Assemblée nationale et Sénat, données ouvertes." /> }} />;
+  if (panneaux && chambre === "an" && mode === "votes") return (
+    <EcranBureau testID="page-parlement">
+      {enTete}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
+        <View style={{ width: 440 }}>
+          <SegmentsStitch valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
+            actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
+        </View>
+        <View style={{ width: 440 }}><Onglets mode={mode} setMode={setMode} /></View>
+      </View>
+      <Colonnes parts={[6, 4]} testID="colonnes-parlement">
+        <Panneau nu testID="panneau-hemicycle">
+          <View style={s.intro}>
+            <Text style={TYPO.question} {...niveauTitre(1)}>Les votes de l'Assemblée</Text>
+            <Text style={TYPO.note}>{index ? `${index.total_publics.toLocaleString("fr-FR")} scrutins publics depuis le début de la législature.` : "Les scrutins publics de la XVIIe législature."}</Text>
+          </View>
+          <Hemicycle siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
+            corps="Repère dessine l'hémicycle d'après la liste officielle des groupes de l'Assemblée ; elle n'a pas pu être chargée cette fois-ci."
+            lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
+        </Panneau>
+        <Panneau testID="panneau-votes">
+          {!index ? (
+          etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
+            <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
+              corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
+              lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
+          )
+          ) : ficheOuverte && selection ? (
+            <>
+              <Pressable onPress={() => setFicheOuverte(false)} accessibilityRole="button" testID="retour-fil"
+                style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
+                <Ionicons name="arrow-back" size={18} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
+                <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>Tous les votes</Text>
+              </Pressable>
+              <View testID="fiche-scrutin">{fiche}</View>
+            </>
+          ) : <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>}
+        </Panneau>
+      </Colonnes>
+    </EcranBureau>
+  );
   return (
     <Page colonnes={!panneaux}>
-      <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonPartageTexte titre="Le Parlement : les derniers votes" chemin="scrutins" source="Source : Assemblée nationale et Sénat, données ouvertes." /> }} />
+      {enTete}
 
       {/* 13/11/2026 (porteur) : une chambre à la fois. Les deux assemblées votent la loi ; l'écran les met
           côte à côte sans les comparer (invariant 3 : aucun rang, aucune note). */}
@@ -489,104 +632,9 @@ export default function Scrutins() {
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )
         ) : (
-          <View style={panneaux ? { flexDirection: "row", gap: PAS * 8, alignItems: "flex-start" } : { gap: PAS * 4 }}>
-            <View testID="liste-scrutins" style={panneaux ? [{ width: 400, gap: PAS * 4 }, PANNEAU_COLLANT] : { gap: PAS * 4 }}>
-            <View style={s.resumeEntete}>
-              <Text style={TYPO.etiquette}>Dernier scrutin</Text>
-              <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
-              <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
-            </View>
-
-            <TextInput
-              value={recherche}
-              onChangeText={setRecherche}
-              placeholder="Rechercher un scrutin ou un texte"
-              placeholderTextColor={couleurs.sourd}
-              accessibilityLabel="Rechercher un scrutin"
-              style={s.recherche}
-            />
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
-              accessibilityLabel="Filtrer par nature du vote">
-              {NATURES_SCRUTIN.map(n => {
-                const actif = n.cle === nature;
-                return (
-                  <Pressable key={n.cle} onPress={() => setNature(n.cle)} accessibilityRole="button" accessibilityState={{ selected: actif }} aria-pressed={actif}
-                    accessibilityLabel={`Afficher : ${n.libelle}`}
-                    style={({ pressed }) => [s.puce, actif && s.puceActive, pressed && enfonce(true)]}>
-                    <Text style={[TYPO.note, { color: actif ? couleurs.sol : couleurs.encre, fontWeight: "600" }]}>{n.libelle}</Text>
-                  </Pressable>
-                );
-              })}
-            </ScrollView>
-
-            <Text style={TYPO.etiquette}>{recherche || nature !== "tous" ? `${visibles.length}${!recherche && visibles.length === 16 ? " derniers" : ""} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
-            {visibles.length === 0 ? (
-              <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
-            ) : null}
-            <ScrollView horizontal={!panneaux} showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
-              {visibles.map(x => (
-                <Pressable
-                  key={x.n}
-                  onPress={() => choisir(x.n)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
-                  style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
-                >
-                  <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}</Text>
-                  <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-            </View>
-
-            <View testID="fiche-scrutin" style={panneaux ? { flex: 1, minWidth: 0 } : undefined}>
-            {chargementDetail ? (
-              <SquelettesListe n={2} hauteur={88} />
-            ) : detail ? (
-              <View style={s.detail}>
-                <Text style={TYPO.etiquette}>{detail.ty} · {dateFr(detail.d)} · scrutin n° {detail.n}</Text>
-                <Text style={s.detailTitre}>{titreLisible(detail.t)}</Text>
-
-                <View style={s.blocLecture}>
-                  <Text style={TYPO.etiquette}>En bref</Text>
-                  <Text style={s.phraseResultat}>{resultatDecompteCourt(detail.dec)}</Text>
-                  <StatutVote detail={detail} />
-                </View>
-
-                {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour CE scrutin,
-                    jamais celle d'un autre texte ; la source officielle reste sous le détail. */}
-                {/* 28/11/2026 : la collecte ne reprend PAS le texte des amendements (seulement le titre du scrutin).
-                    On le dit, avec le lien officiel ; on ne reconstruit rien. Tâche de collecte au backlog V1.1. */}
-                {["amendement", "sous-amendement"].includes(natureDuScrutin(detail.t)) ? (
-                  <View style={s.absence} testID="amendement-contenu">
-                    <Text style={[TYPO.corps, { fontWeight: "700" }]}>Le contenu de cet amendement n'est pas encore repris par Repère</Text>
-                    <Text style={TYPO.note}>L'Assemblée nationale publie son texte et son exposé des motifs. Ouvrez la source officielle du scrutin, en bas de cette fiche, pour le lire.</Text>
-                  </View>
-                ) : null}
-
-                <ResumeClairDuVote scrutin={detail.n} lienOfficiel={/^https:\/\//.test(detail.url || "") ? detail.url : undefined} />
-
-                <Text style={TYPO.etiquette}>Position des groupes</Text>
-                <Text style={TYPO.note}>Touchez un groupe pour voir les députés dont la position est publiée.</Text>
-                <View style={s.grille}>
-                  {detail.groupes.map(g => (
-                    <GroupeCellule key={g.ref} groupe={g} ouvert={ouvert === g.ref}
-                      onPress={() => setOuvert(o => (o === g.ref ? null : g.ref))} />
-                  ))}
-                </View>
-                {(() => { const g = detail.groupes.find(x => x.ref === ouvert); return g ? <PositionsDuGroupe groupe={g} onFermer={() => setOuvert(null)} /> : null; })()}
-
-                <PastilleSource court source={{
-                  producteur: index.source.producteur_affiche,
-                  licence: index.source.licence,
-                  url: detail.url,
-                  releve: index.source.releve_le,
-                  usage: "Repère reprend les positions individuelles publiées par l'Assemblée nationale pour ce scrutin. Les non-votants et les mises au point ne sont pas republies.",
-                }} />
-              </View>
-            ) : null}
-            </View>
+          <View style={{ gap: PAS * 4 }}>
+            <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>
+            <View testID="fiche-scrutin">{fiche}</View>
           </View>
         )
       )}
@@ -596,8 +644,6 @@ export default function Scrutins() {
   );
 }
 
-/* La liste reste en vue quand on lit un long détail : elle colle en haut et défile seule (web seulement). */
-const PANNEAU_COLLANT = Platform.OS === "web" ? ({ position: "sticky", top: PAS * 4, maxHeight: "calc(100vh - 64px)", overflowY: "auto" } as object) : {};
 
 const s = feuille(() => StyleSheet.create({
   intro: { gap: PAS, paddingTop: PAS * 2 },

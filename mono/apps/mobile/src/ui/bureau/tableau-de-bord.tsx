@@ -11,14 +11,13 @@ import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { dateFr, definition, departementDe, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
+import { GLOSSAIRE, dateFr, definition, departementDe, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
-import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs, type Echelon } from "../../lib/theme";
+import { CerclesPouvoirs } from "../cercles-pouvoirs";
 import { TRANSITION, useBureau } from "../../lib/bureau";
-import { useSelection } from "../../lib/selection";
-import { faitsAffichables, repereDuJourPour } from "../../lib/repere-jour";
 import { SemaineParlement } from "../semaine";
 import { enfonce } from "../mouvement";
 import { niveauTitre } from "../titre";
@@ -54,7 +53,7 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
       {source ? <Text style={TYPO.micro} testID="widget-source">{source}</Text> : null}
     </>
   );
-  const base = [{ flex: 1, gap: PAS * 4, padding: PAS * 8, borderRadius: RAYON.carte, borderWidth: 1, backgroundColor: couleurs.carte }, TRANSITION, style];
+  const base = [{ flex: 1, gap: PAS * 3, padding: PAS * 6, borderRadius: RAYON.carte, borderWidth: 1, backgroundColor: couleurs.carte }, TRANSITION, style];
   if (!lien || interactif) return <View testID={testID} style={[...base, { borderColor: couleurs.trait }]}>{corps(false)}</View>;
   return (
     <Pressable testID={testID} onPress={lien.aller} accessibilityRole="link" accessibilityLabel={`${titre}. ${lien.texte}`}
@@ -106,9 +105,13 @@ function Anneau({ parts, taille = 180 }: { parts: { valeur: number; couleur: str
 
 type Scrutin = { n: string; d: string; t: string; dl?: string; sl?: string; dec?: { pour?: string; contre?: string; abstentions?: string } };
 
-function DerniersScrutins() {
-  const [s, setS] = useState<Scrutin | null | undefined>(undefined);
-  const [suivants, setSuivants] = useState<Scrutin[]>([]);
+/* LES DERNIERS VOTES (refonte desktop, porteur, 03/12/2026) : cinq lignes compactes, du plus récent au plus ancien
+   (un ordre de date, jamais d'importance, invariant 3) : la date, l'intitulé, le résultat écrit, et une barre
+   pour / contre / abstention aux couleurs des votes (elles codent un fait, le mot reste écrit, invariant 7). */
+/* « L'Assemblée nationale a adopté » → « Adopté » : le même fait, en un mot, pour tenir sur la ligne. */
+const resultatCourt = (sl?: string) => !sl ? "" : /n'a pas adopt|rejet/i.test(sl) ? "Rejeté" : /adopt/i.test(sl) ? "Adopté" : sl;
+function DerniersVotes() {
+  const [liste, setListe] = useState<Scrutin[] | null | undefined>(undefined);
   const [src, setSrc] = useState<{ producteur?: string; maj?: string } | null>(null);
   const COULEUR = useCouleurVote();
   useEffect(() => {
@@ -116,59 +119,38 @@ function DerniersScrutins() {
     chargerCatalogueScrutins().then(r => {
       if (!vivant) return;
       const d = r.donnees as { scrutins?: Scrutin[]; source?: { producteur?: string; maj?: string } } | null;
-      const liste = (d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec);
       setSrc(d?.source || null);
-      /* Du plus récent au plus ancien : un ordre de date, jamais d'importance (invariant 3). */
-      const parDate = liste.slice().sort((a, b) => b.d.localeCompare(a.d));
-      setS(parDate[0] || null);
-      setSuivants(parDate.slice(1, 4));
-    }).catch(() => { if (vivant) setS(null); });
+      setListe((d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5));
+    }).catch(() => { if (vivant) setListe(null); });
     return () => { vivant = false; };
   }, []);
   const n = (x?: string) => Number(x || 0);
-  const parts = s && s.dec ? [
-    { cle: "Pour", v: n(s.dec.pour), couleur: COULEUR.p },
-    { cle: "Contre", v: n(s.dec.contre), couleur: COULEUR.c },
-    { cle: "Abstention", v: n(s.dec.abstentions), couleur: COULEUR.a },
-  ] : [];
-  const total = parts.reduce((a, p) => a + p.v, 0);
   return (
-    <Widget testID="widget-scrutin" titre="Les derniers scrutins solennels" interactif
-      source={src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, relevé le ${dateFr(src.maj)}` : ""}. Du plus récent au plus ancien, pas du « plus important ».` : null}
-      lien={{ texte: "Tous les votes au Parlement", aller: () => router.push("/scrutins") }}>
-      {s === undefined ? <Text style={TYPO.note}>Chargement…</Text> : s === null || !total ? (
-        <Text style={TYPO.corps}>Le catalogue des scrutins n'a pas pu être lu sur cet appareil. La page du Parlement dit pourquoi.</Text>
+    <Widget testID="widget-votes" titre="Derniers votes à l'Assemblée" interactif lien={{ texte: "Tous les votes", aller: () => router.push("/scrutins") }}
+      source={src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, relevé le ${dateFr(src.maj)}` : ""}.` : null}>
+      {liste === undefined ? null : !liste || !liste.length ? (
+        <Text style={[TYPO.corps, { color: couleurs.sourd }]}>Les scrutins solennels publiés par l'Assemblée nationale ne sont pas encore sur cet appareil.</Text>
       ) : (
-        <>
-          <Text style={TYPO.note}>{dateFr(s.d)} · Assemblée nationale · {total.toLocaleString("fr-FR")} députés ont voté</Text>
-          <Text style={[TYPO.section, { fontFamily: POLICE.titre }]}>{s.dl || titreLisible(s.t)}</Text>
-          {s.sl ? <Text style={[TYPO.corps, { color: couleurs.sourd }]}>Résultat : {s.sl}.</Text> : null}
-          <View style={{ flexDirection: "row", height: 8, borderRadius: 4, overflow: "hidden", gap: 2, backgroundColor: couleurs.voile }} accessible={false}>
-            {parts.filter(p => p.v > 0).map(p => <View key={p.cle} style={{ flex: p.v, backgroundColor: p.couleur }} />)}
-          </View>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 6, rowGap: PAS }}>
-            {parts.map(p => (
-              <View key={p.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: p.couleur }} />
-                <Text style={[TYPO.note, { color: couleurs.encre }]}>{p.cle} <Text style={{ fontFamily: POLICE.donneeForte }}>{p.v.toLocaleString("fr-FR")}</Text></Text>
-              </View>
-            ))}
-          </View>
-          <EnClair mot="scrutin solennel" texte="Qu'est-ce qu'un scrutin solennel ?" />
-          {suivants.length ? (
-            <View style={{ borderTopWidth: 1, borderTopColor: couleurs.trait }}>
-              {suivants.map(x => (
-                <Pressable key={x.n} onPress={() => router.push({ pathname: "/scrutins", params: { n: x.n } })} accessibilityRole="link"
-                  accessibilityLabel={`${x.dl || titreLisible(x.t)}, ${dateFr(x.d)}`}
-                  style={({ pressed }) => [{ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 4, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4, borderBottomWidth: 1, borderBottomColor: couleurs.trait }, TRANSITION, pressed && enfonce(true)]}>
-                  <Text style={[TYPO.note, { width: 132, fontVariant: ["tabular-nums"] }]}>{dateFr(x.d)}</Text>
-                  <Text numberOfLines={1} style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
-                  <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
-        </>
+        <View>
+          {liste.map(x => {
+            const parts = [n(x.dec?.pour), n(x.dec?.contre), n(x.dec?.abstentions)];
+            const total = parts.reduce((a, b) => a + b, 0) || 1;
+            return (
+              <Pressable key={x.n} testID="ligne-vote" onPress={() => router.push({ pathname: "/scrutins", params: { n: x.n } })} accessibilityRole="link"
+                accessibilityLabel={`${x.dl || titreLisible(x.t)}, ${dateFr(x.d)}${x.sl ? `, ${x.sl}` : ""}`}
+                style={({ pressed }) => [{ minHeight: CIBLE + 4, gap: PAS, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
+                <Text numberOfLines={1} style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
+                  <Text style={[TYPO.micro, { width: 84, fontVariant: ["tabular-nums"] }]}>{x.d.split("-").reverse().join("/")}</Text>
+                  <View style={{ flex: 1, flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", gap: 2 }}>
+                    {[COULEUR.p, COULEUR.c, COULEUR.a].map((c, i) => parts[i] ? <View key={i} style={{ flex: parts[i] / total, backgroundColor: c }} /> : null)}
+                  </View>
+                  <Text style={[TYPO.micro, { minWidth: 64, textAlign: "right", color: couleurs.encre }]}>{resultatCourt(x.sl)}</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
       )}
     </Widget>
   );
@@ -181,7 +163,8 @@ function MaCommune() {
   const pret = r.pret ? r : null;
   const hab = pret && pret.d.exercice ? parHabitant(pret.d.exercice.ex) : null;
   const src = pret ? (pret.index?.sources?.comptes as { producteur?: string; maj?: string } | undefined) : undefined;
-  const source = src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, mis à jour le ${dateFr(src.maj)}` : ""}. Parts : calcul Repère.` : null;
+  /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes, entière. */
+  const source = src && src.producteur ? `Source : ${/\(([^)]+)\)/.exec(src.producteur)?.[1] || src.producteur}${src.maj ? `, mis à jour le ${dateFr(src.maj)}` : ""}. Parts : calcul Repère.` : null;
   if (!pret || !hab || hab.depenses === null) {
     return (
       <Widget testID="widget-commune" titre={pret ? `Ma commune · ${pret.d.nomCommune}` : "Ma commune"}
@@ -210,7 +193,7 @@ function MaCommune() {
       </View>
       {parts ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
-          <Anneau parts={parts} taille={112} />
+          <Anneau parts={parts} taille={76} />
           <View style={{ flex: 1, gap: PAS * 2 }}>
             {parts.map(p => (
               <View key={p.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
@@ -222,7 +205,15 @@ function MaCommune() {
           </View>
         </View>
       ) : null}
-      <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" />
+      {/* Refonte desktop (03/12/2026) : recettes et encours de dette par habitant, publiés par l'OFGL (même source). */}
+      <View style={{ flexDirection: "row", gap: PAS * 4 }}>
+        {([["Recettes / habitant", hab.recettes], ["Dette / habitant", hab.dette]] as [string, number | null][]).map(([cle, v]) => (
+          <View key={cle} testID="chiffre-secondaire" style={{ flex: 1, gap: 2, padding: PAS * 3, borderRadius: RAYON.bloc - 4, backgroundColor: couleurs.voile }}>
+            <Text style={TYPO.micro} numberOfLines={1}>{cle}</Text>
+            <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{v === null ? "Non publié" : `${v.toLocaleString("fr-FR")} €`}</Text>
+          </View>
+        ))}
+      </View>
     </Widget>
   );
 }
@@ -238,50 +229,47 @@ function Agenda() {
   return (
     <View testID="widget-agenda" style={{ flex: 1 }}>
       <SemaineParlement sp={r.d.semaineParlement} lu={r.agendaLu} nom={r.d.nomCommune}
-        style={{ flex: 1, padding: PAS * 8, gap: PAS * 4, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
+        style={{ flex: 1, padding: PAS * 6, gap: PAS * 3, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
     </View>
   );
 }
 
-/* LE REPÈRE DU JOUR (porteur, 03/12/2026) : le premier fait du jour de la commune, le même que la page « Repère du
-   jour » (lib/repere-jour.ts), avec sa source. Sans commune, ou sans fait sourcé, une phrase vraie (invariant 5). */
-function RepereDuJour() {
-  const { r } = useCommuneChoisie();
-  const { choix } = useSelection();
-  const premier = r.pret ? (() => { const { faits, sources } = repereDuJourPour(r, r.d.nomCommune, choix ? choix.insee : "", "france"); return faitsAffichables(faits, sources)[0] || null; })() : null;
+/* QUI DÉCIDE, EN MINIATURE (refonte desktop, porteur, 03/12/2026) : les cercles autour de chez vous ; un cercle
+   touché ouvre la page « Qui décide » sur ce niveau. */
+const NIVEAUX_MINI: { echelon: Echelon; niveau: string; institution: string }[] = [
+  { echelon: "ville", niveau: "Commune", institution: "Conseil municipal" },
+  { echelon: "agglo", niveau: "Intercommunalité", institution: "Conseil communautaire" },
+  { echelon: "dept", niveau: "Département", institution: "Conseil départemental" },
+  { echelon: "region", niveau: "Région", institution: "Conseil régional" },
+  { echelon: "france", niveau: "Parlement", institution: "Assemblée nationale et Sénat" },
+];
+function QuiDecideMini() {
   return (
-    <Widget testID="widget-repere-jour" titre="Le Repère du jour" source={premier ? `Source : ${premier.src.producteur}.` : null}
-      lien={r.pret ? { texte: "Tous les faits du jour", aller: () => router.push("/repere-du-jour") } : undefined}>
-      <Text style={[TYPO.section, { fontFamily: premier ? POLICE.titre : POLICE.texte }]}>
-        {premier ? premier.f.texte : r.pret ? "Les données publiées ne permettent pas, aujourd'hui, de tirer un fait pour cette commune." : "Choisissez votre commune : un fait sourcé sur elle s'affichera ici chaque jour."}
-      </Text>
+    <Widget testID="widget-qui-decide" titre="Qui décide" interactif lien={{ texte: "Qui décide quoi chez moi", aller: () => router.push("/qui-decide") }}>
+      <Text style={[TYPO.note, { color: couleurs.sourd }]}>Du plus proche de chez vous au plus lointain. Touchez un cercle.</Text>
+      <View style={{ alignItems: "center" }}>
+        <CerclesPouvoirs niveaux={NIVEAUX_MINI} actif={null} sansLegende
+          choisir={e => router.push({ pathname: "/qui-decide", params: { niveau: e } })} />
+      </View>
     </Widget>
   );
 }
 
-/* LES RACCOURCIS (porteur, 03/12/2026) : les outils de Repère, à un clic. Une liste de liens, sans chiffre. */
-const RACCOURCIS: { chemin: string; texte: string; sous: string; icone: keyof typeof Ionicons.glyphMap }[] = [
-  { chemin: "/outils", texte: "Services publics", sous: "Les démarches officielles", icone: "apps-outline" },
-  { chemin: "/presidentielle-2027", texte: "Présidentielle 2027", sous: "Les étapes, les règles, les candidats", icone: "flag-outline" },
-  { chemin: "/quiz", texte: "Quiz", sous: "Tester sa culture civique", icone: "school-outline" },
-  { chemin: "/dictionnaire", texte: "Dictionnaire", sous: "Les mots de la vie publique", icone: "book-outline" },
-];
-function Raccourcis() {
+/* LE SAVIEZ-VOUS ? (refonte desktop, porteur, 03/12/2026) : le mot du jour, pris dans le dictionnaire citoyen (même
+   mot pour tous un jour donné, à l'heure de Paris). Les sigles de partis n'en sont jamais (neutralité). */
+const SIGLES_PARTIS = ["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"];
+function LeSaviezVous() {
+  const cle = useMemo(() => {
+    const cles = Object.keys(GLOSSAIRE).filter(k => !SIGLES_PARTIS.includes(k));
+    const n = [...jourParis(new Date())].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    return cles[n % cles.length];
+  }, []);
+  const def = definition(cle) as { titre: string; corps: string };
   return (
-    <Widget testID="widget-raccourcis" titre="Raccourcis">
-      <View>
-        {RACCOURCIS.map(x => (
-          <Pressable key={x.chemin} onPress={() => router.push(x.chemin as never)} accessibilityRole="link" accessibilityLabel={`${x.texte} : ${x.sous}`}
-            style={({ pressed }) => [{ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
-            <Ionicons name={x.icone} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-            <View style={{ flex: 1 }}>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{x.texte}</Text>
-              <Text style={TYPO.note} numberOfLines={1}>{x.sous}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          </Pressable>
-        ))}
-      </View>
+    <Widget testID="widget-mot" titre="Le saviez-vous ?" source="Dictionnaire citoyen de Repère : un mot par jour."
+      lien={{ texte: "Tester ses connaissances au quiz", aller: () => router.push("/quiz") }}>
+      <Text style={[TYPO.section, { fontFamily: POLICE.titre }]}>{def.titre}</Text>
+      <Text style={[TYPO.corps, { color: couleurs.sourd }]} numberOfLines={4}>{def.corps}</Text>
     </Widget>
   );
 }
@@ -350,24 +338,23 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
 
 /* ---------- la grille ---------- */
 
-/* Porteur, 03/12/2026 (chantier Desktop Dashboard, décision 2) : une grille de 12 colonnes, en deux colonnes.
-   À gauche (8) : « Ma commune » (ou, sans commune, la carte de l'Île-de-France pour la choisir) et les derniers
-   scrutins. À droite (4) : le Repère du jour, l'agenda de la semaine, les raccourcis. En lg (1024 à 1279 px, il reste
-   environ 720 px), la colonne de 4 passe sous celle de 8. Chaque carte prend la hauteur de son contenu. */
+/* LE COCKPIT (refonte desktop, porteur, 03/12/2026, décision 4) : grille de 12 colonnes, deux lignes, sans défilement
+   à 1 440 x 900. Ligne 1 : Ma commune (chiffre clé ; sans commune, la carte d'IDF), Qui décide, Derniers votes
+   (4 + 4 + 4). Ligne 2 : l'agenda de la semaine (8), Le saviez-vous ? (4). En lg (moins de 1 280 px), la ligne 1
+   passe à 6 + 6 puis 12 ; chaque carte garde sa hauteur de contenu. */
 export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void; aCommune: boolean }) {
   const { large } = useBureau();
-  const colonnes: [number, ReactNode[]][] = [
-    [8, [aCommune ? <MaCommune key="c" /> : <CarteIdf key="idf" communes={communes} ouvrir={ouvrir} />, <DerniersScrutins key="s" />]],
-    [4, [<RepereDuJour key="j" />, <Agenda key="a" />, <Raccourcis key="r" />]],
-  ];
-  const colonne = ([n, cartes]: [number, ReactNode[]]) => (
-    <View key={n} testID={`colonnes-${n}`} style={{ flex: n, flexBasis: 0, minWidth: 0, gap: PAS * 6 }}>{cartes}</View>
+  const rangee = (cle: string, cartes: [number, ReactNode][]) => (
+    <View key={cle} testID="rangee" style={{ flexDirection: "row", flexWrap: large ? "nowrap" : "wrap", gap: PAS * 4, alignItems: "stretch" }}>
+      {cartes.map(([n, c], i) => (
+        <View key={i} testID={`colonnes-${n}`} style={{ flex: n, flexBasis: large ? 0 : n >= 8 ? "100%" : "45%", minWidth: 0, display: "flex" }}>{c}</View>
+      ))}
+    </View>
   );
   return (
-    <View testID="tableau-de-bord" style={{ gap: PAS * 6, marginTop: PAS * 8 }}>
-      {large
-        ? <View testID="rangee" style={{ flexDirection: "row", gap: PAS * 6, alignItems: "flex-start" }}>{colonnes.map(colonne)}</View>
-        : colonnes.map(c => <View key={c[0]} testID="rangee">{colonne(c)}</View>)}
+    <View testID="tableau-de-bord" style={{ gap: PAS * 4, marginTop: PAS }}>
+      {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [4, <QuiDecideMini />], [4, <DerniersVotes />]])}
+      {rangee("2", [[8, <Agenda />], [4, <LeSaviezVous />]])}
     </View>
   );
 }

@@ -529,7 +529,7 @@ export default function Accueil() {
         data={tout && !cherches.length ? toutes : trouvees}
         keyExtractor={l => l[0]}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, { paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6 }]}
+        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, { paddingTop: marges.top + (bureau ? PAS * 3 : PAS * 6), paddingBottom: marges.bottom + (bureau ? PAS * 2 : PAS * 6) }]}
         ListHeaderComponent={
           <View style={s.tete}>
             {/* L'EN-TÊTE (07/11/2026, refonte de la zone haute) : une barre (marque à gauche, deux
@@ -615,9 +615,9 @@ export default function Accueil() {
             </View>
             <Text style={s.titreCache} nativeID="question">Où habitez-vous ?</Text>
             {/* Bureau : la recherche vit dans le bloc d'accueil (ui/bureau/hero.tsx), la même logique. */}
-            <HeroBureau actif={bureau} logo={!retenue}>
+            <HeroBureau actif={bureau} logo={!retenue} compact={!!retenue}>
             <View style={[s.champLigne, Platform.OS === "web" && ({ boxShadow: champActif ? `0 0 0 4px ${D.voile}` : OMBRE_INTERIEURE_CHAMP } as object),
-              champActif && Platform.OS === "web" && { borderColor: D.encre }, bureau && { minHeight: 64, borderRadius: RAYON.bloc }]}>
+              champActif && Platform.OS === "web" && { borderColor: D.encre }, bureau && { minHeight: retenue ? 52 : 64, borderRadius: RAYON.bloc }]}>
               <Ionicons name="search" size={22} color={D.sourd} accessible={false} importantForAccessibility="no" style={{ marginRight: PAS * 2 }} />
               <TextInput
                 value={filtre}
