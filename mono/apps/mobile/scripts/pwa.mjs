@@ -49,7 +49,7 @@ const PARTAGE = (nom, description, adresse) => [
     `<meta name="twitter:card" content="summary_large_image" />`,
   ] : [`<meta name="twitter:card" content="summary" />`]),
 ];
-const BALISES = (nom, couleur, description, adresse) => [
+const BALISES = (nom, couleur, description, adresse, fond) => [
   ...PARTAGE(nom, description, adresse),
   '<link rel="manifest" href="/manifest.json" />',
   // 12/11/2026 : sizes + ?v= pour que Safari redemande l'icone (cache tenace). A incrementer si l'icone change.
@@ -68,7 +68,9 @@ const BALISES = (nom, couleur, description, adresse) => [
   // avec une marge de 34 px emulee (tests/marges-ios-web.mjs) : elle doublait la marge que la barre pose deja (les libelles
   // des onglets descendaient de 6 px dans la zone de la barre d'accueil) et elle gonflait de 34 px chaque controle
   // segmente de l'application, qui porte le meme role (« 100 EUR citoyen / Evolution / Recettes »).
-  '<style id="repere-ios">html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%}#root{height:100%}@supports(height:100dvh){html,body,#root{height:100dvh}}</style>',
+  /* 03/12/2026 (porteur, iPhone installé) : fond de l'application sur html et body ; sans lui, la zone de la barre
+     d'accueil montrait le blanc par défaut du navigateur (bande blanche en bas, mode sombre). */
+  `<style id="repere-ios">html,body{height:100%;overflow:hidden;overscroll-behavior:none;background-color:${fond}}body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%}#root{height:100%}@supports(height:100dvh){html,body,#root{height:100dvh}}</style>`,
 ].join("\n    ");
 
 export const NOSCRIPT = "<noscript>Repère a besoin de JavaScript pour s'afficher. Activez-le dans les réglages de votre navigateur, puis rechargez la page.</noscript>";
@@ -81,7 +83,7 @@ export function injecterBalises(html, appJson) {
   let sortie = html.replace(/(<meta name="viewport" content="[^"]*?)"/, (m, a) => (a.includes("viewport-fit") ? m : `${a}, viewport-fit=cover"`));
   const adresse = (appJson.expo.extra?.adressePublique || "").replace(/\/$/, "");
   const couleur = /<meta name="theme-color"/.test(sortie) ? null : w.themeColor;
-  sortie = sortie.replace("</head>", `  ${BALISES(w.shortName || appJson.expo.name, couleur, w.description, adresse)}\n    ${ENREGISTRE}\n  </head>`);
+  sortie = sortie.replace("</head>", `  ${BALISES(w.shortName || appJson.expo.name, couleur, w.description, adresse, w.backgroundColor || "#09090B")}\n    ${ENREGISTRE}\n  </head>`);
   /* Sans JavaScript, Expo affiche « You need to enable JavaScript to run this app. » : en anglais (audit V1, 27/11/2026). */
   sortie = sortie.replace(/<noscript>[\s\S]*?<\/noscript>/, NOSCRIPT);
   /* Langue du document : sans elle, lecteurs d'ecran et moteurs lisent le francais avec une voix anglaise. */
