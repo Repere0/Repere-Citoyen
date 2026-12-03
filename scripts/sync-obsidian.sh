@@ -8,7 +8,7 @@
 #   04-Journal/AAAA-MM-JJ.md  le bloc entre <!-- sync-github:debut --> et
 #                             <!-- sync-github:fin --> ; le reste de la note est a toi
 #   00-Meta/github-etat.md    PR et issues ouvertes, derniers commits de main
-#   03-Retours/github/issue-N.md  une fiche par issue portant le label des retours
+#   03-Retours-Testeurs/github/issue-N.md  une fiche par issue portant le label des retours
 #
 # Il ne copie JAMAIS le corps d'une issue : le depot est public et un texte
 # copie dans Git y reste meme si son auteur supprime l'issue.
@@ -99,7 +99,7 @@ section() { # $1 titre, $2 fichier (### pour le journal, ## ailleurs : sans impo
 
 NOTE="$COFFRE/04-Journal/$JOUR.md"
 if [ ! -e "$NOTE" ]; then
-  sed "s/{{date}}/$JOUR/g; s/{{title}}/$JOUR/g" "$COFFRE/00-Meta/Templates/Journal.md" > "$NOTE"
+  sed "s/{{date}}/$JOUR/g; s/{{title}}/$JOUR/g" "$COFFRE/00-Meta/Templates/Template-Journal.md" > "$NOTE"
 fi
 if grep -qF "$DEBUT" "$NOTE" && grep -qF "$FIN" "$NOTE"; then
   awk -v bloc="$TMP/bloc" -v d="$DEBUT" -v f="$FIN" '
@@ -132,17 +132,19 @@ cmp -s "$TMP/etat" "$COFFRE/00-Meta/github-etat.md" 2>/dev/null || cp "$TMP/etat
 
 # --- 4. Retours testeurs deposes en issue -------------------------------------
 # Titre, etat, labels et lien seulement. Jamais le corps ni l'auteur.
-mkdir -p "$COFFRE/03-Retours/github"
+mkdir -p "$COFFRE/03-Retours-Testeurs/github"
 gh issue list -R "$DEPOT" --state all --label "$LABEL_RETOUR" --limit 200 \
   --json number,title,state,url,labels,createdAt \
   --jq '.[] | [.number, .state, .createdAt[0:10], .url, ([.labels[].name] | join(", ")), .title] | @tsv' \
   > "$TMP/retours"
 while IFS=$'\t' read -r num etat cree url labels titre; do
   [ -n "$num" ] || continue
-  dest="$COFFRE/03-Retours/github/issue-$num.md"
+  dest="$COFFRE/03-Retours-Testeurs/github/issue-$num.md"
   statut=$([ "$etat" = "OPEN" ] && echo ouvert || echo ferme)
+  gravite=p3
+  case ",$labels," in *,p0,*) gravite=p0 ;; *,p1,*) gravite=p1 ;; *,p2,*) gravite=p2 ;; esac
   {
-    printf -- '---\ntype: retour\nsource: github\ngenere: true\nissue: %s\nstatut: %s\ndate: %s\ntags: [retour/github]\n---\n\n' "$num" "$statut" "$cree"
+    printf -- '---\ntype: retour\nsource: github\ngenere: true\nissue: %s\nstatut: %s\ngravite: %s\ndate: %s\ntags: [retour/github]\n---\n\n' "$num" "$statut" "$gravite" "$cree"
     printf '# Issue #%s — %s\n\n' "$num" "$titre"
     printf -- '- Lien : %s\n- Labels : %s\n\n' "$url" "$labels"
     printf '> [!info] Fiche générée : le texte de l'"'"'issue reste sur GitHub, il n'"'"'est pas copié ici.\n'
