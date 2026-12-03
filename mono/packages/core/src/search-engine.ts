@@ -5,6 +5,7 @@ export type DocumentRecherche = {
   id?: string | number;
   type?: TypeRecherche;
   insee?: string;
+  comptes?: Readonly<Record<string, readonly unknown[]>>;
   n?: string | number;
   nom?: string;
   commune?: string;
