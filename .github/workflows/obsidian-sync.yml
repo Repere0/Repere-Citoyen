@@ -1,0 +1,79 @@
+name: Synchronisation du coffre Obsidian
+
+on:
+  schedule:
+    # 18 h Europe/Paris : le garde-fou ci-dessous choisit le bon créneau UTC.
+    - cron: "0 16,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier l'heure locale
+        if: github.event_name == 'schedule'
+        id: heure
+        run: |
+          HOUR="$(TZ=Europe/Paris date +%H)"
+          echo "ok=$([ "$HOUR" = "18" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Récupérer le dépôt
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Préparer la branche de synchronisation
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        env:
+          BRANCH: automation/obsidian-handover
+        run: |
+          git fetch origin "$BRANCH" || true
+          if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit origin/main
+          else
+            git checkout -b "$BRANCH" origin/main
+          fi
+      - name: Installer GitHub CLI
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        run: |
+          type -p gh >/dev/null || (sudo apt-get update && sudo apt-get install -y gh)
+      - name: Mettre à jour le coffre et générer la reprise
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/sync-obsidian.sh
+          node scripts/generer-reprise.mjs
+      - name: Committer uniquement les livrables générés
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        env:
+          BRANCH: automation/obsidian-handover
+        run: |
+          git add docs/obsidian/ claude/Repere_Reprise_*.md
+          if git diff --cached --quiet; then
+            echo "Aucune mise à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(obsidian): synchronisation quotidienne du coffre"
+          git push origin "$BRANCH"
+      - name: Créer ou actualiser la PR
+        if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: automation/obsidian-handover
+        run: |
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create --base main --head "$BRANCH" --title "[Obsidian-Cerveau-Numerique] Mise à jour du coffre" --body "Synchronisation quotidienne des métadonnées GitHub et génération du fichier de reprise. Les issues ne sont copiées qu'au moyen de métadonnées publiques, sans corps ni auteur. Cette PR est destinée à la relecture; aucune fusion automatique."
+          else
+            echo "PR #$EXISTING mise à jour par la branche d'automatisation."
+          fi
