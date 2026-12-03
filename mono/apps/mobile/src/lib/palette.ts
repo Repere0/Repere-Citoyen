@@ -156,6 +156,10 @@ export const SEUIL_POINT = 3;
 
 /* Voile derriere la fenetre de reglage d'affichage (assombrit l'ecran dessous). */
 export const VOILE_MODAL = "rgba(0,0,0,0.4)";
+/* Logo en mode clair (porteur, 03/12/2026 : « aussi premium que le sombre ») : l'anneau intérieur passe de #52525B
+   (trop proche de l'encre, rendu « brut ») à Zinc-500. 4,63:1 sur #FAFAFA, au-dessus des 3:1 d'un graphique ;
+   #A1A1AA, le gris du sombre, n'en ferait que 2,46. */
+export const ANNEAU_LOGO_CLAIR = "#71717A";
 /* Survol à la souris sur ordinateur (porteur, 03/12/2026) : un gris translucide, neutre dans les deux thèmes. */
 export const VOILE_SURVOL = "rgba(128,128,128,0.1)";
 

@@ -9,14 +9,14 @@
  * couleur, celle du thème courant, sans anneau intermédiaire). Une carte de partage passe
  * sa propre palette (c), pour rester identique quel que soit le thème du téléphone. */
 import { View } from "react-native";
-import { NEUTRES_PAR_MODE, type Mode } from "../lib/palette";
+import { ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE, type Mode } from "../lib/palette";
 import { couleurs } from "../lib/theme";
 
 export type Teinte = { encre: string; sourd?: string };
 export type VarianteLogo = Mode | "mono";
 
 export function Logo({ size = 48, variant = "mono", c }: { size?: number; variant?: VarianteLogo; c?: Teinte }) {
-  const t: Teinte = c ?? (variant === "mono" ? { encre: couleurs.encre } : NEUTRES_PAR_MODE[variant]);
+  const t: Teinte = c ?? (variant === "mono" ? { encre: couleurs.encre } : variant === "clair" ? { encre: NEUTRES_PAR_MODE.clair.encre, sourd: ANNEAU_LOGO_CLAIR } : NEUTRES_PAR_MODE[variant]);
   const anneau = Math.max(2, Math.round(size * 0.075));
   const point = Math.round(size * 0.2);
   const intermediaire = Math.round(size * 0.56);
