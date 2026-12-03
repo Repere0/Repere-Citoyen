@@ -483,11 +483,11 @@ export default function Scrutins() {
     <EcranBureau testID="page-parlement">
       {enTete}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
-        <View style={{ width: 440 }}>
+        <View style={{ flex: 1, maxWidth: 440 }}>
           <SegmentsStitch valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
             actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
         </View>
-        <View style={{ width: 440 }}><Onglets mode={mode} setMode={setMode} /></View>
+        <View style={{ flex: 1, maxWidth: 440 }}><Onglets mode={mode} setMode={setMode} /></View>
       </View>
       <Colonnes parts={[6, 4]} testID="colonnes-parlement">
         <Panneau nu testID="panneau-hemicycle">

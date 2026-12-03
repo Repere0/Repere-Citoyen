@@ -17,6 +17,7 @@
  *
  * PHOTOS : aucune. Celles du Sénat ne sont pas sous licence libre (D27, ADR 0004) ; tant que la collecte
  * Wikimedia ne couvre pas les sénateurs, chaque carte porte des initiales. */
+import { useBureau } from "../lib/bureau";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -56,6 +57,7 @@ export async function lireSenateurs(): Promise<FichierSenat | null> {
 const initiales = (s: Senateur) => ((s.prenom || " ")[0] + (s.nom || " ")[0]).toUpperCase();
 
 export function PanneauSenat() {
+  const { bureau } = useBureau();
   const [f, setF] = useState<FichierSenat | null | undefined>(undefined);
   const [choisi, setChoisi] = useState<string | null>(null);
   const [largeur, setLargeur] = useState(0);
@@ -91,8 +93,10 @@ export function PanneauSenat() {
     <View style={{ gap: PAS * 4 }}>
       <View style={s.carte}>
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>La composition du Sénat</Text>
+        {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
+           défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
         <View onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
-          style={{ width: "100%", height: rayon + point }}>
+          style={{ width: "100%", maxWidth: 640, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
           {largeur ? (
             <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition }}>
               {arc.map((p: { x: number; y: number }, i: number) => {
@@ -116,7 +120,7 @@ export function PanneauSenat() {
             <Pressable key={g.sigle} onPress={() => setChoisi(c => (c === g.sigle ? null : g.sigle))} accessibilityRole="button"
               accessibilityState={{ selected: choisi === g.sigle }} aria-pressed={choisi === g.sigle}
               accessibilityLabel={`${g.libelle || g.sigle}, ${g.sieges} sénateurs. ${choisi === g.sigle ? "Montrer tous les sénateurs" : "Ne montrer que ce groupe"}`}
-              style={({ pressed }) => [s.item, { opacity: choisi && choisi !== g.sigle ? 0.4 : pressed ? 0.7 : 1 }]}>
+              style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== g.sigle ? 0.4 : pressed ? 0.7 : 1 }]}>
               <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle) }]} />
               <Text style={[TYPO.corps, { flexShrink: 1 }, choisi === g.sigle ? { fontFamily: POLICE.titre } : null]} numberOfLines={2}>{g.sigle}</Text>
               <Text style={TYPO.donnee}>{g.sieges}</Text>

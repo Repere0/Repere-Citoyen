@@ -56,6 +56,10 @@ export function poserStylesWeb() {
        rares éléments qui en ont une. Couleur : palette.ts. Seulement avec une souris (hover + pointer fine) : jamais sur un téléphone. */
     `@media (hover:hover) and (pointer:fine){${actifs.join(",")}{cursor:pointer}${actifs.map(a => a + ":hover").join(",")}{box-shadow:inset 0 0 0 100vmax ${VOILE_SURVOL}}}`,
     `@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){${actifs.join(",")}{transition-property:background-color,border-color,color,opacity,transform,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}}`,
+    /* LES CARTES DU BUREAU (porteur, 03/12/2026, décisions 4 et 6) : ombre et, au survol, levée de 2 px et filet
+       ambre. Les valeurs suivent le thème par des variables CSS (--ombre-carte, --accent), posées par _layout.tsx. */
+    `@media (min-width:1024px){[data-carte]{box-shadow:var(--ombre-carte)}}`,
+    `@media (min-width:1024px) and (hover:hover) and (pointer:fine){[data-carte][data-survol]:hover{transform:translateY(-2px);box-shadow:var(--ombre-carte),0 0 0 1px var(--accent)}}`,
   ].join("\n");
   document.head.appendChild(el);
 }
@@ -76,3 +80,8 @@ export function fondreEcran(avant: string | null, apres: string, reduit: boolean
   const pile = document.querySelector('[data-testid="pile"]') as (HTMLElement & { animate?: (k: object[], o: object) => unknown }) | null;
   pile?.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
 }
+
+/* Marques web des cartes du bureau (03/12/2026) : « carte » = ombre ; « survol » = levée de 2 px et filet ambre.
+   Attributs data- (react-native-web) lus par la feuille de style de poserStylesWeb ; rien sur téléphone natif. */
+export const CARTE: object = Platform.OS === "web" ? { dataSet: { carte: "" } } : {};
+export const CARTE_SURVOL: object = Platform.OS === "web" ? { dataSet: { carte: "", survol: "" } } : {};

@@ -74,7 +74,7 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
             {/* ÉTAPE 1 : accueillir avant de demander. Le logo officiel, la promesse, puis une seule question, facultative. */}
             <View style={{ alignItems: "center", gap: PAS * 4 }}>
               <View testID="logo-bienvenue" style={{ padding: PAS * 4, borderRadius: 999, backgroundColor: couleurs.carte }}>
-                <Logo size={88} variant="mono" />
+                <Logo size={88} />
               </View>
               <Text testID="promesse" style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
               <Text style={[TYPO.corps, { textAlign: "center", color: couleurs.sourd }]}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date.</Text>

@@ -36,7 +36,7 @@ function Entree({ e, chemin }: { e: (typeof ENTREES)[number]; chemin: string }) 
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 4, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 3,
         borderRadius: RAYON.bloc - 4, backgroundColor: actif ? couleurs.voile : hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
       {/* Une seule famille d'icônes (contour, 20 px), active ou non : l'état se lit au fond et à l'encre. */}
-      <Ionicons name={e.icone} size={20} color={actif ? couleurs.encre : couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      <Ionicons name={e.icone} size={20} color={actif ? couleurs.accent : couleurs.sourd} accessible={false} importantForAccessibility="no" />
       <Text style={[TYPO.note, { fontSize: 14, color: actif ? couleurs.encre : couleurs.sourd, fontFamily: actif ? POLICE.section : POLICE.texteMoyen }]}>{e.texte}</Text>
     </Pressable>
   );
@@ -54,7 +54,7 @@ export function BarreLaterale() {
         <Pressable onPress={() => router.navigate("/")} accessibilityRole="link" accessibilityLabel="Repère, accueil"
           style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS * 3, minHeight: CIBLE, paddingHorizontal: PAS * 2, marginBottom: PAS * 8 }, pressed && enfonce(true)]}>
           {/* Seconde passe : le logo en grand, encre pleine dans les deux thèmes (contraste du thème, pas un gris). */}
-          <Logo size={36} variant={mode} />
+          <Logo size={36} />
           <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 24 /* hors échelle : marque du bureau, porteur 25/11/2026 */, lineHeight: 28, letterSpacing: -0.6, color: couleurs.encre }}>Repère</Text>
         </Pressable>
         {ENTREES.map(e => <Entree key={e.chemin} e={e} chemin={chemin} />)}

@@ -10,7 +10,7 @@ import LISTE from "../../lib/outils-citoyens.json";
 import { aUneApp, filtrerOutils, lienApp, parCategorie, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
-import { useBureau } from "../../lib/bureau";
+import { useBureau, CARTE_SURVOL } from "../../lib/bureau";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { useTeinteOutil } from "../../lib/couleur-outil";
 import { Page, Question } from "../../ui/page";
@@ -41,7 +41,7 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
   return (
     /* Sur bureau, quatre cartes par rangée (refonte desktop, 03/12/2026 ; 300 px au moins avant) ; sur téléphone, en colonne, à la hauteur de leur contenu
      (un flexBasis en colonne fixe une HAUTEUR : 300 px de vide mesurés à 390 px). */
-    <View testID={`outil-${o.id}`} style={{ ...(bureau ? { flexGrow: 1, flexBasis: "23%", minWidth: 240 } : null), borderRadius: RAYON.carte, overflow: "hidden",
+    <View testID={`outil-${o.id}`} {...(bureau ? CARTE_SURVOL : {})} style={{ ...(bureau ? { flexGrow: 1, flexBasis: "23%", minWidth: 240 } : null), borderRadius: RAYON.carte, overflow: "hidden",
       backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, borderTopWidth: teinte ? 4 : 1, borderTopColor: teinte || couleurs.trait }}>
       <Pressable onPress={() => ouvrirLien(o.url_web)} accessibilityRole="link" testID={`lien-${o.id}`}
         accessibilityLabel={`${o.nom}, site officiel, ouvre un site externe`}

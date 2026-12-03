@@ -17,7 +17,7 @@ import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
 import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs, type Echelon } from "../../lib/theme";
 import { CerclesPouvoirs } from "../cercles-pouvoirs";
-import { TRANSITION, useBureau } from "../../lib/bureau";
+import { CARTE, CARTE_SURVOL, TRANSITION, useBureau } from "../../lib/bureau";
 import { SemaineParlement } from "../semaine";
 import { enfonce } from "../mouvement";
 import { niveauTitre } from "../titre";
@@ -29,13 +29,13 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
   /* La carte contient déjà des boutons (bulle « En clair »…) : elle n'est pas un lien en entier (pas de contrôle dans
      un contrôle) ; le lien est alors écrit en bas. */
   interactif?: boolean; style?: object }) {
-  /* Refonte premium (porteur, 25/11/2026) : un filet fin, aucune ombre, beaucoup d'air. Au survol, le filet se
-     fonce et la flèche avance, en 200 ms. */
+  /* Refonte premium (porteur, 25/11/2026) : un filet fin, beaucoup d'air. 03/12/2026 (décisions 4 à 6) : ombre sur
+     chaque carte ; une carte-lien monte de 2 px au survol, filet ambre ; liens et flèches à l'accent ambre. */
   const corps = (survol: boolean) => (
     <>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>{titre}</Text>
-        {lien && !interactif ? <Ionicons name="arrow-forward" size={18} color={survol ? couleurs.encre : couleurs.sourd}
+        {lien && !interactif ? <Ionicons name="arrow-forward" size={18} color={couleurs.accent}
           style={[{ transform: [{ translateX: survol ? 3 : 0 }] }, TRANSITION]} accessible={false} importantForAccessibility="no" /> : null}
       </View>
       <View style={{ flex: 1, gap: PAS * 4 }}>{children}</View>
@@ -44,8 +44,8 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
           style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
           {st => (
             <>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.lien }]}>{lien.texte}</Text>
-              <Ionicons name="arrow-forward" size={18} color={couleurs.lien} style={[{ transform: [{ translateX: (st as { hovered?: boolean }).hovered ? 3 : 0 }] }, TRANSITION]} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.accent }]}>{lien.texte}</Text>
+              <Ionicons name="arrow-forward" size={18} color={couleurs.accent} style={[{ transform: [{ translateX: (st as { hovered?: boolean }).hovered ? 3 : 0 }] }, TRANSITION]} accessible={false} importantForAccessibility="no" />
             </>
           )}
         </Pressable>
@@ -54,9 +54,9 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
     </>
   );
   const base = [{ flex: 1, gap: PAS * 3, padding: PAS * 6, borderRadius: RAYON.carte, borderWidth: 1, backgroundColor: couleurs.carte }, TRANSITION, style];
-  if (!lien || interactif) return <View testID={testID} style={[...base, { borderColor: couleurs.trait }]}>{corps(false)}</View>;
+  if (!lien || interactif) return <View testID={testID} {...CARTE} style={[...base, { borderColor: couleurs.trait }]}>{corps(false)}</View>;
   return (
-    <Pressable testID={testID} onPress={lien.aller} accessibilityRole="link" accessibilityLabel={`${titre}. ${lien.texte}`}
+    <Pressable testID={testID} {...CARTE_SURVOL} onPress={lien.aller} accessibilityRole="link" accessibilityLabel={`${titre}. ${lien.texte}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [...base, { borderColor: hovered ? couleurs.sourd : couleurs.trait }, pressed && enfonce(true)]}>
       {st => corps(!!(st as { hovered?: boolean }).hovered)}
     </Pressable>
@@ -105,7 +105,7 @@ function Anneau({ parts, taille = 180 }: { parts: { valeur: number; couleur: str
 
 type Scrutin = { n: string; d: string; t: string; dl?: string; sl?: string; dec?: { pour?: string; contre?: string; abstentions?: string } };
 
-/* LES DERNIERS VOTES (refonte desktop, porteur, 03/12/2026) : cinq lignes compactes, du plus récent au plus ancien
+/* LES DERNIERS VOTES (refonte desktop, porteur, 03/12/2026) : quatre lignes compactes (cinq avant « Explorer »), du plus récent au plus ancien
    (un ordre de date, jamais d'importance, invariant 3) : la date, l'intitulé, le résultat écrit, et une barre
    pour / contre / abstention aux couleurs des votes (elles codent un fait, le mot reste écrit, invariant 7). */
 /* « L'Assemblée nationale a adopté » → « Adopté » : le même fait, en un mot, pour tenir sur la ligne. */
@@ -120,7 +120,7 @@ function DerniersVotes() {
       if (!vivant) return;
       const d = r.donnees as { scrutins?: Scrutin[]; source?: { producteur?: string; maj?: string } } | null;
       setSrc(d?.source || null);
-      setListe((d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5));
+      setListe((d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 4));
     }).catch(() => { if (vivant) setListe(null); });
     return () => { vivant = false; };
   }, []);
@@ -193,7 +193,7 @@ function MaCommune() {
       </View>
       {parts ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
-          <Anneau parts={parts} taille={76} />
+          <Anneau parts={parts} taille={68} />
           <View style={{ flex: 1, gap: PAS * 2 }}>
             {parts.map(p => (
               <View key={p.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
@@ -246,7 +246,7 @@ const NIVEAUX_MINI: { echelon: Echelon; niveau: string; institution: string }[] 
 function QuiDecideMini() {
   return (
     <Widget testID="widget-qui-decide" titre="Qui décide" interactif lien={{ texte: "Qui décide quoi chez moi", aller: () => router.push("/qui-decide") }}>
-      <Text style={[TYPO.note, { color: couleurs.sourd }]}>Du plus proche de chez vous au plus lointain. Touchez un cercle.</Text>
+      <Text style={[TYPO.note, { color: couleurs.sourd }]} numberOfLines={1}>Du plus proche au plus lointain.</Text>
       <View style={{ alignItems: "center" }}>
         <CerclesPouvoirs niveaux={NIVEAUX_MINI} actif={null} sansLegende
           choisir={e => router.push({ pathname: "/qui-decide", params: { niveau: e } })} />
@@ -269,7 +269,7 @@ function LeSaviezVous() {
     <Widget testID="widget-mot" titre="Le saviez-vous ?" source="Dictionnaire citoyen de Repère : un mot par jour."
       lien={{ texte: "Tester ses connaissances au quiz", aller: () => router.push("/quiz") }}>
       <Text style={[TYPO.section, { fontFamily: POLICE.titre }]}>{def.titre}</Text>
-      <Text style={[TYPO.corps, { color: couleurs.sourd }]} numberOfLines={4}>{def.corps}</Text>
+      <Text style={[TYPO.corps, { color: couleurs.sourd }]} numberOfLines={3}>{def.corps}</Text>
     </Widget>
   );
 }
@@ -336,6 +336,32 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
   );
 }
 
+/* EXPLORER (porteur, 03/12/2026, décision 10) : des portes vers les sujets que Repère couvre vraiment (jamais un
+   sujet sans données : « le budget de l'État » n'y est pas, Repère ne le publie pas). */
+const SUJETS_EXPLORER: { texte: string; chemin: string; icone: keyof typeof Ionicons.glyphMap }[] = [
+  { texte: "Mon budget", chemin: "/chez-vous", icone: "wallet-outline" },
+  { texte: "Les votes", chemin: "/scrutins", icone: "megaphone-outline" },
+  { texte: "Les élus", chemin: "/elus", icone: "people-outline" },
+  { texte: "Les lois en cours", chemin: "/actus", icone: "document-text-outline" },
+  { texte: "Qui décide", chemin: "/qui-decide", icone: "git-network-outline" },
+  { texte: "Présidentielle 2027", chemin: "/presidentielle-2027", icone: "flag-outline" },
+];
+function Explorer() {
+  return (
+    <View testID="explorer" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }} accessibilityLabel="Explorer">
+      <Text style={[TYPO.etiquette, { marginRight: PAS * 2 }]} {...niveauTitre(2)}>Explorer</Text>
+      {SUJETS_EXPLORER.map(x => (
+        <Pressable key={x.chemin} testID="explorer-sujet" {...CARTE_SURVOL} onPress={() => router.push(x.chemin as never)} accessibilityRole="link"
+          style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
+            borderRadius: RAYON.pastille, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }, TRANSITION, pressed && enfonce(true)]}>
+          <Ionicons name={x.icone} size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
+          <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>{x.texte}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 /* ---------- la grille ---------- */
 
 /* LE COCKPIT (refonte desktop, porteur, 03/12/2026, décision 4) : grille de 12 colonnes, deux lignes, sans défilement
@@ -352,7 +378,8 @@ export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [strin
     </View>
   );
   return (
-    <View testID="tableau-de-bord" style={{ gap: PAS * 4, marginTop: PAS }}>
+    <View testID="tableau-de-bord" style={{ gap: PAS * 3, marginTop: 0 }}>
+      <Explorer />
       {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [4, <QuiDecideMini />], [4, <DerniersVotes />]])}
       {rangee("2", [[8, <Agenda />], [4, <LeSaviezVous />]])}
     </View>

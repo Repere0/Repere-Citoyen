@@ -540,7 +540,7 @@ export default function Accueil() {
               {/* Polish (porteur, 25/11/2026) : le logo, la marque et la date des données (invariant 9) ensemble, à gauche ;
                   plus de grand vide entre le logo et la date. */}
               <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, flexShrink: 1 }}>
-                <Logo size={40} variant={modeTheme} />
+                <Logo size={40} />
                 <View style={{ flexShrink: 1, gap: 2 }}>
                   <Text style={s.marque} accessibilityRole="header">Repère</Text>
                   <DatePublication compact />

@@ -9,14 +9,20 @@
  * couleur, celle du thème courant, sans anneau intermédiaire). Une carte de partage passe
  * sa propre palette (c), pour rester identique quel que soit le thème du téléphone. */
 import { View } from "react-native";
-import { ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE, type Mode } from "../lib/palette";
+import { ANNEAU_LOGO_PAR_MODE, NEUTRES_PAR_MODE, type Mode } from "../lib/palette";
 import { couleurs } from "../lib/theme";
 
 export type Teinte = { encre: string; sourd?: string };
-export type VarianteLogo = Mode | "mono";
+export type VarianteLogo = Mode | "mono" | "theme";
 
-export function Logo({ size = 48, variant = "mono", c }: { size?: number; variant?: VarianteLogo; c?: Teinte }) {
-  const t: Teinte = c ?? (variant === "mono" ? { encre: couleurs.encre } : variant === "clair" ? { encre: NEUTRES_PAR_MODE.clair.encre, sourd: ANNEAU_LOGO_CLAIR } : NEUTRES_PAR_MODE[variant]);
+export function Logo({ size = 48, variant = "theme", c }: { size?: number; variant?: VarianteLogo; c?: Teinte }) {
+  /* UNE SEULE SOURCE (porteur, 03/12/2026) : sans teinte imposée, le logo prend les couleurs du thème ACTIF — encre
+     pour le contour et le point, anneauLogo (Zinc-400 en sombre, Zinc-500 en clair) pour l'anneau. « mono » perdait
+     l'anneau (bienvenue, à propos) : il ne l'enlève plus. Une variante de mode n'est gardée que sur un fond qui ne
+     suit pas le thème (écran de démarrage, toujours sombre) ; « c » sert aux cartes de partage (palette fixe). */
+  const t: Teinte = c ?? (variant === "sombre" || variant === "clair"
+    ? { encre: NEUTRES_PAR_MODE[variant].encre, sourd: ANNEAU_LOGO_PAR_MODE[variant] }
+    : { encre: couleurs.encre, sourd: couleurs.anneauLogo });
   const anneau = Math.max(2, Math.round(size * 0.075));
   const point = Math.round(size * 0.2);
   const intermediaire = Math.round(size * 0.56);
@@ -29,7 +35,7 @@ export function Logo({ size = 48, variant = "mono", c }: { size?: number; varian
       alignItems: "center", justifyContent: "center",
     }}>
       {t.sourd ? (
-        <View style={{
+        <View testID="logo-anneau" style={{
           width: intermediaire, height: intermediaire, borderRadius: intermediaire / 2,
           borderWidth: Math.max(1, Math.round(size * 0.05)), borderColor: t.sourd,
           alignItems: "center", justifyContent: "center",
