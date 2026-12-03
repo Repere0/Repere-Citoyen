@@ -1,0 +1,184 @@
+/* MA COMMUNE SUR ORDINATEUR (Grande refonte desktop, porteur, 03/12/2026, décisions 3, 6 et 7).
+ *
+ * Une seule page au lieu de quatre (accueil de la commune, Finances, élus, actus de la ville), en trois colonnes
+ * 30 / 40 / 30, sans défilement de page à 1 440 x 900 : une colonne trop longue défile dans son panneau.
+ *   1. Qui : le nom, le territoire, le maire et le député, les adjoints, l'intercommunalité, le Repère du jour.
+ *   2. L'argent : dépenses par habitant, jauge des 100 €, recettes, dette et investissement par habitant, l'évolution
+ *      sur les exercices publiés, qui vote le budget, les projets aidés.
+ *   3. Ce qui se passe : l'actualité de la ville, le dernier vote du député.
+ * Mêmes données et mêmes sources que les écrans mobiles ; aucune donnée nouvelle, aucun calcul nouveau sauf
+ * l'évolution, annoncée comme lecture des comptes publiés (OFGL), sans couleur de jugement (21/10/2026). */
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router, Stack } from "expo-router";
+import { Pressable, Text, View } from "react-native";
+import { dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
+import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import type { EtatCommune } from "../../lib/useCommune";
+import type { Choix } from "../../lib/selection";
+import { srcComptes, srcComptesPublies, srcElus, srcVote } from "../../lib/sources";
+import { repereDuJourPour } from "../../lib/repere-jour";
+import { groupeDe, deputeParNom, useGroupes } from "../../lib/groupes";
+import { TRANSITION } from "../../lib/bureau";
+import { BandeauRepere } from "../bandeau-repere";
+import { CetteSemaineCommune } from "../cette-semaine-commune";
+import { Decideurs } from "../decideurs";
+import { DateDonnee } from "../fraicheur";
+import { PastilleSource } from "../source";
+import { BarreBudget } from "../visuels";
+import { EnClair } from "./tableau-de-bord";
+import { Colonnes, EcranBureau, Panneau } from "./panneaux";
+import { niveauTitre } from "../titre";
+import { enfonce } from "../mouvement";
+import { SignalerErreur } from "../contact";
+
+type Pret = Extract<EtatCommune, { pret: true }>;
+
+const Titre = ({ texte }: { texte: string }) => <Text style={TYPO.etiquette} {...niveauTitre(2)}>{texte}</Text>;
+
+function Lien({ texte, aller }: { texte: string; aller: () => void }) {
+  return (
+    <Pressable onPress={aller} accessibilityRole="link"
+      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, TRANSITION, pressed && enfonce(true)]}>
+      <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.lien }]}>{texte}</Text>
+      <Ionicons name="arrow-forward" size={16} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
+    </Pressable>
+  );
+}
+
+/* Une donnée sur une ligne : libellé à gauche, valeur à droite. Une valeur non publiée le dit (invariant 5), jamais 0. */
+function Tuile({ cle, valeur, testID }: { cle: string; valeur: number | null; testID?: string }) {
+  return (
+    <View testID={testID} style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: PAS * 3, paddingVertical: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
+      <Text style={TYPO.corps}>{cle}</Text>
+      <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{valeur === null ? "Non publié" : `${valeur.toLocaleString("fr-FR")} €`}</Text>
+    </View>
+  );
+}
+
+/* L'ÉVOLUTION : dépenses par habitant de chaque exercice publié, en barres grises (aucune couleur ne juge une
+   hausse, porteur 21/10/2026). Moins de deux exercices : rien (pas de courbe d'un seul point). */
+function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }) {
+  const ans = Object.keys(comptes || {}).filter(a => /^\d{4}$/.test(a)).sort();
+  const points = ans.map(an => ({ an, v: parHabitant((comptes as Record<string, unknown>)[an]).depenses })).filter((p): p is { an: string; v: number } => typeof p.v === "number");
+  if (points.length < 2) return null;
+  const max = Math.max(...points.map(p => p.v));
+  return (
+    <View testID="evolution-depenses" style={{ gap: PAS * 2 }}>
+      <Text style={TYPO.note}>Dépenses par habitant, exercice par exercice (comptes publiés).</Text>
+      <View style={{ flexDirection: "row", alignItems: "flex-end", gap: PAS * 3, height: 112 }}>
+        {points.map((p, i) => (
+          <View key={p.an} style={{ flex: 1, alignItems: "center", gap: 4 }} accessible accessibilityLabel={`${p.an} : ${p.v.toLocaleString("fr-FR")} euros par habitant`}>
+            <Text style={[TYPO.micro, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{p.v.toLocaleString("fr-FR")} €</Text>
+            <View style={{ width: 36, height: Math.max(6, Math.round((p.v / max) * 72)), borderRadius: 6, backgroundColor: i === points.length - 1 ? couleurs.encre : couleurs.trait }} />
+            <Text style={TYPO.micro}>{p.an}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
+  const { d } = r;
+  const nom = d.nomCommune;
+  const groupes = useGroupes();
+  const depIndex = departementDeIndex(r.index, d.dep);
+  const hab = d.exercice ? parHabitant(d.exercice.ex) : null;
+  const parts = d.exercice ? repartitionDepenses(d.exercice.ex) : null;
+  const maire = d.fiche && d.fiche.maire && d.fiche.maire.nom ? d.fiche.maire.nom : null;
+  const vote = d.dernierVote;
+  const { faits, sources } = repereDuJourPour(r, nom, choix ? choix.insee : "", "france");
+  const projets = ((d.faits || []) as { type: string; p?: { intitule?: string; annee?: string | number } }[]).filter(x => x.type === "projet" && x.p).slice(0, 3);
+  const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
+  return (
+    <EcranBureau testID="page-commune">
+      <Stack.Screen options={{ title: "" }} />
+      <Colonnes parts={[3, 4, 3]} testID="colonnes-commune">
+        {/* 1. QUI */}
+        <Panneau nu testID="panneau-qui">
+          <View>
+            <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
+            <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
+            <DateDonnee quoi="Publication Repère" date={datePublication(r.index)} testID="date-donnee" />
+          </View>
+          <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
+          <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
+            groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
+            photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
+              depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
+          <View style={{ gap: PAS * 2 }}>
+            {typeof d.fiche?.adjoints === "number" ? <Text style={TYPO.corps}>{d.fiche.adjoints} adjoints siègent avec le maire au conseil municipal.</Text> : null}
+            {agglo ? <Text style={TYPO.corps}>Intercommunalité : {agglo}.</Text> : null}
+            <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
+          </View>
+          <Lien texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
+        </Panneau>
+
+        {/* 2. L'ARGENT */}
+        <Panneau testID="panneau-budget">
+          <Titre texte={d.exercice ? `Le budget ${de(nom)}, ${d.exercice.an}` : `Le budget ${de(nom)}`} />
+          {d.exercice && hab && hab.depenses !== null ? (
+            <>
+              <View>
+                <Text testID="chiffre-heros" style={{ fontFamily: POLICE.donneeForte, fontSize: 56 /* hors échelle : chiffre héros du bureau, porteur 03/12/2026 */, lineHeight: 62, letterSpacing: -1.8, color: couleurs.encre, fontVariant: ["tabular-nums"] }}>
+                  {hab.depenses.toLocaleString("fr-FR")}{" "}€
+                </Text>
+                <Text style={[TYPO.corps, { color: couleurs.sourd }]}>dépensés par habitant en {d.exercice.an}</Text>
+              </View>
+              {parts ? <BarreBudget parts={parts} /> : null}
+              <Text style={TYPO.note}>Par habitant, en {d.exercice.an} :</Text>
+              <View style={{ marginTop: -PAS * 3 }}>
+                <Tuile testID="tuile-recettes" cle="Recettes" valeur={hab.recettes} />
+                <Tuile testID="tuile-dette" cle="Dette (encours)" valeur={hab.dette} />
+                <Tuile cle="Investissement" valeur={hab.investissement} />
+              </View>
+              <Evolution comptes={d.fiche?.comptes} />
+              <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+                <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
+                {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
+              </View>
+              <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" />
+            </>
+          ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
+          {projets.length ? (
+            <View style={{ gap: PAS * 2 }}>
+              <Titre texte="Projets aidés par l'État" />
+              {projets.map((x, i) => {
+                const f = financementProjet(x.p);
+                return <Text key={i} style={TYPO.corps} numberOfLines={2}>{String(x.p?.intitule || "")}{x.p?.annee ? ` (${x.p.annee})` : ""}{(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}</Text>;
+              })}
+            </View>
+          ) : null}
+          <Lien texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
+        </Panneau>
+
+        {/* 3. CE QUI SE PASSE */}
+        <Panneau nu testID="panneau-actus">
+          {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
+          <Titre texte="Au Parlement" />
+          {vote && d.nbCircos <= 1 ? (
+            <View style={{ gap: PAS * 2, padding: PAS * 5, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+              <Text style={TYPO.corps}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
+              <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>
+              <PastilleSource court source={srcVote(d, vote.sc)} />
+              <Lien texte="Comprendre ce vote" aller={() => router.push("/vote")} />
+            </View>
+          ) : <Text style={TYPO.corps}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Aucun vote publié pour le député de cette commune."}</Text>}
+          <Titre texte="Aller plus loin" />
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+            {([["Présidentielle 2027", "/presidentielle-2027", "flag-outline"], ["Le Parlement", "/scrutins", "business-outline"], ["Tous les élus", "/elus", "people-outline"],
+              ["Actualités", "/actus", "newspaper-outline"], ["Dictionnaire", "/dictionnaire", "book-outline"], ["Sources", "/sources", "link-outline"]] as [string, string, keyof typeof Ionicons.glyphMap][]).map(([t, c, i]) => (
+              <Pressable key={c} onPress={() => router.push(c as never)} accessibilityRole="link"
+                style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
+                <Ionicons name={i} size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>{t}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <SignalerErreur contexte={`la fiche ${de(nom)}`} donnee={`Fiche commune : ${nom}`} />
+        </Panneau>
+      </Colonnes>
+    </EcranBureau>
+  );
+}

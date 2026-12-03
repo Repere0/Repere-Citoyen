@@ -69,6 +69,8 @@ import { niveauTitre } from "../../ui/titre";
 import { BandeauAlertes } from "../../ui/alertes";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { de } from "@repere/core";
+import { useBureau } from "../../lib/bureau";
+import { CommuneBureau } from "../../ui/bureau/commune";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
 /* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
@@ -100,8 +102,11 @@ export default function ChezVous() {
   const { reessayer } = useCommuneChoisie();
   const COULEUR = useCouleurVote();
   const groupes = useGroupes();
+  const { bureau } = useBureau();
   return (
     <AvecDonnees rendu={r => {
+      /* Refonte desktop (porteur, 03/12/2026) : sur ordinateur, la page en trois colonnes (ui/bureau/commune.tsx). */
+      if (bureau) return <CommuneBureau r={r} choix={choix} />;
       const { d } = r;
       const nom = d.nomCommune;
       const publie = datePublication(r.index);
