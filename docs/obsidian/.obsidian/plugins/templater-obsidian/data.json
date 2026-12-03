@@ -3,13 +3,18 @@
   "command_timeout": 5,
   "templates_folder": "00-Meta/Templates",
   "templates_pairs": [],
-  "trigger_on_file_creation_mode": "none",
+  "trigger_on_file_creation_mode": "folder",
   "only_trigger_for_matching_files": false,
   "auto_jump_to_cursor": false,
   "jump_to_cursor_after_file_name": false,
   "user_scripts_folder": "",
   "shell_path": "",
-  "folder_templates": [],
+  "folder_templates": [
+    {
+      "folder": "04-Journal",
+      "template": "00-Meta/Templates/Template-Journal"
+    }
+  ],
   "file_templates": [],
   "syntax_highlighting": true,
   "syntax_highlighting_mobile": false,
