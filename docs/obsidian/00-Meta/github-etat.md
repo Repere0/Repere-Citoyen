@@ -17,6 +17,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`a493d87`](https://github.com/Repere0/Repere-Citoyen/commit/a493d871ac425999d6ff5a32186803cd6ca2adf4) 2026-12-03 — Coffre Obsidian : synchro du 03/12/2026
 - [`63b27a5`](https://github.com/Repere0/Repere-Citoyen/commit/63b27a595c144e2c4fe31cdba9d6b9509d44dcb3) 2026-12-03 — Fusion #78 : grande refonte desktop (cockpit, Ma commune 30/40/30, Parlement 60/40, Qui décide, quiz 2x2)
 - [`e074cd1`](https://github.com/Repere0/Repere-Citoyen/commit/e074cd1df68cbccd64fdee953d0a28a349aa8e1c) 2026-12-03 — Fusion #77 : iPhone, plus de bande blanche en bas (fond sur html et body)
 - [`e687ce4`](https://github.com/Repere0/Repere-Citoyen/commit/e687ce433dd3cffe0046782a0488d2c37f6e0e21) 2026-12-03 — refonte desktop : tests de la nouvelle architecture, partage du budget depuis Ma commune, design system
@@ -31,5 +32,4 @@ genere: true
 - [`7dc99af`](https://github.com/Repere0/Repere-Citoyen/commit/7dc99af066db11401855e73cdc954169b3a22bfe) 2026-12-03 — Coffre Obsidian : synchro du 03/12/2026
 - [`a753dad`](https://github.com/Repere0/Repere-Citoyen/commit/a753dad5ffa4002da4cbbf6eeeec2a1dcd6df6b0) 2026-12-03 — Fusion #75 : hotfix partage V1.2 (CartePartage, feuille vers les réseaux)
 - [`5b09a0d`](https://github.com/Repere0/Repere-Citoyen/commit/5b09a0dbab4af6f278031f7e1f33e9f3b1957eae) 2026-12-03 — fix(partage): carte budget par l'icône d'en-tête de Finances (règle des 2 écrans)
-- [`eb5ec8c`](https://github.com/Repere0/Repere-Citoyen/commit/eb5ec8c13d074c125739df3f258f4dcbc41a9ec1) 2026-12-03 — fix(partage): CartePartage unique, feuille de partage vers les réseaux, carte vote au format story
 
