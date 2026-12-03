@@ -141,3 +141,15 @@ test("sans JavaScript, le message est en français (audit V1, 27/11/2026)", asyn
   assert.doesNotMatch(sortie, /You need to enable/);
   assert.ok(manques(html, { display: "standalone", icons: [1] }).includes("message sans JavaScript en anglais"));
 });
+
+/* 03/12/2026 (porteur, iPhone, application installée) : une bande BLANCHE en bas de l'écran, en mode sombre. html et body
+   n'avaient aucun fond : sous l'application (zone de la barre d'accueil), le blanc par défaut du navigateur se voyait.
+   Le HTML pose le fond de l'application dès le premier affichage ; l'application le suit ensuite (thème clair ou sombre). */
+test("fond de la page : html et body prennent le fond de l'application, jamais le blanc par défaut", () => {
+  const h = injecterBalises(HTML, app);
+  const style = (h.match(/<style id="repere-ios">([^<]*)<\/style>/) || [])[1] || "";
+  assert.match(style, new RegExp(`html,body\\{[^}]*background-color:${app.expo.web.backgroundColor}`), "fond sombre posé dans le HTML");
+  const layout = readFileSync(new URL("../src/app/_layout.tsx", import.meta.url), "utf8");
+  assert.match(layout, /document\.documentElement\.style\.backgroundColor = couleurs\.sol/, "le fond suit le thème choisi");
+  assert.match(layout, /document\.body\.style\.backgroundColor = couleurs\.sol/, "body aussi");
+});

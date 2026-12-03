@@ -96,6 +96,13 @@ export default function Coquille() {
      guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
   const { bureau } = useBureau();
   useEffect(() => { poserStylesWeb(); }, []);
+  /* 03/12/2026 (porteur, iPhone installé) : html et body prennent le fond du thème choisi ; sinon la zone de la barre
+     d'accueil laissait voir du blanc sous l'application. Sans dépendance : couleurs change avec le thème, à chaque rendu. */
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    document.documentElement.style.backgroundColor = couleurs.sol;
+    document.body.style.backgroundColor = couleurs.sol;
+  });
   const cheminAvant = useRef<string | null>(null);
   const reduit = !!etatProfil.profil?.animationsReduites;
   useEffect(() => { fondreEcran(cheminAvant.current, chemin, reduit); cheminAvant.current = chemin; }, [chemin, reduit]);
