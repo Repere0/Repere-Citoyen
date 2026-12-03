@@ -20,7 +20,7 @@ Ne jamais déplacer une note d'un coffre à l'autre : la collecte lit `data/`, p
 |---|---|---|
 | `01-ADR` | `NNNN-titre-court.md` (numéro suivant de `docs/adr/`) | `0015-coffre-obsidian.md` |
 | `02-Specs` | `AAAA-MM-JJ-sujet.md` | `2026-12-02-calendrier-filtres.md` |
-| `03-Retours` | `AAAA-MM-JJ-Tnn-ecran.md` | `2026-12-02-T03-calendrier.md` |
+| `03-Retours-Testeurs` | `AAAA-MM-JJ-Tnn-ecran.md` | `2026-12-02-T03-calendrier.md` |
 | `04-Journal` | `AAAA-MM-JJ.md` (note du jour, Ctrl+P → « Note du jour ») | `2026-11-28.md` |
 
 ## La chaîne de traçabilité
@@ -34,7 +34,7 @@ commit, écrire « ADR 0014 » suffit : la synchro le transforme en lien vers la
 
 - `01-ADR/*` portant `genere: true` (copie de `docs/adr/`, qui reste la référence) ;
 - `00-Meta/github-etat.md` ;
-- `03-Retours/github/*` ;
+- `03-Retours-Testeurs/github/*` ;
 - dans `04-Journal/AAAA-MM-JJ.md`, le bloc entre `<!-- sync-github:debut -->` et `<!-- sync-github:fin -->`.
 
 ## Tags des retours
