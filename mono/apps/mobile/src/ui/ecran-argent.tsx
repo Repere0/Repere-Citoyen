@@ -251,7 +251,15 @@ export default function Argent() {
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} /></DroiteEnTete> }} />
+          {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
+              jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
+          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null ? (
+            <PartagerCarte enTete etiquette={`Partager : ${LIBELLES.argent} ${de(nom)}`}
+              repli={`${LIBELLES.argent} ${de(nom)} : ${Math.round(hab.depenses).toLocaleString("fr-FR")} € dépensés par habitant en ${ex.an}. ${ligneSource(d.srcComptes)}`}
+              rendu={ref => <CartePartage type="budget" refCarte={ref} commune={nom} an={ex.an} parHabitant={hab.depenses as number} parts={repartition}
+                /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes. */
+                source={`Source : ${(p => /\(([^)]+)\)/.exec(p)?.[1] || p)((r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur || "OFGL")}, comptes ${ex.an}. Parts sur 100 € : calcul Repère.`} />} />
+          ) : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           <Question question={`Où va l'argent ${de(nom)} ?`} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
@@ -285,15 +293,6 @@ export default function Argent() {
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}
                 {/* D23 (ADR 0002), A1 : la commune mediane de la region, un calcul annonce comme tel. */}
                 {vue === "cent" && hab && hab.depenses !== null ? <Comparaison nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} /> : null}
-                {/* Hotfix partage (porteur, 03/12/2026) : la carte budget, chiffre clé et répartition, à partager. */}
-                {vue === "cent" && hab && hab.depenses !== null ? (
-                  <PartagerCarte etiquette={`Partager le budget ${de(nom)}`}
-                    repli={`${nom} : ${Math.round(hab.depenses).toLocaleString("fr-FR")} € dépensés par habitant en ${ex.an}. ${ligneSource(d.srcComptes)}`}
-                    rendu={ref => <CartePartage type="budget" refCarte={ref} commune={nom} an={ex.an} parHabitant={hab.depenses as number}
-                      parts={repartition}
-                      /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes. */
-                      source={`Source : ${(p => /\(([^)]+)\)/.exec(p)?.[1] || p)((r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur || "OFGL")}, comptes ${ex.an}. Parts sur 100 € : calcul Repère.`} />} />
-                ) : null}
                 {/* 01/12/2026 (C11) : « Ce que finance cet argent » retiré ici : la répartition sur 100 €, juste dessous, le dit
                     avec les mêmes comptes. */}
                 {/* Deux chiffres PUBLIES, donc une source sans « calcul ». La moyenne

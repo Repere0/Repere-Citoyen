@@ -25,7 +25,7 @@ import { enfonce } from "../mouvement";
 
 type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
 
-export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enLigne = false }: {
+export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enLigne = false, enTete = false }: {
   etiquette: string; repli: string; rendu: Rendu;
   libelle?: string;
   icone?: keyof typeof Ionicons.glyphMap;
@@ -33,6 +33,8 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
   lien?: string;
   /* La feuille posée dans la page, sans bouton ni fenêtre. */
   enLigne?: boolean;
+  /* Une icône seule, dans l'en-tête de l'écran (Finances) : n'ajoute aucune hauteur à la page. */
+  enTete?: boolean;
 }) {
   const chemin = usePathname();
   const { choix } = useSelection();
@@ -47,6 +49,12 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
     <>
       {enLigne ? feuille : (
         <>
+          {enTete ? (
+            <Pressable onPress={() => setOuverte(true)} accessibilityRole="button" accessibilityLabel={etiquette}
+              style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", paddingHorizontal: 8, ...enfonce(pressed) })}>
+              <Ionicons name="share-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
+            </Pressable>
+          ) : (
           <Pressable onPress={() => setOuverte(true)} accessibilityRole="button" accessibilityLabel={etiquette}
             style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: 14, borderWidth: 1, borderColor: couleurs.trait,
               backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4, ...enfonce(pressed) })}>
@@ -55,6 +63,7 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
               <Text style={{ color: couleurs.encre, fontWeight: "500" }}>{libelle}</Text>
             </View>
           </Pressable>
+          )}
           <Modal visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
             <Pressable onPress={() => setOuverte(false)} accessibilityLabel="Fermer le partage" accessibilityRole="button"
               style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 })}>

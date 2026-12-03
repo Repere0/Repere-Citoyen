@@ -158,7 +158,7 @@ else console.log("note  repere-du-jour : aucun fait ce jour, pas de carte");
    « Partager ce vote » passe au format story (VoteStory). Elles suivent les mêmes règles que les autres. */
 await p.goto(BASE + "/finances#meaux", { waitUntil: "networkidle" });
 await p.waitForTimeout(1500);
-if (await p.getByRole("button", { name: /^Partager le budget/ }).count()) await controler("budget");
+if (await p.getByRole("button", { name: /^Partager : Où va l'argent/ }).count()) await controler("budget");
 else console.log("note  budget : pas de comptes publiés pour Meaux, pas de carte");
 await p.goto(BASE + "/partager#meaux", { waitUntil: "networkidle" });
 await p.waitForTimeout(1500);
