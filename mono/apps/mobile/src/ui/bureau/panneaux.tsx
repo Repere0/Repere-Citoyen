@@ -1,0 +1,42 @@
+/* LES ÉCRANS DU BUREAU EN PANNEAUX (Grande refonte desktop, porteur, 03/12/2026).
+ *
+ * Sur ordinateur (1 024 px et plus), un écran clé ne défile plus : il occupe la hauteur de la fenêtre, découpé en
+ * colonnes ; une colonne trop longue (liste de votes, d'actualités) défile DANS son panneau. Zone de contenu fluide,
+ * 1 600 px au plus (porteur). Sous 1 024 px, ces composants ne sont jamais rendus : l'écran mobile reste tel quel. */
+import type { ReactNode } from "react";
+import { ScrollView, View } from "react-native";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
+import { couleurs, PAS, RAYON } from "../../lib/theme";
+
+export const LARGEUR_MAX_BUREAU = 1600;
+
+export function EcranBureau({ children, testID = "page-bureau" }: { children: ReactNode; testID?: string }) {
+  return (
+    <View testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
+      <View style={{ flex: 1, minHeight: 0, width: "100%", maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center", paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 5 }}>
+        {children}
+      </View>
+    </View>
+  );
+}
+
+/* Des colonnes côte à côte, aux parts données (30/40/30 → [3, 4, 3]) ; elles prennent toute la hauteur restante. */
+export function Colonnes({ parts, children, testID }: { parts: number[]; children: ReactNode[]; testID?: string }) {
+  return (
+    <View testID={testID} style={{ flex: 1, minHeight: 0, flexDirection: "row", gap: PAS * 6 }}>
+      {children.map((c, i) => (
+        <View key={i} testID={`colonne-${i + 1}`} style={{ flex: parts[i] ?? 1, flexBasis: 0, minWidth: 0, minHeight: 0 }}>{c}</View>
+      ))}
+    </View>
+  );
+}
+
+/* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte. */
+export function Panneau({ children, testID, nu = false }: { children: ReactNode; testID?: string; nu?: boolean }) {
+  return (
+    <ScrollView {...MARQUE_DEFILEMENT} testID={testID} style={[{ flex: 1, minHeight: 0 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte }]}
+      contentContainerStyle={{ padding: nu ? 0 : PAS * 6, gap: PAS * 4 }}>
+      {children}
+    </ScrollView>
+  );
+}

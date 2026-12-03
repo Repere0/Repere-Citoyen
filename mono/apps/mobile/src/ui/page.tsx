@@ -46,7 +46,7 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
   useEffect(() => { if (bureau) poserStylesBureau(); }, [bureau]);
   return (
     /* 01/12/2026 (UX-21) : le contenu de l'écran est le repère `main` (web : role="main", atteint par « Aller au contenu »). */
-    <ScrollView {...MARQUE_DEFILEMENT} role="main" style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.page, bureau && { maxWidth: 1280, paddingHorizontal: PAS * 12 }, { paddingTop: sansDate ? PAS * 4 : PAS * 6, paddingBottom: marges.bottom + PAS * 10 + onglets }]}>
+    <ScrollView {...MARQUE_DEFILEMENT} role="main" style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 12 }, { paddingTop: sansDate ? PAS * 4 : PAS * 6, paddingBottom: marges.bottom + PAS * 10 + onglets }]}>
       {sansDate ? null : <DatePublication flottant />}
       <BandeauFraicheur />
       {/* 23/11/2026 (ADR 0012) : arrivé par un lien, sans prénom, le lecteur lit d'abord ; le bandeau propose la suite. */}

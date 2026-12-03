@@ -48,9 +48,11 @@ export function anneauSous(rayon: number): Echelon | null {
   return rang >= 0 && rang < ORDRE.length ? ORDRE[rang] : null;
 }
 
-export function CerclesPouvoirs({ niveaux, actif, choisir }: {
+export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false }: {
   niveaux: { echelon: Echelon; niveau: string; institution: string }[];
   actif: Echelon | null; choisir: (e: Echelon) => void;
+  /* Le dessin seul (miniature du cockpit, 03/12/2026) : la carte qui le porte a son propre lien, lisible au clavier. */
+  sansLegende?: boolean;
 }) {
   const exterieur = CENTRE + ORDRE.length * PAS_ANNEAU * 2;
   const presents = ORDRE.map(e => niveaux.find(n => n.echelon === e)).filter((n): n is NonNullable<typeof n> => !!n);
@@ -77,6 +79,7 @@ export function CerclesPouvoirs({ niveaux, actif, choisir }: {
           <Ionicons name="location" size={26} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
       </Pressable>
+      {sansLegende ? null : <>
       <Text style={[TYPO.note, { textAlign: "center" }]}>Aucun niveau ne commande aux autres. Touchez un cercle.</Text>
       {/* 02/12/2026 (porteur) : une rangée de puces au lieu d'une pile de cinq lignes (~260 px mesurés) ; l'institution
           reste dans le nom lu par le lecteur d'écran et sur la carte du niveau. */}
@@ -94,6 +97,7 @@ export function CerclesPouvoirs({ niveaux, actif, choisir }: {
           );
         })}
       </View>
+      </>}
     </View>
   );
 }

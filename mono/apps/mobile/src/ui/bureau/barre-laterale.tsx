@@ -12,13 +12,12 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { enfonce } from "../mouvement";
 
 type Icone = keyof typeof Ionicons.glyphMap;
-/* Porteur, 03/12/2026 (chantier Desktop Dashboard, décision 1) : huit entrées, dans cet ordre. Le dictionnaire n'a
-   plus d'entrée : il reste à un clic depuis les raccourcis du tableau de bord et depuis le quiz. */
+/* Porteur, 03/12/2026 (refonte desktop) : sept entrées. Finances n'en a plus : le budget est dans « Ma commune »
+   (page en trois colonnes) ; le dictionnaire reste à un clic depuis le quiz et le cockpit. */
 export const ENTREES: { chemin: string; texte: string; icone: Icone; actif?: (c: string) => boolean }[] = [
   { chemin: "/", texte: "Accueil", icone: "home-outline", actif: c => c === "/" },
   { chemin: "/chez-vous", texte: "Ma commune", icone: "location-outline" },
   { chemin: "/qui-decide", texte: "Qui décide", icone: "business-outline" },
-  { chemin: "/finances", texte: "Finances", icone: "wallet-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", icone: "megaphone-outline" },
   { chemin: "/a-venir", texte: "Le calendrier", icone: "calendar-outline" },
   { chemin: "/quiz", texte: "Quiz", icone: "school-outline" },
