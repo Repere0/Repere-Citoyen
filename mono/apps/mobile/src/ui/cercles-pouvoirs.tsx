@@ -23,9 +23,9 @@ const CENTRE = 56;
    le niveau sans aller chercher la légende. Les noms s'échelonnent du centre vers l'extérieur, comme les anneaux. */
 const NOMS: Record<Echelon, string> = { ville: "Commune", agglo: "Interco", dept: "Département", region: "Région", france: "Parlement" };
 
-function Anneau({ e, rang, exterieur }: { e: Echelon; rang: number; exterieur: number }) {
+function Anneau({ e, rang, exterieur, k = 1 }: { e: Echelon; rang: number; exterieur: number; k?: number }) {
   const apparition = useApparition(rang * 60);
-  const diametre = CENTRE + (rang + 1) * PAS_ANNEAU * 2;
+  const diametre = (CENTRE + (rang + 1) * PAS_ANNEAU * 2) * k;
   return (
     <>
       <Animated.View testID="anneau" style={{ position: "absolute", width: diametre, height: diametre, borderRadius: diametre / 2,
@@ -42,19 +42,21 @@ function Anneau({ e, rang, exterieur }: { e: Echelon; rang: number; exterieur: n
 /* L'anneau sous le doigt (02/12/2026, porteur : « quand je clique sur un cercle, rien ne se passe »). Le rayon du
    toucher, mesuré depuis le centre du dessin, désigne l'anneau dont la bande le contient ; au centre, la commune ;
    hors du dernier anneau, rien. Fonction pure : la géométrie est celle des anneaux dessinés ci-dessus. */
-export function anneauSous(rayon: number): Echelon | null {
-  if (rayon <= CENTRE / 2) return "ville";
-  const rang = Math.ceil((rayon - CENTRE / 2) / PAS_ANNEAU) - 1;
+export function anneauSous(rayon: number, k = 1): Echelon | null {
+  if (rayon <= (CENTRE * k) / 2) return "ville";
+  const rang = Math.ceil((rayon - (CENTRE * k) / 2) / (PAS_ANNEAU * k)) - 1;
   return rang >= 0 && rang < ORDRE.length ? ORDRE[rang] : null;
 }
 
-export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false }: {
+export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, echelle: k = 1 }: {
   niveaux: { echelon: Echelon; niveau: string; institution: string }[];
   actif: Echelon | null; choisir: (e: Echelon) => void;
   /* Le dessin seul (miniature du cockpit, 03/12/2026) : la carte qui le porte a son propre lien, lisible au clavier. */
   sansLegende?: boolean;
+  /* Refonte desktop (03/12/2026) : les cercles en grand sur ordinateur (1,6 fois). */
+  echelle?: number;
 }) {
-  const exterieur = CENTRE + ORDRE.length * PAS_ANNEAU * 2;
+  const exterieur = (CENTRE + ORDRE.length * PAS_ANNEAU * 2) * k;
   const presents = ORDRE.map(e => niveaux.find(n => n.echelon === e)).filter((n): n is NonNullable<typeof n> => !!n);
   const dessin = useRef<ComponentRef<typeof View>>(null);
   /* Le dessin se touche aussi, au doigt ou à la souris ; il reste caché au lecteur d'écran, qui a la légende (les
@@ -67,15 +69,15 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false }
       const r = n.getBoundingClientRect(); x = ne.clientX - r.left; y = ne.clientY - r.top;
     }
     const largeur = (n as unknown as { offsetWidth?: number } | null)?.offsetWidth ?? exterieur;
-    const e = anneauSous(Math.hypot(x - largeur / 2, y - exterieur / 2));
+    const e = anneauSous(Math.hypot(x - largeur / 2, y - exterieur / 2), k);
     if (e && presents.some(p => p.echelon === e)) choisir(e);
   };
   return (
     <View testID="cercles-pouvoirs" style={{ gap: PAS * 2 }}>
       <Pressable ref={dessin} testID="dessin-anneaux" onPress={toucher} accessible={false} focusable={false} importantForAccessibility="no-hide-descendants"
         style={({ pressed }) => ({ height: exterieur, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
-        {[...ORDRE].reverse().map(e => <Anneau key={e} e={e} rang={ORDRE.indexOf(e)} exterieur={exterieur} />)}
-        <View style={{ width: CENTRE, height: CENTRE, borderRadius: CENTRE / 2, backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center" }}>
+        {[...ORDRE].reverse().map(e => <Anneau key={e} e={e} rang={ORDRE.indexOf(e)} exterieur={exterieur} k={k} />)}
+        <View style={{ width: CENTRE * k, height: CENTRE * k, borderRadius: (CENTRE * k) / 2, backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center" }}>
           <Ionicons name="location" size={26} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
       </Pressable>
