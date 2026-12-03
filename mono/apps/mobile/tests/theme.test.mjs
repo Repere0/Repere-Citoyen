@@ -205,16 +205,16 @@ test("theme — chaque champ de saisie fixe sa couleur de texte (lisible dans le
 });
 
 test("theme — les cartes de partage ont une palette fixe, sombre (D5), indépendante du thème du téléphone", () => {
-  /* brut : les marqueurs « CARTE 1 » et « CARTE 2 » sont dans des commentaires JSX */
-  const s = lire(path.join(SRC, "app", "partager.tsx"));
-  const a = s.indexOf("CARTE 1");
-  const b = s.indexOf("CARTE 2");
-  assert.ok(a > 0 && b > a, "bornes des cartes introuvables");
-  const fin = s.indexOf("\n            </View>\n", b);
-  const cartes = s.slice(a, fin);
-  assert.equal((cartes.match(/couleurs\./g) || []).length, 0, "une carte lit encore le thème courant");
-  assert.match(cartes, /<Logo c=\{cl\} \/>/, "le logo des cartes doit prendre la palette de carte");
-  assert.match(s, /PALETTE_CARTE/, "les cartes doivent lire PALETTE_CARTE (palette.ts), pas le thème courant");
+  /* Hotfix partage (03/12/2026) : les cartes vivent dans ui/partage/variantes (CartePartage) ; la page « Partager ce
+     vote » n'en dessine plus elle-même. Chaque modèle lit NEUTRES_CARTE (palette.ts), jamais le thème courant. */
+  const dir = path.join(SRC, "ui", "partage", "variantes");
+  for (const f of fs.readdirSync(dir)) {
+    const s = lire(path.join(dir, f));
+    assert.equal((s.match(/couleurs\./g) || []).length, 0, `${f} lit encore le thème courant`);
+    assert.match(s, /NEUTRES_CARTE/, `${f} doit lire NEUTRES_CARTE (palette.ts)`);
+  }
+  assert.doesNotMatch(lire(path.join(SRC, "app", "partager.tsx")), /backgroundColor: cl\./, "partager.tsx ne dessine plus de carte");
+  assert.match(lire(path.join(SRC, "ui", "partage", "carte-story.tsx")), /<Logo size=\{34\} c=\{P\} \/>/, "le logo des cartes prend la palette de carte");
 });
 
 /* userInterfaceStyle « automatic » n'agit sur Android qu'avec expo-system-ui

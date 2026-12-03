@@ -9,21 +9,18 @@ import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { router, Stack } from "expo-router";
-import { dateFr, datePublication, liensDePartage, motDuJour, suiteDuFait } from "@repere/core";
+import { dateFr, datePublication, motDuJour, suiteDuFait } from "@repere/core";
 import { Bouton } from "../lib/composants";
 import { useSelection } from "../lib/selection";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { faitsAffichables, repereDuJourPour } from "../lib/repere-jour";
 import { ELECTIONS, joursAvant } from "../lib/elections";
-import { slugDe } from "../lib/adresse-web";
-import { lienPublic } from "../lib/adresse-publique";
 import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { RepereDuJourStory } from "../ui/partage-repere-du-jour";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
-import { ouvrirLien } from "../lib/ouvrir-lien";
 
 /* REFONTE DU 13/11/2026 (porteur : « le contenu ne sert à rien, le partage n'a aucun intérêt ») — « LA MINUTE CITOYENNE ».
  *
@@ -63,8 +60,6 @@ export default function RepereDuJourEcran() {
       const mot = motDuJour(maintenant) as { cle: string; titre: string; corps: string } | null;
       const prochaine = ELECTIONS.find(e => e.date && joursAvant(e.date) >= 0) || null;
       const jours = prochaine && prochaine.date ? joursAvant(prochaine.date) : null;
-      const textePartage = premier ? `${premier.f.texte} (${premier.src.producteur})` : "";
-      const lien = lienPublic("repere-du-jour", slugDe(choix ? choix.insee : null));
       return (
         <Page>
           <Stack.Screen options={{ title: "Repère du jour" }} />
@@ -116,18 +111,10 @@ export default function RepereDuJourEcran() {
 
           {premier ? (
             <Bloc etiquette="Partager le fait du jour">
-              <PartagerCarte etiquette="Partager en image, pour une story" libelle="En image, pour une story"
+              <PartagerCarte etiquette="Partager en image, pour une story" libelle="Partager"
                 repli={`Le Repère du jour à ${nom}, ${dateDuJour} :\n${affichables.map(({ f, src }) => `• ${f.texte} (${src.producteur})`).join("\n")}`}
                 rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={affichables.map(x => x.f)} sources={sources} />} />
-              <View style={{ flexDirection: "row", gap: PAS * 3 }}>
-                {(liensDePartage(textePartage, lien) as { reseau: string; url: string }[]).map(x => (
-                  <Pressable key={x.reseau} onPress={() => ouvrirLien(x.url)} accessibilityRole="link" accessibilityLabel={`Partager sur ${x.reseau}, ouvre ${x.reseau}`}
-                    style={({ pressed }) => ({ flex: 1, minHeight: CIBLE, borderRadius: 12, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
-                    <Text style={{ color: couleurs.encre, fontFamily: POLICE.section }}>{x.reseau}</Text>
-                  </Pressable>
-                ))}
-              </View>
-              <Text style={TYPO.note}>Instagram et Snapchat : choisissez « En image », puis l'application dans la feuille de partage de votre téléphone.</Text>
+              {/* Hotfix partage (03/12/2026) : X, WhatsApp, Instagram, TikTok, Snapchat sont dans la feuille du bouton. */}
             </Bloc>
           ) : null}
 

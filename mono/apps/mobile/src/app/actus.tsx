@@ -14,7 +14,7 @@ import { DateDonnee } from "../ui/fraicheur";
 import { Page, Question } from "../ui/page";
 import { SquelettesListe } from "../ui/squelette";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
-import { ActuStory } from "../ui/partage/variantes/actu.story";
+import { CartePartage } from "../ui/partage/carte-partage";
 import { messageActu } from "../ui/partage/messages";
 import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
 import { niveauTitre } from "../ui/titre";
@@ -96,7 +96,7 @@ function ActuCarte({ x }: { x: Evt }) {
         {x.src ? (
           <PartagerCarte etiquette={`Partager : ${x.t}`}
             repli={messageActu({ titre: x.t, source: x.srcn || "", lien: x.src })}
-            rendu={ref => <ActuStory refCarte={ref} titre={x.t} corps={texte} source={source} />} />
+            rendu={ref => <CartePartage type="actu" refCarte={ref} titre={x.t} corps={texte} source={source} />} />
         ) : null}
       </View>
     </Carte>

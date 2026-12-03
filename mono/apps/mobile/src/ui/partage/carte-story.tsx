@@ -40,7 +40,7 @@ export function CarteStory({ refCarte, fond = "nuit", corps, source, invitation,
         <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 24 }}>Repère</Text>
       </View>
       {etiquette ? (
-        <View style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 2 : 0, borderBottomColor: P.encre }}>{etiquette}</View>
+        <View testID="carte-etiquette" style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 2 : 0, borderBottomColor: P.encre }}>{etiquette}</View>
       ) : null}
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>{corps}</View>
       <Text testID="carte-source" numberOfLines={2} style={{ color: P.sourd, fontSize: 12, lineHeight: 16, marginBottom: 12 }}>{source}</Text>

@@ -1,46 +1,122 @@
-/* Le bouton « Partager » d'un ecran de contexte : il capture la carte correspondante
-   (hors ecran) puis la partage (partager.ts). Le texte de repli est fourni ; le lien est celui de la page
-   ouverte, la commune apres le « # » (23/11/2026). Le resultat est dit a l'ecran : jamais un clic muet. */
+/* LE PARTAGE D'UNE CARTE (hotfix partage V1.2, porteur, 03/12/2026).
+ *
+ * Un bouton « Partager » par écran ; il ouvre une feuille : l'aperçu de la carte, puis une rangée d'icônes
+ * (Instagram, TikTok, Snapchat, X, WhatsApp, Autres, ui/partage/reseaux.ts). « en ligne » : la même feuille posée
+ * dans la page, sans bouton (page « Partager ce vote »).
+ * La carte capturée reste hors écran, à sa taille réelle (360 x 640) : l'aperçu en est une copie réduite, qui ne
+ * se capture jamais. Le lien est celui de la page ouverte, la commune après le « # » (23/11/2026). Le résultat est
+ * dit à l'écran : jamais un clic muet. */
 import Ionicons from "@expo/vector-icons/Ionicons";
-import type { ComponentRef, ReactNode, RefObject } from "react";
-import { Pressable, Text, View } from "react-native";
+import { liensDePartage } from "@repere/core";
+import { useRef, useState, type ComponentRef, type ReactNode, type RefObject } from "react";
+import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { usePathname } from "expo-router";
-import { couleurs, CIBLE, PAS, TYPO } from "../../lib/theme";
+import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
+import { VOILE_MODAL } from "../../lib/palette";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { useSelection } from "../../lib/selection";
 import { slugDe } from "../../lib/adresse-web";
 import { lienPublic } from "../../lib/adresse-publique";
-import { MESSAGE_RESULTAT } from "./partager";
+import { ouvrirLien } from "../../lib/ouvrir-lien";
+import { HAUTEUR_CARTE, LARGEUR_CARTE } from "./carte-story";
+import { RESEAUX } from "./reseaux";
 import { usePartageStory } from "./use-partage-story";
 import { enfonce } from "../mouvement";
 
-export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone, lien }: {
-  etiquette: string; repli: string; rendu: (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
-  /* V55 : libellé du bouton (« Partager ma story » sur la page du Repère du jour) */
+type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
+
+export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enLigne = false }: {
+  etiquette: string; repli: string; rendu: Rendu;
   libelle?: string;
-  /* 13/11/2026 : une icône à côté du libellé, là où le bouton doit attirer l'œil (fin de manche du quiz). */
   icone?: keyof typeof Ionicons.glyphMap;
   /* Le lien qui accompagne l'image ; par défaut, la page ouverte. */
   lien?: string;
+  /* La feuille posée dans la page, sans bouton ni fenêtre. */
+  enLigne?: boolean;
 }) {
   const chemin = usePathname();
   const { choix } = useSelection();
-  const { carte, partager, resultat } = usePartageStory(repli, lien ?? lienPublic(chemin, slugDe(choix ? choix.insee : null)));
-  const message = resultat ? MESSAGE_RESULTAT[resultat] : "";
+  const adresse = lien ?? lienPublic(chemin, slugDe(choix ? choix.insee : null));
+  const { carte, partager, message } = usePartageStory(repli, adresse);
+  const [ouverte, setOuverte] = useState(false);
+  /* Sur ordinateur (barre latérale, 1024 px et plus), la feuille est une fenêtre centrée ; sur téléphone, elle monte du bas. */
+  const { width } = useWindowDimensions();
+  const centree = width >= 1024;
+  const feuille = <Feuille rendu={rendu} repli={repli} lien={adresse} partager={partager} message={message} />;
   return (
     <>
-      <Pressable onPress={partager} accessibilityRole="button" accessibilityLabel={etiquette}
-        style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: 14, borderWidth: 1, borderColor: couleurs.trait,
-          backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4, ...enfonce(pressed) })}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-          {icone ? <Ionicons name={icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" /> : null}
-          <Text style={{ color: couleurs.encre, fontWeight: "500" }}>{libelle}</Text>
-        </View>
-      </Pressable>
-      {message ? <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
+      {enLigne ? feuille : (
+        <>
+          <Pressable onPress={() => setOuverte(true)} accessibilityRole="button" accessibilityLabel={etiquette}
+            style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: 14, borderWidth: 1, borderColor: couleurs.trait,
+              backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4, ...enfonce(pressed) })}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
+              <Ionicons name={icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+              <Text style={{ color: couleurs.encre, fontWeight: "500" }}>{libelle}</Text>
+            </View>
+          </Pressable>
+          <Modal visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
+            <Pressable onPress={() => setOuverte(false)} accessibilityLabel="Fermer le partage" accessibilityRole="button"
+              style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 })}>
+              {/* Le panneau garde le toucher (répondeur) : seul le fond ferme. */}
+              <View onStartShouldSetResponder={() => true} style={{ width: "100%", maxWidth: 460, maxHeight: "94%", backgroundColor: couleurs.sol,
+                borderTopLeftRadius: RAYON.bloc, borderTopRightRadius: RAYON.bloc, ...(centree ? { borderRadius: RAYON.bloc } : null), overflow: "hidden" }}>
+                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: PAS * 4, paddingTop: PAS * 3 }}>
+                  <Text style={TYPO.reponse}>Partager</Text>
+                  <Pressable onPress={() => setOuverte(false)} accessibilityRole="button" accessibilityLabel="Fermer"
+                    style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
+                    <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                  </Pressable>
+                </View>
+                <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ padding: PAS * 4, paddingTop: 0 }}>{feuille}</ScrollView>
+              </View>
+            </Pressable>
+          </Modal>
+        </>
+      )}
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
         style={{ position: "absolute", left: -10000, top: 0 }}>
         {rendu(carte)}
       </View>
     </>
+  );
+}
+
+/* L'aperçu réduit de la carte, puis la rangée d'icônes et la phrase de résultat. */
+function Feuille({ rendu, repli, lien, partager, message }: {
+  rendu: Rendu; repli: string; lien: string; partager: (pour?: string) => Promise<void>; message: string;
+}) {
+  const { width, height } = useWindowDimensions();
+  const apercu = useRef<ComponentRef<typeof View>>(null);
+  /* L'aperçu tient dans l'écran : la moitié de la hauteur au plus, 280 px de large au plus. */
+  const largeur = Math.min(280, width - PAS * 16, (height * 0.5) * LARGEUR_CARTE / HAUTEUR_CARTE);
+  const echelle = largeur / LARGEUR_CARTE;
+  /* X et WhatsApp : la première ligne du texte (le titre), puis l'adresse. */
+  const liens = Object.fromEntries((liensDePartage(repli.split("\n")[0], lien) as { reseau: string; url: string }[]).map(x => [x.reseau, x.url]));
+  return (
+    <View testID="feuille-partage" style={{ gap: PAS * 5, alignItems: "center" }}>
+      <View accessible accessibilityLabel="Aperçu de la carte" style={{ width: largeur, height: largeur * HAUTEUR_CARTE / LARGEUR_CARTE, borderRadius: 16, overflow: "hidden" }}>
+        <View style={{ position: "absolute", width: LARGEUR_CARTE, height: HAUTEUR_CARTE,
+          left: (largeur - LARGEUR_CARTE) / 2, top: (largeur * HAUTEUR_CARTE / LARGEUR_CARTE - HAUTEUR_CARTE) / 2, transform: [{ scale: echelle }] }}>
+          {rendu(apercu)}
+        </View>
+      </View>
+      {/* Trois par rangée sur un téléphone (deux rangées égales), six d'une traite au-delà de 480 px. */}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", columnGap: PAS * 2, rowGap: PAS * 3, maxWidth: width >= 480 ? 6 * 64 + 5 * PAS * 2 : 3 * 64 + 2 * PAS * 2 }}>
+        {RESEAUX.map(r => (
+          <Pressable key={r.cle} testID={`reseau-${r.cle}`}
+            onPress={() => (r.mode === "lien" ? ouvrirLien(liens[r.nom]) : partager(r.mode === "story" ? r.nom : undefined))}
+            accessibilityRole={r.mode === "lien" ? "link" : "button"}
+            accessibilityLabel={r.mode === "natif" ? "Partager avec une autre application" : `Partager sur ${r.nom}`}
+            style={({ pressed }) => ({ width: 64, alignItems: "center", gap: PAS * 1, borderRadius: RAYON.bloc - 4, paddingVertical: PAS, ...enfonce(pressed) })}>
+            <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
+              <Ionicons name={r.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            </View>
+            <Text numberOfLines={1} style={[TYPO.micro, { color: couleurs.encre, fontFamily: POLICE.texteMoyen, fontSize: 12, lineHeight: 16 }]}>{r.nom}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {message ? <Text style={[TYPO.note, { textAlign: "center" }]} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
+    </View>
   );
 }
