@@ -10,7 +10,8 @@
  * Elles ne codent jamais Pour / Contre / Abstention.
  */
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useBureau } from "../lib/bureau";
 import { Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SquelettesListe } from "../ui/squelette";
@@ -371,10 +372,13 @@ export default function Scrutins() {
   }, [qagIndex, qagRecherche]);
 
   const choisir = (n: string) => { setSelection(n); setDetail(null); setOuvert(null); };
+  /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
+     gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
+  const { large: panneaux } = useBureau();
   const choisirQag = (uid: string) => { setQagSelection(uid); setQagDetail(null); };
 
   return (
-    <Page>
+    <Page colonnes={!panneaux}>
       <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonPartageTexte titre="Le Parlement : les derniers votes" chemin="scrutins" source="Source : Assemblée nationale et Sénat, données ouvertes." /> }} />
 
       {/* 13/11/2026 (porteur) : une chambre à la fois. Les deux assemblées votent la loi ; l'écran les met
@@ -485,7 +489,8 @@ export default function Scrutins() {
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )
         ) : (
-          <>
+          <View style={panneaux ? { flexDirection: "row", gap: PAS * 8, alignItems: "flex-start" } : { gap: PAS * 4 }}>
+            <View testID="liste-scrutins" style={panneaux ? [{ width: 400, gap: PAS * 4 }, PANNEAU_COLLANT] : { gap: PAS * 4 }}>
             <View style={s.resumeEntete}>
               <Text style={TYPO.etiquette}>Dernier scrutin</Text>
               <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
@@ -519,21 +524,23 @@ export default function Scrutins() {
             {visibles.length === 0 ? (
               <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
             ) : null}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
+            <ScrollView horizontal={!panneaux} showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
               {visibles.map(x => (
                 <Pressable
                   key={x.n}
                   onPress={() => choisir(x.n)}
                   accessibilityRole="button"
                   accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
-                  style={({ pressed }) => [s.selectionCard, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
+                  style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
                   <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}</Text>
                   <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
                 </Pressable>
               ))}
             </ScrollView>
+            </View>
 
+            <View testID="fiche-scrutin" style={panneaux ? { flex: 1, minWidth: 0 } : undefined}>
             {chargementDetail ? (
               <SquelettesListe n={2} hauteur={88} />
             ) : detail ? (
@@ -579,7 +586,8 @@ export default function Scrutins() {
                 }} />
               </View>
             ) : null}
-          </>
+            </View>
+          </View>
         )
       )}
       </>
@@ -587,6 +595,9 @@ export default function Scrutins() {
     </Page>
   );
 }
+
+/* La liste reste en vue quand on lit un long détail : elle colle en haut et défile seule (web seulement). */
+const PANNEAU_COLLANT = Platform.OS === "web" ? ({ position: "sticky", top: PAS * 4, maxHeight: "calc(100vh - 64px)", overflowY: "auto" } as object) : {};
 
 const s = feuille(() => StyleSheet.create({
   intro: { gap: PAS, paddingTop: PAS * 2 },

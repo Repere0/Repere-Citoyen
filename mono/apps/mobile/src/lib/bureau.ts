@@ -3,18 +3,11 @@
  * l'application mobile est inchangée. Les deux seuils reprennent ceux de Tailwind (lg 1024, xl 1280) ; le porteur a
  * choisi de garder theme.ts plutôt que Tailwind (25/11/2026). */
 import { Platform, useWindowDimensions } from "react-native";
+import { VOILE_SURVOL } from "./palette";
 
 export const LG = 1024, XL = 1280;
 export const LARGEUR_BARRE = 240; /* porteur, 26/11/2026 (264 le 25/11) */
-/* LA GRILLE DU TABLEAU DE BORD (porteur, 26/11/2026) : 12 colonnes. Chaque rangée donne le nombre de colonnes de
-   chaque carte. En xl (1280 px et plus) : 8 + 4, 6 + 6, 8 + 4. En lg (1024 à 1279 px, barre latérale comprise, il
-   reste environ 720 px) : les cartes de 8 et de 4 colonnes prennent toute la largeur, l'une sous l'autre ; 6 + 6
-   reste côte à côte. Sous 1024 px, pas de tableau de bord : l'application mobile. */
-export const COLONNES = 12;
-export function etendues(rangee: number[], large: boolean): number[][] {
-  if (large || rangee.every(n => n === COLONNES / 2)) return [rangee];
-  return rangee.map(n => [n]);
-}
+/* La grille du tableau de bord (12 colonnes, 8 + 4) : ui/bureau/tableau-de-bord.tsx. */
 
 export const estBureau = (largeur: number, os: string = Platform.OS) => os === "web" && largeur >= LG;
 
@@ -23,9 +16,9 @@ export function useBureau(): { bureau: boolean; large: boolean } {
   return { bureau: estBureau(width), large: estBureau(width) && width >= XL };
 }
 
-/* Transitions douces au survol (200 ms), sur le web seulement ; ailleurs, rien. */
+/* Transitions douces au survol (150 ms, porteur 03/12/2026 ; 200 ms avant), sur le web seulement ; ailleurs, rien. */
 export const TRANSITION: object = Platform.OS === "web"
-  ? { transitionProperty: "background-color, border-color, color, opacity, transform", transitionDuration: "200ms", transitionTimingFunction: "ease-out" }
+  ? { transitionProperty: "background-color, border-color, color, opacity, transform, box-shadow", transitionDuration: "150ms", transitionTimingFunction: "ease-out" }
   : {};
 
 /* LES PAGES DE DÉTAIL SUR ORDINATEUR (porteur, 25/11/2026) : deux colonnes de lecture, comme une page de magazine.
@@ -53,7 +46,17 @@ export function poserStylesWeb() {
   if (Platform.OS !== "web" || typeof document === "undefined" || document.getElementById("repere-transitions")) return;
   const el = document.createElement("style");
   el.id = "repere-transitions";
-  el.textContent = '@media (prefers-reduced-motion: no-preference){[role="button"],[role="link"],[role="tab"],[role="switch"],[role="radio"],[role="checkbox"]{transition:background-color 200ms ease-out,border-color 200ms ease-out,opacity 200ms ease-out,transform 200ms ease-out,box-shadow 200ms ease-out}}';
+  const R = ['[role="button"]', '[role="link"]', '[role="tab"]', '[role="switch"]', '[role="radio"]', '[role="checkbox"]'];
+  const actifs = R.map(r => r + ':not([aria-disabled="true"])');
+  el.textContent = [
+    `@media (prefers-reduced-motion: no-preference){${R.join(",")}{transition:background-color 200ms ease-out,border-color 200ms ease-out,opacity 200ms ease-out,transform 200ms ease-out,box-shadow 200ms ease-out}}`,
+    /* SURVOL À LA SOURIS (porteur, 03/12/2026, décision 4) : main et fond un ton plus marqué, en 150 ms. Le voile est
+       une ombre intérieure grise translucide : elle s'ajoute à la couleur de chaque élément, dans les deux thèmes, sans
+       l'écraser, et elle s'anime (un dégradé ne s'anime pas). Limite : au survol, elle remplace l'ombre portée des
+       rares éléments qui en ont une. Couleur : palette.ts. Seulement avec une souris (hover + pointer fine) : jamais sur un téléphone. */
+    `@media (hover:hover) and (pointer:fine){${actifs.join(",")}{cursor:pointer}${actifs.map(a => a + ":hover").join(",")}{box-shadow:inset 0 0 0 100vmax ${VOILE_SURVOL}}}`,
+    `@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){${actifs.join(",")}{transition-property:background-color,border-color,color,opacity,transform,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}}`,
+  ].join("\n");
   document.head.appendChild(el);
 }
 

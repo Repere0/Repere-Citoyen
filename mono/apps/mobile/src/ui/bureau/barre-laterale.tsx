@@ -12,17 +12,16 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { enfonce } from "../mouvement";
 
 type Icone = keyof typeof Ionicons.glyphMap;
-/* Porteur, 26/11/2026 : dix entrées, dans cet ordre. La présidentielle n'a plus d'entrée : elle a sa carte sur le
-   tableau de bord (le compte des jours), qui mène à sa page. */
+/* Porteur, 03/12/2026 (chantier Desktop Dashboard, décision 1) : huit entrées, dans cet ordre. Le dictionnaire n'a
+   plus d'entrée : il reste à un clic depuis les raccourcis du tableau de bord et depuis le quiz. */
 export const ENTREES: { chemin: string; texte: string; icone: Icone; actif?: (c: string) => boolean }[] = [
   { chemin: "/", texte: "Accueil", icone: "home-outline", actif: c => c === "/" },
-  { chemin: "/chez-vous", texte: "Commune", icone: "location-outline" },
+  { chemin: "/chez-vous", texte: "Ma commune", icone: "location-outline" },
   { chemin: "/qui-decide", texte: "Qui décide", icone: "business-outline" },
   { chemin: "/finances", texte: "Finances", icone: "wallet-outline" },
-  { chemin: "/scrutins", texte: "Parlement", icone: "megaphone-outline" },
-  { chemin: "/a-venir", texte: "Calendrier", icone: "calendar-outline" },
+  { chemin: "/scrutins", texte: "Le Parlement", icone: "megaphone-outline" },
+  { chemin: "/a-venir", texte: "Le calendrier", icone: "calendar-outline" },
   { chemin: "/quiz", texte: "Quiz", icone: "school-outline" },
-  { chemin: "/dictionnaire", texte: "Dictionnaire", icone: "book-outline" },
   { chemin: "/outils", texte: "Outils", icone: "apps-outline" },
 ];
 const BAS: typeof ENTREES = [
