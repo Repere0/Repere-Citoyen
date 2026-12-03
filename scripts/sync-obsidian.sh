@@ -99,7 +99,7 @@ section() { # $1 titre, $2 fichier (### pour le journal, ## ailleurs : sans impo
 
 NOTE="$COFFRE/04-Journal/$JOUR.md"
 if [ ! -e "$NOTE" ]; then
-  sed "s/{{date}}/$JOUR/g; s/{{title}}/$JOUR/g" "$COFFRE/00-Meta/Templates/Template-Journal.md" > "$NOTE"
+  sed "s/{{date}}/$JOUR/g; s/{{title}}/$JOUR/g; s/<% tp.date.now(\\\"YYYY-MM-DD\\\") %>/$JOUR/g" "$COFFRE/00-Meta/Templates/Template-Journal.md" > "$NOTE"
 fi
 if grep -qF "$DEBUT" "$NOTE" && grep -qF "$FIN" "$NOTE"; then
   awk -v bloc="$TMP/bloc" -v d="$DEBUT" -v f="$FIN" '
