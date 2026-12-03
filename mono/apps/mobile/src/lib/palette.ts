@@ -156,6 +156,8 @@ export const SEUIL_POINT = 3;
 
 /* Voile derriere la fenetre de reglage d'affichage (assombrit l'ecran dessous). */
 export const VOILE_MODAL = "rgba(0,0,0,0.4)";
+/* Survol à la souris sur ordinateur (porteur, 03/12/2026) : un gris translucide, neutre dans les deux thèmes. */
+export const VOILE_SURVOL = "rgba(128,128,128,0.1)";
 
 /* Couleurs de groupes politiques (invariant 7, amendé le 30/10/2026) : identification
    des élus seulement (badges, cartes de partage). Jamais un vote ni un score. « Inconnu » sert de repli : aucun groupe n'est déduit ni estimé. */

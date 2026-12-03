@@ -39,7 +39,8 @@ export function HeroBureau({ actif, logo = false, children }: { actif: boolean; 
         {/* hors échelle : titre du bureau, 56 px (porteur : des titres plus grands sur ordinateur). */}
         {/* Refonte premium : grand mais fin (demi-gras), interlettrage serré. */}
         <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : titre du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.4, color: couleurs.encre }} {...niveauTitre(1)}>
-          Comprenez qui décide chez vous, et où va votre argent.
+          {/* La promesse validée par le porteur (02/12/2026), la même que l'étape 1 de la bienvenue (ui/bienvenue.tsx). */}
+          La vie publique, près de chez vous.
         </Text>
         <Text style={[TYPO.section, { fontFamily: POLICE.texte, color: couleurs.sourd, maxWidth: 640 }]}>
           Les données publiques de votre commune, de l'Assemblée et du Sénat. Chaque chiffre est daté et sourcé.

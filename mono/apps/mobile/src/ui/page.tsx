@@ -34,7 +34,8 @@ export function useBasSur(base: number = PAS * 4): number {
 
 /* « sansDate » : l'écran affiche déjà la date de publication dans son propre contenu
    (Aujourd'hui : « Publication Repère du … »). Sans ce drapeau, deux dates se suivraient. */
-export function Page({ children, sansDate = false }: { children: ReactNode; sansDate?: boolean }) {
+/* « colonnes » (03/12/2026) : faux pour un écran qui fait sa propre mise en page sur ordinateur (Parlement en deux panneaux). */
+export function Page({ children, sansDate = false, colonnes = true }: { children: ReactNode; sansDate?: boolean; colonnes?: boolean }) {
   const marges = useSafeAreaInsets();
   const onglets = useHauteurOnglets();
   /* S'abonne au choix d'affichage : quand il change, cet ecran se redessine et
@@ -52,7 +53,7 @@ export function Page({ children, sansDate = false }: { children: ReactNode; sans
       <BandeauDecouverte />
       <Entree style={{ gap: PAS * 4, width: "100%" }}>
         {/* Bureau : deux colonnes de lecture (lib/bureau.ts, poserStylesBureau). */}
-        {bureau ? <View style={{ gap: PAS * 4 }} {...({ dataSet: { bureauColonnes: "1" } } as object)}>{children}</View> : children}
+        {bureau && colonnes ? <View style={{ gap: PAS * 4 }} {...({ dataSet: { bureauColonnes: "1" } } as object)}>{children}</View> : children}
       </Entree>
       {/* « Copier le lien » (web, 12/11/2026) : sur TOUS les écrans, en bas de page, bien visible. */}
       <View style={{ alignSelf: "flex-start", marginTop: PAS * 4 }}><BoutonCopierLien /></View>

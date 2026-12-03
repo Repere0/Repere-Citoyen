@@ -11,15 +11,14 @@ import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, dateFr, definition, departementDe, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
+import { dateFr, definition, departementDe, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
 import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
-import { TRANSITION, etendues, useBureau } from "../../lib/bureau";
-import { ELECTIONS, ELECTIONS_SOURCE, ELECTIONS_VERIFIEES_LE, joursAvant } from "../../lib/elections";
-import { useFichierGroupes } from "../../lib/groupes";
-import { Hemicycle } from "../hemicycle";
+import { TRANSITION, useBureau } from "../../lib/bureau";
+import { useSelection } from "../../lib/selection";
+import { faitsAffichables, repereDuJourPour } from "../../lib/repere-jour";
 import { SemaineParlement } from "../semaine";
 import { enfonce } from "../mouvement";
 import { niveauTitre } from "../titre";
@@ -107,8 +106,9 @@ function Anneau({ parts, taille = 180 }: { parts: { valeur: number; couleur: str
 
 type Scrutin = { n: string; d: string; t: string; dl?: string; sl?: string; dec?: { pour?: string; contre?: string; abstentions?: string } };
 
-function DernierScrutin() {
+function DerniersScrutins() {
   const [s, setS] = useState<Scrutin | null | undefined>(undefined);
+  const [suivants, setSuivants] = useState<Scrutin[]>([]);
   const [src, setSrc] = useState<{ producteur?: string; maj?: string } | null>(null);
   const COULEUR = useCouleurVote();
   useEffect(() => {
@@ -118,7 +118,10 @@ function DernierScrutin() {
       const d = r.donnees as { scrutins?: Scrutin[]; source?: { producteur?: string; maj?: string } } | null;
       const liste = (d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec);
       setSrc(d?.source || null);
-      setS(liste.length ? liste.reduce((a, b) => (b.d > a.d ? b : a)) : null);
+      /* Du plus récent au plus ancien : un ordre de date, jamais d'importance (invariant 3). */
+      const parDate = liste.slice().sort((a, b) => b.d.localeCompare(a.d));
+      setS(parDate[0] || null);
+      setSuivants(parDate.slice(1, 4));
     }).catch(() => { if (vivant) setS(null); });
     return () => { vivant = false; };
   }, []);
@@ -130,8 +133,8 @@ function DernierScrutin() {
   ] : [];
   const total = parts.reduce((a, p) => a + p.v, 0);
   return (
-    <Widget testID="widget-scrutin" titre="Le dernier scrutin solennel" interactif
-      source={src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, relevé le ${dateFr(src.maj)}` : ""}. Le plus récent du catalogue, pas « le plus important ».` : null}
+    <Widget testID="widget-scrutin" titre="Les derniers scrutins solennels" interactif
+      source={src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, relevé le ${dateFr(src.maj)}` : ""}. Du plus récent au plus ancien, pas du « plus important ».` : null}
       lien={{ texte: "Tous les votes au Parlement", aller: () => router.push("/scrutins") }}>
       {s === undefined ? <Text style={TYPO.note}>Chargement…</Text> : s === null || !total ? (
         <Text style={TYPO.corps}>Le catalogue des scrutins n'a pas pu être lu sur cet appareil. La page du Parlement dit pourquoi.</Text>
@@ -152,13 +155,28 @@ function DernierScrutin() {
             ))}
           </View>
           <EnClair mot="scrutin solennel" texte="Qu'est-ce qu'un scrutin solennel ?" />
+          {suivants.length ? (
+            <View style={{ borderTopWidth: 1, borderTopColor: couleurs.trait }}>
+              {suivants.map(x => (
+                <Pressable key={x.n} onPress={() => router.push({ pathname: "/scrutins", params: { n: x.n } })} accessibilityRole="link"
+                  accessibilityLabel={`${x.dl || titreLisible(x.t)}, ${dateFr(x.d)}`}
+                  style={({ pressed }) => [{ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 4, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4, borderBottomWidth: 1, borderBottomColor: couleurs.trait }, TRANSITION, pressed && enfonce(true)]}>
+                  <Text style={[TYPO.note, { width: 132, fontVariant: ["tabular-nums"] }]}>{dateFr(x.d)}</Text>
+                  <Text numberOfLines={1} style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
+                  <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </>
       )}
     </Widget>
   );
 }
 
-function Budget() {
+/* MA COMMUNE (porteur, 03/12/2026) : le chiffre clé de la commune retenue, ses dépenses par habitant ; la recherche
+   reste au-dessus, dans le bloc d'accueil (une seule logique de recherche). */
+function MaCommune() {
   const { r } = useCommuneChoisie();
   const pret = r.pret ? r : null;
   const hab = pret && pret.d.exercice ? parHabitant(pret.d.exercice.ex) : null;
@@ -166,7 +184,8 @@ function Budget() {
   const source = src && src.producteur ? `Source : ${src.producteur}${src.maj ? `, mis à jour le ${dateFr(src.maj)}` : ""}. Parts : calcul Repère.` : null;
   if (!pret || !hab || hab.depenses === null) {
     return (
-      <Widget testID="widget-budget" titre="Le budget de votre commune">
+      <Widget testID="widget-commune" titre={pret ? `Ma commune · ${pret.d.nomCommune}` : "Ma commune"}
+        lien={pret ? { texte: "Tout sur ma commune", aller: () => router.navigate("/chez-vous") } : undefined}>
         <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>{pret ? `Les comptes ${de(pret.d.nomCommune)} ne sont pas publiés dans les données de Repère.` : "Tapez votre commune dans la recherche : ses dépenses par habitant s'afficheront ici, avec leur source."}</Text>
       </Widget>
     );
@@ -180,14 +199,14 @@ function Budget() {
     { cle: "Autres dépenses", valeur: rep.aut, couleur: JAUGE.autres },
   ] : null;
   return (
-    <Widget testID="widget-budget" interactif titre={`Budget ${de(pret.d.nomCommune)}, ${pret.d.exercice.an}`} source={source}
-      lien={{ texte: "Le budget en détail", aller: () => router.push("/finances") }}>
+    <Widget testID="widget-commune" interactif titre={`Ma commune · ${pret.d.nomCommune}`} source={source}
+      lien={{ texte: "Tout sur ma commune", aller: () => router.navigate("/chez-vous") }}>
       <View style={{ gap: PAS }}>
         {/* hors échelle : chiffre clé du bureau, 48 px en demi-gras (porteur : impactant mais fin). */}
         <Text testID="chiffre-cle" style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : chiffre clé du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.5, color: couleurs.encre, fontVariant: ["tabular-nums"] }}>
           {dep.toLocaleString("fr-FR")}{" "}€
         </Text>
-        <Text style={[TYPO.corps, { color: couleurs.sourd }]}>dépensés par habitant</Text>
+        <Text style={[TYPO.corps, { color: couleurs.sourd }]}>dépensés par habitant en {pret.d.exercice!.an}</Text>
       </View>
       {parts ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
@@ -224,60 +243,46 @@ function Agenda() {
   );
 }
 
-/* Les sigles de partis ne sont jamais « le mot du jour » : le dictionnaire les définit, la une ne les met pas en avant. */
-const SIGLES_PARTIS = ["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"];
-function MotDuJour() {
-  const cle = useMemo(() => {
-    const cles = Object.keys(GLOSSAIRE).filter(k => !SIGLES_PARTIS.includes(k));
-    const jour = jourParis(new Date());
-    const n = [...jour].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-    return cles[n % cles.length];
-  }, []);
-  const def = definition(cle) as { titre: string; corps: string };
+/* LE REPÈRE DU JOUR (porteur, 03/12/2026) : le premier fait du jour de la commune, le même que la page « Repère du
+   jour » (lib/repere-jour.ts), avec sa source. Sans commune, ou sans fait sourcé, une phrase vraie (invariant 5). */
+function RepereDuJour() {
+  const { r } = useCommuneChoisie();
+  const { choix } = useSelection();
+  const premier = r.pret ? (() => { const { faits, sources } = repereDuJourPour(r, r.d.nomCommune, choix ? choix.insee : "", "france"); return faitsAffichables(faits, sources)[0] || null; })() : null;
   return (
-    <Widget testID="widget-mot" titre="Le mot du jour" source="Dictionnaire citoyen de Repère. Un mot par jour, pris dans le dictionnaire."
-      lien={{ texte: "Tester ses connaissances au quiz", aller: () => router.push("/quiz") }}>
-      <Text style={TYPO.section}>{def.titre}</Text>
-      <Text style={TYPO.corps}>{def.corps}</Text>
+    <Widget testID="widget-repere-jour" titre="Le Repère du jour" source={premier ? `Source : ${premier.src.producteur}.` : null}
+      lien={r.pret ? { texte: "Tous les faits du jour", aller: () => router.push("/repere-du-jour") } : undefined}>
+      <Text style={[TYPO.section, { fontFamily: premier ? POLICE.titre : POLICE.texte }]}>
+        {premier ? premier.f.texte : r.pret ? "Les données publiées ne permettent pas, aujourd'hui, de tirer un fait pour cette commune." : "Choisissez votre commune : un fait sourcé sur elle s'affichera ici chaque jour."}
+      </Text>
     </Widget>
   );
 }
 
-/* LE CHIFFRE CLÉ (porteur, 26/11/2026) : les jours avant le premier tour de la présidentielle. Un compte, pas un
-   score ; la date vient de service-public.gouv.fr, vérifiée à la date écrite dessous (lib/elections.ts). */
-function ChiffreCle() {
-  const tour1 = ELECTIONS.find(e => e.type === "presidentielle" && e.date);
-  const dans = tour1 && tour1.date ? joursAvant(tour1.date) : null;
+/* LES RACCOURCIS (porteur, 03/12/2026) : les outils de Repère, à un clic. Une liste de liens, sans chiffre. */
+const RACCOURCIS: { chemin: string; texte: string; sous: string; icone: keyof typeof Ionicons.glyphMap }[] = [
+  { chemin: "/outils", texte: "Services publics", sous: "Les démarches officielles", icone: "apps-outline" },
+  { chemin: "/presidentielle-2027", texte: "Présidentielle 2027", sous: "Les étapes, les règles, les candidats", icone: "flag-outline" },
+  { chemin: "/quiz", texte: "Quiz", sous: "Tester sa culture civique", icone: "school-outline" },
+  { chemin: "/dictionnaire", texte: "Dictionnaire", sous: "Les mots de la vie publique", icone: "book-outline" },
+];
+function Raccourcis() {
   return (
-    <Widget testID="widget-chiffre" titre="Présidentielle 2027" lien={{ texte: "Les étapes, les règles, les candidats", aller: () => router.push("/presidentielle-2027") }}
-      source={`Date : ${ELECTIONS_SOURCE.producteur}, vérifiée le ${dateFr(ELECTIONS_VERIFIEES_LE)}. Nombre de jours : calcul Repère.`}>
-      {dans === null || !tour1?.date ? <Text style={TYPO.corps}>La date du premier tour n'est pas encore publiée par le service public.</Text>
-        : dans > 0 ? (
-          <View style={{ gap: PAS }}>
-            <Text testID="chiffre-cle-jours" style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : chiffre clé du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.5, color: couleurs.encre, fontVariant: ["tabular-nums"] }}>
-              {dans.toLocaleString("fr-FR")}{" "}jours
-            </Text>
-            <Text style={[TYPO.corps, { color: couleurs.sourd }]}>avant le premier tour, le {dateFr(tour1.date)}.</Text>
-          </View>
-        ) : <Text style={TYPO.corps}>{dans === 0 ? "Le premier tour, c'est aujourd'hui." : "Le premier tour a eu lieu."}</Text>}
+    <Widget testID="widget-raccourcis" titre="Raccourcis">
+      <View>
+        {RACCOURCIS.map(x => (
+          <Pressable key={x.chemin} onPress={() => router.push(x.chemin as never)} accessibilityRole="link" accessibilityLabel={`${x.texte} : ${x.sous}`}
+            style={({ pressed }) => [{ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
+            <Ionicons name={x.icone} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+            <View style={{ flex: 1 }}>
+              <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{x.texte}</Text>
+              <Text style={TYPO.note} numberOfLines={1}>{x.sous}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        ))}
+      </View>
     </Widget>
-  );
-}
-
-/* L'HÉMICYCLE EN GRAND : le composant de la page du Parlement (plan réel si publié, sinon arc dit indicatif,
-   ADR 0009). Sans la table des groupes, une phrase et un lien, jamais un cadre vide (invariant 5) : c'est ce cadre
-   vide que le porteur avait vu le 25/11. */
-function HemicycleGrand() {
-  const fichier = useFichierGroupes();
-  if (!fichier) return (
-    <Widget testID="widget-hemicycle" titre="La composition de l'Assemblée" lien={{ texte: "Les groupes et leurs députés", aller: () => router.push("/scrutins") }}>
-      <Text style={TYPO.corps}>{fichier === undefined ? "Chargement…" : "La composition de l'Assemblée n'a pas pu être lue sur cet appareil. La page du Parlement dit pourquoi."}</Text>
-    </Widget>
-  );
-  return (
-    <View testID="widget-hemicycle" style={{ flex: 1, borderWidth: 1, borderColor: couleurs.trait, borderRadius: RAYON.carte, overflow: "hidden", backgroundColor: couleurs.carte }}>
-      <Hemicycle />
-    </View>
   );
 }
 
@@ -345,27 +350,24 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
 
 /* ---------- la grille ---------- */
 
-/* Porteur, 26/11/2026 : une grille de 12 colonnes, trois rangées. Sans commune choisie (première visite), la rangée
-   du milieu (budget et agenda, qui demandent une commune) laisse la place à la carte de l'Île-de-France. */
+/* Porteur, 03/12/2026 (chantier Desktop Dashboard, décision 2) : une grille de 12 colonnes, en deux colonnes.
+   À gauche (8) : « Ma commune » (ou, sans commune, la carte de l'Île-de-France pour la choisir) et les derniers
+   scrutins. À droite (4) : le Repère du jour, l'agenda de la semaine, les raccourcis. En lg (1024 à 1279 px, il reste
+   environ 720 px), la colonne de 4 passe sous celle de 8. Chaque carte prend la hauteur de son contenu. */
 export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void; aCommune: boolean }) {
   const { large } = useBureau();
-  const rangees: [number, ReactNode][][] = [
-    [[8, <DernierScrutin key="s" />], [4, <ChiffreCle key="c" />]],
-    aCommune ? [[6, <Budget key="b" />], [6, <Agenda key="a" />]] : [[12, <CarteIdf key="idf" communes={communes} ouvrir={ouvrir} />]],
-    [[8, <HemicycleGrand key="h" />], [4, <MotDuJour key="m" />]],
+  const colonnes: [number, ReactNode[]][] = [
+    [8, [aCommune ? <MaCommune key="c" /> : <CarteIdf key="idf" communes={communes} ouvrir={ouvrir} />, <DerniersScrutins key="s" />]],
+    [4, [<RepereDuJour key="j" />, <Agenda key="a" />, <Raccourcis key="r" />]],
   ];
+  const colonne = ([n, cartes]: [number, ReactNode[]]) => (
+    <View key={n} testID={`colonnes-${n}`} style={{ flex: n, flexBasis: 0, minWidth: 0, gap: PAS * 6 }}>{cartes}</View>
+  );
   return (
     <View testID="tableau-de-bord" style={{ gap: PAS * 6, marginTop: PAS * 8 }}>
-      {rangees.flatMap((r, i) => etendues(r.map(c => c[0]), large).map((groupe, j) => {
-        let k = 0; for (let x = 0; x < j; x++) k += etendues(r.map(c => c[0]), large)[x].length;
-        return (
-          /* Porteur, 26/11/2026 : dans une rangée 8 + 4, la petite carte (chiffre clé, mot du jour) prend la hauteur de
-             son contenu au lieu de s'étirer à celle de sa voisine (du vide en bas). 6 + 6 reste à hauteur égale. */
-          <View key={`${i}-${j}`} testID="rangee" style={{ flexDirection: "row", gap: PAS * 6, alignItems: groupe.length > 1 && groupe[0] !== groupe[1] ? "flex-start" : "stretch" }}>
-            {groupe.map((n, m) => <View key={m} testID={`colonnes-${n}`} style={{ flex: n, flexBasis: 0, minWidth: 0, display: "flex" }}>{r[k + m][1]}</View>)}
-          </View>
-        );
-      }))}
+      {large
+        ? <View testID="rangee" style={{ flexDirection: "row", gap: PAS * 6, alignItems: "flex-start" }}>{colonnes.map(colonne)}</View>
+        : colonnes.map(c => <View key={c[0]} testID="rangee">{colonne(c)}</View>)}
     </View>
   );
 }
