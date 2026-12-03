@@ -46,7 +46,7 @@ export function HeroBureau({ actif, logo = false, compact = false, children }: {
     <View testID="hero" style={{ gap: PAS * 8, paddingTop: PAS * 10, paddingBottom: PAS * 2 }}>
       <View style={{ gap: PAS * 3, maxWidth: 880 }}>
         {/* Onboarding (porteur, 26/11/2026) : sans commune choisie, le logo en tête, puis la recherche et la carte. */}
-        {logo ? <View testID="hero-logo" style={{ marginBottom: PAS * 4 }}><Logo size={56} variant={mode} /></View> : null}
+        {logo ? <View testID="hero-logo" style={{ marginBottom: PAS * 4 }}><Logo size={56} /></View> : null}
         {/* hors échelle : titre du bureau, 56 px (porteur : des titres plus grands sur ordinateur). */}
         {/* Refonte premium : grand mais fin (demi-gras), interlettrage serré. */}
         <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : titre du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.4, color: couleurs.encre }} {...niveauTitre(1)}>

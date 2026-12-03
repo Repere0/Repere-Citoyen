@@ -13,6 +13,7 @@
  * à gauche et une ombre portée ; l'arc apparaît d'un souffle, et le groupe touché grossit (les autres à 20 %).
  * Couleurs trop proches : contour sur le second groupe (groupesACerner).
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
+import { useBureau } from "../lib/bureau";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
@@ -29,6 +30,7 @@ type Part = { groupe: string; sieges: number };
 
 /* « siVide » (refonte desktop, 03/12/2026) : ce qui s'affiche quand la table des groupes manque, au lieu de rien. */
 export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
+  const { bureau } = useBureau();
   const fichier = useFichierGroupes();
   const plan = usePlanHemicycle();
   const [largeur, setLargeur] = useState(0);
@@ -69,8 +71,10 @@ export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
   return (
     <View style={s.carte}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>La composition de l'Assemblée</Text>
+      {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
+         défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
       <View onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
-        style={{ width: "100%", height: rayon + point }}>
+        style={{ width: "100%", maxWidth: 640, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
         {largeur ? (
           <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition,
             transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>
@@ -98,7 +102,7 @@ export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
           <Pressable key={p.groupe} onPress={() => setChoisi(c => (c === p.groupe ? null : p.groupe))} accessibilityRole="button"
             accessibilityState={{ selected: choisi === p.groupe }} aria-pressed={choisi === p.groupe}
             accessibilityLabel={`${p.groupe === GROUPE_INCONNU ? "Groupe non publié" : p.groupe}, ${p.sieges} députés. ${choisi === p.groupe ? "Retirer la mise en évidence" : "Mettre en évidence"}`}
-            style={({ pressed }) => [s.item, { opacity: choisi && choisi !== p.groupe ? 0.4 : pressed ? 0.7 : 1 }]}>
+            style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== p.groupe ? 0.4 : pressed ? 0.7 : 1 }]}>
             <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe) }, cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
             <Text style={[TYPO.corps, choisi === p.groupe ? { fontFamily: POLICE.titre } : null]}>{p.groupe === GROUPE_INCONNU ? "Non publié" : p.groupe}</Text>
             <Text style={TYPO.donnee}>{p.sieges}</Text>

@@ -15,6 +15,7 @@ import { Pression } from "../ui/pression";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "./ouvrir-lien";
+import { useBureau } from "./bureau";
 
 /* Refonte du 30/09/2026 : l'echelon se dit par un point de couleur devant l'etiquette.
    07/11/2026 (refonte globale, demande du porteur) : le filet de 4 px a gauche revient,
@@ -148,15 +149,33 @@ export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-
   titre: string; corps?: string; lien?: { texte: string; url: string }; action?: string; onAction?: () => void;
   icone?: keyof typeof Ionicons.glyphMap;
 }) {
+  const { bureau } = useBureau();
   return (
     <View style={s.vide} accessibilityRole="summary" accessibilityLiveRegion="polite">
+      {bureau ? <IllustrationVide icone={icone} /> : (
       <View style={s.videIcone}>
         <Ionicons name={icone} size={26} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </View>
+      )}
       <Text style={[TYPO.reponse, { fontSize: 16, lineHeight: 24 }]}>{titre}</Text>
       {corps ? <Text style={TYPO.note}>{corps}</Text> : null}
       {lien ? <LienSortant url={lien.url} texte={lien.texte} /> : null}
       {action && onAction ? <Bouton texte={action} onPress={onAction} /> : null}
+    </View>
+  );
+}
+
+/* L'ILLUSTRATION D'UN ÉTAT VIDE SUR ORDINATEUR (porteur, 03/12/2026, décision 7) : trois anneaux concentriques en
+   écho au logo, le plus proche à l'accent ambre, l'icône du sujet au centre. Dessinée en formes vectorielles
+   (cercles), sans image ni dépendance ; décorative, cachée aux lecteurs d'écran (la phrase dit tout). */
+function IllustrationVide({ icone }: { icone: keyof typeof Ionicons.glyphMap }) {
+  return (
+    <View testID="illustration-vide" accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 112, height: 112, alignItems: "center", justifyContent: "center" }}>
+      {[112, 84, 56].map((d, i) => (
+        <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: i === 2 ? 2 : 1,
+          borderColor: i === 2 ? couleurs.accent : couleurs.trait, backgroundColor: i === 2 ? couleurs.voile : "transparent" }} />
+      ))}
+      <Ionicons name={icone} size={24} color={couleurs.accent} />
     </View>
   );
 }

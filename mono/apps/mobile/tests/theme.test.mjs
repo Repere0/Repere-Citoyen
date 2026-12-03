@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
+import { ACCENT_INTERFACE_PAR_MODE, ANNEAU_LOGO_CLAIR, ANNEAU_LOGO_PAR_MODE, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -406,5 +406,21 @@ test("logo — anneau du mode clair : lisible (>= 3:1) et léger (< 6:1) sur le 
   const r = contraste(ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE.clair.sol);
   assert.ok(r >= 3 && r < 6, `anneau ${ANNEAU_LOGO_CLAIR} : ${r.toFixed(2)}:1`);
   const logo = fs.readFileSync(path.join(import.meta.dirname, "../src/ui/logo.tsx"), "utf8");
-  assert.match(logo, /variant === "clair" \? \{ encre: NEUTRES_PAR_MODE\.clair\.encre, sourd: ANNEAU_LOGO_CLAIR \}/, "le logo clair doit prendre cet anneau");
+  /* 03/12/2026 : une seule source — sans teinte imposée, le logo lit le thème actif (couleurs.anneauLogo). */
+  assert.match(logo, /\{ encre: couleurs\.encre, sourd: couleurs\.anneauLogo \}/, "le logo suit le thème actif");
+  assert.equal(ANNEAU_LOGO_PAR_MODE.clair, ANNEAU_LOGO_CLAIR, "anneau clair : Zinc-500");
+  assert.equal(ANNEAU_LOGO_PAR_MODE.sombre, NEUTRES_PAR_MODE.sombre.sourd, "anneau sombre : Zinc-400, le gris du thème sombre");
+});
+
+/* ADR 0018 (porteur, 03/12/2026) : l'accent ambre de l'interface est lisible en texte (4,5:1) sur le fond et la carte
+   des deux thèmes, et ne se confond pas avec l'or des salaires de la jauge (teinte éloignée d'au moins 10°). */
+test("accent d'interface (ADR 0018) : lisible et distinct de l'or de la jauge", () => {
+  for (const m of ["clair", "sombre"]) {
+    const a = ACCENT_INTERFACE_PAR_MODE[m], n = NEUTRES_PAR_MODE[m];
+    for (const fond of [n.sol, n.carte]) assert.ok(contraste(a, fond) >= 4.5, `${m} : ${a} sur ${fond} = ${contraste(a, fond).toFixed(2)}:1`);
+  }
+  const teinte = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); const M = Math.max(r, g, b), x = Math.min(r, g, b), d = M - x;
+    if (!d) return 0; const t = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return (t * 60 + 360) % 360; };
+  const or = JAUGE_BUDGET_PAR_MODE.sombre.salaires;
+  assert.ok(Math.abs(teinte(ACCENT_INTERFACE_PAR_MODE.sombre) - teinte(or)) >= 10, `teinte de l'accent ${teinte(ACCENT_INTERFACE_PAR_MODE.sombre).toFixed(0)}° contre l'or ${teinte(or).toFixed(0)}°`);
 });

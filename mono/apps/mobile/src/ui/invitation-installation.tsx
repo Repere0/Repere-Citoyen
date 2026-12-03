@@ -41,7 +41,7 @@ export function InvitationInstallation({ bas, surHauteur }: { bas: number; surHa
         transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] }}>
       <View style={{ gap: PAS * 3, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-        <Logo size={40} variant={mode} />
+        <Logo size={40} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Repère sur votre écran d'accueil</Text>
           <Text style={TYPO.note}>Il s'ouvre comme une application, même sans réseau.</Text>

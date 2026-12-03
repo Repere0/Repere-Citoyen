@@ -19,7 +19,7 @@ export default function APropos() {
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "À propos" }} />
-      <Logo size={96} variant="mono" />
+      <Logo size={96} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Repère</Text>
       <Text style={TYPO.corps}>L'application qui vous raccroche à votre citoyenneté française.</Text>
       <Carte>

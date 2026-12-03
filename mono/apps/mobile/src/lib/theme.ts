@@ -21,7 +21,7 @@
  * de stockage nouvelle : l'invariant 2 (une seule clé locale) est préservé. */
 import { useColorScheme } from "react-native";
 import {
-  NEUTRES_PAR_MODE, BADGE_DECLARATION_PAR_MODE, FILET_TUILE_PAR_MODE, ECHELONS_PAR_MODE, TEINTES_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN,
+  ANNEAU_LOGO_PAR_MODE, ACCENT_INTERFACE_PAR_MODE, NEUTRES_PAR_MODE, BADGE_DECLARATION_PAR_MODE, FILET_TUILE_PAR_MODE, ECHELONS_PAR_MODE, TEINTES_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN,
   ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE,
   type Mode, type Echelon,
 } from "./palette";
@@ -122,7 +122,7 @@ function construire(m: Mode) {
   /* Contraste « élevé » et « très élevé » : le gris secondaire devient l'encre. Aucune
      couleur nouvelle (invariant 7). Le palier « très élevé » n'atteint pas 10:1 : BLOCAGES 25. */
   const sourd = lecture.contraste === "normal" ? n.sourd : n.encre;
-  const couleurs = { ...ECHELONS_PAR_MODE[m], ...n, sourd };
+  const couleurs = { ...ECHELONS_PAR_MODE[m], ...n, sourd, anneauLogo: ANNEAU_LOGO_PAR_MODE[m], accent: ACCENT_INTERFACE_PAR_MODE[m] };
   /* Taille et espacement : chaque taille de base est multipliee (base 16 = 1). */
   const ech = lecture.taille / 16;
   const esp = lecture.espacement / 1.5;
@@ -162,6 +162,8 @@ function construire(m: Mode) {
 type Palette = Record<Echelon, string> & {
   sol: string; carte: string; encre: string; sourd: string;
   trait: string; voile: string; blanc: string; lien: string;
+  /* 03/12/2026 : anneau du logo selon le thème ; accent d'interface (ADR 0018), ordinateur seulement. */
+  anneauLogo: string; accent: string;
 };
 type Vue = ReturnType<typeof construire>;
 

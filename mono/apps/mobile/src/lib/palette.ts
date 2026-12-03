@@ -160,6 +160,19 @@ export const VOILE_MODAL = "rgba(0,0,0,0.4)";
    (trop proche de l'encre, rendu « brut ») à Zinc-500. 4,63:1 sur #FAFAFA, au-dessus des 3:1 d'un graphique ;
    #A1A1AA, le gris du sombre, n'en ferait que 2,46. */
 export const ANNEAU_LOGO_CLAIR = "#71717A";
+/* L'anneau intérieur du logo selon le thème (03/12/2026, une seule source) : Zinc-400 en sombre, Zinc-500 en clair. */
+export const ANNEAU_LOGO_PAR_MODE: Record<Mode, string> = { sombre: "#A1A1AA", clair: ANNEAU_LOGO_CLAIR };
+/* L'ACCENT D'INTERFACE (porteur, 03/12/2026, ADR 0018, invariant 7 amendé) : un ambre réservé aux liens, icônes et
+   boutons d'action de la version ordinateur. Teinte 31°, loin de l'or des salaires de la jauge (#D4AF37, 46°) ;
+   il ne code JAMAIS une donnée (ni vote, ni budget, ni parti). Sombre #E89B4A (7,8:1 sur #18181B), clair #9A5B13
+   (5,2:1 sur #FAFAFA) : lisible en texte dans les deux thèmes. */
+/* Les cartes du bureau se détachent du fond (porteur, 03/12/2026, décision 4) : ombre portée, plus un filet clair en
+   haut en sombre (une ombre noire ne se voit pas sur #09090B). Au survol : la carte monte de 2 px, filet ambre. */
+export const OMBRE_CARTE_BUREAU: Record<Mode, string> = {
+  sombre: "0 1px 0 rgba(255,255,255,0.06) inset, 0 8px 24px rgba(0,0,0,0.55)",
+  clair: "0 1px 2px rgba(24,24,27,0.06), 0 8px 24px rgba(24,24,27,0.08)",
+};
+export const ACCENT_INTERFACE_PAR_MODE: Record<Mode, string> = { sombre: "#E89B4A", clair: "#9A5B13" };
 /* Survol à la souris sur ordinateur (porteur, 03/12/2026) : un gris translucide, neutre dans les deux thèmes. */
 export const VOILE_SURVOL = "rgba(128,128,128,0.1)";
 

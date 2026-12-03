@@ -111,12 +111,12 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   }
   if (large && CAP) await page.screenshot({ path: CAP + "/bureau-accueil-commune.png" });
   if (large) {
-    /* Décision 4 : au survol, fond légèrement changé, main, transition de 150 ms. Jamais sur téléphone (pointer: fine). */
+    /* Survol d'une carte (03/12/2026, décisions 4 et 6) : la carte monte de 2 px, filet ambre, main, 150 ms. */
     const carte = td.getByTestId("widget-mot");
-    const avant = await carte.evaluate(e => getComputedStyle(e).boxShadow);
     await carte.hover(); await page.waitForTimeout(250);
-    const [apres, curseur, duree] = await carte.evaluate(e => { const c = getComputedStyle(e); return [c.boxShadow, c.cursor, c.transitionDuration]; });
-    verifier(avant === "none" && apres.includes("inset"), `survol : le fond change (${avant} → ${apres.slice(0, 40)})`);
+    const [tr, ombre, curseur, duree] = await carte.evaluate(e => { const c = getComputedStyle(e); return [c.transform, c.boxShadow, c.cursor, c.transitionDuration]; });
+    verifier(/matrix\(1, 0, 0, 1, 0, -2\)/.test(tr), `survol : la carte monte de 2 px (${tr})`);
+    verifier(/0px 0px 0px 1px/.test(ombre), `survol : filet d'accent autour de la carte (${ombre.slice(0, 60)})`);
     verifier(curseur === "pointer", `survol : curseur main (${curseur})`);
     verifier(duree.split(",").every(d => d.trim() === "0.15s"), `survol : transition de 150 ms (${duree})`);
     const lien = page.getByTestId("barre-scrutins");
@@ -198,6 +198,40 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   verifier(/\/chez-vous/.test(page.url()), `/finances mène à Ma commune sur ordinateur (${page.url().replace(BASE, "")})`);
   verifier(erreurs.length === 0, "1440 px, écrans clés : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
   await contexte.close();
+}
+
+/* 2 sexies. L'INTERFACE VIVANTE (porteur, 03/12/2026) : aucune page plus large que l'écran, cartes avec ombre, section
+   « Explorer », info-bulles au survol, lien vers la fiche du député, illustration des états vides, logo des deux thèmes. */
+{
+  for (const [larg, mode] of [[1440, "sombre"], [1024, "clair"]]) {
+    const { contexte, page, erreurs } = await ouvrir(larg, 900, { prenom: "Test", animationsReduites: true, mode, alertes: [] }, { d: "77", c: "77284" });
+    for (const chemin of ["/", "/chez-vous", "/qui-decide", "/scrutins", "/quiz", "/outils", "/elus", "/actus", "/a-venir", "/sources", "/presidentielle-2027"]) {
+      await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+      const [l, f] = await page.evaluate(() => [Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), window.innerWidth]);
+      verifier(l <= f, `${larg} px, ${chemin} : aucun défilement horizontal (${l} px pour ${f})`);
+    }
+    await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+    const anneau = await page.getByTestId("barre-laterale").getByTestId("logo-anneau").evaluate(e => getComputedStyle(e).borderTopColor);
+    const attendu = mode === "sombre" ? "rgb(161, 161, 170)" : "rgb(113, 113, 122)";
+    verifier(anneau === attendu, `${mode} : l'anneau du logo suit le thème (${anneau}, attendu ${attendu})`);
+    if (larg === 1440) {
+      verifier(await page.getByTestId("explorer-sujet").count() === 6, `Explorer : six sujets (${await page.getByTestId("explorer-sujet").count()})`);
+      const ombres = await page.locator("[data-carte]").evaluateAll(es => es.filter(e => getComputedStyle(e).boxShadow !== "none").length);
+      verifier(ombres >= 5, `les cartes du cockpit ont une ombre (${ombres})`);
+      await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+      await page.getByTestId("info-bulle").first().hover(); await page.waitForTimeout(300);
+      const bulle = await page.getByTestId("info-bulle-texte").first().innerText().catch(() => "");
+      verifier(bulle.length > 20, `info-bulle au survol : « ${bulle.slice(0, 50)} »`);
+      if (await page.getByTestId("lien-depute").count()) {
+        await page.getByTestId("lien-depute").click(); await page.waitForTimeout(800);
+        verifier(/\/elu/.test(page.url()), `le nom du député mène à sa fiche (${page.url().replace(BASE, "")})`);
+      } else console.log("note  pas de vote du député dans ces données : lien non contrôlé");
+      await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+      verifier(await page.getByTestId("illustration-vide").first().isVisible(), "état vide : une illustration, pas seulement du texte");
+    }
+    verifier(erreurs.length === 0, `${larg} px, interface vivante : aucune erreur JavaScript` + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
+    await contexte.close();
+  }
 }
 
 /* 3. Mobile : rien ne change. */

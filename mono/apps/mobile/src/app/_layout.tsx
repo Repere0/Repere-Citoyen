@@ -33,7 +33,7 @@ import { appliquerChoix, appliquerLecture, couleurs, useModeSysteme, type ChoixT
 import { FournisseurProfil, useEtatProfil } from "../lib/profil";
 import { PROFIL_DEFAUT } from "@repere/core";
 import { FournisseurTheme } from "../lib/themeChoix";
-import { NEUTRES_PAR_MODE, type Mode } from "../lib/palette";
+import { NEUTRES_PAR_MODE, OMBRE_CARTE_BUREAU, type Mode } from "../lib/palette";
 import { LIBELLES } from "@repere/core";
 import { Retour } from "../ui/retour";
 import { fondreEcran, poserStylesWeb, useBureau } from "../lib/bureau";
@@ -102,6 +102,9 @@ export default function Coquille() {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
     document.documentElement.style.backgroundColor = couleurs.sol;
     document.body.style.backgroundColor = couleurs.sol;
+    /* Les variables CSS du bureau (ombre des cartes, accent), une seule source : le thème courant. */
+    document.documentElement.style.setProperty("--accent", couleurs.accent);
+    document.documentElement.style.setProperty("--ombre-carte", OMBRE_CARTE_BUREAU[couleurs.sol === NEUTRES_PAR_MODE.sombre.sol ? "sombre" : "clair"]);
   });
   const cheminAvant = useRef<string | null>(null);
   const reduit = !!etatProfil.profil?.animationsReduites;

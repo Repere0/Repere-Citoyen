@@ -196,6 +196,12 @@ test("invariant 7 — palette gelée ; couleurs de groupes seulement dans palett
   assert.equal(outils.length, 24, "le Hub porte 24 teintes (6 catégories, 2 modes, 2 variantes : ADR 0014)");
   for (const h of ["00a896", "be123c", "94a3b8"]) assert.ok(!outils.includes("#" + h), "une couleur de vote servirait au Hub");
   for (const h of outils.filter(h => amplitude(h) > AMPLITUDE_MAX)) jauge.push(h);
+  /* 03/12/2026 (porteur, ADR 0018) : un ambre réservé à l'interface de la version ordinateur (liens, icônes, actions),
+     deux valeurs, jamais une donnée, jamais une couleur de vote ou de la jauge. */
+  const blocAccent = (lire("apps/mobile/src/lib/palette.ts").match(/export const ACCENT_INTERFACE_PAR_MODE[\s\S]*?\};/) || [""])[0];
+  const accent = [...blocAccent.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase());
+  assert.deepEqual(accent, ["e89b4a", "9a5b13"].map(h => "#" + h), "l'accent d'interface porte les deux ambres de l'ADR 0018");
+  for (const h of accent) { assert.ok(!jauge.includes(h) && !votes.includes(h) && !votesD.includes(h), `l'accent ${h} servirait déjà à une donnée`); jauge.push(h); }
 
   /* L'émeraude du « pour » est réservée aux données de vote : hors du bloc COULEURS_VOTE, elle
      n'apparaît nulle part dans palette.ts (ni accent, ni jauge, ni neutre). */
