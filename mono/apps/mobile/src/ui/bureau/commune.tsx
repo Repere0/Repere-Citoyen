@@ -11,8 +11,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
+import { phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
 import type { Choix } from "../../lib/selection";
 import { srcComptes, srcComptesPublies, srcElus, srcVote } from "../../lib/sources";
@@ -30,6 +31,8 @@ import { Colonnes, EcranBureau, Panneau } from "./panneaux";
 import { niveauTitre } from "../titre";
 import { enfonce } from "../mouvement";
 import { SignalerErreur } from "../contact";
+import { PartageBudget } from "../partage/partage-budget";
+import { DroiteEnTete } from "../reglages";
 
 type Pret = Extract<EtatCommune, { pret: true }>;
 
@@ -92,7 +95,9 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
   return (
     <EcranBureau testID="page-commune">
-      <Stack.Screen options={{ title: "" }} />
+      {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
+      <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice} srcComptes={d.srcComptes}
+        producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
       <Colonnes parts={[3, 4, 3]} testID="colonnes-commune">
         {/* 1. QUI */}
         <Panneau nu testID="panneau-qui">
@@ -107,7 +112,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
           <View style={{ gap: PAS * 2 }}>
-            {typeof d.fiche?.adjoints === "number" ? <Text style={TYPO.corps}>{d.fiche.adjoints} adjoints siègent avec le maire au conseil municipal.</Text> : null}
+            {/* La phrase des adjoints vient de @repere/core (une seule écriture, invariants.test.mjs « même vérité »). */}
+            {typeof d.fiche?.adjoints === "number" && maire ? <Text style={TYPO.corps}><Segments s={phraseAdjoints(d.fiche.adjoints, nomPropre(maire))} /></Text> : null}
             {agglo ? <Text style={TYPO.corps}>Intercommunalité : {agglo}.</Text> : null}
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
@@ -158,7 +164,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
           <Titre texte="Au Parlement" />
           {vote && d.nbCircos <= 1 ? (
-            <View style={{ gap: PAS * 2, padding: PAS * 5, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+            <View style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
               <Text style={TYPO.corps}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
               <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>
               <PastilleSource court source={srcVote(d, vote.sc)} />

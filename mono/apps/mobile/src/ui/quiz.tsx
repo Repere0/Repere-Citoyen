@@ -334,10 +334,10 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
                   opacity: etat === "autre" ? 0.5 : pressed ? 0.75 : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
                 {bureau ? (
                   <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: plein ? "transparent" : couleurs.voile }}>
-                    <Text style={{ fontFamily: POLICE.titre, fontSize: 18, color: encre }}>{"ABCD"[i]}</Text>
+                    <Text style={{ fontFamily: POLICE.titre, fontSize: 16, color: encre }}>{"ABCD"[i]}</Text>
                   </View>
                 ) : null}
-                <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: bureau ? 19 : 16, lineHeight: bureau ? 26 : 22, color: encre }}>{p.texte}</Text>
+                <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: bureau ? 20 : 16, lineHeight: bureau ? 28 : 22, color: encre }}>{p.texte}</Text>
                 {plein ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
                     <Text style={{ fontFamily: POLICE.texteGras, fontSize: 14, color: encre }}>{etat === "juste" ? "Juste" : "Faux"}</Text>

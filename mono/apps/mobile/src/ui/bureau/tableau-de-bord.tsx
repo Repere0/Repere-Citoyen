@@ -138,7 +138,7 @@ function DerniersVotes() {
             return (
               <Pressable key={x.n} testID="ligne-vote" onPress={() => router.push({ pathname: "/scrutins", params: { n: x.n } })} accessibilityRole="link"
                 accessibilityLabel={`${x.dl || titreLisible(x.t)}, ${dateFr(x.d)}${x.sl ? `, ${x.sl}` : ""}`}
-                style={({ pressed }) => [{ minHeight: CIBLE + 4, gap: 6, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
+                style={({ pressed }) => [{ minHeight: CIBLE + 4, gap: PAS, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
                 <Text numberOfLines={1} style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
                   <Text style={[TYPO.micro, { width: 84, fontVariant: ["tabular-nums"] }]}>{x.d.split("-").reverse().join("/")}</Text>
