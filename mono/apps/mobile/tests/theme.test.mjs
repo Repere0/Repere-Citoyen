@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
+import { ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -398,4 +398,13 @@ test("jauge du budget (sombre) — investissements en gris neutre, visible et di
   const [ra, , ba] = hex(j.autres);
   assert.ok(ba - ra <= 9, `autres ${j.autres} tire vers le bleu (+${ba - ra})`);
   assert.ok(r(j.autres, carte) >= 3, `autres sur la carte : ${r(j.autres, carte).toFixed(2)}:1`);
+});
+
+/* Logo en mode clair (porteur, 03/12/2026) : l'anneau intérieur reste lisible comme graphique (3:1 au moins, WCAG
+   1.4.11) mais nettement plus léger que le contour, comme en sombre ; #52525B (7,4:1) faisait un logo « brut ». */
+test("logo — anneau du mode clair : lisible (>= 3:1) et léger (< 6:1) sur le fond clair", () => {
+  const r = contraste(ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE.clair.sol);
+  assert.ok(r >= 3 && r < 6, `anneau ${ANNEAU_LOGO_CLAIR} : ${r.toFixed(2)}:1`);
+  const logo = fs.readFileSync(path.join(import.meta.dirname, "../src/ui/logo.tsx"), "utf8");
+  assert.match(logo, /variant === "clair" \? \{ encre: NEUTRES_PAR_MODE\.clair\.encre, sourd: ANNEAU_LOGO_CLAIR \}/, "le logo clair doit prendre cet anneau");
 });
