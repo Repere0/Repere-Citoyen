@@ -40,7 +40,7 @@ test("export finances — colonnes en liste blanche et source par ligne", () => 
   assert.match(csv, /OFGL/);
   assert.match(csv, /2026-12-03/);
   assert.doesNotMatch(csv, /secret@example\.fr/);
-  assert.match(csv, /Montant/);
+  assert.match(csv, /montant_euros/);
 });
 
 test("export votes — totaux par groupe uniquement, sans données personnelles", () => {
