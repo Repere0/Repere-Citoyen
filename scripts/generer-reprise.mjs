@@ -18,6 +18,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) throw new Error("Date invalide; 
 
 const repo = JSON.parse(run(["repo", "view", "--json", "nameWithOwner,defaultBranchRef"]));
 const main = repo.defaultBranchRef.name;
+const currentBranch = execFileSync("git", ["branch", "--show-current"], { cwd: root, encoding: "utf8" }).trim() || main;
 const merged = JSON.parse(run(["pr", "list", "-R", repo.nameWithOwner, "--state", "merged", "--limit", "200", "--json", "number,title,mergedAt,url"]));
 merged.sort((a, b) => Date.parse(b.mergedAt) - Date.parse(a.mergedAt));
 const lastPr = merged[0] ? `[#${merged[0].number} — ${merged[0].title}](${merged[0].url}) (${merged[0].mergedAt.slice(0, 10)})` : "Aucune PR fusionnée trouvée.";
@@ -44,7 +45,7 @@ let output = readFileSync(templatePath, "utf8");
 const priorities = [...issueTasks, ...nextSteps.slice(0, 3 - issueTasks.length).map((task) => `- [ ] ${task}`)];
 while (priorities.length < 3) priorities.push("- [ ] Priorité à documenter par le mainteneur.");
 const replacements = {
-  "{{DATE}}": requestedDate, "{{BRANCHE}}": main, "{{DERNIERE_PR}}": lastPr,
+  "{{DATE}}": requestedDate, "{{BRANCHE}}": currentBranch, "{{MAIN}}": main, "{{DERNIERE_PR}}": lastPr,
   "{{INVARIANTS}}": invariants,
   "{{PRIORITES}}": priorities.slice(0, 3).join("\n"),
   "{{SPECS}}": specs.length ? specs.map((spec) => `- [[${spec.name.replace(/\.md$/, "")}]] — ${spec.title} (${spec.status})`).join("\n") : "Aucune spec en cours.",
