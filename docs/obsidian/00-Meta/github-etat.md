@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
+- [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
+- [#80](https://github.com/Repere0/Repere-Citoyen/pull/80) [Obsidian-Cerveau-Numerique] Vault et génération automatisée des reprises
 - [#76](https://github.com/Repere0/Repere-Citoyen/pull/76) [Core-Search-Export] Recherche globale et exports de données
 
 ### Issues ouvertes
@@ -17,6 +20,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ebea50b`](https://github.com/Repere0/Repere-Citoyen/commit/ebea50b1a14915298813c342f42176c330489c62) 2026-12-04 — Collecte du 04/12/2026
+- [`2350f83`](https://github.com/Repere0/Repere-Citoyen/commit/2350f8392610ec3ea5202cfaed55bdbde4a77b70) 2026-12-03 — Coffre Obsidian : synchro du 04/12/2026
 - [`647d09f`](https://github.com/Repere0/Repere-Citoyen/commit/647d09f611a08f851ff990a4206263c7cc5f1ecd) 2026-12-03 — Merge pull request #79 from Repere0/feat/bureau-vivant
 - [`a2a05be`](https://github.com/Repere0/Repere-Citoyen/commit/a2a05beb6e03195b69def044aa448e4afddcd0df) 2026-12-03 — Version ordinateur vivante : hémicycle contenu, logo à source unique, accent ambre ([[0018-accent-ambre-interface|ADR 0018]]), ombres, survols, info-bulles, liens croisés, Explorer
 - [`81d5658`](https://github.com/Repere0/Repere-Citoyen/commit/81d5658b5f20f85bd96ee9e952542d585141c15d) 2026-12-03 — Coffre Obsidian : synchro du 03/12/2026
@@ -30,6 +35,4 @@ genere: true
 - [`94c92e2`](https://github.com/Repere0/Repere-Citoyen/commit/94c92e2ddad02695f1a686be7a8d194d5a97fea2) 2026-12-03 — refonte desktop, lot 2 : Ma commune en trois colonnes (30/40/30), sans défilement de page
 - [`38f5666`](https://github.com/Repere0/Repere-Citoyen/commit/38f5666803a3a50c0daf496434011407831b57f9) 2026-12-03 — refonte desktop, lot 1 : squelette 1600 px, panneaux, barre sans Finances, cockpit en deux lignes
 - [`a9c644a`](https://github.com/Repere0/Repere-Citoyen/commit/a9c644a5792213dd30a6ae6e679f22d42f122162) 2026-12-03 — fix(ios): fond de l'application sur html et body (bande blanche en bas)
-- [`f61d199`](https://github.com/Repere0/Repere-Citoyen/commit/f61d1995b0c297539216de1ef66dff170662a7b9) 2026-12-03 — Coffre Obsidian : synchro du 03/12/2026
-- [`9219f8c`](https://github.com/Repere0/Repere-Citoyen/commit/9219f8ca0747b6679c03ac7a78b5a96432e32f11) 2026-12-03 — Collecte du 03/12/2026
 
