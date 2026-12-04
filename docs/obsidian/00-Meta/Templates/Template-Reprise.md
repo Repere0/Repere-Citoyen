@@ -16,7 +16,8 @@ Repère est une application civique neutre qui rend lisibles les budgets, votes 
 
 ## État du dépôt
 
-- Branche principale : `{{BRANCHE}}`
+- Branche courante : `{{BRANCHE}}`
+- Branche principale : `{{MAIN}}`
 - Dernière PR fusionnée : {{DERNIERE_PR}}
 
 ## Trois priorités
