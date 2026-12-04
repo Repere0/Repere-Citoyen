@@ -41,53 +41,53 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.uri_hatvp.@xmlns:xsi` | texte | 2477 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.uri_hatvp.@xsi:nil` | texte | 2477 | true |
 | `acteur.adresses.adresse[]` | liste | 2084 | de 2 a 11 entrees |
-| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9005 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.adresses.adresse[].@xsi:type` | texte | 9005 | AdressePostale_Type · AdresseTelephonique_Type |
-| `acteur.adresses.adresse[].uid` | texte | 9005 | AD386857 · AD395657 |
-| `acteur.adresses.adresse[].type` | texte | 9005 | 0 · 11 |
-| `acteur.adresses.adresse[].typeLibelle` | texte | 9005 | Adresse officielle · Téléphone |
-| `acteur.adresses.adresse[].poids` | texte/vide | 9005 | 1 · 22 |
-| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9005 | AD386857 · AD726542 |
-| `acteur.adresses.adresse[].intitule` | texte/vide | 2805 | Assemblée nationale, · Casier de la Poste, |
-| `acteur.adresses.adresse[].numeroRue` | texte/vide | 2805 | 126 · 7 |
-| `acteur.adresses.adresse[].nomRue` | texte/vide | 2805 | Rue de l'Université, · Avenue Roger Schwob |
-| `acteur.adresses.adresse[].complementAdresse` | texte/vide | 2805 | Palais Bourbon, · BP 49 |
-| `acteur.adresses.adresse[].codePostal` | texte/vide | 2805 | 75355 · 33150 |
-| `acteur.adresses.adresse[].ville` | texte/vide | 2805 | Paris 07 SP · Cenon |
+| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9004 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.adresses.adresse[].@xsi:type` | texte | 9004 | AdressePostale_Type · AdresseTelephonique_Type |
+| `acteur.adresses.adresse[].uid` | texte | 9004 | AD386857 · AD395657 |
+| `acteur.adresses.adresse[].type` | texte | 9004 | 0 · 11 |
+| `acteur.adresses.adresse[].typeLibelle` | texte | 9004 | Adresse officielle · Téléphone |
+| `acteur.adresses.adresse[].poids` | texte/vide | 9004 | 1 · 22 |
+| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9004 | AD386857 · AD726542 |
+| `acteur.adresses.adresse[].intitule` | texte/vide | 2804 | Assemblée nationale, · Casier de la Poste, |
+| `acteur.adresses.adresse[].numeroRue` | texte/vide | 2804 | 126 · 7 |
+| `acteur.adresses.adresse[].nomRue` | texte/vide | 2804 | Rue de l'Université, · Avenue Roger Schwob |
+| `acteur.adresses.adresse[].complementAdresse` | texte/vide | 2804 | Palais Bourbon, · BP 49 |
+| `acteur.adresses.adresse[].codePostal` | texte/vide | 2804 | 75355 · 33150 |
+| `acteur.adresses.adresse[].ville` | texte/vide | 2804 | Paris 07 SP · Cenon |
 | `acteur.adresses.adresse[].valElec` | texte/vide | 6200 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
-| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98344 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.mandats.mandat[].@xsi:type` | texte | 98344 | MandatSimple_Type · MandatMission_Type |
-| `acteur.mandats.mandat[].uid` | texte | 98344 | PM391145 · PM15423365 |
-| `acteur.mandats.mandat[].acteurRef` | texte | 98344 | PA1001 · PA1002 |
-| `acteur.mandats.mandat[].legislature` | texte/vide | 98344 | 13 · 14 |
-| `acteur.mandats.mandat[].typeOrgane` | texte | 98344 | DELEGBUREAU · GOUVERNEMENT |
-| `acteur.mandats.mandat[].dateDebut` | texte | 98344 | 2007-06-28 · 2010-03-22 |
-| `acteur.mandats.mandat[].datePublication` | texte/vide | 98344 | 2010-03-23 · 2012-06-27 |
-| `acteur.mandats.mandat[].dateFin` | texte/vide | 98344 | 2008-10-08 · 2010-11-13 |
-| `acteur.mandats.mandat[].preseance` | texte/vide | 98344 | 24 · 50 |
-| `acteur.mandats.mandat[].nominPrincipale` | texte | 98344 | 0 · 1 |
-| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98344 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98344 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98344 | Membre · membre |
-| `acteur.mandats.mandat[].organes.organeRef` | texte | 98223 | PO391141 · PO384206 |
-| `acteur.mandats.mandat[].libelle` | texte/vide | 6033 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
-| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6033 | PM773756 · PM789978 |
-| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6033 | PM769451 · PM786854 |
-| `acteur.mandats.mandat[].suppleants` | vide | 4896 |  |
-| `acteur.mandats.mandat[].chambre` | vide | 3349 |  |
-| `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3349 | Auvergne-Rhône-Alpes · Hauts-de-France |
-| `acteur.mandats.mandat[].election.lieu.regionType` | texte/vide | 3349 | Métropolitain · Collectivités d'outre-mer et Nouvelle-Calédonie |
-| `acteur.mandats.mandat[].election.lieu.departement` | texte/vide | 3349 | Rhône · Nord |
-| `acteur.mandats.mandat[].election.lieu.numDepartement` | texte/vide | 3349 | 59 · 37 |
-| `acteur.mandats.mandat[].election.lieu.numCirco` | texte/vide | 3349 | 13 · 23 |
-| `acteur.mandats.mandat[].election.causeMandat` | texte/vide | 3349 | élections générales · élection partielle, suite à l'annulation de l'élection d'un député |
-| `acteur.mandats.mandat[].mandature.datePriseFonction` | texte/vide | 3349 | 2002-06-19 · 2002-12-16 |
-| `acteur.mandats.mandat[].mandature.causeFin` | texte/vide | 3349 | Fin de législature · Annulation de l'élection sur décision du Conseil constitutionnel |
-| `acteur.mandats.mandat[].mandature.premiereElection` | texte | 3349 | 0 · 1 |
-| `acteur.mandats.mandat[].mandature.placeHemicycle` | texte/vide | 3349 | 424 · 178 |
-| `acteur.mandats.mandat[].mandature.mandatRemplaceRef` | texte/vide | 3349 | PM267876 · PM386168 |
-| `acteur.mandats.mandat[].collaborateurs` | vide | 3217 |  |
+| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98364 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.mandats.mandat[].@xsi:type` | texte | 98364 | MandatSimple_Type · MandatMission_Type |
+| `acteur.mandats.mandat[].uid` | texte | 98364 | PM391145 · PM15423365 |
+| `acteur.mandats.mandat[].acteurRef` | texte | 98364 | PA1001 · PA1002 |
+| `acteur.mandats.mandat[].legislature` | texte/vide | 98364 | 13 · 14 |
+| `acteur.mandats.mandat[].typeOrgane` | texte | 98364 | DELEGBUREAU · GOUVERNEMENT |
+| `acteur.mandats.mandat[].dateDebut` | texte | 98364 | 2007-06-28 · 2010-03-22 |
+| `acteur.mandats.mandat[].datePublication` | texte/vide | 98364 | 2010-03-23 · 2012-06-27 |
+| `acteur.mandats.mandat[].dateFin` | texte/vide | 98364 | 2008-10-08 · 2010-11-13 |
+| `acteur.mandats.mandat[].preseance` | texte/vide | 98364 | 24 · 50 |
+| `acteur.mandats.mandat[].nominPrincipale` | texte | 98364 | 0 · 1 |
+| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98364 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98364 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98364 | Membre · membre |
+| `acteur.mandats.mandat[].organes.organeRef` | texte | 98243 | PO391141 · PO384206 |
+| `acteur.mandats.mandat[].libelle` | texte/vide | 6032 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
+| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6032 | PM773756 · PM789978 |
+| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6032 | PM769451 · PM786854 |
+| `acteur.mandats.mandat[].suppleants` | vide | 4919 |  |
+| `acteur.mandats.mandat[].chambre` | vide | 3370 |  |
+| `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3370 | Auvergne-Rhône-Alpes · Hauts-de-France |
+| `acteur.mandats.mandat[].election.lieu.regionType` | texte/vide | 3370 | Métropolitain · Collectivités d'outre-mer et Nouvelle-Calédonie |
+| `acteur.mandats.mandat[].election.lieu.departement` | texte/vide | 3370 | Rhône · Nord |
+| `acteur.mandats.mandat[].election.lieu.numDepartement` | texte/vide | 3370 | 59 · 37 |
+| `acteur.mandats.mandat[].election.lieu.numCirco` | texte/vide | 3370 | 13 · 23 |
+| `acteur.mandats.mandat[].election.causeMandat` | texte/vide | 3370 | élections générales · élection partielle, suite à l'annulation de l'élection d'un député |
+| `acteur.mandats.mandat[].mandature.datePriseFonction` | texte/vide | 3370 | 2002-06-19 · 2002-12-16 |
+| `acteur.mandats.mandat[].mandature.causeFin` | texte/vide | 3370 | Fin de législature · Annulation de l'élection sur décision du Conseil constitutionnel |
+| `acteur.mandats.mandat[].mandature.premiereElection` | texte | 3370 | 0 · 1 |
+| `acteur.mandats.mandat[].mandature.placeHemicycle` | texte/vide | 3370 | 424 · 178 |
+| `acteur.mandats.mandat[].mandature.mandatRemplaceRef` | texte/vide | 3370 | PM267876 · PM386168 |
+| `acteur.mandats.mandat[].collaborateurs` | vide | 3238 |  |
 | `acteur.etatCivil.infoNaissance.paysNais.@xmlns:xsi` | texte | 1210 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.etatCivil.infoNaissance.paysNais.@xsi:nil` | texte | 1210 | true |
 | `acteur.etatCivil.ident.trigramme` | texte | 524 | ADA · JGD |
