@@ -8,17 +8,10 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import {
-  comptesAbsents,
-  comptesInsuffisants,
-  dateFr,
-  dernierExercice,
-  evolution,
-  cleNom,
-  rapports,
-  valeur,
-} from "../mono/packages/core/src/index.js";
+import { comptesAbsents, comptesInsuffisants } from "../mono/packages/core/src/phrases-comptes.js";
+import { dernierExercice, evolution, rapports, valeur } from "../mono/packages/core/src/comptes.js";
+import { cleNom } from "../mono/packages/core/src/noms.js";
+import { dateFr } from "../mono/packages/core/src/format.js";
 
 const temp = mkdtempSync(path.join(os.tmpdir(), "repere-resistance-"));
 const agregats = [["Recettes"], ["Dépenses"], ["Dette"], ["Investissement"], ["Salaires"], ["Impôts"]];
