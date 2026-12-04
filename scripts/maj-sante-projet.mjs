@@ -35,8 +35,8 @@ function inspectGitHub() {
   const prs = ghJson(["pr", "list", "-R", REPO, "--state", "open", "--limit", "1000", "--json", "number"]);
   const issues = ghJson(["issue", "list", "-R", REPO, "--state", "open", "--limit", "1000", "--json", "number,labels"]);
   const runs = ghJson(["run", "list", "-R", REPO, "--branch", "main", "--limit", "1", "--json", "name,workflowName,status,conclusion,updatedAt,url,event,headBranch"]);
-  const counts = { p0: 0, p1: 0 };
-  if (Array.isArray(issues)) {
+  const counts = Array.isArray(issues) ? { p0: 0, p1: 0 } : null;
+  if (counts) {
     for (const issue of issues) {
       const labels = Array.isArray(issue.labels) ? issue.labels.map((label) => String(label.name || "").toLowerCase()) : [];
       if (labels.includes("p0")) counts.p0++;
@@ -107,17 +107,17 @@ const github = inspectGitHub();
 const [production, dataFile] = await Promise.all([inspectProduction(), Promise.resolve(newestJson())]);
 const collecte = indicateurCollecte(dataFile, now);
 const ci = indicateurCi(github.ci);
-const issuesTotal = github.issues.p0 + github.issues.p1;
+const issuesTotal = github.issues ? github.issues.p0 + github.issues.p1 : null;
 const githubStatus = github.prs === null ? "⚪ gh indisponible"
   : github.prs > 15 ? "🟡 À relire" : "🟢 Suivi";
-const pStatus = github.issues.p0 === null ? "⚪ Indisponible"
+const pStatus = !github.issues ? "⚪ Indisponible"
   : issuesTotal > 0 ? "🔴 À traiter" : "🟢 Aucun P0/P1";
 const siteStatus = production.status === 200 ? "🟢 En ligne" : "🔴 Indisponible";
 const collectionPath = dataFile ? path.relative(ROOT, dataFile.file).replaceAll(path.sep, "/") : "—";
 const collectionDate = dataFile ? formatDate(dataFile.mtime) : "—";
 const collectionAge = collecte.age === null ? "—" : `${collecte.age.toFixed(1)} h`;
 const prDetail = github.prs === null ? "gh indisponible ou non authentifié" : `${github.prs} PR ouverte(s)`;
-const pDetail = `P0 : ${github.issues.p0} · P1 : ${github.issues.p1}`;
+const pDetail = github.issues ? `P0 : ${github.issues.p0} · P1 : ${github.issues.p1}` : "gh indisponible ou non authentifié";
 const ciUrl = github.ci?.url ? ` ([run](${github.ci.url}))` : "";
 const siteDetail = production.status === null ? "Requête échouée ou délai dépassé"
   : `HTTP ${production.status} — [${production.url}](${production.url})`;
@@ -133,8 +133,8 @@ const frontmatter = [
   "type: sante-projet",
   `actualise_le: ${quote(formatDate(now))}`,
   `pr_ouvertes: ${github.prs ?? "null"}`,
-  `issues_p0: ${github.issues.p0}`,
-  `issues_p1: ${github.issues.p1}`,
+  `issues_p0: ${github.issues?.p0 ?? "null"}`,
+  `issues_p1: ${github.issues?.p1 ?? "null"}`,
   `ci_statut: ${quote(github.ci?.conclusion || github.ci?.status || "indisponible")}`,
   `site_http: ${production.status ?? "null"}`,
   `collecte_fichier: ${quote(collectionPath)}`,
