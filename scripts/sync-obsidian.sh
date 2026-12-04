@@ -152,3 +152,11 @@ while IFS=$'\t' read -r num etat cree url labels titre; do
   cmp -s "$TMP/retour" "$dest" 2>/dev/null || cp "$TMP/retour" "$dest"
 done < "$TMP/retours"
 echo "Retours : $(wc -l < "$TMP/retours" | tr -d ' ') issues « $LABEL_RETOUR »."
+
+# --- 5. Tableau de santé ------------------------------------------------------
+# Le rapport reste côté coffre; le script tolère gh/site/données momentanément absents.
+if command -v node >/dev/null 2>&1; then
+  node scripts/maj-sante-projet.mjs
+else
+  echo "Node introuvable : tableau de santé non actualisé." >&2
+fi
