@@ -20,6 +20,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`579c4f1`](https://github.com/Repere0/Repere-Citoyen/commit/579c4f107a0bc4983fffc43dfdb138dc1c58684d) 2026-12-05 — Collecte du 05/12/2026
+- [`efab22c`](https://github.com/Repere0/Repere-Citoyen/commit/efab22cab7d549390777ccf1200fbf90b2baaa0a) 2026-12-04 — Coffre Obsidian : synchro du 04/12/2026
 - [`ebea50b`](https://github.com/Repere0/Repere-Citoyen/commit/ebea50b1a14915298813c342f42176c330489c62) 2026-12-04 — Collecte du 04/12/2026
 - [`2350f83`](https://github.com/Repere0/Repere-Citoyen/commit/2350f8392610ec3ea5202cfaed55bdbde4a77b70) 2026-12-03 — Coffre Obsidian : synchro du 04/12/2026
 - [`647d09f`](https://github.com/Repere0/Repere-Citoyen/commit/647d09f611a08f851ff990a4206263c7cc5f1ecd) 2026-12-03 — Merge pull request #79 from Repere0/feat/bureau-vivant
@@ -33,6 +35,4 @@ genere: true
 - [`21f3717`](https://github.com/Repere0/Repere-Citoyen/commit/21f37172b333b10ecd22052a97e98a12ec6e5020) 2026-12-03 — refonte desktop, lot 4 : Qui décide, cercles en grand à gauche, détail d'un niveau à droite
 - [`5b3facb`](https://github.com/Repere0/Repere-Citoyen/commit/5b3facb22d2ef9e724a2da9a44eb3382a8c60fd1) 2026-12-03 — refonte desktop, lot 3 : Le Parlement en 60/40, hémicycle en grand, fil des votes et fiche dans le panneau de droite
 - [`94c92e2`](https://github.com/Repere0/Repere-Citoyen/commit/94c92e2ddad02695f1a686be7a8d194d5a97fea2) 2026-12-03 — refonte desktop, lot 2 : Ma commune en trois colonnes (30/40/30), sans défilement de page
-- [`38f5666`](https://github.com/Repere0/Repere-Citoyen/commit/38f5666803a3a50c0daf496434011407831b57f9) 2026-12-03 — refonte desktop, lot 1 : squelette 1600 px, panneaux, barre sans Finances, cockpit en deux lignes
-- [`a9c644a`](https://github.com/Repere0/Repere-Citoyen/commit/a9c644a5792213dd30a6ae6e679f22d42f122162) 2026-12-03 — fix(ios): fond de l'application sur html et body (bande blanche en bas)
 
