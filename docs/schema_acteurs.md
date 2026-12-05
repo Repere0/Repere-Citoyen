@@ -41,39 +41,39 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.uri_hatvp.@xmlns:xsi` | texte | 2477 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.uri_hatvp.@xsi:nil` | texte | 2477 | true |
 | `acteur.adresses.adresse[]` | liste | 2084 | de 2 a 11 entrees |
-| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9004 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.adresses.adresse[].@xsi:type` | texte | 9004 | AdressePostale_Type · AdresseTelephonique_Type |
-| `acteur.adresses.adresse[].uid` | texte | 9004 | AD386857 · AD395657 |
-| `acteur.adresses.adresse[].type` | texte | 9004 | 0 · 11 |
-| `acteur.adresses.adresse[].typeLibelle` | texte | 9004 | Adresse officielle · Téléphone |
-| `acteur.adresses.adresse[].poids` | texte/vide | 9004 | 1 · 22 |
-| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9004 | AD386857 · AD726542 |
+| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9005 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.adresses.adresse[].@xsi:type` | texte | 9005 | AdressePostale_Type · AdresseTelephonique_Type |
+| `acteur.adresses.adresse[].uid` | texte | 9005 | AD386857 · AD395657 |
+| `acteur.adresses.adresse[].type` | texte | 9005 | 0 · 11 |
+| `acteur.adresses.adresse[].typeLibelle` | texte | 9005 | Adresse officielle · Téléphone |
+| `acteur.adresses.adresse[].poids` | texte/vide | 9005 | 1 · 22 |
+| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9005 | AD386857 · AD726542 |
 | `acteur.adresses.adresse[].intitule` | texte/vide | 2804 | Assemblée nationale, · Casier de la Poste, |
 | `acteur.adresses.adresse[].numeroRue` | texte/vide | 2804 | 126 · 7 |
 | `acteur.adresses.adresse[].nomRue` | texte/vide | 2804 | Rue de l'Université, · Avenue Roger Schwob |
 | `acteur.adresses.adresse[].complementAdresse` | texte/vide | 2804 | Palais Bourbon, · BP 49 |
 | `acteur.adresses.adresse[].codePostal` | texte/vide | 2804 | 75355 · 33150 |
 | `acteur.adresses.adresse[].ville` | texte/vide | 2804 | Paris 07 SP · Cenon |
-| `acteur.adresses.adresse[].valElec` | texte/vide | 6200 | 01 40 63 75 53 · 01 40 63 79 37 |
+| `acteur.adresses.adresse[].valElec` | texte/vide | 6201 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
-| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98364 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.mandats.mandat[].@xsi:type` | texte | 98364 | MandatSimple_Type · MandatMission_Type |
-| `acteur.mandats.mandat[].uid` | texte | 98364 | PM391145 · PM15423365 |
-| `acteur.mandats.mandat[].acteurRef` | texte | 98364 | PA1001 · PA1002 |
-| `acteur.mandats.mandat[].legislature` | texte/vide | 98364 | 13 · 14 |
-| `acteur.mandats.mandat[].typeOrgane` | texte | 98364 | DELEGBUREAU · GOUVERNEMENT |
-| `acteur.mandats.mandat[].dateDebut` | texte | 98364 | 2007-06-28 · 2010-03-22 |
-| `acteur.mandats.mandat[].datePublication` | texte/vide | 98364 | 2010-03-23 · 2012-06-27 |
-| `acteur.mandats.mandat[].dateFin` | texte/vide | 98364 | 2008-10-08 · 2010-11-13 |
-| `acteur.mandats.mandat[].preseance` | texte/vide | 98364 | 24 · 50 |
-| `acteur.mandats.mandat[].nominPrincipale` | texte | 98364 | 0 · 1 |
-| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98364 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98364 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98364 | Membre · membre |
-| `acteur.mandats.mandat[].organes.organeRef` | texte | 98243 | PO391141 · PO384206 |
-| `acteur.mandats.mandat[].libelle` | texte/vide | 6032 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
-| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6032 | PM773756 · PM789978 |
-| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6032 | PM769451 · PM786854 |
+| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98435 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.mandats.mandat[].@xsi:type` | texte | 98435 | MandatSimple_Type · MandatMission_Type |
+| `acteur.mandats.mandat[].uid` | texte | 98435 | PM391145 · PM15423365 |
+| `acteur.mandats.mandat[].acteurRef` | texte | 98435 | PA1001 · PA1002 |
+| `acteur.mandats.mandat[].legislature` | texte/vide | 98435 | 13 · 14 |
+| `acteur.mandats.mandat[].typeOrgane` | texte | 98435 | DELEGBUREAU · GOUVERNEMENT |
+| `acteur.mandats.mandat[].dateDebut` | texte | 98435 | 2007-06-28 · 2010-03-22 |
+| `acteur.mandats.mandat[].datePublication` | texte/vide | 98435 | 2010-03-23 · 2012-06-27 |
+| `acteur.mandats.mandat[].dateFin` | texte/vide | 98435 | 2008-10-08 · 2010-11-13 |
+| `acteur.mandats.mandat[].preseance` | texte/vide | 98435 | 24 · 50 |
+| `acteur.mandats.mandat[].nominPrincipale` | texte | 98435 | 0 · 1 |
+| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98435 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98435 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98435 | Membre · membre |
+| `acteur.mandats.mandat[].organes.organeRef` | texte | 98314 | PO391141 · PO384206 |
+| `acteur.mandats.mandat[].libelle` | texte/vide | 6036 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
+| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6036 | PM773756 · PM789978 |
+| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6036 | PM769451 · PM786854 |
 | `acteur.mandats.mandat[].suppleants` | vide | 4919 |  |
 | `acteur.mandats.mandat[].chambre` | vide | 3370 |  |
 | `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3370 | Auvergne-Rhône-Alpes · Hauts-de-France |
@@ -318,14 +318,14 @@ comme facultatives.
         {
           "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
           "@xsi:type": "MandatSimple_Type",
-          "uid": "PM806614",
+          "uid": "PM803674",
           "acteurRef": "PA793146",
-          "legislature": null,
-          "typeOrgane": "PARPOL",
-          "dateDebut": "2022-12-02",
+          "legislature": "16",
+          "typeOrgane": "API",
+          "dateDebut": "2022-09-07",
           "datePublication": null,
           "dateFin": "2024-06-09",
-          "preseance": "5",
+          "preseance": "40",
           "nominPrincipale": "1",
           "infosQualite": {
             "codeQualite": "Membre",
@@ -333,10 +333,10 @@ comme facultatives.
             "libQualiteSex": "Membre"
           },
           "organes": {
-            "organeRef": "PO761239"
+            "organeRef": "PO206064"
           }
         },
-        "... (49 entrees au total, tronque)"
+        "... (50 entrees au total, tronque)"
       ]
     }
   }
