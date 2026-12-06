@@ -2,7 +2,6 @@
 type: handover
 date: "{{DATE}}"
 branche: "{{BRANCHE}}"
-derniere_pr: "{{DERNIERE_PR}}"
 tags: [meta, handover]
 ---
 
