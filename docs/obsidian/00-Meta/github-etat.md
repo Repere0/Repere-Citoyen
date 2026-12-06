@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
 - [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
 - [#80](https://github.com/Repere0/Repere-Citoyen/pull/80) [Obsidian-Cerveau-Numerique] Vault et génération automatisée des reprises
@@ -20,6 +21,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`125c5e5`](https://github.com/Repere0/Repere-Citoyen/commit/125c5e5c7a00c650995316299b1a550cf803db52) 2026-12-06 — Collecte du 06/12/2026
+- [`93a0dec`](https://github.com/Repere0/Repere-Citoyen/commit/93a0dec5f5afd7d8400ebe5ec3f652372dec01af) 2026-12-05 — Coffre Obsidian : synchro du 05/12/2026
 - [`579c4f1`](https://github.com/Repere0/Repere-Citoyen/commit/579c4f107a0bc4983fffc43dfdb138dc1c58684d) 2026-12-05 — Collecte du 05/12/2026
 - [`efab22c`](https://github.com/Repere0/Repere-Citoyen/commit/efab22cab7d549390777ccf1200fbf90b2baaa0a) 2026-12-04 — Coffre Obsidian : synchro du 04/12/2026
 - [`ebea50b`](https://github.com/Repere0/Repere-Citoyen/commit/ebea50b1a14915298813c342f42176c330489c62) 2026-12-04 — Collecte du 04/12/2026
@@ -33,6 +36,4 @@ genere: true
 - [`e687ce4`](https://github.com/Repere0/Repere-Citoyen/commit/e687ce433dd3cffe0046782a0488d2c37f6e0e21) 2026-12-03 — refonte desktop : tests de la nouvelle architecture, partage du budget depuis Ma commune, design system
 - [`e8a5d85`](https://github.com/Repere0/Repere-Citoyen/commit/e8a5d85c8c5601fbee2216e1349628eb21cdea54) 2026-12-03 — refonte desktop, lot 5 : quiz en grande carte centrée, réponses en grille 2 x 2 ; Outils en quatre colonnes
 - [`21f3717`](https://github.com/Repere0/Repere-Citoyen/commit/21f37172b333b10ecd22052a97e98a12ec6e5020) 2026-12-03 — refonte desktop, lot 4 : Qui décide, cercles en grand à gauche, détail d'un niveau à droite
-- [`5b3facb`](https://github.com/Repere0/Repere-Citoyen/commit/5b3facb22d2ef9e724a2da9a44eb3382a8c60fd1) 2026-12-03 — refonte desktop, lot 3 : Le Parlement en 60/40, hémicycle en grand, fil des votes et fiche dans le panneau de droite
-- [`94c92e2`](https://github.com/Repere0/Repere-Citoyen/commit/94c92e2ddad02695f1a686be7a8d194d5a97fea2) 2026-12-03 — refonte desktop, lot 2 : Ma commune en trois colonnes (30/40/30), sans défilement de page
 
