@@ -4,6 +4,11 @@
  * facon ; packages/ui les re-exporte. */
 /* « mise a jour du 2026-07-29 » est une date de machine. Vu sur une capture : un
    ecran qui explique des comptes publics ne peut pas ecrire ses dates en ISO. */
+const dateValide = m => {
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+};
+
 export function dateFr(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
   if (!m || !dateValide(m)) return v;
@@ -56,7 +61,7 @@ export function heureFr(iso) {
    les moteurs JavaScript des telephones. 07/10/2026. */
 export function jourCourt(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-  if (!m) return "";
+  if (!m || !dateValide(m)) return "";
   return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()];
 }
 
