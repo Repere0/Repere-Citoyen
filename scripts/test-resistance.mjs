@@ -5,7 +5,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { valeur, population, rapports, dernierExercice, evolution } from "../mono/packages/core/src/comptes.js";\nimport { positionsFiables, positionSur, decompte } from "../mono/packages/core/src/votes.js";\nimport { dateFr, jourFr } from "../mono/packages/core/src/format.js";\nimport { comptesAbsents } from "../mono/packages/core/src/phrases-comptes.js";\nimport { mots } from "../mono/packages/core/src/recherche.js";
+import { valeur, population, rapports, dernierExercice, evolution } from "../mono/packages/core/src/comptes.js";
+import { positionsFiables, positionSur, decompte } from "../mono/packages/core/src/votes.js";
+import { dateFr, jourFr } from "../mono/packages/core/src/format.js";
+import { comptesAbsents } from "../mono/packages/core/src/phrases-comptes.js";
+import { mots } from "../mono/packages/core/src/recherche.js";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "repere-fuzz-"));
 let cas = 0;
