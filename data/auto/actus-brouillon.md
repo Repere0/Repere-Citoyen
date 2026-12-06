@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-05T14:50:25.796Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-06T14:48:48.512Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -848,15 +848,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://ferrieres-en-brie.com/2026/12/04/depot-de-sapins/?utm_source=rss&utm_medium=rss&utm_campaign=depot-de-sapins
   - Résumé : Du lundi 21 décembre 2026 au vendredi 29 janvier 2027, déposez votre sapin de Noël pour qu’il soit recyclé. The post Dépôt de sapins first appeared on Ville de Ferrières-en-Brie.
 
-- **Noël des enfants**
-  - Date : 2026-12-04
-  - Lien : https://ferrieres-en-brie.com/2026/12/04/noel-des-enfants/?utm_source=rss&utm_medium=rss&utm_campaign=noel-des-enfants
-  - Résumé : Rendez-vous le samedi 5 décembre 2026, de 9 h 30 à 17 h 30, à la salle des fêtes. The post Noël des enfants first appeared on Ville de Ferrières-en-Brie.
-
 - **Le CCAS s’engage pour l’accès à la culture des seniors**
   - Date : 2026-02-17
   - Lien : https://ferrieres-en-brie.com/2026/02/17/le-ccas-sengage-pour-lacces-a-la-culture-des-seniors/?utm_source=rss&utm_medium=rss&utm_campaign=le-ccas-sengage-pour-lacces-a-la-culture-des-seniors
   - Résumé : Culture & Loisirs Le CCAS s’engage pour l’accès à la culture des seniors Publié le 17 février 2026 Bonne nouvelle pour les amateurs de cinéma ! ] The post Le CCAS s’engage pour l’accès à la culture des seniors first appeared on Ville de Ferrières-en-Brie.
+
+- **Alerte SMS**
+  - Date : 2025-12-09
+  - Lien : https://ferrieres-en-brie.com/2025/12/09/alerte-sms/?utm_source=rss&utm_medium=rss&utm_campaign=alerte-sms
+  - Résumé : Vie municipale & Institutionnelle ALERTE SMS TÉLÉCHARGER Système d’alertes et d’informations à la population. Ce système permet l’envoi d’un SMS afin d’informer et/ou d’alerter efficacement et rapidement les habitants qui le souhaitent.
 
 ## La Ferté-sous-Jouarre (77183)
 
@@ -877,6 +877,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## La Genevraye (77202)
 
+- **CPTS Sud 77 : Consultations d’urgence à Nemours**
+  - Date : 2026-12-05
+  - Lien : https://lagenevraye.fr/cpts-sud-77-consultations-durgence-a-nemours/?utm_source=rss&utm_medium=rss&utm_campaign=cpts-sud-77-consultations-durgence-a-nemours
+  - Résumé : Vous avez besoin de consulter un médecin lorsque les cabinets médicaux sont fermés ? Rhumes, grippes, angines, infections hivernales… Avec l’arrivée de l’hiver, les virus circulent et les besoins de […] L’article CPTS Sud 77 : Consultations d’urgence à Nemours est apparu en premier sur Commune…
+
 - **Commissions de contrôle de la régularité des listes électorales**
   - Date : 2026-11-26
   - Lien : https://lagenevraye.fr/commissions-de-controle-de-la-regularite-des-listes-electorales/?utm_source=rss&utm_medium=rss&utm_campaign=commissions-de-controle-de-la-regularite-des-listes-electorales
@@ -886,11 +891,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-25
   - Lien : https://lagenevraye.fr/reunion-du-conseil-municipal-du-02-novembre-2026/?utm_source=rss&utm_medium=rss&utm_campaign=reunion-du-conseil-municipal-du-02-novembre-2026
   - Résumé : Liste des délibérations du Conseil Municipal du 2 novembre 2026 Procès verbal du Conseil Municipal du 02 novembre 2026 L’article Réunion du Conseil Municipal du 02 novembre 2026 est apparu en premier sur Commune de La Genevraye.
-
-- **Réunion du Conseil Municipal du 07 septembre 2026**
-  - Date : 2026-11-25
-  - Lien : https://lagenevraye.fr/reunion-du-conseil-municipal-du-07-septembre-2026/?utm_source=rss&utm_medium=rss&utm_campaign=reunion-du-conseil-municipal-du-07-septembre-2026
-  - Résumé : Liste des délibérations du Conseil Municipal du 7 septembre 2026 Procès verbal du Conseil Municipal du 07 septembre 2026 L’article Réunion du Conseil Municipal du 07 septembre 2026 est apparu en premier sur Commune de La Genevraye.
 
 ## Giremoutiers (77206)
 
@@ -1473,6 +1473,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Mammès (77419)
 
+- **FCPE : marché de Noël à Vernou**
+  - Date : 2026-12-06
+  - Lien : https://www.saint-mammes.com/fcpe-marche-de-noel-a-vernou/
+  - Résumé : Marché de Noël L’association de parents d’élèves FCPE de Vernou organise un marché de Noël : dimanche 6 décembre de 10h à 18hà la salle des associations de Vernou L’article FCPE : marché de Noël à Vernou est apparu en premier sur Village de Saint-Mammès.
+
 - **Sondage : jours & horaires bibliothèque**
   - Date : 2026-12-04
   - Lien : https://www.saint-mammes.com/sondage-jours-horaires-bibliotheque/
@@ -1482,18 +1487,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.saint-mammes.com/ccas-fermeture-exceptionnelle/
   - Résumé : Le Centre Communal d’Action Sociale sera exceptionnellement fermé du 21 décembre 2026 au 3 janvier 2027. Réouverture le lundi 4 janvier 2027.
-
-- **Don du sang**
-  - Date : 2026-12-01
-  - Lien : https://www.saint-mammes.com/don-du-sang/
-  - Résumé : Dates des prochaines collectes Collectes de décembre 2026 : Moret le 01/12 de 15h00 à 19h30, salle Roland Dagnaud Fontainebleau le 09/12 de 15h00 à 19h30, Hôtel de Ville Montereau le 26/12 de 10h30 à 15h30, salle Nodet-Semisoroff Champagne le 30/12 de 15h00 à 19h30, salle Marcel Pagnol Tous les…
-
-## Saint-Ouen-en-Brie (77428)
-
-- **Marché de Noël**
-  - Date : 2026-11-10
-  - Lien : https://saintouenenbrie.fr/2026/11/10/marche-de-noel-3/
-  - Résumé : 
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -2031,6 +2024,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Auteuil (78034)
 
+- **Fin du ramassage des déchets verts le jeudi 10 décembre 2026**
+  - Date : 2026-12-06
+  - Lien : https://www.auteuil-le-roi.fr/fin-du-ramassage-des-dechets-verts-le-jeudi-10-decembre-2026/
+  - Résumé : Les bacs marrons doivent être sortis UNIQUEMENT la veille (mercredi) à partir de 18h ou le matin – collecte réalisée le jeudi après-midi sur Auteuil-Le-Roi. fr/CCCY/GidedSECURE Ces composteurs permettent de diminuer très fortement la […] The post Fin du ramassage des déchets verts le jeudi 10…
+
 - **L’Oiseau Lire : Grande braderie du samedi 5 décembre 2026**
   - Date : 2026-11-24
   - Lien : https://www.auteuil-le-roi.fr/loiseau-lire-grande-braderie-du-samedi-5-decembre-2026/
@@ -2040,11 +2038,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-24
   - Lien : https://www.auteuil-le-roi.fr/club-de-loisirs-auteuillois-animation-du-mercredi-25-novembre-2026/
   - Résumé : Le Club de Loisirs Auteuillois vous invite à une après-midi jeux avec goûter de l’amitié, le mercredi 25 novembre 2026 de 14h30 à 17h à la salle intergénérationnelle située dans le parc de la Mairie. The post Club de Loisirs Auteuillois : Animation du mercredi 25 novembre 2026 appeared first on…
-
-- **Marché de Noël du dimanche 29 novembre 2026**
-  - Date : 2026-11-22
-  - Lien : https://www.auteuil-le-roi.fr/marche-de-noel-du-dimanche-29-novembre-2026/
-  - Résumé : La Mairie d’Auteuil-Le-Roi organise son traditionnel marché de Noël le dimanche 29 novembre 2026 de 10h à 18h à la salle des fêtes située Chemin aux bœufs. Une vingtaine de commerçants et artisans locaux seront présents pour vous présenter leurs produits et prendre vos commandes pour les…
 
 ## Autouillet (78036)
 
@@ -2222,23 +2215,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.conflans-sainte-honorine.fr/evenements/votre-week-end-a-conflans-du-4-au-6-decembre-2026/
   - Résumé : Retrouvez tous les événements de votre week-end à Conflans-Sainte-Honorine dans notre agenda !
-
-## Cravent (78188)
-
-- **Panneau pocket**
-  - Date : 2026-11-20
-  - Lien : https://www.mairiedecravent.fr/2026/11/20/panneau-pocket/
-  - Résumé : com L’application mobile d’informations et d’alertes n°1 en France avec plus de 9 700 collectivités équipées.
-
-- **Aides financières .**
-  - Date : 2026-11-20
-  - Lien : https://www.mairiedecravent.fr/2026/11/20/aide-financiere-fr-toutes-les-aides-scolaires/
-  - Résumé : https://www.aide-finance.fr/toutes-les-aides-scolaires Les aides financières pour les élèves et parents d’élèves de la maternelle aux études supérieures La scolarité des enfants, adolescents et jeunes adultes induit Site du village de Cravent 78270
-
-- **La maison France Services**
-  - Date : 2026-11-20
-  - Lien : https://www.mairiedecravent.fr/2026/11/20/2646/
-  - Résumé : France Services vous accompagne dans vos démarches administratives.
 
 ## Dammartin-en-Serve (78192)
 
@@ -2656,6 +2632,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Rochefort-en-Yvelines (78522)
 
+- **Menus des cantines des écoles de Rochefort-en-Yvelines et de Longvilliers – semaines du 7 au 11 décembre et du 14 au 18 décembre 2026**
+  - Date : 2026-12-06
+  - Lien : https://www.rey78.fr/actualites/menus-des-cantines-des-ecoles-de-rochefort-en-yvelines-et-de-longvilliers-semaine-du-7-au-11-decembre-et-du-14-au-18-decembre-2026/
+  - Résumé : 
+
 - **Arrêté de circulation au Bourgneuf –  Rochefort-en-Yvelines du 7 au 27 décembre 2026**
   - Date : 2026-12-04
   - Lien : https://www.rey78.fr/actualites/arrete-de-circulation-sur-d149-aux-petits-chaillots-rochefort-en-yvelines/
@@ -2665,11 +2646,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.rey78.fr/agenda/balades-des-guides-de-parc-prochaine-date-le-13-decembre-2026/
   - Résumé : Les balades des guides de Parc prochaine date ! Et si vous partiez à la découverte d’un parcours atypique entre les bruyères, les fougères et autres végétaux tout en découvrant des points de vue remarquables sur le village de Rochefort-en-Yvelines et la Vallée de la Rabette ?
-
-- **6 bonnes raisons de passer les fêtes à Rambouillet Territoires !**
-  - Date : 2026-12-03
-  - Lien : https://www.rey78.fr/agenda/6-bonnes-raisons-de-passer-les-fetes-a-rambouillet-territoires/
-  - Résumé : Accédez à l’agenda de Rambouillet Territoires en cliquant sur ce lien
 
 ## Saint-Cyr-l'École (78545)
 
@@ -3114,6 +3090,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Courson-Monteloup (91186)
 
+- **Conseil Municipal du 27 novembre 2026**
+  - Date : 2026-12-05
+  - Lien : https://courson-monteloup.fr/conseil-municipal-du-27-novembre-2026/
+  - Résumé : Le conseil municipal s’est réuni en séance ordinaire le vendredi 27 novembre 2026 à 20h30 en mairie.
+
 - **Balade thermique annulée : dites-nous pourquoi**
   - Date : 2026-11-21
   - Lien : https://courson-monteloup.fr/balade-thermique-annulee-dites-nous-pourquoi/
@@ -3123,11 +3104,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-21
   - Lien : https://courson-monteloup.fr/reseau-de-bus-donnez-votre-avis-a-ile-de-france-mobilites-jusquau-31-decembre/
   - Résumé : Île-de-France Mobilités mène, du 5 octobre au 31 décembre 2026, une concertation pour recueillir l’avis des habitants sur leur réseau
-
-- **Activités de Noël et feu d’artifice le vendredi 4 décembre**
-  - Date : 2026-11-21
-  - Lien : https://courson-monteloup.fr/activites-de-noel-et-feu-dartifice-le-vendredi-4-decembre/
-  - Résumé : Vendredi 4 décembre : décorations de Noël et sapin à l'école Henry Peyret à partir de 17h15, puis feu d'artifice au City Stade vers 18h30.
 
 ## D'Huison-Longueville (91198)
 
@@ -3612,10 +3588,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://souzylabriche.fr/2026/11/22/extinction-progressive-de-lencaissement-des-cheques-dans-le-secteur-local-dici-lete-2027/
   - Résumé : 
 
-- **La CCEJR interroge les jeunes !**
-  - Date : 2026-11-22
-  - Lien : https://souzylabriche.fr/2026/11/22/la-ccejr-interroge-les-jeunes/
-  - Résumé : 
+- **Calendrier des rippeurs**
+  - Date : 2026-11-11
+  - Lien : https://souzylabriche.fr/2026/11/11/calendrier-des-eboueurs/
+  - Résumé : Depuis quelques jours des agents de la société SEMAER qui collecte nos déchets, sur leur propre initiative et temps personnel, viennent à votre rencontre pour … Continuer la lecture de « Calendrier des rippeurs »
 
 ## Le Val-Saint-Germain (91630)
 
@@ -4014,11 +3990,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Arcueil (94003)
 
-- **Mmmmmh j’aime les vers…**
-  - Date : 2026-12-04
-  - Lien : https://www.arcueil.fr/evenement/mmmmmh-jaime-les-vers/
-  - Résumé : Quand les mots deviennent dessins : initie-toi à l'art du calligramme ! Accès libre.
-
 - **Réveillon solidaire**
   - Date : 2026-12-01
   - Lien : https://www.arcueil.fr/evenement/reveillon-solidaire/
@@ -4028,6 +3999,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-01
   - Lien : https://www.arcueil.fr/evenement/jardin-partage-7/
   - Résumé : Moment partagé pour l'entretien du jardin de la Maison des Solidarités
+
+- **Ça joue ô grenier**
+  - Date : 2026-12-01
+  - Lien : https://www.arcueil.fr/evenement/ca-joue-o-grenier-11/
+  - Résumé : Temps de jeu partagé parents-enfants
 
 ## Créteil (94028)
 
@@ -4108,23 +4084,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-18
   - Lien : https://maisons-alfort.fr/le-sport-decouverte-du-mois-le-tennis-de-table-3/
   - Résumé : L’article Le Sport découverte du mois : le tennis de table ! est apparu en premier sur Maisons-Alfort.
-
-## Mandres-les-Roses (94047)
-
-- **Collecte de jouets, de confiseries et de vêtements au profit des Restos du Cœur**
-  - Date : 2026-12-01
-  - Lien : https://www.mandreslesroses.fr/collecte-de-jouets-de-confiseries-et-de-vetements-au-profit-des-restos-du-coeur
-  - Résumé : Le CMEJ organise une collecte solidaire les 12 et 13 décembre au profit des Restos du Cœur. L’article Collecte de jouets, de confiseries et de vêtements au profit des Restos du Cœur est apparu en premier sur Ville de Mandres les Roses.
-
-- **Retour en Images – Festival de l’Humour**
-  - Date : 2026-12-01
-  - Lien : https://www.mandreslesroses.fr/retour-en-images-festival-de-lhumour
-  - Résumé : Retour en images sur le Festival de l'humour. L’article Retour en Images – Festival de l’Humour est apparu en premier sur Ville de Mandres les Roses.
-
-- **Retour en Images – Illuminations de la Ferme de Monsieur**
-  - Date : 2026-11-30
-  - Lien : https://www.mandreslesroses.fr/retour-en-images-illuminations-de-la-ferme-de-monsieur
-  - Résumé : Revivez en images la soirée des illuminations de Noël dans la cour de la Ferme de Monsieur. L’article Retour en Images – Illuminations de la Ferme de Monsieur est apparu en premier sur Ville de Mandres les Roses.
 
 ## Nogent-sur-Marne (94052)
 
@@ -4220,10 +4179,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Vitry-sur-Seine (94081)
 
-- **Thermo-sur-Seine : À vous de décider**
+- **Thermo-sur-Seine : votation citoyenne de 9h à 18h**
   - Date : 2026-12-04
   - Lien : https://www.vitry94.fr/thermo-sur-seine-a-vous-de-decider/
-  - Résumé : Les Vitriotes et les Vitriots sont appelés aux urnes le dimanche 6 décembre pour donner leur avis sur le projet Thermo-sur-Seine. Une votation citoyenne, à l’issue de plusieurs mois de concertation, ouverte dès 16 ans et aux résidents étrangers, Dimanche 6 décembre, de 9 heures à 18 heures, une…
+  - Résumé : Les Vitriotes et les Vitriots sont appelés aux urnes, aujourd’hui, dimanche 6 décembre, pour donner leur avis sur le projet Thermo-sur-Seine. Une votation citoyenne ouverte dès 16 ans et aux résidents étrangers, Dimanche 6 décembre, de 9 heures à 18 heures, une votation citoyenne permettra aux…
 
 - **Le roman noir explore les fractures de la société**
   - Date : 2026-12-03
@@ -5086,10 +5045,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://vigny.fr/2026/11/29/lieux-daccueil-parents-enfants-spectacle-musical/
   - Résumé : L’article Lieux d’accueil parents / enfants – spectacle musical est apparu en premier sur Vigny.
 
-- **Téléthon – Sapins de Noël**
-  - Date : 2026-11-28
-  - Lien : https://vigny.fr/2026/11/28/telethon-sapins-de-noel/
-  - Résumé : L’article Téléthon – Sapins de Noël est apparu en premier sur Vigny.
+- **Marché de Noël – samedi 12 et dimanche 13 décembre**
+  - Date : 2026-11-27
+  - Lien : https://vigny.fr/2026/11/27/marche-de-noel-samedi-12-et-dimanche-13-decembre/
+  - Résumé : L’article Marché de Noël – samedi 12 et dimanche 13 décembre est apparu en premier sur Vigny.
 
 ## Villaines-sous-Bois (95660)
 

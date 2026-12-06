@@ -33,8 +33,8 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.etatCivil.infoNaissance.villeNais` | texte | 2155 | Lille · Fontevraud-l'Abbaye |
 | `acteur.etatCivil.infoNaissance.depNais` | texte | 2000 | Nord · Maine-et-Loire |
 | `acteur.etatCivil.infoNaissance.paysNais` | texte | 1790 | France · Maroc |
-| `acteur.etatCivil.dateDeces.@xmlns:xsi` | texte | 2725 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.etatCivil.dateDeces.@xsi:nil` | texte | 2725 | true |
+| `acteur.etatCivil.dateDeces.@xmlns:xsi` | texte | 2724 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.etatCivil.dateDeces.@xsi:nil` | texte | 2724 | true |
 | `acteur.profession.libelleCourant` | texte | 2082 | Ancien directeur d'une société de recrutement · Inspecteur général de l'équipement |
 | `acteur.profession.socProcINSEE.catSocPro` | texte | 2103 | Anciens artisans, commerçants, chefs d'entreprise · Cadres de la fonction publique, professions intellectuelles et  artistiques |
 | `acteur.profession.socProcINSEE.famSocPro` | texte | 2103 | Retraités · Cadres et professions intellectuelles supérieures |
@@ -56,24 +56,24 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse[].ville` | texte/vide | 2804 | Paris 07 SP · Cenon |
 | `acteur.adresses.adresse[].valElec` | texte/vide | 6201 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
-| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98435 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.mandats.mandat[].@xsi:type` | texte | 98435 | MandatSimple_Type · MandatMission_Type |
-| `acteur.mandats.mandat[].uid` | texte | 98435 | PM391145 · PM15423365 |
-| `acteur.mandats.mandat[].acteurRef` | texte | 98435 | PA1001 · PA1002 |
-| `acteur.mandats.mandat[].legislature` | texte/vide | 98435 | 13 · 14 |
-| `acteur.mandats.mandat[].typeOrgane` | texte | 98435 | DELEGBUREAU · GOUVERNEMENT |
-| `acteur.mandats.mandat[].dateDebut` | texte | 98435 | 2007-06-28 · 2010-03-22 |
-| `acteur.mandats.mandat[].datePublication` | texte/vide | 98435 | 2010-03-23 · 2012-06-27 |
-| `acteur.mandats.mandat[].dateFin` | texte/vide | 98435 | 2008-10-08 · 2010-11-13 |
-| `acteur.mandats.mandat[].preseance` | texte/vide | 98435 | 24 · 50 |
-| `acteur.mandats.mandat[].nominPrincipale` | texte | 98435 | 0 · 1 |
-| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98435 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98435 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98435 | Membre · membre |
-| `acteur.mandats.mandat[].organes.organeRef` | texte | 98314 | PO391141 · PO384206 |
-| `acteur.mandats.mandat[].libelle` | texte/vide | 6036 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
-| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6036 | PM773756 · PM789978 |
-| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6036 | PM769451 · PM786854 |
+| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98465 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.mandats.mandat[].@xsi:type` | texte | 98465 | MandatSimple_Type · MandatMission_Type |
+| `acteur.mandats.mandat[].uid` | texte | 98465 | PM391145 · PM15423365 |
+| `acteur.mandats.mandat[].acteurRef` | texte | 98465 | PA1001 · PA1002 |
+| `acteur.mandats.mandat[].legislature` | texte/vide | 98465 | 13 · 14 |
+| `acteur.mandats.mandat[].typeOrgane` | texte | 98465 | DELEGBUREAU · GOUVERNEMENT |
+| `acteur.mandats.mandat[].dateDebut` | texte | 98465 | 2007-06-28 · 2010-03-22 |
+| `acteur.mandats.mandat[].datePublication` | texte/vide | 98465 | 2010-03-23 · 2012-06-27 |
+| `acteur.mandats.mandat[].dateFin` | texte/vide | 98465 | 2008-10-08 · 2010-11-13 |
+| `acteur.mandats.mandat[].preseance` | texte/vide | 98465 | 24 · 50 |
+| `acteur.mandats.mandat[].nominPrincipale` | texte | 98465 | 0 · 1 |
+| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98465 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98465 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98465 | Membre · membre |
+| `acteur.mandats.mandat[].organes.organeRef` | texte | 98344 | PO391141 · PO384206 |
+| `acteur.mandats.mandat[].libelle` | texte/vide | 6044 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
+| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6044 | PM773756 · PM789978 |
+| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6044 | PM769451 · PM786854 |
 | `acteur.mandats.mandat[].suppleants` | vide | 4919 |  |
 | `acteur.mandats.mandat[].chambre` | vide | 3370 |  |
 | `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3370 | Auvergne-Rhône-Alpes · Hauts-de-France |
@@ -92,7 +92,7 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.etatCivil.infoNaissance.paysNais.@xsi:nil` | texte | 1210 | true |
 | `acteur.etatCivil.ident.trigramme` | texte | 524 | ADA · JGD |
 | `acteur.uri_hatvp` | texte | 523 | https://www.hatvp.fr/pages_nominatives/david-alain · https://www.hatvp.fr/pages_nominatives/guedj-jerome |
-| `acteur.etatCivil.dateDeces` | texte | 275 | 2025-02-16 · 2022-01-01 |
+| `acteur.etatCivil.dateDeces` | texte | 276 | 2025-02-16 · 2022-01-01 |
 | `acteur.mandats.mandat[].suppleants.suppleant.dateDebut` | texte | 1030 | 2002-06-19 · 2002-12-15 |
 | `acteur.mandats.mandat[].suppleants.suppleant.dateFin` | texte/vide | 1030 | 2007-06-19 · 2012-06-19 |
 | `acteur.mandats.mandat[].suppleants.suppleant.suppleantRef` | texte | 1030 | PA267501 · PA333972 |

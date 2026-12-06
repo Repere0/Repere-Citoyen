@@ -1,15 +1,15 @@
 {
- "execute_le": "2026-12-05T14:44:16Z",
+ "execute_le": "2026-12-06T14:42:51Z",
  "sources": [
   {
    "cle": "agenda_an",
    "titre": "Assemblee nationale — reunions (seance, commissions, enquetes)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip",
-   "tentee_le": "2026-12-05T14:44:16Z",
+   "tentee_le": "2026-12-06T14:42:51Z",
    "http": 200,
    "octets": 9053515,
-   "empreinte": "edae41919df55e1d",
-   "secondes": 1.3,
+   "empreinte": "15bff84eb9d0e822",
+   "secondes": 0.4,
    "ok": true,
    "tentatives": [
     "ok"
@@ -19,11 +19,11 @@
    "cle": "senateurs",
    "titre": "Senat — base Senateurs (dernier etat connu, ODSEN_GENERAL)",
    "url": "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv",
-   "tentee_le": "2026-12-05T14:44:18Z",
+   "tentee_le": "2026-12-06T14:42:51Z",
    "http": 200,
    "octets": 443277,
    "empreinte": "7f0d2cf646c46e30",
-   "secondes": 2.3,
+   "secondes": 1.6,
    "ok": true,
    "tentatives": [
     "ok"
@@ -33,11 +33,11 @@
    "cle": "organes_an",
    "titre": "Assemblee nationale — acteurs, mandats et organes (historique)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
-   "tentee_le": "2026-12-05T14:44:20Z",
+   "tentee_le": "2026-12-06T14:42:53Z",
    "http": 200,
-   "octets": 13772353,
-   "empreinte": "9fed73b0ac8dda7f",
-   "secondes": 1.0,
+   "octets": 13773513,
+   "empreinte": "9cdd5bf7041fc024",
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -47,11 +47,11 @@
    "cle": "questions_gouvernement",
    "titre": "Assemblée nationale — Questions au Gouvernement",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_gouvernement/Questions_gouvernement.json.zip",
-   "tentee_le": "2026-12-05T14:44:21Z",
+   "tentee_le": "2026-12-06T14:42:54Z",
    "http": 200,
    "octets": 5943723,
-   "empreinte": "8720756418d03a34",
-   "secondes": 1.0,
+   "empreinte": "6b5b9a08702c88f6",
+   "secondes": 1.9,
    "ok": true,
    "tentatives": [
     "ok"
@@ -61,11 +61,11 @@
    "cle": "scrutins_an",
    "titre": "Assemblee nationale — scrutins publics",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
-   "tentee_le": "2026-12-05T14:44:22Z",
+   "tentee_le": "2026-12-06T14:42:56Z",
    "http": 200,
    "octets": 31915829,
-   "empreinte": "2799164221012f02",
-   "secondes": 1.2,
+   "empreinte": "9735eb0b8fa90b49",
+   "secondes": 0.4,
    "ok": true,
    "tentatives": [
     "ok"
@@ -75,11 +75,11 @@
    "cle": "dossiers_an",
    "titre": "Assemblee nationale — dossiers legislatifs",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
-   "tentee_le": "2026-12-05T14:44:24Z",
+   "tentee_le": "2026-12-06T14:42:56Z",
    "http": 200,
    "octets": 11569899,
-   "empreinte": "8d8311569a35daa2",
-   "secondes": 0.9,
+   "empreinte": "2405fc7b377afcfe",
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -89,11 +89,11 @@
    "cle": "circos_min",
    "titre": "Communes et cantons par circonscription legislative (ministere de l'Interieur, 2017)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4",
-   "tentee_le": "2026-12-05T14:44:25Z",
+   "tentee_le": "2026-12-06T14:42:57Z",
    "http": 200,
    "octets": 1682216,
    "empreinte": "46ff9b58d8ee4cb6",
-   "secondes": 2.7,
+   "secondes": 1.5,
    "ok": true,
    "tentatives": [
     "ok"
@@ -103,11 +103,11 @@
    "cle": "circos_bv",
    "titre": "Bureaux de vote et leur circonscription legislative (derive des resultats 2022)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b",
-   "tentee_le": "2026-12-05T14:44:28Z",
+   "tentee_le": "2026-12-06T14:42:58Z",
    "http": 200,
    "octets": 5302597,
    "empreinte": "49cf4eeff6b6f9b6",
-   "secondes": 3.0,
+   "secondes": 1.6,
    "ok": true,
    "tentatives": [
     "ok"
