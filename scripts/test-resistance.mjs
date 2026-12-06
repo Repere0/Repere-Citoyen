@@ -31,7 +31,9 @@ try {
   fs.writeFileSync(invalide, '{"commune":', "utf8");
   assert.throws(() => JSON.parse(fs.readFileSync(invalide, "utf8")), SyntaxError, "un JSON invalide doit produire une erreur de parsing explicite");
   assert.equal(valeur([10, 0, 0], 0).zero, true, "un zéro publié reste un zéro, il n'est pas assimilé à une absence");
-  assert.match(comptesAbsents("").titre, /comptes ne figurent pas/);\n  assert.equal(dateFr("1800-99-99"), "1800-99-99", "une date impossible reste explicitement non reformattée");\n  assert.equal(jourFr("1800-99-99"), "", "une date impossible ne reçoit pas de jour de semaine inventé");
+  assert.match(comptesAbsents("").titre, /comptes ne figurent pas/);
+  assert.equal(dateFr("1800-99-99"), "1800-99-99", "une date impossible reste explicitement non reformattée");
+  assert.equal(jourFr("1800-99-99"), "", "une date impossible ne reçoit pas de jour de semaine inventé");
   console.log(`Résistance validée : ${cas} structures aberrantes et 1 JSON corrompu testés.`);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
