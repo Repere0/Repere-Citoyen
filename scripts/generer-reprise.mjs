@@ -17,7 +17,7 @@ const requestedDate = process.argv.find((arg) => arg.startsWith("--date="))?.sli
 if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) throw new Error("Date invalide; format attendu : AAAA-MM-JJ.");
 
 const repo = JSON.parse(run(["repo", "view", "--json", "nameWithOwner,defaultBranchRef"]));
-const main = repo.defaultBranchRef.name;
+const main = repo.defaultBranchRef.name;\nconst branches = JSON.parse(run(["api", "--paginate", `repos/${repo.nameWithOwner}/branches?per_page=100`, "--jq", ".[].name"]));\nconst pullRequests = JSON.parse(run(["pr", "list", "-R", repo.nameWithOwner, "--state", "open", "--limit", "100", "--json", "number,title,url,headRefName,baseRefName,isDraft"]));
 const currentBranch = execFileSync("git", ["branch", "--show-current"], { cwd: root, encoding: "utf8" }).trim() || main;
 const merged = JSON.parse(run(["pr", "list", "-R", repo.nameWithOwner, "--state", "merged", "--limit", "200", "--json", "number,title,mergedAt,url"]));
 merged.sort((a, b) => Date.parse(b.mergedAt) - Date.parse(a.mergedAt));
@@ -45,7 +45,7 @@ let output = readFileSync(templatePath, "utf8");
 const priorities = [...issueTasks, ...nextSteps.slice(0, 3 - issueTasks.length).map((task) => `- [ ] ${task}`)];
 while (priorities.length < 3) priorities.push("- [ ] Priorité à documenter par le mainteneur.");
 const replacements = {
-  "{{DATE}}": requestedDate, "{{BRANCHE}}": currentBranch, "{{MAIN}}": main, "{{DERNIERE_PR}}": lastPr,
+  "{{DATE}}": requestedDate, "{{BRANCHE}}": currentBranch, "{{MAIN}}": main, "{{DERNIERE_PR}}": lastPr,\n  "{{BRANCHES}}": branches.map((name) => `- \`${name}\``).join("\\n") || "Aucune branche trouvée.",\n  "{{PR_OUVERTES}}": pullRequests.length ? pullRequests.map((pr) => `- [#${pr.number} — ${markdownText(pr.title)}](${pr.url}) (${pr.headRefName} → ${pr.baseRefName}${pr.isDraft ? ", brouillon" : ""})`).join("\\n") : "Aucune PR ouverte.",
   "{{INVARIANTS}}": invariants,
   "{{PRIORITES}}": priorities.slice(0, 3).join("\n"),
   "{{SPECS}}": specs.length ? specs.map((spec) => `- [[${spec.name.replace(/\.md$/, "")}]] — ${spec.title} (${spec.status})`).join("\n") : "Aucune spec en cours.",
