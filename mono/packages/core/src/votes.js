@@ -78,6 +78,7 @@ export function decompte(d) {
  * Le banc echoue si une seconde definition apparait. */
 export function positionsFiables(cat, pos) {
   if (!cat || !pos || !Array.isArray(cat.scrutins) || !pos.positions) return false;
+  if (cat.scrutins.some(sc => !sc || typeof sc !== "object" || sc.n === null || sc.n === undefined)) return false;
   const numeros = new Set(cat.scrutins.map(sc => sc.n));
   for (const n of Object.keys(pos.positions)) {
     if (!numeros.has(n)) return false;
