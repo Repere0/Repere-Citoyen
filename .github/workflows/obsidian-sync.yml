@@ -23,7 +23,7 @@ jobs:
           echo "ok=$([ "$HOUR" = "18" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Récupérer le dépôt
         if: github.event_name != 'schedule' || steps.heure.outputs.ok == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4
         with:
           ref: main
           fetch-depth: 0
