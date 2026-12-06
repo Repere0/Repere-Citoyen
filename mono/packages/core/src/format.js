@@ -4,9 +4,14 @@
  * facon ; packages/ui les re-exporte. */
 /* « mise a jour du 2026-07-29 » est une date de machine. Vu sur une capture : un
    ecran qui explique des comptes publics ne peut pas ecrire ses dates en ISO. */
+const dateValide = m => {
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+};
+
 export function dateFr(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
-  if (!m) return v;
+  if (!m || !dateValide(m)) return v;
   const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
                 "août", "septembre", "octobre", "novembre", "décembre"];
   return Number(m[3]) + (m[3] === "01" ? "er" : "") + " " + mois[Number(m[2]) - 1] + " " + m[1];
@@ -15,7 +20,7 @@ export function dateFr(v) {
 /* « 13 oct. 2026 » : la date d'un badge (07/11/2026). */
 export function dateCourte(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
-  if (!m) return v;
+  if (!m || !dateValide(m)) return v;
   const mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   return Number(m[3]) + (m[3] === "01" ? "er" : "") + " " + mois[Number(m[2]) - 1] + " " + m[1];
 }
@@ -24,7 +29,7 @@ export function dateCourte(v) {
    jamais « jeudi 1 octobre » comme le produisait toLocaleDateString. */
 export function jourFr(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-  if (!m) return "";
+  if (!m || !dateValide(m)) return "";
   const jours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   /* LE JOUR DE LA SEMAINE SE LIT SUR LA DATE ECRITE, PAS SUR L'HORLOGE DE L'APPAREIL
      — 07/10/2026. `new Date("2026-10-08").getDay()` lit minuit UTC puis le convertit
@@ -56,7 +61,7 @@ export function heureFr(iso) {
    les moteurs JavaScript des telephones. 07/10/2026. */
 export function jourCourt(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-  if (!m) return "";
+  if (!m || !dateValide(m)) return "";
   return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()];
 }
 

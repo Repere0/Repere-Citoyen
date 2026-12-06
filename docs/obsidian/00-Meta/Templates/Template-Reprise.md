@@ -2,7 +2,6 @@
 type: handover
 date: "{{DATE}}"
 branche: "{{BRANCHE}}"
-derniere_pr: "{{DERNIERE_PR}}"
 tags: [meta, handover]
 ---
 
@@ -19,6 +18,14 @@ Repère est une application civique neutre qui rend lisibles les budgets, votes 
 - Branche courante : `{{BRANCHE}}`
 - Branche principale : `{{MAIN}}`
 - Dernière PR fusionnée : {{DERNIERE_PR}}
+
+### PR ouvertes
+
+{{PR_OUVERTES}}
+
+### Branches distantes
+
+{{BRANCHES}}
 
 ## Trois priorités
 

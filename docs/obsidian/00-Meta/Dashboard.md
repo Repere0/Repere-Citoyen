@@ -19,8 +19,8 @@ SORT numero ASC
 ```dataview
 TABLE issue AS "Issue", gravite AS "Gravité", statut AS "Statut", date AS "Date"
 FROM "03-Retours-Testeurs"
-WHERE type = "retour"
-SORT choice(gravite = "p0", 0, choice(gravite = "p1", 1, choice(gravite = "p2", 2, 3))) ASC, date DESC
+WHERE type = "retour" AND contains(["p0", "p1"], lower(gravite))
+SORT choice(lower(gravite) = "p0", 0, 1) ASC, date DESC
 ```
 
 ## Specs en cours
@@ -40,3 +40,7 @@ FROM "00-Meta/Handovers"
 WHERE !completed AND (text includes "P0" OR text includes "P1")
 SORT file.name DESC
 ```
+
+## Santé et couverture des données
+
+- [Rapport de couverture des communes](../../coverage.md)
