@@ -12,6 +12,7 @@ const run = (args) => {
     throw new Error(`gh ${args[0]} a échoué. Vérifiez gh auth status et l'accès au dépôt.`);
   }
 };
+const markdownText = (value) => String(value).replace(/[\r\n]+/g, " ").replace(/([\\`*_{}\[\]()#+.!|>])/g, "\\$1");
 const parisDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const requestedDate = process.argv.find((arg) => arg.startsWith("--date="))?.slice(7) ?? parisDate;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) throw new Error("Date invalide; format attendu : AAAA-MM-JJ.");
@@ -23,13 +24,12 @@ const pullRequests = JSON.parse(run(["pr", "list", "-R", repo.nameWithOwner, "--
 const currentBranch = execFileSync("git", ["branch", "--show-current"], { cwd: root, encoding: "utf8" }).trim() || main;
 const merged = JSON.parse(run(["pr", "list", "-R", repo.nameWithOwner, "--state", "merged", "--limit", "200", "--json", "number,title,mergedAt,url"]));
 merged.sort((a, b) => Date.parse(b.mergedAt) - Date.parse(a.mergedAt));
-const lastPr = merged[0] ? `[#${merged[0].number} — ${merged[0].title}](${merged[0].url}) (${merged[0].mergedAt.slice(0, 10)})` : "Aucune PR fusionnée trouvée.";
+const lastPr = merged[0] ? `[#${merged[0].number} — ${markdownText(merged[0].title)}](${merged[0].url}) (${merged[0].mergedAt.slice(0, 10)})` : "Aucune PR fusionnée trouvée.";
 const issues = JSON.parse(run(["issue", "list", "-R", repo.nameWithOwner, "--state", "open", "--limit", "1000", "--json", "number,title,url,labels,updatedAt"]));
 const priority = (issue) => {
   const labels = issue.labels.map((label) => label.name.toLowerCase());
   return labels.find((label) => /^p[0-3]$/.test(label)) ?? "p3";
 };
-const markdownText = (value) => String(value).replace(/[\r\n]+/g, " ").replace(/([\\`*_{}\[\]()#+.!|>])/g, "\\$1");
 issues.sort((a, b) => priority(a).localeCompare(priority(b)) || Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 const issueTasks = issues.slice(0, 3).map((issue) => `- [ ] ${priority(issue).toUpperCase()} — [#${issue.number} ${markdownText(issue.title)}](${issue.url})`);
 const specDir = join(root, "docs/obsidian/02-Specs");
