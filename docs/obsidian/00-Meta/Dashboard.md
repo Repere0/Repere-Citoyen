@@ -40,3 +40,4 @@ FROM "00-Meta/Handovers"
 WHERE !completed AND (text includes "P0" OR text includes "P1")
 SORT file.name DESC
 ```
+\n## Santé et couverture des données\n\n- [[Sante-Projet|État de santé du projet]]\n- [Rapport de couverture des communes](../../coverage.md)\n
