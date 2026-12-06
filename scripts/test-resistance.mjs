@@ -31,6 +31,7 @@ try {
   verifier("budget nul et nom de maire vide", { budget: [0, 0, 0], maire: "", commune: null, catalogue: {}, positions: {}, scrutin: { pour: 0, contre: 0, abstentions: 0 }, date: "1850-01-01" });
   verifier("structures absentes", {});
   verifier("tableaux tronqués et nombres extrêmes", { budget: [null, "NaN", Infinity, -1e300], maire: "É".repeat(500), commune: { comptes: { "1800": [0], "9999": [] } }, catalogue: { scrutins: [null, {}] }, positions: { positions: { "1850": null } }, scrutin: { pour: "x".repeat(500), contre: null }, date: "1800-99-99" });
+  assert.equal(positionsFiables({ scrutins: [null] }, { positions: {} }), false, "un scrutin mal formé est refusé avec un résultat propre");
   const invalide = path.join(tmp, "corrompu.json");
   fs.writeFileSync(invalide, '{"commune":', "utf8");
   assert.throws(() => JSON.parse(fs.readFileSync(invalide, "utf8")), SyntaxError, "un JSON invalide doit produire une erreur de parsing explicite");
