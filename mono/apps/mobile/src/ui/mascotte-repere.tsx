@@ -39,7 +39,7 @@ export default function MascotteRepere({ dossier, scrutin }: { dossier?: string 
     <View pointerEvents="box-none" style={{ position: "absolute", right: PAS * 4, bottom: insets.bottom + PAS * 3, zIndex: 100, alignItems: "flex-end", gap: PAS * 2 }}>
       {ouvert ? (
         <View testID="mascotte-message" accessibilityLiveRegion="polite"
-          style={{ width: 280, maxWidth: "90%", padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, shadowColor: "#000000", shadowOpacity: 0.18, shadowRadius: 12, elevation: 8 }}>
+          style={{ width: 280, maxWidth: "90%", padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, shadowColor: couleurs.sourd, shadowOpacity: 0.18, shadowRadius: 12, elevation: 8 }}>
           <Text style={TYPO.corps}>Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?</Text>
           <Text style={TYPO.note}>{resume?.texte ?? "Je n'ai pas encore d'explication pour ce texte, mais je travaille dessus !"}</Text>
         </View>
