@@ -9,6 +9,8 @@ genere: true
 
 ### PR ouvertes
 
+- [#85](https://github.com/Repere0/Repere-Citoyen/pull/85) [Mistral & Mascotte] Extraction des lois et compagnon civique
+- [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
 - [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
@@ -21,6 +23,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ae24c0a`](https://github.com/Repere0/Repere-Citoyen/commit/ae24c0a990feddf80bdd924451db486a753bd527) 2026-12-07 — Collecte du 07/12/2026
+- [`a3e5b4f`](https://github.com/Repere0/Repere-Citoyen/commit/a3e5b4f1ab690776e6fe1b5d0df9d8ab303eb6ee) 2026-12-06 — Coffre Obsidian : synchro du 06/12/2026
 - [`125c5e5`](https://github.com/Repere0/Repere-Citoyen/commit/125c5e5c7a00c650995316299b1a550cf803db52) 2026-12-06 — Collecte du 06/12/2026
 - [`93a0dec`](https://github.com/Repere0/Repere-Citoyen/commit/93a0dec5f5afd7d8400ebe5ec3f652372dec01af) 2026-12-05 — Coffre Obsidian : synchro du 05/12/2026
 - [`579c4f1`](https://github.com/Repere0/Repere-Citoyen/commit/579c4f107a0bc4983fffc43dfdb138dc1c58684d) 2026-12-05 — Collecte du 05/12/2026
@@ -34,6 +38,4 @@ genere: true
 - [`63b27a5`](https://github.com/Repere0/Repere-Citoyen/commit/63b27a595c144e2c4fe31cdba9d6b9509d44dcb3) 2026-12-03 — Fusion #78 : grande refonte desktop (cockpit, Ma commune 30/40/30, Parlement 60/40, Qui décide, quiz 2x2)
 - [`e074cd1`](https://github.com/Repere0/Repere-Citoyen/commit/e074cd1df68cbccd64fdee953d0a28a349aa8e1c) 2026-12-03 — Fusion #77 : iPhone, plus de bande blanche en bas (fond sur html et body)
 - [`e687ce4`](https://github.com/Repere0/Repere-Citoyen/commit/e687ce433dd3cffe0046782a0488d2c37f6e0e21) 2026-12-03 — refonte desktop : tests de la nouvelle architecture, partage du budget depuis Ma commune, design system
-- [`e8a5d85`](https://github.com/Repere0/Repere-Citoyen/commit/e8a5d85c8c5601fbee2216e1349628eb21cdea54) 2026-12-03 — refonte desktop, lot 5 : quiz en grande carte centrée, réponses en grille 2 x 2 ; Outils en quatre colonnes
-- [`21f3717`](https://github.com/Repere0/Repere-Citoyen/commit/21f37172b333b10ecd22052a97e98a12ec6e5020) 2026-12-03 — refonte desktop, lot 4 : Qui décide, cercles en grand à gauche, détail d'un niveau à droite
 
