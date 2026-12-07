@@ -148,20 +148,19 @@ for (const largeur of [360, 390, 430]) {
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await page.waitForLoadState("networkidle");
   /* Compagnon Repère (07/12/2026) : contrôle Playwright des deux écrans concernés.
-     Une page du même contexte réutilise la commune choisie, sans modifier ce parcours. */
+     Le navigateur conserve la commune choisie pendant les deux ouvertures de route. */
   if (largeur === 390) {
-    const pageMascotte = await page.context().newPage();
-    await pageMascotte.setViewportSize({ width: 390, height: 800 });
     for (const [route, nom] of [["/vote", "Vote"], ["/finances?detail=1", "Finances"]]) {
-      await pageMascotte.goto(BASE + route, { waitUntil: "networkidle" });
-      const boutonMascotte = pageMascotte.getByTestId("mascotte-repere");
+      await page.goto(BASE + route, { waitUntil: "networkidle" });
+      const boutonMascotte = page.getByTestId("mascotte-repere");
       await boutonMascotte.waitFor({ state: "visible", timeout: 15000 });
       verifier(await boutonMascotte.isVisible(), `mascotte visible sur l'écran ${nom}`);
       await boutonMascotte.click();
-      verifier(await pageMascotte.getByText("Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?", { exact: true }).isVisible(),
-        `le clic ouvre le message de la mascotte sur l'écran ${nom}`);
+      const message = page.getByText("Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?", { exact: true });
+      await message.waitFor({ state: "visible", timeout: 5000 });
+      verifier(await message.isVisible(), `le clic ouvre le message de la mascotte sur l'écran ${nom}`);
     }
-    await pageMascotte.close();
+    await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
   }
   /* Le ScrollView de React Native defile a l'interieur de la page : une capture
      « pleine page » n'en montrerait que le haut. On le fait defiler. */
