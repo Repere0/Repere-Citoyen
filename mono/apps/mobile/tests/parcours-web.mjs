@@ -147,6 +147,22 @@ for (const largeur of [360, 390, 430]) {
 
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await page.waitForLoadState("networkidle");
+  /* Compagnon Repère (07/12/2026) : contrôle Playwright des deux écrans concernés.
+     Une page du même contexte réutilise la commune choisie, sans modifier ce parcours. */
+  if (largeur === 390) {
+    const pageMascotte = await page.context().newPage();
+    await pageMascotte.setViewportSize({ width: 390, height: 800 });
+    for (const [route, nom] of [["/vote", "Vote"], ["/finances?detail=1", "Finances"]]) {
+      await pageMascotte.goto(BASE + route, { waitUntil: "networkidle" });
+      const boutonMascotte = pageMascotte.getByTestId("mascotte-repere");
+      await boutonMascotte.waitFor({ state: "visible", timeout: 15000 });
+      verifier(await boutonMascotte.isVisible(), `mascotte visible sur l'écran ${nom}`);
+      await boutonMascotte.click();
+      verifier(await pageMascotte.getByText("Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?", { exact: true }).isVisible(),
+        `le clic ouvre le message de la mascotte sur l'écran ${nom}`);
+    }
+    await pageMascotte.close();
+  }
   /* Le ScrollView de React Native defile a l'interieur de la page : une capture
      « pleine page » n'en montrerait que le haut. On le fait defiler. */
   if (CAPTURES) {
