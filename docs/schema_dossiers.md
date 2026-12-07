@@ -108,10 +108,10 @@ une seule fois sont reprises a part, plus bas.
 | `document.indexation.themes.theme.libelleTheme` | texte | 18 | LOIS DE FINANCES RECTIFICATIVES · SANTE PUBLIQUE |
 | `document.organesReferents` | vide | 310 |  |
 | `document.coSignataires.coSignataire[]` | liste | 603 | de 2 a 267 entrees |
-| `document.coSignataires.coSignataire[].acteur.acteurRef` | texte | 20215 | PA305 · PA885 |
-| `document.coSignataires.coSignataire[].dateCosignature` | texte | 20218 | 1999-12-23+01:00 · 2010-05-03+02:00 |
-| `document.coSignataires.coSignataire[].dateRetraitCosignature` | texte/vide | 20218 | 2025-02-17+01:00 · 2024-09-20+02:00 |
-| `document.coSignataires.coSignataire[].edite` | texte | 20218 | false · true |
+| `document.coSignataires.coSignataire[].acteur.acteurRef` | texte | 20216 | PA305 · PA885 |
+| `document.coSignataires.coSignataire[].dateCosignature` | texte | 20219 | 1999-12-23+01:00 · 2010-05-03+02:00 |
+| `document.coSignataires.coSignataire[].dateRetraitCosignature` | texte/vide | 20219 | 2025-02-17+01:00 · 2024-09-20+02:00 |
+| `document.coSignataires.coSignataire[].edite` | texte | 20219 | false · true |
 | `document.depotAmendements.amendementsSeance.amendable` | texte | 2080 | false · true |
 | `document.depotAmendements.amendementsSeance.dateLimiteDepot` | vide | 2080 |  |
 | `document.depotAmendements.amendementsCommission.commission.organeRef` | texte | 1206 | PO59051 · PO59048 |

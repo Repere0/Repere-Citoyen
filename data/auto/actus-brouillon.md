@@ -1,10 +1,15 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-06T14:48:48.512Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-07T17:42:32.463Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
 ## Annet-sur-Marne (77005)
+
+- **Magazine Annet Info de 2026**
+  - Date : 2026-12-07
+  - Lien : https://www.annetsurmarne.com/2026/12/07/magazine-annet-info-de-2026/
+  - Résumé : Télécharger le numéro 8, d’avril 2026 Télécharger le numéro 9, de septembre/octobre 2026
 
 - **Programme du marché de Noël…**
   - Date : 2026-11-30
@@ -15,11 +20,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-28
   - Lien : https://www.annetsurmarne.com/2026/11/28/information-intervention-sur-le-reseau-deau/
   - Résumé : Dans la continuité des travaux engagés le 25 novembre, une nouvelle intervention sur le réseau d’eau aura lieu mercredi 2 décembre, de 8h à 12h, sur la commune d’Annet-sur-Marne. Cette intervention pourra entraîner : Une baisse de pression d’environ 2 bars sur la majeure partie de la commune.
-
-- **INFO CIRCULATION – RD404…**
-  - Date : 2026-11-26
-  - Lien : https://www.annetsurmarne.com/2026/11/26/%f0%9f%9a%a7-info-circulation-rd404/
-  - Résumé : 🚧 Dans la nuit du lundi 7 au mardi 8 décembre 2026, de 22h30 à 4h30, la RD404 sera fermée à la circulation sur le secteur d’Annet-sur-Marne, en raison de travaux. Une déviation sera mise en place.
 
 ## Argentières (77007)
 
@@ -91,20 +91,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Bailly-Romainvilliers (77018)
 
+- **Vœux 2027 : avec les entreprises et les associations**
+  - Date : 2026-12-07
+  - Lien : https://www.bailly-romainvilliers.fr/evenement/voeux-du-maire-2027-un-moment-dechanges-avec-les-entreprises-et-les-associations/
+  - Résumé : Anne GBIORCZYK, maire de Bailly-Romainvilliers, et l’équipe municipale ont le plaisir de convier les entreprises et les associations de la commune à la cérémonie des vœux 2027. Ce rendez-vous sera l’occasion de partager un moment convivial, d’échanger et de remercier l’ensemble des acteurs…
+
+- **Cérémonie des vœux du Maire : rendez-vous le 9 janvier 2027 !**
+  - Date : 2026-12-07
+  - Lien : https://www.bailly-romainvilliers.fr/evenement/ceremonie-des-voeux-du-maire-rendez-vous-le-9-janvier-2027/
+  - Résumé : Anne GBIORCZYK, maire de Bailly-Romainvilliers, et l’ensemble de l’équipe municipale vous invitent à la traditionnelle cérémonie des vœux, le samedi 9 janvier 2027 à La Ferme Corsange. Deux séances sont proposées, au choix, à 15h ou à 19h30, pour partager un moment convivial et débuter ensemble…
+
 - **Le nouveau BAILLY Mag est arrivé !**
   - Date : 2026-12-04
   - Lien : https://www.bailly-romainvilliers.fr/actualite/le-nouveau-bailly-mag-est-arrive/
   - Résumé : Au sommaire : retour sur les temps forts de ces derniers mois, actualités de la commune, projets et aménagements, vie associative, jeunesse, seniors et culture. Retrouvez également le portrait du chanteur Jungeli et une rencontre avec Thalya Sombé.
-
-- **Conseil Municipal**
-  - Date : 2026-12-02
-  - Lien : https://www.bailly-romainvilliers.fr/evenement/conseil-municipal-10/
-  - Résumé : L’article Conseil Municipal est apparu en premier sur Bailly-Romainvilliers.
-
-- **Bailly en Fête !**
-  - Date : 2026-11-23
-  - Lien : https://www.bailly-romainvilliers.fr/evenement/32791/
-  - Résumé : Rendez-vous dimanche 13 décembre, de 13h à 17h30, sur la place de la mairie, pour fêter la magie et de Noël ! Petits et grands pourront profiter de nombreuses animations :🎨 Maquillage et ateliers créatifs🎠 Manège et jeux en bois🎅 Rencontre avec le Père Noël dans sa maison🌸 Atelier de…
 
 ## Bassevelle (77024)
 
@@ -123,7 +123,46 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.bassevelle.fr/accueil-slideshow-3-blocs-1er-bloc/actualites/inscriptions-pour-annee-scolaire-2021-22/
   - Résumé : Inscription rentrée 2023-2024 L’article Inscriptions pour année scolaire 2023/2024 est apparu en premier sur Bassevelle.
 
+## Beaumont-du-Gâtinais (77027)
+
+- **🎮 SOIRÉE LASER GAME – VENDREDI 11 DÉCEMBRE 2026**
+  - Date : 2026-11-17
+  - Lien : https://beaumont-du-gatinais.fr/%f0%9f%8e%ae-soiree-laser-game-vendredi-11-decembre-2026/
+  - Résumé : La commune propose aux jeunes résidents de Beaumont-du-Gâtinais, âgés de 8 à 17 ans , une soirée Laser Game animée par MOBILASER – Laser Game … Continuer la lecture de « 🎮 SOIRÉE LASER GAME – VENDREDI 11 DÉCEMBRE 2026 »
+
+- **Retraite et parentalité : l’Agirc-Arrco organise ses Rencontres retraite 2026**
+  - Date : 2026-10-26
+  - Lien : https://beaumont-du-gatinais.fr/retraite-et-parentalite-lagirc-arrco-organise-ses-rencontres-retraite-2026/
+  - Résumé : Du 21 au 27 novembre 2026 , l’Agirc-Arrco organise une édition spéciale des Rencontres retraite , consacrée à l’impact de la parentalité sur les droits … Continuer la lecture de « Retraite et parentalité : l’Agirc-Arrco organise ses Rencontres retraite 2026 »
+
+- **La BSV en Île-de-France**
+  - Date : 2026-04-08
+  - Lien : https://beaumont-du-gatinais.fr/la-bsv-en-ile-de-france/
+  - Résumé : En 2026, la Bourse Solidarité Vacances s’impose comme un dispositif clé pour lutter contre les inégalités d’accès aux loisirs, en offrant aux ménages modestes, aux familles monoparentales … Continuer la lecture de « La BSV en Île-de-France »
+
+## Bernay-Vilbert (77031)
+
+- **Peuplier du parvis de l’église Saint-Pierre**
+  - Date : 2026-11-27
+  - Lien : https://bernay-vilbert.fr/peuplier-du-parvis-de-leglise-saint-pierre/
+  - Résumé : Depuis près de deux siècles, le peuplier d’Italie qui domine le parvis de l’église Saint-Pierre constitue l’un des symboles les plus emblématiques de Bernay-Vilbert.
+
+- **Travaux d’éclairage public 2026**
+  - Date : 2026-11-25
+  - Lien : https://bernay-vilbert.fr/travaux-declairage-public-2026/
+  - Résumé : Après une première phase travaux de rénovation du parc communal d’éclairage public réalisé en 2025, une nouvelle phase a été entreprise en 2026.
+
+- **Soirée Beaujolais**
+  - Date : 2026-11-11
+  - Lien : https://bernay-vilbert.fr/soiree-beaujolais-village/
+  - Résumé : Vous pouvez vous inscrire dès maintenant à la soirée Beaujolais proposée par le Comité des Fêtes.
+
 ## Boissise-le-Roi (77040)
+
+- **Balade à la caméra thermique organisée par la CAMVS et le PNR**
+  - Date : 2026-12-07
+  - Lien : https://www.mairie-boissise-le-roi.fr/evenement/balade-a-la-camera-thermique-organisee-par-la-camvs-et-le-pnr/
+  - Résumé : Rendez-vous en Mairie à 18h30... L’article Balade à la caméra thermique organisée par la CAMVS et le PNR est apparu en premier sur Ville de Boissise-le-Roi.
 
 - **Que faire si vous êtes dans une voiture tombée à l’eau ?**
   - Date : 2026-12-03
@@ -134,11 +173,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.mairie-boissise-le-roi.fr/actualite/arrete-prefectoral-du-29-avril-2024/
   - Résumé : portant nomination des membres des commissions de contrôle chargées de la régularité des listes électorales... L’article Arrêté préfectoral n° 2026-DRCL-ELEC-085 du 27 novembre 2026 est apparu en premier sur Ville de Boissise-le-Roi.
-
-- **SOLIDARITÉ-BÉBÉS**
-  - Date : 2026-11-26
-  - Lien : https://www.mairie-boissise-le-roi.fr/actualite/solidarite-bebes/
-  - Résumé : Ouverture exceptionnelle le samedi 5 décembre 2026 de 10h00 à 16h30... L’article SOLIDARITÉ-BÉBÉS est apparu en premier sur Ville de Boissise-le-Roi.
 
 ## Boissy-aux-Cailles (77041)
 
@@ -171,6 +205,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Bombon (77044)
 
+- **Arrêté Préfectoral désignant les membres et délégués de la Commission Communale pour le contrôle des listes électorales**
+  - Date : 2026-12-07
+  - Lien : https://bombon.fr/2026/12/07/arrete-prefectoral-designant-les-membres-et-delegues-de-la-commission-communale-pour-le-controle-des-listes-electorales/
+  - Résumé : AP 2026-DRCL-BDE-085 arrdt Melun composition CCLE
+
 - **CONCOURS DE BRIQUES DE CONSTRUCTION**
   - Date : 2026-11-23
   - Lien : https://bombon.fr/2026/11/23/concours-de-briques-de-construction/
@@ -180,11 +219,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-10-22
   - Lien : https://bombon.fr/2026/10/22/le-sirp-clsh-de-bombon-breau-recrute/
   - Résumé : Merci d’adresser votre candidature via le site EMPLOI TERRITORIAL 77 : Agent de restauration et entretien des locaux scolaires et extrascolaires – BOMBON SIRP – … Continuer la lecture de « LE SIRP-CLSH de BOMBON-BRÉAU RECRUTE !
-
-- **FR-ALERT DU 13 OCTOBRE 2026**
-  - Date : 2026-10-12
-  - Lien : https://bombon.fr/2026/10/12/fr-alert-du-13-octobre-2026/
-  - Résumé : Cette alerte est un exercice.
 
 ## Bourron-Marlotte (77048)
 
@@ -246,20 +280,37 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Bussy-Saint-Georges (77058)
 
+- **Réhabilitation de l’Unité de Valorisation Énergétique (UVE)**
+  - Date : 2026-12-07
+  - Lien : https://www.bussysaintgeorges.fr/actualite/rehabilitation-de-lunite-de-valorisation-energetique-uve/
+  - Résumé : Dans le cadre de la consultation parallélisée sur le projet de réhabilitation de l’Unité de Valorisation Énergétique (UVE) de Saint-Thibault-des-Vignes, le SIETREM vous invite à une réunion publique, le jeudi 17 décembre à 19h pour découvrir le projet et poser vos questions. Après près de 40 ans…
+
+- **Patinoire à ciel ouvert**
+  - Date : 2026-12-07
+  - Lien : https://www.bussysaintgeorges.fr/evenement/patinoire-a-ciel-ouvert/
+  - Résumé : La patinoire est de retour, square Vitlina, du vendredi 18 décembre au dimanche 3 janvier inclus, avec jardin de glace et matériel ludique pour les plus petits ! 3 soleil (infos au chalet d’accueil).
+
 - **Le Père Noël et la fabrique des rêves**
   - Date : 2026-12-04
   - Lien : https://www.bussysaintgeorges.fr/evenement/le-pere-noel-et-la-fabrique-des-reves/
   - Résumé : Cette année, la magie de Noël s’invite à la patinoire avec un tout nouveau spectacle imaginé spécialement pour petits et grands : « Le Père Noël et la fabrique des rêves». Rendez-vous le samedi 19 décembre à 17h30 autour de la patinoire pour découvrir ce spectacle lumineux.
 
-- **Feu d’artifice et autres animations de Noël**
-  - Date : 2026-12-04
-  - Lien : https://www.bussysaintgeorges.fr/evenement/parade-feu-dartifice-et-autres-animations-de-noel/
-  - Résumé : Retrouvez toutes les animations qui se dérouleront lors du 1er week-end des vacances de Noël, avec en point d'orgue un feu d'artifice, le samedi 19 décembre à 18h30. A partir du vendredi 18 décembre, les enfants pourront déposer leur liste de Noël dans la Boîte aux lettres du Père Noël.
+## Buthiers (77060)
 
-- **Les chalets de Noël**
-  - Date : 2026-12-04
-  - Lien : https://www.bussysaintgeorges.fr/evenement/les-chalets-de-noel-2/
-  - Résumé : Du vendredi 18 au dimanche 20 décembre, les chalets de Noël, installés square Vitlina, proposeront crêpes, vin chaud, délices artisanaux, créations locales et bien d'autres produits. Voici la liste des commerçants présents les vendredi 18 décembre (17h à 20h30), samedi 19 décembre (10h à 20h30)…
+- **Cérémonie du 11 novembre**
+  - Date : 2026-10-26
+  - Lien : https://buthiers.fr/ceremonie-du-11-novembre-3/
+  - Résumé : Mercredi 11 novembre à 11h se tiendra Place de la Liberté, la cérémonie commémorative, marquant la signature de l'Armistice entre la France et l'Allemagne, mettant un terme à la Grande Guerre.
+
+- **Fête du pain 2026**
+  - Date : 2026-09-23
+  - Lien : https://buthiers.fr/fete-du-pain-2026/
+  - Résumé : Samedi 3 octobre, participez à une journée et une soirée exceptionnelles à Buthiers... Animations, concerts, remise de prix...
+
+- **Spectacle-débat**
+  - Date : 2026-09-18
+  - Lien : https://buthiers.fr/spectacle-debat/
+  - Résumé : Nouveaux rendez-vous à la médiathèque animés par la Fleur qui rit dans le cadre du dispositif FNP de la CAF...
 
 ## La Celle-sur-Morin (77063)
 
@@ -284,11 +335,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-23
   - Lien : https://cely.fr/2026/11/23/festival-de-la-petite-enfance-mise-a-lhonneur-de-madame-da-silva/
   - Résumé : « Le vendredi 20 novembre dernier, le CinéParadis de Fontainebleau accueillait la première édition du Festival de la petite enfance du Pays de Fontainebleau. Cette belle cérémonie met à l’honneur l’engagement, le savoir-faire et l’innovation des assistant(e)s maternel(le)s du territoire, en…
-
-- **Cérémonie du 11 novembre 2026**
-  - Date : 2026-11-23
-  - Lien : https://cely.fr/2026/11/23/ceremonie-du-11-novembre-2026/
-  - Résumé : Ce mercredi 11 novembre 2026 la France commémorait le 108e anniversaire de l’Armistice de 1918. La cérémonie a réuni les célysiens autour du monument aux morts, un bel hommage à tous ceux qui ont combattus et qui sont tombés pour la France dans les conflits d’hier et d’aujourd’hui.
 
 ## Chailly-en-Brie (77070)
 
@@ -440,6 +486,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## La Chapelle-la-Reine (77088)
 
+- **Concert de Noël ASLC Musique**
+  - Date : 2026-12-07
+  - Lien : https://www.lachapellelareine.fr/2026/12/07/concert-de-noel-aslc-musique/
+  - Résumé : 
+
 - **Concert Samedi 12 Décembre Église Ste Geneviève**
   - Date : 2026-12-04
   - Lien : https://www.lachapellelareine.fr/2026/12/04/concert-samedi-12-decembre-eglise-ste-genevieve/
@@ -449,11 +500,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-13
   - Lien : https://www.lachapellelareine.fr/2026/11/13/fermeture-exceptionnelle-des-ecoles/
   - Résumé : IMPORTANT INFORMATION AUX FAMILLES – ÉCOLE MATERNELLE Dans le souci constant d’assurer la sécurité et le bien-être des enfants et des personnels, la commune a décidé de transférer provisoirement les […]
-
-- **Places disponibles à l’EHPAD Saint Joseph**
-  - Date : 2026-10-23
-  - Lien : https://www.lachapellelareine.fr/2026/10/23/25749/
-  - Résumé : L’EHPAD SAINT JOSEPH, Association Essaim du Gâtinais à LA CHAPELLE LA REINE (à 10 mins en voiture de Fontainebleau et de Nemours) vous informe que nous avons actuellement des places […]
 
 ## Châtenay-sur-Seine (77101)
 
@@ -474,6 +520,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Chelles (77108)
 
+- **Inscris-toi à l’aide au permis de conduire !**
+  - Date : 2026-12-07
+  - Lien : https://www.chelles.fr/inscris-toi-a-laide-au-permis-de-conduire-de-la-ville-de-chelles/
+  - Résumé : Tu as entre 18 et 25 ans et tu veux passer ton permis de conduire ? La Ville de Chelles te propose une aide financière de 800 € pour t’accompagner dans ton projet, en échange d’un engagement bénévole.
+
 - **Les exposants du mois**
   - Date : 2026-11-29
   - Lien : https://www.chelles.fr/les-exposants-du-mois_be/
@@ -483,11 +534,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-24
   - Lien : https://www.chelles.fr/consultation-publique-blanchisserie-industrielle-localis-sdez/
   - Résumé : Du 30 novembre au 28 décembre 2026 inclus, une consultation publique est organisée concernant la demande d’enregistrement de la société LOCALIS – SDEZ, relative à la régularisation d’une blanchisserie industrielle située à Chelles.
-
-- **Réservations aux accueils de loisirs durant les vacances de Noël**
-  - Date : 2026-11-18
-  - Lien : https://www.chelles.fr/reservations-aux-accueils-de-loisirs-durant-les-vacances-de-noel/
-  - Résumé : Les réservations pour les accueils de loisirs des vacances de Noël ouvriront prochainement sur Mon espace chellois.
 
 ## Chessy (77111)
 
@@ -501,10 +547,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.chessy77.fr/nos-actualites/le-parc-urbain-devoile-son-nom-bienvenue-au-parc-du-clos-rose/
   - Résumé : 𝗩𝗼𝘂𝘀 𝗮𝘃𝗲𝘇 𝗲́𝘁𝗲́ 𝗻𝗼𝗺𝗯𝗿𝗲𝘂𝘅 𝗮̀ 𝗽𝗿𝗼𝗽𝗼𝘀𝗲𝗿 𝘃𝗼𝘀 𝗶𝗱𝗲́𝗲𝘀 𝗽𝗼𝘂𝗿 𝗯𝗮𝗽𝘁𝗶𝘀𝗲𝗿 𝗰𝗲 𝗻𝗼𝘂𝘃𝗲𝗹 𝗲𝘀𝗽𝗮𝗰𝗲 𝗱𝗲 𝘃𝗶𝗲 𝗮̀ 𝗖𝗵𝗲𝘀𝘀𝘆. 𝗨𝗻 𝗴𝗿𝗮𝗻𝗱 𝗺𝗲𝗿𝗰𝗶 𝗽𝗼𝘂𝗿 𝘃𝗼𝘁𝗿𝗲 𝗲𝗻𝘁𝗵𝗼𝘂𝘀𝗶𝗮𝘀𝗺𝗲 𝗲𝘁 𝘃𝗼𝘁𝗿𝗲 𝗮𝘁𝘁𝗮𝗰𝗵𝗲𝗺𝗲𝗻𝘁 𝗮̀ 𝗰𝗲…
 
-- **Marché de Noël à Chessy**
-  - Date : 2026-11-27
-  - Lien : https://www.chessy77.fr/nos-actualites/marche-de-noel-a-chessy/
-  - Résumé : Cette année, le marché de Noël sera organisé par la ville de Chessy le samedi 5 décembre de 11h à 19h dans la cour de la ferme des Tournelles. Au programme : artisans, producteurs locaux, stands maquillage, chants de Noël et photos avec le Père Noël.
+- **Novembre 2026**
+  - Date : 2026-10-28
+  - Lien : https://www.chessy77.fr/le-kiosque/novembre-2026/
+  - Résumé : Consulter L’article Novembre 2026 est apparu en premier sur Commune de Chessy.
 
 ## Chevru (77113)
 
@@ -559,6 +605,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Conches-sur-Gondoire (77124)
 
+- **Fermeture exceptionnelle**
+  - Date : 2026-12-07
+  - Lien : https://www.conches-sur-gondoire.fr/actualites/fermeture-exceptionnelle/
+  - Résumé : L’article Fermeture exceptionnelle est apparu en premier sur Mairie de Conches sur Gondoire.
+
 - **Sécurité routière : voiture tombée dans l’eau**
   - Date : 2026-12-05
   - Lien : https://www.conches-sur-gondoire.fr/actualites/securite-routiere-voiture-tombee-dans-leau/
@@ -571,6 +622,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coulommes (77130)
 
+- **🎄Le premier marché de Noël à Coulommes 🎄**
+  - Date : 2026-12-07
+  - Lien : https://coulommes.fr/%f0%9f%8e%84le-premier-marche-de-noel-a-coulommes-%f0%9f%8e%84/
+  - Résumé : Comme pour l’honorer, le soleil était au rendez vous pour ce 1 er Marché de Noël organisé par la municipalité avec le concours de Coulommes en fête à la buvette. Une franche réussite: les Coulommois en grand nombre ont pu apprécier la diversité des produits proposés par les exposants, bijoux,…
+
 - **➡️ Arrêté 38-2026 : autorisation temporaire d’utilisation du domaine public**
   - Date : 2026-12-05
   - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-38-2026-autorisation-temporaire-dutilisation-du-domaine-public/
@@ -580,11 +636,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://coulommes.fr/%f0%9f%8e%84-pour-les-fetes-la-seule-visite-surprise-que-lon-attend-cest-celle-du-pere-noel/
   - Résumé : La période de fin d’année peut favoriser les cambriolages. Avant de partir, pensez à simuler une présence, à fermer soigneusement portes et fenêtres et à signaler toute présence suspecte en composant le 17.
-
-- **🎄Les illuminations de Noël ✨**
-  - Date : 2026-12-02
-  - Lien : https://coulommes.fr/%f0%9f%8e%84les-illuminations-de-noel-%e2%9c%a8/
-  - Résumé : 💡✨ Coulommes s’est paré pour les fêtes pour le plaisir de nos yeux. Le sapin des enfants brille de mille feux 🎄🎄..
 
 ## Coulommiers (77131)
 
@@ -605,6 +656,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coupvray (77132)
 
+- **FERMETURE EXCEPTIONNELLE DU SERVICE URBANISME – LUNDI 07 ET MARDI 08 DÉCEMBRE 2026**
+  - Date : 2026-12-07
+  - Lien : https://www.coupvray.fr/actualite/fermeture-exceptionnelle-du-service-urbanisme-lundi-07-et-mardi-08-decembre-2026/
+  - Résumé : Le service Urbanisme de la Mairie de Coupvray sera exceptionnellement fermé au public le lundi 07 et le mardi 08 décembre 2026. Aucun accueil physique ni téléphonique ne sera assuré sur ces deux journées.
+
 - **MARCHE COMMUNAL – ANTI-CRISE**
   - Date : 2026-12-04
   - Lien : https://www.coupvray.fr/evenement/marche-communal-anti-crise/
@@ -614,11 +670,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-27
   - Lien : https://www.coupvray.fr/evenement/badminthon/
   - Résumé : À l’occasion du Téléthon, le badminton se mobilise pour une belle cause en organisant un défi sportif et solidaire : 24 heures de badminton non-stop ! Une occasion de se retrouver autour des valeurs du sport, du partage et de la générosité.
-
-- **INSTALLATION DU CONSEIL MUNICIPAL DES JEUNES**
-  - Date : 2026-11-27
-  - Lien : https://www.coupvray.fr/evenement/installation-du-conseil-municipal-des-jeunes/
-  - Résumé : Le Conseil municipal des jeunes (CMJ) franchira une nouvelle étape ce samedi 28 novembre, à l’occasion de son conseil d’installation, qui se tiendra en mairie dans la matinée. Cette séance permettra aux jeunes élus de prendre officiellement leurs fonctions et de procéder à l’élection du maire du…
 
 ## Courchamp (77134)
 
@@ -636,6 +687,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2025-04-22
   - Lien : https://mairie-courchamp.fr/2025/04/22/%f0%9f%93%a2-nouveau-courchamp-utilise-panneaupocket-%f0%9f%93%b1/
   - Résumé : Pour vous informer rapidement et vous alerter en cas de besoin, la commune de Courchamp est désormais sur PanneauPocket ! ✅ Travaux, alertes météo, coupures, … Continuer la lecture de « 📢 NOUVEAU !
+
+## Courtomer (77138)
+
+- **LOTO à Courtomer le 29 novembre  ##COMPLET**
+  - Date : 2026-11-15
+  - Lien : https://courtomer.fr/2026/11/15/loto-a-courtomer-le-29-novembre/
+  - Résumé : Le Comité des Fêtes de Courtomer vous propose un LOTO !!
+
+- **Soirée Karaoké – 27 novembre ## COMPLET**
+  - Date : 2026-11-15
+  - Lien : https://courtomer.fr/2026/11/15/soiree-karaoke-27-novembre/
+  - Résumé : La Petite Assoce vous propose une soirée Karaoké !! Infos et réservations : COMPLET !!
+
+- **Vente de Sapins de Noel par l’APE**
+  - Date : 2026-11-13
+  - Lien : https://courtomer.fr/2026/11/13/vente-de-sapins-de-noel-par-lape/
+  - Résumé : Soutenez l’Association de Parents d’Elèves !!
 
 ## Dammartin-sur-Tigeaux (77154)
 
@@ -670,6 +738,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-09-07
   - Lien : https://www.dampmart.fr/2026/09/07/le-moustique-tigre-sous-surveillance/
   - Résumé : L’Agence Régionale de la Santé (ARS) met en œuvre jusqu’au 30 novembre, une surveillance renforcée de la présence du moustique tigre sur notre territoire. Ne laissons pas le moustique tigre s’installer !
+
+## Darvault (77156)
+
+- **Recommandations sanitaires de l’ARS**
+  - Date : 2026-12-07
+  - Lien : https://mairie-darvault.fr/2026/12/07/recommandations-sanitaires/
+  - Résumé : Recommandations sanitaires à appliquer dès le 8 décembre 2026. Prenez soins de vous et des autres !
+
+- **Distribution des colis de Noël aux Aînés ayant opté pour choix**
+  - Date : 2026-12-07
+  - Lien : https://mairie-darvault.fr/2026/12/07/distribution-des-colis-de-noel-aux-aines-ayant-opte-pour-choix/
+  - Résumé : En la Salle du Conseil : mercredi 9 décembre de 9h00 à 12h00 jeudi 10 décembre de 14h00 à 17h00
+
+- **Réunion publique du Conseil Communautaire**
+  - Date : 2026-11-28
+  - Lien : https://mairie-darvault.fr/2026/11/28/reunion-publique-du-conseil-communautaire/
+  - Résumé : 
 
 ## Dhuisy (77157)
 
@@ -724,6 +809,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Esbly (77171)
 
+- **COLIS DE NOËL ET REPAS FESTIF POUR LES SENIORS ESBLYGEOIS**
+  - Date : 2026-12-07
+  - Lien : https://www.esbly.fr/actualite/colis-de-noel-et-repas-festif-pour-les-seniors-esblygeois/
+  - Résumé : ✨ En cette fin d’année 2026, près de 750 seniors esblygeois ont pu recevoir, après inscription, les gestes d’attention pensés spécialement pour eux par la Municipalité et coordonnés par le Centre Communal d’Action Sociale. 🎁 Distribution des colis de Noël Les habitants de plus de 65 ans…
+
 - **POINT DE SITUATION / FIN DE LA FUITE D’EAU RUE LÉO LAGRANGE**
   - Date : 2026-12-05
   - Lien : https://www.esbly.fr/actualite/point-de-situation-fuite-deau-rue-leo-lagrange/
@@ -733,11 +823,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://www.esbly.fr/evenement/salon-collectionneurs/
   - Résumé : The post SALON COLLECTIONNEURS appeared first on Site officiel de la Ville d'Esbly.
-
-- **C.M.J. – La Plaine des Sports ; c’est un peu leur projet**
-  - Date : 2026-12-01
-  - Lien : https://www.esbly.fr/actualite/c-m-j-la-plaine-des-sports-cest-un-peu-leur-projet/
-  - Résumé : J se sont rassemblés pour découvrir ensemble les grandes lignes des prochains aménagements de la « Plaine des Sports ». Mr Brice COUSIN, Conseiller municipal délégué au sport, s’est chargé de cette présentation.
 
 ## Esmans (77172)
 
@@ -809,6 +894,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Favières (77177)
 
+- **Convocation CM 18/09/2026**
+  - Date : 2026-12-07
+  - Lien : https://www.favieres77.fr/convocation-cm-18-09-2026/
+  - Résumé : Le prochain conseil municipal aura lieu vendredi 11 décembre 2026 2026 à 19h00 à la mairie. La convocation est ici convoc CM 11 12 2026 L’article Convocation CM 18/09/2026 est apparu en premier sur Favieres.
+
 - **INFORMATION IMPORTANTE – VIGILANCE DÉMARCHAGE**
   - Date : 2026-11-30
   - Lien : https://www.favieres77.fr/information-importante-vigilance-demarchage/
@@ -818,11 +908,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-23
   - Lien : https://www.favieres77.fr/carte-de-randonnee/
   - Résumé : plan chemins 2016 L’article Carte de randonnées est apparu en premier sur Favieres.
-
-- **RD 143**
-  - Date : 2026-11-19
-  - Lien : https://www.favieres77.fr/rd-143/
-  - Résumé : Bulletin d’information RD 143 L’article RD 143 est apparu en premier sur Favieres.
 
 ## Féricy (77179)
 
@@ -848,10 +933,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://ferrieres-en-brie.com/2026/12/04/depot-de-sapins/?utm_source=rss&utm_medium=rss&utm_campaign=depot-de-sapins
   - Résumé : Du lundi 21 décembre 2026 au vendredi 29 janvier 2027, déposez votre sapin de Noël pour qu’il soit recyclé. The post Dépôt de sapins first appeared on Ville de Ferrières-en-Brie.
 
-- **Le CCAS s’engage pour l’accès à la culture des seniors**
+- **Tarif cinéma seniors avec le CCAS**
   - Date : 2026-02-17
   - Lien : https://ferrieres-en-brie.com/2026/02/17/le-ccas-sengage-pour-lacces-a-la-culture-des-seniors/?utm_source=rss&utm_medium=rss&utm_campaign=le-ccas-sengage-pour-lacces-a-la-culture-des-seniors
-  - Résumé : Culture & Loisirs Le CCAS s’engage pour l’accès à la culture des seniors Publié le 17 février 2026 Bonne nouvelle pour les amateurs de cinéma ! ] The post Le CCAS s’engage pour l’accès à la culture des seniors first appeared on Ville de Ferrières-en-Brie.
+  - Résumé : Culture & Loisirs Tarif cinéma seniors avec le CCAS Publié le 25 novembre 2026 Bonne nouvelle pour les amateurs de cinéma ! Le Centre Communal d’Action Sociale (CCAS) a récemment validé une convention de partenariat avec le cinéma « Le Cinq », dans le but de favoriser l’accès à la culture pour…
 
 - **Alerte SMS**
   - Date : 2025-12-09
@@ -874,6 +959,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-13
   - Lien : https://www.la-ferte-sous-jouarre.fr/non-classe/rencontre-avec-george-smith-petit-fils-dun-soldat-britanique-tombe-lors-de-la-bataille-de-la-marne/
   - Résumé : Depuis 2010, George Smith revient à La Ferté-sous-Jouarre pour honorer son grand-père, soldat britannique mort en 1914. Découvrez son histoire.
+
+## Flagy (77184)
+
+- **La Poste: Alerte chiens**
+  - Date : 2026-11-19
+  - Lien : https://flagy.fr/la-poste-alerte-chiens/
+  - Résumé : 
+
+- **Bulletin sécheresse 30-10-2026**
+  - Date : 2026-11-19
+  - Lien : https://flagy.fr/bulletin-secheresse-30-10-2026/
+  - Résumé : Cliquer sur ce lien pour le consulter : 👉 Dernier bulletin le 30-10-2026
+
+- **AJOL**
+  - Date : 2026-11-03
+  - Lien : https://flagy.fr/ajol/
+  - Résumé : AJOL : Association des jeunes de l’Orvanne et du Lunain Novembre 2026 : L’Association des Jeunes de l’Orvanne vient de fusionner avec la junior association … Continuer la lecture de « AJOL »
 
 ## La Genevraye (77202)
 
@@ -908,6 +1010,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2021-10-20
   - Lien : https://www.giremoutiers.fr/nos-professionnel/jb-workshop-2/
   - Résumé : JB WorkShop Secteur d’activité : Artisanat / Travail du boisContact Mr. Besse julien :Téléphone : 06-32-43-68-88 site web L’article JB WorkShop est apparu en premier sur Giremoutiers.
+
+## Gironville (77207)
+
+- **Marché de Noël 🗓**
+  - Date : 2026-11-19
+  - Lien : https://mairiedegironville77.fr/2026/11/19/marche-de-noel/
+  - Résumé : Venez découvrir les stands de nos exposants, dénicher des idées cadeaux et partager un moment de plaisir et de découverte. Plus qu'un marché de Noël, c'est une invitation à la rencontre, au partage et à la découverte des cultures.
+
+- **Dates à retenir 🗓**
+  - Date : 2026-09-28
+  - Lien : https://mairiedegironville77.fr/2026/09/28/dates-a-retenir-2/
+  - Résumé : Le programme des manifestations prévues jusqu'à la fin de 2026
+
+- **Assistante maternelle**
+  - Date : 2026-09-04
+  - Lien : https://mairiedegironville77.fr/2026/09/04/assistante-maternelle/
+  - Résumé : Une assistante maternelle vient de s'installer dans la commune.
 
 ## Gouaix (77208)
 
@@ -962,6 +1081,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Grisy-Suisnes (77217)
 
+- **Alerte pollution**
+  - Date : 2026-12-07
+  - Lien : https://www.grisy-suisnes.fr/alerte-pollution
+  - Résumé : 
+
 - **🍽️ OUVERTURE D’UN NOUVEAU RESTAURANT À GRISY-SUISNES ! 🎉**
   - Date : 2026-11-05
   - Lien : https://www.grisy-suisnes.fr/%f0%9f%8d%bd%ef%b8%8f-ouverture-dun-nouveau-restaurant-a-grisy-suisnes-%f0%9f%8e%89
@@ -970,11 +1094,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 - **🔥 SPECTACLE DE FEU ET DE LUMIÈRE ✨**
   - Date : 2026-11-05
   - Lien : https://www.grisy-suisnes.fr/%f0%9f%94%a5-spectacle-de-feu-et-de-lumiere-%e2%9c%a8
-  - Résumé : 
-
-- **Cérémonie de commémoration du 11 novembre**
-  - Date : 2026-10-22
-  - Lien : https://www.grisy-suisnes.fr/ceremonie-de-commemoration-du-11-novembre
   - Résumé : 
 
 ## Guérard (77219)
@@ -994,7 +1113,46 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://guerard.fr/inauguration-festive-de-la-boulangerie-patisserie-la-gourmandise/
   - Résumé : Inauguration festive de la boulangerie-pâtisserie « La Gourmandise » C’est dans une ambiance chaleureuse et conviviale que s’est déroulée la cérémonie d’inauguration de la nouvelle boulangerie-pâtisserie « La Gourmandise ». […] L’article Inauguration festive de la boulangerie-pâtisserie « La…
 
+## Hermé (77227)
+
+- **Service Public de bus : Donnez votre avis**
+  - Date : 2026-11-14
+  - Lien : https://herme.fr/2026/11/14/service-public-de-bus-donnez-votre-avis/
+  - Résumé : Jusqu’au 31 décembre : Donnez votre avis.
+
+- **Loto de Noël**
+  - Date : 2026-11-14
+  - Lien : https://herme.fr/2026/11/14/loto-de-noel/
+  - Résumé : De nombreux lots vous attendent. Un gros lot avec un bon d’achat de 300€ chez Leclerc.
+
+- **Réservez votre fin d’après-midi : lancement des illuminations de Noël**
+  - Date : 2026-11-14
+  - Lien : https://herme.fr/2026/11/14/reservez-votre-fin-dapres-midi-lancement-des-illuminations-de-noel/
+  - Résumé : Pour les petits et les grands : décorations de sapins, lettre au père Noël, crêpes et vin chaud (gratuit)
+
+## Jaignes (77235)
+
+- **Chasse aux oeufs**
+  - Date : 2024-03-15
+  - Lien : https://jaignes.fr/chasse-aux-oeufs/
+  - Résumé : Le 1er avril 2024
+
+- **PanneauPocket**
+  - Date : 2024-01-04
+  - Lien : https://jaignes.fr/panneaupocket/
+  - Résumé : Installez l'application PanneauPocket et vous serez informés directement sur votre téléphone en temps réel.
+
+- **Délibérations**
+  - Date : 2023-10-18
+  - Lien : https://jaignes.fr/deliberations/
+  - Résumé : 2026 2025 2024 2023 Consultez les comptes-rendus des années antérieures
+
 ## Lagny-sur-Marne (77243)
+
+- **FERMETURE EXCEPTIONNELLE / MIX’CITY**
+  - Date : 2026-12-07
+  - Lien : https://www.lagny-sur-marne.fr/fermeture-exceptionnelle-mixcity-2/
+  - Résumé : 
 
 - **CONSEIL MUNICIPAL**
   - Date : 2026-12-03
@@ -1006,10 +1164,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.lagny-sur-marne.fr/apptable/
   - Résumé : 
 
-- **Réfection des enrobés – avenue du Général Leclerc**
-  - Date : 2026-11-30
-  - Lien : https://www.lagny-sur-marne.fr/refection-des-enrobes-avenue-du-general-leclerc/
-  - Résumé : 
+## Longueville (77260)
+
+- **Actualité**
+  - Date : 2021-02-20
+  - Lien : https://longueville.fr/2021/02/20/actualite-2020-a-ne-pas-manquer/
+  - Résumé : mise à jour le 30 novembre 2026
+
+- **Informations diverses**
+  - Date : 2021-02-11
+  - Lien : https://longueville.fr/2021/02/11/informations-diverses/
+  - Résumé : mise à jour le 20 novembre 2026
+
+- **Animation**
+  - Date : 2020-12-30
+  - Lien : https://longueville.fr/2020/12/30/animations/
+  - Résumé : mise à jour le 12 novembre 2026
 
 ## Lorrez-le-Bocage-Préaux (77261)
 
@@ -1049,22 +1219,44 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Marchémoret (77273)
 
+- **BOURSE D’ÉCHANGE DE CARTES TCG !**
+  - Date : 2026-12-07
+  - Lien : https://www.marchemoret.fr/2026-12-bourse-dechange-de-cartes-tcg/
+  - Résumé : Les Pirates des Douze Horizons vous donnent rendez-vous le samedi 19 décembre, de 10h à 18h, à la salle communale de Marchémoret, pour une grande journée d’échange de cartes ! , Palworld et bien d’autres !
+
+- **ÉPISODE DE POLLUTION – MARDI 8 DÉCEMBRE 2026**
+  - Date : 2026-12-07
+  - Lien : https://www.marchemoret.fr/2026-12-episode-de-pollution-mardi-8-decembre-2026/
+  - Résumé : La Préfecture nous informe d’un épisode de pollution atmosphérique aux particules fines (PM10) prévu pour la journée du mardi 8 décembre 2026. Face à cet épisode, quelques précautions sont recommandées afin de limiter les effets de la pollution sur la santé : 🌬️ Les bons réflexes à adopter : –…
+
 - **Les inscriptions en crèche sont ouvertes !**
   - Date : 2026-11-12
   - Lien : https://www.marchemoret.fr/2026-11-les-inscriptions-en-creche-sont-ouvertes/
   - Résumé : Vous cherchez une place pour votre enfant à partir de septembre 2027 ? Vous avez jusqu’au 31 mars 2027 pour faire votre demande.
 
-- **Information : Déplacement de la borne à verres**
-  - Date : 2026-11-09
-  - Lien : https://www.marchemoret.fr/2026-11-information-deplacement-de-la-borne-a-verres/
-  - Résumé : La borne de collecte du verre, qui se trouvait auparavant à proximité de la Mairie, a été déplacée. Vous pouvez désormais la retrouver à l’entrée du village, côté Route de Lessart.
+## Marcilly (77274)
 
-- **🚧 INFORMATION TRAVAUX**
-  - Date : 2026-11-06
-  - Lien : https://www.marchemoret.fr/2026-11-%f0%9f%9a%a7-information-travaux/
-  - Résumé : Le Département de Seine-et-Marne vous informe que des travaux de réfection de la chaussée seront réalisés au carrefour des RD41 et RD41E1, à Montgé-en-Goële. 📅 Du lundi 16 au mercredi 18 novembre 2026 🕘 De 21h00 à 5h00 La circulation sera interdite sur la zone concernée durant les horaires des…
+- **Collecte des cartons**
+  - Date : 2025-12-01
+  - Lien : https://marcilly77.fr/2025/12/01/collecte-des-cartons/
+  - Résumé : Des points d’apport volontaire uniquement pour les cartons vont être mis en place sur la commune. Les cartons devront être bien vidés, pliés et découpés.
+
+- **La Fibre dans la commune**
+  - Date : 2024-05-13
+  - Lien : https://marcilly77.fr/2024/05/13/la-fibre-dans-la-commune/
+  - Résumé : Seine-et-Marne THD, filiale d’XpFibre, a pour mission de construire et d’exploiter le réseau départemental en fibre optique dans le cadre d’une Délégation de Service Public.
+
+- **PROPRIÉTAIRES**
+  - Date : 2024-04-22
+  - Lien : https://marcilly77.fr/2024/04/22/proprietaires/
+  - Résumé : En cas de changement de situation dans l’occupation de vos biens (location, occupé ou vacant) entre le 2 janvier 2023 et le 1er janvier 2024, … Continuer la lecture de « PROPRIÉTAIRES »
 
 ## Marles-en-Brie (77277)
+
+- **La mairie et l’association PEMB invitent tous les enfants du village à décorer le char du père noël**
+  - Date : 2026-12-07
+  - Lien : https://marles-en-brie.fr/la-mairie-et-lassociation-pemb-invitent-tous-les-enfants-du-villlage-pour-decorer-le-char-du-pere-noel/
+  - Résumé : le 12 decembre à 11h Au bâtiment technique au bout du parking, à côté de l’école L’article La mairie et l’association PEMB invitent tous les enfants du village à décorer le char du père noël est apparu en premier sur MARLES-EN-BRIE.
 
 - **CONCERT DE NOEL**
   - Date : 2026-12-04
@@ -1076,27 +1268,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://marles-en-brie.fr/avis-conseil-municipal-du-8-decembre-2026-ordres-du-jour-complementaire/
   - Résumé : L’article AVIS CONSEIL MUNICIPAL DU 8 DECEMBRE 2026 – ORDRES DU JOUR COMPLEMENTAIRES est apparu en premier sur MARLES-EN-BRIE.
 
-- **Avis de conseil municipal le 8 décembre 2026 à 20h30**
-  - Date : 2026-12-01
-  - Lien : https://marles-en-brie.fr/avis-de-conseil-municipal-le-8-decembre-2026-a-20h30/
-  - Résumé : Salle du Conseil Municipal L’article Avis de conseil municipal le 8 décembre 2026 à 20h30 est apparu en premier sur MARLES-EN-BRIE.
-
 ## Mauperthuis (77281)
 
-- **COVALTRI**
-  - Date : 2026-11-23
-  - Lien : https://www.mairie-mauperthuis.fr/accueil-slideshow-3-blocs-2nd-bloc/covaltri-3/
-  - Résumé : L’article COVALTRI est apparu en premier sur Mauperthuis.
+- **Nouveautés en 2026**
+  - Date : 2026-09-14
+  - Lien : https://www.mairie-mauperthuis.fr/actualites/nouveautes-en-2026/
+  - Résumé : La facturation électronique se généralise progressivement L’année 2026 marque une nouvelle étape dans la transformation des échanges comptables entre professionnels. À compter du 1er septembre 2026, l’ensemble des entreprises établies en France et soumises à la TVA devront être en mesure de…
 
-- **Festival alimenterre**
-  - Date : 2026-11-20
-  - Lien : https://www.mairie-mauperthuis.fr/accueil-slideshow-3-blocs-2nd-bloc/festival-alimenterre/
-  - Résumé : L’article Festival alimenterre est apparu en premier sur Mauperthuis.
+- **PLUI**
+  - Date : 2026-09-11
+  - Lien : https://www.mairie-mauperthuis.fr/accueil-slideshow-3-blocs-2nd-bloc/plui/
+  - Résumé : Le Plan Local d’Urbanisme Intercommunal (PLUi), un document stratégique pour l’avenir du territoire ! Exprimez-vous sur la carte participative du Plan Local d’Urbanisme Intercommunal (PLUi) La Communauté d’Agglomération Coulommiers Pays de Brie élabore actuellement son Plan Local d’Urbanisme…
 
-- **Noël des ainés**
-  - Date : 2026-10-09
-  - Lien : https://www.mairie-mauperthuis.fr/accueil-slideshow-3-blocs-3eme-bloc/noel-des-aines/
-  - Résumé : L’article Noël des ainés est apparu en premier sur Mauperthuis.
+- **DEVENEZ OFFICIER DE POLICE**
+  - Date : 2026-09-04
+  - Lien : https://www.mairie-mauperthuis.fr/non-classe/devenez-officier-de-police/
+  - Résumé : Vous avez moins de 45 ans et un bac+3 (licence ou équivalent), vous recherchez un emploi à responsabilité tout en encadrant et en dirigeant une équipe, vous êtes organisé, vous êtes dynamique, vous avez l’esprit d’analyse et de synthèse, vous savez travailler en équipe, Rejoignez-nous, devenez…
 
 ## Le Mée-sur-Seine (77285)
 
@@ -1185,22 +1372,39 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.moissy-cramayel.fr/moissy-fete-noel-le-programme-dun-week-end-enchante/
   - Résumé : Le compte à rebours de Noël est lancé !
 
+## Montigny-sur-Loing (77312)
+
+- **⚠️ ÉPISODE DE POLLUTION AUX PARTICULES (PM10)**
+  - Date : 2026-12-07
+  - Lien : https://montignysurloing.fr/%e2%9a%a0%ef%b8%8f-episode-de-pollution-aux-particules-pm10/
+  - Résumé : La Préfecture nous informe d’un risque de dépassement du seuil d’information et de recommandation concernant les particules fines (PM10) pour la journée du mardi 8 … Continuer la lecture de « ⚠️ ÉPISODE DE POLLUTION AUX PARTICULES (PM10) »
+
+- **🎭 OÙ ES-TU BABA YAGA ?**
+  - Date : 2026-12-03
+  - Lien : https://montignysurloing.fr/%f0%9f%8e%ad-ou-es-tu-baba-yaga/
+  - Résumé : La compagnie « Bientôt Peut-être » vous donne rendez-vous pour un spectacle tout public, à partir de 7 ans, inspiré du conte populaire « Vassilissa … Continuer la lecture de « 🎭 OÙ ES-TU BABA YAGA ?
+
+- **🎉 LA BARAQUE À FRAT**
+  - Date : 2026-12-03
+  - Lien : https://montignysurloing.fr/%f0%9f%8e%89-la-baraque-a-frat/
+  - Résumé : Les Petits Frères des Pauvres vous donnent rendez-vous le jeudi 17 décembre 2026, à la salle du Long Rocher, pour une journée placée sous le … Continuer la lecture de « 🎉 LA BARAQUE À FRAT »
+
 ## Montry (77315)
 
-- **Marché de Noël de Montry 2026 🎄**
-  - Date : 2026-12-01
-  - Lien : https://www.mairie-montry.fr/inscriptions-au-marche-de-noel/
-  - Résumé : Samedi 5 décembre de 11h à 20h et dimanche 6 décembre de 10h à 18h. L’article Marché de Noël de Montry 2026 🎄 est apparu en premier sur Montry.
-
-- **Information aux administrés**
-  - Date : 2026-12-01
-  - Lien : https://www.mairie-montry.fr/information-aux-administres/
-  - Résumé : Fermeture du poste de la police municipale. L’article Information aux administrés est apparu en premier sur Montry.
+- **La Boutique Solidaire**
+  - Date : 2026-12-07
+  - Lien : https://www.mairie-montry.fr/la-boutique-solidaire-6/
+  - Résumé : Samedi 12 décembre 2026 L’article La Boutique Solidaire est apparu en premier sur Montry.
 
 - **Votre avis nous intéresse !**
   - Date : 2026-11-25
   - Lien : https://www.mairie-montry.fr/votre-avis-nous-interesse/
   - Résumé : Sondage : changement d'horaires de la médiathèque L’article Votre avis nous intéresse ! est apparu en premier sur Montry.
+
+- **Devenez animateur jeunesse avec le BAFA !**
+  - Date : 2026-11-23
+  - Lien : https://www.mairie-montry.fr/devenez-animateur-jeunesse-avec-le-bafa/
+  - Résumé : Formation générale BAFA du 6 au 13 février 2027 L’article Devenez animateur jeunesse avec le BAFA ! est apparu en premier sur Montry.
 
 ## Moret-Loing-et-Orvanne (77316)
 
@@ -1236,6 +1440,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.ville-mouroux.fr/2026/07/28/nouvelle-version-panneaupocket/
   - Résumé : Téléchargez l’application PanneauPocket pour recevoir les infos et les alertes de Mouroux. Vous pourrez, à tout moment, accéder aux informations utiles et faire un signalement de problème sur la commune (dépôts sauvages, problème de voirie,…), à l’aide de la géolocalisation.
 
+## Mouy-sur-Seine (77325)
+
+- **Alerte canicule : vigilance rouge**
+  - Date : 2026-06-20
+  - Lien : https://mouy-sur-seine.fr/alerte-canicule-vigilance-rouge/
+  - Résumé : Alerte #canicule : vigilance rouge pour ce dimanche à compter de midi.
+
+- **Concert de chant lyrique**
+  - Date : 2025-07-01
+  - Lien : https://mouy-sur-seine.fr/concert-de-chant-lyrique/
+  - Résumé : Concert de chant lyrique, par les élèves du stage de chant lyrique de Mouy-sur-Seine, dirigé par Xavier Toyas.
+
+- **Fête du 14 juillet 2025**
+  - Date : 2025-07-01
+  - Lien : https://mouy-sur-seine.fr/fetes-du-14-juillet-2025/
+  - Résumé : À partir de 13h30, au hangar municipal : concours de pétanque structure gonflable jeux pour tous buvette et restauration sur place Pot de l’amitié à … Continuer la lecture de « Fête du 14 juillet 2025 »
+
 ## Nanteau-sur-Lunain (77329)
 
 - **ARRETE PREFECTORAL MEMBRES COMMISSIONS DE CONTROLE….**
@@ -1269,6 +1490,18 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/le-pere-noel-attend-les-lettres-des-petits-nanteuillais/
   - Résumé : La magie de Noël approche à grands pas et le Père Noël pense déjà aux enfants de Nanteuil ! Il nous a confié qu’il serait très heureux de recevoir leurs petits courriers et qu’il prendrait le temps de répondre personnellement à chacun d’entre eux.
+
+## Obsonville (77342)
+
+- **Gâtinais val de Loing – agenda des manifestation de Septembre 2026**
+  - Date : 2026-09-03
+  - Lien : https://obsonville.fr/2026/09/03/gatinais-val-de-loing-agenda-des-manifestation-de-septembre-2026/
+  - Résumé : Gâtinais-val de Loing – Agenda des manifestations du mois de septembre 2026
+
+- **CABINET INFIRMIER BEAUMONT DU GATINAIS**
+  - Date : 2024-07-03
+  - Lien : https://obsonville.fr/2024/07/03/cabinet-infirmier-beaumont-du-gatinais/
+  - Résumé : Pour information, le Cabinet d’infirmiers de Beaumont du Gâtinais propose dans les locaux de la Maison de Santé des téléconsultations médicales assistées d’une infirmière tous … Continuer la lecture de « CABINET INFIRMIER BEAUMONT DU GATINAIS »
 
 ## Paley (77353)
 
@@ -1398,6 +1631,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Quincy-Voisins (77382)
 
+- **Communiqué de la SAUR et de la SMAEP concernant la présence de particules dans le réseau d’eau potable**
+  - Date : 2026-12-07
+  - Lien : https://www.quincy-voisins.com/actualites/communique-de-la-saur-et-de-la-smaep-concernant-la-presence-de-particules-dans-le-reseau-deau-potable/
+  - Résumé : Point sur la situation et les actions engagées.
+
 - **Information aux habitants de Quincy-Voisins**
   - Date : 2026-12-04
   - Lien : https://www.quincy-voisins.com/actualites/information-aux-habitants-de-quincy-voisins/
@@ -1407,11 +1645,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.quincy-voisins.com/actualites/%f0%9d%97%97%f0%9d%97%9c%f0%9d%97%a6%f0%9d%97%a7%f0%9d%97%a5%f0%9d%97%9c%f0%9d%97%95%f0%9d%97%a8%f0%9d%97%a7%f0%9d%97%9c%f0%9d%97%a2%f0%9d%97%a1-%f0%9d%97%97%f0%9d%97%98%f0%9d%97%a6-%f0%9d%97%95/
   - Résumé : Le prestataire CONTENUR a désormais couvert l’ensemble des foyers de la commune. Cependant, environ 300 foyers n’ont toujours pas pris contact avec la société pour organiser la livraison de leurs bacs.
-
-- **Problèmes de pression d’eau : signalements et interventions**
-  - Date : 2026-11-26
-  - Lien : https://www.quincy-voisins.com/actualites/problemes-de-pression-deau-signalements-et-interventions/
-  - Résumé : Des problèmes de pression d’eau sont actuellement signalés sur la commune. Voici les démarches à suivre si vous êtes concernés et que vous n’avez pas encore signalé le problème auprès de la SAUR.
 
 ## Roissy-en-Brie (77390)
 
@@ -1444,15 +1677,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.saint-germain-laval.fr/sos-encombrants/
   - Résumé : Un encombrant difficile à transporter en déchèterie ? Vous ne disposez […] L’article SOS ENCOMBRANTS est apparu en premier sur Saint-Germain-Laval.
 
-- **COUPURE D’EAU**
-  - Date : 2026-11-17
-  - Lien : https://www.saint-germain-laval.fr/coupure-deau/
-  - Résumé : VEOLIA Eau nous informe qu’en raison d’une fuite sur canalisation, une coupure d’eau est nécessaire ce MERCREDI 18 NOVEMBRE 2026. ⚠️ Coupure prévue d’environ 4 heures entre 8h00 et 18h00.
-
 - **ATELIERS NUMÉRIQUES**
   - Date : 2026-11-16
   - Lien : https://www.saint-germain-laval.fr/ateliers-numeriques/
   - Résumé : Le Centre Communal d’Action Sociale de Saint-Germain-Laval, en partenariat avec Esprit Ouvert du Crédit Agricole, organise des ateliers numériques entièrement gratuits les lundis de 14h00 à 17h00, à partir du […] L’article ATELIERS NUMÉRIQUES est apparu en premier sur Saint-Germain-Laval.
+
+- **HOCOÏA EST SUR DOCTOLIB**
+  - Date : 2026-11-13
+  - Lien : https://www.saint-germain-laval.fr/hocoia-est-sur-doctolib/
+  - Résumé : La prise de rendez-vous pour le service de bus médicalisé (HOCOÏA) est dorénavant possible via Doctolib (cliquer ici). Pour rappel, le bus médicalisé est installé sur le parking du Stade […] L’article HOCOÏA EST SUR DOCTOLIB est apparu en premier sur Saint-Germain-Laval.
 
 ## Saint-Germain-sur-École (77412)
 
@@ -1473,10 +1706,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Mammès (77419)
 
-- **FCPE : marché de Noël à Vernou**
-  - Date : 2026-12-06
-  - Lien : https://www.saint-mammes.com/fcpe-marche-de-noel-a-vernou/
-  - Résumé : Marché de Noël L’association de parents d’élèves FCPE de Vernou organise un marché de Noël : dimanche 6 décembre de 10h à 18hà la salle des associations de Vernou L’article FCPE : marché de Noël à Vernou est apparu en premier sur Village de Saint-Mammès.
+- **Pollution aux particules**
+  - Date : 2026-12-07
+  - Lien : https://www.saint-mammes.com/pollution/
+  - Résumé : Mardi 8 décembre Épisode de pollution aux particules (PM10) Un dépassement du seuil de recommandation pour les particules est attendu pour demain, mardi 8 décembre, en Île-de-France. Afin de limiter les émissions de polluants et de préserver la qualité de l’air, chacun est invité à adopter les…
 
 - **Sondage : jours & horaires bibliothèque**
   - Date : 2026-12-04
@@ -1536,6 +1769,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Sammeron (77440)
 
+- **Mairie test**
+  - Date : 2026-12-07
+  - Lien : https://www.sammeron.fr/accueil-slideshow-principal/mairie-test/
+  - Résumé : L’article Mairie test est apparu en premier sur Sammeron.
+
 - **ACTUALITES & aGENDA**
   - Date : 2026-11-23
   - Lien : https://www.sammeron.fr/accueil-block-color/actualites-agenda/
@@ -1545,11 +1783,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-20
   - Lien : https://www.sammeron.fr/accueil-menu/permanence-sociale/
   - Résumé : L’article service sociale est apparu en premier sur Sammeron.
-
-- **INFORMATION SOCIALE**
-  - Date : 2026-11-16
-  - Lien : https://www.sammeron.fr/permanence-sociale/information-sociale/
-  - Résumé : L’article INFORMATION SOCIALE est apparu en premier sur Sammeron.
 
 ## Samois-sur-Seine (77441)
 
@@ -1587,6 +1820,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Seine-Port (77447)
 
+- **SMITOM : Modification du jour de collecte des poubelles couvercle jaune**
+  - Date : 2026-12-06
+  - Lien : https://www.seine-port.fr/actualites/smitom-modification-du-jour-de-collecte-des-poubelles-couvercle-jaune/
+  - Résumé : A partir du 6 mercredi janvier 2027 : les bacs jaunes seront collectés le mercredi matin (à la place du jeudi), afin de mieux organiser le flux toujours plus important des emballages,
+
 - **Catastrophe naturelle sécheresse : demande de reconnaissance de catastrophe naturelle**
   - Date : 2026-12-05
   - Lien : https://www.seine-port.fr/actualites/catastrophe-naturelle-secheresse-demande-de-reconnaissance-de-catastrophe-naturelle/
@@ -1596,11 +1834,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-29
   - Lien : https://www.seine-port.fr/actualites/concours-photo-de-noel/
   - Résumé : Participez au concours photo : Envoyez une photo de vos décorations de Noël, votre maison ou votre jardin décoré. La photo gagnante fera la couverture du numéro de janvier de la Gazette de Seine-Port !
-
-- **ATTENTION : démarchage à domicile**
-  - Date : 2026-11-24
-  - Lien : https://www.seine-port.fr/actualites/information-importante-demarchage-a-domicile/
-  - Résumé : Actuellement, une société de "conformité du patrimoine" fait du démarchage à domicile . La mairie de Seine-Port n'a nullement missionné cette entreprise, ni aucune autre, pour ce genre de démarches, La mairie n'a donné aucune "autorisation officielle" C'est une démarche purement commerciale même…
 
 ## Sept-Sorts (77448)
 
@@ -1750,6 +1983,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.touquin.fr/tourisme/decouvrez-notre-territoire/
   - Résumé : Visitez le site COULOMMIERS PAYS DE BRIE pour découvrir la richesse patrimoniale de notre territoire. L’article Découvrez notre territoire est apparu en premier sur Touquin.
 
+## Treuzy-Levelay (77473)
+
+- **Equipements sportifs**
+  - Date : 2026-08-28
+  - Lien : https://treuzy-levelay.fr/equipements-sportifs/
+  - Résumé : Treuzy Levelay, commune sportive.
+
+- **l’eau potable**
+  - Date : 2026-08-04
+  - Lien : https://treuzy-levelay.fr/leau-potable/
+  - Résumé : ORGANISATION DU RÉSEAU Le réseau de distribution d’eau potable Le SIDEAU assure le service de distribution potable.
+
+- **Le fonctionnement**
+  - Date : 2026-08-04
+  - Lien : https://treuzy-levelay.fr/le-fonctionnement/
+  - Résumé : Notre école est composée d’une classe, CM1 / CM2, accueillant les élèves du SIRP Villemer / Treuzy-Levelay / Nonville.
+
 ## Ussy-sur-Marne (77478)
 
 - **LE SECRÉTARIAT DU PÈre noËL**
@@ -1852,6 +2102,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.levaudoue.fr/2026/11/27/conseil-municipal-le-4-decembre/
   - Résumé : a[data-mtli~="mtli_filesize596,20kB"]:after {content:" (596,20 kB)"} Le prochain conseil municipal aura lieu : 📅 Vendredi 4 décembre à 18h30 📍 Salle polyvalente Vous pouvez retrouver l’ordre du jour ci-dessous.
 
+## Vaudoy-en-Brie (77486)
+
+- **SONDAGE PARENTS CCVB**
+  - Date : 2026-10-20
+  - Lien : https://vaudoyenbrie.fr/2026/10/20/sondage-parents-ccvb/
+  - Résumé : 👶 Futurs parents ou parents de jeunes enfants : votre avis nous intéresse ! Vous attendez un enfant ou vous êtes déjà parents ?
+
+- **CAMPAGNE DE CHASSE 2026-2027**
+  - Date : 2026-10-09
+  - Lien : https://vaudoyenbrie.fr/2026/10/09/campagne-de-chasse-2026-2027/
+  - Résumé : CAMPAGNE DE CHASSE 2026-2027
+
+- **BIENTÔT 16 ANS ? PENSEZ AU RECENSEMENT !**
+  - Date : 2026-02-20
+  - Lien : https://vaudoyenbrie.fr/2026/02/20/bientot-16-ans-pensez-au-recensement/
+  - Résumé : 
+
 ## Vaux-le-Pénil (77487)
 
 - **Mobilisons-nous ! Pétition pour le maintient de l’agence CIC**
@@ -1868,6 +2135,18 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-09
   - Lien : https://mairie-vaux-le-penil.fr/chateau-des-egrefins-actus-patrimoine/
   - Résumé : 
+
+## Villecerf (77501)
+
+- **Bus en Ile de France : partagez vos idées pour faire évoluer le réseau !**
+  - Date : 2026-12-07
+  - Lien : https://villecerf.fr/2026/12/07/3377/
+  - Résumé : Bus en Île-de-France : partagez vos idées pour faire évoluer le réseau ! Du 5 octobre au 31 décembre 2026, Île-de-France Mobilités – autorité organisatrice … Continuer la lecture de « Bus en Ile de France : partagez vos idées pour faire évoluer le réseau !
+
+- **Tout savoir sur l’EPAGE et la taxe GEMAPI**
+  - Date : 2026-12-07
+  - Lien : https://villecerf.fr/2026/12/07/tout-savoir-sur-lepage-et-la-taxe-gemapi/
+  - Résumé : Créé le 1ᵉʳ janvier 2019, l’Établissement Public d’Aménagement et de Gestion des Eaux (EPAGE) du Bassin du Loing est un syndicat mixte regroupant 18 intercommunalités, … Continuer la lecture de « Tout savoir sur l’EPAGE et la taxe GEMAPI »
 
 ## Villevaudé (77517)
 
@@ -2090,6 +2369,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.bazoches-sur-guyonne.fr/2026/11/04/fermeture-a13-du-16-novembre-2026-a-fin-aout-2027/
   - Résumé : Les travaux de confortement du tube nord du tunnel de Saint-Cloud nécessitent la fermeture de l’A13 au niveau du tunnel dans le sens Paris-province du 16 novembre 2026 jusqu’à fin août 2027. Retrouvez toutes les informations en cliquant ICI.
 
+## Boinville-en-Mantois (78070)
+
+- **Monoxyde de carbone 2026**
+  - Date : 2026-12-07
+  - Lien : https://boinville-en-mantois.fr/2026/12/07/monoxyde-de-carbone-2026/
+  - Résumé : Monoxyde de carbone : adoptons les bons gestes pour éviter les intoxications Avec l’arrivée de l’hiver et la remise en fonctionnement des appareils de … Continuer la lecture de « Monoxyde de carbone 2026 »
+
+- **Recensement de la population 2027**
+  - Date : 2026-12-07
+  - Lien : https://boinville-en-mantois.fr/2026/12/07/recensement-de-la-population-2027/
+  - Résumé : Recensement de la population 2027 En 2027, Boinville-en-Mantois réalisera le recensement de sa population pour mieux connaître son évolution, ses besoins et ainsi développer de … Continuer la lecture de « Recensement de la population 2027 »
+
+- **Repas festif de fin d’année 2026 : Relais de la Bertelière**
+  - Date : 2026-12-01
+  - Lien : https://boinville-en-mantois.fr/2026/12/01/repas-festif-de-fin-dannee-2026-relais-de-la-berteliere/
+  - Résumé : Un repas festif sous le signe de la convivialité !
+
 ## Boinville-le-Gaillard (78071)
 
 - **Enquête mobilité à destination des habitants.**
@@ -2106,6 +2402,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-08
   - Lien : https://www.boinville-le-gaillard.fr/commemoration-du-11-novembre-2026/
   - Résumé : 
+
+## Boissy-Mauvoisin (78082)
+
+- **ALERTE HIAHP**
+  - Date : 2026-11-25
+  - Lien : https://boissy-mauvoisin.fr/alerte-hiahp/
+  - Résumé : La préfecture des Yvelines nous alerte du passage au niveau de risque élévé concernant l’Influenza Aviaire Hautement Pathogène (IAHP).
+
+- **Tous à la Salle Des Fêtes le 6 décembre à 16h30**
+  - Date : 2026-11-25
+  - Lien : https://boissy-mauvoisin.fr/tous-a-la-salle-des-fetes-le-6-decembre-a-16h30/
+  - Résumé : L’Association “LA BELLE ÉPICURIENNE” vous propose un instant festif et de découverte, le samedi 6 décembre 2026 à partir de 16h30 à la Salle des … Continuer la lecture de « Tous à la Salle Des Fêtes le 6 décembre à 16h30 »
+
+- **La Belle Epicurienne**
+  - Date : 2026-11-25
+  - Lien : https://boissy-mauvoisin.fr/la-belle-epicurienne/
+  - Résumé : L’Association “LA BELLE ÉPICURIENNE” vous propose un instant festif et de découverte, le samedi 6 décembre 2026 à partir de 16h30 à la Salle des … Continuer la lecture de « La Belle Epicurienne »
 
 ## Boissy-sans-Avoir (78084)
 
@@ -2201,12 +2514,12 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Conflans-Sainte-Honorine (78172)
 
-- **INFORMATIONS SUR LES TRANSPORTS**
+- **INFORMATION SUR LES TRANSPORTS**
   - Date : 2026-12-04
   - Lien : https://www.conflans-sainte-honorine.fr/actualites/informations-sur-les-transports/
   - Résumé : Transports : information SNCF sur la ligne J et enquête IDF Mobilités sur le réseau de bus francilien. Perturbations sur la ligne J : information SNCF La SNCF a informé la Ville de difficultés affectant actuellement la ligne J, en raison d’un manque de matériel disponible et de contraintes de…
 
-- **Deux pistes d’athlétisme s’ouvrent aux joggers**
+- **DEUX PISTES D’ATHLÉTISME S’OUVRENT AUX JOGGERS**
   - Date : 2026-12-04
   - Lien : https://www.conflans-sainte-honorine.fr/actualites/deux-pistes-dathletisme-souvrent-aux-joggers/
   - Résumé : 
@@ -2215,6 +2528,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.conflans-sainte-honorine.fr/evenements/votre-week-end-a-conflans-du-4-au-6-decembre-2026/
   - Résumé : Retrouvez tous les événements de votre week-end à Conflans-Sainte-Honorine dans notre agenda !
+
+## Cravent (78188)
+
+- **Panneau pocket**
+  - Date : 2026-11-20
+  - Lien : https://www.mairiedecravent.fr/2026/11/20/panneau-pocket/
+  - Résumé : com L’application mobile d’informations et d’alertes n°1 en France avec plus de 9 700 collectivités équipées.
+
+- **Aides financières .**
+  - Date : 2026-11-20
+  - Lien : https://www.mairiedecravent.fr/2026/11/20/aide-financiere-fr-toutes-les-aides-scolaires/
+  - Résumé : https://www.aide-finance.fr/toutes-les-aides-scolaires Les aides financières pour les élèves et parents d’élèves de la maternelle aux études supérieures La scolarité des enfants, adolescents et jeunes adultes induit Site du village de Cravent 78270
+
+- **La maison France Services**
+  - Date : 2026-11-20
+  - Lien : https://www.mairiedecravent.fr/2026/11/20/2646/
+  - Résumé : France Services vous accompagne dans vos démarches administratives.
 
 ## Dammartin-en-Serve (78192)
 
@@ -2335,6 +2665,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://hargeville78.wordpress.com/2026/11/17/menus-novembre-2026/
   - Résumé : 
 
+## Hermeray (78307)
+
+- **Présentation chenilles processionnaires**
+  - Date : 2026-12-03
+  - Lien : https://hermeray.fr/presentation-chenilles-processionnaires/
+  - Résumé : Suite à la présentation du mois de septembre sur les chenilles processionnaires, voici le diaporama : Chenilles
+
+- **Fermeture de Fin d’année de France Services**
+  - Date : 2026-12-01
+  - Lien : https://hermeray.fr/fermeture-de-fin-dannee-de-france-services/
+  - Résumé : ✨Le Pimms Médiation Yvelines suspend ses activités durant les fêtes de fin d’année du 23 décembre 2026 au 3 janvier 2027.
+
+- **Coupure de courant les 7 et 10 décembre 2026**
+  - Date : 2026-11-30
+  - Lien : https://hermeray.fr/coupure-de-courant-les-7-et-10-decembre-2026/
+  - Résumé : ENEDIS nous informe d’une coupure de courant pour travaux le lundi 7 décembre de 10h00 à 12h30 et le vendredi 11 décembre de 9h00 à … Continuer la lecture de « Coupure de courant les 7 et 10 décembre 2026 »
+
 ## Houdan (78310)
 
 - **CHANGEMENT DE L’APPLICATION MOBILE POUR PAYER LE STATIONNEMENT**
@@ -2381,6 +2728,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.juziers.fr/elections-2026-commission-de-controle-des-listes/
   - Résumé : La commission se réunira le vendredi 20 février 2026 à 17h45 en salle du conseil municipal. Cette séance est ouverte au public.
 
+## Lainville-en-Vexin (78329)
+
+- **🎄Repas de Noël 17 décembre 2026**
+  - Date : 2026-12-05
+  - Lien : https://lainville-en-vexin.fr/2026/12/05/%f0%9f%8e%84repas-de-noel-17-decembre-2026/
+  - Résumé : Repas de Noël 2026 scolaire
+
+- **🏛️ CONVOCATION CONSEIL MUNICIPAL – JEUDI 10 DECEMBRE 2026**
+  - Date : 2026-12-04
+  - Lien : https://lainville-en-vexin.fr/2026/12/04/%f0%9f%8f%9b%ef%b8%8f-convocation-conseil-municipal-jeudi-10-decembre-2026/
+  - Résumé : Convocation et ordre du jour CM du 10122026
+
+- **LA COMMUNE RECRUTE**
+  - Date : 2026-11-28
+  - Lien : https://lainville-en-vexin.fr/2026/11/28/la-commune-recrute/
+  - Résumé : 🍽️ AGENT DE RESTAURATION SCOLAIRE – REMPLACEMENT TEMPORAIRE Dans l’attente du recrutement définitif d’un agent, la mairie recherche une personne disponible pendant les périodes scolaires … Continuer la lecture de « LA COMMUNE RECRUTE »
+
 ## Les Loges-en-Josas (78343)
 
 - **Conseil Municipal**
@@ -2397,6 +2761,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-26
   - Lien : https://www.mairieleslogesenjosas.fr/actualite/bibliotheque-infos-et-horaires-vacances-de-noel/
   - Résumé : Durant les vacances de Noël, la bibliothèque vous accueille avec de nouveaux jours et horaires : Samedi 19 décembre 2026 : 10h30 – 12h30 Mardi 22 décembre 2026 : 16h – 18h Mercredi 23 décembre 2026 : 16h – 18h30 Mardi 29 décembre 2026 : 16h – 18h Mercredi 30 décembre 2026 : 16h – 18h30 Reprise…
+
+## Longvilliers (78349)
+
+- **Information SIE**
+  - Date : 2026-12-01
+  - Lien : https://longvilliers-yvelines.fr/2026/12/01/information-sie/
+  - Résumé : https://www.rey78.fr/mailpoet-email/31f0b2961cd8-information-sie/
+
+- **Newsletter Mission Locale de Rambouillet**
+  - Date : 2026-12-01
+  - Lien : https://longvilliers-yvelines.fr/2026/12/01/newsletter-mission-locale-de-rambouillet/
+  - Résumé : &#160;
+
+- **Actualités phyto Ile de France**
+  - Date : 2026-12-01
+  - Lien : https://longvilliers-yvelines.fr/2026/12/01/actualites-phyto-ile-de-france/
+  - Résumé : Newsletter (Lettre actualités) Phyto IDF par la Direction régionale et interdépartementale de l’alimentation, l’agriculture, et la forêt d’Ile-de-France.
 
 ## Mareil-sur-Mauldre (78368)
 
@@ -2630,22 +3011,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://rambouillet.fr/2024/07/bonjour-tout-le-monde/
   - Résumé : Bienvenue sur Ville de Rambouille. Ceci est votre premier article.
 
-## Rochefort-en-Yvelines (78522)
+## Richebourg (78520)
 
-- **Menus des cantines des écoles de Rochefort-en-Yvelines et de Longvilliers – semaines du 7 au 11 décembre et du 14 au 18 décembre 2026**
-  - Date : 2026-12-06
-  - Lien : https://www.rey78.fr/actualites/menus-des-cantines-des-ecoles-de-rochefort-en-yvelines-et-de-longvilliers-semaine-du-7-au-11-decembre-et-du-14-au-18-decembre-2026/
+- **Flash info Octobre 2026**
+  - Date : 2026-11-16
+  - Lien : https://richebourg78.fr/2026/11/16/flash-info-octobre-2026/
   - Résumé : 
 
-- **Arrêté de circulation au Bourgneuf –  Rochefort-en-Yvelines du 7 au 27 décembre 2026**
-  - Date : 2026-12-04
-  - Lien : https://www.rey78.fr/actualites/arrete-de-circulation-sur-d149-aux-petits-chaillots-rochefort-en-yvelines/
+- **Flash info novembre 2026**
+  - Date : 2026-11-16
+  - Lien : https://richebourg78.fr/2026/11/16/flash-info-novembre-2026/
   - Résumé : 
 
-- **Balades des guides de Parc – prochaine date : le 13 décembre 2026**
-  - Date : 2026-12-03
-  - Lien : https://www.rey78.fr/agenda/balades-des-guides-de-parc-prochaine-date-le-13-decembre-2026/
-  - Résumé : Les balades des guides de Parc prochaine date ! Et si vous partiez à la découverte d’un parcours atypique entre les bruyères, les fougères et autres végétaux tout en découvrant des points de vue remarquables sur le village de Rochefort-en-Yvelines et la Vallée de la Rabette ?
+- **Le Centre de Loisirs est ouvert pendant les vacances de Noël**
+  - Date : 2026-11-16
+  - Lien : https://richebourg78.fr/2026/11/16/le-centre-de-loisirs-est-ouvert-pendant-les-vacances-de-noel/
+  - Résumé : 
 
 ## Saint-Cyr-l'École (78545)
 
@@ -2707,6 +3088,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Sartrouville (78586)
 
+- **Partagez vos coups de cœur à Sartrouville !**
+  - Date : 2026-12-07
+  - Lien : https://www.sartrouville.fr/actualite/partagez-vos-coups-de-coeur-a-sartrouville/
+  - Résumé : L’Office de Tourisme Saint Germain Boucles de Seine lance une démarche participative pour créer une carte des lieux préférés des habitants du territoire. Les Sartrouvillois sont invités à partager leurs bonnes adresses et leurs coups de cœur.
+
 - **Sortie : spectacle de magie**
   - Date : 2026-12-04
   - Lien : https://www.sartrouville.fr/evenement/sortie-spectacle-de-magie/
@@ -2716,11 +3102,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-04
   - Lien : https://www.sartrouville.fr/evenement/sortie-exposition-pokemon-a-paris/
   - Résumé : Pour cette fin d'année, l'association SCSART – Solidarité Culture Sartrouville vous propose un programme de sorties pour petits et grands, placé sous le signe de la culture, de la créativité, du partage et de la convivialité ! Mercredi 30 décembre, venez visiter l'exposition Pokémon au Musée en…
-
-- **Sortie : atelier roman photo à la Villa Savoye (Poissy)**
-  - Date : 2026-12-04
-  - Lien : https://www.sartrouville.fr/evenement/sortie-atelier-roman-photo-a-la-villa-savoye-poissy/
-  - Résumé : Pour cette fin d'année, l'association SCSART – Solidarité Culture Sartrouville vous propose un programme de sorties pour petits et grands, placé sous le signe de la culture, de la créativité, du partage et de la convivialité ! Mardi 29 décembre, venez profiter d'une atelier roman photo au sein…
 
 ## Tessancourt-sur-Aubette (78609)
 
@@ -2758,10 +3139,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Trappes (78621)
 
-- **Vacances de fin d’année**
+- **Vacances de Noël**
   - Date : 2026-12-03
-  - Lien : https://trappes.fr/vacances-de-fin-dannee/
-  - Résumé : Découvrez le programme ! L’article Vacances de fin d’année est apparu en premier sur Mairie de Trappes.
+  - Lien : https://trappes.fr/vacances-noel/
+  - Résumé : Découvrez le programme ! L’article Vacances de Noël est apparu en premier sur Mairie de Trappes.
 
 - **Handicap : construisons une ville plus inclusive**
   - Date : 2026-12-02
@@ -2899,6 +3280,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairie-angerville.fr/actualite/angerville-fete-noel-la-magie-nattend-plus-que-vous/
   - Résumé : Les 11 et 12 décembre, "Angerville fête Noël" prend ses quartiers à la salle polyvalente Guy Bonin ! La Ville invite les familles angervilloises à deux rendez-vous festifs pour patienter jusqu’au grand jour… Et les inscriptions continuent !
 
+## Auvers-Saint-Georges (91038)
+
+- **Information de démarchage sur la commune**
+  - Date : 2026-11-28
+  - Lien : https://auvers-saint-georges.fr/2026/11/28/information-de-demarchage-sur-la-commune/
+  - Résumé : Information : démarchage pour des diagnostics énergétiques La Mairie vous informe que la société “Conformité du Patrimoine” (SIREN 927 795 971) va mener une campagne … Continuer la lecture de « Information de démarchage sur la commune »
+
+- **Contes et Projection de Noël**
+  - Date : 2026-11-26
+  - Lien : https://auvers-saint-georges.fr/2026/11/26/contes-et-projection-de-noel/
+  - Résumé : Venez vous immerger dans la magie de Noël autour d’un moment enchanté Dimanche 13 décembre RDV à 15h à la salle des fêtes.
+
+- **Café’Papote**
+  - Date : 2026-11-09
+  - Lien : https://auvers-saint-georges.fr/2026/11/09/cafepapote/
+  - Résumé : Samedi 5 décembre de 9h30 à 12h Venez prendre un café, un thé ou un sirop… et papotez !
+
 ## Ballancourt-sur-Essonne (91045)
 
 - **Pôle Jeunesse – Vacances de Noël 2026**
@@ -2918,6 +3316,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Bièvres (91064)
 
+- **Marché de Bièvres : les rendez-vous de fin d’année**
+  - Date : 2026-12-06
+  - Lien : https://www.bievres.fr/actualites/marche-de-bievres-les-rendez-vous-de-fin-dannee/
+  - Résumé : À l’occasion des fêtes de fin d’année, le marché de Bièvres se tiendra exceptionnellement les jeudis 24 et 31 décembre. La poissonnerie L’Escale Iodée et le primeur Jarrige seront présents pour vous accueillir et vous proposer leurs produits.
+
 - **Consultation individuelle gratuite : infrastructure informatique et cybersécurité pour TPE**
   - Date : 2026-12-02
   - Lien : https://www.bievres.fr/actualites/consultation-individuelle-gratuite-infrastructure-informatique-et-cybersecurite-pour-tpe/
@@ -2927,11 +3330,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-29
   - Lien : https://www.bievres.fr/actualites/la-police-nationale-recrute-des-gardiens-de-la-paix/
   - Résumé : Les inscriptions au concours de gardien de la paix sont ouvertes. Vous avez jusqu’au 18 janvier pour vous inscrire.
-
-- **Bus en Île-de-France : partagez vos idées pour faire évoluer le réseau !**
-  - Date : 2026-11-29
-  - Lien : https://www.bievres.fr/actualites/bus-en-ile-de-france-partagez-vos-idees-pour-faire-evoluer-le-reseau/
-  - Résumé : Jusqu’au 31 décembre 2026, Île-de-France Mobilités – autorité organisatrice des mobilités en Île-de-France – invite tous les Franciliens à partager leurs idées et attentes pour contribuer à la réflexion sur l’évolution du réseau de bus sur l’ensemble du territoire.
 
 ## Boigneville (91069)
 
@@ -3022,20 +3420,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Brunoy (91114)
 
-- **Animations de noël sur vos marchés : Donjon**
-  - Date : 2026-12-05
-  - Lien : https://www.brunoy.fr/evenement/animations-de-noel-sur-vos-marches-donjon/
-  - Résumé : Les marchés des Bosserons et du Donjon vous ont réservé des petites surprises pour lancer les festivités de Noël. Rendez-vous dimanche 20 décembre !
+- **Café des parents**
+  - Date : 2026-12-07
+  - Lien : https://www.brunoy.fr/evenement/cafe-des-parents-5/
+  - Résumé : Avec Oasis des déserts (ODD). Entrée libre.
 
-- **Animations noël sur vos marchés : les Bosserons**
-  - Date : 2026-12-05
-  - Lien : https://www.brunoy.fr/evenement/animations-noel-sur-vos-marches-les-bosserons/
-  - Résumé : Les marchés des Bosserons et du Donjon vous ont réservé des petites surprises pour lancer les festivités de Noël. Rendez-vous vendredi 18 décembre !
+- **Lions international Club de Brunoy : loto**
+  - Date : 2026-12-07
+  - Lien : https://www.brunoy.fr/evenement/lions-international-club-de-brunoy-loto/
+  - Résumé : Samedi 9 janvier, Le Lions club de Brunoy organise, au gymnase Gounot, son 11e loto au profit despersonnes en situation de handicap. Les portes ouvriront à 17 h 30 et les jeux seront lancés à 19 h 30.
 
-- **Une nouvelle déchetterie à Épinay-sous-Sénart**
-  - Date : 2026-12-05
-  - Lien : https://www.brunoy.fr/evenement/une-nouvelle-dechetterie-a-epinay-sous-senart/
-  - Résumé : En décembre, une nouvelle déchetterie voit le jour, rue Jules Guesde, dans la zone industrielle de la Forêt à Épinay-sous-Sénart. Dans le cadre de la transformation de la zone industrielle en écopôle et pour favoriser le développement de l’économie circulaire, une nouvelle déchetterie ouvre à…
+- **Les marchés de Brunoy fêtent leurs 90 ans !**
+  - Date : 2026-12-07
+  - Lien : https://www.brunoy.fr/evenement/les-marches-de-brunoy-fetent-leurs-90-ans-2/
+  - Résumé : À l’occasion des 90 ans des marchés, la SAHAVY organise une exposition le dimanche 13 décembre au marché du Donjon et le vendredi 18 décembre au marché des Bosserons. Pendant longtemps, les marchés découverts ont été la norme.
 
 ## Buno-Bonnevaux (91121)
 
@@ -3053,6 +3451,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2025-12-10
   - Lien : https://buno-bonnevaux.fr/actualites/creation-dun-city-stade
   - Résumé : L’article Création d’un city stade est apparu en premier sur Mairie de Buno-Bonnevaux.
+
+## Champmotteux (91137)
+
+- **Pâques : Chasses aux oeufs**
+  - Date : 2026-04-07
+  - Lien : https://champmotteux.fr/2026/04/07/paques-chasses-aux-oeufs/
+  - Résumé : Ce week-end, les enfants du village ont participé avec enthousiasme à la traditionnelle chasse aux œufs 🐣🐰🍫.
+
+- **Rénovation**
+  - Date : 2026-03-11
+  - Lien : https://champmotteux.fr/2026/03/11/renovation/
+  - Résumé : 
+
+- **Le rendez-vous des aidants**
+  - Date : 2026-03-11
+  - Lien : https://champmotteux.fr/2026/03/11/le-rendez-vous-des-aidants/
+  - Résumé : 
 
 ## Cheptainville (91156)
 
@@ -3141,6 +3556,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Épinay-sous-Sénart (91215)
 
+- **SIVOM  Adaptation des collectes et des services durant la période hivernale**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-epinay-senart.fr/sivom-adaptation-des-collectes-et-des-services-durant-la-periode-hivernale/
+  - Résumé : À l’approche des festivités de fin d’année, les collectes de déchets du SIVOM seront exceptionnellement suspendues les 25 décembre 2026 et 1er janvier 2027. Afin d’assurer la continuité du service, des collectes supplémentaires seront organisées la veille : – Le jeudi 24 décembre 2026, en…
+
 - **🚧 INFORMATION – STATIONNEMENT**
   - Date : 2026-12-02
   - Lien : https://www.ville-epinay-senart.fr/%f0%9f%9a%a7-information-stationnement/
@@ -3150,11 +3570,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-24
   - Lien : https://www.ville-epinay-senart.fr/info-travaux-rue-sainte-genevieve/
   - Résumé : Des travaux de réparation d’une fuite sur le réseau de chaleur seront réalisés rue Sainte-Geneviève, à Épinay-sous-Sénart, du 24 novembre au 14 décembre 2026. Ces travaux, réalisés par l’entreprise IDEX Énergies Réseaux, entraîneront des modifications temporaires de circulation.
-
-- **CSC – Programme de Décembre 2026**
-  - Date : 2026-11-23
-  - Lien : https://www.ville-epinay-senart.fr/csc-programme-de-decembre-2026/
-  - Résumé : Ateliers, animations, activités en famille… découvrez tous les services et animations proposés pour un mois de décembre dynamique ! Temps fort – Samedi 5 décembre : Décoration du Centre Socioculturel !
 
 ## Épinay-sur-Orge (91216)
 
@@ -3231,15 +3646,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.forges-les-bains.fr/actualites/le-challenge-de-noel-de-forges-les-bains/
   - Résumé : À l'approche des fêtes de fin d'année, la municipalité vous invite à participer à un tout nouvel élan collectif et chaleureux : le challenge de Noël de Forges-les-Bains. À l’approche des fêtes de fin d’année, la municipalité vous invite à participer à un tout nouvel élan collectif et chaleureux…
 
-- **Accueil de loisirs – Programme des mercredis**
-  - Date : 2026-12-03
-  - Lien : https://www.forges-les-bains.fr/actualites/accueil-de-loisirs-programme-des-vacances-dete/
-  - Résumé : En novembre et décembre 2026. Consultez le programme des animations à l’ALSH.
-
 - **Goûter à l’école : les parents invités à donner leur avis**
   - Date : 2026-11-25
   - Lien : https://www.forges-les-bains.fr/actualites/gouter-a-lecole-les-parents-invites-a-donner-leur-avis/
   - Résumé : La Municipalité souhaite recueillir l'avis des parents d'élèves concernant l’organisation du goûter des enfants durant l’accueil périscolaire du soir. La Municipalité souhaite recueillir l’avis des parents d’élèves concernant l’organisation du goûter des enfants durant l’accueil périscolaire du…
+
+- **Chasse à Forges-les-Bains : comprendre les règles pour mieux partager la forêt**
+  - Date : 2026-11-25
+  - Lien : https://www.forges-les-bains.fr/actualites/chasse-a-forges-les-bains-comprendre-les-regles-pour-mieux-partager-la-foret/
+  - Résumé : La saison de chasse s’étend de l’automne à la fin de l’hiver. Pour permettre à chacun de profiter de la nature en toute sécurité, il est important de comprendre comment s’organise cette activité, notamment la différence entre les terrains privés et les espaces publics.
 
 ## Igny (91312)
 
@@ -3260,6 +3675,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Itteville (91315)
 
+- **[SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses affluents (hors Juine)**
+  - Date : 2026-12-07
+  - Lien : https://www.itteville.fr/siarce-consultation-du-public-renouvellement-dig-entretien-de-lessonne-et-de-ses-affluents-hors-juine/
+  - Résumé : Dans le cadre de sa compétence GEMAPI et pour assurer l’entretien des cours d’eau de son territoire, le SIARCE dispose d’une Déclaration d’intérêt général (DIG) pour l’entretien de la rivière … The post [SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses…
+
 - **TÉLÉTHON : RÉSULTAT DU PANIER GARNI !**
   - Date : 2026-11-30
   - Lien : https://www.itteville.fr/telethon-resultat-du-panier-garni/
@@ -3269,11 +3689,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-09
   - Lien : https://www.itteville.fr/renforcement-du-reseau-de-defense-incendie-un-investissement-majeur-pour-la-securite-des-ittevillois/
   - Résumé : Renforcement du réseau de défense incendie : un investissement majeur pour la sécurité des Ittevillois La commune d’Itteville poursuit son programme pluriannuel de renforcement de la défense extérieure contre l’incendie … The post Renforcement du réseau de défense incendie : un investissement…
-
-- **TÉLÉTHON 2026 À ITTEVILLE**
-  - Date : 2026-11-03
-  - Lien : https://www.itteville.fr/telethon-2026-a-itteville/
-  - Résumé : TÉLÉTHON 2026 À ITTEVILLE : TOUS MOBILISÉS POUR LA BONNE CAUSE ! 📅 Du 4 au 6 décembre 2026, Itteville se mobilise pour un grand week-end de solidarité, de partage … The post TÉLÉTHON 2026 À ITTEVILLE appeared first on Commune d'Itteville.
 
 ## Massy (91377)
 
@@ -3362,20 +3777,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Montlhéry (91425)
 
+- **🎨 L’Atelier des Mirettes : une exposition autour du spectacle**
+  - Date : 2026-12-07
+  - Lien : https://www.montlhery.fr/actualites/exposition-peintures-sculptures-atelier-mirettes/
+  - Résumé : Du 11 janvier au 26 février 2027, l’Atelier des Mirettes vous invite à découvrir une exposition consacrée à l’univers du spectacle, à travers une collection de tableaux et de sculptures. Inspirés par le monde du spectacle, les artistes proposent un regard sensible et créatif sur cet univers haut…
+
+- **📖 MAGIC COCOON « Raconte-moi » : une cabane à histoires pour les enfants**
+  - Date : 2026-12-03
+  - Lien : https://www.montlhery.fr/actualites/magic-cocoon-cabane-histoires-montlhery/
+  - Résumé : Et si les enfants pouvaient entrer dans une cabane pour écouter des histoires et laisser libre cours à leur imagination ? Du 3 décembre 2026 au 1er janvier 2027, la bibliothèque de Montlhéry accueille le Magic Cocoon « Raconte-moi », une cabane à histoires originale qui invite les plus jeunes à…
+
 - **🚧 Arrêté temporaire – Circulation et stationnement réglementés Allée des Écuyers**
   - Date : 2026-12-02
   - Lien : https://www.montlhery.fr/actualites/arrete-temporaire-travaux-allee-des-ecuyers/
   - Résumé : Arrêté temporaire - Intervention sur une bouche à clé : circulation réglementée Allée des Écuyers Dans le cadre d’une intervention sur une bouche à clé située au 9 Allée des Écuyers, l’entreprise SUEZ DT-DICT réalisera des travaux le vendredi 18 décembre 2026. Des restrictions temporaires de…
-
-- **🚧 Arrêté municipal – Autorisation d’accès aux parcelles du Chemin des Poutils**
-  - Date : 2026-12-02
-  - Lien : https://www.montlhery.fr/actualites/arrete-municipal-acces-chantier-chemin-des-poutils/
-  - Résumé : Chemin des Poutils : l’accès au chantier de la société SCCV TAMARA est autorisé Par arrêté municipal PM n° 2026-131 du 13 novembre 2026, la Ville de Montlhéry abroge l’arrêté n° 2026-124 qui interdisait l’accès aux parcelles situées aux 6, 8 et 10 chemin des Poutils. La société SCCV TAMARA est…
-
-- **🅿️ Arrêté permanent – Création d’une place de stationnement PMR rue des Archers**
-  - Date : 2026-12-02
-  - Lien : https://www.montlhery.fr/actualites/stationnement-pmr-rue-des-archers/
-  - Résumé : Une place de stationnement réservée aux personnes en situation de handicap rue des Archers Afin de faciliter le stationnement des personnes à mobilité réduite (PMR), la Ville de Montlhéry met en place un emplacement réservé aux personnes en situation de handicap, titulaires d'une carte de…
 
 ## Morsang-sur-Orge (91434)
 
@@ -3413,6 +3828,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Oncy-sur-École (91463)
 
+- **Oncy à l’heure du Téléthon**
+  - Date : 2026-12-07
+  - Lien : https://www.oncy-sur-ecole.fr/oncy-a-lheure-du-telethon/
+  - Résumé : Après la soirée jeux et une première marche organisée par À Cœur Ouvert, les actions du week-end ont commencé dès le jeudi soir, à la sortie des classes, avec une vente de crêpes à l’école organisée par À Cœur Ouvert et Ouvrez les Guillemets.
+
 - **L’école au Sénat**
   - Date : 2026-12-05
   - Lien : https://www.oncy-sur-ecole.fr/lecole-au-senat/
@@ -3422,11 +3842,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.oncy-sur-ecole.fr/concert-exceptionnel-du-telethondimanche-6-decembre-a-17h00/
   - Résumé : Salle polyvalente d’Oncy-sur-Ecole L’ADEBO organise de nouveau un concert exceptionnel. Préparez-vous à danser, à rire et à vous laisser emporter par Le Klezmer Old Gang !
-
-- **Mobilisons-nous pour le Téléthon**
-  - Date : 2026-11-28
-  - Lien : https://www.oncy-sur-ecole.fr/mobilisons-nous-pour-le-telethon-2/
-  - Résumé : Pour le Téléthon, les associations d’Oncy se mobilisent. Vous êtes attendus nombreux.
 
 ## Ormoy-la-Rivière (91469)
 
@@ -3481,11 +3896,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Chéron (91540)
 
-- **Exercice de sécurité civile**
-  - Date : 2026-12-03
-  - Lien : https://saint-cheron.fr/exercice-de-securite-civile/
-  - Résumé : Vendredi 11 décembre de 8h à 13h L’article Exercice de sécurité civile est apparu en premier sur Saint-Chéron.
-
 - **Passage à niveau 35**
   - Date : 2026-12-03
   - Lien : https://saint-cheron.fr/passage-a-niveau-35/
@@ -3495,6 +3905,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://saint-cheron.fr/sante/
   - Résumé : Une nouvelle pédicure-podologue L’article Santé est apparu en premier sur Saint-Chéron.
+
+- **Trottinettes électriques**
+  - Date : 2026-12-01
+  - Lien : https://saint-cheron.fr/trottinettes-electriques/
+  - Résumé : De nouvelles règles en Essonne L’article Trottinettes électriques est apparu en premier sur Saint-Chéron.
 
 ## Sainte-Geneviève-des-Bois (91549)
 
@@ -3544,20 +3959,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saulx-les-Chartreux (91587)
 
+- **Plan Grand Froid :**
+  - Date : 2026-12-07
+  - Lien : https://www.saulxleschartreux.fr/actualites/plan-grand-froid-restons-vigilants-et-solidaires/
+  - Résumé : Restons vigilants et solidaires ! En raison des températures hivernales et du plan Grand Froid activé, la municipalité vous invite à la plus grande vigilance et à prendre soin des personnes les plus vulnérables.
+
+- **Vivez le Nouvel An 2027 en musique !**
+  - Date : 2026-12-04
+  - Lien : https://www.saulxleschartreux.fr/actualites/vivez-le-nouvel-an-2027-en-musique/
+  - Résumé : À vos agendas ! Comme chaque année, la Communauté d’agglomération Paris-Saclay, en partenariat avec l’Opéra de Massy, vous offre trois concerts exceptionnels de l’Orchestre de l’Opéra de Massy le vendredi 1er janvier 2027.
+
 - **Planning « Maison des 1000 premiers jours »**
   - Date : 2026-12-03
   - Lien : https://www.saulxleschartreux.fr/actualites/planning-maison-des-1000-premiers-jours/
   - Résumé : Retrouvez le programme de décembre 2026 de l’accompagnement des 1000 premiers jours (du début de la grossesse jusqu’au 2 ans de l’enfant)
-
-- **Vivez le Nouvel An 2027 en musique !**
-  - Date : 2026-11-25
-  - Lien : https://www.saulxleschartreux.fr/actualites/vivez-le-nouvel-an-2027-en-musique/
-  - Résumé : À vos agendas ! Comme chaque année, la Communauté d’agglomération Paris-Saclay, en partenariat avec l’Opéra de Massy, vous offre trois concerts exceptionnels de l’Orchestre de l’Opéra de Massy le vendredi 1er janvier 2027.
-
-- **VigiEau : chaque geste compte, préservons nos ressources !**
-  - Date : 2026-11-20
-  - Lien : https://www.saulxleschartreux.fr/actualites/vigieau-chaque-geste-compte-preservons-nos-ressources/
-  - Résumé : Face au passage en seuil de vigilance sécheresse sur les bassins de la Seine, de la Marne et de l'Oise, aucune restriction n'est imposée pour le moment, mais la mobilisation de tous est essentielle. Afin d’éviter le passage à un niveau d’alerte supérieur, adoptons dès maintenant quelques…
 
 ## Savigny-sur-Orge (91589)
 
@@ -3593,24 +4008,12 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://souzylabriche.fr/2026/11/11/calendrier-des-eboueurs/
   - Résumé : Depuis quelques jours des agents de la société SEMAER qui collecte nos déchets, sur leur propre initiative et temps personnel, viennent à votre rencontre pour … Continuer la lecture de « Calendrier des rippeurs »
 
-## Le Val-Saint-Germain (91630)
-
-- **🗞️ La communication au Val Saint Germain**
-  - Date : 2025-10-04
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
-  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
-
-- **Affaire du Marais, suite !!!**
-  - Date : 2025-08-05
-  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
-  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
-
-- **🚨 Une partie du hameau du Marais en souffrance !**
-  - Date : 2025-07-06
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
-  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
-
 ## Varennes-Jarcy (91631)
+
+- **Campagne de stérilisation des chats**
+  - Date : 2026-12-07
+  - Lien : https://www.varennesjarcy.fr/campagne-de-sterilisation-des-chats/
+  - Résumé : CAMPAGNE DE CAPTURE, DE STÉRILISATION ET D’IDENTIFICATION DES CHATS ERRANTS Afin de limiter la prolifération féline, de préserver l’état sanitaire des chats libres et d’assurer la tranquillité publique, la commune de Varennes-Jarcy organise une campagne de capture et de stérilisation des chats…
 
 - **Seniors : ateliers STABIMOOV**
   - Date : 2026-12-03
@@ -3621,11 +4024,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.varennesjarcy.fr/dechets-les-informations-a-retenir/
   - Résumé : Les informations à retenir pour la période hivernale et les fêtes de fin d’année Le SIVOM vous informe de plusieurs adaptations concernant les collectes des déchets à Varennes-Jarcy pour la période hivernale et les fêtes de fin d’année. Retrouvez ci-dessous les dates à retenir et les solutions…
-
-- **La mairie de Varennes-Jarcy recrute !**
-  - Date : 2026-12-03
-  - Lien : https://www.varennesjarcy.fr/la-mairie-de-varennes-jarcy-recrute/
-  - Résumé : Un(e) agent(e) polyvalent(e) de restauration scolaire, avec des missions d’animation périscolaire le mercredi et d’encadrement de l’étude surveillée le soir (H/F). Dans le cadre d’un CDD du 4 janvier au 31 août 2027, la commune recherche un(e) agent(e) polyvalent(e) pour rejoindre son équipe…
 
 ## Vert-le-Petit (91649)
 
@@ -3646,6 +4044,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Vigneux-sur-Seine (91657)
 
+- **Remplacement de bacs de collecte du verre**
+  - Date : 2026-12-07
+  - Lien : https://www.vigneux91.fr/remplacement-de-bacs-de-collecte-du-verre/
+  - Résumé : La Communauté d'agglomération Val d'Yerres Val de Seine, compétente en matière de collecte et de traitement des ordures ménagères, va remplace gratuitement les bacs de 35 litres destinés à la collecte des emballages en verre par des bacs de 120 litres.
+
 - **Modification du plan local d’urbanisme**
   - Date : 2026-12-02
   - Lien : https://www.vigneux91.fr/modification-du-plan-local-durbanisme/
@@ -3655,11 +4058,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-01
   - Lien : https://www.vigneux91.fr/secheresse-2026-catastrophe-naturelle-vigneux/
   - Résumé : Fissures aux murs, portes qui frottent… Si votre logement a souffert de la sécheresse en 2026, vous avez jusqu'au 21 décembre pour le déclarer à votre assureur.
-
-- **Un architecte-conseil à votre écoute pour vos projets**
-  - Date : 2026-12-01
-  - Lien : https://www.vigneux91.fr/un-architecte-conseil-a-votre-ecoute-pour-vos-projets/
-  - Résumé : Vous avez un projet de construction, d’extension ou de rénovation et souhaitez bénéficier de l’avis d’un professionnel ? La Ville a mis en place, en partenariat avec le CAUE de l’Essonne, une permanence mensuelle gratuite d’architecte-conseil, destinée aux habitants.
 
 ## Villabé (91659)
 
@@ -3714,6 +4112,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Villiers-le-Bâcle (91679)
 
+- **Adhésion à la caisse des écoles**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-villierslebacle.fr/actualites/adhesion-a-la-caisse-des-ecoles-2/
+  - Résumé : Devenez sociétaire de la caisse des écoles et participez aux décisions et aux orientations 2027. La Caisse des Ecoles est un établissement public local.
+
 - **Marais : réouverture du chemin piétonnier**
   - Date : 2026-12-02
   - Lien : https://www.ville-villierslebacle.fr/actualites/marais-reouverture-du-chemin-pietonnier/
@@ -3723,11 +4126,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-01
   - Lien : https://www.ville-villierslebacle.fr/actualites/appel-a-manifestation-dinteret-ami/
   - Résumé : Installation de projets en agriculture biologique sur les terres communales de Villiers-le-Bâcle. Objet de l’appel à manifestation d’intérêt Cet appel à manifestation d’intérêt (AMI) vise à sélectionner un ou des porteurs et porteuses de projets agricoles, individuels ou collectifs, intéressés…
-
-- **Collecte hivernale des déchets verts**
-  - Date : 2026-11-28
-  - Lien : https://www.ville-villierslebacle.fr/actualites/collecte-hivernale-des-dechets-verts/
-  - Résumé : Les mois d'hiver, la collecte des déchets verts devient bi-mensuelle Calendrier hivernal 2026-2027 Les lundis 7 et 21 décembre 2026 Les lundis 4 et 18 janvier 2027 Les lundis 1 et 15 février 2027 Toutes les infos : https://www.ville-villierslebacle.fr/dechets-verts/
 
 ## Châtenay-Malabry (92019)
 
@@ -3772,20 +4170,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Marnes-la-Coquette (92047)
 
+- **Conseil municipal du 02 décembre 2026**
+  - Date : 2026-12-07
+  - Lien : https://www.marnes-la-coquette.fr/actualite/conseil-municipal-du-03-decembre-2026/
+  - Résumé : Veuillez trouver ci-joint la liste des délibérations approuvées du 2 décembre 2026 The post Conseil municipal du 02 décembre 2026 appeared first on Marnes-la-Coquette, le village près de Paris.
+
+- **Référé rue Yves Cariou**
+  - Date : 2026-12-07
+  - Lien : https://www.marnes-la-coquette.fr/actualite/refere-rue-yves-cariou/
+  - Résumé : La requête a malheureusement été rejetée au titre de l'urgence, vous trouverez ci-dessous la teneur du jugement. Il a, pour l’essentiel, été considéré que « sans minimiser l’importance des désagréments supportés par les habitants de la commune et les usagers de la rue Yves Cariou du fait de…
+
 - **Super loto de noël à la résidence seniors Albiane**
   - Date : 2026-12-04
   - Lien : https://www.marnes-la-coquette.fr/evenement/super-loto-de-noel/
   - Résumé : 🎄 Super Loto de Noël à la Résidence Seniors Albiane La Résidence Seniors Albiane vous invite à participer à son Super Loto de Noël, le mercredi 23 décembre à 14h30, au salon des familles. De nombreux lots seront à gagner dans une ambiance festive et conviviale !
-
-- **La résidence services seniors Albiane : découvrez un nouveau cadre de vie !**
-  - Date : 2026-12-04
-  - Lien : https://www.marnes-la-coquette.fr/actualite/la-residence-services-seniors-albiane-decouvrez-un-nouveau-cadre-de-vie/
-  - Résumé : Résidence services seniors Albiane C'est le renouveau pour la résidence seniors de Marnes-la-Coquette ! Albiane en reprend l'exploitation : nouveau nom pour une équipe renforcée qui a une longue expérience des résidences services seniors.
-
-- **Marché de noël au Haras de Jardy**
-  - Date : 2026-12-02
-  - Lien : https://www.marnes-la-coquette.fr/evenement/marche-de-noel-au-haras-de-jardy/
-  - Résumé : SAVE THE DATE – Le marché de noël fait son retour à Jardy ! Rendez-vous les 12 et 13 décembre dans la cour d'honneur du Haras de Jardy pour retrouver leur Marché de Noël !
 
 ## Sèvres (92072)
 
@@ -3813,37 +4211,37 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Aulnay-sous-Bois (93005)
 
-- **Hommage aux morts pour la France**
-  - Date : 2026-12-01
-  - Lien : https://www.aulnay-sous-bois.fr/actualites/hommage-aux-morts-pour-la-france-2026/
-  - Résumé : Samedi 5 décembre 2026 Journée nationale en hommage aux "Morts pour la France" au cours de la guerre d'Algérie et des Combats du Maroc et de la Tunisie 10h30 […]
+- **Séjours hiver 2027 – 6/17 ans**
+  - Date : 2026-12-07
+  - Lien : https://www.aulnay-sous-bois.fr/actualites/sejours-hiver-2027-6-17-ans/
+  - Résumé : Pré-inscriptions du 7 au 20 décembre 2026 inclus Vacances de février La ville propose aux 6-17 ans des séjours au ski d'une semaine, pendant les vacances d'hiver, entre le […]
 
 - **Oxygène du mois de décembre est en ligne**
-  - Date : 2026-12-01
+  - Date : 2026-12-07
   - Lien : https://www.aulnay-sous-bois.fr/actualites/oxygene-du-mois-de-decembre-est-en-ligne-2026/
   - Résumé : Oxygène n°337 Distribué dans les boites aux lettres, il sera également disponible dans l'ensemble des structures de la ville.
 
 - **Exposition vente foyers-clubs – Noël**
-  - Date : 2026-12-01
+  - Date : 2026-12-07
   - Lien : https://www.aulnay-sous-bois.fr/actualites/exposition-vente-foyers-clubs-noel-2026/
   - Résumé : Du 5 au 14 décembre 2026 Le foyer-club André Roman vous donne rendez-vous le samedi 5 décembre pour une journée festive placée sous le signe du partage et de […]
 
 ## Bondy (93010)
 
+- **Conseil Municipal du 12 décembre**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-bondy.fr/actualite/conseil-municipal-du-12-decembre/
+  - Résumé : La séance est ouverte au public et sera à suivre en direct sur notre chaîne Youtube ! Ordre du jour à retrouver ici : Ordre du jour Conseil Municipal du 12 décembre L’article Conseil Municipal du 12 décembre est apparu en premier sur Site officiel de la ville de Bondy.
+
+- **Coupure d’électricité Enedis**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-bondy.fr/actualite/coupure-delectricite-enedis-2/
+  - Résumé : Ces travaux occasionneront des coupures de courant : Le mercredi 16 décembre 2026 entre 9h à 14h00 : 5 au 65 allée Alice 10 au 16 rue Louis-Auguste Blanqui 3 au 25 allée Thérèse 19 au 57 allée du Rendez-vous Ces travaux ont pour but d’entretenir le réseau électrique. L’article Coupure…
+
 - **Rencontres avec la Structure Information Jeunesse**
   - Date : 2026-12-04
   - Lien : https://www.ville-bondy.fr/evenement/rencontres-avec-la-structure-information-jeunesse/
   - Résumé : La Structure Information Jeunesse (SIJ) aide les jeunes de 15 à 25 ans à concrétiser leurs projets en les accompagnant dans leurs démarches de formations telles que : – le BAFA, – le permis de conduire, – la recherche d’emploi des projets personnels. Viens découvrir la structure !
-
-- **Fêtes de fin d’année : horaires aménagés de la Mairie**
-  - Date : 2026-12-04
-  - Lien : https://www.ville-bondy.fr/actualite/fetes-de-fin-dannee-horaires-amenages-de-la-mairie/
-  - Résumé : Les services seront ainsi fermés tous les jours, de 12h à 14h, du lundi 21 au jeudi 31 décembre inclus. Pour tous renseignements ou prises de rendez-vous, notez bien ces horaires : • Lundi, mercredi et jeudi, de 9h à 12h et de 14h à 17h15 • Mardi, de 10h30 à 12h et de 14h […] L’article Fêtes de…
-
-- **Inscription sur les listes électorales**
-  - Date : 2026-12-04
-  - Lien : https://www.ville-bondy.fr/actualite/inscription-sur-les-listes-electorales/
-  - Résumé : Pensez à vous inscrire sur les listes électorales de votre ville ! Cette démarche n’est pas automatique.
 
 ## Clichy-sous-Bois (93014)
 
@@ -3871,6 +4269,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Gagny (93032)
 
+- **Inscriptions aux séjours d’hiver 2027**
+  - Date : 2026-12-07
+  - Lien : https://www.gagny.fr/actualite/inscriptions-aux-sejours-dhiver-2027/
+  - Résumé : Inscrivez votre enfant dès le 7 décembre
+
 - **Subventions 2027 pour les associations**
   - Date : 2026-12-02
   - Lien : https://www.gagny.fr/actualite/subventions-2027-pour-les-associations/
@@ -3880,11 +4283,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-24
   - Lien : https://www.gagny.fr/evenement/don-de-sang-en-decembre/
   - Résumé : Rendez-vous mercredi 16 décembre
-
-- **Patinoire et grande roue**
-  - Date : 2026-11-16
-  - Lien : https://www.gagny.fr/evenement/patinoire-et-grande-roue-2026/
-  - Résumé : Du 18 décembre 2026 au 3 janvier 2027 !
 
 ## Neuilly-Plaisance (93049)
 
@@ -3922,6 +4320,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Le Raincy (93062)
 
+- **Travaux urgents : réparation d’une fuite – 9 Allée de Chelles au Raincy (à partir du 8 décembre 2026)**
+  - Date : 2026-12-07
+  - Lien : https://villeduraincy.fr/2026/12/07/travaux-urgents-reparation-dune-fuite-9-allee-de-chelles-au-raincy-a-partir-du-8-decembre-2026/
+  - Résumé : L’article Travaux urgents : réparation d’une fuite – 9 Allée de Chelles au Raincy (à partir du 8 décembre 2026) est apparu en premier sur Ville du Raincy.
+
 - **Les manèges de Noël restent au Raincy pendant toutes les vacances !**
   - Date : 2026-12-04
   - Lien : https://villeduraincy.fr/2026/12/04/les-maneges-de-noel-restent-au-raincy-pendant-toutes-les-vacances/
@@ -3932,29 +4335,29 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://villeduraincy.fr/2026/12/03/coupure-de-courant_allee-gambetta/
   - Résumé : L’article Coupure de courant_Allée Gambetta est apparu en premier sur Ville du Raincy.
 
-- **Coupure d’électricité pour travaux**
-  - Date : 2026-12-01
-  - Lien : https://villeduraincy.fr/2026/12/01/coupure-delectricite-pour-travaux/
-  - Résumé : L’article Coupure d’électricité pour travaux est apparu en premier sur Ville du Raincy.
-
 ## Rosny-sous-Bois (93064)
-
-- **La Semaine du CCAS de demain**
-  - Date : 2026-11-27
-  - Lien : https://www.rosnysousbois.fr/article/la-semaine-du-ccas-de-demain/
-  - Résumé : Portée par l’Union départementale des CCAS de Seine-Saint-Denis (UDCCAS 93), cet évènement constitue un temps fort pour valoriser le rôle des CCAS, faire connaître leurs…
-
-- **25 novembre : Journée internationale de lutte contre les violences faites aux femmes**
-  - Date : 2026-11-24
-  - Lien : https://www.rosnysousbois.fr/article/25-novembre-journee-internationale-de-lutte-contre-les-violences-faites-aux-femmes/
-  - Résumé : À cette occasion, la Ville se mobilise à travers plusieurs initiatives de sensibilisation et d’information.
 
 - **Rue des Graviers et Casanova – Création de plateaux surélevés**
   - Date : 2026-11-24
   - Lien : https://www.rosnysousbois.fr/travaux/rue-des-graviers-et-casanova-creation-de-plateaux-sureleves/
   - Résumé : Mise en place de plateaux surélevés.
 
+- **Rue Guichard – Travaux d’aménagement PMR**
+  - Date : 2026-11-24
+  - Lien : https://www.rosnysousbois.fr/travaux/rue-guichard-travaux-damenagement-pmr/
+  - Résumé : Fermeture de la rue jusqu'au 18 décembre 2026.
+
+- **Conseil de quartier Mare Huguet – Boutours – Justice**
+  - Date : 2026-11-20
+  - Lien : https://www.rosnysousbois.fr/conseil-de-quartier/conseil-de-quartier-mare-huguet-boutours-justice/
+  - Résumé : Le conseil de quartier Mare Huguet – Boutours – Justice a été créé en 2026, lors du redécoupage des quartiers par l'équipe de Mme Thibault.
+
 ## Sevran (93071)
+
+- **Du multisport pour les vacances**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-sevran.fr/actualites/du-multisport-pour-les-vacances
+  - Résumé : Du multisport pour les vacances Mehdi lun 07/12/2026 - 10:48 21 > 31/12 - A Noël, pas question de lambiner Inscription pour la semaine obligatoire (place limitée) Direction des Sports - Cité des Sports Gaston-Bussière 34, rue Gabriel-Péri - Tél.
 
 - **Appel à candidature CCSPL**
   - Date : 2026-11-30
@@ -3966,27 +4369,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.ville-sevran.fr/actualites/noel-sevran-3e-edition
   - Résumé : Noël à Sevran, 3e édition Mehdi ven 27/11/2026 - 11:18 18 > 23/12 - patinoire, marché et spectacles... retrouvez le programme en détail Du 18 au 23 décembre, le parc Louis-Armand accueille le Village de Noël.
 
-- **Forum autonomie/handicap**
-  - Date : 2026-11-23
-  - Lien : https://www.ville-sevran.fr/actualites/forum-autonomiehandicap
-  - Résumé : Forum autonomie/handicap Mehdi lun 23/11/2026 - 15:18 28 novembre 2026 Ce samedi 28 novembre, rendez-vous au gymnase Lemarchand de 10h à 16h Ce samedi 28 novembre, rendez-vous au gymnase Lemarchand de 10h à 16h La Ville de Sevran organise son Forum Handicap / Autonomie, une journée d'information…
-
 ## Stains (93072)
+
+- **Forum de l’engagement associatif et citoyen – Les bénévoles stanois à l’honneur**
+  - Date : 2026-12-07
+  - Lien : https://www.stains.fr/ville/forum-de-lengagement-associatif-et-citoyen-les-benevoles-stanois-a-lhonneur/
+  - Résumé : Samedi 5 décembre, la Maison du Temps Libre Olivier-Abdéride a accueilli le Forum de l’engagement associatif et citoyen.
+
+- **Chômage – Quels dispositifs pour accompagner les Stanois éloignés de l’emploi ?**
+  - Date : 2026-12-07
+  - Lien : https://www.stains.fr/actualites/chomage-quels-dispositifs-pour-accompagner-les-stanois-eloignes-de-lemploi/
+  - Résumé : À travers des forums, rencontres et dispositifs adaptés, la municipalité œuvre au retour à l’emploi des Stanois avec les acteurs du territoire, notamment France travail,…
 
 - **Fêtes Solidaires – Stains s’illumine !**
   - Date : 2026-12-04
   - Lien : https://www.stains.fr/actualites/fetes-solidaires-stains-sillumine/
   - Résumé : L’ambiance de Noël et de l’hiver s’empare petit à petit de Stains, préparant le terrain pour le rendez-vous de la fin d’année, Les Fêtes solidaires.…
-
-- **Forum de l’engagement associatif et citoyen – La parole aux bénévoles engagés**
-  - Date : 2026-12-04
-  - Lien : https://www.stains.fr/actualites/forum-de-lengagement-associatif-et-citoyen-la-parole-aux-benevoles-engages/
-  - Résumé : Destiné à valoriser celles et ceux qui font vivre Stains en donnant de leur temps libre, le Forum de l’engagement associatif et citoyen 2026 aura…
-
-- **Réussite Éducative – Assemblée installée**
-  - Date : 2026-12-04
-  - Lien : https://www.stains.fr/actualites/reussite-educative-assemblee-installee/
-  - Résumé : À l’auditorium Xénakis, l’assemblée d’installation des représentants des parents d’élèves élus s’est tenue mardi dernier.
 
 ## Arcueil (94003)
 
@@ -4041,20 +4439,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Joinville-le-Pont (94042)
 
+- **Permanence du CIDFF //  Gratuit et ouvert à tous**
+  - Date : 2026-12-07
+  - Lien : https://www.joinville-le-pont.fr/actualite/permanence-du-cidff-gratuit-et-ouvert-a-tous/
+  - Résumé : La Ville de Joinville-le-Pont souhaite vous rappeler l’existence d’un service proposé chaque semaine : la permanence du CIDFF du Val-de-Marne (Centre d’Information sur les Droits des Femmes et des Familles). Afin de vous accompagner au mieux dans vos démarches juridiques, une juriste du CIDFF…
+
+- **Les vacances avec la jeunesse // de 11 à 15 ans !**
+  - Date : 2026-12-07
+  - Lien : https://www.joinville-le-pont.fr/actualite/les-vacances-hiver-jeunesse-2026/
+  - Résumé : Au programme du 21 au 24 décembre 2026 : Lundi 21/12 : Basket ou badminton Dépense-toi et relève des défis sportifs Mardi 22/12 : Escape game de Noël Le Père Noël a été enlevé… retrouve-le ! Mercredi 23/12 : Patinoire Viens briser la glace !
+
 - **Noël à Joinville-le-Pont**
   - Date : 2026-11-26
   - Lien : https://www.joinville-le-pont.fr/actualite/noel-a-joinville-le-pont/
   - Résumé : Pour les fêtes Joinville-le-Pont s’anime, découvrez le programme : RENDEZ-VOUS AVEC LE PÈRE NOËL POUR UNE PHOTO SOUVENIR 15H30 à 18h30 Parvis de l’Hôtel de Ville & rue de Paris Samedi 12 décembre | Av. du Général Galliéni Chorale des séniors du CCAS 15h00-15h45 / Chants de Noël Allée Raymond…
-
-- **Illuminations à Joinville-le-Pont**
-  - Date : 2026-11-26
-  - Lien : https://www.joinville-le-pont.fr/actualite/illumination-de-noel/
-  - Résumé : Le Père Noël & son Lutin vous attendent ! Samedi 5 décembre, à l’occasion du week-end du Téléthon, venez vous plonger dans un moment féérique sur le parvis de l’Hôtel de Ville et assister à l’illumination du grand sapin de Noël !
-
-- **Téléthon 2026 Joinville se mobilise pour la 40ᵉ édition !**
-  - Date : 2026-11-25
-  - Lien : https://www.joinville-le-pont.fr/actualite/salon-des-gourmets-edition-2026/
-  - Résumé : Le Téléthon célèbre cette année sa 40ᵉ édition. Un anniversaire symbolique qui témoigne de quatre décennies de mobilisation et de solidarité au service de la recherche contre les maladies rares.
 
 ## Le Kremlin-Bicêtre (94043)
 
@@ -4070,6 +4468,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Maisons-Alfort (94046)
 
+- **Pour Noël, offrez-vous un tour de manège**
+  - Date : 2026-12-07
+  - Lien : https://maisons-alfort.fr/pour-noel-offrez-vous-un-tour-de-manege/
+  - Résumé : L’article Pour Noël, offrez-vous un tour de manège est apparu en premier sur Maisons-Alfort.
+
 - **Vacances de Noël 2026 : inscriptions et lieux de regroupement des accueils de loisirs**
   - Date : 2026-11-26
   - Lien : https://maisons-alfort.fr/vacances-de-noel-2026-inscriptions-et-lieux-de-regroupement-des-accueils-de-loisirs/
@@ -4080,27 +4483,39 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://maisons-alfort.fr/telethon-2026-tous-solidaires/
   - Résumé : L’article Téléthon 2026 : tous solidaires ! est apparu en premier sur Maisons-Alfort.
 
-- **Le Sport découverte du mois : le tennis de table !**
-  - Date : 2026-11-18
-  - Lien : https://maisons-alfort.fr/le-sport-decouverte-du-mois-le-tennis-de-table-3/
-  - Résumé : L’article Le Sport découverte du mois : le tennis de table ! est apparu en premier sur Maisons-Alfort.
+## Mandres-les-Roses (94047)
+
+- **Collecte de jouets, de confiseries et de vêtements au profit des Restos du Cœur**
+  - Date : 2026-12-01
+  - Lien : https://www.mandreslesroses.fr/collecte-de-jouets-de-confiseries-et-de-vetements-au-profit-des-restos-du-coeur
+  - Résumé : Le CMEJ organise une collecte solidaire les 12 et 13 décembre au profit des Restos du Cœur. L’article Collecte de jouets, de confiseries et de vêtements au profit des Restos du Cœur est apparu en premier sur Ville de Mandres les Roses.
+
+- **Retour en Images – Festival de l’Humour**
+  - Date : 2026-12-01
+  - Lien : https://www.mandreslesroses.fr/retour-en-images-festival-de-lhumour
+  - Résumé : Retour en images sur le Festival de l'humour. L’article Retour en Images – Festival de l’Humour est apparu en premier sur Ville de Mandres les Roses.
+
+- **Retour en Images – Illuminations de la Ferme de Monsieur**
+  - Date : 2026-11-30
+  - Lien : https://www.mandreslesroses.fr/retour-en-images-illuminations-de-la-ferme-de-monsieur
+  - Résumé : Revivez en images la soirée des illuminations de Noël dans la cour de la Ferme de Monsieur. L’article Retour en Images – Illuminations de la Ferme de Monsieur est apparu en premier sur Ville de Mandres les Roses.
 
 ## Nogent-sur-Marne (94052)
 
-- **Santé mentale > Ciné débat**
-  - Date : 2026-12-05
-  - Lien : https://ville-nogentsurmarne.com/sante-mentale-cine-debat/?utm_source=rss&utm_medium=rss&utm_campaign=sante-mentale-cine-debat
-  - Résumé : Et si on changeait de regard sur la santé mentale À travers le documentaire La Machine à écrire et autres […] The post Santé mentale > Ciné débat appeared first on Ville de Nogent-sur-Marne.
+- **Nogent s’illumine : retour sur une soirée féérique**
+  - Date : 2026-12-07
+  - Lien : https://ville-nogentsurmarne.com/nogent-sillumine-retour-sur-une-soiree-feerique/?utm_source=rss&utm_medium=rss&utm_campaign=nogent-sillumine-retour-sur-une-soiree-feerique
+  - Résumé : Vendredi 4 décembre, les rues de Nogent ont pris des airs de fête à l’occasion de Nogent s’illumine. De nombreux […] The post Nogent s’illumine : retour sur une soirée féérique appeared first on Ville de Nogent-sur-Marne.
 
-- **Téléthon > La soupe des chefs du Lion’s club**
-  - Date : 2026-12-03
-  - Lien : https://ville-nogentsurmarne.com/telethon-la-soupe-des-chefs-du-lions-club/?utm_source=rss&utm_medium=rss&utm_campaign=telethon-la-soupe-des-chefs-du-lions-club
-  - Résumé : Les 5 et 6 décembre, le Téléthon revient et le Lions Club de Nogent-Le Perreux réitère l’opération soupe des chefs […] The post Téléthon > La soupe des chefs du Lion’s club appeared first on Ville de Nogent-sur-Marne.
+- **Conseil municipal du 8 décembre > ordre du jour**
+  - Date : 2026-12-07
+  - Lien : https://ville-nogentsurmarne.com/conseil-municipal-du-8-decembre-ordre-du-jour/?utm_source=rss&utm_medium=rss&utm_campaign=conseil-municipal-du-8-decembre-ordre-du-jour
+  - Résumé : Le conseil municipal de Nogent-sur-Marne se tiendra le mardi 8 décembre à 20h, au Théâtre Antoine Watteau (1, place du […] The post Conseil municipal du 8 décembre > ordre du jour appeared first on Ville de Nogent-sur-Marne.
 
-- **Ciné Débat > La santé mentale, grande cause nationale**
-  - Date : 2026-12-03
-  - Lien : https://ville-nogentsurmarne.com/cine-debat-la-sante-mentale-grande-cause-nationale/?utm_source=rss&utm_medium=rss&utm_campaign=cine-debat-la-sante-mentale-grande-cause-nationale
-  - Résumé : Et si on changeait de regard sur la santé mentale À travers le documentaire La Machine à écrire et autres […] The post Ciné Débat > La santé mentale, grande cause nationale appeared first on Ville de Nogent-sur-Marne.
+- **Noël > Le grand loto du CCAS**
+  - Date : 2026-12-07
+  - Lien : https://ville-nogentsurmarne.com/noel-le-grand-loto-du-ccas/?utm_source=rss&utm_medium=rss&utm_campaign=noel-le-grand-loto-du-ccas
+  - Résumé : À l’occasion des fêtes de fin d’année, le CCAS vous invite à participer à son tout premier loto de Noël […] The post Noël > Le grand loto du CCAS appeared first on Ville de Nogent-sur-Marne.
 
 ## Noiseau (94053)
 
@@ -4131,10 +4546,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairie-orly.fr/actualites/concours-eloquence-13-16ans-orly/
   - Résumé : La Ville d’Orly organise un concours d’éloquence autour d’un thème engagé et d’actualité : « Les grandes femmes de l’Histoire dans le domaine de la science et de la santé ». Un rendez-vous qui invite les jeunes à prendre la parole, défendre leurs idées et faire entendre leur voix !
 
-- **Ventes thématiques à la Ressourcerie**
+- **Amélioration de votre logement : des permanences de conseils à Orly**
   - Date : 2026-11-26
-  - Lien : https://www.mairie-orly.fr/actualites/ventes-thematiques-a-la-ressourcerie/
-  - Résumé : La Ressourcerie Approche d'Orly propose plusieurs ventes thématiques pour les mois de décembre. Mercredi 2 décembre : Tenue de soirée 🤵🏼👗 Samedi 5 décembre : Tourbillon de jouets 🪀​🧸 Mercredi 9 décembre : Atelier créatif 🎨✂️​ – Animé par l’association 1 Jardin 2 Folies sur la thématique de…
+  - Lien : https://www.mairie-orly.fr/actualites/amelioration-logement-permanences-conseils/
+  - Résumé : Avec un conseiller en maîtrise de l’énergie sur la rénovation énergétique ou avec un architecte sur les projets de construction / extension / évolution des logements, deux permanences de conseils sont proposées gratuitement sur rendez-vous. La ville s’adjoint le concours du CAUE du Val-de-Marne…
 
 ## Ormesson-sur-Marne (94055)
 
@@ -4145,6 +4560,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Périgny (94056)
 
+- **Concert des Celticos**
+  - Date : 2026-12-07
+  - Lien : https://perigny-sur-yerres.fr/concert-des-celticos/
+  - Résumé : Les Celticos vous proposent un concert celtique, samedi 12 décembre à 20h30 à la « Salle à Mandres », située 9 rue de la Fosse Parrot. à Mandres-les-Roses.
+
 - **Catastrophe naturelle «sécheresse 2026» : dépôt anticipé possible et appel au recensement des sinistres**
   - Date : 2026-12-04
   - Lien : https://perigny-sur-yerres.fr/reconnaissance-de-catastrophe-naturelle-2/
@@ -4154,11 +4574,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-25
   - Lien : https://perigny-sur-yerres.fr/passage-des-pompiers-du-centre-de-secours-villecresnes-calendrier-2027/
   - Résumé : Les sapeurs-pompiers du centre de secours Villecresnes auront le plaisir de venir à votre rencontre afin de vous proposer leur calendrier 2027 les 27, 28 et 29 novembre 2027. L’article Passage des pompiers du centre de secours Villecresnes – Calendrier 2027 est apparu en premier sur Mairie de…
-
-- **Permanence CAUE**
-  - Date : 2026-11-24
-  - Lien : https://perigny-sur-yerres.fr/permanence-caue/
-  - Résumé : Vous avez un projet de construction, de rénovation ou d’aménagement ? Le Conseil d’Architecture d’Urbanisme et d’Environnement (CAUE) vous accompagne et vous conseille pour vos projets.
 
 ## Thiais (94073)
 
@@ -4179,20 +4594,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Vitry-sur-Seine (94081)
 
+- **Vitry en fête 2026**
+  - Date : 2026-12-07
+  - Lien : https://www.vitry94.fr/vitry-en-fete-2026/
+  - Résumé : À l’approche des fêtes de fin d’année, Vitry propose un programme riche en rendez-vous festifs pour tous les âges. Du spectacle vivant au marché de Noël, en passant par les animations dans les quartiers, chacun pourra trouver de quoi profiter pleinement de cette période.
+
+- **Thermo-sur-Seine : les Vitriot·e·s disent non**
+  - Date : 2026-12-07
+  - Lien : https://www.vitry94.fr/thermo-sur-seine-les-vitriot-e-s-disent-non/
+  - Résumé : Plus de 6 000 Vitriotes et Vitriots se sont déplacés dans les cinq bureaux de participation à l’occasion de la votation organisée par la ville autour du projet Thermo-sur-Seine ce 6 décembre. Ils ont très majoritairement rejeté ce projet en votant à 98,73 % en sa défaveur.
+
 - **Thermo-sur-Seine : votation citoyenne de 9h à 18h**
   - Date : 2026-12-04
   - Lien : https://www.vitry94.fr/thermo-sur-seine-a-vous-de-decider/
   - Résumé : Les Vitriotes et les Vitriots sont appelés aux urnes, aujourd’hui, dimanche 6 décembre, pour donner leur avis sur le projet Thermo-sur-Seine. Une votation citoyenne ouverte dès 16 ans et aux résidents étrangers, Dimanche 6 décembre, de 9 heures à 18 heures, une votation citoyenne permettra aux…
-
-- **Le roman noir explore les fractures de la société**
-  - Date : 2026-12-03
-  - Lien : https://www.vitry94.fr/le-roman-noir-explore-les-fractures-de-la-societe/
-  - Résumé : Les 5 et 6 décembre, le Festival du Roman Noir et Social revient à Vitry pour une 7e édition placée sous le signe de l’engagement et de la mémoire. Une quarantaine d’auteurs et d’autrices se retrouveront à l’hôtel de ville pour deux jours de rencontres, de débats et de dédicaces, entre histoire…
-
-- **Salle de culture physique Arrighi  : L’équipement de nouveau ouvert**
-  - Date : 2026-12-02
-  - Lien : https://www.vitry94.fr/salle-de-culture-physique-arrighi-lequipement-de-nouveau-ouvert/
-  - Résumé : Après plusieurs jours de fermeture, la salle de sport du complexe sportif Arrighi est de nouveau ouverte grâce à la mobilisation des services de la ville. La salle de culture physique Arrighi a rouvert ses portes le 30 novembre.
 
 ## Amenucourt (95012)
 
@@ -4213,6 +4628,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Andilly (95014)
 
+- **𝐋𝐚 𝐛𝐨𝐢̂𝐭𝐞 𝐚𝐮𝐱 𝐥𝐞𝐭𝐭𝐫𝐞𝐬 𝐝𝐮 𝐏𝐞̀𝐫𝐞 𝐍𝐨𝐞̈𝐥 𝐞𝐬𝐭 𝐚𝐫𝐫𝐢𝐯𝐞́𝐞 𝐚̀ 𝐀𝐧𝐝𝐢𝐥𝐥𝐲 !**
+  - Date : 2026-12-07
+  - Lien : https://www.ville-andilly-95.fr/%f0%9d%90%8b%f0%9d%90%9a-%f0%9d%90%9b%f0%9d%90%a8%f0%9d%90%a2%cc%82%f0%9d%90%ad%f0%9d%90%9e-%f0%9d%90%9a%f0%9d%90%ae%f0%9d%90%b1-%f0%9d%90%a5%f0%9d%90%9e%f0%9d%90%ad%f0%9d%90%ad%f0%9d%90%ab/
+  - Résumé : L’article 𝐋𝐚 𝐛𝐨𝐢̂𝐭𝐞 𝐚𝐮𝐱 𝐥𝐞𝐭𝐭𝐫𝐞𝐬 𝐝𝐮 𝐏𝐞̀𝐫𝐞 𝐍𝐨𝐞̈𝐥 𝐞𝐬𝐭 𝐚𝐫𝐫𝐢𝐯𝐞́𝐞 𝐚̀ 𝐀𝐧𝐝𝐢𝐥𝐥𝐲 ! est apparu en premier sur Ville Andilly 95.
+
 - **La conseil municipal des jeunes 2027-2028 est officiellement installé !**
   - Date : 2026-11-30
   - Lien : https://www.ville-andilly-95.fr/la-conseil-municipal-des-jeunes-2027-2028-est-officiellement-installe/
@@ -4222,11 +4642,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-27
   - Lien : https://www.ville-andilly-95.fr/%f0%9d%90%8d%f0%9d%90%a8%f0%9d%90%9e%cc%88%f0%9d%90%a5-%f0%9d%90%ac%f0%9d%90%a2%f0%9d%90%a7%f0%9d%90%ac%f0%9d%90%ad%f0%9d%90%9a%f0%9d%90%a5%f0%9d%90%a5%f0%9d%90%9e-%f0%9d%90%9a/
   - Résumé : L’article 𝐍𝐨𝐞̈𝐥 𝐬’𝐢𝐧𝐬𝐭𝐚𝐥𝐥𝐞 𝐚̀ 𝐀𝐧𝐝𝐢𝐥𝐥𝐲 𝐥𝐞𝐬 𝟒 𝐞𝐭 𝟓 𝐝𝐞́𝐜𝐞𝐦𝐛𝐫𝐞 ! est apparu en premier sur Ville Andilly 95.
-
-- **Vigilance jaune « Grand Froid » dans le Val-d’Oise**
-  - Date : 2026-11-26
-  - Lien : https://www.ville-andilly-95.fr/vigilance-jaune-grand-froid-dans-le-val-doise/
-  - Résumé : L’article Vigilance jaune « Grand Froid » dans le Val-d’Oise est apparu en premier sur Ville Andilly 95.
 
 ## Attainville (95028)
 
@@ -4516,20 +4931,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Éragny-sur-Oise (95218)
 
+- **Un lien de proximité renforcé : découvrez les élus référents de votre quartier !**
+  - Date : 2026-12-07
+  - Lien : https://eragny.fr/actualites/un-lien-de-proximite-renforce-decouvrez-les-elus-referents-de-votre-quartier/
+  - Résumé : Parce que chaque secteur de notre commune possède son identité, ses atouts et ses propres défis du quotidien, la municipalité a mis en place un dispositif de proximité : les élus référents de quartier. Pour vous permettre d’identifier facilement votre interlocuteur privilégié, la Ville vient de…
+
 - **Le Code citoyen : les bons gestes pour bien vivre ensemble à Éragny-sur-Oise**
   - Date : 2026-12-04
   - Lien : https://eragny.fr/actualites/le-code-citoyen-les-bons-gestes-pour-bien-vivre-ensemble-a-eragny-sur-oise/
-  - Résumé : Respecter son environnement, préserver la tranquillité de chacun et adopter les bons comportements au quotidien : autant de petits gestes pour améliorer la vie collective à Éragny-sur-Oise. Dans le cadre d’une initiative portée par le Conseil des Seniors et soutenue par les bailleurs, la Ville…
+  - Résumé : Respecter son environnement, préserver la tranquillité de chacun et adopter les bons comportements au quotidien : autant de petits gestes pour améliorer la vie collective à Éragny-sur-Oise. Dans le cadre d’une initiative portée par le Conseil des Seniors, soutenue par les bailleurs et avec la…
 
 - **Boîte aux lettres du Père Noël**
   - Date : 2026-11-25
   - Lien : https://eragny.fr/actualites/boite-aux-lettres-du-pere-noel/
   - Résumé : Cette année encore, le Père Noël a demandé à ses petits lutins de déposer deux boîtes aux lettres pour que tous les petits Éragniens puissent lui envoyer leur courrier ! N’oubliez pas de mettre vos coordonnées pour que le Père Noël puisse répondre !
-
-- **Lutte contre les fraudes et les arnaques**
-  - Date : 2026-11-24
-  - Lien : https://eragny.fr/actualites/lutte-contre-les-fraudes-et-les-arnaques/
-  - Résumé : Afin de lutter efficacement contre les fraudes et les arnaques, la Ville vous invite à rester vigilant et alerter le plus rapidement possible. fr.
 
 ## Ézanville (95229)
 
@@ -4584,6 +4999,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Frépillon (95256)
 
+- **Enquête publique centrale photovoltaïque**
+  - Date : 2026-12-07
+  - Lien : https://www.frepillon.fr/actualites/enquete-publique-centrale-photovoltaique/
+  - Résumé : Transformation d'une ancienne carrière de gypse en centrale solaire Dans le cadre du projet de centrale photovoltaïque sur la Commune de Frépillon, une enquête publique est ouverte du 23 novembre au 23 décembre 2026. p=0KuIyqC3UJQIIGPhuU Une commissaire enquêtrice répond à toutes vos…
+
 - **Un distributeur de billets à Frépillon : Qu’en pensez-vous ?**
   - Date : 2026-11-26
   - Lien : https://www.frepillon.fr/actualites/un-distributeur-de-billets-a-frepillon-quen-pensez-vous/
@@ -4593,11 +5013,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-10-30
   - Lien : https://www.frepillon.fr/actualites/recrutement-dun-agent-de-maintenance-batiment-h-f/
   - Résumé : Vous êtes à la recherche d'un emploi ? N'hésitez pas !
-
-- **Parcours Sport Santé**
-  - Date : 2026-09-01
-  - Lien : https://www.frepillon.fr/actualites/parcours-sport-sante/
-  - Résumé : À compter du 14 septembre, Parcours Sport Santé du Val Parisis vous accompagne vers une pratique physique adaptée, progressive et durable. Ce parcours s’articule autour de trois étapes : Sport sur ordonnance, dans le cadre de Prescri’forme, pour les personnes concernées par certaines pathologies…
 
 ## Frouville (95258)
 
@@ -4943,6 +5358,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Martin-du-Tertre (95566)
 
+- **Obligation du port d’un casque et d’un gilet rétro-réfléchissant en cas d’usage de trottinette électrique**
+  - Date : 2026-12-07
+  - Lien : https://www.mairie-saintmartin95.fr/obligation-du-port-dun-casque-et-dun-gilet-retro-reflechissant-en-cas-dusage-de-trottinette-electrique/
+  - Résumé : Téléchargez l’arrêté préfectoral n°2026-998
+
 - **Lettre au Père Noël**
   - Date : 2026-11-24
   - Lien : https://www.mairie-saintmartin95.fr/lettre-au-pere-noel/
@@ -4952,11 +5372,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-23
   - Lien : https://www.mairie-saintmartin95.fr/collecte-de-jouets/
   - Résumé : 
-
-- **L’école élémentaire Langevin Wallon recherche un volontaire en Service Civique**
-  - Date : 2026-10-13
-  - Lien : https://www.mairie-saintmartin95.fr/lecole-elementaire-langevin-wallon-recherche-un-volontaire-en-service-civique/
-  - Résumé : Thématique(s) de la mission1 – Participer au fonctionnement de l’école primaire, et accompagner des actions ou projets artistiques, culturels et sportifs Nombre de postes :1 24h par semaine Présentation de la mission Participer au fonctionnement de l’école primaire et à l’organisation du…
 
 ## Sarcelles (95585)
 
@@ -4984,6 +5399,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Seugy (95594)
 
+- **Résultats ElectionsMunicipales du 6 décembre 2026 à SEUGY.**
+  - Date : 2026-12-07
+  - Lien : https://mairie-seugy.fr/2026/12/07/resultats-electionsmunicipales-du-6-decembre-2026-a-seugy/
+  - Résumé : 
+
 - **COMMEMORATION DU 11 NOVEMBRE.**
   - Date : 2026-11-10
   - Lien : https://mairie-seugy.fr/2026/11/10/commemoration-du-11-novembre/
@@ -4993,11 +5413,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-05
   - Lien : https://mairie-seugy.fr/2026/11/05/vigilance-calendrier-des-sapeurs-pompiers/
   - Résumé : 
-
-- **INFORMATION ELECTIONS**
-  - Date : 2026-10-30
-  - Lien : https://mairie-seugy.fr/2026/10/30/information-elections/
-  - Résumé : Veuillez prendre connaissance des éléments ci dessous Convocation des électeurs Décision du conseil d’Etat
 
 ## Us (95625)
 
@@ -5018,11 +5433,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Vémars (95641)
 
-- **LE MARCHÉ DE NOËL DE VÉMARS ARRIVE !**
-  - Date : 2026-11-23
-  - Lien : https://mairiedevemars.fr/2026/11/23/travaux-secteur-chambrelanne-copy/
-  - Résumé : LE MARCHÉ DE NOËL DE VÉMARS ARRIVE ! L’article LE MARCHÉ DE NOËL DE VÉMARS ARRIVE !
-
 - **TRAVAUX – SECTEUR CHAMBRELANNE**
   - Date : 2026-11-19
   - Lien : https://mairiedevemars.fr/2026/11/19/travaux-secteur-chambrelanne/
@@ -5032,6 +5442,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-05
   - Lien : https://mairiedevemars.fr/2026/11/05/le-passage-des-pompiers-pour-le-calendrier-a-debute/
   - Résumé : Le passage des pompiers pour le calendrier a débuté ! L’article Le passage des pompiers pour le calendrier a débuté !
+
+- **Un service de transport gratuit pour vos courses les mardis et vendredis**
+  - Date : 2026-10-30
+  - Lien : https://mairiedevemars.fr/2026/10/30/un-service-de-transport-gratuit-pour-vos-courses-les-mardis-et-vendredis/
+  - Résumé : Un service de transport gratuit pour vos courses les mardis et vendredis A l’attention des habitants âgés de 65 ans et plus Un service de transport gratuit pour vos courses les mardis et jeudis Le CCAS a mis en place un service de transport gratuit pour vos déplacements vers les centres…
 
 ## Vigny (95658)
 
