@@ -1,0 +1,88 @@
+# =============================================================================
+# LE WIKI PUBLIC DES TESTEURS — 08/12/2026, decision du porteur.
+#
+# scripts/wiki/preparer-wiki.mjs copie, depuis docs/obsidian, SEULEMENT les notes de 02-Specs et 03-Retours
+# marquees « public: true », plus l'accueil 00-Meta/Wiki-Accueil.md ; Vitepress (version exacte) compile le site ;
+# wrangler (meme version que cloudflare.yml) le publie sur Cloudflare Pages, projet « repere-wiki ».
+#
+# OPT-IN, comme cloudflare.yml : sans CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID, rien n'est deploye.
+# Secrets par etape seulement (lot A du mega-patch securite) : l'installation de Vitepress ne les voit pas.
+# =============================================================================
+
+name: Wiki des testeurs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/obsidian/02-Specs/**"
+      - "docs/obsidian/03-Retours/**"
+      - "docs/obsidian/00-Meta/Wiki-Accueil.md"
+      - "scripts/wiki/**"
+      - ".github/workflows/deploy-wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-testeurs
+  cancel-in-progress: true
+
+jobs:
+  deployer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Secrets presents ?
+        id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Wiki : secrets Cloudflare absents, rien n'est deploye."
+            echo "pret=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "pret=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          node-version: "22"
+
+      - name: Tester puis preparer les notes publiques
+        if: steps.secrets.outputs.pret == 'oui'
+        run: |
+          node --test scripts/tests/obsidian-automation.test.mjs
+          node scripts/wiki/preparer-wiki.mjs docs/obsidian build/wiki
+
+      - name: Compiler le site (Vitepress, version exacte)
+        if: steps.secrets.outputs.pret == 'oui'
+        # Installe dans build/wiki, versions exactes : lance par npx hors d'un projet, Vitepress ne trouve pas vue
+        # (« failed to resolve vue/server-renderer », essaye le 08/12/2026).
+        working-directory: build/wiki
+        run: |
+          npm install --no-save --no-audit --no-fund vitepress@1.6.4 vue@3.5.25
+          ./node_modules/.bin/vitepress build .
+
+      # Projet cree au premier passage (gratuit, envoi direct) ; ensuite la commande dit qu'il existe deja.
+      - name: Creer le projet Pages si besoin
+        if: steps.secrets.outputs.pret == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.161.0 pages project create repere-wiki --production-branch=main || echo "projet deja present"
+
+      - name: Publier sur Cloudflare Pages
+        if: steps.secrets.outputs.pret == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.161.0 pages deploy build/wiki/.vitepress/dist --project-name=repere-wiki --branch=main

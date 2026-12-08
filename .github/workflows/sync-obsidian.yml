@@ -1,6 +1,10 @@
 # =============================================================================
 # SYNCHRO DU COFFRE OBSIDIAN — 28/11/2026, decision du porteur.
 #
+# 08/12/2026 (porteur) : aussi chaque jour a 17 h UTC (18 h a Paris en hiver, 19 h en ete), avec deux etapes de plus :
+# le journal des decisions (scripts/sync-decision-log.mjs, 06-Decisions) et la veille citoyenne
+# (scripts/veille-citoyenne.mjs, 07-Veille). Toutes deux n'ecrivent que sous docs/obsidian.
+#
 # A chaque push sur main : scripts/sync-obsidian.sh met a jour docs/obsidian
 # (copie des ADR, bloc GitHub du journal du jour, etat du depot, fiches des
 # retours deposes en issue), puis ce workflow enregistre le resultat sur main.
@@ -21,6 +25,8 @@ on:
     branches: [main]
     paths-ignore:
       - "docs/obsidian/**"
+  schedule:
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       jour:
@@ -41,7 +47,7 @@ concurrency:
 jobs:
   synchro:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     # 01/12/2026 (mega-patch securite) : aucun secret au niveau du job, jeton du workflow non garde par le checkout.
     steps:
       - name: Secrets presents ?
@@ -63,6 +69,19 @@ jobs:
         run: |
           [ -n "$JOUR" ] || unset JOUR
           bash scripts/sync-obsidian.sh
+
+      - name: Tests des automatisations du coffre
+        run: node --test scripts/tests/obsidian-automation.test.mjs
+
+      - name: Journal des decisions (5 dernieres PR fusionnees)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+        run: node scripts/sync-decision-log.mjs --limite 5
+
+      # Une source injoignable donne un avertissement, jamais un echec : la synchro du coffre passe quand meme.
+      - name: Veille citoyenne (flux officiels)
+        run: node scripts/veille-citoyenne.mjs --max 20
 
       - name: Jeton de l'App repere-collecte
         id: jeton

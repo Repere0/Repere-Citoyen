@@ -37,6 +37,17 @@ commit, écrire « ADR 0014 » suffit : la synchro le transforme en lien vers la
 - `03-Retours/github/*` ;
 - dans `04-Journal/AAAA-MM-JJ.md`, le bloc entre `<!-- sync-github:debut -->` et `<!-- sync-github:fin -->`.
 
+Créé une fois, jamais réécrit (08/12/2026) : on peut les compléter à la main.
+
+- `06-Decisions/AAAA-MM-JJ-<PR>.md` : une note par PR fusionnée (`scripts/sync-decision-log.mjs`) ;
+- `07-Veille/AAAA-MM-JJ-titre.md` : un texte officiel repéré, statut `à traiter` (`scripts/veille-citoyenne.mjs`).
+
+## Le wiki public des testeurs (08/12/2026)
+
+Une note de `02-Specs` ou `03-Retours` est publiée sur le wiki (Cloudflare Pages, `deploy-wiki.yml`) **si et
+seulement si** son frontmatter contient `public: true`. Avant de le poser : aucun nom de testeur, aucune adresse,
+rien qui identifie une personne. L'accueil du wiki est `00-Meta/Wiki-Accueil.md`.
+
 ## Tags des retours
 
 `#retour/a-trier` · `#retour/bug` · `#retour/comprehension` · `#retour/donnee` · `#retour/accessibilite` ·
