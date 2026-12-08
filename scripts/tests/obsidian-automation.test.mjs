@@ -57,7 +57,7 @@ test("veille : le flux RSS est lu (CDATA, entités), sans dépendance", () => {
 });
 
 test("veille : un titre piégé ne peut pas injecter de HTML dans une note (CodeQL, 08/12/2026)", () => {
-  const xml = `<rss><channel><item><title>&lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(2)&gt;Texte &lt;script src=//x.invalid/a.js</title><link>https://www.assemblee-nationale.fr/x</link><pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate></item></channel></rss>`;
+  const xml = `<rss><channel><item><title><![CDATA[<scr<script>ipt>x</script>]]> &lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=alert(2)&gt;Texte &lt;script src=//x.invalid/a.js</title><link>https://www.assemblee-nationale.fr/x</link><pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate></item></channel></rss>`;
   const [it] = analyserFlux(xml);
   assert.doesNotMatch(it.titre, /<|>/, "aucun chevron ne survit");
   assert.match(it.titre, /Texte/);

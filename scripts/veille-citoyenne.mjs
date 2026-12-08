@@ -31,9 +31,10 @@ export function lienAccepte(lien) {
 const ENTITES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
 /* Ordre voulu (CodeQL, 08/12/2026) : balises retirées AVANT le décodage des entités, puis plus aucun chevron
    (« &lt;script » non fermé redevenait « <script » dans une note qu'Obsidian affiche en HTML). */
-const decoder = s => String(s || "")
-  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-  .replace(/<[^>]*>/g, "")
+/* Balises retirées jusqu'à stabilité (« <scr<script>ipt> » ne laisse rien), puis chevrons neutralisés. */
+const sansBalises = t => { let avant; do { avant = t; t = t.replace(/<[^<>]*>/g, ""); } while (t !== avant); return t; };
+const decoder = s => sansBalises(String(s || "")
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1"))
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, e) => ENTITES[e])
