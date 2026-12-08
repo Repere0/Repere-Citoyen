@@ -45,3 +45,9 @@ test("clavier : la hauteur réelle du clavier pousse le contenu, puis l'étape d
   assert.match(s, /onContentSizeChange=/);
   assert.match(s, /behavior=\{Platform\.OS === "ios" \? "padding" : undefined\}/, "sur Android, pas de double compensation");
 });
+
+test("barre de vote : la barre et la légende partagent les mêmes pourcentages (somme 100, jamais 101)", () => {
+  const s = lire("src/ui/visuels.tsx");
+  assert.doesNotMatch(s, /dedans: `\$\{Math\.round\(x\.part \* 100\)\}/, "la barre n'arrondit plus seule");
+  assert.match(s, /dedans: `\$\{pctDe\(x\.cle\)\}/);
+});
