@@ -144,6 +144,10 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
   const [justes, setJustes] = useState(0);
   const [fini, setFini] = useState(false);
   const [rangsOuverts, setRangsOuverts] = useState(false);
+  /* Bench du 08/12/2026 (Léa, porteur) : « Voir les erreurs » à la fin. Les questions ratées de la manche, gardées en
+     mémoire seulement (rien dans repere.profil, rien d'envoyé), oubliées à la manche suivante. */
+  const [erreurs, setErreurs] = useState<{ enonce: string; choisi: string; bonne: string }[]>([]);
+  const [erreursOuvertes, setErreursOuvertes] = useState(false);
   const { profil, modifier } = useProfil();
   const points = profil ? profil.points : 0;
   const monRang = rangPour(points);
@@ -197,7 +201,11 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
           Animated.timing(monte, { toValue: 0, duration: 300, useNativeDriver: false }),
         ]).start(); }
       }
-    } else setSerie(0);
+    } else {
+      setSerie(0);
+      const bonneReponse = q.propositions.find(p => p.juste);
+      setErreurs(e => [...e, { enonce: q.enonce, choisi: q.propositions[i].texte, bonne: bonneReponse ? bonneReponse.texte : "" }]);
+    }
   };
   const suivante = () => {
     setChoix(null);
@@ -205,7 +213,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
     setFini(true);
     if (!reduit) { arrivee.setValue(0.7); Animated.spring(arrivee, { toValue: 1, friction: 4, tension: 70, useNativeDriver: false }).start(); }
   };
-  const rejouer = () => { setFini(false); setRang(0); setChoix(null); setJustes(0); setManche(m => m + 1); };
+  const rejouer = () => { setFini(false); setRang(0); setChoix(null); setJustes(0); setErreurs([]); setErreursOuvertes(false); setManche(m => m + 1); };
 
   const bouton = (texte: string, action: () => void, id?: string) => (
     <Pressable onPress={action} accessibilityRole="button" accessibilityLabel={texte} testID={id}
@@ -256,7 +264,9 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
      * est à l'encre, quel qu'il soit ; le détail est écrit (« 1 juste, 4 fausses »). Le vert et le rouge du quiz
      * restent sur les cartes, avec la coche et le mot (ADR 0009). */
     const faux = total - justes;
-    const phrase = justes >= 4 ? "Bien joué !" : justes >= 2 ? "Continue comme ça !" : "On recommence ?";
+    const phrase = justes >= 4 ? "Bien joué !" : justes >= 2 ? "Continue comme ça !"
+      /* Porteur, 08/12/2026 : « On recommence ? » après 1 / 5 décourageait (Léa). */
+      : "Pas de panique, c'est en forgeant qu'on devient forgeron. Veux-tu voir les explications ?";
     return (
       <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={cadre} alwaysBounceVertical={false}>
         {enTete}
@@ -267,7 +277,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
             <Text {...niveauTitre(2)} testID="quiz-score"
               style={{ fontFamily: POLICE.affiche, fontSize: 72 /* hors échelle : le score « en très gros », décision du porteur du 13/11/2026 */, lineHeight: 78, letterSpacing: -2, color: couleurs.encre }}>{justes} / {total}</Text>
             <Text style={[TYPO.corps, { color: couleurs.encre }]} testID="quiz-detail">{justes} juste{justes > 1 ? "s" : ""}, {faux} fausse{faux > 1 ? "s" : ""}</Text>
-            <Text style={[TYPO.reponse, { color: couleurs.encre }]} testID="quiz-phrase">{phrase}</Text>
+            <Text style={[TYPO.reponse, { color: couleurs.encre, textAlign: "center" }]} testID="quiz-phrase">{phrase}</Text>
             <Text style={TYPO.note}>{justes * POINTS_PAR_REPONSE_JUSTE} points gagnés</Text>
           </Animated.View>
 
@@ -296,6 +306,30 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
             <Text style={[TYPO.corps, { fontFamily: POLICE.titre, textAlign: "center" }]} testID="quiz-progression">Dernier rang atteint : {monRang.nom}.</Text>
           )}
         </Animated.View>
+
+        {erreurs.length ? (
+          <View style={{ gap: PAS * 3 }}>
+            <Pressable onPress={() => setErreursOuvertes(o => !o)} accessibilityRole="button" testID="quiz-voir-erreurs"
+              accessibilityState={{ expanded: erreursOuvertes }} aria-expanded={erreursOuvertes}
+              accessibilityLabel={erreursOuvertes ? "Masquer les erreurs" : `Voir les erreurs : ${erreurs.length} question${erreurs.length > 1 ? "s" : ""}`}
+              style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: RAYON.pastille, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
+                borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+              <Ionicons name={erreursOuvertes ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{erreursOuvertes ? "Masquer les erreurs" : "Voir les erreurs"}</Text>
+            </Pressable>
+            {erreursOuvertes ? (
+              <View testID="quiz-erreurs" style={{ gap: PAS * 3 }}>
+                {erreurs.map((e, i) => (
+                  <View key={i} testID="quiz-erreur" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+                    <Text style={TYPO.note}>{e.enonce}</Text>
+                    <Text style={TYPO.corps}>Le mot juste : <Text style={{ fontFamily: POLICE.titre }}>{e.bonne}</Text></Text>
+                    <Text style={[TYPO.note, { color: couleurs.sourd }]}>Ta réponse : {e.choisi}</Text>
+                  </View>
+                ))}
+              </View>
+            ) : null}
+          </View>
+        ) : null}
 
         <View style={{ gap: PAS * 2 }}>
           {bouton("Nouvelle manche", rejouer, "quiz-rejouer")}

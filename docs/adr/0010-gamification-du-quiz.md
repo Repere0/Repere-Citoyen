@@ -23,8 +23,8 @@ l'amendement ne le touche pas.
 
 ## Ce qui est construit
 
-- **+10 points par réponse juste**, dix rangs (14/11/2026, porteur ; quatre à l'origine) : Néo-citoyen (0-50),
-  Apprenti (51-100), Citoyen (101-200), Initié (201-350), Averti (351-550), Éclairé (551-800), Expert (801-1100),
+- **+10 points par réponse juste**, dix rangs (14/11/2026, porteur ; quatre à l'origine) : Néo-citoyen (0-39),
+  Apprenti (40-100), Citoyen (101-200), Initié (201-350), Averti (351-550), Éclairé (551-800), Expert (801-1100),
   Maître (1101-1500), Mentor (1501-2000), Sage (2001 et plus).
 - Les points vivent dans `repere.profil`, **sur l'appareil**. Pas de troisième clé de stockage
   (invariant 2 : c'est ce qu'amende cet ADR). Rien ne part sur le réseau.
@@ -52,3 +52,10 @@ attache un point à un vote, ces mêmes gardes le refuseront.
 - `packages/core/src/profil.js` : `points`, `RANGS`, `rangPour`, `nettoyerPoints`.
 - À surveiller : la tentation d'étendre les points à « a lu une fiche d'élu », « a consulté un vote ».
   Ce serait hors du module de culture civique, donc hors de cet amendement.
+
+## Amendement du 8 décembre 2026 : le palier Apprenti à 40 points
+
+- Décision du porteur (08/12/2026) : « Une manche doit permettre de progresser. » Une manche vaut 50 points au plus ;
+  avec Apprenti à 51, aucune manche ne faisait changer de rang (bench du 08/12/2026, Léa).
+- Néo-citoyen couvre désormais 0 à 39 points, Apprenti 40 à 100. Les autres paliers ne changent pas.
+- Inchangé : aucun rang comparé entre lecteurs, rien de transmis.

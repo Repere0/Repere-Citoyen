@@ -69,7 +69,7 @@ export default function Reglages() {
       </Groupe>
 
       <Groupe titre="Confort de lecture">
-        <Interrupteur icone="pause-circle-outline" texte="Réduire les animations" actif={!!profil?.animationsReduites}
+        <Interrupteur icone="pause-circle-outline" texte="Réduire les animations supplémentaires (le système est déjà pris en compte)" actif={!!profil?.animationsReduites}
           onPress={() => modifier({ animationsReduites: !profil?.animationsReduites })} />
         <Filet />
         <Interrupteur icone="color-palette-outline" texte="Couleurs pour daltoniens" actif={!!profil?.modeDaltonien}

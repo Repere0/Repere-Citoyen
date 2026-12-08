@@ -16,7 +16,7 @@ import { Animated, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollVi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { nettoyerPrenom, PRENOM_MAX, PROFIL_DEFAUT } from "@repere/core";
 import { MODE_INITIAL, useProfil } from "../lib/profil";
-import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { ACCENTS, CIBLE, couleurs, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Logo } from "./logo";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
@@ -58,8 +58,9 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
 
   const bouton = (texte: string, etiquette: string, action: () => void, id?: string) => (
     <Pressable onPress={action} accessibilityRole="button" accessibilityLabel={etiquette} testID={id}
-      style={({ pressed }) => ({ minHeight: CIBLE + 12, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>
-      <Text style={{ fontSize: 20, fontFamily: POLICE.section, color: ACCENTS.surAutorite }}>{texte}</Text>
+      style={({ pressed }) => ({ minHeight: CIBLE + 12, paddingVertical: PAS * 3, paddingHorizontal: PAS * 6, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>
+      {/* ADR 0019 : le libellé ne déborde plus du bouton au plus grand texte ; le bouton grandit avec lui. */}
+      <Text maxFontSizeMultiplier={PLAFOND_TEXTE.actionCritique} style={{ fontSize: 20, fontFamily: POLICE.section, textAlign: "center", color: ACCENTS.surAutorite }}>{texte}</Text>
     </Pressable>
   );
   const discret = (texte: string, etiquette: string, action: () => void) => (
@@ -97,7 +98,7 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
               <View testID="logo-bienvenue" style={{ padding: PAS * 4, borderRadius: 999, backgroundColor: couleurs.carte }}>
                 <Logo size={88} />
               </View>
-              <Text testID="promesse" style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
+              <Text testID="promesse" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre} style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
               <Text style={[TYPO.corps, { textAlign: "center", color: couleurs.sourd }]}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date.</Text>
             </View>
             <View style={{ gap: PAS * 2 }}>

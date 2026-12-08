@@ -98,7 +98,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 | histoire de l'ère mono-fichier (avant le 23/09) | `CONTEXTE_PROJET.md` § 4 à 8 et 12 |
 | carte produit, questions citoyennes | `docs/PRODUCT_MAP_V1_2026-09-23.md` |
 | retour arrière de la production, couche éditoriale | `docs/MONO_PRODUCTION_ROLLBACK.md`, `docs/COUCHE_EDITORIALE.md` |
-| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0018) ; `docs/MANIFESTE.md` |
+| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0019) ; `docs/MANIFESTE.md` |
 
 ## Procédures — skills de `.claude/skills/`
 
