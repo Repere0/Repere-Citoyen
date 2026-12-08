@@ -20,7 +20,7 @@ Une couleur d'accent **réservée à l'interface**, jamais à une donnée :
 Teinte 31°, loin de l'or des salaires (46°). Lisible en texte (≥ 4,5:1) dans les deux thèmes.
 
 Usage : liens, flèches, icônes d'action, entrée active de la barre latérale, filet des cartes au survol, cercle
-intérieur des illustrations d'état vide — sur ordinateur (≥ 1 024 px) seulement. Le téléphone est inchangé.
+intérieur des illustrations d'état vide — sur la version ordinateur (≥ 1 024 px ou dp) seulement. Le téléphone est inchangé.
 
 Interdit : coder un vote, une position, un parti, un budget, un territoire ; remplacer une couleur de donnée.
 
@@ -34,3 +34,13 @@ Interdit : coder un vote, une position, un parti, un budget, un territoire ; rem
 
 `ACCENT_INTERFACE_PAR_MODE` dans `mono/apps/mobile/src/lib/palette.ts`, exposé en `couleurs.accent` et en variable
 CSS `--accent` (posée par `_layout.tsx`).
+
+## Amendement du 8 décembre 2026 : la tablette en paysage
+
+- Décision du porteur (08/12/2026, 19 h 36) : « la tablette prend la version Desktop en entier, accent ambre inclus.
+  L'ADR 0018 est amendé pour inclure les tablettes en paysage. On ne crée pas de troisième interface. »
+- Origine : bench fictif du 08/12/2026 (Claire, Pixel Tablet) ; PR #90, où `estBureau` ne regarde plus le système :
+  toute fenêtre de 1 024 dp et plus, native comprise, prend la version ordinateur, rendu compris.
+- Écarté : donner à la tablette la barre latérale sans le thème de l'ordinateur. Cela aurait créé une troisième
+  interface (composants de l'ordinateur, ambre sur le fond clair du téléphone), jamais vue ni testée.
+- Inchangé : le téléphone, et l'interdit (l'ambre ne code jamais une donnée).
