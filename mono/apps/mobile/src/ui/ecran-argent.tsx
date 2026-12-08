@@ -36,7 +36,6 @@ import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
 import { PartageBudget } from "./partage/partage-budget";
 import { Resume } from "../ui/resume";
 import { ExplicationBudget } from "./resume-clair";
-import MascotteRepere from "./mascotte-repere";
 import { useSelection } from "../lib/selection";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreBudget, BarrePart, Compteur, DeuxAnnees, Depli, Financement, Mois, RepartitionCent, Tendance, VariationAnnuelle } from "../ui/visuels";
@@ -250,7 +249,6 @@ export default function Argent() {
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
-        <>
         <Page sansDate>
           {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
               jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
@@ -522,8 +520,6 @@ export default function Argent() {
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>
-        <MascotteRepere />
-        </>
       );
     }} />
   );

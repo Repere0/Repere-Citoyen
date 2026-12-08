@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { resumeAffichable, resumePour } from "@repere/core";
+import { dateFr, mentionGeneration, mentionRelecture, resumeAffichable, resumePour } from "@repere/core";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
 import { useResumesClairs } from "./resume-clair";
 
 /* Compagnon d'explication : il ne montre que les résumés déjà validés par une personne.
-   Il n'effectue aucune requête et n'envoie aucune donnée. */
+   Il n'effectue aucune requête et n'envoie aucune donnée.
+   Doctrine du vide (invariant 5 ; porteur, 07/11/2026 « pas de donnée, pas de composant ») : sans explication validée,
+   la mascotte n'apparaît pas du tout. Vouvoiement, comme tout Repère ; mentions IA et relecture toujours écrites (porteur, 08/12/2026). */
 export default function MascotteRepere({ dossier, scrutin }: { dossier?: string | null; scrutin?: string | number | null }) {
   const [ouvert, setOuvert] = useState(false);
   const [mouvementReduit, setMouvementReduit] = useState<boolean | null>(null);
@@ -34,14 +36,17 @@ export default function MascotteRepere({ dossier, scrutin }: { dossier?: string 
   }, [clignement, mouvementReduit]);
 
   const candidate = resumePour(index, { dossier, scrutin }) as Parameters<typeof resumeAffichable>[0];
-  const resume = resumeAffichable(candidate) as { texte: string } | null;
+  const resume = resumeAffichable(candidate) as { texte: string; modele?: string; producteur?: string; valideLe?: string } | null;
+  if (!resume) return null;
   return (
     <View pointerEvents="box-none" style={{ position: "absolute", right: PAS * 4, bottom: insets.bottom + PAS * 3, zIndex: 100, alignItems: "flex-end", gap: PAS * 2 }}>
       {ouvert ? (
         <View testID="mascotte-message" accessibilityLiveRegion="polite"
           style={{ width: 280, maxWidth: "90%", padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, shadowColor: couleurs.sourd, shadowOpacity: 0.18, shadowRadius: 12, elevation: 8 }}>
-          <Text style={TYPO.corps}>Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?</Text>
-          <Text style={TYPO.note}>{resume?.texte ?? "Je n'ai pas encore d'explication pour ce texte, mais je travaille dessus !"}</Text>
+          <Text style={TYPO.corps}>Bonjour, je suis Repère. Voici ce texte en mots simples.</Text>
+          <Text style={TYPO.note}>{resume.texte}</Text>
+          <Text style={TYPO.micro}>{mentionGeneration(resume.modele, resume.producteur)}</Text>
+          <Text style={TYPO.micro}>{mentionRelecture(resume.valideLe ? dateFr(resume.valideLe) : null)}</Text>
         </View>
       ) : null}
       <Pressable testID="mascotte-repere" onPress={() => setOuvert(v => !v)} accessibilityRole="button"

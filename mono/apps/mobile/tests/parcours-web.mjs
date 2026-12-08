@@ -147,21 +147,6 @@ for (const largeur of [360, 390, 430]) {
 
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await page.waitForLoadState("networkidle");
-  /* Compagnon Repère (07/12/2026) : contrôle Playwright des deux écrans concernés.
-     Le navigateur conserve la commune choisie pendant les deux ouvertures de route. */
-  if (largeur === 390) {
-    for (const [route, nom] of [["/vote", "Vote"], ["/finances?detail=1", "Finances"]]) {
-      await page.goto(BASE + route, { waitUntil: "networkidle" });
-      const boutonMascotte = page.getByTestId("mascotte-repere");
-      await boutonMascotte.waitFor({ state: "visible", timeout: 15000 });
-      verifier(await boutonMascotte.isVisible(), `mascotte visible sur l'écran ${nom}`);
-      await boutonMascotte.click();
-      const message = page.getByText("Bonjour, je suis Repère. Tu veux que je t'explique ce texte ?", { exact: true });
-      await message.waitFor({ state: "visible", timeout: 5000 });
-      verifier(await message.isVisible(), `le clic ouvre le message de la mascotte sur l'écran ${nom}`);
-    }
-    await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
-  }
   /* Le ScrollView de React Native defile a l'interieur de la page : une capture
      « pleine page » n'en montrerait que le haut. On le fait defiler. */
   if (CAPTURES) {
@@ -651,6 +636,45 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   verifier(new RegExp(MAIRE.split(" ").pop(), "i").test(coupe.texte), "fraîcheur : serveur injoignable, la donnée gardée reste lisible");
   verifier(!/Mis à jour/.test(coupe.texte), "fraîcheur : aucun « mis à jour » affiché quand rien n'a pu être vérifié");
   await ctx.close();
+}
+
+
+/* LA MASCOTTE REPÈRE (Codex, 07/12/2026 ; corrigée le 08/12/2026, décision du porteur). Contexte séparé : les
+   explications publiées sont des DONNÉES D'ESSAI servies ici. Doctrine du vide (invariant 5) : sans explication
+   VALIDÉE, aucune mascotte ; sur Finances, jamais (pas d'IA sur les budgets, porteur, 26/11/2026) ; vouvoiement. */
+{
+  const scrutins = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../../data/scrutins.json"), "utf8")).scrutins || [];
+  const valide = { valide: true, valide_le: "2026-12-08", modele: "ia:mistral-small-latest", resume: "ESSAI — Ce texte change une règle. Il a été adopté.",
+    source: { producteur: "Assemblée nationale", url: "https://www.assemblee-nationale.fr/", releve_le: "2026-12-07" } };
+  for (const [nom, publie] of [["sans explication validée", false], ["avec une explication validée", true]]) {
+    const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    await ctx.addInitScript(() => {
+      localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] }));
+      localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" }));
+    });
+    const resumes = {};
+    if (publie) for (const sc of scrutins) { resumes["scrutin:" + sc.n] = valide; if (sc.dr) resumes[sc.dr] = valide; }
+    else for (const sc of scrutins) resumes["scrutin:" + sc.n] = { ...valide, valide: false };
+    await ctx.route("**/resumes-clairs.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ resumes }) }));
+    const p = await ctx.newPage();
+    await p.goto(BASE + "/vote", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
+    const aDuVote = await p.getByText("Votre député", { exact: false }).count() > 0;
+    const n = await p.getByTestId("mascotte-repere").count();
+    if (!publie) verifier(n === 0, `mascotte ${nom} : absente de l'écran Vote (${n})`);
+    else {
+      verifier(aDuVote && n === 1, `mascotte ${nom} : présente sur l'écran Vote (${n}, écran du vote : ${aDuVote})`);
+      if (n === 1) {
+        await p.getByTestId("mascotte-repere").click(); await p.waitForTimeout(300);
+        const t = await p.getByTestId("mascotte-message").innerText();
+        verifier(/ESSAI — Ce texte change une règle/.test(t) && /Généré par IA \(Mistral\)/.test(t) && /Relu et validé par Repère/.test(t),
+          "mascotte : le clic montre l'explication validée et ses deux mentions (IA, relecture)");
+        verifier(!/\b(tu|te|t'|toi|ton|ta|tes)\b/i.test(t), "mascotte : vouvoiement (aucun tutoiement)");
+      }
+    }
+    await p.goto(BASE + "/finances?detail=1", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
+    verifier(await p.getByTestId("mascotte-repere").count() === 0, `mascotte ${nom} : jamais sur Finances`);
+    await ctx.close();
+  }
 }
 
 await navigateur.close();
