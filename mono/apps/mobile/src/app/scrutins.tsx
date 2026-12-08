@@ -37,7 +37,7 @@ import { StatCard } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
-import { feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
+import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
@@ -107,6 +107,9 @@ function textePropre(value: string | null | undefined) {
 }
 
 
+/* Porteur, 08/12/2026, formulation corrigée (art. 45 de la Constitution ; vie-publique.fr, « procédure législative »). */
+const PHRASE_DEUX_CHAMBRES = "Les deux chambres votent les lois. En cas de désaccord, le Gouvernement peut donner le dernier mot à l'Assemblée.";
+
 const MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
 /* 12/11/2026 : le compteur des questions posées, en grand. Compté dans le relevé (un calcul Repère), pour le dernier
@@ -135,16 +138,20 @@ function CompteurQuestions({ questions, releve }: { questions: { d: string }[]; 
 
 /* 12/11/2026 : l'essentiel de la réponse d'abord (2 ou 3 phrases recopiées, choisies par un calcul de
    Repère : lib/resume-extractif), la réponse entière à un geste. Réponse courte : affichée entière. */
-function ReponseResumee({ texte }: { texte: string }) {
+/* « plein » (porteur, 08/12/2026, ordinateur) : « Lire la réponse complète » était invisible ; il devient un vrai bouton,
+   fond gris très foncé en clair, ivoire en sombre, texte contrasté (4,5:1 au moins, mesuré par desktop-ux-final-web.mjs). */
+function ReponseResumee({ texte, plein = false }: { texte: string; plein?: boolean }) {
   const [entiere, setEntiere] = useState(false);
+  const bouton = plein ? { backgroundColor: BOUTON.fond } : null;
+  const texteBouton = plein ? { color: BOUTON.texte } : null;
   const r = useMemo(() => resumeExtractif(texte), [texte]);
   if (r.complet || entiere) {
     return (
       <View style={{ gap: PAS * 2 }}>
         <Text style={TYPO.corps}>{texte}</Text>
         {!r.complet ? <Pressable onPress={() => setEntiere(false)} accessibilityRole="button" accessibilityLabel="Revenir au résumé"
-          style={({ pressed }) => [s.boutonSecondaire, pressed && { opacity: 0.7 }]}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Revenir au résumé</Text></Pressable> : null}
+          style={({ pressed }) => [s.boutonSecondaire, bouton, pressed && { opacity: 0.7 }]}>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Revenir au résumé</Text></Pressable> : null}
       </View>
     );
   }
@@ -162,8 +169,8 @@ function ReponseResumee({ texte }: { texte: string }) {
       ))}
       <Text style={TYPO.note}>Calcul Repère : {r.phrases.length} phrases de la réponse, recopiées telles quelles et choisies selon les mots qu'elles répètent. Aucune n'est reformulée.</Text>
       <Pressable onPress={() => setEntiere(true)} accessibilityRole="button" accessibilityLabel="Lire la réponse complète"
-        style={({ pressed }) => [s.boutonSecondaire, pressed && { opacity: 0.7 }]}>
-        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Lire la réponse complète</Text>
+        style={({ pressed }) => [s.boutonSecondaire, bouton, pressed && { opacity: 0.7 }]}>
+        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Lire la réponse complète</Text>
       </Pressable>
     </View>
   );
@@ -304,6 +311,8 @@ export default function Scrutins() {
   const [chargementDetail, setChargementDetail] = useState(false);
   const [chargementQag, setChargementQag] = useState(false);
   const [qagCharge, setQagCharge] = useState(false);
+  /* L'accordéon des questions sur ordinateur (porteur, 08/12/2026) : toutes fermées au départ, une seule ouverte. */
+  const [qagOuverte, setQagOuverte] = useState<string | null>(null);
 
   useEffect(() => {
     chargerScrutinsIndex().then(r => {
@@ -479,15 +488,75 @@ export default function Scrutins() {
   const choisirQag = (uid: string) => { setQagSelection(uid); setQagDetail(null); };
 
   const enTete = <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonPartageTexte titre="Le Parlement : les derniers votes" chemin="scrutins" source="Source : Assemblée nationale et Sénat, données ouvertes." /> }} />;
-  if (panneaux && chambre === "an" && mode === "votes") return (
+  /* Questions au Gouvernement sur ordinateur (porteur, 08/12/2026) : une LISTE VERTICALE en accordéon (plus de
+     carrousel horizontal). Ouverte, une question montre d'abord la Question, avec le nom du député, puis la Réponse. */
+  const questionsBureau = !qagIndex ? (
+    qagCharge ? (
+      <Vide titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
+        corps="Repère les republie chaque jour ; elles restent consultables sur le site officiel."
+        lien={{ texte: "Voir la source des questions (Assemblée nationale)", url: "https://data.assemblee-nationale.fr/questions/questions-au-gouvernement" }} />
+    ) : <SquelettesListe n={3} hauteur={88} />
+  ) : (
+    <View style={{ gap: PAS * 3 }}>
+      <TextInput value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
+        placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
+      <Text style={TYPO.etiquette}>{qagRecherche ? `${qagVisibles.length} résultat${qagVisibles.length > 1 ? "s" : ""}` : "Questions récentes"}</Text>
+      {qagVisibles.map(x => {
+        const on = qagOuverte === x.uid;
+        const detailPret = on && !chargementQag && qagDetail && qagDetail.uid === x.uid ? qagDetail : null;
+        return (
+          <View key={x.uid} style={{ borderRadius: RAYON.bloc, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.sol, overflow: "hidden" }}>
+            <Pressable testID="question-accordeon" onPress={() => { if (on) setQagOuverte(null); else { setQagOuverte(x.uid); if (x.uid !== qagSelection) choisirQag(x.uid); } }}
+              accessibilityRole="button" accessibilityState={{ expanded: on }} aria-expanded={on}
+              accessibilityLabel={`Question de ${x.auteur.nom || "auteur non identifié"}, ${x.d ? dateFr(x.d) : "date non fournie"}`}
+              style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4 }, pressed && enfonce(true)]}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} numberOfLines={1}>{x.auteur.nom || "Auteur non identifié"}</Text>
+                <Text style={TYPO.note} numberOfLines={1}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
+              </View>
+              <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            </Pressable>
+            {on ? (
+              <View style={{ paddingHorizontal: PAS * 4, paddingBottom: PAS * 4, gap: PAS * 4 }}>
+                {chargementQag || !detailPret ? <SquelettesListe n={2} hauteur={64} /> : (
+                  <>
+                    <View testID="question-texte" style={{ gap: PAS * 2 }}>
+                      <Text style={TYPO.etiquette}>La question</Text>
+                      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{detailPret.auteur.nom || "Auteur non identifié"}{detailPret.groupe?.nom ? ` (${detailPret.groupe.nom})` : ""}</Text>
+                      {detailPret.question ? <Text style={TYPO.corps}>{textePropre(detailPret.question)}</Text> : (
+                        <Text style={TYPO.note}>Question non disponible dans les données ouvertes. Repère ne la reconstruit pas à partir d'une autre source.</Text>
+                      )}
+                    </View>
+                    <View testID="question-reponse" style={{ gap: PAS * 2 }}>
+                      <Text style={TYPO.etiquette}>Réponse du Gouvernement</Text>
+                      {detailPret.reponse ? <ReponseResumee plein texte={textePropre(detailPret.reponse) || ""} />
+                        : <Text style={TYPO.note}>Aucune réponse textuelle n'est fournie dans ce relevé.</Text>}
+                    </View>
+                    <PastilleSource court source={{ producteur: qagIndex.source.producteur_affiche, licence: qagIndex.source.licence, url: detailPret.url,
+                      releve: qagIndex.source.releve_le, usage: "Repère reprend les informations publiées par l'Assemblée nationale pour cette Question au Gouvernement." }} />
+                  </>
+                )}
+              </View>
+            ) : null}
+          </View>
+        );
+      })}
+    </View>
+  );
+
+  if (panneaux && chambre === "an") return (
     <EcranBureau testID="page-parlement">
       {enTete}
+      {/* 08/12/2026 (porteur : « fix l'alignement ») : les deux sélecteurs sont le même composant, même hauteur, même ligne. */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
         <View style={{ flex: 1, maxWidth: 440 }}>
-          <SegmentsStitch valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
+          <SegmentsStitch testID="choix-chambre" valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
             actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
         </View>
-        <View style={{ flex: 1, maxWidth: 440 }}><Onglets mode={mode} setMode={setMode} /></View>
+        <View style={{ flex: 1, maxWidth: 440 }}>
+          <SegmentsStitch testID="onglets-parlement" valeurs={[{ cle: "votes" as const, texte: "Votes publics" }, { cle: "qag" as const, texte: "Questions au Gouvernement" }]}
+            actif={mode} choisir={setMode} etiquette="Votes ou questions au Gouvernement" />
+        </View>
       </View>
       <Colonnes parts={[6, 4]} testID="colonnes-parlement">
         <Panneau nu testID="panneau-hemicycle">
@@ -495,12 +564,18 @@ export default function Scrutins() {
             <Text style={TYPO.question} {...niveauTitre(1)}>Les votes de l'Assemblée</Text>
             <Text style={TYPO.note}>{index ? `${index.total_publics.toLocaleString("fr-FR")} scrutins publics depuis le début de la législature.` : "Les scrutins publics de la XVIIe législature."}</Text>
           </View>
-          <Hemicycle siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
+          {/* La phrase des deux chambres (porteur, 08/12/2026). Formulation corrigée avec son accord : le dernier mot de
+              l'Assemblée n'est pas automatique, c'est le Gouvernement qui peut le lui donner (Constitution, art. 45). */}
+          <View testID="phrase-deux-chambres" style={{ gap: PAS }}>
+            <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{PHRASE_DEUX_CHAMBRES}</Text>
+            <Text style={TYPO.micro}>Constitution, article 45.</Text>
+          </View>
+          <Hemicycle largeurMax={320} siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
             corps="Repère dessine l'hémicycle d'après la liste officielle des groupes de l'Assemblée ; elle n'a pas pu être chargée cette fois-ci."
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
         <Panneau testID="panneau-votes">
-          {!index ? (
+          {mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."

@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { ACCENT_INTERFACE_PAR_MODE, ANNEAU_LOGO_CLAIR, ANNEAU_LOGO_PAR_MODE, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
+import { ACCENT_INTERFACE_PAR_MODE, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE, NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -400,16 +400,31 @@ test("jauge du budget (sombre) — investissements en gris neutre, visible et di
   assert.ok(r(j.autres, carte) >= 3, `autres sur la carte : ${r(j.autres, carte).toFixed(2)}:1`);
 });
 
-/* Logo en mode clair (porteur, 03/12/2026) : l'anneau intérieur reste lisible comme graphique (3:1 au moins, WCAG
-   1.4.11) mais nettement plus léger que le contour, comme en sombre ; #52525B (7,4:1) faisait un logo « brut ». */
-test("logo — anneau du mode clair : lisible (>= 3:1) et léger (< 6:1) sur le fond clair", () => {
-  const r = contraste(ANNEAU_LOGO_CLAIR, NEUTRES_PAR_MODE.clair.sol);
-  assert.ok(r >= 3 && r < 6, `anneau ${ANNEAU_LOGO_CLAIR} : ${r.toFixed(2)}:1`);
+/* Logo (porteur, 08/12/2026, remplace l'anneau gris du 03/12) : « currentColor », une seule couleur pour le contour,
+   l'anneau et le point — celle du texte autour, l'encre du thème actif à défaut. Plus aucun gris propre au logo. */
+test("logo — une seule couleur, celle du texte (currentColor)", () => {
   const logo = fs.readFileSync(path.join(import.meta.dirname, "../src/ui/logo.tsx"), "utf8");
-  /* 03/12/2026 : une seule source — sans teinte imposée, le logo lit le thème actif (couleurs.anneauLogo). */
-  assert.match(logo, /\{ encre: couleurs\.encre, sourd: couleurs\.anneauLogo \}/, "le logo suit le thème actif");
-  assert.equal(ANNEAU_LOGO_PAR_MODE.clair, ANNEAU_LOGO_CLAIR, "anneau clair : Zinc-500");
-  assert.equal(ANNEAU_LOGO_PAR_MODE.sombre, NEUTRES_PAR_MODE.sombre.sourd, "anneau sombre : Zinc-400, le gris du thème sombre");
+  assert.match(logo, /const encre = couleur \?\? c\?\.encre \?\? .*couleurs\.encre\);/, "le logo prend la couleur passée, sinon l'encre du thème");
+  assert.doesNotMatch(logo, /anneauLogo|ANNEAU_LOGO|t\.sourd|couleurs\.sourd/, "aucun gris propre au logo");
+  assert.equal((logo.match(/borderColor: encre|backgroundColor: encre/g) || []).length, 3, "contour, anneau et point : la même couleur");
+});
+
+/* LE CLAIR DE L'ORDINATEUR (porteur, 08/12/2026) : les valeurs demandées, et les contrastes qu'elles doivent tenir. */
+test("clair ordinateur — fond #FFFFFF, carte #F4F4F5, filet #E4E4E7, texte #000000, liens noirs, boutons #18181B", () => {
+  assert.equal(NEUTRES_BUREAU_CLAIR.sol, "#FFFFFF");
+  assert.equal(NEUTRES_BUREAU_CLAIR.carte, "#F4F4F5");
+  assert.equal(NEUTRES_BUREAU_CLAIR.trait, "#E4E4E7");
+  assert.equal(NEUTRES_BUREAU_CLAIR.encre, "#000000");
+  assert.equal(ACCENT_BUREAU_CLAIR, "#000000");
+  assert.equal(BOUTON_ACTION_PAR_MODE.clair.fond, "#18181B");
+  for (const fond of [NEUTRES_BUREAU_CLAIR.sol, NEUTRES_BUREAU_CLAIR.carte]) {
+    assert.ok(contraste(NEUTRES_BUREAU_CLAIR.encre, fond) >= 4.5, `encre sur ${fond}`);
+    assert.ok(contraste(NEUTRES_BUREAU_CLAIR.sourd, fond) >= 4.5, `sourd sur ${fond} : ${contraste(NEUTRES_BUREAU_CLAIR.sourd, fond).toFixed(2)}:1`);
+    assert.ok(contraste(BOUTON_ACTION_PAR_MODE.clair.fond, fond) >= 3, `bouton contre ${fond}`);
+  }
+  for (const m of ["clair", "sombre"]) assert.ok(contraste(BOUTON_ACTION_PAR_MODE[m].texte, BOUTON_ACTION_PAR_MODE[m].fond) >= 4.5, `texte du bouton ${m}`);
+  /* Le téléphone clair, validé et en test, ne bouge pas. */
+  assert.equal(NEUTRES_PAR_MODE.clair.sol, "#FAFAFA");
 });
 
 /* ADR 0018 (porteur, 03/12/2026) : l'accent ambre de l'interface est lisible en texte (4,5:1) sur le fond et la carte

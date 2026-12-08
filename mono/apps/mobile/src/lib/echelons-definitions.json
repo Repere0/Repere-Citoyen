@@ -1,0 +1,23 @@
+{
+  "_note": "Définitions des cinq échelons, textes seulement. Les libellés et couleurs restent dans ECHELONS (data-utils/src/invariants.js). Clés identiques à ECHELONS : « ville », pas « commune ». Sources relues le 04/11/2026 : tableau de répartition des compétences, DGCL, actualisation juillet 2025 (il est signalé « en cours d'actualisation »).",
+  "ville": {
+    "definition": "L'échelon le plus proche de chez vous. Le conseil municipal décide de la création et de l'implantation des écoles maternelles et élémentaires, de la restauration scolaire (facultative), de la petite enfance, des bibliothèques et des équipements sportifs de proximité.",
+    "source": "DGCL, répartition des compétences (commune) ; école : Code général des collectivités territoriales, article L. 2121-30"
+  },
+  "agglo": {
+    "definition": "Un groupement de communes à fiscalité propre, appelé intercommunalité. Il exerce en commun des compétences comme la collecte des ordures ménagères, l'eau potable, l'assainissement, l'habitat et le schéma de cohérence territoriale.",
+    "source": "DGCL, répartition des compétences (EPCI à fiscalité propre) ; CGCT, articles L. 2224-13, L. 2224-7-1, L. 2224-8"
+  },
+  "dept": {
+    "definition": "Le conseil départemental. Il porte l'aide sociale légale (aide sociale à l'enfance, allocation personnalisée d'autonomie, revenu de solidarité active), gère les collèges et contribue à la cohésion territoriale du département.",
+    "source": "DGCL, répartition des compétences (département) ; Code de l'éducation, article L. 213-2 ; CGCT, article L. 3211-1"
+  },
+  "region": {
+    "definition": "Le conseil régional. Il gère les lycées et la formation professionnelle, et élabore le schéma d'aménagement et d'égalité des territoires de la région.",
+    "source": "DGCL, répartition des compétences (région) ; Code de l'éducation, articles L. 214-6 et L. 214-12 ; CGCT, articles L. 4221-1 et L. 4251-1"
+  },
+  "france": {
+    "definition": "L'État et le Parlement. Le Parlement adopte les lois ; l'État exerce la police et la gendarmerie nationales, et fixe les objectifs et les diplômes de l'enseignement.",
+    "source": "DGCL, répartition des compétences (État) ; Assemblée nationale, fiche de synthèse n°46 « La procédure législative » (adoption des lois)"
+  }
+}

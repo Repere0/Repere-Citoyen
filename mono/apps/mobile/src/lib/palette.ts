@@ -107,6 +107,22 @@ export const TEINTES_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
 };
 
 export const NEUTRES_PAR_MODE: Record<Mode, Neutres> = { clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE };
+/* LE CLAIR DE L'ORDINATEUR (porteur, 08/12/2026, « bannis le marron/beige » ; ordinateur seulement, le téléphone clair
+   validé ne bouge pas). Fond blanc pur, cartes Zinc-100 détachées par un filet Zinc-200, texte noir. Contrastes calculés
+   (tests/theme.test.mjs) : encre sur carte 19,1:1, sourd sur carte 7,0:1 (AA : 4,5:1). Le voile (pastilles, puces) passe
+   un cran plus sombre que la carte, sinon il s'y confondrait. */
+export const NEUTRES_BUREAU_CLAIR: Neutres = {
+  sol: "#FFFFFF", carte: "#F4F4F5", encre: "#000000", sourd: "#52525B",
+  trait: "#E4E4E7", voile: "#E4E4E7", blanc: "#ffffff", lien: "#000000",
+};
+/* Liens noirs (et gras, dans les composants), boutons d'action gris très foncé : plus d'ambre en clair sur ordinateur. */
+export const ACCENT_BUREAU_CLAIR = "#000000";
+/* Les cartes du clair de l'ordinateur n'ont pas d'ombre : le filet suffit (variable CSS --ombre-carte, _layout.tsx). */
+export const OMBRE_CARTE_BUREAU_PLATE = "0 0 0 0 transparent";
+export const BOUTON_ACTION_PAR_MODE: Record<Mode, { fond: string; texte: string }> = {
+  clair: { fond: "#18181B", texte: "#FFFFFF" },
+  sombre: { fond: "#FAFAFA", texte: "#09090B" },
+};
 
 /* LES CARTES DE PARTAGE (23/11/2026, modèles A à D validés par le porteur). Deux fonds, tous deux neutres
    (invariant 7 : noir, ivoire, gris ; aucune couleur de parti, aucun émeraude) :
@@ -156,12 +172,7 @@ export const SEUIL_POINT = 3;
 
 /* Voile derriere la fenetre de reglage d'affichage (assombrit l'ecran dessous). */
 export const VOILE_MODAL = "rgba(0,0,0,0.4)";
-/* Logo en mode clair (porteur, 03/12/2026 : « aussi premium que le sombre ») : l'anneau intérieur passe de #52525B
-   (trop proche de l'encre, rendu « brut ») à Zinc-500. 4,63:1 sur #FAFAFA, au-dessus des 3:1 d'un graphique ;
-   #A1A1AA, le gris du sombre, n'en ferait que 2,46. */
-export const ANNEAU_LOGO_CLAIR = "#71717A";
-/* L'anneau intérieur du logo selon le thème (03/12/2026, une seule source) : Zinc-400 en sombre, Zinc-500 en clair. */
-export const ANNEAU_LOGO_PAR_MODE: Record<Mode, string> = { sombre: "#A1A1AA", clair: ANNEAU_LOGO_CLAIR };
+/* Logo : plus de gris propre (porteur, 08/12/2026, « currentColor ») ; il prend la couleur du texte (ui/logo.tsx). */
 /* L'ACCENT D'INTERFACE (porteur, 03/12/2026, ADR 0018, invariant 7 amendé) : un ambre réservé aux liens, icônes et
    boutons d'action de la version ordinateur. Teinte 31°, loin de l'or des salaires de la jauge (#D4AF37, 46°) ;
    il ne code JAMAIS une donnée (ni vote, ni budget, ni parti). Sombre #E89B4A (7,8:1 sur #18181B), clair #9A5B13

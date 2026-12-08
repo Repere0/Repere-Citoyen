@@ -29,20 +29,21 @@ import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
 import { Inter_700Bold } from "@expo-google-fonts/inter/700Bold";
 import { FournisseurSelection, useSelection } from "../lib/selection";
 import { FournisseurCommune } from "../lib/useCommune";
-import { appliquerChoix, appliquerLecture, couleurs, useModeSysteme, type ChoixTheme } from "../lib/theme";
+import { appliquerBureau, appliquerChoix, appliquerLecture, couleurs, useModeSysteme, type ChoixTheme } from "../lib/theme";
 import { FournisseurProfil, useEtatProfil } from "../lib/profil";
 import { PROFIL_DEFAUT } from "@repere/core";
 import { FournisseurTheme } from "../lib/themeChoix";
-import { NEUTRES_PAR_MODE, OMBRE_CARTE_BUREAU, type Mode } from "../lib/palette";
+import { NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, OMBRE_CARTE_BUREAU, OMBRE_CARTE_BUREAU_PLATE, type Mode } from "../lib/palette";
 import { LIBELLES } from "@repere/core";
 import { Retour } from "../ui/retour";
 import { fondreEcran, poserStylesWeb, useBureau } from "../lib/bureau";
 import { BarreLaterale } from "../ui/bureau/barre-laterale";
 
 /* Le theme de navigation reprend les neutres de la palette (aucune couleur ici). */
-function themeDe(mode: Mode) {
+function themeDe(mode: Mode, bureau: boolean) {
   const base = mode === "sombre" ? DarkTheme : DefaultTheme;
-  const n = NEUTRES_PAR_MODE[mode];
+  /* 08/12/2026 : le clair de l'ordinateur a sa variante (fond blanc pur). */
+  const n = mode === "clair" && bureau ? NEUTRES_BUREAU_CLAIR : NEUTRES_PAR_MODE[mode];
   return { ...base, colors: { ...base.colors, background: n.sol, card: n.carte, text: n.encre, border: n.trait, primary: n.encre } };
 }
 
@@ -75,11 +76,14 @@ export default function Coquille() {
     else setChoixSession(c);
   };
   const mode = appliquerChoix(choix, systeme);
+  /* Le clair de l'ordinateur (porteur, 08/12/2026) : posé avant le dessin, comme le mode. */
+  const { bureau } = useBureau();
+  appliquerBureau(bureau);
   appliquerLecture({ taille: lu.tailleTexte, espacement: lu.espacement, contraste: lu.contraste });
   /* setChoix change à chaque rendu (il lit le profil courant) : pas de mémoïsation qui le figerait. */
-  const valeur = { choix, setChoix, mode };
-  const tema = useMemo(() => themeDe(mode), [mode]);
-  const fonds = NEUTRES_PAR_MODE[mode];
+  const valeur = { choix, setChoix, mode, bureau };
+  const tema = useMemo(() => themeDe(mode, bureau), [mode, bureau]);
+  const fonds = mode === "clair" && bureau ? NEUTRES_BUREAU_CLAIR : NEUTRES_PAR_MODE[mode];
   /* LA BARRIÈRE DE BIENVENUE (14/11/2026, porteur, ADR 0011). Tant qu'aucun prénom n'est gardé sur l'appareil, la
      bienvenue est posée PAR-DESSUS l'application et l'application est retirée de l'affichage : on ne voit ni l'accueil
      ni aucune autre page. Ce n'est PAS une redirection : un ordre de navigation donné au lancement se perdait sans
@@ -94,7 +98,6 @@ export default function Coquille() {
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
      guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
-  const { bureau } = useBureau();
   useEffect(() => { poserStylesWeb(); }, []);
   /* 03/12/2026 (porteur, iPhone installé) : html et body prennent le fond du thème choisi ; sinon la zone de la barre
      d'accueil laissait voir du blanc sous l'application. Sans dépendance : couleurs change avec le thème, à chaque rendu. */
@@ -104,7 +107,8 @@ export default function Coquille() {
     document.body.style.backgroundColor = couleurs.sol;
     /* Les variables CSS du bureau (ombre des cartes, accent), une seule source : le thème courant. */
     document.documentElement.style.setProperty("--accent", couleurs.accent);
-    document.documentElement.style.setProperty("--ombre-carte", OMBRE_CARTE_BUREAU[couleurs.sol === NEUTRES_PAR_MODE.sombre.sol ? "sombre" : "clair"]);
+    /* 08/12/2026 : en clair sur ordinateur, la carte se détache par son filet (couleurs.trait), sans ombre. */
+    document.documentElement.style.setProperty("--ombre-carte", mode === "clair" && bureau ? OMBRE_CARTE_BUREAU_PLATE : OMBRE_CARTE_BUREAU[mode]);
   });
   const cheminAvant = useRef<string | null>(null);
   const reduit = !!etatProfil.profil?.animationsReduites;

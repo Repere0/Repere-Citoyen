@@ -12,7 +12,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
 import type { Choix } from "../../lib/selection";
@@ -28,7 +28,7 @@ import { DateDonnee } from "../fraicheur";
 import { PastilleSource } from "../source";
 import { BarreBudget } from "../visuels";
 import { EnClair } from "./tableau-de-bord";
-import { Colonnes, EcranBureau, Panneau } from "./panneaux";
+import { Colonnes, EcranBureau, Panneau, useFiletCarte } from "./panneaux";
 import { niveauTitre } from "../titre";
 import { enfonce } from "../mouvement";
 import { SignalerErreur } from "../contact";
@@ -39,12 +39,14 @@ type Pret = Extract<EtatCommune, { pret: true }>;
 
 const Titre = ({ texte }: { texte: string }) => <Text style={TYPO.etiquette} {...niveauTitre(2)}>{texte}</Text>;
 
-function Lien({ texte, aller }: { texte: string; aller: () => void }) {
+/* LES ACTIONS SONT DE VRAIS BOUTONS (porteur, 08/12/2026) : fond plein gris très foncé en clair (palette.ts), ivoire en
+   sombre, texte gras ; 48 px de haut. Ils remplacent les liens d'action ambre. */
+function Bouton({ texte, aller }: { texte: string; aller: () => void }) {
   return (
-    <Pressable onPress={aller} accessibilityRole="link"
-      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, TRANSITION, pressed && enfonce(true)]}>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.accent }]}>{texte}</Text>
-      <Ionicons name="arrow-forward" size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
+    <Pressable onPress={aller} accessibilityRole="button"
+      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: BOUTON.fond }, TRANSITION, pressed && enfonce(true)]}>
+      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: BOUTON.texte }]}>{texte}</Text>
+      <Ionicons name="arrow-forward" size={16} color={BOUTON.texte} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -60,7 +62,10 @@ function Tuile({ cle, valeur, testID, mot }: { cle: string; valeur: number | nul
 }
 
 /* L'ÉVOLUTION : dépenses par habitant de chaque exercice publié, en barres grises (aucune couleur ne juge une
-   hausse, porteur 21/10/2026). Moins de deux exercices : rien (pas de courbe d'un seul point). */
+   hausse, porteur 21/10/2026). Moins de deux exercices : rien (pas de courbe d'un seul point).
+   08/12/2026 (porteur : « barres invisibles, noires sur noir ») : les exercices passés étaient dans la couleur des filets
+   (1,3:1 contre la carte en clair, 1,8:1 en sombre). Ils prennent le gris secondaire (7:1), le dernier l'encre : tous
+   au-dessus de 3:1 (WCAG 1.4.11), toujours sans couleur de jugement. */
 function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }) {
   const ans = Object.keys(comptes || {}).filter(a => /^\d{4}$/.test(a)).sort();
   const points = ans.map(an => ({ an, v: parHabitant((comptes as Record<string, unknown>)[an]).depenses })).filter((p): p is { an: string; v: number } => typeof p.v === "number");
@@ -73,7 +78,7 @@ function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }
         {points.map((p, i) => (
           <View key={p.an} style={{ flex: 1, alignItems: "center", gap: 4 }} accessible accessibilityLabel={`${p.an} : ${p.v.toLocaleString("fr-FR")} euros par habitant`}>
             <Text style={[TYPO.micro, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{p.v.toLocaleString("fr-FR")} €</Text>
-            <View style={{ width: 36, height: Math.max(6, Math.round((p.v / max) * 72)), borderRadius: 6, backgroundColor: i === points.length - 1 ? couleurs.encre : couleurs.trait }} />
+            <View style={{ width: 36, height: Math.max(6, Math.round((p.v / max) * 72)), borderRadius: 6, backgroundColor: i === points.length - 1 ? couleurs.encre : couleurs.sourd }} />
             <Text style={TYPO.micro}>{p.an}</Text>
           </View>
         ))}
@@ -94,6 +99,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const { faits, sources } = repereDuJourPour(r, nom, choix ? choix.insee : "", "france");
   const projets = ((d.faits || []) as { type: string; p?: { intitule?: string; annee?: string | number } }[]).filter(x => x.type === "projet" && x.p).slice(0, 3);
   const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
+  const filet = useFiletCarte();
   return (
     <EcranBureau testID="page-commune">
       {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
@@ -107,7 +113,6 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
             <DateDonnee quoi="Publication Repère" date={datePublication(r.index)} testID="date-donnee" />
           </View>
-          <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
           <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
@@ -118,7 +123,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             {agglo ? <View style={{ flexDirection: "row", alignItems: "center", gap: PAS, flexWrap: "wrap" }}><Text style={TYPO.corps}>Intercommunalité : {agglo}.</Text><InfoBulle mot="intercommunalité" /></View> : null}
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
-          <Lien texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
+          <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
         </Panneau>
 
         {/* 2. L'ARGENT */}
@@ -141,7 +146,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               </View>
               <Evolution comptes={d.fiche?.comptes} />
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
-              <Lien texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
+              <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
                 {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
@@ -158,15 +163,16 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               })}
             </View>
           ) : null}
-          <Lien texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
+          <Bouton texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
         </Panneau>
 
-        {/* 3. CE QUI SE PASSE */}
+        {/* 3. CE QUI SE PASSE (porteur, 08/12/2026 : l'actu à droite) : le Repère du jour d'abord, puis la ville, puis le Parlement. */}
         <Panneau nu testID="panneau-actus">
+          <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
           <Titre texte="Au Parlement" />
           {vote && d.nbCircos <= 1 ? (
-            <View {...CARTE} style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+            <View {...CARTE} style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...filet }}>
               <Text style={TYPO.corps}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
               {/* Le « Wikipédia effect » (porteur, 03/12/2026, décision 8) : le nom du député mène à sa fiche ; au survol, un
                   aperçu (circonscription, groupe), tiré des mêmes données. */}
@@ -175,12 +181,12 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                   onPress={() => router.push({ pathname: "/elu", params: { nom: vote.qui, role: "Député", echelon: "france", niveau: "Parlement", institution: "Assemblée nationale", lieu: vote.circo ? `${ordinal(vote.circo)} circonscription` : "" } })}
                   style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
                   <Ionicons name="person-circle-outline" size={18} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
-                  <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.accent }]}>La fiche de {vote.qui}</Text>
+                  <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>La fiche de {vote.qui}</Text>
                 </Pressable>
               </InfoBulle>
               <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>
               <PastilleSource court source={srcVote(d, vote.sc)} />
-              <Lien texte="Comprendre ce vote" aller={() => router.push("/vote")} />
+              <Bouton texte="Comprendre ce vote" aller={() => router.push("/vote")} />
             </View>
           ) : <Text style={TYPO.corps}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Aucun vote publié pour le député de cette commune."}</Text>}
           <Titre texte="Aller plus loin" />
@@ -190,7 +196,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <Pressable key={c} onPress={() => router.push(c as never)} accessibilityRole="link"
                 style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
                 <Ionicons name={i} size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
-                <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.encre }]}>{t}</Text>
+                <Text style={[TYPO.note, { fontFamily: POLICE.texteGras, color: couleurs.encre }]}>{t}</Text>
               </Pressable>
             ))}
           </View>

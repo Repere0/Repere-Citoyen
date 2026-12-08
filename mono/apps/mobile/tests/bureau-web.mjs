@@ -212,8 +212,9 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     }
     await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
     const anneau = await page.getByTestId("barre-laterale").getByTestId("logo-anneau").evaluate(e => getComputedStyle(e).borderTopColor);
-    const attendu = mode === "sombre" ? "rgb(161, 161, 170)" : "rgb(113, 113, 122)";
-    verifier(anneau === attendu, `${mode} : l'anneau du logo suit le thème (${anneau}, attendu ${attendu})`);
+    /* 08/12/2026 (porteur, « currentColor ») : une seule couleur, celle du texte (noir en clair d'ordinateur, ivoire en sombre). */
+    const attendu = mode === "sombre" ? "rgb(250, 250, 250)" : "rgb(0, 0, 0)";
+    verifier(anneau === attendu, `${mode} : l'anneau du logo a la couleur du texte (${anneau}, attendu ${attendu})`);
     if (larg === 1440) {
       verifier(await page.getByTestId("explorer-sujet").count() === 6, `Explorer : six sujets (${await page.getByTestId("explorer-sujet").count()})`);
       const ombres = await page.locator("[data-carte]").evaluateAll(es => es.filter(e => getComputedStyle(e).boxShadow !== "none").length);

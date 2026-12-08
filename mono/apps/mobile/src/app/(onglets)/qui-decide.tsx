@@ -25,6 +25,9 @@ import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
 import { CarteElu, Chaine, type Niveau } from "../../ui/visuels";
 import { CerclesPouvoirs } from "../../ui/cercles-pouvoirs";
+/* La phrase de chaque cercle (porteur, 08/12/2026 : « ne les invente pas ») : la table relue le 04/11/2026 sur la DGCL,
+   recopiée telle quelle depuis le projet (coeur-produit/echelons-definitions.json). */
+import DEFINITIONS from "../../lib/echelons-definitions.json";
 import { Details } from "../../ui/details";
 import { prefetDeRegion } from "../../lib/prefet";
 import { useSelection } from "../../lib/selection";
@@ -222,6 +225,15 @@ export default function QuiDecide() {
                 </View>
               </Panneau>
               <Panneau testID="panneau-detail-niveau">
+                {!sujetChoisi && (DEFINITIONS as Record<string, { definition: string; source: string } | string>)[vu] ? (() => {
+                  const def = (DEFINITIONS as unknown as Record<Echelon, { definition: string; source: string }>)[vu];
+                  return (
+                    <View testID="definition-niveau" style={{ gap: PAS }}>
+                      <Text style={TYPO.corps}>{def.definition}</Text>
+                      <Text style={TYPO.micro}>Source : {def.source}.</Text>
+                    </View>
+                  );
+                })() : null}
                 {sujetChoisi ? (
                   <View style={{ gap: PAS }}>
                     <EnClair texte={sujetChoisi.reponse(mgp, d.dep)} />

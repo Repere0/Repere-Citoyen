@@ -21,8 +21,8 @@
  * de stockage nouvelle : l'invariant 2 (une seule clé locale) est préservé. */
 import { useColorScheme } from "react-native";
 import {
-  ANNEAU_LOGO_PAR_MODE, ACCENT_INTERFACE_PAR_MODE, NEUTRES_PAR_MODE, BADGE_DECLARATION_PAR_MODE, FILET_TUILE_PAR_MODE, ECHELONS_PAR_MODE, TEINTES_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN,
-  ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE,
+  ACCENT_INTERFACE_PAR_MODE, NEUTRES_PAR_MODE, BADGE_DECLARATION_PAR_MODE, FILET_TUILE_PAR_MODE, ECHELONS_PAR_MODE, TEINTES_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN,
+  ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE, NEUTRES_BUREAU_CLAIR, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE,
   type Mode, type Echelon,
 } from "./palette";
 
@@ -100,6 +100,16 @@ let generation = 0;
 export const modeActuel = (): Mode => mode;
 export const generationTheme = (): number => generation;
 
+/* L'ORDINATEUR (porteur, 08/12/2026) : au-dessus de 1024 px sur le web, le clair prend sa variante (fond blanc, cartes
+   Zinc-100, texte noir, liens noirs). Posé par la racine (_layout.tsx) avant le dessin, comme le mode. */
+let bureau = false;
+export const bureauActuel = (): boolean => bureau;
+export function appliquerBureau(b: boolean): void {
+  if (b === bureau) return;
+  bureau = b;
+  generation += 1;
+}
+
 export function appliquerMode(m: Mode): void {
   if (m === mode) return;
   mode = m;
@@ -117,12 +127,13 @@ export function appliquerLecture(l: Lecture): void {
 }
 
 function construire(m: Mode) {
-  const n = NEUTRES_PAR_MODE[m];
+  const clairBureau = m === "clair" && bureau;
+  const n = clairBureau ? NEUTRES_BUREAU_CLAIR : NEUTRES_PAR_MODE[m];
   const POLICE = POLICES_PAR_MODE[m];
   /* Contraste « élevé » et « très élevé » : le gris secondaire devient l'encre. Aucune
      couleur nouvelle (invariant 7). Le palier « très élevé » n'atteint pas 10:1 : BLOCAGES 25. */
   const sourd = lecture.contraste === "normal" ? n.sourd : n.encre;
-  const couleurs = { ...ECHELONS_PAR_MODE[m], ...n, sourd, anneauLogo: ANNEAU_LOGO_PAR_MODE[m], accent: ACCENT_INTERFACE_PAR_MODE[m] };
+  const couleurs = { ...ECHELONS_PAR_MODE[m], ...n, sourd, accent: clairBureau ? ACCENT_BUREAU_CLAIR : ACCENT_INTERFACE_PAR_MODE[m] };
   /* Taille et espacement : chaque taille de base est multipliee (base 16 = 1). */
   const ech = lecture.taille / 16;
   const esp = lecture.espacement / 1.5;
@@ -156,14 +167,14 @@ function construire(m: Mode) {
   /* Les trois gris d'une répartition de vote : ils se distinguent aussi par leur
      libellé et leur nombre, jamais par la couleur seule (accessibilité). */
   const GRIS_VOTE = { p: couleurs.encre, c: couleurs.sourd, a: couleurs.trait } as const;
-  return { couleurs, TYPO, TEINTES: TEINTES_PAR_MODE[m], GRIS_VOTE, OMBRE: OMBRE_PAR_MODE[m], POLICE, ACCENTS: ACCENTS_PAR_MODE[m], JAUGE: JAUGE_BUDGET_PAR_MODE[m], BADGE_DECLARATION: BADGE_DECLARATION_PAR_MODE[m], FILET_TUILE: FILET_TUILE_PAR_MODE[m] };
+  return { couleurs, TYPO, TEINTES: TEINTES_PAR_MODE[m], GRIS_VOTE, OMBRE: OMBRE_PAR_MODE[m], POLICE, ACCENTS: ACCENTS_PAR_MODE[m], JAUGE: JAUGE_BUDGET_PAR_MODE[m], BADGE_DECLARATION: BADGE_DECLARATION_PAR_MODE[m], FILET_TUILE: FILET_TUILE_PAR_MODE[m], BOUTON: BOUTON_ACTION_PAR_MODE[m] };
 }
 
 type Palette = Record<Echelon, string> & {
   sol: string; carte: string; encre: string; sourd: string;
   trait: string; voile: string; blanc: string; lien: string;
   /* 03/12/2026 : anneau du logo selon le thème ; accent d'interface (ADR 0018), ordinateur seulement. */
-  anneauLogo: string; accent: string;
+  accent: string;
 };
 type Vue = ReturnType<typeof construire>;
 
@@ -199,6 +210,8 @@ export const ACCENTS: Vue["ACCENTS"] = miroir(() => vue().ACCENTS);
 export const JAUGE: Vue["JAUGE"] = miroir(() => vue().JAUGE);
 export const BADGE_DECLARATION: Vue["BADGE_DECLARATION"] = miroir(() => vue().BADGE_DECLARATION);
 export const FILET_TUILE: Vue["FILET_TUILE"] = miroir(() => vue().FILET_TUILE);
+/* Le bouton d'action plein (porteur, 08/12/2026) : gris très foncé en clair, ivoire en sombre. */
+export const BOUTON: Vue["BOUTON"] = miroir(() => vue().BOUTON);
 
 /* UNE FEUILLE DE STYLE DE MODULE. `StyleSheet.create({ ... couleurs.encre })`
    au niveau d'un module fige la couleur au chargement : la bascule de thème ne la
