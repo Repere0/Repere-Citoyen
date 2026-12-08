@@ -29,12 +29,21 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
   const apparition = useApparition();
   /* La sortie : un fondu de 260 ms vers l'étape 2 ; aucun mouvement si le lecteur a réduit les animations. */
   const sortie = useRef(new Animated.Value(1)).current;
-  /* Bench du 08/12/2026 (Claire, tablette en paysage) : le clavier cachait « Commencer ». Quand il apparaît, l'étape
-     défile jusqu'en bas : le bouton reste à l'écran, sans geste à deviner. */
+  /* Bench du 08/12/2026 : le clavier cachait « Commencer ». Premier correctif (#90) : défiler au keyboardDidShow ; sur
+     un vrai Pixel 7 (Léa, run 48109549368) le bouton restait à moitié caché : le défilement partait avant que la page
+     ait sa nouvelle hauteur. Désormais, sur Android, la hauteur réelle du clavier s'ajoute sous le contenu, puis
+     l'étape défile quand la mise en page est faite (onContentSizeChange). Sur iOS, KeyboardAvoidingView suffit. */
   const defilement = useRef<{ scrollToEnd: (o?: { animated?: boolean }) => void } | null>(null);
+  const [clavier, setClavier] = useState(0);
+  const clavierOuvert = useRef(false);
   useEffect(() => {
-    const abonnement = Keyboard.addListener("keyboardDidShow", () => defilement.current?.scrollToEnd({ animated: true }));
-    return () => abonnement.remove();
+    const ouvert = Keyboard.addListener("keyboardDidShow", e => {
+      clavierOuvert.current = true;
+      if (Platform.OS === "android") setClavier(e.endCoordinates.height);
+      setTimeout(() => defilement.current?.scrollToEnd({ animated: true }), 50);
+    });
+    const ferme = Keyboard.addListener("keyboardDidHide", () => { clavierOuvert.current = false; setClavier(0); });
+    return () => { ouvert.remove(); ferme.remove(); };
   }, []);
   const prenom = nettoyerPrenom(saisie);
   /* Une saisie non vide que la règle refuse (chiffres, signes) : on le dit, on ne la garde pas en silence. */
@@ -75,8 +84,9 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
   return (
     /* Bench du 08/12/2026 (Léa, Android) : le clavier cachait le champ et « Commencer ». Android bord à bord (SDK 53+)
        n'a plus adjustResize : « padding » sur les deux plateformes, et le contenu DÉFILE quand il ne tient plus. */
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: couleurs.sol }}>
-      <ScrollView {...MARQUE_DEFILEMENT} ref={defilement as never} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }} style={{ flex: 1 }}>
+    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: couleurs.sol }}>
+      <ScrollView {...MARQUE_DEFILEMENT} ref={defilement as never} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingBottom: clavier }} style={{ flex: 1 }}
+        onContentSizeChange={() => { if (clavierOuvert.current) defilement.current?.scrollToEnd({ animated: true }); }}>
       <Animated.View testID="bienvenue-prenom" style={{ flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
         justifyContent: "center", gap: PAS * 6, maxWidth: 520, width: "100%", alignSelf: "center",
         opacity: Animated.multiply(apparition, sortie), transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
