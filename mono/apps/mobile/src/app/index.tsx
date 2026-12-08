@@ -24,7 +24,7 @@ import { chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, cha
 import { Bouton, Carte, Texte, Vide } from "../lib/composants";
 import { useSelection } from "../lib/selection";
 import { useProfil } from "../lib/profil";
-import { feuille, ACCENTS, CIBLE, couleurs, FILET_TUILE, JAUGE, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { feuille, ACCENTS, CIBLE, couleurs, FILET_TUILE, JAUGE, OMBRE, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { ActuMairie } from "../ui/actu-mairie";
 import { groupeDe, useGroupes } from "../lib/groupes";
@@ -222,7 +222,10 @@ export default function Accueil() {
   const groupesAccueil = useGroupes();
   const { mode: modeTheme, setChoix: choisirTheme } = useTheme(); /* l'accueil suit le thème : il se redessine quand le lecteur en change */
   const marges = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  /* ADR 0019 (Martine, iPhone SE au plus grand texte) : la marque, la date et trois outils sur une ligne écrasaient
+     « Repère » en « Re / pèr / e ». En très grand texte, les outils passent sous la marque. */
+  const grandTexte = fontScale >= 1.6;
   const { choix, choisir, retenue } = useSelection();
   const { absent, profil } = useProfil();
   const prenom = profil ? profil.prenom : "";
@@ -537,13 +540,13 @@ export default function Accueil() {
                 outils à droite), une ligne d'état discrète (date des données, vue), puis le pitch,
                 UNE action principale (chercher une commune) et trois accès rapides en tuiles.
                 Avant : sept éléments empilés, quatre styles de lien, le logo seul au milieu. */}
-            <View style={[s.barreHaut, bureau && { display: "none" }]}>
+            <View style={[s.barreHaut, grandTexte && { flexDirection: "column", alignItems: "flex-start" }, bureau && { display: "none" }]}>
               {/* Polish (porteur, 25/11/2026) : le logo, la marque et la date des données (invariant 9) ensemble, à gauche ;
                   plus de grand vide entre le logo et la date. */}
               <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, flexShrink: 1 }}>
                 <Logo size={40} />
                 <View style={{ flexShrink: 1, gap: 2 }}>
-                  <Text style={s.marque} accessibilityRole="header">Repère</Text>
+                  <Text style={s.marque} accessibilityRole="header" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>Repère</Text>
                   <DatePublication compact />
                 </View>
               </View>
@@ -563,7 +566,7 @@ export default function Accueil() {
                 <Pressable onPress={() => router.push("/recherche")} accessibilityRole="button"
                   accessibilityLabel="Ouvrir la recherche : communes, élus, scrutins"
                   style={({ pressed }) => [s.outil, pressed && enfonce(true)]}>
-                  <Ionicons name="search-outline" size={22} color={D.encre} />
+                  <Ionicons name="search-outline" size={22} color={D.encre} accessible={false} importantForAccessibility="no" />
                 </Pressable>
               </View>
             </View>
@@ -591,7 +594,9 @@ export default function Accueil() {
             <View style={[{ gap: PAS }, bureau && { display: "none" }]}>
               {premiere ? (
                 <>
-                  <View testID="illustration-commune" accessible={false} importantForAccessibility="no" style={s.illustration}>
+                  {/* Bench du 08/12/2026 (Camille, VoiceOver) : cinq icônes sans nom étaient lues. Le dessin est décoratif : caché
+                      avec tous ses enfants, sur iOS (accessibilityElementsHidden) comme sur Android. */}
+                  <View testID="illustration-commune" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.illustration}>
                     <View style={s.illustrationAnneau}>
                       <View style={s.illustrationCoeur}>
                         <Ionicons name="location" size={34} color={D.encre} accessible={false} importantForAccessibility="no" />
@@ -604,7 +609,7 @@ export default function Accueil() {
                     ))}
                   </View>
                   {prenom ? <Text style={s.bonjour} testID="bonjour">Bonjour {prenom}</Text> : null}
-                  <Text style={s.accrocheA} testID="accroche" {...niveauTitre(1)}>Où habitez-vous ?</Text>
+                  <Text style={s.accrocheA} testID="accroche" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre} {...niveauTitre(1)}>Où habitez-vous ?</Text>
                   <Text style={s.sousTitre}>Votre commune ouvre ce qui se décide chez vous : vos élus, votre budget, ce qui change.</Text>
                 </>
               ) : (

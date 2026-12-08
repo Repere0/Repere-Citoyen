@@ -139,14 +139,29 @@ test("aucun emoji dans le code de l'application", () => {
 });
 
 /* PAS DE PLAFOND DE TAILLE DE TEXTE (05/11/2026, D-5) : le Dynamic Type d'iOS et le reglage
-   « Confort de lecture » doivent agrandir tout le texte. Seule exception : le libelle des onglets,
-   borne pour que la barre basse reste utilisable (onglets/_layout.tsx). */
-test("aucun plafond de taille de texte hors des libelles d'onglets", () => {
+   « Confort de lecture » doivent agrandir tout le texte. Exceptions : le libelle des onglets,
+   borne pour que la barre basse reste utilisable (onglets/_layout.tsx) ; et, depuis l'ADR 0019
+   (porteur, 08/12/2026, Martine), les grands titres de l'accueil et le bouton « Commencer », par
+   les deux plafonds nommes PLAFOND_TEXTE, dans bienvenue.tsx et app/index.tsx seulement. */
+export function plafondsInterdits(source, fichier) {
+  if (/adjustsFontSizeToFit/.test(source)) return ["adjustsFontSizeToFit"];
+  const permis = /(^|[\\/])(bienvenue\.tsx|app[\\/]index\.tsx)$/.test(fichier);
+  return [...source.matchAll(/maxFontSizeMultiplier=\{([^}]*)\}/g)].map(m => m[1])
+    .filter(v => !(permis && /^PLAFOND_TEXTE\.(grandTitre|actionCritique)$/.test(v)));
+}
+test("aucun plafond de taille de texte hors des libelles d'onglets et des deux plafonds de l'ADR 0019", () => {
   const fautifs = fichiers(path.join(MOBILE, "src"), [".tsx"])
     .filter(f => !f.endsWith(path.join("(onglets)", "_layout.tsx")))
-    .filter(f => /maxFontSizeMultiplier|adjustsFontSizeToFit/.test(fs.readFileSync(f, "utf8")))
+    .filter(f => plafondsInterdits(fs.readFileSync(f, "utf8"), f).length)
     .map(f => path.relative(MOBILE, f));
   assert.deepEqual(fautifs, [], "plafond trouvé : " + fautifs.join(", "));
+});
+test("la garde des plafonds attrape un plafond interdit (preuve)", () => {
+  assert.deepEqual(plafondsInterdits('<Text maxFontSizeMultiplier={1.2}>', "src/ui/carte.tsx"), ["1.2"]);
+  assert.deepEqual(plafondsInterdits('<Text maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>', "src/ui/carte.tsx"), ["PLAFOND_TEXTE.grandTitre"], "hors des deux fichiers permis");
+  assert.deepEqual(plafondsInterdits('<Text maxFontSizeMultiplier={3}>', "src/ui/bienvenue.tsx"), ["3"], "un nombre nu, même dans un fichier permis");
+  assert.deepEqual(plafondsInterdits('<Text maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>', "src/ui/bienvenue.tsx"), []);
+  assert.deepEqual(plafondsInterdits('<Text adjustsFontSizeToFit>', "src/ui/bienvenue.tsx"), ["adjustsFontSizeToFit"]);
 });
 
 /* SIGNALER UNE ERREUR (05/11/2026) : chaque fiche porte le lien en bas de page. */

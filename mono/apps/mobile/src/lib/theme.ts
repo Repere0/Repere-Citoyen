@@ -34,6 +34,10 @@ export { PALETTE_CARTE } from "./palette";
 export const COULEUR_VOTE = { p: COULEURS_VOTE.votePour, c: COULEURS_VOTE.voteContre, a: COULEURS_VOTE.voteAbstention } as const;
 export const COULEUR_VOTE_DALTONIEN = { p: COULEURS_VOTE_DALTONIEN.votePour, c: COULEURS_VOTE_DALTONIEN.voteContre, a: COULEURS_VOTE_DALTONIEN.voteAbstention } as const;
 
+/* PLAFONDS DE TAILLE DE TEXTE (ADR 0019, porteur, 08/12/2026 ; bench, Martine sur iPhone SE au plus grand texte) :
+   « Repère » se coupait en « Re / pèr / e », « Commencer » en « Commen / cer ». Deux plafonds, et seulement eux :
+   les très grands titres (accueil, bienvenue) et le bouton d'action critique. Le corps du texte reste libre. */
+export const PLAFOND_TEXTE = { grandTitre: 1.5, actionCritique: 2 } as const;
 export const CIBLE = 48;
 export const PAS = 4;
 /* L'ÉCHELLE DES TAILLES DE TEXTE (audit UI, vague 2, 16/11/2026). Les tailles de TYPO (13, 14, 15, 17,

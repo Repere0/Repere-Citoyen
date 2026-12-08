@@ -54,8 +54,10 @@ export const PRENOM_MAX = 24;
 export const POINTS_PAR_REPONSE_JUSTE = 10;
 export const POINTS_MAX = 1000000;
 export const RANGS = Object.freeze([
-  { cle: "neo", nom: "Néo-citoyen", min: 0, max: 50 },
-  { cle: "apprenti", nom: "Apprenti", min: 51, max: 100 },
+  /* Porteur, 08/12/2026 (bench, Léa) : une manche vaut 50 points au plus ; Apprenti à 51 ne s'atteignait jamais en une
+     manche. Le palier passe à 40 : quatre bonnes réponses sur cinq font changer de rang dès la première manche. */
+  { cle: "neo", nom: "Néo-citoyen", min: 0, max: 39 },
+  { cle: "apprenti", nom: "Apprenti", min: 40, max: 100 },
   { cle: "citoyen", nom: "Citoyen", min: 101, max: 200 },
   { cle: "initie", nom: "Initié", min: 201, max: 350 },
   { cle: "averti", nom: "Averti", min: 351, max: 550 },
