@@ -22,6 +22,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2ec29ed`](https://github.com/Repere0/Repere-Citoyen/commit/2ec29ed3baeae3de0369d7e135a57f66ac53d1bb) 2026-12-08 — Merge pull request #91 from Repere0/docs/adr-0018-tablette
+- [`c1afccb`](https://github.com/Repere0/Repere-Citoyen/commit/c1afccb4276e7bdd8d27f790d4969765992ece07) 2026-12-08 — [[0018-accent-ambre-interface|ADR 0018]] amendé : la tablette en paysage prend la version ordinateur, accent ambre compris
+- [`7dbf338`](https://github.com/Repere0/Repere-Citoyen/commit/7dbf3382772e237f09ee1b053a48f3d08a154a5c) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`6a49d48`](https://github.com/Repere0/Repere-Citoyen/commit/6a49d4872b3958ad4d09b4ae88f9bf1a6b8f0030) 2026-12-08 — Collecte du 08/12/2026
 - [`bd52f82`](https://github.com/Repere0/Repere-Citoyen/commit/bd52f82e3b3f74b9767e89301d8d4d989243e28e) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`072ad30`](https://github.com/Repere0/Repere-Citoyen/commit/072ad30c23e1efbaf4b133acad190b609244710f) 2026-12-08 — Merge pull request #90 from Repere0/fix/bench-corrections
@@ -34,7 +37,4 @@ genere: true
 - [`7d07fb4`](https://github.com/Repere0/Repere-Citoyen/commit/7d07fb499f5123e0e7563fbf13635fa861de1052) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`1b73bf0`](https://github.com/Repere0/Repere-Citoyen/commit/1b73bf0783f050e504cc767f1863713e607ddb60) 2026-12-08 — Fusion #87 : journal des décisions, veille citoyenne, wiki public des testeurs (Obsidian)
 - [`5f581d6`](https://github.com/Repere0/Repere-Citoyen/commit/5f581d6c022d1058c65e4365b56789386b380e13) 2026-12-08 — fix(veille) : balises retirées jusqu'à stabilité (alerte CodeQL, assainissement incomplet)
-- [`2c72a66`](https://github.com/Repere0/Repere-Citoyen/commit/2c72a6619bfac361a6da1a3302109769c0f462ef) 2026-12-08 — Merge remote-tracking branch 'origin/main' into feat/obsidian-automation
-- [`01b60ea`](https://github.com/Repere0/Repere-Citoyen/commit/01b60ea6677597676dbba854600f8d8fae12e246) 2026-12-08 — fix(veille) : plus aucun chevron dans un titre de flux (alerte CodeQL, injection HTML)
-- [`c26742c`](https://github.com/Repere0/Repere-Citoyen/commit/c26742c40b149d44671da71de3f532bc73c7c0b3) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 
