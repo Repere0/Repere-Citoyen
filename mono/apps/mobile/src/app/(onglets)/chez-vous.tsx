@@ -179,7 +179,7 @@ export default function ChezVous() {
               partage={{
                 titre: `Les dépenses ${de(nom)}`,
                 texte: `À ${nom}, ${d.exercice.an}, la commune a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant. Le maire propose ce budget ; le conseil municipal le vote.`,
-                sourceUrl: srcComptesPublies(d)?.url,
+                source: srcComptesPublies(d),
               }}
               suite={{ texte: "Où va cet argent ?", onPress: () => router.navigate("/finances") }} />
           ) : (
@@ -248,7 +248,7 @@ export default function ChezVous() {
                 texte: d.nbCircos > 1
                   ? `${nom} est partagée entre ${d.nbCircos} circonscriptions. Votre député dépend de votre adresse. Exemple : dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")}.`
                   : `${nom} est dans la ${ordinal(vote.circo)} circonscription. Le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui))}`,
-                sourceUrl: srcVote(d, vote.sc)?.url,
+                source: srcVote(d, vote.sc),
               }}
               suite={{ texte: "Comprendre ce vote", onPress: () => router.push("/vote") }} />
           ) : (

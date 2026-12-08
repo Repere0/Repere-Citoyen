@@ -51,8 +51,8 @@ const tailleScore = await page.getByTestId("quiz-score").evaluate(e => parseFloa
 ok(tailleScore >= 56, "fin de manche : le score est vraiment grand (" + tailleScore + " px)");
 const justesLues = Number(score.split("/")[0].trim());
 const teinte = await page.getByTestId("quiz-score").evaluate(e => getComputedStyle(e).color);
-const attendue = justesLues >= 4 ? "rgb(74, 124, 89)" : justesLues <= 1 ? "rgb(170, 74, 74)" : null;
-ok(attendue === null || teinte === attendue, `fin de manche : la couleur du score suit le résultat (${justesLues}/5 -> ${teinte})`);
+/* Bench du 08/12/2026 (porteur) : le score ne prend plus le vert ou le rouge du quiz, il reste à l'encre. */
+ok(teinte !== "rgb(74, 124, 89)" && teinte !== "rgb(170, 74, 74)", `fin de manche : le score reste à l'encre, quel qu'il soit (${justesLues}/5 -> ${teinte})`);
 ok((await page.getByTestId("quiz-phrase").innerText()).trim().length > 0, "fin de manche : une phrase courte, pas un paragraphe");
 ok((await page.getByTestId("quiz-local").innerText()).trim() === "100 % local, aucune donnée collectée.", "fin de manche : la mention discrète remplace le paragraphe");
 /* Le test répond au hasard (première carte) : on compare donc les points au nombre de justes annoncé. */

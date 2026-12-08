@@ -9,15 +9,18 @@
  * `testID="reponse"` : le parcours mesure que les trois reponses tiennent dans
  * le premier ecran (tests/parcours-web.mjs). */
 import type { ReactNode } from "react";
-import { Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { texteDePartage } from "@repere/core";
+import type { InfoSource } from "./source";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { feuille, ACCENTS, couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
-function BoutonPartager({ titre, texte, sourceUrl }: { titre: string; texte: string; sourceUrl?: string | null }) {
+function BoutonPartager({ titre, texte, source }: { titre: string; texte: string; source?: InfoSource | null }) {
   const partager = async () => {
-    const message = sourceUrl ? `${texte}\n\nSource : ${sourceUrl}` : texte;
+    const lien = Platform.OS === "web" && typeof window !== "undefined" ? window.location.href : null;
+    const message = texteDePartage({ phrase: texte, producteur: source?.producteur, date: source?.maj || source?.releve || null, lien, urlSource: source?.url || null });
     await Share.share({ message, title: titre });
   };
   return (
@@ -40,7 +43,7 @@ export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, 
      (cartes blanches en palette B partiel) ; la PR « Chez vous » s'en servira. */
   echelon: Echelon; phrase: string; preuve?: ReactNode; note?: ReactNode;
   sources?: ReactNode; suite?: { texte: string; onPress: () => void };
-  partage?: { titre: string; texte: string; sourceUrl?: string | null };
+  partage?: { titre: string; texte: string; source?: InfoSource | null };
 }) {
   /* Pas de rubrique au-dessus : la reponse vient d'abord (consigne du
      30/09/2026 : « une réponse », pas « une rubrique puis du texte »). La

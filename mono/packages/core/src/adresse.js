@@ -83,6 +83,14 @@ export function citation({ phrase, producteur, date = null, lien = null } = {}) 
   return `« ${p} » Source : ${src}${date ? `, données publiées le ${dateFr(date)}` : ""}.${lien ? ` Via Repère : ${lien}` : ""}`;
 }
 
+/* Le texte du bouton « Partager » (bench du 08/12/2026) : la citation (phrase, producteur, date, lien Repère), puis
+   l'adresse de la donnée officielle. Sans producteur, la phrase et l'adresse seules : jamais une fausse citation. */
+/** @param {{ phrase?: string, producteur?: string, date?: string | null, lien?: string | null, urlSource?: string | null }} [o] @returns {string} */
+export function texteDePartage({ phrase, producteur, date = null, lien = null, urlSource = null } = {}) {
+  const tete = citation({ phrase, producteur, date, lien }) ?? String(phrase ?? "").trim();
+  return urlSource ? `${tete}\nSource officielle : ${urlSource}` : tete;
+}
+
 /* Le titre de l'onglet : « Finances de Melun - Repère ». Sans commune (ou pour un écran qui n'en dépend pas),
    le titre ne la nomme pas. */
 const ECRANS = {
