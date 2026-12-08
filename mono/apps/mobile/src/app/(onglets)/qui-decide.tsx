@@ -261,7 +261,8 @@ export default function QuiDecide() {
             choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(o => new Set(o).add(e)); defilerVers(ancre, reduit); } }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }}
+          {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }}
             accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
             {SUJETS.map(x => {
               const on = sujet === x.cle;
@@ -276,7 +277,7 @@ export default function QuiDecide() {
                 </Pressable>
               );
             })}
-          </ScrollView>
+          </View>
           {/* 02/12/2026 (porteur) : l'ancre du défilement. Un niveau ou un sujet choisi amène ici, en douceur. */}
           <View ref={ancre} testID="ancre-niveaux" style={{ gap: PAS * 3 }}>
           {(() => {

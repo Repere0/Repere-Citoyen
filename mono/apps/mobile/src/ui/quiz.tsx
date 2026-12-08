@@ -19,7 +19,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { GLOSSAIRE } from "@repere/core";
 import { mancheDuQuiz, TAILLE_MANCHE, type EntreeQuiz, type QuestionQuiz } from "../lib/quiz";
 import { POINTS_PAR_REPONSE_JUSTE, pointsAvantRangSuivant, RANGS, rangPour } from "@repere/core";
@@ -57,10 +57,24 @@ function LesRangs({ ouvert, fermer, points }: { ouvert: boolean; fermer: () => v
   const rangAtteint = RANGS.indexOf(atteint);
   /* 14/11/2026 (porteur, iPhone) : le titre « Les rangs » passait sous l'encoche et la barre d'état. La modale couvre tout
      l'écran : elle prend elle-même les marges de sécurité, en haut (encoche) et en bas (barre d'accueil). */
-  const marges = useSafeAreaInsets();
   return (
-    <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false}>
-      <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ paddingHorizontal: PAS * 3, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom + PAS * 3, gap: PAS * 2, maxWidth: 560, width: "100%", alignSelf: "center" }}>
+    /* Bench du 08/12/2026 (Léa, Android) : le bas de la liste passait sous la barre de gestes. Une Modal Android est
+       une autre fenêtre : elle a besoin de son propre SafeAreaProvider pour lire les marges, et d'être translucide
+       sous les barres pour que ces marges soient vraies. Au moins 24 px en bas, même si la marge lue est 0. */
+    <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false} statusBarTranslucent navigationBarTranslucent>
+      <SafeAreaProvider>
+        <ContenuRangs fermer={fermer} points={points} atteint={atteint} rangAtteint={rangAtteint} />
+      </SafeAreaProvider>
+    </Modal>
+  );
+}
+
+function ContenuRangs({ fermer, points, atteint, rangAtteint }: { fermer: () => void; points: number; atteint: ReturnType<typeof rangPour>; rangAtteint: number }) {
+  const marges = useSafeAreaInsets();
+  void atteint;
+  return (
+    <>
+      <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ paddingHorizontal: PAS * 3, paddingTop: marges.top + PAS * 3, paddingBottom: Math.max(marges.bottom, PAS * 6) + PAS * 3, gap: PAS * 2, maxWidth: 560, width: "100%", alignSelf: "center" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
           <Text style={[TYPO.affiche, { flex: 1 }]} {...niveauTitre(1)}>Les rangs</Text>
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la liste des rangs"
@@ -112,7 +126,7 @@ function LesRangs({ ouvert, fermer, points }: { ouvert: boolean; fermer: () => v
         </View>
         <Text style={TYPO.micro}>100 % local, aucune donnée collectée.</Text>
       </ScrollView>
-    </Modal>
+    </>
   );
 }
 

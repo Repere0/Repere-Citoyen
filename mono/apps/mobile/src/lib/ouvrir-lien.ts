@@ -2,6 +2,7 @@
  * (garde : tests/liens.test.mjs). Le lien passe par lienSur (https: et mailto: seulement) ; un lien refuse ne fait
  * rien. Sur le web, mailto: passe par window.location (react-native-web ouvrait un onglet vide, 26/11/2026). */
 import { Linking, Platform } from "react-native";
+import * as WebBrowser from "expo-web-browser";
 import { lienSur } from "./lien-sur.js";
 
 export function ouvrirLien(url: unknown): Promise<void> {
@@ -12,5 +13,9 @@ export function ouvrirLien(url: unknown): Promise<void> {
     else window.open(sur, "_blank", "noopener,noreferrer");
     return Promise.resolve();
   }
-  return Linking.openURL(sur).then(() => undefined, () => undefined);
+  /* Bench du 08/12/2026 (Léa, Android) : ouverte dans Chrome, une source sortait de l'application ; au retour, Android
+     pouvait la relancer à l'accueil. Un onglet intégré (Custom Tabs, SFSafariViewController) reste dans la pile :
+     « Retour » revient à la page d'où on venait. mailto: et tout échec : l'ouverture classique. */
+  if (sur.startsWith("mailto:")) return Linking.openURL(sur).then(() => undefined, () => undefined);
+  return WebBrowser.openBrowserAsync(sur).then(() => undefined, () => Linking.openURL(sur).then(() => undefined, () => undefined));
 }

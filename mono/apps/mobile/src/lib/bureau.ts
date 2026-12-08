@@ -11,9 +11,14 @@ export const LARGEUR_BARRE = 240; /* porteur, 26/11/2026 (264 le 25/11) */
 
 export const estBureau = (largeur: number, os: string = Platform.OS) => os === "web" && largeur >= LG;
 
-export function useBureau(): { bureau: boolean; large: boolean } {
+/* LA TABLETTE (bench du 08/12/2026, Claire sur Pixel Tablet) : de 700 px jusqu'au mode bureau, l'interface du téléphone,
+   mais le contenu prend la largeur (plus de colonne de 640 px au milieu de deux bandes vides). */
+export const estTablette = (largeur: number, os: string = Platform.OS) => !estBureau(largeur, os) && largeur >= 700;
+export const LARGEUR_TABLETTE = 1000;
+
+export function useBureau(): { bureau: boolean; large: boolean; tablette: boolean } {
   const { width } = useWindowDimensions();
-  return { bureau: estBureau(width), large: estBureau(width) && width >= XL };
+  return { bureau: estBureau(width), large: estBureau(width) && width >= XL, tablette: estTablette(width) };
 }
 
 /* Transitions douces au survol (150 ms, porteur 03/12/2026 ; 200 ms avant), sur le web seulement ; ailleurs, rien. */
