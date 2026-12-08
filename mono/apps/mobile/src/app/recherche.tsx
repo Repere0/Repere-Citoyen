@@ -169,7 +169,7 @@ export default function Recherche() {
   const bas = useBasSur();
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+      contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, width: "100%", maxWidth: 720, alignSelf: "center" }}>
       {/* Audit UI, vague 2 : un titre d'écran pour les lecteurs d'écran, sans prendre de place (le champ dit déjà tout). */}
       <Text {...niveauTitre(1)} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Rechercher</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
@@ -187,7 +187,12 @@ export default function Recherche() {
         <Text style={TYPO.note}>Thème « {theme} » : les scrutins et les questions au Gouvernement dont le titre ou le ministère en parle. Le rangement se fait par mots-clés : il peut oublier ou se tromper. Les communes et les élus ne sont pas rangés par thème.</Text>
       ) : null}
 
-      {resultats === null ? (
+      {/* Bench du 08/12/2026 : l'aide restait affichée pendant la saisie. Elle disparaît au premier caractère ; tant que
+          les fichiers arrivent, « Recherche… » le dit, plutôt qu'un écran muet ou une aide hors de propos. */}
+      {resultats !== null && rien && !tousCharges ? (
+        <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="recherche-en-cours">Recherche…</Text>
+      ) : null}
+      {resultats === null && !filtre.trim() ? (
         <View style={{ gap: PAS * 2 }}>
           <Text style={TYPO.corps}>Tapez le nom d'une commune, d'un élu ou d'un scrutin.</Text>
           <Puces items={[

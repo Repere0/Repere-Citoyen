@@ -19,7 +19,7 @@ import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View }
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CALCUL_REPERE, citation as citationTexte, dateFr, datePublication, ligneSource } from "@repere/core";
 import { useCommuneChoisie } from "../lib/useCommune";
-import { feuille, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { feuille, couleurs, BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Etiquette } from "./resume";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { enfonce } from "./mouvement";
@@ -94,7 +94,7 @@ export function FeuilleSource({ source, visible, onFermer, citation }: { source:
   const detail = ligneSource(source.releve && !source.mention ? { ...source, mention: "relevé le " + dateFr(source.releve) } : source);
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
-      <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.feuille, { paddingBottom: marges.bottom + PAS * 8 }]}>
+      <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.feuille, { paddingTop: (Platform.OS === "android" ? marges.top : 0) + PAS * 6, paddingBottom: marges.bottom + PAS * 8 }]}>
         <Etiquette texte="D'où vient cette information ?" />
         <Text style={TYPO.question} {...niveauTitre(1)}>{source.producteur}</Text>
         {date ? <Text style={[TYPO.corps, { fontWeight: "500" }]}>{date}</Text> : null}
@@ -138,10 +138,13 @@ export function FeuilleSource({ source, visible, onFermer, citation }: { source:
 const s = feuille(() => StyleSheet.create({
   zone: { alignSelf: "flex-start", minHeight: CIBLE, justifyContent: "center", paddingRight: PAS * 3 },
   lien: { ...TYPO.micro, fontFamily: POLICE.texteMoyen },
-  feuille: { padding: PAS * 6, gap: PAS * 4 },
+  /* Bench du 08/12/2026 : sur tablette, des lignes de 750 px se lisaient mal ; la feuille garde une colonne de lecture.
+     Sur Android, la marge haute laisse la barre d'état libre (le titre passait dessous). */
+  feuille: { padding: PAS * 6, gap: PAS * 4, width: "100%", maxWidth: 720, alignSelf: "center" },
   bloc: { gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte },
-  bouton: { minHeight: CIBLE + 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.ville, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4 },
-  boutonTexte: { color: couleurs.blanc, fontSize: 16, fontWeight: "500", textAlign: "center" },
+  bouton: { minHeight: CIBLE + 4, borderRadius: RAYON.bloc, backgroundColor: BOUTON.fond, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4 },
+  /* Bench du 08/12/2026 : le gris de l'échelon commune faisait croire à un bouton désactivé ; il prend le noir des actions. */
+  boutonTexte: { color: BOUTON.texte, fontSize: 16, fontWeight: "500", textAlign: "center" },
   fermer: { minHeight: CIBLE, alignItems: "center", justifyContent: "center" },
 }));
 

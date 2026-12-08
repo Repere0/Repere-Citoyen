@@ -1,5 +1,5 @@
-/* LE MODE BUREAU (dashboard desktop, porteur, 25/11/2026). Au-dessus de 1024 px de large, sur le web seulement :
- * barre latérale à gauche au lieu de la barre d'onglets en bas, et tableau de bord sur l'accueil. En dessous,
+/* LE MODE BUREAU (dashboard desktop, porteur, 25/11/2026). Au-dessus de 1024 px de large, sur le web
+ * (et, depuis le 08/12/2026, sur une tablette native en paysage) : barre latérale à gauche au lieu de la barre d'onglets en bas, et tableau de bord sur l'accueil. En dessous,
  * l'application mobile est inchangée. Les deux seuils reprennent ceux de Tailwind (lg 1024, xl 1280) ; le porteur a
  * choisi de garder theme.ts plutôt que Tailwind (25/11/2026). */
 import { Platform, useWindowDimensions } from "react-native";
@@ -9,7 +9,9 @@ export const LG = 1024, XL = 1280;
 export const LARGEUR_BARRE = 240; /* porteur, 26/11/2026 (264 le 25/11) */
 /* La grille du tableau de bord (12 colonnes, 8 + 4) : ui/bureau/tableau-de-bord.tsx. */
 
-export const estBureau = (largeur: number, os: string = Platform.OS) => os === "web" && largeur >= LG;
+/* Bench du 08/12/2026 (porteur) : une tablette native en paysage (1 024 dp et plus) prend la version ordinateur, au
+   même seuil lg : barre latérale, tableau de bord, et le même rendu (clair de l'ordinateur, accent de l'ADR 0018). */
+export const estBureau = (largeur: number, _os?: string) => largeur >= LG;
 
 /* LA TABLETTE (bench du 08/12/2026, Claire sur Pixel Tablet) : de 700 px jusqu'au mode bureau, l'interface du téléphone,
    mais le contenu prend la largeur (plus de colonne de 640 px au milieu de deux bandes vides). */

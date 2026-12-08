@@ -252,10 +252,10 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
   if (fini) {
     /* L'ÉCRAN DE FIN (13/11/2026, refonte demandée par le porteur : « trop textuel et triste »).
      * Le score en très gros, une phrase courte, la jauge vers le rang suivant, et « Nouvelle manche »
-     * en bouton plein. Les couleurs sont celles DÉJÀ autorisées pour le quiz (palette.ts) : vert pour
-     * un bon score, rouge pour un score faible, l'encre entre les deux. Pas d'orange : ce serait une
-     * troisième couleur de quiz, donc un amendement de l'invariant 7, et il n'a pas été décidé. */
-    const teinte = justes >= 4 ? COULEURS_QUIZ.juste : justes <= 1 ? COULEURS_QUIZ.faux : couleurs.encre;
+     * en bouton plein. Bench du 08/12/2026 (porteur) : « 1 / 5 » en rouge se lisait comme un reproche. Le score
+     * est à l'encre, quel qu'il soit ; le détail est écrit (« 1 juste, 4 fausses »). Le vert et le rouge du quiz
+     * restent sur les cartes, avec la coche et le mot (ADR 0009). */
+    const faux = total - justes;
     const phrase = justes >= 4 ? "Bien joué !" : justes >= 2 ? "Continue comme ça !" : "On recommence ?";
     return (
       <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={cadre} alwaysBounceVertical={false}>
@@ -265,7 +265,8 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
               sonore, rien qui tourne, et rien du tout si les animations sont réduites (invariant 6). */}
           <Animated.View style={{ alignItems: "center", gap: PAS, transform: [{ scale: arrivee }] }}>
             <Text {...niveauTitre(2)} testID="quiz-score"
-              style={{ fontFamily: POLICE.affiche, fontSize: 72 /* hors échelle : le score « en très gros », décision du porteur du 13/11/2026 */, lineHeight: 78, letterSpacing: -2, color: teinte }}>{justes} / {total}</Text>
+              style={{ fontFamily: POLICE.affiche, fontSize: 72 /* hors échelle : le score « en très gros », décision du porteur du 13/11/2026 */, lineHeight: 78, letterSpacing: -2, color: couleurs.encre }}>{justes} / {total}</Text>
+            <Text style={[TYPO.corps, { color: couleurs.encre }]} testID="quiz-detail">{justes} juste{justes > 1 ? "s" : ""}, {faux} fausse{faux > 1 ? "s" : ""}</Text>
             <Text style={[TYPO.reponse, { color: couleurs.encre }]} testID="quiz-phrase">{phrase}</Text>
             <Text style={TYPO.note}>{justes * POINTS_PAR_REPONSE_JUSTE} points gagnés</Text>
           </Animated.View>

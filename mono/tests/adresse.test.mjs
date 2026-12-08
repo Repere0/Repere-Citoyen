@@ -84,3 +84,13 @@ test("exerciceDe : l'exercice publié d'une année, sinon null", () => {
   assert.equal(exerciceDe(comptes, "2019"), null);
   assert.equal(exerciceDe(null, "2024"), null);
 });
+
+/* BENCH DU 08/12/2026 (Claire, journaliste) : le texte partagé portait l'adresse de la source, mais ni son producteur
+   ni sa date. Il passe par citation(), plus le lien officiel. */
+import { texteDePartage } from "../packages/core/src/index.js";
+test("texteDePartage : phrase, producteur, date, lien Repère, puis la source officielle", () => {
+  assert.equal(texteDePartage({ phrase: "À Montreuil, 2025, la commune a dépensé 2 215 € par habitant.", producteur: "OFGL", date: "2026-07-29",
+    lien: "https://repere-enq.pages.dev/chez-vous#montreuil-93", urlSource: "https://data.ofgl.fr/x" }),
+    "« À Montreuil, 2025, la commune a dépensé 2 215 € par habitant. » Source : OFGL, données publiées le 29 juillet 2026. Via Repère : https://repere-enq.pages.dev/chez-vous#montreuil-93\nSource officielle : https://data.ofgl.fr/x");
+  assert.equal(texteDePartage({ phrase: "Un fait.", producteur: "", urlSource: "https://x.fr" }), "Un fait.\nSource officielle : https://x.fr", "sans producteur : la phrase et l'adresse, jamais une fausse citation");
+});
