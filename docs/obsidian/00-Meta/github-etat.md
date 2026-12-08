@@ -22,6 +22,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`d7f7da5`](https://github.com/Repere0/Repere-Citoyen/commit/d7f7da57ebd972bc08403356f32839fb26151858) 2026-12-08 — Merge pull request #92 from Repere0/fix/tablette-p0
+- [`7ddb329`](https://github.com/Repere0/Repere-Citoyen/commit/7ddb329cb2eedf57952029e444f7dbb90d603666) 2026-12-08 — Barre de vote : barre et légende partagent les mêmes pourcentages (101 % à l'accueil)
+- [`b4f97c0`](https://github.com/Repere0/Repere-Citoyen/commit/b4f97c0a06171c37d65786825ee6a200f006b851) 2026-12-08 — P0 tablette : plantage au lancement (rôle « navigation ») + P1 clavier sur Android
+- [`5dec17c`](https://github.com/Repere0/Repere-Citoyen/commit/5dec17c1a94155b2954819b249b4b520af65c420) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`2ec29ed`](https://github.com/Repere0/Repere-Citoyen/commit/2ec29ed3baeae3de0369d7e135a57f66ac53d1bb) 2026-12-08 — Merge pull request #91 from Repere0/docs/adr-0018-tablette
 - [`c1afccb`](https://github.com/Repere0/Repere-Citoyen/commit/c1afccb4276e7bdd8d27f790d4969765992ece07) 2026-12-08 — [[0018-accent-ambre-interface|ADR 0018]] amendé : la tablette en paysage prend la version ordinateur, accent ambre compris
 - [`7dbf338`](https://github.com/Repere0/Repere-Citoyen/commit/7dbf3382772e237f09ee1b053a48f3d08a154a5c) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
@@ -33,8 +37,4 @@ genere: true
 - [`3f0034d`](https://github.com/Repere0/Repere-Citoyen/commit/3f0034d32fc2ef44d00611eeed61557bbda2e8d3) 2026-12-08 — Fusion #89 : V1.1 recodée (Ctrl+K, Copier la citation, liens profonds, états vides illustrés)
 - [`7b97840`](https://github.com/Repere0/Repere-Citoyen/commit/7b97840e9ac8219a12b88ef98a8d400ce7d5d886) 2026-12-08 — fix(core) : slugNom sans expression lente, ancre bornée à 200 caractères (alerte CodeQL)
 - [`c747b9d`](https://github.com/Repere0/Repere-Citoyen/commit/c747b9dfaee531e55bd0c5a6dec93015fef55dfc) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/v1-1-recovery
-- [`3f17d3c`](https://github.com/Repere0/Repere-Citoyen/commit/3f17d3c8a16dbda622178bc04da8a5e263d96ea3) 2026-12-08 — feat(v1.1) : recodage de la V1.1 perdue (Ctrl+K, citation, liens profonds, états vides illustrés)
-- [`7d07fb4`](https://github.com/Repere0/Repere-Citoyen/commit/7d07fb499f5123e0e7563fbf13635fa861de1052) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
-- [`1b73bf0`](https://github.com/Repere0/Repere-Citoyen/commit/1b73bf0783f050e504cc767f1863713e607ddb60) 2026-12-08 — Fusion #87 : journal des décisions, veille citoyenne, wiki public des testeurs (Obsidian)
-- [`5f581d6`](https://github.com/Repere0/Repere-Citoyen/commit/5f581d6c022d1058c65e4365b56789386b380e13) 2026-12-08 — fix(veille) : balises retirées jusqu'à stabilité (alerte CodeQL, assainissement incomplet)
 
