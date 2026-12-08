@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group with 3 updates
+- [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
 - [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
@@ -22,6 +22,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3f0034d`](https://github.com/Repere0/Repere-Citoyen/commit/3f0034d32fc2ef44d00611eeed61557bbda2e8d3) 2026-12-08 — Fusion #89 : V1.1 recodée (Ctrl+K, Copier la citation, liens profonds, états vides illustrés)
+- [`7b97840`](https://github.com/Repere0/Repere-Citoyen/commit/7b97840e9ac8219a12b88ef98a8d400ce7d5d886) 2026-12-08 — fix(core) : slugNom sans expression lente, ancre bornée à 200 caractères (alerte CodeQL)
+- [`c747b9d`](https://github.com/Repere0/Repere-Citoyen/commit/c747b9dfaee531e55bd0c5a6dec93015fef55dfc) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/v1-1-recovery
+- [`3f17d3c`](https://github.com/Repere0/Repere-Citoyen/commit/3f17d3c8a16dbda622178bc04da8a5e263d96ea3) 2026-12-08 — feat(v1.1) : recodage de la V1.1 perdue (Ctrl+K, citation, liens profonds, états vides illustrés)
+- [`7d07fb4`](https://github.com/Repere0/Repere-Citoyen/commit/7d07fb499f5123e0e7563fbf13635fa861de1052) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`1b73bf0`](https://github.com/Repere0/Repere-Citoyen/commit/1b73bf0783f050e504cc767f1863713e607ddb60) 2026-12-08 — Fusion #87 : journal des décisions, veille citoyenne, wiki public des testeurs (Obsidian)
 - [`5f581d6`](https://github.com/Repere0/Repere-Citoyen/commit/5f581d6c022d1058c65e4365b56789386b380e13) 2026-12-08 — fix(veille) : balises retirées jusqu'à stabilité (alerte CodeQL, assainissement incomplet)
 - [`2c72a66`](https://github.com/Repere0/Repere-Citoyen/commit/2c72a6619bfac361a6da1a3302109769c0f462ef) 2026-12-08 — Merge remote-tracking branch 'origin/main' into feat/obsidian-automation
@@ -32,9 +37,4 @@ genere: true
 - [`025d5f7`](https://github.com/Repere0/Repere-Citoyen/commit/025d5f793838bde5c356f378b9c646914e46ca9d) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/desktop-ux-final
 - [`5afda14`](https://github.com/Repere0/Repere-Citoyen/commit/5afda14d83d88bd9ce4c6793cbb3726ca00ddc4d) 2026-12-08 — test(webkit) : le logo n'a plus d'anneau gris, une seule couleur (décision du 08/12/2026)
 - [`fe90c01`](https://github.com/Repere0/Repere-Citoyen/commit/fe90c012787204b1d850f09cafce6b314eda7c27) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
-- [`38f9f85`](https://github.com/Repere0/Repere-Citoyen/commit/38f9f85ea90790cfea51f5eb6d0335556fd8ef8b) 2026-12-08 — Fusion #85 : extraction PDF des lois et mascotte Repère (corrigée)
-- [`a28d364`](https://github.com/Repere0/Repere-Citoyen/commit/a28d364994b32b1a9bbcb5992517af6c88fd15e7) 2026-12-08 — feat(obsidian) : journal des décisions, veille citoyenne, wiki public des testeurs
-- [`87073f3`](https://github.com/Repere0/Repere-Citoyen/commit/87073f34623afeb4b2d912f307700ea7fd559679) 2026-12-08 — fix(desktop) : refonte UX finale de la version ordinateur (thème clair, logo, Ma commune, Qui décide, Parlement, Questions)
-- [`b2b7185`](https://github.com/Repere0/Repere-Citoyen/commit/b2b7185c4168c4317c503892a8aad5a2398e5ec9) 2026-12-08 — fix(mascotte) : vouvoiement, visible seulement avec une explication validée, retirée de Finances
-- [`ac78f9d`](https://github.com/Repere0/Repere-Citoyen/commit/ac78f9d23b6aafb12b72fd82daabe287209b7c7b) 2026-12-07 — Coffre Obsidian : synchro du 07/12/2026
 
