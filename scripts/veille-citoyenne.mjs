@@ -29,12 +29,15 @@ export function lienAccepte(lien) {
 }
 
 const ENTITES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
+/* Ordre voulu (CodeQL, 08/12/2026) : balises retirées AVANT le décodage des entités, puis plus aucun chevron
+   (« &lt;script » non fermé redevenait « <script » dans une note qu'Obsidian affiche en HTML). */
 const decoder = s => String(s || "")
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/<[^>]*>/g, "")
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, e) => ENTITES[e])
-  .replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  .replace(/[<>]/g, c => (c === "<" ? "‹" : "›")).replace(/\s+/g, " ").trim();
 const balise = (bloc, nom) => { const m = bloc.match(new RegExp(`<${nom}\\b[^>]*>([\\s\\S]*?)</${nom}>`, "i")); return m ? m[1] : ""; };
 const jourParis = d => { const t = new Date(d); return isNaN(t) ? null : new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(t); };
 
