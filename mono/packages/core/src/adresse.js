@@ -13,8 +13,11 @@ import { de } from "./phrases.js";
 import { dateFr } from "./format.js";
 
 export function slugNom(nom) {
-  return String(nom ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  /* Sans « ^-+|-+$ » (CodeQL, 08/12/2026 : expression lente sur une longue suite de « - ») : après la première
+     substitution, il ne peut rester qu'UN tiret à chaque bout. */
+  const t = String(nom ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return t.slice(t.startsWith("-") ? 1 : 0, t.endsWith("-") ? -1 : undefined);
 }
 
 /* `communes` : { insee: nom }. Rend { parInsee: { insee: slug }, parSlug: { slug: insee } }. */
@@ -48,7 +51,8 @@ export function inseeDepuisHash(hash, table) {
    restent valides. Une année illisible est ignorée ; un département qui ne correspond pas : rien (jamais deviné). */
 const a_ = (t, k) => t && Object.prototype.hasOwnProperty.call(t.parSlug, k);
 export function lireAncre(hash, table) {
-  let h = String(hash ?? "").replace(/^#/, "");
+  /* Une ancre se tape à la main : bornée à 200 caractères avant toute expression régulière. */
+  let h = String(hash ?? "").slice(0, 200).replace(/^#/, "");
   try { h = decodeURIComponent(h); } catch { return null; }
   const [partie, an = ""] = h.split("/");
   const annee = /^\d{4}$/.test(an) ? an : null;
