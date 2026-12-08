@@ -152,11 +152,8 @@ export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-
   const { bureau } = useBureau();
   return (
     <View style={s.vide} accessibilityRole="summary" accessibilityLiveRegion="polite">
-      {bureau ? <IllustrationVide icone={icone} /> : (
-      <View style={s.videIcone}>
-        <Ionicons name={icone} size={26} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-      </View>
-      )}
+      {/* V1.1 (recodée le 08/12/2026) : illustré aussi sur téléphone, en gris neutre ; l'ambre reste à l'ordinateur (ADR 0018). */}
+      <IllustrationVide icone={icone} neutre={!bureau} />
       <Text style={[TYPO.reponse, { fontSize: 16, lineHeight: 24 }]}>{titre}</Text>
       {corps ? <Text style={TYPO.note}>{corps}</Text> : null}
       {lien ? <LienSortant url={lien.url} texte={lien.texte} /> : null}
@@ -168,14 +165,15 @@ export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-
 /* L'ILLUSTRATION D'UN ÉTAT VIDE SUR ORDINATEUR (porteur, 03/12/2026, décision 7) : trois anneaux concentriques en
    écho au logo, le plus proche à l'accent ambre, l'icône du sujet au centre. Dessinée en formes vectorielles
    (cercles), sans image ni dépendance ; décorative, cachée aux lecteurs d'écran (la phrase dit tout). */
-function IllustrationVide({ icone }: { icone: keyof typeof Ionicons.glyphMap }) {
+function IllustrationVide({ icone, neutre = false }: { icone: keyof typeof Ionicons.glyphMap; neutre?: boolean }) {
+  const trait = neutre ? couleurs.encre : couleurs.accent;
   return (
     <View testID="illustration-vide" accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 112, height: 112, alignItems: "center", justifyContent: "center" }}>
       {[112, 84, 56].map((d, i) => (
         <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: i === 2 ? 2 : 1,
-          borderColor: i === 2 ? couleurs.accent : couleurs.trait, backgroundColor: i === 2 ? couleurs.voile : "transparent" }} />
+          borderColor: i === 2 ? trait : couleurs.trait, backgroundColor: i === 2 ? couleurs.voile : "transparent" }} />
       ))}
-      <Ionicons name={icone} size={24} color={couleurs.accent} />
+      <Ionicons name={icone} size={24} color={trait} accessible={false} importantForAccessibility="no" />
     </View>
   );
 }
@@ -216,7 +214,6 @@ const s = feuille(() => StyleSheet.create({
      faisait 4,38:1 (mesure du 30/09/2026), sous le seuil AA. */
   lienTexte: { fontSize: 16, color: couleurs.encre },
   vide: { gap: PAS * 3, padding: PAS * 6, backgroundColor: couleurs.carte, borderRadius: RAYON.carte },
-  videIcone: { width: 48, height: 48, borderRadius: 24, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
   bouton: {
     minHeight: CIBLE + 4, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 6, alignItems: "center", justifyContent: "center",
     backgroundColor: ACCENTS.autorite,

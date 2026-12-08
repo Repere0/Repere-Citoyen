@@ -46,3 +46,41 @@ test("titreOnglet : l'écran et la commune, sinon « Repère »", () => {
   assert.equal(titreOnglet("/inconnu", "Melun"), "Repère");
   assert.equal(titreOnglet("/", "Melun"), "Repère");
 });
+
+/* V1.1 RECODÉE (porteur, 08/12/2026 ; décision du 28/11 : liens « #melun-77/2025 », les anciens « #melun » restent bons). */
+import { lireAncre, ancreBloc, citation, exerciceDe } from "../packages/core/src/index.js";
+
+test("lireAncre : commune, département facultatif, année facultative ; rien n'est deviné", () => {
+  const t = tableSlugs(PETITE);
+  assert.deepEqual(lireAncre("#melun-77/2025", t), { insee: "77288", annee: "2025" });
+  assert.deepEqual(lireAncre("#melun/2024", t), { insee: "77288", annee: "2024" });
+  assert.deepEqual(lireAncre("#melun", t), { insee: "77288", annee: null });
+  assert.deepEqual(lireAncre("#melun-77", t), { insee: "77288", annee: null });
+  assert.deepEqual(lireAncre("#blandy-91/2025", t), { insee: "91067", annee: "2025" });
+  assert.equal(lireAncre("#melun-91/2025", t), null, "mauvais département : rien");
+  assert.deepEqual(lireAncre("#melun-77/20x5", t), { insee: "77288", annee: null }, "année illisible : ignorée");
+  assert.equal(lireAncre("#inconnue/2025", t), null);
+  assert.equal(inseeDepuisHash("#melun-77/2025", t), "77288", "l'ancienne fonction lit aussi le nouveau format");
+});
+
+test("ancreBloc : « melun-77/2025 », sans doubler le département d'un homonyme", () => {
+  const t = tableSlugs(PETITE);
+  assert.equal(ancreBloc("77288", t, "2025"), "melun-77/2025");
+  assert.equal(ancreBloc("77288", t), "melun-77");
+  assert.equal(ancreBloc("91067", t, "2024"), "blandy-91/2024");
+  assert.equal(ancreBloc("00000", t, "2025"), null);
+});
+
+test("citation : la phrase, sa source, sa date, son lien ; rien sans source", () => {
+  assert.equal(citation({ phrase: "Dépenses 2025 de Melun : 2 495 € par habitant.", producteur: "OFGL", date: "2026-11-27", lien: "https://repere-enq.pages.dev/finances#melun-77/2025" }),
+    "« Dépenses 2025 de Melun : 2 495 € par habitant. » Source : OFGL, données publiées le 27 novembre 2026. Via Repère : https://repere-enq.pages.dev/finances#melun-77/2025");
+  assert.equal(citation({ phrase: "x", producteur: "" }), null);
+  assert.equal(citation({ phrase: "", producteur: "OFGL" }), null);
+});
+
+test("exerciceDe : l'exercice publié d'une année, sinon null", () => {
+  const comptes = { "2024": { a: 1 }, "2025": { a: 2 } };
+  assert.deepEqual(exerciceDe(comptes, "2024"), { an: "2024", ex: { a: 1 } });
+  assert.equal(exerciceDe(comptes, "2019"), null);
+  assert.equal(exerciceDe(null, "2024"), null);
+});

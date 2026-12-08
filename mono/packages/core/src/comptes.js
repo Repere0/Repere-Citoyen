@@ -59,6 +59,11 @@ export function rapports(ex, niveau = "commune") {
 
 /* Le dernier exercice qui porte au moins un montant — meme regle que
    OuVaArgent.jsx, pour ne jamais choisir un exercice different du meme ecran. */
+/* L'exercice publié d'une année donnée (lien profond « #melun-77/2024 », V1.1), ou null s'il n'est pas publié. */
+export function exerciceDe(comptes, an) {
+  return comptes && /^\d{4}$/.test(String(an)) && Object.prototype.hasOwnProperty.call(comptes, an) && comptes[an] ? { an: String(an), ex: comptes[an] } : null;
+}
+
 export function dernierExercice(c, agregats) {
   if (!c || !c.comptes) return null;
   const ans = Object.keys(c.comptes).filter(a => /^\d{4}$/.test(a)).sort();

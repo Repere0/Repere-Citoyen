@@ -10,12 +10,12 @@
  * Neutralite : les couleurs de vote codent un FAIT (D24), le mot reste ecrit ; aucune
  * position n'est dite bonne ou mauvaise ; « ses autres votes » sont dans l'ordre du temps. */
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { Pressable } from "react-native";
 import {
   CONSTITUTION_45_URL, dateFr, ETAPES_LOI, etapeDuScrutin, ligneScrutin, motPosition,
-  phraseCirconscription, phraseDenominateurVote, phrasePosition, POSITION_NON_PORTEE, procedure,
+  phraseCirconscription, phraseDenominateurVote, phrasePosition, texteDe, POSITION_NON_PORTEE, procedure,
   repartitionVote, titreLisible, MOTS, chaineDecision, copieVoteVide, ETAT_VOTE, dossierDuScrutin, dossierReleve, etapesDuScrutin,
   metaScrutin, resultatScrutin, dateCourte, ordinal, departementDeIndex } from "@repere/core";
 import { Carte, LienSortant, Segments, Vide } from "../lib/composants";
@@ -83,6 +83,9 @@ export default function Vote() {
         nom: fiche.personne.nom, role: fiche.personne.role ?? "", echelon: fiche.echelon,
         niveau: fiche.niveau ?? "", institution: fiche.institution ?? "", lieu: fiche.lieu ?? "",
       } : null;
+      /* « Copier la citation » (V1.1) : la position du député, la date et le texte voté, avec la source officielle. */
+      const citationVote = { phrase: `Le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui))} Texte : ${titreLisible(vote.sc.t)}`,
+        lien: Platform.OS === "web" && typeof window !== "undefined" ? window.location.href : undefined };
       return (
         <>
         <Page>
@@ -148,7 +151,7 @@ export default function Vote() {
                 emporté (adopté), celle du « contre » quand il a été rejeté (D24 : un fait). */}
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 3 }}>
               <View />
-              <PastilleSource source={srcVote(d, vote.sc)} />
+              <PastilleSource source={srcVote(d, vote.sc)} citation={citationVote} />
             </View>
           </Carte>
           {parametresFiche ? (
@@ -180,7 +183,7 @@ export default function Vote() {
             ) : (
               <Text style={TYPO.note}>L'Assemblée ne rattache ce scrutin à aucun dossier législatif dans ses données. Le détail est sur la page officielle du scrutin.</Text>
             )}
-            <PastilleSource source={srcVote(d, vote.sc)} />
+            <PastilleSource source={srcVote(d, vote.sc)} citation={citationVote} />
           </Carte> : null}
 
           {/* POURQUOI C'EST « VOTRE » DEPUTE */}
@@ -249,7 +252,7 @@ export default function Vote() {
           ) : null}
 
           <Pressable accessibilityRole="button" accessibilityLabel="Voir les scrutins publics et les votes détaillés" onPress={() => router.push("/scrutins")} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", marginTop: PAS * 2 }, pressed && enfonce(true)]}><Text style={{ color: couleurs.lien, fontWeight: "600" }}>Voir les scrutins publics et les votes détaillés ›</Text></Pressable>
-          <PastilleSource source={srcScrutins(d)} />
+          <PastilleSource source={srcScrutins(d)} citation={citationVote} />
           <SignalerErreur contexte={`le vote de ${vote.qui}`} donnee={`${dateFr(vote.sc.d)} · ${titreLisible(vote.sc.t)} · ${vote.qui}`} />
         </Page>
         <MascotteRepere dossier={dossier ? dossier.ref : null} scrutin={vote.sc.n} />
