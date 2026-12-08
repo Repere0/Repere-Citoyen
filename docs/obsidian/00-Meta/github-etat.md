@@ -22,6 +22,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6a49d48`](https://github.com/Repere0/Repere-Citoyen/commit/6a49d4872b3958ad4d09b4ae88f9bf1a6b8f0030) 2026-12-08 — Collecte du 08/12/2026
+- [`bd52f82`](https://github.com/Repere0/Repere-Citoyen/commit/bd52f82e3b3f74b9767e89301d8d4d989243e28e) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`072ad30`](https://github.com/Repere0/Repere-Citoyen/commit/072ad30c23e1efbaf4b133acad190b609244710f) 2026-12-08 — Merge pull request #90 from Repere0/fix/bench-corrections
 - [`91ba616`](https://github.com/Repere0/Repere-Citoyen/commit/91ba616ba5ac351df68c67260c7d990e20fc5e75) 2026-12-08 — Bench du 08/12/2026 : six corrections (partage, clavier, feuille de source, recherche, quiz, tablette)
 - [`30a7ef2`](https://github.com/Repere0/Repere-Citoyen/commit/30a7ef2447009ee924bac67f0dd0833238a0e43f) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
@@ -35,6 +37,4 @@ genere: true
 - [`2c72a66`](https://github.com/Repere0/Repere-Citoyen/commit/2c72a6619bfac361a6da1a3302109769c0f462ef) 2026-12-08 — Merge remote-tracking branch 'origin/main' into feat/obsidian-automation
 - [`01b60ea`](https://github.com/Repere0/Repere-Citoyen/commit/01b60ea6677597676dbba854600f8d8fae12e246) 2026-12-08 — fix(veille) : plus aucun chevron dans un titre de flux (alerte CodeQL, injection HTML)
 - [`c26742c`](https://github.com/Repere0/Repere-Citoyen/commit/c26742c40b149d44671da71de3f532bc73c7c0b3) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
-- [`37df859`](https://github.com/Repere0/Repere-Citoyen/commit/37df8591f178507ef3c9e236f175a3dab1ae263c) 2026-12-08 — Fusion #88 : méga-patch bêta (bugs Android téléphone et tablette) et refonte UX desktop finale
-- [`32a5d77`](https://github.com/Repere0/Repere-Citoyen/commit/32a5d77ae6b574b3afe7d03909afcfe85e98cb76) 2026-12-08 — fix(mobile) : méga-patch bêta, retours du bench fictif (Léa, téléphone ; Claire, tablette)
 
