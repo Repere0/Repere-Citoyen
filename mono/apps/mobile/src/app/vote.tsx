@@ -27,6 +27,7 @@ import { BoutonCopierLien } from "../ui/partage/partager-texte";
 import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
 import { ResumeClairDuVote } from "../ui/resume-clair";
+import MascotteRepere from "../ui/mascotte-repere";
 import { Frise, Repartition } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
 import { Timeline } from "../ui/timeline";
@@ -83,6 +84,7 @@ export default function Vote() {
         niveau: fiche.niveau ?? "", institution: fiche.institution ?? "", lieu: fiche.lieu ?? "",
       } : null;
       return (
+        <>
         <Page>
           <Stack.Screen options={{ title: partagee ? "Un député de votre commune" : "Votre député", headerRight: () => <BoutonCopierLien icone /> }} />
           {entete}
@@ -250,6 +252,8 @@ export default function Vote() {
           <PastilleSource source={srcScrutins(d)} />
           <SignalerErreur contexte={`le vote de ${vote.qui}`} donnee={`${dateFr(vote.sc.d)} · ${titreLisible(vote.sc.t)} · ${vote.qui}`} />
         </Page>
+        <MascotteRepere dossier={dossier ? dossier.ref : null} scrutin={vote.sc.n} />
+        </>
       );
     }} />
   );
