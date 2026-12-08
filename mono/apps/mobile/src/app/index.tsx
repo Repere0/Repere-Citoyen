@@ -55,7 +55,7 @@ import { BandeauAlertes } from "../ui/alertes";
 import { OMBRE_INTERIEURE_CHAMP } from "../lib/palette";
 import { TableauDeBord } from "../ui/bureau/tableau-de-bord";
 import { HeroBureau } from "../ui/bureau/hero";
-import { useBureau } from "../lib/bureau";
+import { LARGEUR_TABLETTE, useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de, que } from "@repere/core";
@@ -236,7 +236,7 @@ export default function Accueil() {
   const [beta, setBeta] = useState<Beta | null>(null);
   const [index, setIndex] = useState<Index | null>(null);
   const [filtre, setFiltre] = useState("");
-  const { bureau } = useBureau();
+  const { bureau, tablette } = useBureau();
   const [champActif, setChampActif] = useState(false);
   const [cherche, setCherche] = useState(false);
   const [page, setPage] = useState(0);
@@ -257,7 +257,8 @@ export default function Accueil() {
   }, [params.toutes]);
   const [recentes, setRecentes] = useState(() => [...RECENTES]);
   /* Une carte occupe toute la largeur de lecture ; la suivante commence apres un ecart. */
-  const larg = Math.min(width, 640) - PAS * 8;
+  /* Tablette (bench du 08/12/2026, Claire) : deux cartes côte à côte tiennent entières dans la largeur (plus de carte coupée). */
+  const larg = tablette ? Math.floor((Math.min(width, LARGEUR_TABLETTE) - 2 * (PAS * 8) - PAS * 3) / 2) : Math.min(width, 640) - PAS * 8;
   const pas = larg + PAS * 3;
 
   useEffect(() => {
@@ -422,7 +423,7 @@ export default function Accueil() {
               contentContainerStyle={{ gap: PAS * 3 }}
               onMomentumScrollEnd={e => setPage(Math.round(e.nativeEvent.contentOffset.x / pas))}>
               {argent ? (
-                <View style={{ width: larg }}>
+                <View testID="carte-carrousel" style={{ width: larg }}>
                   <View style={s.carte}>
                     <AvecPicto picto="budget"><Text style={s.etiquette}>{exemple ? "Un exemple, en attendant votre commune" : "Votre commune"}</Text></AvecPicto>
                     {/* A3 (30/10/2026) : quatre lignes. Titre ; chiffre ; comparaison ; repartition.
@@ -496,7 +497,7 @@ export default function Accueil() {
                   </View>
                 </View>
               ) : null}
-              <View style={{ width: larg }}>
+              <View testID="carte-carrousel" style={{ width: larg }}>
                 {voteVu && "depute" in voteVu ? (
                   <CarteVote etiquette="Le dernier vote publié de votre député" nom={voteVu.depute} acteur={voteVu.acteur}
                     ligne={`Député de la ${ordinal(voteVu.circo)} circonscription · ${nomDep(departementDe(cible.insee) || "")}`}
@@ -529,7 +530,7 @@ export default function Accueil() {
         data={tout && !cherches.length ? toutes : trouvees}
         keyExtractor={l => l[0]}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, { paddingTop: marges.top + (bureau ? PAS * 3 : PAS * 6), paddingBottom: marges.bottom + (bureau ? PAS * 2 : PAS * 6) }]}
+        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: marges.top + (bureau ? PAS * 3 : PAS * 6), paddingBottom: marges.bottom + (bureau ? PAS * 2 : PAS * 6) }]}
         ListHeaderComponent={
           <View style={s.tete}>
             {/* L'EN-TÊTE (07/11/2026, refonte de la zone haute) : une barre (marque à gauche, deux
@@ -672,7 +673,7 @@ export default function Accueil() {
                 <View style={s.tuiles}>
                   {ACCES.map(a => (
                     <Pressable key={a.texte} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
-                      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.tuile, hovered && { borderColor: D.sourd }, pressed && enfonce(true)]}>
+                      testID="tuile-accueil" style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.tuile, hovered && { borderColor: D.sourd }, pressed && enfonce(true)]}>
                       <View style={s.tuileIcone}><Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" /></View>
                       {/* 26/11/2026 (porteur) : un titre d'une ligne et une ligne d'aide, dans toutes les cartes ; plus de
                           « Présidentielle 2027 » cassé sur deux lignes. */}

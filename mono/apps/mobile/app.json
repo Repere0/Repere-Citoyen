@@ -4,7 +4,7 @@
     "slug": "repere",
     "version": "0.1.0",
     "scheme": "repere",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
@@ -42,7 +42,7 @@
       "description": "Qui décide chez vous, où va votre argent. Neutre, sourcé.",
       "lang": "fr",
       "display": "standalone",
-      "orientation": "portrait",
+      "orientation": "default",
       "backgroundColor": "#09090B",
       "themeColor": "#09090B"
     },

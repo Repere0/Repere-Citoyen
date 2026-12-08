@@ -44,7 +44,7 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
           style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
           {st => (
             <>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: couleurs.accent }]}>{lien.texte}</Text>
+              <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>{lien.texte}</Text>
               <Ionicons name="arrow-forward" size={18} color={couleurs.accent} style={[{ transform: [{ translateX: (st as { hovered?: boolean }).hovered ? 3 : 0 }] }, TRANSITION]} accessible={false} importantForAccessibility="no" />
             </>
           )}

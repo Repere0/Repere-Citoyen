@@ -98,16 +98,16 @@ export async function appelerMistral(texteOfficiel, { cle, modele = MODELE_DEFAU
 export async function genererLot(lots, { mock = false, essai = false, cle, modele, fetchImpl, jour, sortie } = {}) {
   const compte = [];
   for (const l of lots) {
-    const type = l.type || "loi", cleExpl = l.cle || l.dossier;
-    const ligne = { dossier: cleExpl, type, titre: l.titre || null, pdf: l.pdf || l.url || null, ok: false, erreurs: [], jetons: null };
+    const type = l.type || "loi", dossier = l.dossier || l.id, cleExpl = l.cle || dossier;
+    const ligne = { dossier: cleExpl, type, titre: l.titre || null, pdf: l.pdf || l.url || l.pdf_url || null, ok: false, erreurs: [], jetons: null };
     try {
-      const officiel = fs.readFileSync(l.texte, "utf8");
+      const officiel = typeof l.texte_extrait === "string" ? l.texte_extrait : (l.id && typeof l.texte === "string" ? l.texte : fs.readFileSync(l.texte, "utf8"));
       const { texte, jetons } = mock ? modeleSimule(officiel) : await appelerMistral(officiel, { cle, modele, fetchImpl, type });
       ligne.jetons = jetons;
       const c = controlerResume(texte, officiel, { type });
       if (!c.ok) { ligne.erreurs = c.erreurs; ligne.resume = texte; compte.push(ligne); continue; }
       ligne.resume = texte;
-      if (!essai) brouillon({ dossier: l.dossier, cle: cleExpl, texte: officiel, resume: texte, url: l.url, titre: l.titre || null, scrutins: l.scrutins || [], jour,
+      if (!essai) brouillon({ dossier, cle: cleExpl, texte: officiel, resume: texte, url: l.url || l.pdf_url || l.pdf, titre: l.titre || null, scrutins: l.scrutins || [], jour,
         producteur: l.producteur || null, voie: mock ? "simulation" : `ia:${modele || MODELE_DEFAUT}`, ...(sortie ? { sortie } : {}) });
       ligne.ok = true;
     } catch (e) {
@@ -125,7 +125,8 @@ async function main() {
   const val = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   const liste = val("--liste");
   if (!liste) { console.error("usage : node scripts/generer_resumes.mjs --liste lots.json [--mock] [--essai] [--modele NOM]"); process.exit(2); }
-  const lots = JSON.parse(fs.readFileSync(liste, "utf8"));
+  const source = JSON.parse(fs.readFileSync(liste, "utf8"));
+  const lots = Array.isArray(source) ? source : [source];
   const mock = a.includes("--mock"), essai = a.includes("--essai");
   /* La date du relevé, à l'heure de Paris (jamais celle de la machine en UTC). */
   const jour = jourParis(new Date());
