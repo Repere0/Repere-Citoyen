@@ -20,6 +20,7 @@
  *   --deja : dossiers qui ont déjà un fichier (brouillon ou validé) : sautés, on ne repaie pas un résumé. */
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { execFileSync } from "node:child_process";
 
 export const URL_PDF = uid => `https://www.assemblee-nationale.fr/dyn/opendata/${uid}.pdf`;
@@ -113,12 +114,12 @@ export function exposeDesMotifs(brut, max = LONGUEUR_MAX) {
 }
 
 /* Téléchargement + pdftotext. Injectables pour les tests (aucun réseau ni binaire dans le banc). */
-async function pdfEnTexte(uid, { fetchImpl = fetch, pdftotext = fichier => execFileSync("pdftotext", ["-enc", "UTF-8", fichier, "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }) } = {}) {
+export async function pdfEnTexte(uid, { fetchImpl = fetch, pdftotext = fichier => execFileSync("pdftotext", ["-enc", "UTF-8", fichier, "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }) } = {}) {
   const r = await fetchImpl(URL_PDF(uid));
   if (!r.ok) throw new Error(`PDF ${uid} : HTTP ${r.status}`);
-  const tmp = path.join(fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || "/tmp", "pdf-")), uid + ".pdf");
+  const tmp = path.join(fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || os.tmpdir(), "pdf-")), uid + ".pdf");
   fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()));
-  return pdftotext(tmp);
+  return await pdftotext(tmp);
 }
 
 export async function preparer({ archive, catalogue, agenda = null, sortie, deja = null, limite = 20, fetchImpl, pdftotext }) {
