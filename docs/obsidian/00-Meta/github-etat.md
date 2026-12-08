@@ -22,6 +22,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`072ad30`](https://github.com/Repere0/Repere-Citoyen/commit/072ad30c23e1efbaf4b133acad190b609244710f) 2026-12-08 — Merge pull request #90 from Repere0/fix/bench-corrections
+- [`91ba616`](https://github.com/Repere0/Repere-Citoyen/commit/91ba616ba5ac351df68c67260c7d990e20fc5e75) 2026-12-08 — Bench du 08/12/2026 : six corrections (partage, clavier, feuille de source, recherche, quiz, tablette)
+- [`30a7ef2`](https://github.com/Repere0/Repere-Citoyen/commit/30a7ef2447009ee924bac67f0dd0833238a0e43f) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`3f0034d`](https://github.com/Repere0/Repere-Citoyen/commit/3f0034d32fc2ef44d00611eeed61557bbda2e8d3) 2026-12-08 — Fusion #89 : V1.1 recodée (Ctrl+K, Copier la citation, liens profonds, états vides illustrés)
 - [`7b97840`](https://github.com/Repere0/Repere-Citoyen/commit/7b97840e9ac8219a12b88ef98a8d400ce7d5d886) 2026-12-08 — fix(core) : slugNom sans expression lente, ancre bornée à 200 caractères (alerte CodeQL)
 - [`c747b9d`](https://github.com/Repere0/Repere-Citoyen/commit/c747b9dfaee531e55bd0c5a6dec93015fef55dfc) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/v1-1-recovery
@@ -34,7 +37,4 @@ genere: true
 - [`c26742c`](https://github.com/Repere0/Repere-Citoyen/commit/c26742c40b149d44671da71de3f532bc73c7c0b3) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`37df859`](https://github.com/Repere0/Repere-Citoyen/commit/37df8591f178507ef3c9e236f175a3dab1ae263c) 2026-12-08 — Fusion #88 : méga-patch bêta (bugs Android téléphone et tablette) et refonte UX desktop finale
 - [`32a5d77`](https://github.com/Repere0/Repere-Citoyen/commit/32a5d77ae6b574b3afe7d03909afcfe85e98cb76) 2026-12-08 — fix(mobile) : méga-patch bêta, retours du bench fictif (Léa, téléphone ; Claire, tablette)
-- [`025d5f7`](https://github.com/Repere0/Repere-Citoyen/commit/025d5f793838bde5c356f378b9c646914e46ca9d) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/desktop-ux-final
-- [`5afda14`](https://github.com/Repere0/Repere-Citoyen/commit/5afda14d83d88bd9ce4c6793cbb3726ca00ddc4d) 2026-12-08 — test(webkit) : le logo n'a plus d'anneau gris, une seule couleur (décision du 08/12/2026)
-- [`fe90c01`](https://github.com/Repere0/Repere-Citoyen/commit/fe90c012787204b1d850f09cafce6b314eda7c27) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 
