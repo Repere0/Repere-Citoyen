@@ -13,6 +13,7 @@
  * à gauche et une ombre portée ; l'arc apparaît d'un souffle, et le groupe touché grossit (les autres à 20 %).
  * Couleurs trop proches : contour sur le second groupe (groupesACerner).
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
+import { useTheme } from "../lib/themeChoix";
 import { useBureau } from "../lib/bureau";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
@@ -29,8 +30,10 @@ import { niveauTitre } from "./titre";
 type Part = { groupe: string; sieges: number };
 
 /* « siVide » (refonte desktop, 03/12/2026) : ce qui s'affiche quand la table des groupes manque, au lieu de rien. */
-export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
+/* « largeurMax » (porteur, 08/12/2026 : « réduis l'hémicycle de moitié, il écrase tout ») : 320 px sur ordinateur, 640 ailleurs. */
+export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactNode; largeurMax?: number } = {}) {
   const { bureau } = useBureau();
+  const { mode } = useTheme();
   const fichier = useFichierGroupes();
   const plan = usePlanHemicycle();
   const [largeur, setLargeur] = useState(0);
@@ -69,12 +72,12 @@ export function Hemicycle({ siVide = null }: { siVide?: ReactNode } = {}) {
     + parts.map(p => `${p.groupe === GROUPE_INCONNU ? "groupe non publié" : p.groupe}, ${p.sieges}`).join(" ; ") + ".";
 
   return (
-    <View style={s.carte}>
+    <View style={[s.carte, bureau && mode === "clair" && { borderWidth: 1, borderColor: couleurs.trait }]}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>La composition de l'Assemblée</Text>
       {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
          défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
-      <View onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
-        style={{ width: "100%", maxWidth: 640, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
+      <View testID="hemicycle-dessin" onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
+        style={{ width: "100%", maxWidth: largeurMax, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
         {largeur ? (
           <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition,
             transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>

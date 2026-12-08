@@ -12,12 +12,13 @@
  * plus de « Citoyen ». Les réglages déjà gardés ne sont pas remis à zéro. Le prénom reste sur l'appareil, jamais
  * transmis (invariant 2) ; ce qui n'est pas un prénom n'est pas gardé. */
 import { useRef, useState } from "react";
-import { Animated, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { nettoyerPrenom, PRENOM_MAX, PROFIL_DEFAUT } from "@repere/core";
 import { MODE_INITIAL, useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Logo } from "./logo";
+import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
 import { niveauTitre } from "./titre";
 
@@ -65,8 +66,11 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
   );
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: couleurs.sol }}>
-      <Animated.View testID="bienvenue-prenom" style={{ flex: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
+    /* Bench du 08/12/2026 (Léa, Android) : le clavier cachait le champ et « Commencer ». Android bord à bord (SDK 53+)
+       n'a plus adjustResize : « padding » sur les deux plateformes, et le contenu DÉFILE quand il ne tient plus. */
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: couleurs.sol }}>
+      <ScrollView {...MARQUE_DEFILEMENT} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }} style={{ flex: 1 }}>
+      <Animated.View testID="bienvenue-prenom" style={{ flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
         justifyContent: "center", gap: PAS * 6, maxWidth: 520, width: "100%", alignSelf: "center",
         opacity: Animated.multiply(apparition, sortie), transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
         {accueil ? (
@@ -102,6 +106,7 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
           </>
         )}
       </Animated.View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

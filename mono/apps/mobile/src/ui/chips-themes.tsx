@@ -2,7 +2,7 @@
  * ouvre la recherche déjà filtrée sur ce thème (scrutins et questions au Gouvernement). Les thèmes sont ceux de
  * @repere/core (THEMES, D57) : les mêmes que les sujets d'intérêt du profil, aucun thème nouveau.
  * Le rangement d'un titre dans un thème se fait par mots-clés (core/themes.js) : approximatif, et la recherche le dit. */
-import { Pressable, ScrollView, Text } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { THEMES } from "@repere/core";
@@ -16,8 +16,8 @@ export const ICONE_THEME: Record<string, keyof typeof Ionicons.glyphMap> = {
 
 export function ChipsThemes({ actif, choisir, themes }: { actif?: string | null; choisir?: (t: string | null) => void; themes?: string[] }) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Thèmes : filtrer la recherche par sujet"
-      contentContainerStyle={{ gap: PAS * 2, paddingVertical: PAS }}>
+    /* Bench du 08/12/2026 (Léa) : la rangée défilante coupait la dernière puce au bord droit ; elles passent à la ligne. */
+    <View accessibilityLabel="Thèmes : filtrer la recherche par sujet" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, paddingVertical: PAS }}>
       {(themes ?? (THEMES as string[])).map(t => {
         const on = actif === t;
         return (
@@ -35,6 +35,6 @@ export function ChipsThemes({ actif, choisir, themes }: { actif?: string | null;
           </Pressable>
         );
       })}
-    </ScrollView>
+    </View>
   );
 }

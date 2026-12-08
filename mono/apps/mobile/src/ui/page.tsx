@@ -1,7 +1,7 @@
 /* Le cadre commun des ecrans : defilement, marges sures, largeur de lecture,
  * et l'etat d'une commune qui n'est pas prete (chargement, panne, absence).
  * Chaque ecran de detail commence par UNE question, en grand. */
-import { poserStylesBureau, useBureau } from "../lib/bureau";
+import { LARGEUR_TABLETTE, poserStylesBureau, useBureau } from "../lib/bureau";
 import { useHauteurOnglets } from "../lib/onglets-flottants";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useEffect } from "react";
@@ -42,11 +42,11 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
      couleurs.sol (lu ci-dessous) donne la couleur du mode courant. */
   useTheme();
   /* Bureau (porteur, 25/11/2026) : la colonne s'élargit et prend de l'air ; le texte garde une longueur de ligne lisible. */
-  const { bureau } = useBureau();
+  const { bureau, tablette } = useBureau();
   useEffect(() => { if (bureau) poserStylesBureau(); }, [bureau]);
   return (
     /* 01/12/2026 (UX-21) : le contenu de l'écran est le repère `main` (web : role="main", atteint par « Aller au contenu »). */
-    <ScrollView {...MARQUE_DEFILEMENT} role="main" style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 12 }, { paddingTop: sansDate ? PAS * 4 : PAS * 6, paddingBottom: marges.bottom + PAS * 10 + onglets }]}>
+    <ScrollView {...MARQUE_DEFILEMENT} role="main" style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 12 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: sansDate ? PAS * 4 : PAS * 6, paddingBottom: marges.bottom + PAS * 10 + onglets }]}>
       {sansDate ? null : <DatePublication flottant />}
       <BandeauFraicheur />
       {/* 23/11/2026 (ADR 0012) : arrivé par un lien, sans prénom, le lecteur lit d'abord ; le bandeau propose la suite. */}

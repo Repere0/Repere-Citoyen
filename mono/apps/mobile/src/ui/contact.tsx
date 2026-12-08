@@ -11,7 +11,8 @@
  *   texte de la donnée déjà remplis. */
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, POLICE, TYPO } from "../lib/theme";
+import { useBureau } from "../lib/bureau";
 import { LienSortant } from "../lib/composants";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
@@ -38,6 +39,7 @@ export function ContacterElu({ nom, courriel, lienSource, sourceNom }: {
 }
 
 export function SignalerErreur({ contexte, donnee }: { contexte: string; donnee: string }) {
+  const { bureau } = useBureau();
   if (!CONTACT) return null;
   const sujet = encodeURIComponent(`Erreur sur ${contexte}`);
   const corps = encodeURIComponent(`Ce que j'ai vu dans Repère :\n${donnee}\n\nCe qui est exact, et la source :\n`);
@@ -48,7 +50,8 @@ export function SignalerErreur({ contexte, donnee }: { contexte: string; donnee:
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Ionicons name="alert-circle-outline" size={16} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
-          <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500" }]}>Signaler une erreur</Text>
+          {/* Sur ordinateur (porteur, 08/12/2026) : les liens sont gras ; le téléphone ne change pas. */}
+          <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500" }, bureau && { fontFamily: POLICE.texteGras, fontWeight: "700" }]}>Signaler une erreur</Text>
         </View>
       </Pressable>
       <View style={{ height: PAS }} />

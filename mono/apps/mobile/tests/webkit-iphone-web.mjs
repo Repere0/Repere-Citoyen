@@ -64,9 +64,10 @@ const neuf = async (init) => {
   if (vu && vu.length === 3) {
     const teintes = vu.map(e => (e.couleurBord !== "rgba(0, 0, 0, 0)" && parseFloat(e.bord) > 0 ? e.couleurBord : e.fond));
     dit("teintes : " + teintes.join(" / "));
-    ok(teintes.some(t => /161,\s*161,\s*170/.test(t)), "logo : l'anneau intermediaire est gris #A1A1AA (Zinc, 28/11/2026)");
-    ok(teintes.filter(t => /250,\s*250,\s*250/.test(t)).length >= 2, "logo : le cercle exterieur et le point sont clair #FAFAFA (Zinc, 28/11/2026)");
-    ok(vu.every(e => e.visible === "visible" && parseFloat(e.opacite) > 0.9), "logo : les trois elements sont peints (ni invisibles, ni transparents)");
+    /* 08/12/2026 (porteur, « currentColor ») : une seule couleur, celle du texte, pour les trois elements ; l'anneau
+       intermediaire la porte a 55 % d'opacite (il remplace le gris #A1A1AA du 28/11/2026). */
+    ok(teintes.every(t => /250,\s*250,\s*250/.test(t)), "logo : une seule couleur, celle du texte (#FAFAFA en sombre), pour les trois elements");
+    ok(vu.every(e => e.visible === "visible" && parseFloat(e.opacite) >= 0.5), "logo : les trois elements sont peints (ni invisibles, ni transparents)");
     ok(vu.every(e => e.l > 4 && e.h > 4), "logo : aucun element ecrase a zero");
   }
   ok(erreurs.length === 0, "logo : aucune erreur JavaScript" + (erreurs[0] ? " (" + erreurs[0] + ")" : ""));

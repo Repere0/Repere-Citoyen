@@ -89,11 +89,11 @@ export function VoteBarTricolor({ pour, contre, abstention, position, qui }: {
 /* ── Le contrôle segmenté ──────────────────────────────────────────────── */
 /* Step Up (25/11/2026) : plus de point devant l'onglet actif. Il décalait le libellé (« 100 € citoyen » sortait
    du centre, signalé comme un bug). L'onglet actif se lit par sa carte blanche, son ombre et sa graisse. */
-export function Onglets<T extends string>({ valeurs, actif, choisir, etiquette }: {
-  valeurs: { cle: T; texte: string }[]; actif: T; choisir: (c: T) => void; etiquette: string;
+export function Onglets<T extends string>({ valeurs, actif, choisir, etiquette, testID }: {
+  valeurs: { cle: T; texte: string }[]; actif: T; choisir: (c: T) => void; etiquette: string; testID?: string;
 }) {
   return (
-    <View style={s.segments} accessibilityRole="tablist" accessibilityLabel={etiquette}>
+    <View testID={testID} style={s.segments} accessibilityRole="tablist" accessibilityLabel={etiquette}>
       {valeurs.map(v => {
         const on = v.cle === actif;
         return (

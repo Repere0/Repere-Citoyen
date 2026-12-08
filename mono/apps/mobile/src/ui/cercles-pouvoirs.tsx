@@ -16,7 +16,8 @@ import { enfonce, useApparition } from "./mouvement";
 
 const ORDRE: Echelon[] = ["ville", "agglo", "dept", "region", "france"];
 const EPAISSEUR = 3;
-const PAS_ANNEAU = 20;
+/* 24 (20 avant le 08/12/2026) : les noms des anneaux (16 px de haut) gardent 8 px d'écart au moins. */
+const PAS_ANNEAU = 24;
 const CENTRE = 56;
 
 /* 02/12/2026 (V2) : chaque anneau porte son nom, posé sur son trait en haut du dessin, sur le fond de la page : on lit
@@ -32,7 +33,7 @@ function Anneau({ e, rang, exterieur, k = 1 }: { e: Echelon; rang: number; exter
         borderWidth: EPAISSEUR, borderColor: couleurs[e], opacity: apparition,
         transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }} />
       <Animated.Text testID="nom-anneau" style={{ position: "absolute", top: (exterieur - diametre) / 2 - 8, paddingHorizontal: 4,
-        backgroundColor: couleurs.sol, color: couleurs.encre, fontSize: 12, lineHeight: 14, fontFamily: POLICE.texteGras, opacity: apparition }}>
+        backgroundColor: couleurs.sol, color: couleurs.encre, fontSize: 12, lineHeight: 16, fontFamily: POLICE.texteGras, opacity: apparition }}>
         {NOMS[e]}
       </Animated.Text>
     </>

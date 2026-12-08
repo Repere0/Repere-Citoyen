@@ -4,7 +4,7 @@
 import { createContext, useContext } from "react";
 import type { ChoixTheme, Mode } from "./theme";
 
-export type ValeurTheme = { choix: ChoixTheme; setChoix: (c: ChoixTheme) => void; mode: Mode };
+export type ValeurTheme = { choix: ChoixTheme; setChoix: (c: ChoixTheme) => void; mode: Mode; bureau?: boolean };
 
 const Ctx = createContext<ValeurTheme>({ choix: "systeme", setChoix: () => {}, mode: "clair" });
 

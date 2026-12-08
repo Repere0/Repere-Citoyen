@@ -8,6 +8,13 @@ import { ScrollView, View } from "react-native";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { couleurs, PAS, RAYON } from "../../lib/theme";
 import { CARTE } from "../../lib/bureau";
+import { useTheme } from "../../lib/themeChoix";
+
+/* Le filet des cartes du clair de l'ordinateur (porteur, 08/12/2026) : 1 px, couleurs.trait, aucun en sombre. */
+export function useFiletCarte(): object {
+  const { mode } = useTheme();
+  return mode === "clair" ? { borderWidth: 1, borderColor: couleurs.trait } : {};
+}
 
 export const LARGEUR_MAX_BUREAU = 1600;
 
@@ -34,8 +41,9 @@ export function Colonnes({ parts, children, testID }: { parts: number[]; childre
 
 /* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte. */
 export function Panneau({ children, testID, nu = false }: { children: ReactNode; testID?: string; nu?: boolean }) {
+  const filet = useFiletCarte();
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} {...(nu ? {} : CARTE)} testID={testID} style={[{ flex: 1, minHeight: 0 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte }]}
+    <ScrollView {...MARQUE_DEFILEMENT} {...(nu ? {} : CARTE)} testID={testID} style={[{ flex: 1, minHeight: 0 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, ...filet }]}
       contentContainerStyle={{ padding: nu ? 0 : PAS * 6, gap: PAS * 4 }}>
       {children}
     </ScrollView>
