@@ -1,7 +1,8 @@
 /* LA BARRE LATÉRALE DU BUREAU (porteur, 25/11/2026). Remplace la barre d'onglets en bas quand l'écran fait 1024 px
  * ou plus (lib/bureau.ts). Les mêmes destinations que l'application, rien de plus ; en bas, Réglages et Soutenir.
  * L'entrée active est marquée par un fond neutre et aria-current, jamais par une couleur de vote ou de parti. */
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect } from "react";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
@@ -42,6 +43,29 @@ function Entree({ e, chemin }: { e: (typeof ENTREES)[number]; chemin: string }) 
   );
 }
 
+/* LA RECHERCHE GLOBALE (V1.1, porteur, 28/11/2026, recodée le 08/12/2026) : une entrée « Rechercher » sous le logo,
+   et Ctrl+K (Cmd+K sur Mac) depuis n'importe quel écran de l'ordinateur. Elle mène à /recherche (communes, élus,
+   scrutins, questions), qui existe déjà : aucun nouveau moteur. */
+function Recherche() {
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof window === "undefined") return undefined;
+    const touche = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); router.navigate("/recherche"); }
+    };
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
+  }, []);
+  return (
+    <Pressable testID="barre-recherche" onPress={() => router.navigate("/recherche")} accessibilityRole="button" accessibilityLabel="Rechercher (raccourci Ctrl K)"
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 4, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 3,
+        borderRadius: RAYON.bloc - 4, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: hovered ? couleurs.voile : couleurs.sol, marginBottom: PAS * 4 }, TRANSITION, pressed && enfonce(true)]}>
+      <Ionicons name="search-outline" size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      <Text style={[TYPO.note, { flex: 1, fontSize: 14, color: couleurs.sourd, fontFamily: POLICE.texteMoyen }]}>Rechercher</Text>
+      <Text style={[TYPO.micro, { fontSize: 12, color: couleurs.sourd, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 4, paddingHorizontal: PAS }]}>Ctrl K</Text>
+    </Pressable>
+  );
+}
+
 export function BarreLaterale() {
   const chemin = usePathname();
   const { mode, setChoix } = useTheme();
@@ -57,6 +81,7 @@ export function BarreLaterale() {
           <Logo size={36} />
           <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 24 /* hors échelle : marque du bureau, porteur 25/11/2026 */, lineHeight: 28, letterSpacing: -0.6, color: couleurs.encre }}>Repère</Text>
         </Pressable>
+        <Recherche />
         {ENTREES.map(e => <Entree key={e.chemin} e={e} chemin={chemin} />)}
         <View style={{ flex: 1, minHeight: PAS * 6 }} />
         <View style={{ height: 1, backgroundColor: couleurs.trait, marginVertical: PAS * 2 }} />

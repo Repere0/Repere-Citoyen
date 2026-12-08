@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { usePathname } from "expo-router";
-import { departementDe, inseeDepuisHash, tableSlugs, titreOnglet } from "@repere/core";
+import { ancreBloc, departementDe, inseeDepuisHash, tableSlugs, titreOnglet } from "@repere/core";
 import { chargerCommunesBeta } from "./donnees";
 import { useSelection } from "./selection";
 
@@ -31,6 +31,19 @@ export function lienDeLaPage(insee: string | null | undefined): string {
   const l = window.location;
   const slug = insee && tableCourante ? tableCourante.parInsee[insee] : null;
   return `${l.origin}${l.pathname}${l.search}${slug ? "#" + slug : ""}`;
+}
+
+/* V1.1 (recodée le 08/12/2026) : le lien profond d'un bloc, « https://…/finances#meaux-77/2024 ». Web seulement. */
+export function lienBloc(insee: string | null | undefined, annee?: string | null): string {
+  const l = window.location;
+  const ancre = insee && tableCourante ? ancreBloc(insee, tableCourante, annee ?? null) : null;
+  return `${l.origin}${l.pathname}${ancre ? "#" + ancre : ""}`;
+}
+/* L'année demandée par l'adresse (« …#meaux-77/2024 » → « 2024 »), ou null. Elle ne sort jamais du navigateur. */
+export function anneeDuLien(): string | null {
+  if (Platform.OS !== "web" || typeof window === "undefined") return null;
+  const m = window.location.hash.match(/\/(\d{4})$/);
+  return m ? m[1] : null;
 }
 
 function Pont() {

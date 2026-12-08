@@ -15,9 +15,9 @@
  * Le lecteur d'ecran entend le producteur et la date sans ouvrir la feuille. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { CALCUL_REPERE, dateFr, datePublication, ligneSource } from "@repere/core";
+import { CALCUL_REPERE, citation as citationTexte, dateFr, datePublication, ligneSource } from "@repere/core";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { feuille, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Etiquette } from "./resume";
@@ -55,7 +55,10 @@ const dateDite = (s: InfoSource) =>
 /* `quoi` : quand une reponse s'appuie sur deux sources (« des comptes », « des élus »). */
 /* `court` : sur l'accueil, ou la pastille partage une ligne avec la question suivante ;
    `nom` y remplace « Source » quand une reponse en a deux (« ⓘ Comptes », « ⓘ Élus »). */
-export function PastilleSource({ source, quoi, court, nom }: { source: InfoSource | null | undefined; quoi?: string; court?: boolean; nom?: string }) {
+/* `citation` (V1.1, mode presse, porteur 28/11/2026) : la phrase affichée et le lien de la page ; la feuille propose alors
+   « Copier la citation » (phrase, source, date, lien). */
+export type Citation = { phrase: string; lien?: string };
+export function PastilleSource({ source, quoi, court, nom, citation }: { source: InfoSource | null | undefined; quoi?: string; court?: boolean; nom?: string; citation?: Citation }) {
   const [ouverte, setOuverte] = useState(false);
   if (!source || !source.producteur) return null;
   const date = dateDite(source);
@@ -76,12 +79,12 @@ export function PastilleSource({ source, quoi, court, nom }: { source: InfoSourc
           <Text style={s.lien}>{source.methode ? (court ? "Calcul Repère" : "Calculé par Repère · source") : (nom || "Source")}{quoi ? " " + quoi : ""}</Text>
         </View>
       </Pressable>
-      <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} />
+      <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
     </>
   );
 }
 
-export function FeuilleSource({ source, visible, onFermer }: { source: InfoSource; visible: boolean; onFermer: () => void }) {
+export function FeuilleSource({ source, visible, onFermer, citation }: { source: InfoSource; visible: boolean; onFermer: () => void; citation?: Citation }) {
   const marges = useSafeAreaInsets();
   const date = dateDite(source);
   /* DEUX DATES, JAMAIS CONFONDUES (30/09/2026) : celle de la source (publiee
@@ -117,6 +120,8 @@ export function FeuilleSource({ source, visible, onFermer }: { source: InfoSourc
           </Pressable>
         ) : null}
 
+        {citation ? <BoutonCitation citation={citation} source={source} /> : null}
+
         <View style={{ gap: PAS }}>
           <Text style={TYPO.etiquette}>Détails</Text>
           <Text style={TYPO.micro}>{detail}</Text>
@@ -139,3 +144,25 @@ const s = feuille(() => StyleSheet.create({
   boutonTexte: { color: couleurs.blanc, fontSize: 16, fontWeight: "500", textAlign: "center" },
   fermer: { minHeight: CIBLE, alignItems: "center", justifyContent: "center" },
 }));
+
+/* « Copier la citation » : le texte vient de @repere/core (citation), la même forme partout. Web : presse-papiers ; un
+   refus du navigateur le dit (jamais un faux « copiée »). Téléphone : la feuille de partage du système (« Copier » y est). */
+function BoutonCitation({ citation: c, source }: { citation: Citation; source: InfoSource }) {
+  const [etat, setEtat] = useState<"" | "ok" | "echec">("");
+  const texte = citationTexte({ phrase: c.phrase, producteur: source.producteur, date: source.maj || source.releve || null, lien: c.lien || null });
+  if (!texte) return null;
+  const web = Platform.OS === "web";
+  const agir = async () => {
+    if (!web) { Share.share({ message: texte }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(texte); setEtat("ok"); } catch { setEtat("echec"); }
+  };
+  return (
+    <View style={{ gap: PAS }}>
+      <Pressable onPress={agir} accessibilityRole="button" accessibilityLabel={web ? "Copier la citation" : "Partager la citation"}
+        style={({ pressed }) => [s.bouton, { backgroundColor: couleurs.encre }, pressed && enfonce(true)]}>
+        <Text style={[s.boutonTexte, { color: couleurs.sol }]}>{web ? "Copier la citation" : "Partager la citation"}</Text>
+      </Pressable>
+      {etat ? <Text style={TYPO.micro} accessibilityLiveRegion="polite">{etat === "ok" ? "Citation copiée : la phrase, sa source, sa date et le lien." : "Le navigateur a refusé la copie."}</Text> : null}
+    </View>
+  );
+}
