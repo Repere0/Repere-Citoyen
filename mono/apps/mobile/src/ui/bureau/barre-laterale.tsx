@@ -70,7 +70,9 @@ export function BarreLaterale() {
   const chemin = usePathname();
   const { mode, setChoix } = useTheme();
   return (
-    <View testID="barre-laterale" accessibilityRole="navigation" aria-label="Navigation principale"
+    <View testID="barre-laterale" role={Platform.OS === "web" ? "navigation" : undefined} aria-label="Navigation principale"
+      /* Bench du 08/12/2026 (Claire, Pixel Tablet) : Android refuse le rôle « navigation » et l'app plantait au
+         lancement dès que la tablette prenait cette barre (#90). Le rôle n'existe que sur le web. */
       /* Seconde passe (porteur, 25/11/2026) : un fond un ton plus soutenu que la page, pour que la barre se lise comme
          un cadre ; l'entrée active prend le fond des cartes. */
       style={{ width: LARGEUR_BARRE, borderRightWidth: 1, borderRightColor: couleurs.trait, backgroundColor: couleurs.carte }}>

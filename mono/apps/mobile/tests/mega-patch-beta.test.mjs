@@ -16,7 +16,10 @@ test("thème (P1) : avant le premier profil, le téléphone suit le thème du sy
 
 test("clavier (P1) : l'étape 1 évite le clavier sur Android aussi, et défile", () => {
   const s = lire("src/ui/bienvenue.tsx");
-  assert.match(s, /<KeyboardAvoidingView behavior="padding"/, "padding sur les deux plateformes (Android bord à bord n'a plus adjustResize)");
+  /* Bench du 08/12/2026 (Léa, vrai Pixel 7) : le padding de KeyboardAvoidingView ne suffisait pas sur Android bord à
+     bord. iOS le garde ; Android ajoute la hauteur réelle du clavier sous le contenu (tablette-p0.test.mjs). */
+  assert.match(s, /<KeyboardAvoidingView behavior=\{Platform\.OS === "ios" \? "padding" : undefined\}/);
+  assert.match(s, /paddingBottom: clavier/, "Android : la hauteur du clavier est compensée");
   assert.match(s, /<ScrollView[^>]*keyboardShouldPersistTaps="handled"/, "le contenu défile, et « Commencer » reste touchable clavier ouvert");
 });
 
