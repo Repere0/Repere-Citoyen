@@ -22,6 +22,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`b90e2bf`](https://github.com/Repere0/Repere-Citoyen/commit/b90e2bf2d30497bee0806e3ef3c63f821547f02a) 2026-12-08 — Merge pull request #93 from Repere0/feat/mega-patch-v1.2
+- [`bb89d64`](https://github.com/Repere0/Repere-Citoyen/commit/bb89d64a01ba5e14e9e2564629780589a81c110c) 2026-12-08 — V1.2 : très grand texte ([[0019-plafonds-de-taille-de-texte|ADR 0019]]), quiz (palier 40, fin, erreurs), accessibilité VoiceOver
+- [`89e243e`](https://github.com/Repere0/Repere-Citoyen/commit/89e243e557c34bc025d134a3643d9f177605df64) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`d7f7da5`](https://github.com/Repere0/Repere-Citoyen/commit/d7f7da57ebd972bc08403356f32839fb26151858) 2026-12-08 — Merge pull request #92 from Repere0/fix/tablette-p0
 - [`7ddb329`](https://github.com/Repere0/Repere-Citoyen/commit/7ddb329cb2eedf57952029e444f7dbb90d603666) 2026-12-08 — Barre de vote : barre et légende partagent les mêmes pourcentages (101 % à l'accueil)
 - [`b4f97c0`](https://github.com/Repere0/Repere-Citoyen/commit/b4f97c0a06171c37d65786825ee6a200f006b851) 2026-12-08 — P0 tablette : plantage au lancement (rôle « navigation ») + P1 clavier sur Android
@@ -34,7 +37,4 @@ genere: true
 - [`072ad30`](https://github.com/Repere0/Repere-Citoyen/commit/072ad30c23e1efbaf4b133acad190b609244710f) 2026-12-08 — Merge pull request #90 from Repere0/fix/bench-corrections
 - [`91ba616`](https://github.com/Repere0/Repere-Citoyen/commit/91ba616ba5ac351df68c67260c7d990e20fc5e75) 2026-12-08 — Bench du 08/12/2026 : six corrections (partage, clavier, feuille de source, recherche, quiz, tablette)
 - [`30a7ef2`](https://github.com/Repere0/Repere-Citoyen/commit/30a7ef2447009ee924bac67f0dd0833238a0e43f) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
-- [`3f0034d`](https://github.com/Repere0/Repere-Citoyen/commit/3f0034d32fc2ef44d00611eeed61557bbda2e8d3) 2026-12-08 — Fusion #89 : V1.1 recodée (Ctrl+K, Copier la citation, liens profonds, états vides illustrés)
-- [`7b97840`](https://github.com/Repere0/Repere-Citoyen/commit/7b97840e9ac8219a12b88ef98a8d400ce7d5d886) 2026-12-08 — fix(core) : slugNom sans expression lente, ancre bornée à 200 caractères (alerte CodeQL)
-- [`c747b9d`](https://github.com/Repere0/Repere-Citoyen/commit/c747b9dfaee531e55bd0c5a6dec93015fef55dfc) 2026-12-08 — Merge remote-tracking branch 'origin/main' into fix/v1-1-recovery
 
