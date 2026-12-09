@@ -1,0 +1,100 @@
+{
+ "_lisez_moi": "Portails OUVERTS publiant des délibérations au schéma SCDL (porteur, 09/12/2026). Aucune page de mairie (D28, ADR 0005). Opendatasoft : le collecteur prend sur chaque portail les jeux qui portent les colonnes delib_objet, delib_date, delib_id. data.gouv.fr : les jeux nommés ici, plus ceux que l'API trouve au schéma scdl/deliberations avec une zone en Île-de-France. Repérés par recherche le 09/12/2026, vérifiés par la collecte du runner (le conteneur de développement ne joint pas ces sites).",
+ "sources": [
+  {
+   "type": "opendatasoft",
+   "domaine": "data.grandparissud.fr",
+   "note": "agglomération Grand Paris Sud (Essonne et Seine-et-Marne)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "evrycourcouronnes-grandparissud.opendatasoft.com",
+   "note": "Évry-Courcouronnes, jeu deliberations0 (SCDL, depuis 2020)",
+   "insee": "91228"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "lisses-grandparissud.opendatasoft.com",
+   "note": "Lisses",
+   "insee": "91340"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "corbeil-essonnes-grandparissud.opendatasoft.com",
+   "note": "Corbeil-Essonnes",
+   "insee": "91174"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "opendata.paris.fr",
+   "note": "Paris",
+   "insee": "75056"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "data.issy.com",
+   "note": "Issy-les-Moulineaux (délibérations depuis 2016)",
+   "insee": "92040"
+  },
+  {
+   "type": "datagouv",
+   "jeu": "deliberations-du-conseil-municipal-de-pontault-combault",
+   "note": "Pontault-Combault, schéma scdl/deliberations",
+   "insee": "77373"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "data.meudon.fr",
+   "insee": "92048",
+   "note": "Meudon : portail sans jeu au schéma SCDL à l'essai du 09/12/2026 (le jeu data.gouv.fr « deliberations-20 » renvoyait une erreur 404, retiré)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "bondoufle-grandparissud.opendatasoft.com",
+   "insee": "91086",
+   "note": "Bondoufle : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "cesson-grandparissud.opendatasoft.com",
+   "insee": "77067",
+   "note": "Cesson : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "nandy-grandparissud.opendatasoft.com",
+   "insee": "77326",
+   "note": "Nandy : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "lieusaint-grandparissud.opendatasoft.com",
+   "insee": "77251",
+   "note": "Lieusaint : portail confirmé par l'essai du 09/12/2026"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "etiolles-grandparissud.opendatasoft.com",
+   "insee": "91225",
+   "note": "Étiolles : portail confirmé par l'essai du 09/12/2026"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "saintry-sur-seine-grandparissud.opendatasoft.com",
+   "insee": "91577",
+   "note": "Saintry-sur-Seine : portail confirmé par l'essai du 09/12/2026"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "vert-saint-denis-grandparissud.opendatasoft.com",
+   "insee": "77495",
+   "note": "Vert-Saint-Denis : portail confirmé par l'essai du 09/12/2026"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "cachan.opendatasoft.com",
+   "insee": "94016",
+   "note": "Cachan : portail attesté (OpenDataArchives, 09/12/2026)"
+  }
+ ]
+}

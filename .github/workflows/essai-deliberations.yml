@@ -1,0 +1,45 @@
+# ESSAI DU COLLECTEUR DE DÉLIBÉRATIONS EN RÉSEAU RÉEL (porteur, 09/12/2026).
+# Le conteneur de développement ne joint ni data.gouv.fr ni les portails Opendatasoft : seul le runner le peut.
+# À chaque modification du collecteur ou de son registre, il interroge les vraies sources et exige au moins
+# 10 communes d'Île-de-France couvertes. Lecture seule : rien n'est publié ni enregistré, les sorties sont un artefact.
+name: Essai des délibérations (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/collecte-deliberations.mjs"
+      - "mono/scripts/deliberations/**"
+      - ".github/workflows/essai-deliberations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Collecter (au moins 10 communes)
+        working-directory: mono
+        env:
+          COMMUNES_MIN: "10"
+        run: node scripts/collecte-deliberations.mjs "$RUNNER_TEMP/deliberations"
+      - name: Mesurer le poids des fichiers publiés
+        if: always()
+        working-directory: ${{ runner.temp }}/deliberations
+        run: |
+          for f in *.json; do echo "$f - $(wc -c < "$f") octets, $(gzip -9c "$f" | wc -c) compresse"; done
+      - name: Garder les sorties
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deliberations-essai
+          path: ${{ runner.temp }}/deliberations/
+          retention-days: 7

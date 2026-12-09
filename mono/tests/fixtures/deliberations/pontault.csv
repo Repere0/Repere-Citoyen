@@ -1,0 +1,5 @@
+COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_MATIERE_CODE;DELIB_MATIERE_NOM;DELIB_OBJET;BUDGET_ANNEE;BUDGET_NOM;PREF_ID;PREF_DATE;VOTE_EFFECTIF;VOTE_REEL;VOTE_POUR;VOTE_CONTRE;VOTE_ABSTENTION;DELIB_URL
+Pontault-Combault;21770373500017;2023-12-01;2023-12-14;7.1;Décisions budgétaires;"Budget primitif 2024 ; vote du budget principal";2024;Budget principal;077-217703735-20231214-2023-12-01-DE;2023-12-18;39;37;30;7;0;https://www.pontault-combault.fr/delib/2023-12-01.pdf
+Pontault-Combault;21770373500017;2023-12-02;2023-12-14;8.4;Aménagement du territoire;Convention avec l'établissement public foncier;;;;;39;37;37;0;0;https://www.pontault-combault.fr/delib/2023-12-02.pdf
+Pontault-Combault;21770373500017;2023-12-02;2023-12-14;8.4;Aménagement du territoire;Convention avec l'établissement public foncier (doublon);;;;;39;37;37;0;0;https://www.pontault-combault.fr/delib/2023-12-02.pdf
+Pontault-Combault;21770373500017;;2023-12-14;1.1;Marchés publics;Sans numéro : ligne ignorée;;;;;;;;;;

@@ -186,6 +186,9 @@ node scripts/scrutins-details.mjs ./scripts ../data/brut_Questions_gouvernement 
   || avertir "Questions au Gouvernement non rafraichies - le reste de l application continue"
 node scripts/collecte-questions-ecrites.mjs ./scripts ../data/brut_Questions_ecrites/json \
   || avertir "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue"
+# Deliberations d'Ile-de-France (09/12/2026) : portails ouverts au schema SCDL, un fichier par departement.
+node scripts/collecte-deliberations.mjs ./scripts/deliberations-sortie \
+  || avertir "deliberations non rafraichies - le reste de l application continue"
 ) || avertir "scrutins-details.mjs a echoue — le detail des votes ne sera pas publie"
 
 # ------------- 3 quater bis. LES DEUX RELEVES DU MONOREPO, REFAITS ICI

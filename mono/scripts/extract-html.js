@@ -1290,6 +1290,19 @@ async function extraire() {
     } else console.warn("decoupage-idf.json absent : le découpage IDF ne sera pas publié");
   }
 
+  /* Délibérations d'Île-de-France (09/12/2026) : un fichier par département et meta.json, recopiés s'ils sont valides
+     (v = 1, une source, une liste). Le journal des erreurs de collecte reste sur le runner. */
+  {
+    const dir = path.join(ICI, "deliberations-sortie");
+    const valide = f => { try { const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); return d && d.v === 1 && d.source && (Array.isArray(d.decisions) || Array.isArray(d.par_source)) ? d : null; } catch { return null; } };
+    const fichiers = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^(\d{2}|meta)\.json$/.test(f)) : [];
+    if (fichiers.length && fichiers.every(valide)) {
+      const dest = path.join(SORTIE, "deliberations");
+      fs.rmSync(dest, { recursive: true, force: true }); fs.mkdirSync(dest, { recursive: true });
+      for (const f of fichiers) ecrire(path.join(dest, f), valide(f));
+      console.log("deliberations : " + fichiers.length + " fichier(s)");
+    } else if (fichiers.length) console.warn("::warning::deliberations invalides : rien n'est publie, la publication precedente reste");
+  }
   for (const [nom, releve, etiquette] of [["questions-gouvernement", questionsGouvernement, "QAG"], ["questions-ecrites", questionsEcrites, "questions ecrites"]]) {
     if (!releve) continue;
     ecrire(path.join(SORTIE, nom + "-index.json"), releve);

@@ -7,7 +7,8 @@ de la dernière collecte et « En erreur » quand elle a échoué (journal `data
 Règles de tenue :
 
 - une ligne par source, dans le tableau ci-dessous, huit colonnes ;
-- **Statut** vaut `Intégrée`, `À intégrer` ou `Refusée` (et `En erreur` n'est jamais écrit à la main : il vient du journal) ;
+- **Statut** vaut `Intégrée`, `À intégrer`, `Indisponible` (la source ne répond plus ; porteur, 09/12/2026) ou `Refusée`
+  (et `En erreur` n'est jamais écrit à la main : il vient du journal) ;
 - **Clé de collecte** : la clé de `outils/collecte.py` quand la source y est téléchargée chaque matin, sinon vide ;
 - ce qui n'a pas été vérifié s'écrit « à vérifier », jamais deviné.
 
@@ -32,7 +33,16 @@ Règles de tenue :
 | Photos d'élus et de candidats | Wikimedia Commons | https://commons.wikimedia.org | Images sous licence libre | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement | CSV | ODbL | annuelle (2012, 2017, 2023) | À intégrer | |
 | Population des communes | Insee (via l'API Découpage administratif) | https://geo.api.gouv.fr/communes | JSON | Licence ouverte | annuelle | À intégrer | |
-| Délibérations des collectivités (schéma SCDL) | Collectivités, sur data.gouv.fr | https://schema.data.gouv.fr/scdl/deliberations/ | CSV | variable selon la collectivité | à chaque conseil | À intégrer | |
+| Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | https://evrycourcouronnes-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Lisses | Ville de Lisses (Opendatasoft) | https://lisses-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | https://bondoufle-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Cesson | Commune de Cesson (Opendatasoft) | https://cesson-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Nandy | Commune de Nandy (Opendatasoft) | https://nandy-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Cachan | Ville de Cachan (Opendatasoft) | https://cachan.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations d'Issy-les-Moulineaux | Ville d'Issy-les-Moulineaux (Opendatasoft) | https://data.issy.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations du Pré-Saint-Gervais (2003-2021) | Ville du Pré-Saint-Gervais (data.gouv.fr) | https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021 | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
+| Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | https://www.data.gouv.fr/datasets/deliberations-23 | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
 | Marchés publics (données essentielles) | Ministère de l'Économie (via data.gouv.fr) | https://www.data.gouv.fr/api/1/datasets/r/2551ad40-584a-42fd-b3cc-e8906183287e | JSON | à vérifier | quotidienne | À intégrer | |
 | Résultats électoraux | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/datasets/donnees-des-elections-agregees | CSV | Licence ouverte (à vérifier) | à chaque scrutin | À intégrer | |
 | Déclarations de patrimoine et d'intérêts | HATVP | https://www.hatvp.fr/open-data/ | XML | Licence ouverte | continue | Refusée | |
@@ -42,3 +52,17 @@ Règles de tenue :
 - **HATVP** : invariant 8 du produit, « jamais le patrimoine d'un élu ».
 - Les sites HTML des mairies ne figurent pas ici : leur lecture est interdite (D28, ADR 0005). Seuls leurs flux RSS
   officiels sont lus (ADR 0007), un par mairie, recensés par `mono/scripts/collecte-rss-mairies.mjs`.
+
+## Points à vérifier
+
+- **Questions écrites (Assemblée nationale)** : le portail ne liste que l'archive de la 16e législature ; l'adresse de la
+  17e est déduite du modèle des autres archives. Première collecte : le 10/12/2026 au matin (journal
+  `data/journal_collecte.json`, clé `questions_ecrites`). Si elle échoue : statut `Indisponible` ici (décision du
+  porteur, 09/12/2026).
+- **Délibérations** : collectées chaque matin par `mono/scripts/collecte-deliberations.mjs` depuis le registre
+  `mono/scripts/deliberations/sources-idf.json` (portails ouverts seulement, D28) et les jeux que data.gouv.fr trouve au
+  schéma SCDL en Île-de-France. Essai en réseau réel du 09/12/2026 : 10 communes (Cesson, Nandy, Pontault-Combault,
+  Bondoufle, Évry-Courcouronnes, Lisses, Issy-les-Moulineaux, Le Pré-Saint-Gervais, Cachan, Villejuif). La licence est
+  celle de chaque jeu, non relevée une à une (à vérifier). Portails du registre sans jeu SCDL ce jour-là : Grand Paris
+  Sud (agglomération), Corbeil-Essonnes, Paris, Meudon, Lieusaint, Étiolles, Saintry-sur-Seine, Vert-Saint-Denis.
+
