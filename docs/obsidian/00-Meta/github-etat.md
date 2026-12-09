@@ -22,6 +22,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`e59a2cb`](https://github.com/Repere0/Repere-Citoyen/commit/e59a2cb87c87015d7ce3a047cbe56b66ed99650b) 2026-12-09 — Collecte du 09/12/2026
+- [`4d770d0`](https://github.com/Repere0/Repere-Citoyen/commit/4d770d04aa23ced76c6b8169f32478677eeacdf3) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`521b28e`](https://github.com/Repere0/Repere-Citoyen/commit/521b28ec160ca029c8b43efbea3a8d8452680349) 2026-12-09 — Merge pull request #103 from Repere0/feat/v2-deliberations
 - [`0b08fcf`](https://github.com/Repere0/Repere-Citoyen/commit/0b08fcf20da6dfbed34626a75e8a9232dd5a75cd) 2026-12-09 — Délibérations : l'échantillon CSV des tests versionné (exception à « *.csv » pour les échantillons seulement)
 - [`f609363`](https://github.com/Repere0/Repere-Citoyen/commit/f609363fc02538b894b5785ad725d027ee00b503) 2026-12-09 — Délibérations : test cité par la CI, YAML de l'essai corrigé, catalogue des sources (10 communes, statut Indisponible)
@@ -35,6 +37,4 @@ genere: true
 - [`266ceec`](https://github.com/Repere0/Repere-Citoyen/commit/266ceec134519a6e8df1e97b46f5d3995be4ec96) 2026-12-09 — Délibérations : rattachement « Ville de », commune de la source en repli, diagnostic des rejets
 - [`a2af592`](https://github.com/Repere0/Repere-Citoyen/commit/a2af59248435772510608621f709fcd3a98828fc) 2026-12-09 — Délibérations : la table des communes versionnée (scripts/decoupage-idf.json)
 - [`e29b4c4`](https://github.com/Repere0/Repere-Citoyen/commit/e29b4c477b01e38dd6832ba25541199a0bdb53c6) 2026-12-09 — Délibérations : collecteur des portails ouverts (SCDL), essai en réseau réel sur le runner
-- [`fc260e8`](https://github.com/Repere0/Repere-Citoyen/commit/fc260e814deee7ec1246813fbafde7b2451fa2c1) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`cd102d1`](https://github.com/Repere0/Repere-Citoyen/commit/cd102d1f5a48a0fc56f644bea95bb04aca78c6eb) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 
