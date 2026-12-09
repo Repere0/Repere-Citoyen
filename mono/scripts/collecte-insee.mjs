@@ -22,11 +22,13 @@ export function colonnes(entete) {
   const k = entete.map(x => String(x).toLowerCase());
   const trouve = motifs => k.find(c => motifs.some(m => m.test(c))) ?? null;
   return {
-    code: trouve([/^codgeo$/, /^code_?commune/, /^code_?insee/, /^insee/, /^code$/, /^com$/]),
+    code: trouve([/^geocode_commune$/, /^codgeo$/, /^code_?commune/, /^code_?insee/]),
+    pays: trouve([/^geocode_country$/]),
     annee: trouve([/^annee$/, /^année$/, /^year$/, /^millesime/]),
-    taux: trouve([/^taux/, /chomage$/]),
-    chomeurs: trouve([/^pop_chomeurs/, /chomeurs/]),
-    actifs: trouve([/^pop_actifs/, /actifs/]),
+    /* En-tête réel (essai du 09/12/2026) : valeur = taux, numerateur = chômeurs, denominateur = actifs. */
+    taux: trouve([/^valeur$/, /^taux/]),
+    chomeurs: trouve([/^numerateur$/, /^pop_chomeurs/]),
+    actifs: trouve([/^denominateur$/, /^pop_actifs/]),
   };
 }
 
@@ -45,7 +47,9 @@ export function extraire(texteCommunes, texteFrance, codesIdf) {
   if (!c.code || !c.annee || (!c.taux && !(c.chomeurs && c.actifs))) throw new Error("colonnes non reconnues (communes) : " + Object.keys(lc[0]).join(","));
   if (!cf.annee || (!cf.taux && !(cf.chomeurs && cf.actifs))) throw new Error("colonnes non reconnues (France) : " + Object.keys(lf[0]).join(","));
   const annee = String(Math.max(...lf.map(l => Number(l[cf.annee])).filter(Number.isFinite)));
-  const france = lf.find(l => String(l[cf.annee]) === annee);
+  /* La France ENTIÈRE (FR_TOT, hors Mayotte), pas la métropole : le fichier donne les trois, l'écran dit laquelle. */
+  const france = lf.find(l => String(l[cf.annee]) === annee && (!cf.pays || l[cf.pays] === "FR_TOT"));
+  if (!france) throw new Error("ligne FR_TOT introuvable pour " + annee);
   const communes = {};
   for (const l of lc) {
     const code = String(l[c.code] || "").padStart(5, "0");
@@ -55,7 +59,7 @@ export function extraire(texteCommunes, texteFrance, codesIdf) {
   }
   const tf = tauxDe(france, cf);
   if (tf === null) throw new Error("taux de la France introuvable pour " + annee);
-  return { annee, france: { taux: Math.round(tf * 10) / 10 }, communes };
+  return { annee, france: { taux: Math.round(tf * 10) / 10, territoire: "France entière (hors Mayotte)" }, communes };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
