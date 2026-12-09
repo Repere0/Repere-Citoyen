@@ -1,0 +1,44 @@
+# Catalogue des sources de données de Repère
+
+La référence, tenue à la main (porteur, 09/12/2026). `scripts/sync-sources.mjs` en tire une note par source dans le coffre
+Obsidian (`docs/obsidian/09-Sources/`) et y ajoute, pour les sources de la collecte du matin (clé renseignée), la date
+de la dernière collecte et « En erreur » quand elle a échoué (journal `data/journal_collecte.json`).
+
+Règles de tenue :
+
+- une ligne par source, dans le tableau ci-dessous, huit colonnes ;
+- **Statut** vaut `Intégrée`, `À intégrer` ou `Refusée` (et `En erreur` n'est jamais écrit à la main : il vient du journal) ;
+- **Clé de collecte** : la clé de `outils/collecte.py` quand la source y est téléchargée chaque matin, sinon vide ;
+- ce qui n'a pas été vérifié s'écrit « à vérifier », jamais deviné.
+
+| Source | Producteur | Adresse | Format | Licence | Fréquence | Statut | Clé de collecte |
+|---|---|---|---|---|---|---|---|
+| Réunions et agenda | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | agenda_an |
+| Acteurs, mandats et organes | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | organes_an |
+| Questions au Gouvernement | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_gouvernement/Questions_gouvernement.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | questions_gouvernement |
+| Questions écrites | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | questions_ecrites |
+| Scrutins publics | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | scrutins_an |
+| Dossiers législatifs | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | dossiers_an |
+| Plan de l'hémicycle | Assemblée nationale | https://www.assemblee-nationale.fr/dyn/vos-deputes/hemicycle | HTML officiel | à vérifier | à chaque recomposition | Intégrée | |
+| Sénateurs (base ODSEN) | Sénat | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv | CSV | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | senateurs |
+| Agenda du Sénat | Sénat | https://www.senat.fr/aglae/Global/ical.ics | iCalendar | à vérifier | quotidienne | Intégrée | |
+| Communes et cantons par circonscription | Ministère de l'Intérieur | https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4 | CSV | Licence ouverte | figée (découpage de 2010) | Intégrée | circos_min |
+| Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b | CSV | Licence ouverte | à chaque scrutin législatif | Intégrée | circos_bv |
+| Répertoire national des élus | Ministère de l'Intérieur | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ | CSV | Licence ouverte | mensuelle (à vérifier) | Intégrée | |
+| Comptes des communes | OFGL | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ | JSON (API Opendatasoft) | Licence ouverte | annuelle | Intégrée | |
+| Base officielle des codes postaux | La Poste | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux | CSV | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | |
+| Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
+| Annuaire de l'administration | DILA (Service-Public) | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration | JSON (API Opendatasoft) | Licence ouverte | quotidienne | Intégrée | |
+| Photos d'élus et de candidats | Wikimedia Commons | https://commons.wikimedia.org | Images sous licence libre | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | |
+| Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement | CSV | ODbL | annuelle (2012, 2017, 2023) | À intégrer | |
+| Population des communes | Insee (via l'API Découpage administratif) | https://geo.api.gouv.fr/communes | JSON | Licence ouverte | annuelle | À intégrer | |
+| Délibérations des collectivités (schéma SCDL) | Collectivités, sur data.gouv.fr | https://schema.data.gouv.fr/scdl/deliberations/ | CSV | variable selon la collectivité | à chaque conseil | À intégrer | |
+| Marchés publics (données essentielles) | Ministère de l'Économie (via data.gouv.fr) | https://www.data.gouv.fr/api/1/datasets/r/2551ad40-584a-42fd-b3cc-e8906183287e | JSON | à vérifier | quotidienne | À intégrer | |
+| Résultats électoraux | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/datasets/donnees-des-elections-agregees | CSV | Licence ouverte (à vérifier) | à chaque scrutin | À intégrer | |
+| Déclarations de patrimoine et d'intérêts | HATVP | https://www.hatvp.fr/open-data/ | XML | Licence ouverte | continue | Refusée | |
+
+## Pourquoi « Refusée »
+
+- **HATVP** : invariant 8 du produit, « jamais le patrimoine d'un élu ».
+- Les sites HTML des mairies ne figurent pas ici : leur lecture est interdite (D28, ADR 0005). Seuls leurs flux RSS
+  officiels sont lus (ADR 0007), un par mairie, recensés par `mono/scripts/collecte-rss-mairies.mjs`.
