@@ -43,16 +43,10 @@
    "insee": "77373"
   },
   {
-   "type": "datagouv",
-   "jeu": "deliberations-20",
-   "note": "Meudon (depuis 2020) ; schéma SCDL à vérifier",
-   "insee": "92048"
-  },
-  {
    "type": "opendatasoft",
    "domaine": "data.meudon.fr",
    "insee": "92048",
-   "note": "Meudon : le jeu data.gouv.fr renvoie vers ce portail (404 sur l'export CSV, 09/12/2026)"
+   "note": "Meudon : portail sans jeu au schéma SCDL à l'essai du 09/12/2026 (le jeu data.gouv.fr « deliberations-20 » renvoyait une erreur 404, retiré)"
   },
   {
    "type": "opendatasoft",

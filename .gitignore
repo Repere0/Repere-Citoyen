@@ -48,6 +48,7 @@ mono/scripts/questions-gouvernement-index.json
 mono/scripts/questions-gouvernement/
 mono/scripts/questions-ecrites-index.json
 mono/scripts/questions-ecrites/
+mono/scripts/deliberations-sortie/
 
 # Python compile : cree par outils/test_collecte.py (banc de la chaine, #81),
 # il faisait refuser chaque enregistrement quotidien par la liste blanche du
