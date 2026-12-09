@@ -52,10 +52,11 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;
   verifier(Math.abs(await x("dep-92") - await x("dep-95")) < 2 && Math.abs(await x("dep-91") - await x("dep-92")) < 2, "carte : les cases d'une même colonne sont alignées");
-  /* Cockpit (décision 4) : ligne 1 en 4 + 4 + 4, trois cartes de même largeur sur la même ligne. */
-  const l1 = await page.getByTestId("colonnes-4").evaluateAll(es => es.slice(0, 3).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
-  verifier(l1.length === 3 && l1.every(([, y]) => Math.abs(y - l1[0][1]) < 2) && l1.every(([, , w]) => Math.abs(w - l1[0][2]) < 3) && l1[0][0] < l1[1][0] && l1[1][0] < l1[2][0],
-    `xl : ligne 1 en trois cartes égales côte à côte (${JSON.stringify(l1)})`);
+  /* Cockpit (décision 4, amendée par le porteur le 09/12/2026 : « l'infographie prime sur la symétrie ») : ligne 1 en
+     4 + 5 + 4, la carte « Qui décide » au milieu, plus large ; les deux autres de même largeur, sur la même ligne. */
+  const l1 = await page.getByTestId("rangee").first().evaluate(r => [...r.children].map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), e.dataset.testid]; }));
+  verifier(l1.length === 3 && l1.every(([, y]) => Math.abs(y - l1[0][1]) < 2) && Math.abs(l1[0][2] - l1[2][2]) < 3 && l1[1][2] > l1[0][2] * 1.2 && l1[1][3] === "colonnes-5" && l1[0][0] < l1[1][0] && l1[1][0] < l1[2][0],
+    `xl : ligne 1 en 4 + 5 + 4, « Qui décide » au milieu et plus large (${JSON.stringify(l1)})`);
   await page.getByTestId("tour-passer").click(); await page.waitForTimeout(400);
   verifier(await page.getByTestId("tour-guide").count() === 0, "« J'ai compris » ferme le tour guidé");
   await page.reload({ waitUntil: "networkidle" }); await page.getByTestId("tableau-de-bord").waitFor({ timeout: 15000 });
@@ -100,7 +101,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   const td = page.getByTestId("tableau-de-bord").last();
   await td.waitFor({ timeout: 15000 }); await page.waitForTimeout(800);
   const spans = await td.locator('[data-testid="rangee"]').evaluateAll(rs => rs.map(r => [...r.children].map(c => c.getAttribute("data-testid")).join("+")));
-  const attendu = ["colonnes-4+colonnes-4+colonnes-4", "colonnes-8+colonnes-4"];
+  const attendu = ["colonnes-4+colonnes-5+colonnes-4", "colonnes-8+colonnes-4"];
   verifier(JSON.stringify(spans) === JSON.stringify(attendu), `${larg} px : rangées ${spans.join(" | ")}`);
   const ids = await td.locator('[data-testid^="widget-"]:not([data-testid="widget-source"])').evaluateAll(l => l.map(e => e.getAttribute("data-testid")));
   verifier(JSON.stringify(ids) === JSON.stringify(["widget-commune", "widget-qui-decide", "widget-votes", "widget-agenda", "widget-mot"]), `${larg} px : les cinq widgets du cockpit, dans l'ordre (${ids.join(", ")})`);
