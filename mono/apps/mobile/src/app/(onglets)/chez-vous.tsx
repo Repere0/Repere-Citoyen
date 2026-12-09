@@ -26,7 +26,7 @@
  * cette information ? » ; celle du traitement par Repere en en-tete.
  *
  * RIEN N'EST CALCULE ICI : @repere/core derive, lib/absences.ts dit les absences. */
-import { DeliberationsRecentes } from "../../ui/deliberations";
+import { CarteDeliberations } from "../../ui/deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pression } from "../../ui/pression";
 import { useEffect, useState } from "react";
@@ -216,8 +216,9 @@ export default function ChezVous() {
               quitte l'accueil ; les projets aidés restent entiers dans Finances, à un geste (« Où va cet argent ? »). */}
           {/* D31 : l'actu locale de la semaine (communes pilotes), avec la commune. */}
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
-          {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, chargées seulement ici, à l'ouverture de la commune. */}
-          {choix ? <DeliberationsRecentes insee={choix.insee} dep={d.dep} nom={nom} /> : null}
+          {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, une carte (le nombre, la dernière) vers l'écran
+              « Délibérations » ; chargées seulement ici, à l'ouverture de la commune. */}
+          {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
 
           {/* QUI DÉCIDE, À CHAQUE NIVEAU : les deux élus les plus proches, puis toute la chaîne à un geste. */}
           <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}

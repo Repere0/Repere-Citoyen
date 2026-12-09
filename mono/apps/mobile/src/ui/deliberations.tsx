@@ -9,7 +9,8 @@
  *   invariant 5 ; et l'accueil du téléphone tient en 2 écrans). Portails ouverts seulement (D28, ADR 0005). */
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { THEMES_DELIBERATION, dateFr, deliberationsCommune } from "@repere/core";
+import { router } from "expo-router";
+import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune } from "@repere/core";
 import { chargerDeliberations } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
@@ -23,13 +24,10 @@ type Paquet = { v: number; maj: string; source: { producteur: string; schema: st
 
 const PAR_PAGE = 5;
 
-export function DeliberationsRecentes({ insee, dep, nom, compact = false }: { insee: string; dep: string; nom: string; compact?: boolean }) {
+/* Le paquet du département, demandé au montage seulement (une fois par session : chargerSocle le garde en mémoire). */
+function usePaquet(dep: string) {
   const [paquet, setPaquet] = useState<Paquet | null>(null);
   const [etat, setEtat] = useState<"chargement" | "pret" | "absent">("chargement");
-  const [saisie, setSaisie] = useState("");
-  const [theme, setTheme] = useState<string | null>(null);
-  const [nombre, setNombre] = useState(PAR_PAGE);
-
   useEffect(() => {
     let vivant = true;
     setEtat("chargement"); setPaquet(null);
@@ -40,6 +38,35 @@ export function DeliberationsRecentes({ insee, dep, nom, compact = false }: { in
     }, () => { if (vivant) setEtat("absent"); });
     return () => { vivant = false; };
   }, [dep]);
+  return { paquet, etat };
+}
+
+/* L'ACCUEIL DU TÉLÉPHONE (porteur, 09/12/2026 : « carte et écran dédié ») : le nombre et la dernière délibération, puis
+   l'écran « Délibérations ». Rien sans délibérations ouvertes (accueil en 2 écrans). */
+export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: string; nom: string }) {
+  const { paquet, etat } = usePaquet(dep);
+  const toutes = useMemo(() => deliberationsCommune(paquet, insee) as Decision[], [paquet, insee]);
+  if (etat !== "pret" || !toutes.length) return null;
+  const derniere = toutes[0];
+  return (
+    <Pressable testID="carte-deliberations" onPress={() => router.push("/deliberations")} accessibilityRole="link"
+      accessibilityLabel={`Délibérations du conseil municipal : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations ${de(nom)}.`}
+      style={({ pressed }) => [{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }, pressed && enfonce(true)]}>
+      <Text style={TYPO.etiquette}>Délibérations du conseil municipal</Text>
+      <Text style={TYPO.corps} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{dateFr(derniere.date)}</Text> · {derniere.sujet}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
+        <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} en données ouvertes</Text>
+        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir →</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep: string; nom: string }) {
+  const { paquet, etat } = usePaquet(dep);
+  const [saisie, setSaisie] = useState("");
+  const [theme, setTheme] = useState<string | null>(null);
+  const [nombre, setNombre] = useState(PAR_PAGE);
 
   const toutes = useMemo(() => deliberationsCommune(paquet, insee) as Decision[], [paquet, insee]);
   const filtrees = useMemo(() => deliberationsCommune(paquet, insee, { saisie, theme }) as Decision[], [paquet, insee, saisie, theme]);

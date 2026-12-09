@@ -2,7 +2,8 @@
  * Paquet de test servi à la place de /data/deliberations/77.json (la première collecte réelle est celle du lendemain) ;
  * commune choisie : Pontault-Combault (77373). Mobile 390 x 844 et ordinateur 1440 x 900.
  *   - chargement à la demande : rien n'est demandé tant que la page de la commune n'est pas ouverte ;
- *   - section visible, 5 délibérations, la plus récente d'abord, date en toutes lettres, « Voir l'acte » ouvre l'acte ;
+ *   - téléphone : une carte sur l'accueil, puis l'écran « Délibérations » ; ordinateur : la section sur la page ;
+ *   - 5 délibérations, la plus récente d'abord, date en toutes lettres, « Voir l'acte » ouvre l'acte ;
  *   - recherche et thèmes ; « Voir 5 de plus » ; une commune sans délibérations : aucune section.
  * Usage : node apps/mobile/tests/deliberations-web.mjs http://localhost:8811 [captures] */
 import { createRequire } from "node:module";
@@ -32,6 +33,16 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(demandes.length === 0, `${nom} : rien n'est téléchargé hors de la page de la commune (${demandes.length} demande)`);
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   verifier(demandes.length === 1 && /\/deliberations\/77\.json$/.test(demandes[0]), `${nom} : le paquet du département est demandé à l'ouverture de la commune (${demandes.join(", ")})`);
+  /* Téléphone (porteur, 09/12/2026) : une carte sur l'accueil, puis l'écran « Délibérations » ; ordinateur : la section. */
+  if (nom === "mobile") {
+    const carte = page.getByTestId("carte-deliberations");
+    await carte.scrollIntoViewIfNeeded().catch(() => {});
+    const t = await carte.innerText().catch(() => "");
+    verifier(await carte.isVisible() && /20 novembre 2026/.test(t) && /12 délibérations/.test(t), `${nom} : la carte de l'accueil (nombre et dernière délibération) (${t.replace(/\n/g, " | ")})`);
+    verifier(await page.getByTestId("deliberations").count() === 0, `${nom} : pas de liste sur l'accueil (2 écrans)`);
+    await carte.click(); await page.waitForTimeout(1500);
+    verifier(/\/deliberations/.test(page.url()) && demandes.length === 1, `${nom} : la carte ouvre l'écran « Délibérations », sans nouveau téléchargement (${page.url()})`);
+  }
   const section = page.getByTestId("deliberations");
   await section.scrollIntoViewIfNeeded().catch(() => {});
   verifier(await section.isVisible() && /Délibérations récentes/.test(await section.innerText()), `${nom} : la section « Délibérations récentes » est visible`);

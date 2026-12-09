@@ -130,7 +130,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           </View>
           <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
           {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, chargées à l'ouverture de la commune seulement. */}
-          {choix ? <DeliberationsRecentes compact insee={choix.insee} dep={d.dep} nom={nom} /> : null}
+          {choix ? <DeliberationsRecentes insee={choix.insee} dep={d.dep} nom={nom} /> : null}
         </Panneau>
 
         {/* 2. L'ARGENT */}

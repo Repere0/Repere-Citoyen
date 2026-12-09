@@ -151,3 +151,10 @@ test("adresse : un fichier par département, jamais par commune ; code invalide 
   for (const faux of ["77373", "", "../x", null]) assert.throws(() => c.adresseDeliberations(faux), /invalide/);
   assert.equal(typeof c.chargerDeliberations, "function");
 });
+
+test("magasin : le paquet d'un département est gardé (hors ligne, sans retéléchargement) ; une clé de commune ne l'est jamais", async () => {
+  const { estDonneePublique } = await import("../packages/data-utils/src/store.js");
+  const paquet = { v: 1, maj: "2026-12-09", source: { producteur: "x" }, decisions: [] };
+  assert.equal(estDonneePublique("delib:77", paquet), true, "« delib » rangé par département, comme « proj »");
+  assert.equal(estDonneePublique("delib:77373", paquet), false, "jamais un code de commune");
+});
