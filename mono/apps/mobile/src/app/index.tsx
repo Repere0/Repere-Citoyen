@@ -59,6 +59,7 @@ import { LARGEUR_TABLETTE, useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de, que } from "@repere/core";
+import { BoutonContour } from "../ui/liens-premium";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
    Dark Luxury en sombre). Il était sombre en toutes circonstances depuis le 30/10/2026. */
@@ -668,9 +669,15 @@ export default function Accueil() {
                   </View>
                 ) : null}
                 {retenue && nomRetenue ? (
-                  <Carte echelon="ville" titre="Votre commune, sur cet appareil">
-                    <Texte fort>{nomRetenue}</Texte>
-                    <Bouton texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
+                  /* 09/12/2026 (porteur, « la zone est moche ») : plus d'en-tête en capitales sur deux lignes, ni de point ni
+                     d'étiquette « Commune » qui redisait la même chose. Une ligne discrète, puis le nom en grand. */
+                  <Carte>
+                    <View style={{ gap: PAS }}>
+                      <Text style={[TYPO.note, { color: D.sourd }]} {...niveauTitre(2)}>Votre commune, sur cet appareil</Text>
+                      <Text style={[TYPO.question, { color: D.encre }]}>{nomRetenue}</Text>
+                    </View>
+                    {/* 09/12/2026 (porteur, hotfix premium) : un bouton contour avec une flèche, plus une masse blanche. */}
+                    <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
                 ) : null}

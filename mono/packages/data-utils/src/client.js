@@ -646,7 +646,9 @@ export async function chargerScrutinsSolennels({ delaiMs = 8000 } = {}) {
 export async function chargerScrutinsSolennelsRecents({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SOR", adresseScrutinsSolennelsRecents(), delaiMs);
 }
-export async function chargerQuestionsGouvernementIndex({ delaiMs = 8000 } = {}) {
+/* 20 s (8 avant le 09/12/2026) : l'index pèse 706 Ko, quatre fois un fichier de département ; sur un réseau mobile
+   moyen, 8 s ne suffisaient pas et l'écran disait « pas encore sur cet appareil ». */
+export async function chargerQuestionsGouvernementIndex({ delaiMs = 20000 } = {}) {
   return chargerSocle("socle:QGI", adresseQuestionsGouvernementIndex(), delaiMs);
 }
 export async function chargerQuestionGouvernementLot(lot, { delaiMs = 8000 } = {}) {

@@ -10,7 +10,7 @@
  * marquees « ESSAI », jamais publiees : les fichiers reels peuvent etre absents ou vides.
  * Pour chaque carte :
  *   - l'image fait 1080 x 1920 et pese plus de 10 Ko (elle n'est pas vide) ;
- *   - le logo est present (anneau de 34 px) ;
+ *   - le logo est present (anneau de 40 px depuis le hotfix premium du 09/12/2026) ;
  *   - chaque texte a un contraste d'au moins 4,5:1 sur le fond de la carte ;
  *   - la derniere ligne dit la source.
  * CE QU'IL NE MESURE PAS : le PNG produit sur telephone par react-native-view-shot
@@ -81,7 +81,7 @@ async function controler(nom) {
     const lum = c => { const v = (c.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number).map(x => x / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const fond = lum(getComputedStyle(e).backgroundColor);
     const ratio = c => { const l = lum(c); return (Math.max(l, fond) + 0.05) / (Math.min(l, fond) + 0.05); };
-    const logo = [...e.querySelectorAll("div")].some(d => { const r = d.getBoundingClientRect(); return Math.round(r.width) === 34 && Math.round(r.height) === 34; });
+    const logo = [...e.querySelectorAll("div")].some(d => { const r = d.getBoundingClientRect(); return Math.round(r.width) === 40 && Math.round(r.height) === 40; });
     const textes = [...e.querySelectorAll("div[dir=auto]")].filter(t => t.textContent.trim() && !t.querySelector("div[dir=auto]"));
     const faibles = textes.map(t => ({ t: t.textContent.trim().slice(0, 30), r: ratio(getComputedStyle(t).color) })).filter(x => x.r < 4.5)
       /* le badge de groupe porte son propre fond : son texte se mesure sur ce fond (BadgeGroupe, ADR 0001) */

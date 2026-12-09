@@ -40,6 +40,7 @@ import { defilerVers } from "../../ui/defiler";
 import { useMeta } from "../../lib/meta";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { useTheme } from "../../lib/themeChoix";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 
 /* L'AIGUILLEUR EN UN GESTE (maquette Stitch, 09/11/2026) : un sujet de la vie courante ouvre le
    niveau qui en décide. Les phrases reprennent celles de la chaîne (COMPETENCES, @repere/core) et
@@ -265,7 +266,9 @@ export default function QuiDecide() {
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
-          <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }}
+          {/* 09/12/2026 (porteur, « moins de scroll ») : les sujets aussi sur une seule ligne qu'on fait glisser. */}
+          <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="sujets-qui-decide" showsHorizontalScrollIndicator={false}
+            style={{ flexGrow: 0, marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 2, paddingHorizontal: PAS * 4 }}
             accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
             {SUJETS.map(x => {
               const on = sujet === x.cle;
@@ -280,7 +283,7 @@ export default function QuiDecide() {
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
           {/* 02/12/2026 (porteur) : l'ancre du défilement. Un niveau ou un sujet choisi amène ici, en douceur. */}
           <View ref={ancre} testID="ancre-niveaux" style={{ gap: PAS * 3 }}>
           {(() => {

@@ -11,10 +11,10 @@
  */
 :root {
   /* les cinq échelons — GELÉS, ne pas modifier */
-  --e-ville:  #707070;
-  --e-agglo:  #8a8a8a;
+  --e-ville:  #626a8a;
+  --e-agglo:  #0e7490;
   --e-dept:   #b45309;
-  --e-region: #6d28d9;
+  --e-region: #a8409e;
   --e-france: #1d1d1f;
 
   /* neutres : amplitude RGB <= 24 */

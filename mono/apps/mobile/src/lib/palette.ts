@@ -71,9 +71,10 @@ const NEUTRES_SOMBRE: Neutres = {
    fournisseur de thème ; il prend ces neutres directement, selon le mode du système. */
 export const NEUTRES_FILET = Object.freeze({ clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE });
 /* Les cartes de partage gardent le sombre chaud du 23/11 : leurs modèles A à D sont validés tels quels. */
+/* 09/12/2026 (porteur, hotfix premium) : la carte de partage en sombre par défaut, Zinc-900 et texte blanc. Sourd 7,6:1. */
 const NUIT_CARTE: Neutres = {
-  sol: "#141311", carte: "#1F1E1B", encre: "#F5F4F0", sourd: "#9C9A92",
-  trait: "#2B2A26", voile: "#2A2823", blanc: "#ffffff", lien: "#F5F4F0",
+  sol: "#18181B", carte: "#27272A", encre: "#FFFFFF", sourd: "#A1A1AA",
+  trait: "#3F3F46", voile: "#27272A", blanc: "#ffffff", lien: "#FFFFFF",
 };
 
 /* L'INTERFACE RESTE NEUTRE (décision du porteur, 09/11/2026, après la PR #181) : noir, ivoire,
@@ -101,9 +102,10 @@ export const ECHELONS_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
    12:1. Clair : valeurs de main, inchangées. */
 /* 01/12/2026 (C9, puis C14) : teintes de la commune et de l'intercommunalité recalculées sur leurs gris, même dose. */
 export const TEINTES_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
-  clair: { ville: "#EAEAEA", agglo: "#F2F2F2", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8" },
+  /* 09/12/2026 (ADR 0020) : commune, interco et région recalculées sur leurs teintes bijou, sous l'amplitude 22. */
+  clair: { ville: "#E0E1E8", agglo: "#D6E7EC", dept: "#f7ece4", region: "#EED9EC", france: "#ecebe8" },
   /* 28/11/2026 : recalculées sur la carte Zinc-900, même dose d'échelon qu'avant ; « France » devient un gris neutre. */
-  sombre: { ville: "#1D1D20", agglo: "#202023", dept: "#302118", region: "#1F192C", france: "#1F1F22" },
+  sombre: { ville: "#272831", agglo: "#17262D", dept: "#302118", region: "#352035", france: "#1F1F22" },
 };
 
 export const NEUTRES_PAR_MODE: Record<Mode, Neutres> = { clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE };

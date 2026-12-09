@@ -9,13 +9,17 @@
  * de cinq boutons qui montrent la carte d'un niveau. Les anneaux apparaissent du centre vers l'extérieur ; rien ne bouge
  * avec « Réduire les animations » (useApparition le respecte). */
 import { useRef, type ComponentRef } from "react";
-import { Animated, Platform, Pressable, Text, View, type GestureResponderEvent } from "react-native";
+import { Animated, Platform, Pressable, ScrollView, Text, View, type GestureResponderEvent } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
+import { CIBLE, couleurs, OMBRE, PAS, POLICE, RAYON, TEINTES, TYPO, type Echelon } from "../lib/theme";
+import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
 
 const ORDRE: Echelon[] = ["ville", "agglo", "dept", "region", "france"];
-const EPAISSEUR = 3;
+/* 09/12/2026 (porteur, hotfix premium : « couleurs fades ») : trait de 3 à 5 px, et chaque anneau est un disque plein
+   de la teinte de son échelon, posé sur le suivant avec une ombre douce : les bandes se lisent comme des marches. */
+const EPAISSEUR = 5;
+const OMBRE_ANNEAU = () => ({ shadowColor: OMBRE.shadowColor, shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 });
 /* 24 (20 avant le 08/12/2026) : les noms des anneaux (16 px de haut) gardent 8 px d'écart au moins. */
 const PAS_ANNEAU = 24;
 const CENTRE = 56;
@@ -30,7 +34,7 @@ function Anneau({ e, rang, exterieur, k = 1 }: { e: Echelon; rang: number; exter
   return (
     <>
       <Animated.View testID="anneau" style={{ position: "absolute", width: diametre, height: diametre, borderRadius: diametre / 2,
-        borderWidth: EPAISSEUR, borderColor: couleurs[e], opacity: apparition,
+        borderWidth: EPAISSEUR, borderColor: couleurs[e], backgroundColor: TEINTES[e], ...OMBRE_ANNEAU(), opacity: apparition,
         transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }} />
       <Animated.Text testID="nom-anneau" style={{ position: "absolute", top: (exterieur - diametre) / 2 - 8, paddingHorizontal: 4,
         backgroundColor: couleurs.sol, color: couleurs.encre, fontSize: 12, lineHeight: 16, fontFamily: POLICE.texteGras, opacity: apparition }}>
@@ -86,7 +90,9 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, 
       <Text style={[TYPO.note, { textAlign: "center" }]}>Aucun niveau ne commande aux autres. Touchez un cercle.</Text>
       {/* 02/12/2026 (porteur) : une rangée de puces au lieu d'une pile de cinq lignes (~260 px mesurés) ; l'institution
           reste dans le nom lu par le lecteur d'écran et sur la carte du niveau. */}
-      <View testID="legende-niveaux" accessibilityRole="list" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }}>
+      {/* 09/12/2026 (porteur, « moins de scroll ») : une seule ligne de puces, qu'on fait glisser ; le contenu remonte. */}
+      <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="legende-niveaux" accessibilityRole="list" showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0, marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 2, paddingHorizontal: PAS * 4 }}>
         {presents.map(n => {
           const on = actif === n.echelon;
           return (
@@ -99,7 +105,7 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, 
             </Pressable>
           );
         })}
-      </View>
+      </ScrollView>
       </>}
     </View>
   );

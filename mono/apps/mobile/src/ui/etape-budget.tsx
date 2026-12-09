@@ -21,11 +21,22 @@ export function EtapeBudget({ n, titre, detail }: { n: number; titre: string; de
 }
 
 
+/* 09/12/2026 (porteur, hotfix premium, « condense les étapes 1 et 2 ») : les deux étapes sur une seule ligne compacte,
+   reliées par une flèche ; elles passent à la ligne si l'écran est trop étroit. Les mots de la loi ne changent pas. */
 export function EtapesBudget({ maire }: { maire: string | null }) {
+  const etape = (n: number, titre: string, detail?: string | null) => (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }} accessible accessibilityLabel={`Étape ${n} : ${titre}${detail ? `. ${detail}` : ""}`}>
+      <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
+        <Text style={[TYPO.micro, { fontFamily: POLICE.section, color: couleurs.encre }]}>{n}</Text>
+      </View>
+      <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{titre}{detail ? <Text style={{ color: couleurs.sourd, fontFamily: POLICE.texte }}>{` (${detail})`}</Text> : null}</Text>
+    </View>
+  );
   return (
-    <View style={{ gap: PAS * 3 }} testID="etapes-budget">
-      <EtapeBudget n={1} titre="Le maire propose le budget" detail={maire} />
-      <EtapeBudget n={2} titre="Le conseil municipal vote ce budget" />
+    <View testID="etapes-budget" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
+      {etape(1, "Le maire propose le budget", maire)}
+      <Text style={[TYPO.note, { color: couleurs.sourd }]} accessible={false} importantForAccessibility="no">→</Text>
+      {etape(2, "Le conseil municipal vote ce budget")}
     </View>
   );
 }

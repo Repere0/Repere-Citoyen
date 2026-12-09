@@ -8,7 +8,7 @@ import { useRef, useState } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform, Pressable, Text, View } from "react-native";
 import { dateFr } from "@repere/core";
-import { couleurs, CIBLE } from "../../lib/theme";
+import { couleurs, CIBLE, TYPO } from "../../lib/theme";
 import { useSelection } from "../../lib/selection";
 import { lienDeLaPage, slugDe } from "../../lib/adresse-web";
 import { lienPublic } from "../../lib/adresse-publique";
@@ -31,7 +31,7 @@ async function copier(texte: string): Promise<boolean> {
     return false;
   }
 }
-export function BoutonCopierLien({ icone = false }: { icone?: boolean }) {
+export function BoutonCopierLien({ icone = false, compact = false }: { icone?: boolean; compact?: boolean }) {
   const { choix } = useSelection();
   const [etat, setEtat] = useState<"" | "ok" | "echec">("");
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -45,9 +45,12 @@ export function BoutonCopierLien({ icone = false }: { icone?: boolean }) {
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Copier le lien de cette page"
       style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", paddingHorizontal: 8, ...enfonce(pressed) })}>
       {icone && !etat ? <Ionicons name="share-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" /> : (
-        <Text style={{ fontSize: 17, color: couleurs.lien, fontWeight: "500" }} accessibilityLiveRegion="polite">
-          {etat === "ok" ? "Lien copié" : etat === "echec" ? "Copie impossible" : "Copier le lien"}
-        </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          {compact ? <Ionicons name="link-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
+          <Text style={compact ? [TYPO.note, { color: couleurs.sourd, fontWeight: "500" }] : { fontSize: 17, color: couleurs.lien, fontWeight: "500" }} accessibilityLiveRegion="polite">
+            {etat === "ok" ? "Lien copié" : etat === "echec" ? "Copie impossible" : "Copier le lien"}
+          </Text>
+        </View>
       )}
     </Pressable>
   );

@@ -39,8 +39,9 @@ test("theme — le clair garde les valeurs de l'application (aucune régression 
     /* Neutralité (porteur, 28/11/2026) : famille Zinc, aucun gris bleuté. */
     { sol: "#FAFAFA", carte: "#FFFFFF", encre: "#18181B", sourd: "#52525B", trait: "#E4E4E7", voile: "#F4F4F5", lien: "#18181B" },
   );
+  /* 09/12/2026 (ADR 0020) : teintes de la commune, de l'interco et de la région recalculées sur les teintes bijou. */
   assert.deepEqual(TEINTES_PAR_MODE.clair, {
-    ville: "#EAEAEA", agglo: "#F2F2F2", dept: "#f7ece4", region: "#efe7fb", france: "#ecebe8",
+    ville: "#E0E1E8", agglo: "#D6E7EC", dept: "#f7ece4", region: "#EED9EC", france: "#ecebe8",
   });
   assert.deepEqual(ECHELONS_PAR_MODE.clair, { ...ECHELONS }, "le clair garde les cinq couleurs d'echelon, France comprise");
   assert.equal(OMBRE_PAR_MODE.clair.shadowColor, "#18181B");
@@ -77,15 +78,9 @@ for (const m of ["clair", "sombre"]) {
 }
 
 /* ---- 3. elements non textuels (points, traits, barres) : 3:1 --------- */
-/* Exception connue et MESUREE, non corrigee : en sombre, l'echelon « region »
-   (#6d28d9, fixe par l'invariant 7) tombe a 2,37:1 sur la carte. Les cinq
-   couleurs d'echelon sont gelees ; la changer est une decision du fondateur. Le
-   test fige la valeur : si elle bouge, il echoue et oblige a relire. */
-/* 2,35 depuis la carte sombre #1F1E1B (DA premium, 07/11/2026 ; 2,37 sur #1F1D1A) : le point
-   reçoit toujours le contour de l'encre (SEUIL_POINT). */
-/* 25/11/2026 (refonte premium, carte sombre #171D26) : 2,38. */
-/* 28/11/2026 (neutralité, carte Zinc-900 #18181B) : 2,49. */
-const EXCEPTIONS_NON_TEXTE = { "sombre:region": 2.49 };
+/* Exception levée le 09/12/2026 (ADR 0020, teintes bijou) : la région, violette, tombait à 2,49:1 sur la carte sombre ;
+   la prune y tient 3,28:1. Plus aucune exception : chaque échelon atteint 3:1 dans les deux thèmes. */
+const EXCEPTIONS_NON_TEXTE = {};
 for (const m of ["clair", "sombre"]) {
   test(`theme ${m} — chaque echelon atteint 3:1 sur la carte, exception documentee exceptee`, () => {
     const carte = NEUTRES_PAR_MODE[m].carte;
@@ -214,7 +209,7 @@ test("theme — les cartes de partage ont une palette fixe, sombre (D5), indépe
     assert.match(s, /NEUTRES_CARTE/, `${f} doit lire NEUTRES_CARTE (palette.ts)`);
   }
   assert.doesNotMatch(lire(path.join(SRC, "app", "partager.tsx")), /backgroundColor: cl\./, "partager.tsx ne dessine plus de carte");
-  assert.match(lire(path.join(SRC, "ui", "partage", "carte-story.tsx")), /<Logo size=\{34\} c=\{P\} \/>/, "le logo des cartes prend la palette de carte");
+  assert.match(lire(path.join(SRC, "ui", "partage", "carte-story.tsx")), /<Logo size=\{40\} c=\{P\} \/>/, "le logo des cartes prend la palette de carte (40 px depuis le hotfix premium du 09/12/2026)");
 });
 
 /* userInterfaceStyle « automatic » n'agit sur Android qu'avec expo-system-ui

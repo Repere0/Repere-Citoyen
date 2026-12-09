@@ -30,16 +30,12 @@ test("C8 : la carte « Cette semaine au Parlement » vit dans l'onglet « Le cal
   assert.match(lire("app/(onglets)/a-venir.tsx"), /<SemaineParlement\b/);
 });
 
-test("C9 : aucun bleu ni bleu-sarcelle parmi les couleurs d'échelon", () => {
-  for (const [nom, hex] of Object.entries(ECHELONS)) {
-    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-    if (d < 0.1) continue; /* un gris ou un noir */
-    const teinte = (max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
-    const h = (teinte + 360) % 360;
-    /* Du sarcelle au bleu : de 170 à 250 degrés (le violet de la région, vers 263, n'en est pas). */
-    assert.ok(!(h >= 170 && h <= 250), `${nom} ${hex} est un bleu (teinte ${Math.round(h)} degrés)`);
-  }
+/* C9 (01/12/2026, « aucun bleu ni bleu-sarcelle ») est remplacée par l'ADR 0020 (porteur, 09/12/2026, teintes bijou :
+   l'interco devient pétrole). Ce qui reste : aucune teinte d'échelon ne reprend une couleur de vote. */
+test("ADR 0020 (remplace C9) : aucune couleur d'échelon n'est une couleur de vote", async () => {
+  const { COULEURS_VOTE, COULEURS_VOTE_DALTONIEN } = await import("../src/lib/palette.ts");
+  const votes = [...Object.values(COULEURS_VOTE), ...Object.values(COULEURS_VOTE_DALTONIEN)].map(c => String(c).toLowerCase());
+  for (const [nom, hex] of Object.entries(ECHELONS)) assert.ok(!votes.includes(hex.toLowerCase()), `${nom} ${hex} est une couleur de vote`);
 });
 
 test("C10 : « Calendrier » dans la barre d'onglets, « Le calendrier » en titre de l'écran", async () => {
@@ -48,11 +44,11 @@ test("C10 : « Calendrier » dans la barre d'onglets, « Le calendrier » en tit
   assert.equal((await import("../../../packages/core/src/libelles.js")).LIBELLES.calendrierOnglet, "Calendrier");
 });
 
-test("C14 (seconde passe) : la commune est un gris neutre, distinct de toutes les couleurs de la jauge du budget", async () => {
+/* C14 (01/12/2026, « la commune en gris ») est remplacée par l'ADR 0020 (ardoise). Ce qui reste : la commune ne
+   reprend aucune couleur de la jauge du budget. */
+test("ADR 0020 (remplace C14) : la commune ne reprend aucune couleur de la jauge du budget", async () => {
   const { JAUGE_BUDGET_PAR_MODE } = await import("../src/lib/palette.ts");
   const hex = ECHELONS.ville.toLowerCase();
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-  assert.ok(Math.max(r, g, b) - Math.min(r, g, b) <= 8, `la commune ${hex} n'est pas un gris`);
   const jauge = Object.values(JAUGE_BUDGET_PAR_MODE).flatMap(m => Object.values(m)).map(c => String(c).toLowerCase());
   assert.ok(!jauge.includes(hex), `la commune ${hex} reprend une couleur de la jauge (${jauge.join(", ")})`);
 });

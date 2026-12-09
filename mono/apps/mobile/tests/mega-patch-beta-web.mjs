@@ -61,7 +61,11 @@ const PROFIL = { prenom: "Test", prenomRepondu: true, animationsReduites: true, 
   for (const chemin of ["/", "/qui-decide"]) {
     await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
     const coupees = await page.evaluate(() => [...document.querySelectorAll('[role="button"],[role="checkbox"]')]
-      .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left < innerWidth && r.right > innerWidth + 1; }).map(e => (e.innerText || "").trim()));
+      .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left < innerWidth && r.right > innerWidth + 1; })
+      /* 09/12/2026 (porteur, hotfix premium) : les puces de « Qui décide » sont sur une ligne qui glisse ; une puce coupée
+         au bord y est voulue (elle dit « il y en a d'autres »), à condition que la ligne défile vraiment. */
+      .filter(e => { let p = e.parentElement; while (p) { const cs = getComputedStyle(p); if (/auto|scroll/.test(cs.overflowX) && p.scrollWidth > p.clientWidth + 1) return false; p = p.parentElement; } return true; })
+      .map(e => (e.innerText || "").trim()));
     verifier(coupees.length === 0, `${chemin} : aucune puce coupée au bord droit (${coupees.join(", ")})`);
   }
   const anneaux = await page.evaluate(() => [...document.querySelectorAll('[data-testid="nom-anneau"]')].map(e => { const r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, lh: parseFloat(getComputedStyle(e).lineHeight), fs: parseFloat(getComputedStyle(e).fontSize) }; }).sort((a, b) => a.t - b.t));

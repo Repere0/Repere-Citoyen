@@ -15,15 +15,18 @@ export function QuizStory({ refCarte, rang, score }: {
      Repère ne compare personne (ADR 0010). */
   score?: { justes: number; total: number };
 }) {
-  const P = NEUTRES_CARTE.ivoire;
+  /* 09/12/2026 (porteur, hotfix premium) : la carte du quiz passe en sombre (Zinc-900, texte blanc). */
+  const P = NEUTRES_CARTE.nuit;
   return (
-    <CarteStory refCarte={refCarte} fond="ivoire" filet source="Définitions : dictionnaire citoyen de Repère." invitation="Jouer au quiz civique"
-      etiquette={<Etiquette fond="ivoire" texte="Quiz civique" />}
+    <CarteStory refCarte={refCarte} fond="nuit" filet source="Définitions : dictionnaire citoyen de Repère." invitation="Jouer au quiz civique"
+      etiquette={<Etiquette fond="nuit" texte="Quiz civique" />}
       corps={score ? <>
-        <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 22, lineHeight: 28 }}>J'ai eu</Text>
-        <Text style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 110, lineHeight: 116, letterSpacing: -4, fontVariant: ["tabular-nums"] }}>{`${score.justes}/${score.total}`}</Text>
-        <Text style={{ fontFamily: POLICE.section, color: P.encre, fontSize: 22, lineHeight: 28 }}>au quiz civique de Repère.</Text>
-        <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 16, lineHeight: 22 }}>Mon rang : {rang}</Text>
+        <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 20, lineHeight: 24 }}>J'ai eu</Text>
+        <Text style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 116, lineHeight: 118, letterSpacing: -4, fontVariant: ["tabular-nums"] }}>{`${score.justes}/${score.total}`}</Text>
+        <Text style={{ fontFamily: POLICE.section, color: P.encre, fontSize: 20, lineHeight: 26 }}>au quiz civique de Repère.</Text>
+        <View style={{ alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: P.carte, borderWidth: 1, borderColor: P.trait }}>
+          <Text style={{ fontFamily: POLICE.texteMoyen, color: P.encre, fontSize: 15, lineHeight: 20 }}>Mon rang : {rang}</Text>
+        </View>
       </> : <>
         <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 20, lineHeight: 28 }}>J'ai atteint le rang de</Text>
         <Text style={{ fontFamily: POLICE.affiche, fontSize: rang.length > 14 ? 40 : 52, lineHeight: rang.length > 14 ? 46 : 58, letterSpacing: -1, color: P.encre }}>{rang}</Text>
