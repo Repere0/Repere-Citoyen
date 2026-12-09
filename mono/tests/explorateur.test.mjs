@@ -29,7 +29,16 @@ test("recherche : chaque mot tapé commence un mot du texte, sans accents ; date
   assert.deepEqual(r.resultats.map(x => [x.sorte, x.cle]), [["deliberation", "a"], ["vote", "4012"]]);
   assert.equal(r.resultats[0].lien, "https://exemple.fr/a.pdf");
   assert.equal(rechercheDocumentaire({ saisie: "ecole", deliberations, scrutins }).total, 1);
-  assert.equal(rechercheDocumentaire({ saisie: "udget", deliberations, scrutins }).total, 0);
+  assert.equal(rechercheDocumentaire({ saisie: "dget", deliberations, scrutins }).total, 0);
+});
+
+test("tolérance (porteur, 10/12/2026) : casse, accents, pluriel, faute de frappe ; jamais le milieu d'un mot", () => {
+  const d = [{ id: "x", date: "2025-01-01", sujet: "Décision modificative BUDGÉTAIRE n° 2" }, { id: "y", date: "2025-01-02", sujet: "Vote des budgets annexes" }];
+  for (const saisie of ["budget", "BUDGET", "Budgét", "budjet", "budgetaire"]) {
+    assert.ok(rechercheDocumentaire({ saisie, deliberations: d }).total >= 1, saisie);
+  }
+  assert.equal(rechercheDocumentaire({ saisie: "budget", deliberations: d }).total, 2);
+  assert.equal(rechercheDocumentaire({ saisie: "dget", deliberations: d }).total, 0);
 });
 
 test("filtres : l'année, puis le thème (règle fixe des délibérations)", () => {

@@ -6,12 +6,12 @@
  * agrégat pré-calculé). Une année non publiée n'est pas inventée : elle n'est pas dans la série. Comparaison factuelle,
  * annoncée comme calcul (invariant 3 amendé, ADR 0002), jamais un rang.
  *
- * RECHERCHE DOCUMENTAIRE : des mots-clés (chaque mot tapé doit commencer un mot du texte, sans accents : la règle de
- * recherche.js), dans les objets des délibérations de la commune et les titres des scrutins publics de l'Assemblée.
+ * RECHERCHE DOCUMENTAIRE : des mots-clés, sans casse ni accents ; chaque mot tapé doit commencer un mot du texte, ou en
+ * être à une faute de frappe près pour 5 lettres et plus (correspondFlou, la règle de la recherche des communes), dans les objets des délibérations de la commune et les titres des scrutins publics de l'Assemblée.
  * Aucune IA, aucun résumé : un extrait du texte publié, sa date, sa sorte. Ordre : la date, la plus récente d'abord. */
 import { valeur } from "./comptes.js";
 import { THEMES_DELIBERATION, themesDeliberation } from "./deliberations.js";
-import { correspond, motsCible, motsRecherche, mots } from "./recherche.js";
+import { correspondFlou, motsCible, motsRecherche, mots } from "./recherche.js";
 
 export const AGREGAT_MEDIANE = 1; /* « Dépenses totales » : le seul agrégat dont la médiane régionale est pré-calculée. */
 
@@ -51,7 +51,7 @@ export const THEMES_EXPLORATEUR = THEMES_DELIBERATION.map(t => ({ cle: t.cle, li
 export function rechercheDocumentaire({ saisie, theme = null, annee = null, deliberations = [], scrutins = [], max = 50 }) {
   const cherches = motsRecherche(saisie);
   if (!cherches.length || mots(saisie).join("").length < 2) return { resultats: [], total: 0 };
-  const garde = (texte, date) => correspond(cherches, motsCible(texte))
+  const garde = (texte, date) => correspondFlou(cherches, motsCible(texte))
     && (!annee || String(date).slice(0, 4) === String(annee))
     && (!theme || themesDeliberation({ sujet: texte }).includes(theme));
   const tous = [
