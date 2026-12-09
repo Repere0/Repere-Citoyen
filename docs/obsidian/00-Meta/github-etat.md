@@ -22,6 +22,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`7e16748`](https://github.com/Repere0/Repere-Citoyen/commit/7e167484266097b67071da40b3c9a168f7908425) 2026-12-09 — Merge pull request #97 from Repere0/fix/mega-patch-v3
+- [`a960b18`](https://github.com/Repere0/Repere-Citoyen/commit/a960b18d3c48975bb9d54f3936ce97013b71b420) 2026-12-09 — Ordinateur : bannière « Être prévenu » bordée et suivant le thème, budget élargi, évolution en couleur, anneaux adaptés, Île-de-France teintée
+- [`a357ba4`](https://github.com/Repere0/Repere-Citoyen/commit/a357ba40e11bd875f0d0c2fbdf0c2e00ec3ba3e1) 2026-12-09 — Calendrier simplifié : semaine en cours, jours en accordéon, sujet court (règle fixe), titre officiel derrière un bouton
+- [`1f985e8`](https://github.com/Repere0/Repere-Citoyen/commit/1f985e865b3c9790ec3674ce633a5f5ae787d140) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`25c8ea0`](https://github.com/Repere0/Repere-Citoyen/commit/25c8ea09d22c98ca105b77a5bd62cffbe384e4ad) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`652d07d`](https://github.com/Repere0/Repere-Citoyen/commit/652d07da16dbf2c220dee587794cdbe95913d246) 2026-12-09 — Merge pull request #96 from Repere0/fix/premium-ux
 - [`a092f1c`](https://github.com/Repere0/Repere-Citoyen/commit/a092f1c3b6d0d4ce90f1293e1046297c3f38cbde) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
@@ -33,8 +37,4 @@ genere: true
 - [`1252772`](https://github.com/Repere0/Repere-Citoyen/commit/12527721338e0024aa346e508bd28c14924cee68) 2026-12-09 — Garde de palette : aucune valeur hexadécimale en clair hors de palette.ts (commentaire et test du logo)
 - [`9f1a6ad`](https://github.com/Repere0/Repere-Citoyen/commit/9f1a6adb55a8dec1cf4b533f475db7c63d7d8c3f) 2026-12-09 — P0 : le thème clair s'applique sur tous les écrans de l'ordinateur ; logo premium
 - [`713da7c`](https://github.com/Repere0/Repere-Citoyen/commit/713da7c57d0acd168ed0e94d56ff0b761b61cfb9) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`a5be1c1`](https://github.com/Repere0/Repere-Citoyen/commit/a5be1c1d514464a03dffb3d1b73cc95dbe135e42) 2026-12-09 — Merge pull request #94 from Repere0/docs/roadmap-v1.3
-- [`db962ae`](https://github.com/Repere0/Repere-Citoyen/commit/db962ae67ee12802b73adb326087701aeb1b6b0c) 2026-12-09 — Feuille de route V1.3 (gel de la V1.2, validation finale du 09/12/2026)
-- [`acfe36b`](https://github.com/Repere0/Repere-Citoyen/commit/acfe36b00d62eedfcf88203eeb5f8d42870c17fe) 2026-12-08 — Coffre Obsidian : synchro du 09/12/2026
-- [`b90e2bf`](https://github.com/Repere0/Repere-Citoyen/commit/b90e2bf2d30497bee0806e3ef3c63f821547f02a) 2026-12-08 — Merge pull request #93 from Repere0/feat/mega-patch-v1.2
 
