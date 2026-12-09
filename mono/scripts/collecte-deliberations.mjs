@@ -44,7 +44,11 @@ async function lignesOpendatasoft(domaine, lire) {
   const res = [], enErreur = [];
   for (const j of jeux) {
     const m = j.metas?.default || {};
-    const origine = m.source_domain_address && m.source_dataset ? { domaine: String(m.source_domain_address).replace(/^https?:\/\//, "").replace(/\/.*$/, ""), id: m.source_dataset } : { domaine, id: j.dataset_id };
+    /* Fédéré sans adresse d'origine, mais avec un domaine parent (Grand Paris Sud : parent_domain « grandparissud »,
+       journal de l'essai du 09/12/2026) : le jeu se lit chez le parent, sous le même identifiant. */
+    const origine = m.source_domain_address && m.source_dataset ? { domaine: String(m.source_domain_address).replace(/^https?:\/\//, "").replace(/\/.*$/, ""), id: m.source_dataset }
+      : m.federated && m.parent_domain && /^[a-z0-9-]+$/.test(String(m.parent_domain)) ? { domaine: `${m.parent_domain}.opendatasoft.com`, id: j.dataset_id }
+      : { domaine, id: j.dataset_id };
     /* Trois voies documentées de l'API, dans l'ordre : l'export v2.1, les enregistrements v2.1 (par pages), le
        téléchargement v1. La première qui répond est gardée ; sinon, le jeu est noté avec ses métadonnées de fédération. */
     const base = `https://${origine.domaine}/api`;
