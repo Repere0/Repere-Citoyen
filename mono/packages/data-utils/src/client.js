@@ -637,6 +637,19 @@ export async function chargerElusRegion(code, { delaiMs = 8000 } = {}) {
 export async function chargerCatalogueScrutins({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SCR", adresseScrutins(), delaiMs);
 }
+/* DÉLIBÉRATIONS (porteur, 09/12/2026) : un paquet par département, comme les projets (invariant 2 : l'adresse ne dit
+   jamais la commune). Demandé seulement à l'ouverture de la page d'une commune, jamais au lancement (le paquet de
+   l'Essonne pèse 157 Ko compressé, mesuré le 09/12). */
+export function adresseDeliberations(dep) {
+  const d = String(dep ?? "").toUpperCase();
+  if (!/^(\d{2,3}|2[AB])$/.test(d)) throw new Error("code de departement invalide : " + dep);
+  const url = `${BASE_DONNEES}/deliberations/${d}.json`;
+  if (adresseFautive(url)) throw new Error("adresse fautive composee : " + url);
+  return url;
+}
+export async function chargerDeliberations(dep, { delaiMs = 15000 } = {}) {
+  return chargerSocle("delib:" + String(dep).toUpperCase(), adresseDeliberations(dep), delaiMs);
+}
 export async function chargerVotes(dep, { delaiMs = 8000 } = {}) {
   return chargerSocle("vote:" + String(dep).toUpperCase(), adresseVotes(dep), delaiMs);
 }

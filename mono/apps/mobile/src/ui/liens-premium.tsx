@@ -8,15 +8,16 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
-export function LienFleche({ texte, onPress, icone, etiquette, role = "link", testID }: {
-  texte: string; onPress: () => void; icone?: keyof typeof Ionicons.glyphMap; etiquette?: string; role?: "link" | "button"; testID?: string;
+/* `gras` (09/12/2026) : sur les pages du bureau où chaque lien est noir et gras (desktop-ux-final-web.mjs). */
+export function LienFleche({ texte, onPress, icone, etiquette, role = "link", testID, gras = false }: {
+  texte: string; onPress: () => void; icone?: keyof typeof Ionicons.glyphMap; etiquette?: string; role?: "link" | "button"; testID?: string; gras?: boolean;
 }) {
   return (
     <Pressable onPress={onPress} accessibilityRole={role} accessibilityLabel={etiquette ?? texte} testID={testID}
       style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
       {icone ? <Ionicons name={icone} size={18} color={couleurs.lien} accessible={false} importantForAccessibility="no" /> : null}
-      <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>{texte}</Text>
-      <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]} accessible={false} importantForAccessibility="no">→</Text>
+      <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: gras ? POLICE.texteGras : POLICE.texteMoyen }]}>{texte}</Text>
+      <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: gras ? POLICE.texteGras : POLICE.texteMoyen }]} accessible={false} importantForAccessibility="no">→</Text>
     </Pressable>
   );
 }

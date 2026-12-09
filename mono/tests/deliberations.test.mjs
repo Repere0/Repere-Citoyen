@@ -119,3 +119,35 @@ test("registre réel : aucune source de type « page de mairie », chaque entré
   assert.ok(r.sources.length >= 5);
   for (const s of r.sources) assert.ok(["datagouv", "opendatasoft"].includes(s.type), JSON.stringify(s));
 });
+
+/* ---------- L'ÉCRAN (porteur, 09/12/2026, 15 h 36) : la règle du cœur, testée sans écran ---------- */
+test("deliberationsCommune : la commune seule, les plus récentes d'abord, recherche sans accents, thème par mots-clés", async () => {
+  const { deliberationsCommune, THEMES_DELIBERATION, themesDeliberation } = await import("../packages/core/src/index.js");
+  const paquet = { decisions: [
+    { id: "1", insee: "77373", date: "2023-12-14", sujet: "Budget primitif 2024 ; vote du budget principal", matiere: "Décisions budgétaires" },
+    { id: "2", insee: "77373", date: "2024-03-02", sujet: "Révision du plan local d'urbanisme", matiere: null },
+    { id: "3", insee: "77373", date: "2024-05-10", sujet: "Tableau des emplois : création de deux postes", matiere: "Fonction publique" },
+    { id: "4", insee: "77373", date: "2024-06-01", sujet: "Tarifs de la restauration scolaire", matiere: null },
+    { id: "5", insee: "77067", date: "2024-07-01", sujet: "Budget de Cesson", matiere: null },
+    { id: "6", insee: null, epci: "200057958", date: "2024-08-01", sujet: "Délibération de l'agglomération", matiere: null },
+  ] };
+  assert.deepEqual(deliberationsCommune(paquet, "77373").map(d => d.id), ["4", "3", "2", "1"], "la commune seule, la plus récente d'abord");
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { saisie: "urbanisme" }).map(d => d.id), ["2"]);
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { saisie: "revision plan" }).map(d => d.id), ["2"], "sans accents, plusieurs mots");
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { theme: "budget" }).map(d => d.id), ["4", "1"], "« tarifs » et « budget » sont du budget");
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { theme: "ecoles" }).map(d => d.id), ["4"]);
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { theme: "personnel" }).map(d => d.id), ["3"]);
+  assert.deepEqual(deliberationsCommune(paquet, "77373", { theme: "urbanisme" }).map(d => d.id), ["2"]);
+  assert.deepEqual(deliberationsCommune(paquet, "99999"), []);
+  assert.deepEqual(deliberationsCommune(null, "77373"), []);
+  assert.deepEqual(themesDeliberation(paquet.decisions[3]).sort(), ["budget", "ecoles"]);
+  assert.deepEqual(THEMES_DELIBERATION.map(t => t.cle), ["budget", "urbanisme", "personnel", "ecoles"]);
+  for (const t of THEMES_DELIBERATION) assert.match(t.libelle, /^[A-ZÉ]/);
+});
+
+test("adresse : un fichier par département, jamais par commune ; code invalide refusé", async () => {
+  const c = await import("../packages/data-utils/src/client.js");
+  assert.match(c.adresseDeliberations("77"), /\/deliberations\/77\.json$/);
+  for (const faux of ["77373", "", "../x", null]) assert.throws(() => c.adresseDeliberations(faux), /invalide/);
+  assert.equal(typeof c.chargerDeliberations, "function");
+});

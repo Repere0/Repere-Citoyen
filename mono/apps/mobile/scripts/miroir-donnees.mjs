@@ -90,6 +90,8 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
   for (const f of FICHIERS) await prendre(f);
   const depts = existsSync(join(dossier, "departments")) ? readdirSync(join(dossier, "departments")).filter(f => f.endsWith(".json")) : [];
   for (const d of depts) await prendre(`photos-elus/${d}`);
+  /* 09/12/2026 : les délibérations, produites par la collecte du matin (pas par l'extraction), un fichier par département. */
+  for (const d of depts) await prendre(`deliberations/${d}`);
   for (const rep of LOTS) {
     for (let n = 0; n < MAX_LOTS; n++) {
       const s = await prendre(`${rep}/${String(n).padStart(4, "0")}.json`);
