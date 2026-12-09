@@ -22,6 +22,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`25c8ea0`](https://github.com/Repere0/Repere-Citoyen/commit/25c8ea09d22c98ca105b77a5bd62cffbe384e4ad) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`652d07d`](https://github.com/Repere0/Repere-Citoyen/commit/652d07da16dbf2c220dee587794cdbe95913d246) 2026-12-09 — Merge pull request #96 from Repere0/fix/premium-ux
 - [`a092f1c`](https://github.com/Repere0/Repere-Citoyen/commit/a092f1c3b6d0d4ce90f1293e1046297c3f38cbde) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`c30a436`](https://github.com/Repere0/Repere-Citoyen/commit/c30a436731d8fb075d3d26f3a57888c86fe8c6e0) 2026-12-09 — Merge pull request #95 from Repere0/fix/theme-clair-pc
@@ -36,5 +37,4 @@ genere: true
 - [`db962ae`](https://github.com/Repere0/Repere-Citoyen/commit/db962ae67ee12802b73adb326087701aeb1b6b0c) 2026-12-09 — Feuille de route V1.3 (gel de la V1.2, validation finale du 09/12/2026)
 - [`acfe36b`](https://github.com/Repere0/Repere-Citoyen/commit/acfe36b00d62eedfcf88203eeb5f8d42870c17fe) 2026-12-08 — Coffre Obsidian : synchro du 09/12/2026
 - [`b90e2bf`](https://github.com/Repere0/Repere-Citoyen/commit/b90e2bf2d30497bee0806e3ef3c63f821547f02a) 2026-12-08 — Merge pull request #93 from Repere0/feat/mega-patch-v1.2
-- [`bb89d64`](https://github.com/Repere0/Repere-Citoyen/commit/bb89d64a01ba5e14e9e2564629780589a81c110c) 2026-12-08 — V1.2 : très grand texte ([[0019-plafonds-de-taille-de-texte|ADR 0019]]), quiz (palier 40, fin, erreurs), accessibilité VoiceOver
 
