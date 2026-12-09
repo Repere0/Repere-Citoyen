@@ -42,6 +42,7 @@ import { niveauTitre } from "../ui/titre";
 import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
+import { useTheme } from "../lib/themeChoix";
 
 type Resume = {
   n: string; d: string; t: string; ty: string; s: string;
@@ -290,6 +291,8 @@ function Onglets({ mode, setMode }: { mode: "votes" | "qag"; setMode: (m: "votes
 }
 
 export default function Scrutins() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string }>();
   const [mode, setMode] = useState<"votes" | "qag">(params.mode === "qag" ? "qag" : "votes");
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */

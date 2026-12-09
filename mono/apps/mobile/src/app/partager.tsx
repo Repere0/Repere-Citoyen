@@ -16,6 +16,7 @@ import { AvecDonnees, Page, Question } from "../ui/page";
 import { useApparition } from "../ui/mouvement";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { CartePartage } from "../ui/partage/carte-partage";
+import { useTheme } from "../lib/themeChoix";
 
 const VERBE: Record<string, string> = {
   p: "a voté pour.",
@@ -51,6 +52,8 @@ function Frise({ actuelle }: { actuelle: number }) {
 }
 
 export default function Partager() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const apparition = useApparition(0);
   return (
     <AvecDonnees rendu={r => {

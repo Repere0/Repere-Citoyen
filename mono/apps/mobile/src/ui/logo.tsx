@@ -22,10 +22,12 @@ export function Logo({ size = 48, variant = "theme", c, couleur }: { size?: numb
      l'écran. L'anneau garde sa forme, à 55 % d'opacité de la même couleur, pour rester lisible comme un repère.
      « c » sert aux cartes de partage (palette fixe) ; « sombre »/« clair » aux fonds qui ne suivent pas le thème. */
   const encre = couleur ?? c?.encre ?? (variant === "sombre" || variant === "clair" ? NEUTRES_PAR_MODE[variant].encre : couleurs.encre);
-  const anneau = Math.max(2, Math.round(size * 0.075));
-  const point = Math.round(size * 0.2);
+  /* 09/12/2026 (porteur, « trop fin, trop timide ») : traits épaissis (contour 7,5 → 11 %, anneau 5 → 8 % à 70 %
+     d'opacité, point 20 → 26 %). Toujours une seule couleur (le point ambre essayé le 09/12 a été retiré). */
+  const anneau = Math.max(2, Math.round(size * 0.11));
+  const point = Math.round(size * 0.26);
   const intermediaire = Math.round(size * 0.56);
-  const dot = <View style={{ width: point, height: point, borderRadius: point / 2, backgroundColor: encre }} />;
+  const dot = <View testID="logo-point" style={{ width: point, height: point, borderRadius: point / 2, backgroundColor: encre }} />;
   /* Mise en page en flux (flexbox imbriquée), sans position absolue : le logo
      se place comme n'importe quel bloc, dans un en-tête comme dans une capture. */
   return (
@@ -35,7 +37,7 @@ export function Logo({ size = 48, variant = "theme", c, couleur }: { size?: numb
     }}>
       <View testID="logo-anneau" style={{
         width: intermediaire, height: intermediaire, borderRadius: intermediaire / 2,
-        borderWidth: Math.max(1, Math.round(size * 0.05)), borderColor: encre, opacity: 0.55,
+        borderWidth: Math.max(1, Math.round(size * 0.08)), borderColor: encre, opacity: 0.7,
         position: "absolute",
       }} />
       {dot}

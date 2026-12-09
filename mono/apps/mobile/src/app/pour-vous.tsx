@@ -30,6 +30,7 @@ import { SquelettesListe } from "../ui/squelette";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useTheme } from "../lib/themeChoix";
 
 const JOURS_SEMAINE = 7;
 const PAR_TRANCHE = 10;
@@ -58,6 +59,8 @@ const estCetteSemaine = (e: Entree): boolean => {
 };
 
 export default function PourVous() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { modifier, profil } = useProfil();
   const { choix, retenue } = useSelection();
   const [nationales, setNationales] = useState<Entree[] | null>(null);

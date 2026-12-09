@@ -79,8 +79,9 @@ export function BarreLaterale() {
       <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ paddingHorizontal: PAS * 4, paddingTop: PAS * 8, paddingBottom: PAS * 6, gap: PAS, flexGrow: 1 }}>
         <Pressable onPress={() => router.navigate("/")} accessibilityRole="link" accessibilityLabel="Repère, accueil"
           style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS * 3, minHeight: CIBLE, paddingHorizontal: PAS * 2, marginBottom: PAS * 8 }, pressed && enfonce(true)]}>
-          {/* Seconde passe : le logo en grand, encre pleine dans les deux thèmes (contraste du thème, pas un gris). */}
-          <Logo size={36} />
+          {/* 09/12/2026 (porteur, « logo premium ») : plus grand (36 → 44), traits épaissis ; une seule couleur, celle du
+              texte (le point ambre essayé le même soir a été retiré à la demande du porteur, 02 h 27). */}
+          <Logo size={44} />
           <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 24 /* hors échelle : marque du bureau, porteur 25/11/2026 */, lineHeight: 28, letterSpacing: -0.6, color: couleurs.encre }}>Repère</Text>
         </Pressable>
         <Recherche />

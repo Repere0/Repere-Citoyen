@@ -19,6 +19,7 @@ export function useFiletCarte(): object {
 export const LARGEUR_MAX_BUREAU = 1600;
 
 export function EcranBureau({ children, testID = "page-bureau" }: { children: ReactNode; testID?: string }) {
+  useTheme();
   return (
     <View testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
       <View style={{ flex: 1, minHeight: 0, width: "100%", maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center", paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 }}>

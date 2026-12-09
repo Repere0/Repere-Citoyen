@@ -16,6 +16,7 @@ import { ResumeClair } from "../ui/resume-clair";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useTheme } from "../lib/themeChoix";
 
 /* Exemple fourni par le porteur (12/11/2026), limité à ce que dit sa source : « Projet de loi de finances pour 2027. Première
    partie. Adopté par l'Assemblée nationale le 4 novembre 2026. 503 pour, 0 contre, 67 abstentions. » Il illustre la forme ; il
@@ -115,6 +116,8 @@ function Question({ q, ouvert, basculer, children }: { q: string; ouvert: boolea
 const Q_EN_CLAIR = "Comment seront écrits les résumés « En clair » ?";
 
 export default function Faq() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const bas = useBasSur();
   const [ouverte, setOuverte] = useState<string | null>(null);
   const basculer = (q: string) => setOuverte(o => (o === q ? null : q));

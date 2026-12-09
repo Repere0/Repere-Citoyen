@@ -10,10 +10,13 @@ import { dateFr, datePublication, LIBELLES } from "@repere/core";
 import { Carte, LienSortant } from "../lib/composants";
 import { PAS, TYPO } from "../lib/theme";
 import { AvecDonnees, Page, Question } from "../ui/page";
+import { useTheme } from "../lib/themeChoix";
 
 type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string; releve?: string; url?: string; usage: string };
 
 export default function Sources() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   return (
     <AvecDonnees rendu={r => {
       const s = (r.index && r.index.sources) || {};

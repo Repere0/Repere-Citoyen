@@ -38,6 +38,7 @@ import { niveauTitre } from "../ui/titre";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
+import { useTheme } from "../lib/themeChoix";
 
 type Onglet = "candidats" | "debats" | "meetings";
 type Partie = "etapes" | "regles" | "candidats" | "voter";
@@ -154,6 +155,8 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
 const Section = ({ titre }: { titre: string }) => <Text style={[TYPO.section, { marginTop: PAS * 4 }]} {...niveauTitre(2)}>{titre}</Text>;
 
 export default function Presidentielle2027() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [onglet, setOnglet] = useState<Onglet>("candidats");
   /* 13/11/2026 (porteur) : la page mesurait 3 837 px de haut à 390 px de large. Le compte à rebours reste en tête ;
      le reste se range en quatre parties, une seule affichée. L'ordre du 12/11 est gardé : les règles avant les candidats. */

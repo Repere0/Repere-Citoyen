@@ -39,12 +39,15 @@ import { deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { enfonce } from "../ui/mouvement";
 import { de } from "@repere/core";
+import { useTheme } from "../lib/themeChoix";
 
 type FaitVote = { cle: string; type: string; sc: { t: string; d: string; n: string; s: string; dec?: Record<string, string>; dl?: string; dr?: string; dm?: string; dq?: number; et?: { d: string; f?: string; l: string }[] }; position?: string; qui: string; circo: number; ref?: string };
 
 const ETAPES_VISIBLES = 6;
 
 export default function Vote() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { reessayer } = useCommuneChoisie();
   const [toutesEtapes, setToutesEtapes] = useState(false);
   const [titreEntier, setTitreEntier] = useState(false);

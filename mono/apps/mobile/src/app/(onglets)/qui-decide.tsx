@@ -39,6 +39,7 @@ import { enfonce, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { useMeta } from "../../lib/meta";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
+import { useTheme } from "../../lib/themeChoix";
 
 /* L'AIGUILLEUR EN UN GESTE (maquette Stitch, 09/11/2026) : un sujet de la vie courante ouvre le
    niveau qui en décide. Les phrases reprennent celles de la chaîne (COMPETENCES, @repere/core) et
@@ -61,6 +62,8 @@ const SUJETS: Sujet[] = [
 ];
 
 export default function QuiDecide() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { choix } = useSelection();
   useMeta(choix && `Qui décide quoi pour ${choix.nom} : maire, conseil municipal, intercommunalité, département, région et député, avec leurs sources.`);
   const groupes = useGroupes();

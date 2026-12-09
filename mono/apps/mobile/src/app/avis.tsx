@@ -14,6 +14,7 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useTheme } from "../lib/themeChoix";
 
 const NOMS_NOTE = ["", "Pas du tout", "Un peu", "Moyennement", "Beaucoup", "Énormément"];
 
@@ -59,6 +60,8 @@ function MenuTheme({ theme, choisir }: { theme: string | null; choisir: (t: stri
 }
 
 export default function Avis() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [etape, setEtape] = useState(0);
   const [note, setNote] = useState(0);
   const [points, setPoints] = useState<string[]>([]);

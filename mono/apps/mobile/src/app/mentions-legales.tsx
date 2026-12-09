@@ -10,6 +10,7 @@ import { Stack } from "expo-router";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Carte, LienSortant } from "../lib/composants";
 import { niveauTitre } from "../ui/titre";
+import { useTheme } from "../lib/themeChoix";
 
 
 const CONTACT = "repere0@protonmail.com";
@@ -25,6 +26,8 @@ const HEBERGEURS = [
 ];
 
 export default function MentionsLegales() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const bas = useBasSur();
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>

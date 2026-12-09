@@ -18,6 +18,7 @@ import { Carte } from "../lib/composants";
 import { Page, Question } from "../ui/page";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useTheme } from "../lib/themeChoix";
 
 /* SOUTENIR AUTREMENT, DÈS AUJOURD'HUI (porteur, 26/11/2026) : en attendant le don, trois gestes qui ne coûtent rien et
    ne collectent rien. Aucun compteur de partages, aucun remerciement chiffré (invariant 6 : rien ne récompense un
@@ -43,6 +44,8 @@ function Geste({ icone, titre, corps, action, etiquette, id }: { icone: keyof ty
 }
 
 export default function Soutenir() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [etat, setEtat] = useState<Resultat | null>(null);
   return (
     <Page sansDate>

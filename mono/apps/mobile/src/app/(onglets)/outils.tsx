@@ -17,6 +17,7 @@ import { Page, Question } from "../../ui/page";
 import { enfonce } from "../../ui/mouvement";
 import { niveauTitre } from "../../ui/titre";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
+import { useTheme } from "../../lib/themeChoix";
 
 const OUTILS = LISTE.outils as Outil[];
 const ICONE: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -72,6 +73,8 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
 }
 
 export default function Outils() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [recherche, setRecherche] = useState("");
   const { bureau } = useBureau();
   const systeme = useMemo(systemeDeLAppareil, []);

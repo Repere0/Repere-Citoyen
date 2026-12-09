@@ -26,6 +26,7 @@ import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+import { useTheme } from "../lib/themeChoix";
 
 /* Au plus cette quantité par section : le lecteur affine plutôt que de faire défiler une liste de mille lignes. */
 const PAR_SECTION = 8;
@@ -65,6 +66,8 @@ function Section({ titre, source, total, children }: { titre: string; source: st
 }
 
 export default function Recherche() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { choisir } = useSelection();
   const [filtre, setFiltre] = useState("");
   /* 12/11/2026 (porteur) : un thème, choisi sur l'accueil ou ici, filtre les scrutins et les questions. */
