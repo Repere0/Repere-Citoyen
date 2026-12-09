@@ -25,11 +25,18 @@ async function lireReseau(url) {
 async function lignesOpendatasoft(domaine, lire) {
   /* Tout le catalogue, page par page : la recherche par mot-clé de l'API manquait des jeux (0 sur data.grandparissud.fr,
      qui publie pourtant ses délibérations, essai du 09/12/2026). Un jeu est retenu à ses colonnes, jamais à son titre. */
-  const jeux = [];
+  const jeux = [], candidats = [];
+  let vus = 0;
   for (let offset = 0, total = Infinity; offset < total && offset < 2000; offset += 100) {
     const cat = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets?limit=100&offset=${offset}`);
     total = Number(cat.total_count ?? 0);
-    jeux.push(...(cat.results || []).filter(j => COLONNES_SCDL.every(c => (j.fields || []).some(f => f.name === c))));
+    vus += (cat.results || []).length;
+    for (const j of cat.results || []) {
+      if (COLONNES_SCDL.every(c => (j.fields || []).some(f => f.name === c))) jeux.push(j);
+      /* Diagnostic : un jeu dont le nom évoque une délibération mais sans les colonnes SCDL, avec ses colonnes réelles. */
+      else if (/d[ée]lib/i.test(j.dataset_id + " " + (j.metas?.default?.title || "")) && candidats.length < 3)
+        candidats.push({ id: j.dataset_id, colonnes: (j.fields || []).map(f => f.name).slice(0, 12) });
+    }
     if (!(cat.results || []).length) break;
   }
   const res = [];
@@ -37,6 +44,7 @@ async function lignesOpendatasoft(domaine, lire) {
     const lignes = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets/${j.dataset_id}/exports/json`);
     res.push({ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${domaine}/explore/dataset/${j.dataset_id}/` });
   }
+  res.diagnostic = { jeux_du_catalogue: vus, non_scdl: candidats };
   return res;
 }
 
@@ -91,7 +99,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
         parDep.get(lieu.dep).set(d.id, d); gardees++;
       }
-      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(s.decouvert ? { decouvert: true } : {}) });
+      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(s.decouvert ? { decouvert: true } : {}) });
     } catch (e) {
       erreurs.push({ source: nom, erreur: String(e.message || e) });
       parSource.push({ source: nom, type: s.type, jeux: 0, decisions: 0, erreur: String(e.message || e) });
@@ -120,7 +128,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
   const b = await collecter({ registre, communes, sortie, jour });
   for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`
-    + (s.rejets && (s.rejets.non_rattachee || s.rejets.incomplete) ? ` | rejets ${JSON.stringify(s.rejets)} exemples ${JSON.stringify(s.exemples)}` : ""));
+    + (s.rejets && (s.rejets.non_rattachee || s.rejets.incomplete) ? ` | rejets ${JSON.stringify(s.rejets)} exemples ${JSON.stringify(s.exemples)}` : "")
+    + (s.catalogue && !s.jeux ? ` | catalogue ${JSON.stringify(s.catalogue)}` : ""));
   console.log(`délibérations : ${b.communes.length} commune(s) d'Île-de-France couverte(s) : ${b.communes.join(", ")}`);
   const min = Number(process.env.COMMUNES_MIN || 0);
   if (b.communes.length < min) { console.error(`moins de ${min} communes couvertes`); process.exit(1); }
