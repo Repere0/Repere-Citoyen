@@ -77,7 +77,7 @@ test("le vrai catalogue (docs/DATA-CATALOG.md) se lit, chaque source a une adres
   assert.ok(s.length >= 15, `${s.length} sources`);
   for (const x of s) {
     assert.match(x.url, /^https:\/\//, x.source);
-    assert.ok(["Intégrée", "À intégrer", "Refusée"].includes(x.statut), `${x.source} : ${x.statut}`);
+    assert.ok(["Intégrée", "À intégrer", "Indisponible", "Refusée"].includes(x.statut), `${x.source} : ${x.statut}`);
   }
 });
 

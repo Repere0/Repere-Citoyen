@@ -34,7 +34,8 @@ jobs:
       - name: Mesurer le poids des fichiers publiés
         if: always()
         working-directory: ${{ runner.temp }}/deliberations
-        run: for f in *.json; do echo "$f : $(wc -c < "$f") octets, $(gzip -9c "$f" | wc -c) compressé"; done
+        run: |
+          for f in *.json; do echo "$f - $(wc -c < "$f") octets, $(gzip -9c "$f" | wc -c) compresse"; done
       - name: Garder les sorties
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
