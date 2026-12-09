@@ -5,8 +5,8 @@
  *   lignes, « Voir l'acte » quand la source donne l'acte, sinon « Voir le jeu de données ».
  * - Recherche (mots de l'objet, sans accents) et thèmes à règle fixe et lisible (Budget, Urbanisme, Personnel, Écoles et
  *   enfance) : aucune machine ne classe ni ne résume.
- * - Doctrine du vide (invariant 5) : une commune qui ne publie pas ses délibérations en données ouvertes a une phrase
- *   vraie et un lien, jamais une liste vide. Portails ouverts seulement (D28, ADR 0005). */
+ * - Une commune qui ne publie pas ses délibérations en données ouvertes n'a pas de section (jamais une liste vide,
+ *   invariant 5 ; et l'accueil du téléphone tient en 2 écrans). Portails ouverts seulement (D28, ADR 0005). */
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { THEMES_DELIBERATION, dateFr, deliberationsCommune } from "@repere/core";
@@ -22,7 +22,6 @@ type Decision = { id: string; insee: string | null; date: string; numero: string
 type Paquet = { v: number; maj: string; source: { producteur: string; schema: string }; decisions: Decision[] };
 
 const PAR_PAGE = 5;
-const URL_SCHEMA = "https://schema.data.gouv.fr/scdl/deliberations/";
 
 export function DeliberationsRecentes({ insee, dep, nom, compact = false }: { insee: string; dep: string; nom: string; compact?: boolean }) {
   const [paquet, setPaquet] = useState<Paquet | null>(null);
@@ -48,19 +47,11 @@ export function DeliberationsRecentes({ insee, dep, nom, compact = false }: { in
 
   const titre = <Text style={TYPO.section} {...niveauTitre(2)}>Délibérations récentes</Text>;
   if (etat === "chargement") return <View testID="deliberations" style={{ gap: PAS * 3 }}>{titre}<SquelettesListe n={2} hauteur={56} /></View>;
-  if (etat === "absent" || !toutes.length) {
-    return (
-      <View testID="deliberations" style={{ gap: PAS * 2 }}>
-        {titre}
-        <Text testID="deliberations-vide" style={TYPO.corps}>
-          {etat === "absent"
-            ? "Les délibérations n'ont pas pu être chargées sur cet appareil."
-            : `Repère montre les délibérations des communes qui les publient en données ouvertes ; ${nom} ne le fait pas encore sur un portail que Repère lit.`}
-        </Text>
-        <LienFleche gras texte="Le format des délibérations ouvertes (data.gouv.fr)" icone="open-outline" onPress={() => { ouvrirLien(URL_SCHEMA); }} />
-      </View>
-    );
-  }
+  /* Sans délibérations ouvertes pour cette commune (la grande majorité) ou sans paquet : AUCUNE section (09/12/2026). Une
+     phrase d'absence ajoutait 80 px et faisait passer l'accueil du téléphone à 2,1 écrans (règle « 2 écrans au plus »,
+     méga-bench UX). Ce n'est pas une forme vide (invariant 5) : la section n'existe pas, comme l'actualité locale hors
+     des communes pilotes. Le catalogue des sources (docs/DATA-CATALOG.md) dit quelles communes sont couvertes. */
+  if (etat === "absent" || !toutes.length) return null;
   const visibles = filtrees.slice(0, nombre);
   return (
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
@@ -84,11 +75,14 @@ export function DeliberationsRecentes({ insee, dep, nom, compact = false }: { in
       {!filtrees.length ? (
         <Text testID="deliberations-aucune" style={TYPO.note}>Aucune délibération ne correspond{saisie.trim() ? ` à « ${saisie.trim()} »` : ""}{theme ? " dans ce thème" : ""}.</Text>
       ) : visibles.map((d, i) => (
-        <View key={d.id} testID="deliberation" style={{ gap: PAS, paddingTop: i ? PAS * 3 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: couleurs.trait }}>
-          <Text style={TYPO.micro}>{dateFr(d.date)}{d.numero ? ` · n° ${d.numero}` : ""}</Text>
-          <Text style={TYPO.corps} numberOfLines={compact ? 2 : 3}>{d.sujet}</Text>
-          {d.lien_source ? <LienFleche gras testID="deliberation-acte" texte="Voir l'acte" icone="document-text-outline" onPress={() => { ouvrirLien(d.lien_source); }} />
-            : d.jeu ? <LienFleche gras testID="deliberation-jeu" texte="Voir le jeu de données" icone="open-outline" onPress={() => { ouvrirLien(d.jeu); }} /> : null}
+        <View key={d.id} testID="deliberation" style={{ gap: 0, paddingTop: i ? PAS * 2 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: couleurs.trait }}>
+          <Text style={TYPO.corps} numberOfLines={2}>{d.sujet}</Text>
+          {/* La date et le lien sur une même ligne (09/12/2026 : 1 092 px pour la section au téléphone, trop haut). */}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 3 }}>
+            <Text style={TYPO.micro}>{dateFr(d.date)}{d.numero ? ` · n° ${d.numero}` : ""}</Text>
+            {d.lien_source ? <LienFleche gras testID="deliberation-acte" texte="Voir l'acte" onPress={() => { ouvrirLien(d.lien_source); }} />
+              : d.jeu ? <LienFleche gras testID="deliberation-jeu" texte="Le jeu de données" onPress={() => { ouvrirLien(d.jeu); }} /> : null}
+          </View>
         </View>
       ))}
       {filtrees.length > nombre ? (

@@ -3,7 +3,7 @@
  * commune choisie : Pontault-Combault (77373). Mobile 390 x 844 et ordinateur 1440 x 900.
  *   - chargement à la demande : rien n'est demandé tant que la page de la commune n'est pas ouverte ;
  *   - section visible, 5 délibérations, la plus récente d'abord, date en toutes lettres, « Voir l'acte » ouvre l'acte ;
- *   - recherche et thèmes ; « Voir 5 de plus » ; une commune sans délibérations : une phrase vraie et un lien.
+ *   - recherche et thèmes ; « Voir 5 de plus » ; une commune sans délibérations : aucune section.
  * Usage : node apps/mobile/tests/deliberations-web.mjs http://localhost:8811 [captures] */
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -58,17 +58,14 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(erreurs.length === 0, `${nom} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }
-/* 4. Une commune du département sans délibérations publiées : phrase vraie et lien (invariant 5) */
+/* 4. Une commune du département sans délibérations publiées : pas de section (l'accueil tient en 2 écrans) */
 {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
   await ctx.route(/\/data\/deliberations\/\d+\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: PAQUET }));
   const page = await ctx.newPage();
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
-  const vide = page.getByTestId("deliberations-vide");
-  await vide.scrollIntoViewIfNeeded().catch(() => {});
-  verifier(await vide.isVisible() && /Melun ne le fait pas encore/.test(await vide.innerText()) && await page.getByRole("link", { name: /format des délibérations ouvertes/ }).count() === 1,
-    "Melun, sans délibérations publiées : une phrase vraie et un lien");
+  verifier(await page.getByTestId("deliberations").count() === 0, "Melun, sans délibérations publiées : aucune section, ni liste vide");
   await ctx.close();
 }
 await nav.close();
