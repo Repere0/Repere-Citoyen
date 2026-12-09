@@ -23,6 +23,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3c92060`](https://github.com/Repere0/Repere-Citoyen/commit/3c920603378c0a2b2e1514b691d9010767930f5b) 2026-12-09 — Collecte du 09/12/2026
+- [`8cb5331`](https://github.com/Repere0/Repere-Citoyen/commit/8cb5331b975ec98ddaaa9040923bfd9c4028428b) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`248d739`](https://github.com/Repere0/Repere-Citoyen/commit/248d739a8385ad0c175fa169858962534242c75c) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`e57f62e`](https://github.com/Repere0/Repere-Citoyen/commit/e57f62e7d683e5f07623b3594cda2d9e49a5b635) 2026-12-09 — Merge pull request #109 from Repere0/feat/v3-explorateur
 - [`3cea69d`](https://github.com/Repere0/Repere-Citoyen/commit/3cea69da087724c35ba36400a967e2c3d1a04ab1) 2026-12-09 — Merge pull request #110 from Repere0/fix/collecte-concurrence
@@ -36,6 +38,4 @@ genere: true
 - [`658f855`](https://github.com/Repere0/Repere-Citoyen/commit/658f8558f35e49ab312d4e659e616e7f3b42fea5) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`8f9537b`](https://github.com/Repere0/Repere-Citoyen/commit/8f9537bc66ddcb52abc7a9ad1e3b025503f62123) 2026-12-09 — Fusion de main (#107) dans feat/v2-briefing : listes de tests réunies
 - [`f997de7`](https://github.com/Repere0/Repere-Citoyen/commit/f997de7b44525b1ca5b070f89cf050c7e2963deb) 2026-12-09 — Merge pull request #107 from Repere0/feat/v2-insee
-- [`9965819`](https://github.com/Repere0/Repere-Citoyen/commit/99658196eb33f08a7d38afe498ef4116d9daec5d) 2026-12-09 — Fusion de main (#105) dans feat/v2-briefing : listes de tests réunies
-- [`1d3a508`](https://github.com/Repere0/Repere-Citoyen/commit/1d3a50808f7ab211e13f41425d90ed4343fc33b2) 2026-12-09 — package.json : liste des tests réparée après la fusion de main
 
