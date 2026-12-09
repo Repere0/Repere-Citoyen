@@ -41,6 +41,14 @@ on:
       - "mono/scripts/scrutins-details.mjs"
       - ".gitignore"
 
+# 09/12/2026 : deux collectes se sont chevauchées (la planifiée, partie en retard à 19 h 27 UTC, et celle de la
+# fusion de #107 à 19 h 42). La seconde a publié sur Netlify puis n'a pas pu enregistrer son manifeste (conflit de
+# rebase) : Netlify et Git ont divergé, et le déploiement Cloudflare a refusé de publier (build-web.mjs, à raison).
+# Une seule collecte à la fois ; celle qui arrive attend la fin de l'autre, elle n'est pas annulée.
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
