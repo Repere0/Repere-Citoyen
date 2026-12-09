@@ -21,6 +21,8 @@ export const ENTREES: { chemin: string; texte: string; icone: Icone; actif?: (c:
   { chemin: "/qui-decide", texte: "Qui décide", icone: "business-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", icone: "megaphone-outline" },
   { chemin: "/a-venir", texte: "Le calendrier", icone: "calendar-outline" },
+  /* 09/12/2026 (porteur, lot 3 de la V2) : comptes exercice par exercice et recherche dans les décisions. */
+  { chemin: "/explorer", texte: "Explorer", icone: "analytics-outline" },
   { chemin: "/quiz", texte: "Quiz", icone: "school-outline" },
   { chemin: "/outils", texte: "Outils", icone: "apps-outline" },
 ];
