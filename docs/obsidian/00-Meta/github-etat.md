@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#109](https://github.com/Repere0/Repere-Citoyen/pull/109) Explorateur : comptes par exercice et recherche dans les décisions (lot 3 de la V2)
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
@@ -24,7 +23,13 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`e57f62e`](https://github.com/Repere0/Repere-Citoyen/commit/e57f62e7d683e5f07623b3594cda2d9e49a5b635) 2026-12-09 — Merge pull request #109 from Repere0/feat/v3-explorateur
+- [`3cea69d`](https://github.com/Repere0/Repere-Citoyen/commit/3cea69da087724c35ba36400a967e2c3d1a04ab1) 2026-12-09 — Merge pull request #110 from Repere0/fix/collecte-concurrence
+- [`20b5a2e`](https://github.com/Repere0/Repere-Citoyen/commit/20b5a2e4e2369d3ec820a6b02625631ce64611f4) 2026-12-09 — Collecte : une seule à la fois (concurrency), après le chevauchement du 09/12/2026
+- [`e1fc034`](https://github.com/Repere0/Repere-Citoyen/commit/e1fc0344fc2f62eff9dc05fcdf6eb8f567be665d) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
+- [`ddc64f1`](https://github.com/Repere0/Repere-Citoyen/commit/ddc64f1632388b56bee9e9dab27576a35b514abe) 2026-12-09 — Fusion de main (#108) dans feat/v3-explorateur
 - [`e487fb7`](https://github.com/Repere0/Repere-Citoyen/commit/e487fb77c2bfa65a6c02bb6cfa9e082696b9959d) 2026-12-09 — Merge pull request #108 from Repere0/feat/v2-briefing
+- [`4f4212b`](https://github.com/Repere0/Repere-Citoyen/commit/4f4212bdbec36b523442557ead3db1bfa9c184b3) 2026-12-09 — Explorateur : comptes publiés exercice par exercice et recherche dans les décisions (lot 3 de la V2)
 - [`752b70d`](https://github.com/Repere0/Repere-Citoyen/commit/752b70dcb649dca77f37c550b0c49d580e90c4f8) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`ddb704d`](https://github.com/Repere0/Repere-Citoyen/commit/ddb704d5cd2bf1cea02e151573e0c6eb495e3054) 2026-12-09 — Collecte du 09/12/2026
 - [`658f855`](https://github.com/Repere0/Repere-Citoyen/commit/658f8558f35e49ab312d4e659e616e7f3b42fea5) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
@@ -33,10 +38,4 @@ genere: true
 - [`9965819`](https://github.com/Repere0/Repere-Citoyen/commit/99658196eb33f08a7d38afe498ef4116d9daec5d) 2026-12-09 — Fusion de main (#105) dans feat/v2-briefing : listes de tests réunies
 - [`1d3a508`](https://github.com/Repere0/Repere-Citoyen/commit/1d3a50808f7ab211e13f41425d90ed4343fc33b2) 2026-12-09 — package.json : liste des tests réparée après la fusion de main
 - [`21c4d0d`](https://github.com/Repere0/Repere-Citoyen/commit/21c4d0db0c85d41b0a38455f80960a93bc201be8) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`d5d86a0`](https://github.com/Repere0/Repere-Citoyen/commit/d5d86a0420e869c2029d3d1b97d2481e86c65d59) 2026-12-09 — Fusion de main (#105) dans feat/v2-insee : listes de tests réunies
-- [`518e89b`](https://github.com/Repere0/Repere-Citoyen/commit/518e89bb14b18dba88fd9fc804b18d34864fe1b9) 2026-12-09 — Merge pull request #105 from Repere0/fix/cache-questions
-- [`07b8e4e`](https://github.com/Repere0/Repere-Citoyen/commit/07b8e4e2ff9a8f9df5c82ef9b15be7c687653425) 2026-12-09 — Briefing de la semaine : 3 à 5 publications des 7 derniers jours, par une règle fixe du cœur
-- [`5eba462`](https://github.com/Repere0/Repere-Citoyen/commit/5eba462b74f4d9e63a9d4011c168dc2ebc73b9a2) 2026-12-09 — INSEE : ligne de contexte de la commune (population et chômage au sens du recensement)
-- [`0509c76`](https://github.com/Repere0/Repere-Citoyen/commit/0509c76da70050640c4a3338b8afbeb5b5f979ee) 2026-12-09 — Insee : colonnes réelles (geocode_commune, valeur, numerateur, denominateur), France entière FR_TOT
-- [`9ae89ff`](https://github.com/Repere0/Repere-Citoyen/commit/9ae89ffbef42fac226362702ac87f8f241b8b35f) 2026-12-09 — Insee : collecte du chômage au sens du recensement (essai en réseau réel)
 
