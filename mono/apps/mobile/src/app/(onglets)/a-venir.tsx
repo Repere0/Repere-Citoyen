@@ -282,6 +282,8 @@ export default function AVenir() {
           <View style={{ gap: PAS }}>
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
+            {/* 09/12/2026 (porteur, lot 2 de la V2) : ce qui a été publié, en regard de ce qui est annoncé. */}
+            <LienFleche testID="lien-semaine" texte="Ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
           </View>
 
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
