@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#108](https://github.com/Repere0/Repere-Citoyen/pull/108) Briefing de la semaine : 3 à 5 publications par une règle fixe (lot 2 de la V2)
+- [#107](https://github.com/Repere0/Repere-Citoyen/pull/107) Insee : population et chômage au sens du recensement sur la page Commune
+- [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
@@ -22,6 +25,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`518e89b`](https://github.com/Repere0/Repere-Citoyen/commit/518e89bb14b18dba88fd9fc804b18d34864fe1b9) 2026-12-09 — Merge pull request #105 from Repere0/fix/cache-questions
+- [`ce7cc0e`](https://github.com/Repere0/Repere-Citoyen/commit/ce7cc0e00ee89fd6ab2d1e783b67144e0b96ebc0) 2026-12-09 — Magasin : seize clés refusées en silence (lots de questions et de scrutins, photos, trois entrées du socle)
+- [`a9bfcc2`](https://github.com/Repere0/Repere-Citoyen/commit/a9bfcc254d43cbc294b0176772e6790f13dd1f23) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`0f5373d`](https://github.com/Repere0/Repere-Citoyen/commit/0f5373d41153d45591cfd0bbb524f2fb3981942e) 2026-12-09 — Merge pull request #104 from Repere0/feat/v2-deliberations-ecran
 - [`6e9b945`](https://github.com/Repere0/Repere-Citoyen/commit/6e9b9450f1a01c44c56cee4e5cda3eced3374a18) 2026-12-09 — Délibérations au téléphone : carte sur l'accueil et écran dédié (porteur) ; « delib » admis par la garde du magasin
 - [`d4c0a07`](https://github.com/Repere0/Repere-Citoyen/commit/d4c0a076fef55bf7f68ca91f0d150ecb1c9f8cec) 2026-12-09 — Délibérations : aucune section sans données ouvertes (accueil en 2 écrans), date et acte sur une ligne
@@ -34,7 +40,4 @@ genere: true
 - [`f609363`](https://github.com/Repere0/Repere-Citoyen/commit/f609363fc02538b894b5785ad725d027ee00b503) 2026-12-09 — Délibérations : test cité par la CI, YAML de l'essai corrigé, catalogue des sources (10 communes, statut Indisponible)
 - [`93d3f89`](https://github.com/Repere0/Repere-Citoyen/commit/93d3f89f6a7e295d570ac38b52fb5d6fd1b58728) 2026-12-09 — Délibérations : chaîne quotidienne (non bloquante), publication par département, mesure du poids ; Meudon (404) retiré
 - [`56bb3ea`](https://github.com/Repere0/Repere-Citoyen/commit/56bb3eadf11c74328658fc9d1a22678ec8e8eda6) 2026-12-09 — Délibérations : variantes réelles des colonnes SCDL (delib_num, vote_abst, exports « libellés »), table fermée
-- [`8933242`](https://github.com/Repere0/Repere-Citoyen/commit/8933242f0e0d063be373f08b6aea6cb5de7f39b4) 2026-12-09 — Délibérations : diagnostic des portails sans jeu SCDL (taille du catalogue, colonnes des jeux « délibérations »)
-- [`4a131e6`](https://github.com/Repere0/Repere-Citoyen/commit/4a131e67aa814af5b8c04a0c8188bca28b853154) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`5b2113c`](https://github.com/Repere0/Repere-Citoyen/commit/5b2113cd6bc4df7c04d375aa38471d9eb9c9f840) 2026-12-09 — Collecte du 09/12/2026
 
