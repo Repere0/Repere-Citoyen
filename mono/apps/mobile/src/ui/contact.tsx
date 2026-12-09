@@ -16,6 +16,8 @@ import { useBureau } from "../lib/bureau";
 import { LienSortant } from "../lib/composants";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useContext, useEffect } from "react";
+import { ContextePied } from "../lib/pied";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL || null;
 const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -38,23 +40,33 @@ export function ContacterElu({ nom, courriel, lienSource, sourceNom }: {
   return <Text style={[TYPO.note, { color: couleurs.sourd }]}>Contact non publié.</Text>;
 }
 
-export function SignalerErreur({ contexte, donnee }: { contexte: string; donnee: string }) {
+/* Le lien seul, compact (pied de page, 09/12/2026). */
+export function LienSignaler({ contexte, donnee }: { contexte: string; donnee: string }) {
   const { bureau } = useBureau();
   if (!CONTACT) return null;
   const sujet = encodeURIComponent(`Erreur sur ${contexte}`);
   const corps = encodeURIComponent(`Ce que j'ai vu dans Repère :\n${donnee}\n\nCe qui est exact, et la source :\n`);
   return (
-    <View>
-      <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`)} accessibilityRole="link"
-        accessibilityLabel={`Signaler une erreur sur ${contexte}. Ouvre la messagerie.`}
-        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Ionicons name="alert-circle-outline" size={16} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
-          {/* Sur ordinateur (porteur, 08/12/2026) : les liens sont gras ; le téléphone ne change pas. */}
-          <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500" }, bureau && { fontFamily: POLICE.texteGras, fontWeight: "700" }]}>Signaler une erreur</Text>
-        </View>
-      </Pressable>
-      <View style={{ height: PAS }} />
-    </View>
+    <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`)} accessibilityRole="link"
+      accessibilityLabel={`Signaler une erreur sur ${contexte}. Ouvre la messagerie.`}
+      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Ionicons name="alert-circle-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        {/* Sur ordinateur (porteur, 08/12/2026) : les liens sont gras ; le téléphone ne change pas. */}
+        <Text style={[TYPO.note, { color: couleurs.sourd, fontWeight: "500" }, bureau && { color: couleurs.lien, fontFamily: POLICE.texteGras, fontWeight: "700" }]}>Signaler une erreur</Text>
+      </View>
+    </Pressable>
   );
+}
+
+/* Dans une Page, le signalement monte dans le pied de page ; ailleurs, le lien se dessine ici. */
+export function SignalerErreur({ contexte, donnee }: { contexte: string; donnee: string }) {
+  const declarer = useContext(ContextePied);
+  useEffect(() => {
+    if (!declarer) return;
+    declarer({ contexte, donnee });
+    return () => declarer(null);
+  }, [declarer, contexte, donnee]);
+  if (declarer) return null;
+  return <View style={{ paddingBottom: PAS }}><LienSignaler contexte={contexte} donnee={donnee} /></View>;
 }

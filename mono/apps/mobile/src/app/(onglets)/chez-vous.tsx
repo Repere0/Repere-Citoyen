@@ -52,7 +52,7 @@ import { PastilleSource } from "../../ui/source";
 import { BandeauRepere } from "../../ui/bandeau-repere";
 import { repereDuJourPour } from "../../lib/repere-jour";
 import { Etiquette } from "../../ui/resume";
-import { Plus, Reponse, typo } from "../../ui/reponse";
+import { Reponse, typo } from "../../ui/reponse";
 import { BarrePart, Repartition } from "../../ui/visuels";
 import { DateDonnee } from "../../ui/fraicheur";
 import { CetteSemaineCommune, aujourdhui } from "../../ui/cette-semaine-commune";
@@ -72,6 +72,7 @@ import { de } from "@repere/core";
 import { useBureau } from "../../lib/bureau";
 import { CommuneBureau } from "../../ui/bureau/commune";
 import { useTheme } from "../../lib/themeChoix";
+import { LienFleche } from "../../ui/liens-premium";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
 /* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
@@ -94,7 +95,8 @@ function SiteMairie({ insee }: { insee: string }) {
     return () => { vivant = false; };
   }, [insee]);
   if (!site || avecFlux) return null;
-  return <Plus texte="Site officiel de la mairie" onPress={() => ouvrirLien(site)} />;
+  /* 09/12/2026 (porteur, hotfix premium) : un lien discret avec une flèche, plus un bouton massif. */
+  return <LienFleche texte="Site officiel de la mairie" icone="globe-outline" onPress={() => ouvrirLien(site)} />;
 }
 
 export default function ChezVous() {

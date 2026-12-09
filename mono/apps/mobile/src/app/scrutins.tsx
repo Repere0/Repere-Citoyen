@@ -625,9 +625,11 @@ export default function Scrutins() {
         </Text>
       </View>
 
-      <Hemicycle />
-
+      {/* 09/12/2026 (porteur : « je n'ai toujours pas accès aux questions des députés ») : les onglets Votes / Questions
+          passent AVANT l'hémicycle ; ils étaient cachés sous lui, un écran plus bas. L'hémicycle reste aux votes. */}
       <Onglets mode={mode} setMode={setMode} />
+
+      {mode === "votes" ? <Hemicycle /> : null}
 
       {mode === "qag" ? (
         !qagIndex ? (

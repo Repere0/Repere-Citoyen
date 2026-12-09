@@ -48,6 +48,7 @@ import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de, que } from "@repere/core";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
+import { LienFleche } from "./liens-premium";
 
 type Rapport = { l: string; v: string; d: string };
 /* Le sigle seul ne dit rien au lecteur : nom complet d'abord, sigle entre parenthèses (nom publié par la source). */
@@ -514,14 +515,9 @@ export default function Argent() {
               <>
                 {/* 01/12/2026 (porteur, décision C11) : une ligne au lieu de trois cartes ; la liste complète, avec sa
                     recherche et ses filtres, s'ouvre d'un geste (et chaque phrase de projet y est, meme-verite.mjs). */}
-                <Pressable onPress={() => setTousProjets(true)} accessibilityRole="button"
-                  accessibilityLabel={`Voir les ${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`}
-                  style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 4,
-                    borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-                  <Ionicons name="construct-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-                  <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{`${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`}</Text>
-                  <Text style={[TYPO.corps, { color: couleurs.sourd }]}>›</Text>
-                </Pressable>
+                {/* 09/12/2026 (porteur, hotfix premium) : une ligne compacte avec une flèche, plus un gros bouton. */}
+                <LienFleche texte={`${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`} icone="construct-outline" role="button"
+                  etiquette={`Voir les ${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`} onPress={() => setTousProjets(true)} />
                 <PastilleSource source={srcProjets(d, true)} />
               </>
             )}

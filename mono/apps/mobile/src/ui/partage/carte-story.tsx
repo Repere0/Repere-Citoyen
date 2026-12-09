@@ -32,12 +32,18 @@ export function CarteStory({ refCarte, fond = "nuit", corps, source, invitation,
   const P = NEUTRES_CARTE[fond];
   return (
     <View ref={refCarte} collapsable={false} testID="carte-story"
-      style={{ width: LARGEUR_CARTE, height: HAUTEUR_CARTE, backgroundColor: P.sol, paddingTop: HAUT_SUR, paddingBottom: BAS_SUR, paddingHorizontal: 30 }}>
+      style={{ width: LARGEUR_CARTE, height: HAUTEUR_CARTE, backgroundColor: P.sol, paddingTop: HAUT_SUR, paddingBottom: BAS_SUR, paddingHorizontal: 30, overflow: "hidden" }}>
       {/* Step Up (porteur, 25/11/2026) : la marque EN HAUT, juste sous la zone masquée par Instagram ; l'appel à
           l'action EN BAS, dans un bouton dessiné (contour, pas d'aplat : le texte garde 4,5:1 sur le fond de la carte). */}
+      {/* 09/12/2026 (porteur, hotfix premium, « plus Insta-friendly ») : en fond, les anneaux du logo, très grands et
+          à peine visibles (décor, rien d'écrit : hors des zones sûres sans dommage) ; la marque grandit. */}
+      <View testID="carte-decor" pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
+        style={{ position: "absolute", right: -150, top: 120, width: 420, height: 420, alignItems: "center", justifyContent: "center" }}>
+        {[420, 300, 180].map(d => <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: 18, borderColor: P.trait, opacity: 0.55 }} />)}
+      </View>
       <View testID="carte-marque" style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 12 }}>
-        <Logo size={34} c={P} />
-        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 24 }}>Repère</Text>
+        <Logo size={40} c={P} />
+        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 24, lineHeight: 28, letterSpacing: -0.5 }}>Repère</Text>
       </View>
       {etiquette ? (
         <View testID="carte-etiquette" style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 2 : 0, borderBottomColor: P.encre }}>{etiquette}</View>

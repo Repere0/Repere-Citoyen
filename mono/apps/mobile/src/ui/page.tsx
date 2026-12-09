@@ -4,7 +4,7 @@
 import { LARGEUR_TABLETTE, poserStylesBureau, useBureau } from "../lib/bureau";
 import { useHauteurOnglets } from "../lib/onglets-flottants";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,9 +19,10 @@ import { Entree } from "./entree";
 import { SquelettesListe } from "./squelette";
 import { Etiquette } from "./resume";
 import { BandeauFraicheur, DatePublication } from "./fraicheur";
-import { BoutonCopierLien } from "./partage/partager-texte";
 import { BandeauDecouverte } from "./bandeau-decouverte";
 import { niveauTitre } from "./titre";
+import { ContextePied, type Signalement } from "../lib/pied";
+import { PiedDePage } from "./pied-de-page";
 
 /* LE BAS D'UN ÉCRAN QUI DÉFILE (12/11/2026, roadmap bêta) : la marge du bas s'ajoute à la zone protégée de l'iPhone
    (barre d'accueil, env(safe-area-inset-bottom)). Mesuré avec une marge de 34 px émulée : sans cela, le dernier
@@ -41,6 +42,7 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
   /* S'abonne au choix d'affichage : quand il change, cet ecran se redessine et
      couleurs.sol (lu ci-dessous) donne la couleur du mode courant. */
   useTheme();
+  const [signalement, setSignalement] = useState<Signalement | null>(null);
   /* Bureau (porteur, 25/11/2026) : la colonne s'élargit et prend de l'air ; le texte garde une longueur de ligne lisible. */
   const { bureau, tablette } = useBureau();
   useEffect(() => { if (bureau) poserStylesBureau(); }, [bureau]);
@@ -51,12 +53,15 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
       <BandeauFraicheur />
       {/* 23/11/2026 (ADR 0012) : arrivé par un lien, sans prénom, le lecteur lit d'abord ; le bandeau propose la suite. */}
       <BandeauDecouverte />
+      <ContextePied.Provider value={setSignalement}>
       <Entree style={{ gap: PAS * 4, width: "100%" }}>
         {/* Bureau : deux colonnes de lecture (lib/bureau.ts, poserStylesBureau). */}
         {bureau && colonnes ? <View style={{ gap: PAS * 4 }} {...({ dataSet: { bureauColonnes: "1" } } as object)}>{children}</View> : children}
       </Entree>
-      {/* « Copier le lien » (web, 12/11/2026) : sur TOUS les écrans, en bas de page, bien visible. */}
-      <View style={{ alignSelf: "flex-start", marginTop: PAS * 4 }}><BoutonCopierLien /></View>
+      </ContextePied.Provider>
+      {/* 09/12/2026 (porteur, hotfix premium) : un vrai pied de page, filet fin au-dessus ; « Signaler une erreur » (déclaré
+          par l'écran) et « Copier le lien » (web) sur une seule ligne. */}
+      <PiedDePage signalement={signalement} />
     </ScrollView>
   );
 }

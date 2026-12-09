@@ -50,7 +50,8 @@ for (const m of ["clair", "sombre"]) {
   test(`niveaux ${m} — ensemble des points sous 3:1 sur la carte, fige sur les vraies valeurs`, () => {
     const carte = NEUTRES_PAR_MODE[m].carte;
     const sous = Object.keys(ECHELONS_PAR_MODE[m]).filter(k => rapportContraste(ECHELONS_PAR_MODE[m][k], carte) < SEUIL_POINT);
-    const attendu = m === "sombre" ? ["region"] : [];
+    /* 09/12/2026 (ADR 0020) : la prune de la région tient 3,28:1 en sombre ; plus aucun point sous le seuil. */
+    const attendu = [];
     assert.deepEqual(sous, attendu, `points sous 3:1 (${m}) : ${sous.join(", ") || "aucun"} ; relire la decision si cela change`);
   });
 }

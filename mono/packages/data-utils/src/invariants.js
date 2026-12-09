@@ -41,16 +41,16 @@ export const INVARIANTS = [
    une amplitude RGB (max - min des canaux) inférieure ou égale à AMPLITUDE_MAX :
    c'est ce qui garantit qu'aucun gris ne devient une couleur politique. */
 export const ECHELONS = Object.freeze({
-  /* 01/12/2026 (porteur, décision C9 du méga-bench UX) : plus de bleu-sarcelle. Puis (décision C14, seconde passe) :
-     la commune en GRIS, et non plus en or, qui se confondait en sombre avec l'or des salaires de la jauge du budget
-     (invariant 7 : la jauge ne change pas). Contrastes mesurés : commune 4,95:1 sous un texte blanc (avatars) et
-     3,58:1 sur la carte sombre ; intercommunalité, gris plus clair, 3,45:1 sur blanc et 5,13:1 sur la carte sombre
-     (seuil des éléments graphiques : 3:1). Le nom de l'échelon reste toujours écrit : la couleur ne porte rien seule. */
-  ville:  "#707070",
-  agglo:  "#8a8a8a",
-  dept:   "#b45309",
-  region: "#6d28d9",
-  france: "#1d1d1f",
+  /* 09/12/2026 (porteur, hotfix premium, ADR 0020) : cinq teintes « bijou » au lieu des gris et des couleurs fades.
+     Chacune tient 4,5:1 sous un texte blanc (pastilles d'initiales) et 3:1 sur la carte sombre (traits), et reste
+     loin de chaque couleur de donnée (votes, variante daltonienne, jauge, quiz, badge, ambre ; écart mesuré dans
+     l'ADR). Le nom de l'échelon reste toujours écrit : la couleur ne porte rien seule, et n'est jamais celle d'un parti.
+     Avant : la commune et l'interco en gris, la région en violet (décisions C9 et C14 du 01/12/2026). */
+  ville:  "#626a8a",   /* ardoise */
+  agglo:  "#0e7490",   /* pétrole */
+  dept:   "#b45309",   /* cuivre, inchangé */
+  region: "#a8409e",   /* prune */
+  france: "#1d1d1f",   /* encre */
 });
 export const AMPLITUDE_MAX = 24;
 
