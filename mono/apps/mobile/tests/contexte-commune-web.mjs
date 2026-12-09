@@ -1,0 +1,37 @@
+/* LIGNE DE CONTEXTE DE LA COMMUNE (porteur, 09/12/2026, lot 2 de la V2). Écrit AVANT le composant.
+ * Fichier Insee de test servi à la place de /data/insee-idf.json. Melun, mobile 390 x 844 et ordinateur 1440 x 900 :
+ * la population (table des communes) et le chômage AU SENS DU RECENSEMENT, avec sa source ; au bureau, la France entière ;
+ * sans fichier, la population seule ; l'accueil du téléphone tient en 2 écrans.
+ * Usage : node apps/mobile/tests/contexte-commune-web.mjs http://localhost:8811 */
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+let echecs = 0;
+const verifier = (ok, t) => { console.log((ok ? "ok    " : "ECHEC ") + t); if (!ok) echecs++; };
+const INSEE = JSON.stringify({ v: 1, maj: "2026-12-09", annee: "2023", source: { producteur: "Insee, recensement de la population (via data.gouv.fr)", url: "https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement", licence: "ODbL" },
+  france: { taux: 11.4, territoire: "France entière (hors Mayotte)" }, communes: { "77288": 14.6 } });
+const nav = await chromium.launch();
+for (const [nom, vue, avec] of [["mobile", { width: 390, height: 844 }, true], ["ordinateur", { width: 1440, height: 900 }, true], ["mobile sans fichier", { width: 390, height: 844 }, false]]) {
+  const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route(/\/data\/insee-idf\.json/, r => avec ? r.fulfill({ status: 200, contentType: "application/json", body: INSEE }) : r.fulfill({ status: 404, body: "" }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const l = page.getByTestId("contexte-commune");
+  const t = await l.innerText().catch(() => "");
+  if (avec) {
+    verifier(nom === "ordinateur" ? /^[\d  ]+ habitants · 14,6 % de chômage \(recensement 2023/.test(t) : /^[\d  ]+ hab\. · chômage 14,6 % \(recensement 2023\)/.test(t), `${nom} : population et chômage au sens du recensement (${t.replace(/\n/g, " | ")})`);
+    verifier(nom === "ordinateur" ? /France entière : 11,4 %/.test(t) : !/France/.test(t), `${nom} : la France entière ${nom === "ordinateur" ? "comparée" : "pas sur le téléphone (une ligne)"}`);
+    verifier(await l.getByRole("button", { name: /Source|Insee/ }).count() >= 1 || /Insee/.test(t), `${nom} : la source est donnée`);
+  } else {
+    verifier(/^[\d  ]+ hab\.$/.test(t.split("\n")[0]) && !/chômage/.test(t), `${nom} : la population seule, jamais un chômage inventé (${t.replace(/\n/g, " | ")})`);
+  }
+  if (nom === "mobile") {
+    const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
+    verifier(h > 0 && h <= 2 * 844, `mobile : l'accueil de Melun tient en 2 écrans (${h} px)`);
+  }
+  await ctx.close();
+}
+await nav.close();
+console.log(echecs ? `contexte : ${echecs} échec(s)` : "contexte : zéro échec");
+process.exit(echecs ? 1 : 0);

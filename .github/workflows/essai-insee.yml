@@ -1,0 +1,30 @@
+# ESSAI DE LA COLLECTE INSEE EN RÉSEAU RÉEL (porteur, 09/12/2026). Le conteneur de développement ne joint pas data.gouv.fr.
+# Lecture seule : rien n'est publié ; le journal montre l'en-tête réel et le résultat.
+name: Essai Insee (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/collecte-insee.mjs"
+      - ".github/workflows/essai-insee.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Collecter
+        working-directory: mono
+        run: |
+          node scripts/collecte-insee.mjs "$RUNNER_TEMP"
+          wc -c "$RUNNER_TEMP/insee-idf.json"

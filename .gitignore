@@ -49,6 +49,7 @@ mono/scripts/questions-gouvernement/
 mono/scripts/questions-ecrites-index.json
 mono/scripts/questions-ecrites/
 mono/scripts/deliberations-sortie/
+mono/scripts/insee-idf.json
 # Échantillons de test au format réel (09/12/2026) : seule exception à « *.csv ».
 !mono/tests/fixtures/**/*.csv
 

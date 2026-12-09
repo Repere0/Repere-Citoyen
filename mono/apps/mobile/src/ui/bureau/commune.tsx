@@ -8,6 +8,7 @@
  *   3. Ce qui se passe : l'actualité de la ville, le dernier vote du député.
  * Mêmes données et mêmes sources que les écrans mobiles ; aucune donnée nouvelle, aucun calcul nouveau sauf
  * l'évolution, annoncée comme lecture des comptes publiés (OFGL), sans couleur de jugement (21/10/2026). */
+import { ContexteCommune } from "../contexte-commune";
 import { DeliberationsRecentes } from "../deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
@@ -117,6 +118,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
             <DateDonnee quoi="Publication Repère" date={datePublication(r.index)} testID="date-donnee" />
+            {/* 09/12/2026 (porteur, lot 2 de la V2) : population et chômage au sens du recensement, la France entière à côté. */}
+            {choix ? <ContexteCommune code={choix.insee} france /> : null}
           </View>
           <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}

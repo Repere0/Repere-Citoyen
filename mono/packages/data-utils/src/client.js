@@ -650,6 +650,12 @@ export function adresseDeliberations(dep) {
 export async function chargerDeliberations(dep, { delaiMs = 15000 } = {}) {
   return chargerSocle("delib:" + String(dep).toUpperCase(), adresseDeliberations(dep), delaiMs);
 }
+/* INSEE (porteur, 09/12/2026) : le chômage au sens du recensement des communes d'Île-de-France, un seul fichier (16 Ko),
+   comme le découpage : l'adresse ne dit jamais la commune lue. */
+export function adresseInseeIdf() { return `${BASE_DONNEES}/insee-idf.json`; }
+export async function chargerInseeIdf({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:INS", adresseInseeIdf(), delaiMs);
+}
 export async function chargerVotes(dep, { delaiMs = 8000 } = {}) {
   return chargerSocle("vote:" + String(dep).toUpperCase(), adresseVotes(dep), delaiMs);
 }
