@@ -189,6 +189,9 @@ node scripts/collecte-questions-ecrites.mjs ./scripts ../data/brut_Questions_ecr
 # Deliberations d'Ile-de-France (09/12/2026) : portails ouverts au schema SCDL, un fichier par departement.
 node scripts/collecte-deliberations.mjs ./scripts/deliberations-sortie \
   || avertir "deliberations non rafraichies - le reste de l application continue"
+# Insee (09/12/2026) : chomage au sens du recensement des communes d'Ile-de-France (data.gouv.fr).
+node scripts/collecte-insee.mjs ./scripts \
+  || avertir "chomage Insee non rafraichi - le reste de l application continue"
 ) || avertir "scrutins-details.mjs a echoue — le detail des votes ne sera pas publie"
 
 # ------------- 3 quater bis. LES DEUX RELEVES DU MONOREPO, REFAITS ICI

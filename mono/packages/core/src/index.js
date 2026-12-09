@@ -26,6 +26,7 @@ export * from "./recherche.js";
 export * from "./questions.js";
 export * from "./texte-an.js";
 export * from "./deliberations.js";
+export * from "./contexte.js";
 export * from "./resumes.js";
 export * from "./paris.js";
 export * from "./adresse.js";

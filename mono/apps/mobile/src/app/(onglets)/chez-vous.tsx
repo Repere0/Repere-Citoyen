@@ -26,6 +26,7 @@
  * cette information ? » ; celle du traitement par Repere en en-tete.
  *
  * RIEN N'EST CALCULE ICI : @repere/core derive, lib/absences.ts dit les absences. */
+import { ContexteCommune } from "../../ui/contexte-commune";
 import { CarteDeliberations } from "../../ui/deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pression } from "../../ui/pression";
@@ -195,7 +196,15 @@ export default function ChezVous() {
           )}
           {/* 01/12/2026 (C1) : retenir la commune, demandé juste après le choix, dans le premier écran : SOUS la réponse
               héros, pour que le chiffre reste entier au-dessus (mesuré par parcours-web.mjs et ux-p0-web.mjs). */}
-          {choix ? <QuestionRetenir choix={choix} /> : null}
+          {/* 09/12/2026 (porteur, lot 2 de la V2) : population et chômage au sens du recensement, une ligne, SOUS la question
+              C1 (sous le nom, elle poussait le bouton « Oui » hors du premier écran : 824 px pour 777, ux-p0-web.mjs). Les deux
+              partagent un seul écart de la colonne : seule, la ligne en ajoutait un et l'accueil de Melun passait à 1 696 px. */}
+          {choix ? (
+            <View style={{ gap: PAS }}>
+              <QuestionRetenir choix={choix} />
+              <ContexteCommune court code={choix.insee} />
+            </View>
+          ) : null}
 
           {/* PARIS (13/11/2026) : la Ville entière ET le choix d'un arrondissement. 01/12/2026 : le choix vient APRÈS le chiffre
               de tout Paris, qui reste ainsi dans le premier écran (accueil en 2 écrans au plus). */}

@@ -1290,6 +1290,15 @@ async function extraire() {
     } else console.warn("decoupage-idf.json absent : le découpage IDF ne sera pas publié");
   }
 
+  /* Insee (09/12/2026) : chômage au sens du recensement, recopié s'il est valide (v = 1, source, année, communes). */
+  {
+    const f = path.join(ICI, "insee-idf.json");
+    try {
+      const d = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+      if (d && d.v === 1 && d.source && d.annee && d.communes && Object.keys(d.communes).length > 1000) { ecrire(path.join(SORTIE, "insee-idf.json"), d); console.log("insee-idf : " + Object.keys(d.communes).length + " communes"); }
+      else if (d) console.warn("::warning::insee-idf.json invalide : rien n'est publie");
+    } catch (e) { console.warn("::warning::insee-idf.json illisible (" + e.message + ")"); }
+  }
   /* Délibérations d'Île-de-France (09/12/2026) : un fichier par département et meta.json, recopiés s'ils sont valides
      (v = 1, une source, une liste). Le journal des erreurs de collecte reste sur le runner. */
   {
