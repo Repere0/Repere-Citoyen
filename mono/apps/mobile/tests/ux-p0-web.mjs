@@ -7,7 +7,7 @@
  *   - la phrase « ne compare jamais deux communes » a disparu ;
  *   - l'intercommunalité : fléchage dit pour Melun (1 000 habitants et plus), ordre du tableau pour Amponville ;
  *   - la langue : « d'Amponville », « Kadir Mebarek », nom d'intercommunalité lisible ;
- *   - à 26 px, le chiffre héros tient sur une ligne et le Repère du jour n'est pas coupé. */
+ *   - à 26 px, le chiffre héros tient sur une ligne et le bandeau « Cette semaine » n'est pas coupé. */
 import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
@@ -167,7 +167,8 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     const lh = chiffre ? parseFloat(getComputedStyle(chiffre).lineHeight) : 0;
     /* 01/12/2026 (lot UX-12) : le fait change chaque jour ; on lit le texte le plus long du bandeau, quel qu'il soit
        (avant : un motif sur « augmenté de », « par habitant » ou « comptes », qui ne trouvait rien un jour de vote). */
-    const bandeau = [...document.querySelectorAll("[aria-label='Ouvrir le Repère du jour']")].find(e => e.offsetParent);
+    /* 09/12/2026 (porteur) : « Cette semaine » a pris la place du Repère du jour en haut de l'accueil ; même règle. */
+    const bandeau = [...document.querySelectorAll("[data-testid='bandeau-semaine']")].find(e => e.offsetParent);
     const texte = bandeau ? [...bandeau.querySelectorAll("div")].filter(d => !d.children.length && (d.textContent || "").length > 20).sort((a, b) => b.textContent.length - a.textContent.length)[0] : null;
     return { h: chiffre ? chiffre.getBoundingClientRect().height : -1, lh, coupe: texte ? texte.scrollHeight > texte.clientHeight + 2 : null };
   });
@@ -177,7 +178,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   const f26 = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
   verifier(!!f26 && f26.y + f26.height <= 777, `26 px · Finances : le chiffre héros est dans le premier écran (bas à ${f26 ? Math.round(f26.y + f26.height) : "?"} px)`);
   await onglet(page, "Aujourd'hui");
-  verifier(m.coupe === false, "26 px : le Repère du jour n'est pas coupé");
+  verifier(m.coupe === false, "26 px : le bandeau « Cette semaine » n'est pas coupé");
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-a26.png` });
   await ctx.close();
 }
