@@ -40,9 +40,17 @@ export function estDonneePublique(cle, valeur) {
      l'erreur, et les projets n'etaient jamais gardes, pas meme en memoire —
      jamais disponibles hors ligne. Mesure en lisant le code, prouve par
      tests/donnees.test.mjs. */
-  /* « delib » (09/12/2026) : les délibérations, rangées par DÉPARTEMENT comme les projets ; sans lui, le paquet n'était
-     jamais gardé et chaque écran le retéléchargeait (mesuré par deliberations-web.mjs). */
-  if (!/^(dep|vote|reg|proj|delib|socle):[0-9A-Z]{1,3}$/.test(String(cle))) return false;
+  /* 09/12/2026 (porteur : « une dette qui doit être soldée ») : les clés RÉELLES de client.js, relues par
+     tests/magasin-cles.test.mjs. Seize étaient refusées en silence (photos, lots de questions et de scrutins, trois
+     entrées du socle de plus de trois lettres) : jamais gardées hors ligne, retéléchargées à chaque écran.
+     Trois formes, et aucune ne laisse passer un code de commune (cinq caractères) :
+       - par territoire : dep, vote, reg, proj, delib, photos, suivis d'un code de 1 à 3 caractères ;
+       - le socle : socle: et 3 à 5 lettres ;
+       - les lots numérotés : socle:QGL:, socle:QEL:, socle:SOLT:, et un numéro de 1 à 3 chiffres. */
+  const cleAdmise = /^(dep|vote|reg|proj|delib|photos):[0-9A-Z]{1,3}$/.test(String(cle))
+    || /^socle:[A-Z]{3,5}$/.test(String(cle))
+    || /^socle:(QGL|QEL|SOLT):\d{1,3}$/.test(String(cle));
+  if (!cleAdmise) return false;
   if (!valeur || typeof valeur !== "object") return false;
   if ("insee" in valeur && !("communes" in valeur)) return false;
   const interdits = ["utilisateur", "user", "email", "id_client", "session",
