@@ -103,7 +103,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const ici = path.dirname(fileURLToPath(import.meta.url));
   const sortie = process.argv[2] || path.join(ici, "deliberations-sortie");
   const registre = JSON.parse(fs.readFileSync(process.argv[3] || path.join(ici, "deliberations/sources-idf.json"), "utf8"));
-  const communes = communesIdf(JSON.parse(fs.readFileSync(process.argv[4] || path.join(ici, "../data/decoupage-idf.json"), "utf8")));
+  const communes = communesIdf(JSON.parse(fs.readFileSync(process.argv[4] || path.join(ici, "decoupage-idf.json"), "utf8")));
   const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
   const b = await collecter({ registre, communes, sortie, jour });
   for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`);

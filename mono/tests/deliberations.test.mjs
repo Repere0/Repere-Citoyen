@@ -11,7 +11,7 @@ import { lireCsv, versDecision, rattacher, communesIdf } from "../scripts/delibe
 import { collecter } from "../scripts/collecte-deliberations.mjs";
 
 const FIX = "tests/fixtures/deliberations";
-const COMMUNES = communesIdf(JSON.parse(fs.readFileSync("data/decoupage-idf.json", "utf8")));
+const COMMUNES = communesIdf(JSON.parse(fs.readFileSync("scripts/decoupage-idf.json", "utf8")));
 
 test("lireCsv : séparateur « ; » ou « , », guillemets, en-têtes SCDL en minuscules", () => {
   const l = lireCsv(fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"));
