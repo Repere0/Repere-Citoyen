@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
-import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune } from "@repere/core";
+import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune, deliberationsIntercommunalite } from "@repere/core";
 import { chargerDeliberations } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
@@ -20,7 +20,22 @@ import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
 
 type Decision = { id: string; insee: string | null; date: string; numero: string; sujet: string; matiere: string | null; lien_source: string | null; jeu: string | null };
-type Paquet = { v: number; maj: string; source: { producteur: string; schema: string }; decisions: Decision[] };
+type Paquet = { v: number; maj: string; source: { producteur: string; schema: string }; decisions: Decision[]; epci?: Record<string, { nom: string | null; communes: string[] }> };
+type Epci = { siren: string; nom: string; decisions: Decision[] } | null;
+
+/* La commune d'abord ; sans délibérations ouvertes, celles de son intercommunalité (porteur, 09/12/2026), dites comme
+   telles. Une seule règle pour la carte, la section et l'écran. */
+function choisir(paquet: Paquet | null, insee: string, options = {}): { decisions: Decision[]; epci: Epci } {
+  const propres = deliberationsCommune(paquet, insee, options) as Decision[];
+  if (deliberationsCommune(paquet, insee).length) return { decisions: propres, epci: null };
+  const e = deliberationsIntercommunalite(paquet, insee, options) as Epci;
+  const toutesEpci = deliberationsIntercommunalite(paquet, insee) as Epci;
+  return toutesEpci ? { decisions: e ? e.decisions : [], epci: toutesEpci } : { decisions: [], epci: null };
+}
+/* La mention obligatoire : c'est l'intercommunalité qui a voté, pas la commune. */
+function MentionEpci({ nom, commune }: { nom: string; commune: string }) {
+  return <Text testID="deliberations-mention-epci" style={[TYPO.note, { fontFamily: POLICE.texteGras }]}>Votées par {nom}, l'intercommunalité dont {commune} fait partie : ce ne sont pas des décisions du conseil municipal {de(commune)}.</Text>;
+}
 
 const PAR_PAGE = 5;
 
@@ -45,14 +60,16 @@ function usePaquet(dep: string) {
    l'écran « Délibérations ». Rien sans délibérations ouvertes (accueil en 2 écrans). */
 export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: string; nom: string }) {
   const { paquet, etat } = usePaquet(dep);
-  const toutes = useMemo(() => deliberationsCommune(paquet, insee) as Decision[], [paquet, insee]);
+  const { decisions: toutes, epci } = useMemo(() => choisir(paquet, insee), [paquet, insee]);
   if (etat !== "pret" || !toutes.length) return null;
   const derniere = toutes[0];
+  const qui = epci ? `Délibérations de votre intercommunalité` : "Délibérations du conseil municipal";
   return (
     <Pressable testID="carte-deliberations" onPress={() => router.push("/deliberations")} accessibilityRole="link"
-      accessibilityLabel={`Délibérations du conseil municipal : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations ${de(nom)}.`}
+      accessibilityLabel={`${qui}${epci ? ", " + epci.nom : ""} : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations.`}
       style={({ pressed }) => [{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }, pressed && enfonce(true)]}>
-      <Text style={TYPO.etiquette}>Délibérations du conseil municipal</Text>
+      <Text style={TYPO.etiquette}>{qui}</Text>
+      {epci ? <Text style={TYPO.note} numberOfLines={2}>Votées par {epci.nom}, pas par la commune.</Text> : null}
       <Text style={TYPO.corps} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{dateFr(derniere.date)}</Text> · {derniere.sujet}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
         <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} en données ouvertes</Text>
@@ -68,11 +85,11 @@ export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep:
   const [theme, setTheme] = useState<string | null>(null);
   const [nombre, setNombre] = useState(PAR_PAGE);
 
-  const toutes = useMemo(() => deliberationsCommune(paquet, insee) as Decision[], [paquet, insee]);
-  const filtrees = useMemo(() => deliberationsCommune(paquet, insee, { saisie, theme }) as Decision[], [paquet, insee, saisie, theme]);
+  const { decisions: toutes, epci } = useMemo(() => choisir(paquet, insee), [paquet, insee]);
+  const filtrees = useMemo(() => choisir(paquet, insee, { saisie, theme }).decisions, [paquet, insee, saisie, theme]);
   useEffect(() => { setNombre(PAR_PAGE); }, [saisie, theme, insee]);
 
-  const titre = <Text style={TYPO.section} {...niveauTitre(2)}>Délibérations récentes</Text>;
+  const titre = <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations récentes"}</Text>;
   if (etat === "chargement") return <View testID="deliberations" style={{ gap: PAS * 3 }}>{titre}<SquelettesListe n={2} hauteur={56} /></View>;
   /* Sans délibérations ouvertes pour cette commune (la grande majorité) ou sans paquet : AUCUNE section (09/12/2026). Une
      phrase d'absence ajoutait 80 px et faisait passer l'accueil du téléphone à 2,1 écrans (règle « 2 écrans au plus »,
@@ -83,7 +100,8 @@ export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep:
   return (
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
       {titre}
-      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} du conseil municipal dans les données ouvertes de la commune.</Text>
+      {epci ? <MentionEpci nom={epci.nom} commune={nom} /> : null}
+      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes.</Text>
       <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
@@ -118,7 +136,7 @@ export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep:
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir 5 de plus</Text>
         </Pressable>
       ) : null}
-      <Text style={TYPO.micro}>Source : délibérations publiées par la commune en données ouvertes (schéma SCDL), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
+      <Text style={TYPO.micro}>Source : délibérations publiées par {epci ? "l'intercommunalité" : "la commune"} en données ouvertes (schéma SCDL), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
     </View>
   );
 }

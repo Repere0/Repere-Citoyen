@@ -194,3 +194,26 @@ test("deliberationsIntercommunalite : les actes de l'EPCI de la commune, avec so
   assert.equal(deliberationsIntercommunalite(paquet, "75056"), null);
   assert.equal(deliberationsIntercommunalite(null, "77067"), null);
 });
+
+test("un jeu en erreur n'arrête pas son portail ; un jeu fédéré est lu sur son portail d'origine (essai du 09/12/2026)", async () => {
+  const SCDL = [{ name: "delib_id" }, { name: "delib_date" }, { name: "delib_objet" }];
+  const lire = async url => {
+    if (url === "https://bondoufle.example/api/explore/v2.1/catalog/datasets?limit=100&offset=0") return { total_count: 3, results: [
+      { dataset_id: "casse", fields: SCDL },
+      { dataset_id: "deliberations-bondoufle", fields: SCDL },
+      { dataset_id: "deliberation-de-grand-paris-sud", fields: [{ name: "numero_de_registre" }, { name: "jour" }, { name: "intitule_de_la_deliberation" }],
+        metas: { default: { source_domain_address: "data.gps.example", source_dataset: "deliberation-gps" } } } ] };
+    if (url.endsWith("/casse/exports/json")) throw new Error("404 " + url);
+    if (url === "https://bondoufle.example/api/explore/v2.1/catalog/datasets/deliberations-bondoufle/exports/json") return [{ coll_nom: "Bondoufle", delib_id: "B1", delib_date: "2024-05-21", delib_objet: "Subvention" }];
+    if (url === "https://data.gps.example/api/explore/v2.1/catalog/datasets/deliberation-gps/exports/json") return [{ numero_de_registre: "CC1", jour: "2024-10-08", intitule_de_la_deliberation: "Mobilités" }];
+    throw new Error("404 " + url);
+  };
+  const registre = { jeux_epci: { "deliberation-de-grand-paris-sud": "200059228" }, sources: [{ type: "opendatasoft", domaine: "bondoufle.example", insee: "91086" }] };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-fed-"));
+  const b = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  const s = b.parSource[0];
+  assert.equal(s.erreur, undefined, "le portail n'échoue pas pour un jeu");
+  assert.equal(s.decisions, 2, "Bondoufle et l'acte fédéré de l'agglomération");
+  assert.deepEqual(s.jeux_en_erreur.map(x => x.jeu), ["casse"]);
+  assert.deepEqual(b.communes, ["91086"]); assert.deepEqual(b.epci, ["200059228"]);
+});
