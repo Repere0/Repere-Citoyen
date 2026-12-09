@@ -24,8 +24,17 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   const page = await ctx.newPage();
   const erreurs = []; page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
-  if (nom === "ordinateur") await page.getByRole("link", { name: "Explorer", exact: true }).first().click();
-  else await page.getByRole("button", { name: "Explorer les comptes et les décisions" }).click();
+  if (nom === "ordinateur") {
+    /* 10/12/2026 (porteur, P1) : sous « Ma commune », dessinée en bouton. */
+    const noms = await page.locator("[data-testid^='barre-']").evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
+    verifier(noms.indexOf("Explorer les données") === noms.indexOf("Ma commune") + 1, `ordinateur : l'Explorateur juste sous « Ma commune » (${noms.join(", ")})`);
+    await page.getByRole("link", { name: "Explorer les données", exact: true }).first().click();
+  } else {
+    /* 10/12/2026 (porteur, P1) : « Comparer », sur la carte du chiffre, dans le premier écran (au-dessus de la barre). */
+    const b = await page.getByTestId("acces-explorateur").boundingBox();
+    verifier(!!b && b.y + b.height <= 777, `mobile : « Comparer » visible dans le premier écran (bas à ${b ? Math.round(b.y + b.height) : "?"} px)`);
+    await page.getByTestId("acces-explorateur").click();
+  }
   await page.waitForTimeout(2500);
   verifier(/\/explorer$/.test(page.url()), `${nom} : le menu ouvre l'Explorateur (${page.url()})`);
   const ans = await page.getByTestId("explorer-annee").allInnerTexts();
@@ -49,6 +58,35 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   await page.screenshot({ path: `/tmp/explorer-${nom}.png`, fullPage: true });
   verifier(!erreurs.length, `${nom} : aucune erreur de page (${erreurs.join(" | ")})`);
   await ctx.close();
+}
+
+/* P0 (porteur, 10/12/2026) : « budget » ne trouvait rien à Paris. Mesuré sur les données publiées (essai-recherche.yml) :
+ * Paris ne publie aucune délibération au schéma SCDL, et aucun des 10 381 intitulés de scrutins ne dit « budget »
+ * (l'Assemblée écrit « loi de finances »). Ici, au format réel : Paris trouve au moins 5 votes par l'équivalence écrite et
+ * dit que ses délibérations ne sont pas publiées ; une commune qui publie trouve ses délibérations. */
+{
+  const INDEX = { v: 2, scrutins: [1, 2, 3, 4, 5, 6].map(i => ({ n: String(5000 + i), d: `2025-1${i % 3}-0${i}`, t: `l'amendement n° ${i} à l'article ${i} du projet de loi de finances pour 2026 (première lecture)` }))
+    .concat([{ n: "5100", d: "2025-12-01", t: "la motion de censure" }]) };
+  const DELIB93 = { v: 1, maj: "2026-12-09", source: { producteur: "Test", schema: "scdl" }, decisions: [1, 2, 3, 4, 5].map(i => ({ id: "p" + i, insee: "93061", date: `2024-0${i}-10`, numero: "x" + i, sujet: `Décision modificative budgétaire n° ${i} du budget principal`, matiere: null, lien_source: null, jeu: null })) };
+  for (const [code, dep, attendu] of [["75056", "75", "paris"], ["93061", "93", "pre"]]) {
+    const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    await ctx.addInitScript(([d, c]) => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d, c })); }, [dep, code]);
+    await ctx.route(/\/data\/scrutins-index\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(INDEX) }));
+    await ctx.route(/\/data\/deliberations\/\d+\.json/, r => dep === "93" ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(DELIB93) }) : r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ v: 1, decisions: [] }) }));
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/explorer", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
+    await page.getByTestId("explorer-saisie").fill("budget"); await page.waitForTimeout(2000);
+    const res = await page.getByTestId("explorer-resultat").allInnerTexts();
+    if (attendu === "paris") {
+      verifier(res.length >= 5 && res.every(t => /^Scrutin public/.test(t)), `Paris : « budget » trouve au moins 5 votes (${res.length})`);
+      verifier(/Paris ne sont pas encore publiées en données ouvertes/.test(await page.getByTestId("explorer-sans-deliberations").innerText().catch(() => "")), "Paris : dit que ses délibérations ne sont pas publiées");
+      verifier(/cherche aussi « finances »/.test(await page.getByTestId("explorer-equivalence").innerText().catch(() => "")), "Paris : l'équivalence « finances » est dite");
+    } else {
+      verifier(res.filter(t => /^Délibération/.test(t)).length >= 5, `Le Pré-Saint-Gervais : « budget » trouve ses 5 délibérations (${res.length} résultats)`);
+      verifier(await page.getByTestId("explorer-sans-deliberations").count() === 0, "Le Pré-Saint-Gervais : pas de phrase d'absence");
+    }
+    await ctx.close();
+  }
 }
 await navigateur.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }

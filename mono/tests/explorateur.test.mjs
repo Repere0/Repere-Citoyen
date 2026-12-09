@@ -41,6 +41,14 @@ test("tolérance (porteur, 10/12/2026) : casse, accents, pluriel, faute de frapp
   assert.equal(rechercheDocumentaire({ saisie: "dget", deliberations: d }).total, 0);
 });
 
+test("équivalence écrite : « budget » trouve aussi la loi de finances (l'Assemblée n'écrit pas « budget »), et le dit", () => {
+  const sc = [{ n: "1", d: "2025-10-20", t: "l'ensemble du projet de loi de finances pour 2026" }, { n: "2", d: "2025-10-21", t: "la motion de rejet" }];
+  const r = rechercheDocumentaire({ saisie: "budget", scrutins: sc });
+  assert.deepEqual(r.resultats.map(x => x.cle), ["1"]);
+  assert.deepEqual(r.equivalences, [["budget", "finances"]]);
+  assert.equal(rechercheDocumentaire({ saisie: "motion", scrutins: sc }).equivalences.length, 0);
+});
+
 test("filtres : l'année, puis le thème (règle fixe des délibérations)", () => {
   assert.equal(rechercheDocumentaire({ saisie: "budget", annee: "2024", deliberations, scrutins }).total, 0);
   assert.deepEqual(rechercheDocumentaire({ saisie: "plan", theme: "urbanisme", deliberations, scrutins }).resultats.map(x => x.cle), ["b"]);

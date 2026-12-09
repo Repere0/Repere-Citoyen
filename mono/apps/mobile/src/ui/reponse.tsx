@@ -35,7 +35,7 @@ function BoutonPartager({ titre, texte, source }: { titre: string; texte: string
    symbole euro ne tombent seuls a la ligne (vu sur capture : « 332 372 / € »). */
 export const typo = (t: string) => t.replace(/ ([?!:;€»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
-export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, sur }: {
+export function Reponse({ phrase, preuve, note, sources, suite, annexe, partage, heros, sur }: {
   /* VARIANTE A (11/11/2026) : `heros` = la réponse principale de l'écran (le chiffre d'abord, la phrase
      dessous, le seul bouton plein) ; `sur` = l'étiquette au-dessus du chiffre. */
   heros?: boolean; sur?: string;
@@ -43,6 +43,8 @@ export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, 
      (cartes blanches en palette B partiel) ; la PR « Chez vous » s'en servira. */
   echelon: Echelon; phrase: string; preuve?: ReactNode; note?: ReactNode;
   sources?: ReactNode; suite?: { texte: string; onPress: () => void };
+  /* 10/12/2026 (porteur) : une seconde action, courte, entre la suite et le partage (l'Explorateur sur la réponse héros). */
+  annexe?: { etiquette: string; icone: keyof typeof Ionicons.glyphMap; onPress: () => void; testID?: string };
   partage?: { titre: string; texte: string; source?: InfoSource | null };
 }) {
   /* Pas de rubrique au-dessus : la reponse vient d'abord (consigne du
@@ -65,10 +67,18 @@ export function Reponse({ phrase, preuve, note, sources, suite, partage, heros, 
         <View style={s.pied}>
           {suite ? (
             <Pressable onPress={suite.onPress} accessibilityRole="button" accessibilityLabel={suite.texte}
-              style={({ pressed }) => [s.suite, pressed && enfonce(true)]}>
+              style={({ pressed }) => [s.suite, annexe ? { paddingHorizontal: PAS * 3 } : null, pressed && enfonce(true)]}>
               <Text style={s.suiteTexte}>{typo(suite.texte)}</Text>
             </Pressable>
           ) : <View style={{ flex: 1 }} />}
+          {annexe ? (
+            <Pressable testID={annexe.testID} onPress={annexe.onPress} accessibilityRole="link" accessibilityLabel={annexe.etiquette}
+              style={({ pressed }) => [s.rond, s.annexe, pressed && enfonce(true)]}>
+              {/* Rond, comme le partage : avec son mot, la pilule poussait « Où va cet argent ? » sur 2 lignes à 390 px
+                  et 3 à 360 (mesuré). Le mot reste dans le nom accessible (lecteur d'écran). */}
+              <Ionicons name={annexe.icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            </Pressable>
+          ) : null}
           {partage ? <BoutonPartager {...partage} /> : null}
         </View>
       ) : null}
@@ -103,6 +113,7 @@ const s = feuille(() => StyleSheet.create({
      sombres, lus comme un défaut d'affichage. */
   suite: { flex: 1, minHeight: CIBLE + 4, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 6, alignItems: "center", justifyContent: "center", backgroundColor: ACCENTS.autorite },
   suiteTexte: { fontSize: 16, fontFamily: POLICE.section, color: ACCENTS.surAutorite },
+  annexe: { borderWidth: 1.5, borderColor: couleurs.encre, backgroundColor: couleurs.carte },
   rond: { width: CIBLE, height: CIBLE, borderRadius: CIBLE / 2, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
   plus: { minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, backgroundColor: couleurs.carte,
     borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: couleurs.trait },
