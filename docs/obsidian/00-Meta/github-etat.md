@@ -22,6 +22,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`a5be1c1`](https://github.com/Repere0/Repere-Citoyen/commit/a5be1c1d514464a03dffb3d1b73cc95dbe135e42) 2026-12-09 — Merge pull request #94 from Repere0/docs/roadmap-v1.3
+- [`db962ae`](https://github.com/Repere0/Repere-Citoyen/commit/db962ae67ee12802b73adb326087701aeb1b6b0c) 2026-12-09 — Feuille de route V1.3 (gel de la V1.2, validation finale du 09/12/2026)
+- [`acfe36b`](https://github.com/Repere0/Repere-Citoyen/commit/acfe36b00d62eedfcf88203eeb5f8d42870c17fe) 2026-12-08 — Coffre Obsidian : synchro du 09/12/2026
 - [`b90e2bf`](https://github.com/Repere0/Repere-Citoyen/commit/b90e2bf2d30497bee0806e3ef3c63f821547f02a) 2026-12-08 — Merge pull request #93 from Repere0/feat/mega-patch-v1.2
 - [`bb89d64`](https://github.com/Repere0/Repere-Citoyen/commit/bb89d64a01ba5e14e9e2564629780589a81c110c) 2026-12-08 — V1.2 : très grand texte ([[0019-plafonds-de-taille-de-texte|ADR 0019]]), quiz (palier 40, fin, erreurs), accessibilité VoiceOver
 - [`89e243e`](https://github.com/Repere0/Repere-Citoyen/commit/89e243e557c34bc025d134a3643d9f177605df64) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
@@ -34,7 +37,4 @@ genere: true
 - [`7dbf338`](https://github.com/Repere0/Repere-Citoyen/commit/7dbf3382772e237f09ee1b053a48f3d08a154a5c) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 - [`6a49d48`](https://github.com/Repere0/Repere-Citoyen/commit/6a49d4872b3958ad4d09b4ae88f9bf1a6b8f0030) 2026-12-08 — Collecte du 08/12/2026
 - [`bd52f82`](https://github.com/Repere0/Repere-Citoyen/commit/bd52f82e3b3f74b9767e89301d8d4d989243e28e) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
-- [`072ad30`](https://github.com/Repere0/Repere-Citoyen/commit/072ad30c23e1efbaf4b133acad190b609244710f) 2026-12-08 — Merge pull request #90 from Repere0/fix/bench-corrections
-- [`91ba616`](https://github.com/Repere0/Repere-Citoyen/commit/91ba616ba5ac351df68c67260c7d990e20fc5e75) 2026-12-08 — Bench du 08/12/2026 : six corrections (partage, clavier, feuille de source, recherche, quiz, tablette)
-- [`30a7ef2`](https://github.com/Repere0/Repere-Citoyen/commit/30a7ef2447009ee924bac67f0dd0833238a0e43f) 2026-12-08 — Coffre Obsidian : synchro du 08/12/2026
 
