@@ -10,7 +10,7 @@
  * Usage : node apps/mobile/tests/hotfix-ux-web.mjs http://localhost:8811 [dossier de captures] */
 import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
-import { deplierCalendrier } from "./outil-calendrier.mjs";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 
 const BASE = process.argv[2] || "http://localhost:8811";

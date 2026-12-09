@@ -15,7 +15,7 @@ import { GLOSSAIRE, dateFr, definition, departementDe, jourParis, parHabitant, r
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
-import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs, type Echelon } from "../../lib/theme";
+import { CIBLE, JAUGE, PAS, POLICE, RAYON, TYPO, couleurs, TEINTES, type Echelon } from "../../lib/theme";
 import { CerclesPouvoirs } from "../cercles-pouvoirs";
 import { CARTE, CARTE_SURVOL, TRANSITION, useBureau } from "../../lib/bureau";
 import { SemaineParlement } from "../semaine";
@@ -243,12 +243,19 @@ const NIVEAUX_MINI: { echelon: Echelon; niveau: string; institution: string }[] 
   { echelon: "region", niveau: "Région", institution: "Conseil régional" },
   { echelon: "france", niveau: "Parlement", institution: "Assemblée nationale et Sénat" },
 ];
+/* 09/12/2026 (porteur, mega-patch v3 : « des anneaux plus grands ») : la taille suit la largeur réellement disponible
+   (dessin de base : 296 px), entre 0,8 et 1,25 fois : il grandit sans jamais sortir de la carte, et rapetisse sur un écran
+   étroit (à 1 280 px, la carte n'a que 262 px utiles ; le dessin de 296 px y débordait déjà avant ce correctif). */
+const BASE_ANNEAUX = 296;
 function QuiDecideMini() {
+  const [k, setK] = useState(1);
   return (
     <Widget testID="widget-qui-decide" titre="Qui décide" interactif lien={{ texte: "Qui décide quoi chez moi", aller: () => router.push("/qui-decide") }}>
-      <Text style={[TYPO.note, { color: couleurs.sourd }]} numberOfLines={1}>Du plus proche au plus lointain.</Text>
-      <View style={{ alignItems: "center" }}>
-        <CerclesPouvoirs niveaux={NIVEAUX_MINI} actif={null} sansLegende
+      {/* Le sous-titre « Du plus proche au plus lointain » est retiré (09/12) : les étiquettes des anneaux disent déjà
+          l'ordre, et sa hauteur revient aux anneaux sans faire défiler la page à 1 440 x 900 (décision 2). La boîte
+          mesurée ne peut pas grandir avec son contenu (minWidth 0, overflow masqué), sinon la mesure suivrait le débordement. */}
+      <View style={{ alignSelf: "stretch", minWidth: 0, overflow: "hidden", alignItems: "center" }} onLayout={e => { const w = e.nativeEvent.layout.width; setK(Math.max(0.8, Math.min(1.25, Math.floor((w / BASE_ANNEAUX) * 100) / 100))); }}>
+        <CerclesPouvoirs echelle={k} niveaux={NIVEAUX_MINI} actif={null} sansLegende
           choisir={e => router.push({ pathname: "/qui-decide", params: { niveau: e } })} />
       </View>
     </Widget>
@@ -303,10 +310,14 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
                   <View key={col} style={{ flex: 1, flexBasis: 0, minWidth: 0 }}>
                   <Pressable onPress={() => setDep(actif ? null : x[0])} accessibilityRole="radio" accessibilityState={{ checked: actif }} aria-checked={actif}
                     accessibilityLabel={`${NOMS_DEP[x[0]]} (${x[0]})`} testID={`dep-${x[0]}`}
+                    /* 09/12/2026 (porteur, mega-patch v3 : « un code couleur léger par département ») : chaque case prend la
+                       teinte de l'échelon département (cuivre, ADR 0020), la même pour les huit : une couleur par
+                       département serait une palette neuve (invariant 7) et pourrait se lire comme un ordre de valeur. Choisie,
+                       la case passe au cuivre plein, texte blanc (5:1). */
                     style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 72, padding: PAS * 2, borderRadius: RAYON.bloc, justifyContent: "center",
-                      borderWidth: 1, borderColor: actif || hovered ? couleurs.encre : couleurs.trait, backgroundColor: actif ? couleurs.encre : couleurs.voile }, TRANSITION, pressed && enfonce(true)]}>
-                    <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: actif ? couleurs.sol : couleurs.encre }]}>{x[0]}</Text>
-                    <Text numberOfLines={2} style={[TYPO.note, { color: actif ? couleurs.sol : couleurs.sourd }]}>{NOMS_DEP[x[0]]}</Text>
+                      borderWidth: 1, borderColor: actif || hovered ? couleurs.dept : couleurs.trait, backgroundColor: actif ? couleurs.dept : TEINTES.dept }, TRANSITION, pressed && enfonce(true)]}>
+                    <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: actif ? couleurs.blanc : couleurs.encre }]}>{x[0]}</Text>
+                    <Text numberOfLines={2} style={[TYPO.note, { color: actif ? couleurs.blanc : couleurs.encre }]}>{NOMS_DEP[x[0]]}</Text>
                   </Pressable>
                   </View>
                 );

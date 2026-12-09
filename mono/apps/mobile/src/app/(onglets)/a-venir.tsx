@@ -308,7 +308,7 @@ export default function AVenir() {
                 return (
                   /* 09/12/2026 (porteur) : une phrase, lisible sans défiler : « Aujourd'hui : Examen du PLF 2027 ». */
                   <View testID="cal-prochain" accessible accessibilityLabel={`Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}. ${g.titre}. ${g.institution}.`}
-                    style={{ gap: PAS, paddingVertical: PAS * 4, paddingHorizontal: PAS * 5, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+                    style={{ gap: PAS, paddingVertical: PAS * 4, paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
                     <Text style={TYPO.reponse} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{quandCourt} : </Text>{sujetCourt(g.titre)}</Text>
                     <Text style={TYPO.note}>{[heure ? heure.replace(/ /g, "\u00a0") : null, g.institution].filter(Boolean).join(" · ")}</Text>
                   </View>

@@ -4,7 +4,7 @@
  * une explication du titre de la séance (invariant 4).
  * Usage : node apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
-import { deplierCalendrier } from "./outil-calendrier.mjs";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 let echecs = 0;

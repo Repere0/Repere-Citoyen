@@ -7,7 +7,7 @@
  * jusqu'à ce qu'il montre. Agenda d'ESSAI injecté, jamais une donnée réelle.
  * Usage : node apps/mobile/tests/interactions-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
-import { deplierCalendrier } from "./outil-calendrier.mjs";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;

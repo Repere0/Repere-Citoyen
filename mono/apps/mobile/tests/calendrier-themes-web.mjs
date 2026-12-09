@@ -3,7 +3,7 @@
  * le rangement est dit calcul Repère (les sources ne publient pas de thème).
  * Usage : node apps/mobile/tests/calendrier-themes-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
-import { deplierCalendrier } from "./outil-calendrier.mjs";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
