@@ -8,10 +8,11 @@
  * 25/11/2026 : SVG natif plutôt que Recharts). Couleurs : celles des votes et de la jauge (palette.ts, invariant 7). */
 import { createElement, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, dateFr, definition, departementDe, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
+import { GLOSSAIRE, correspond, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
@@ -294,14 +295,36 @@ const PLAN: [string, number, number][] = [ // code, colonne, ligne (grille 4 x 3
 ];
 const NOMS_DEP: Record<string, string> = { "75": "Paris", "77": "Seine-et-Marne", "78": "Yvelines", "91": "Essonne", "92": "Hauts-de-Seine", "93": "Seine-Saint-Denis", "94": "Val-de-Marne", "95": "Val-d'Oise" };
 
+/* 09/12/2026, 12 h 33 (porteur : « une scrollbar native grise très moche », « les deux autres cartes s'étirent ») :
+   une recherche au-dessus de la liste (dans le département choisi, sinon dans toute l'Île-de-France), six communes,
+   puis « Voir les N communes » ; la liste complète défile dans une boîte de hauteur fixe, sans barre visible, avec un
+   fondu en bas. Séparations de 1 px. Ordre de A à Z, jamais une valeur (invariant 3). */
+const COMMUNES_VISIBLES = 6;
 export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void }) {
   const [dep, setDep] = useState<string | null>(null);
-  const liste = useMemo(() => (dep ? communes.filter(c => departementDe(c[0]) === dep).sort((a, b) => a[1].localeCompare(b[1], "fr")) : []), [dep, communes]);
+  const [saisie, setSaisie] = useState("");
+  const [toutes, setToutes] = useState(false);
+  const liste = useMemo(() => {
+    const cherches = motsRecherche(saisie);
+    return communes.filter(c => (!dep || departementDe(c[0]) === dep) && (!cherches.length || correspond(cherches, motsCible(c[1]))))
+      .sort((a, b) => a[1].localeCompare(b[1], "fr"));
+  }, [dep, communes, saisie]);
+  const choisirDep = (d: string | null) => { setDep(d); setToutes(false); };
+  const actifRecherche = !!saisie.trim();
+  const montrees = toutes ? liste : liste.slice(0, COMMUNES_VISIBLES);
+  const ligne = (c: [string, string, ...unknown[]], i: number) => (
+    <Pressable key={c[0]} testID="idf-commune" onPress={() => ouvrir(c[0], c[1])} accessibilityRole="button" accessibilityLabel={`Ouvrir ${c[1]}`}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 44, justifyContent: "center", paddingHorizontal: PAS * 2,
+        borderTopWidth: i ? 1 : 0, borderTopColor: couleurs.trait, backgroundColor: hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+      <Text style={TYPO.corps}>{c[1]}</Text>
+    </Pressable>
+  );
   return (
     <Widget testID="widget-carte" titre="L'Île-de-France, département par département"
       source="Plan schématique : chaque case est un département à sa place relative, pas sa forme réelle. Communes : découpage administratif Etalab.">
       <View style={{ flexDirection: "row", gap: PAS * 6, flexWrap: "wrap" }}>
-        <View style={{ flexGrow: 3, flexBasis: 0, minWidth: 320, gap: PAS }} accessibilityRole="radiogroup" aria-label="Départements d'Île-de-France">
+        {/* minWidth 0 (09/12) : à 320, la grille dépassait de la carte depuis l'élargissement de « Qui décide » (#98). */}
+        <View style={{ flexGrow: 3, flexBasis: "100%", minWidth: 0, gap: PAS }} accessibilityRole="radiogroup" aria-label="Départements d'Île-de-France">
           {[0, 1, 2].map(ligne => (
             <View key={ligne} style={{ flexDirection: "row", gap: PAS }}>
               {[0, 1, 2, 3].map(col => {
@@ -312,16 +335,17 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
                 const actif = dep === x[0];
                 return (
                   <View key={col} style={{ flex: 1, flexBasis: 0, minWidth: 0 }}>
-                  <Pressable onPress={() => setDep(actif ? null : x[0])} accessibilityRole="radio" accessibilityState={{ checked: actif }} aria-checked={actif}
+                  <Pressable onPress={() => choisirDep(actif ? null : x[0])} accessibilityRole="radio" accessibilityState={{ checked: actif }} aria-checked={actif}
                     accessibilityLabel={`${NOMS_DEP[x[0]]} (${x[0]})`} testID={`dep-${x[0]}`}
                     /* 09/12/2026 (porteur, mega-patch v3 : « un code couleur léger par département ») : chaque case prend la
                        teinte de l'échelon département (cuivre, ADR 0020), la même pour les huit : une couleur par
                        département serait une palette neuve (invariant 7) et pourrait se lire comme un ordre de valeur. Choisie,
                        la case passe au cuivre plein, texte blanc (5:1). */
-                    style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 72, padding: PAS * 2, borderRadius: RAYON.bloc, justifyContent: "center",
+                    style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 72, paddingVertical: PAS * 2, paddingHorizontal: PAS, borderRadius: RAYON.bloc, justifyContent: "center",
                       borderWidth: 1, borderColor: actif || hovered ? couleurs.dept : couleurs.trait, backgroundColor: actif ? couleurs.dept : TEINTES.dept }, TRANSITION, pressed && enfonce(true)]}>
                     <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: actif ? couleurs.blanc : couleurs.encre }]}>{x[0]}</Text>
-                    <Text numberOfLines={2} style={[TYPO.note, { color: actif ? couleurs.blanc : couleurs.encre }]}>{NOMS_DEP[x[0]]}</Text>
+                    {/* Le nom entier, coupé aux traits d'union (« Seine- / Saint- / Denis »), jamais tronqué. */}
+                    <Text style={[TYPO.micro, { color: actif ? couleurs.blanc : couleurs.encre }]}>{NOMS_DEP[x[0]].replace(/-/g, "-\u200B")}</Text>
                   </Pressable>
                   </View>
                 );
@@ -329,22 +353,37 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
             </View>
           ))}
         </View>
-        <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS }}>
-          {dep ? (
-            liste.length ? (
-              <>
-                <Text style={TYPO.note}>{liste.length.toLocaleString("fr-FR")} communes en {NOMS_DEP[dep]}, de A à Z</Text>
-                <View style={{ maxHeight: 264, overflow: "scroll" as never, gap: 2 }}>
-                  {liste.map(c => (
-                    <Pressable key={c[0]} onPress={() => ouvrir(c[0], c[1])} accessibilityRole="button" accessibilityLabel={`Ouvrir ${c[1]}`}
-                      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 44, justifyContent: "center", paddingHorizontal: PAS * 2, borderRadius: RAYON.bloc - 4, backgroundColor: hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
-                      <Text style={TYPO.corps}>{c[1]}</Text>
-                    </Pressable>
-                  ))}
+        <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS * 2 }}>
+          <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setToutes(false); }}
+            placeholder={dep ? `Une commune en ${NOMS_DEP[dep]}` : "Le nom de votre commune"} placeholderTextColor={couleurs.sourd}
+            accessibilityLabel={dep ? `Chercher une commune en ${NOMS_DEP[dep]}` : "Chercher une commune d'Île-de-France"}
+            style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
+          {!communes.length ? <Text style={TYPO.corps}>La liste des communes n'est pas encore chargée sur cet appareil.</Text>
+          : !dep && !actifRecherche ? <Text style={[TYPO.corps, { color: couleurs.sourd }]}>Choisissez un département, ou tapez le nom de votre commune.</Text>
+          : !liste.length ? <Text style={TYPO.corps}>Aucune commune « {saisie.trim()} »{dep ? ` en ${NOMS_DEP[dep]}` : " en Île-de-France"}.</Text>
+          : (
+            <>
+              <Text style={TYPO.note}>{liste.length.toLocaleString("fr-FR")} commune{liste.length > 1 ? "s" : ""}{dep ? ` en ${NOMS_DEP[dep]}` : " en Île-de-France"}, de A à Z</Text>
+              {toutes ? (
+                <View style={{ position: "relative" }}>
+                  <ScrollView {...MARQUE_DEFILEMENT} style={{ maxHeight: 264 }} showsVerticalScrollIndicator={false} testID="idf-defilement">
+                    {montrees.map(ligne)}
+                  </ScrollView>
+                  {/* Un fondu en trois paliers, à la couleur de la carte : il dit qu'il reste des communes plus bas. */}
+                  <View testID="idf-fondu" pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}>
+                    {[0.35, 0.7, 0.95].map(o => <View key={o} style={{ height: 8, backgroundColor: couleurs.carte, opacity: o }} />)}
+                  </View>
                 </View>
-              </>
-            ) : <Text style={TYPO.corps}>La liste des communes n'est pas encore chargée sur cet appareil.</Text>
-          ) : <Text style={[TYPO.corps, { color: couleurs.sourd }]}>Choisissez un département pour voir ses communes, ou tapez le nom de la vôtre dans la recherche.</Text>}
+              ) : montrees.map(ligne)}
+              {!toutes && liste.length > COMMUNES_VISIBLES ? (
+                <Pressable onPress={() => setToutes(true)} accessibilityRole="button" accessibilityLabel={`Voir les ${liste.length.toLocaleString("fr-FR")} communes`}
+                  style={({ pressed }) => [{ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
+                  <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir les {liste.length.toLocaleString("fr-FR")} communes</Text>
+                  <Ionicons name="chevron-down" size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
+                </Pressable>
+              ) : null}
+            </>
+          )}
         </View>
       </View>
     </Widget>
@@ -386,7 +425,9 @@ function Explorer() {
 export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void; aCommune: boolean }) {
   const { large } = useBureau();
   const rangee = (cle: string, cartes: [number, ReactNode][]) => (
-    <View key={cle} testID="rangee" style={{ flexDirection: "row", flexWrap: large ? "nowrap" : "wrap", gap: PAS * 4, alignItems: "stretch" }}>
+    /* 09/12/2026, 12 h 33 (porteur) : « flex-start », chaque carte à la hauteur de son contenu ; en « stretch », la
+       liste des communes étirait « Qui décide » et « Derniers votes » et y laissait de grands vides. */
+    <View key={cle} testID="rangee" style={{ flexDirection: "row", flexWrap: large ? "nowrap" : "wrap", gap: PAS * 4, alignItems: "flex-start" }}>
       {cartes.map(([n, c], i) => (
         <View key={i} testID={`colonnes-${n}`} style={{ flex: n, flexBasis: large ? 0 : n >= 8 ? "100%" : "45%", minWidth: 0, display: "flex" }}>{c}</View>
       ))}
