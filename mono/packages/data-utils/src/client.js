@@ -159,6 +159,15 @@ export function adresseQuestionGouvernementLot(lot) {
   const lotPadded = String(n).padStart(4, "0");
   return `${BASE_DONNEES}/questions-gouvernement/${lotPadded}.json`;
 }
+/* 09/12/2026 (porteur) : les questions écrites, publiées comme les Questions au Gouvernement (index et lots de 64). */
+export function adresseQuestionsEcritesIndex() { return `${BASE_DONNEES}/questions-ecrites-index.json`; }
+export function adresseQuestionEcriteLot(lot) {
+  if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de questions écrites invalide : " + lot);
+  const n = Number(lot);
+  if (!Number.isInteger(n) || n < 0 || n > 9999) throw new Error("lot de questions écrites invalide : " + lot);
+  const lotPadded = String(n).padStart(4, "0");
+  return `${BASE_DONNEES}/questions-ecrites/${lotPadded}.json`;
+}
 export function adresseScrutinsIndex() { return `${BASE_DONNEES}/scrutins-index.json`; }
 export function adresseScrutinLot(lot) {
   /* Number("") et Number(null) valent 0 : une absence ne doit JAMAIS tomber sur le lot 0000. */
@@ -653,6 +662,12 @@ export async function chargerQuestionsGouvernementIndex({ delaiMs = 20000 } = {}
 }
 export async function chargerQuestionGouvernementLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QGL:" + String(lot), adresseQuestionGouvernementLot(lot), delaiMs);
+}
+export async function chargerQuestionsEcritesIndex({ delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+}
+export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);
 }
 export async function chargerScrutinsIndex({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SOI", adresseScrutinsIndex(), delaiMs);

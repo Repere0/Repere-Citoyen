@@ -111,6 +111,10 @@ python3 outils/agenda_an.py data/brut_Agenda/json data/brut_AMO30/json outils/ag
 python3 outils/echantillon_scrutins.py data/brut_Questions_gouvernement/json docs/schema_questions_gouvernement.md \
   || avertir "le schema des Questions au Gouvernement n'a pas pu etre decrit"
 
+# ----------------- 2 bis bis. decrire le schema des questions ecrites (documentaire, 09/12/2026)
+python3 outils/echantillon_scrutins.py data/brut_Questions_ecrites/json docs/schema_questions_ecrites.md \
+  || avertir "le schema des questions ecrites n'a pas pu etre decrit"
+
 # ------------------------- 2 ter. decrire le schema des dossiers legislatifs (documentaire)
 # Source nouvelle (05/11/2026) : avant d'en tirer le contenu d'un texte pour l'ecran
 # du vote, on decrit le schema REEL de l'archive. Ne fait jamais tomber la chaine.
@@ -180,6 +184,8 @@ python3 outils/scrutins_an.py data/brut_Scrutins outils/scrutins_an.json 12 \
   node scripts/scrutins-details.mjs ./scripts ../data/brut_Scrutins
 node scripts/scrutins-details.mjs ./scripts ../data/brut_Questions_gouvernement qag \
   || avertir "Questions au Gouvernement non rafraichies - le reste de l application continue"
+node scripts/collecte-questions-ecrites.mjs ./scripts ../data/brut_Questions_ecrites/json \
+  || avertir "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue"
 ) || avertir "scrutins-details.mjs a echoue — le detail des votes ne sera pas publie"
 
 # ------------- 3 quater bis. LES DEUX RELEVES DU MONOREPO, REFAITS ICI

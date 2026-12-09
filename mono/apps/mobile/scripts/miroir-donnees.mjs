@@ -10,7 +10,7 @@ import { ecarts, sha256, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 export const BASE_PUBLIQUE = "https://repereapp.netlify.app/data";
 export const FICHIERS = [
   "scrutins-index.json", "scrutins-solennels.json", "scrutins-solennels-recents.json",
-  "questions-gouvernement-index.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
+  "questions-gouvernement-index.json", "questions-ecrites-index.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
   "actus-hebdo.json", "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
@@ -24,7 +24,7 @@ export const FICHIERS = [
      qu'une adresse de fichier entier existe sans etre ici ou produite par l'extraction. */
   "hemicycle-plan.json", "senateurs.json",
 ];
-const LOTS = ["scrutins-details", "questions-gouvernement"];
+const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
    releves (maires.json, comptes-*.json, elus-locaux.json) n'existent pas : l'extraction y retombe sur le bloc fige.
    Ces fichiers-la doivent donc etre ceux de la collecte, conformes au manifeste de Git ; la garde `conformite`

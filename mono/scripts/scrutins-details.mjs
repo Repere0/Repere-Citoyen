@@ -17,6 +17,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { lireQuestions } from "./questions-an.mjs";
 
 const SORTIE = process.argv[2] || "./data";
 const ENTREE = process.argv[3] || "../data/brut_Scrutins";
@@ -118,45 +119,8 @@ function positionsDuBloc(g, noms) {
 function lancerQag() {
   const entree = process.argv[3] || "../data/brut_Questions_gouvernement";
   const noms = lireActeurs();
-  const questions = [];
-  function texte(x) {
-    if (typeof x === "string") return x.trim();
-    if (!x || typeof x !== "object") return "";
-    if (typeof x.texte === "string") return x.texte.trim();
-    if (typeof x.texteQuestion === "string") return x.texteQuestion.trim();
-    if (typeof x.texteReponse === "string") return x.texteReponse.trim();
-    if (x.texteQuestion) return texte(x.texteQuestion);
-    if (x.texteReponse) return texte(x.texteReponse);
-    return "";
-  }
-  function dateDe(q) {
-    return String(
-      q.cloture && typeof q.cloture === "object" ? q.cloture.dateCloture ||
-      q.textesReponse?.texteReponse?.infoJO?.dateJO || "" :
-      q.textesReponse?.texteReponse?.infoJO?.dateJO || ""
-    ).slice(0, 10);
-  }
-  for (const f of fichiersJson(entree)) {
-    let d;
-    try { d = JSON.parse(fs.readFileSync(f, "utf8")).question; } catch { continue; }
-    if (!d || !d.uid || !d.identifiant) continue;
-    const auteur = d.auteur || {};
-    const ref = liste(auteur.identite?.acteurRef)[0] || null;
-    const groupe = auteur.groupe?.developpe || auteur.groupe?.abrege || "Non inscrit";
-    const rep = d.textesReponse;
-    questions.push({
-      uid: String(d.uid),
-      n: String(d.identifiant.numero),
-      d: dateDe(d),
-      auteur: { ref, nom: ref ? (noms.get(ref) || null) : null },
-      groupe: { nom: groupe, abrege: auteur.groupe?.abrege || null, couleur: couleurGroupe(groupe) },
-      ministere: d.minInt?.developpe || d.minInt?.abrege || null,
-      question: texte(d.textesQuestion) || null,
-      reponse: texte(rep) || null,
-      reponsePublieeLe: rep && typeof rep === "object" ? (rep.texteReponse?.infoJO?.dateJO || null) : null,
-      url: "https://www.assemblee-nationale.fr/dyn/17/questions/" + String(d.uid),
-    });
-  }
+  /* 09/12/2026 : la lecture d'une question est celle de scripts/questions-an.mjs, commune aux questions écrites. */
+  const questions = lireQuestions(entree, noms).map(q => ({ ...q, groupe: { ...q.groupe, couleur: couleurGroupe(q.groupe.nom) } }));
   questions.sort((a,b) => a.d.localeCompare(b.d) || Number(a.n)-Number(b.n));
   if (!questions.length) throw new Error("aucune Question au Gouvernement exploitable");
   const source = {

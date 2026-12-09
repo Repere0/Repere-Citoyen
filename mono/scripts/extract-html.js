@@ -148,31 +148,33 @@ function relevesScrutinsDetails() {
   }
   return d;
 }
-function relevesQuestionsGouvernement() {
-  const f = path.join(ICI, "questions-gouvernement-index.json");
-  const dir = path.join(ICI, "questions-gouvernement");
+/* 09/12/2026 : une seule lecture pour les deux familles de questions de l'Assemblée (au Gouvernement, écrites). */
+function relevesQuestions(nom, etiquette) {
+  const f = path.join(ICI, nom + "-index.json");
+  const dir = path.join(ICI, nom);
   if (!fs.existsSync(f) || !fs.existsSync(dir)) {
-    console.warn("::warning::questions-gouvernement absent : aucune QAG ne sera publiee");
+    console.warn("::warning::" + nom + " absent : aucune " + etiquette + " ne sera publiee");
     return null;
   }
   let d;
   try { d = JSON.parse(fs.readFileSync(f, "utf8")); }
-  catch (e) { console.warn("::warning::questions-gouvernement-index.json illisible (" + e.message + ")"); return null; }
+  catch (e) { console.warn("::warning::" + nom + "-index.json illisible (" + e.message + ")"); return null; }
   const s = d && d.source;
   if (!s || !s.producteur_affiche || !s.licence || !s.url || !s.releve_le || !Array.isArray(d.questions) || !d.questions.length) return null;
   const lots = fs.readdirSync(dir).filter(x => /^\d{4}\.json$/.test(x)).sort();
   if (!lots.length) return null;
-  for (const nom of lots) {
+  for (const nomLot of lots) {
     try {
-      const lot = JSON.parse(fs.readFileSync(path.join(dir, nom), "utf8"));
+      const lot = JSON.parse(fs.readFileSync(path.join(dir, nomLot), "utf8"));
       if (!lot || lot.v !== d.v || !Array.isArray(lot.questions) || lot.source.releve_le !== s.releve_le) throw new Error("lot incompatible");
     } catch (e) {
-      console.warn("::warning::lot QAG invalide (" + nom + " : " + e.message + ")");
+      console.warn("::warning::lot " + etiquette + " invalide (" + nomLot + " : " + e.message + ")");
       return null;
     }
   }
   return d;
 }
+const relevesQuestionsGouvernement = () => relevesQuestions("questions-gouvernement", "QAG");
 
 function relevesScrutins() {
   const f = path.join(ICI, "scrutins.json");
@@ -932,6 +934,7 @@ async function extraire() {
   const scrutins = relevesScrutins();
   const scrutinsDetails = relevesScrutinsDetails();
   const questionsGouvernement = relevesQuestionsGouvernement();
+  const questionsEcrites = relevesQuestions("questions-ecrites", "question ecrite");
   const projets = relevesProjets();
   const evenements = relevesEvenements();
   const meta = {
@@ -1287,21 +1290,22 @@ async function extraire() {
     } else console.warn("decoupage-idf.json absent : le découpage IDF ne sera pas publié");
   }
 
-  if (questionsGouvernement) {
-    ecrire(path.join(SORTIE, "questions-gouvernement-index.json"), questionsGouvernement);
-    const sourceDir = path.join(ICI, "questions-gouvernement");
-    const destDir = path.join(SORTIE, "questions-gouvernement");
+  for (const [nom, releve, etiquette] of [["questions-gouvernement", questionsGouvernement, "QAG"], ["questions-ecrites", questionsEcrites, "questions ecrites"]]) {
+    if (!releve) continue;
+    ecrire(path.join(SORTIE, nom + "-index.json"), releve);
+    const sourceDir = path.join(ICI, nom);
+    const destDir = path.join(SORTIE, nom);
     fs.rmSync(destDir, { recursive: true, force: true });
     fs.mkdirSync(destDir, { recursive: true });
     const lots = fs.readdirSync(sourceDir).filter(x => /^\d{4}\.json$/.test(x)).sort();
-    const attendus = Math.ceil(Number(questionsGouvernement.total) / Number(questionsGouvernement.taille_lot));
+    const attendus = Math.ceil(Number(releve.total) / Number(releve.taille_lot));
     if (lots.length !== attendus) {
-      throw new Error("lots QAG incomplets : " + lots.length + "/" + attendus);
+      throw new Error("lots " + etiquette + " incomplets : " + lots.length + "/" + attendus);
     }
-    for (const nom of lots) {
-      ecrire(path.join(destDir, nom), JSON.parse(fs.readFileSync(path.join(sourceDir, nom), "utf8")));
+    for (const nomLot of lots) {
+      ecrire(path.join(destDir, nomLot), JSON.parse(fs.readFileSync(path.join(sourceDir, nomLot), "utf8")));
     }
-    console.log("questions-gouvernement : " + lots.length + " lot(s)");
+    console.log(nom + " : " + lots.length + " lot(s)");
   }
 
   if (scrutinsDetails) {

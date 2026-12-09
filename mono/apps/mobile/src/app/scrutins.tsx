@@ -17,7 +17,8 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SquelettesListe } from "../ui/squelette";
 import { useCompteur } from "../ui/mouvement";
-import { resumeExtractif } from "../lib/resume-extractif";
+import { textePropre, ReponseResumee } from "../ui/reponse-an";
+import { QuestionsEcrites } from "../ui/questions-ecrites";
 import {
   chargerQuestionsGouvernementIndex,
   chargerQuestionGouvernementLot,
@@ -86,28 +87,6 @@ type Index = {
 
 const position = (p: string) => p === "p" ? "Pour" : p === "c" ? "Contre" : "Abstention";
 
-/* Les archives QAG contiennent du HTML dans certains champs. Repère n'affiche
- * jamais les balises brutes : on nettoie uniquement la présentation, sans
- * reconstituer ni résumer le contenu absent. */
-function textePropre(value: string | null | undefined) {
-  if (!value) return null;
-  return value
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/p>/gi, "\n\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-
 /* Porteur, 08/12/2026, formulation corrigée (art. 45 de la Constitution ; vie-publique.fr, « procédure législative »). */
 const PHRASE_DEUX_CHAMBRES = "Les deux chambres votent les lois. En cas de désaccord, le Gouvernement peut donner le dernier mot à l'Assemblée.";
 
@@ -133,46 +112,6 @@ function CompteurQuestions({ questions, releve }: { questions: { d: string }[]; 
         <Text style={TYPO.corps}>question{n > 1 ? "s" : ""} posée{n > 1 ? "s" : ""} en {libelle}{enCours ? " (mois en cours)" : ""}</Text>
         <Text style={TYPO.micro}>Calcul Repère sur le relevé de l'Assemblée nationale.</Text>
       </View>
-    </View>
-  );
-}
-
-/* 12/11/2026 : l'essentiel de la réponse d'abord (2 ou 3 phrases recopiées, choisies par un calcul de
-   Repère : lib/resume-extractif), la réponse entière à un geste. Réponse courte : affichée entière. */
-/* « plein » (porteur, 08/12/2026, ordinateur) : « Lire la réponse complète » était invisible ; il devient un vrai bouton,
-   fond gris très foncé en clair, ivoire en sombre, texte contrasté (4,5:1 au moins, mesuré par desktop-ux-final-web.mjs). */
-function ReponseResumee({ texte, plein = false }: { texte: string; plein?: boolean }) {
-  const [entiere, setEntiere] = useState(false);
-  const bouton = plein ? { backgroundColor: BOUTON.fond } : null;
-  const texteBouton = plein ? { color: BOUTON.texte } : null;
-  const r = useMemo(() => resumeExtractif(texte), [texte]);
-  if (r.complet || entiere) {
-    return (
-      <View style={{ gap: PAS * 2 }}>
-        <Text style={TYPO.corps}>{texte}</Text>
-        {!r.complet ? <Pressable onPress={() => setEntiere(false)} accessibilityRole="button" accessibilityLabel="Revenir au résumé"
-          style={({ pressed }) => [s.boutonSecondaire, bouton, pressed && { opacity: 0.7 }]}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Revenir au résumé</Text></Pressable> : null}
-      </View>
-    );
-  }
-  return (
-    <View style={{ gap: PAS * 3 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-        <Ionicons name="sparkles-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-        <Text style={TYPO.etiquette}>L'essentiel · résumé automatique</Text>
-      </View>
-      {r.phrases.map((p, i) => (
-        <View key={i} style={{ flexDirection: "row", gap: PAS * 3 }}>
-          <View style={{ width: 3, borderRadius: 2, backgroundColor: couleurs.trait }} />
-          <Text style={[TYPO.corps, { flex: 1 }]}>{p}</Text>
-        </View>
-      ))}
-      <Text style={TYPO.note}>Calcul Repère : {r.phrases.length} phrases de la réponse, recopiées telles quelles et choisies selon les mots qu'elles répètent. Aucune n'est reformulée.</Text>
-      <Pressable onPress={() => setEntiere(true)} accessibilityRole="button" accessibilityLabel="Lire la réponse complète"
-        style={({ pressed }) => [s.boutonSecondaire, bouton, pressed && { opacity: 0.7 }]}>
-        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Lire la réponse complète</Text>
-      </Pressable>
     </View>
   );
 }
@@ -273,10 +212,13 @@ function PositionsDuGroupe({ groupe, onFermer }: { groupe: Groupe; onFermer: () 
 
 /* SEGMENTED CONTROL (07/11/2026, style iOS) : une pilule grise, l'onglet actif en blanc cassé.
    Libellés courts à l'écran (une ligne), nom complet pour le lecteur d'écran. */
-function Onglets({ mode, setMode }: { mode: "votes" | "qag"; setMode: (m: "votes" | "qag") => void }) {
+type Mode = "votes" | "qag" | "qe";
+function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   const ONGLETS = [
     { cle: "votes" as const, texte: "Votes publics", etiquette: "Votes publics" },
-    { cle: "qag" as const, texte: "Questions", etiquette: "Questions au Gouvernement" },
+    { cle: "qag" as const, texte: "Orales", etiquette: "Questions au Gouvernement" },
+    /* 09/12/2026 (porteur) : les questions écrites des députés, à côté des Questions au Gouvernement. */
+    { cle: "qe" as const, texte: "Écrites", etiquette: "Questions écrites" },
   ];
   return (
     <View style={s.onglets} accessibilityRole="tablist">
@@ -294,7 +236,7 @@ export default function Scrutins() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string }>();
-  const [mode, setMode] = useState<"votes" | "qag">(params.mode === "qag" ? "qag" : "votes");
+  const [mode, setMode] = useState<Mode>(params.mode === "qag" ? "qag" : params.mode === "qe" ? "qe" : "votes");
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */
   const [chambre, setChambre] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
   const [etat, setEtat] = useState(ETATS.EN_COURS);
@@ -557,8 +499,8 @@ export default function Scrutins() {
             actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
         </View>
         <View style={{ flex: 1, maxWidth: 440 }}>
-          <SegmentsStitch testID="onglets-parlement" valeurs={[{ cle: "votes" as const, texte: "Votes publics" }, { cle: "qag" as const, texte: "Questions au Gouvernement" }]}
-            actif={mode} choisir={setMode} etiquette="Votes ou questions au Gouvernement" />
+          <SegmentsStitch testID="onglets-parlement" valeurs={[{ cle: "votes" as const, texte: "Votes publics" }, { cle: "qag" as const, texte: "Questions au Gouvernement" }, { cle: "qe" as const, texte: "Questions écrites" }]}
+            actif={mode} choisir={setMode} etiquette="Votes, questions au Gouvernement ou questions écrites" />
         </View>
       </View>
       <Colonnes parts={[6, 4]} testID="colonnes-parlement">
@@ -578,7 +520,7 @@ export default function Scrutins() {
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
         <Panneau testID="panneau-votes">
-          {mode === "qag" ? questionsBureau : !index ? (
+          {mode === "qe" ? <QuestionsEcrites /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
@@ -630,6 +572,7 @@ export default function Scrutins() {
       <Onglets mode={mode} setMode={setMode} />
 
       {mode === "votes" ? <Hemicycle /> : null}
+      {mode === "qe" ? <QuestionsEcrites /> : null}
 
       {mode === "qag" ? (
         !qagIndex ? (
@@ -704,7 +647,7 @@ export default function Scrutins() {
             ) : null}
           </>
         )
-      ) : (
+      ) : mode === "qe" ? null : (
         !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
