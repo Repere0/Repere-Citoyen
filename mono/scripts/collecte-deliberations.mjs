@@ -45,10 +45,18 @@ async function lignesOpendatasoft(domaine, lire) {
   for (const j of jeux) {
     const m = j.metas?.default || {};
     const origine = m.source_domain_address && m.source_dataset ? { domaine: String(m.source_domain_address).replace(/^https?:\/\//, "").replace(/\/.*$/, ""), id: m.source_dataset } : { domaine, id: j.dataset_id };
-    try {
-      const lignes = await lire(`https://${origine.domaine}/api/explore/v2.1/catalog/datasets/${origine.id}/exports/json`);
-      res.push({ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${origine.domaine}/explore/dataset/${origine.id}/`, jeu: j.dataset_id });
-    } catch (e) { enErreur.push({ jeu: j.dataset_id, erreur: String(e.message || e).slice(0, 200) }); }
+    /* Trois voies documentées de l'API, dans l'ordre : l'export v2.1, les enregistrements v2.1 (par pages), le
+       téléchargement v1. La première qui répond est gardée ; sinon, le jeu est noté avec ses métadonnées de fédération. */
+    const base = `https://${origine.domaine}/api`;
+    const voies = [
+      async () => lire(`${base}/explore/v2.1/catalog/datasets/${origine.id}/exports/json`),
+      async () => { const out = []; for (let o = 0; o < 10000; o += 100) { const p = await lire(`${base}/explore/v2.1/catalog/datasets/${origine.id}/records?limit=100&offset=${o}`); out.push(...(p.results || [])); if ((p.results || []).length < 100) break; } return out; },
+      async () => { const p = await lire(`${base}/records/1.0/download/?dataset=${encodeURIComponent(origine.id)}&format=json`); return Array.isArray(p) ? p.map(x => x.fields || x) : []; },
+    ];
+    let lu = null; const essais = [];
+    for (const voie of voies) { try { lu = await voie(); break; } catch (e) { essais.push(String(e.message || e).slice(0, 120)); } }
+    if (lu) res.push({ lignes: Array.isArray(lu) ? lu : [], page: `https://${origine.domaine}/explore/dataset/${origine.id}/`, jeu: j.dataset_id });
+    else enErreur.push({ jeu: j.dataset_id, erreur: essais.join(" ; "), federation: Object.fromEntries(Object.entries(m).filter(([k]) => /source|federat|domain|uid/i.test(k))), uid: j.dataset_uid || null });
   }
   res.enErreur = enErreur;
   res.diagnostic = { jeux_du_catalogue: vus, non_scdl: candidats };
