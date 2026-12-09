@@ -8,10 +8,13 @@ import { Stack } from "expo-router";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Carte, LienSortant } from "../lib/composants";
 import { niveauTitre } from "../ui/titre";
+import { useTheme } from "../lib/themeChoix";
 
 type Fiche = { n: string; titre_officiel: string; impact_citoyen: string | null; source_url: string; relecture_ceo: boolean };
 
 export default function DevImpact() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   if (!__DEV__) return null;
   // Chargement local : le fichier vit à la racine du dépôt, hors du paquet mobile.
   const fiches: Fiche[] = require("../../../../../data/contenu/impact-scrutins.json");

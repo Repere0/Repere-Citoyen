@@ -406,7 +406,11 @@ test("logo — une seule couleur, celle du texte (currentColor)", () => {
   const logo = fs.readFileSync(path.join(import.meta.dirname, "../src/ui/logo.tsx"), "utf8");
   assert.match(logo, /const encre = couleur \?\? c\?\.encre \?\? .*couleurs\.encre\);/, "le logo prend la couleur passée, sinon l'encre du thème");
   assert.doesNotMatch(logo, /anneauLogo|ANNEAU_LOGO|t\.sourd|couleurs\.sourd/, "aucun gris propre au logo");
-  assert.equal((logo.match(/borderColor: encre|backgroundColor: encre/g) || []).length, 3, "contour, anneau et point : la même couleur");
+  assert.equal((logo.match(/borderColor: encre|backgroundColor: centre \?\? encre/g) || []).length, 3, "contour, anneau et point : la même couleur, sauf un point central passé (09/12/2026)");
+  /* 09/12/2026 (porteur, « logo premium ») : le point ambre, dans la barre latérale de l'ordinateur seulement (ADR 0018). */
+  const appels = fs.readdirSync(path.join(import.meta.dirname, "../src"), { recursive: true }).filter(f => String(f).endsWith(".tsx"))
+    .filter(f => /<Logo[^>]*\bcentre=/.test(fs.readFileSync(path.join(import.meta.dirname, "../src", String(f)), "utf8")));
+  assert.deepEqual(appels.map(String), [path.join("ui", "bureau", "barre-laterale.tsx")], "le point ambre n'existe que dans la barre latérale");
 });
 
 /* LE CLAIR DE L'ORDINATEUR (porteur, 08/12/2026) : les valeurs demandées, et les contrastes qu'elles doivent tenir. */

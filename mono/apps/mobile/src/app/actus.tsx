@@ -19,10 +19,13 @@ import { messageActu } from "../ui/partage/messages";
 import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
 import { niveauTitre } from "../ui/titre";
 import { Repliable } from "../ui/repliable";
+import { useTheme } from "../lib/themeChoix";
 
 type Evt = { id: string; t: string; d: string; axes?: string; e: string; src?: string; srcn?: string };
 
 export default function Actus() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [etat, setEtat] = useState<string>(ETATS.EN_COURS);
   const [liste, setListe] = useState<Evt[]>([]);
   const [maj, setMaj] = useState("");

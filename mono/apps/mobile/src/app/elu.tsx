@@ -54,6 +54,7 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
+import { useTheme } from "../lib/themeChoix";
 
 type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; institution?: string; lieu?: string };
 type Scrutin = { n: string; t: string; d: string; sl?: string; dec?: unknown };
@@ -154,6 +155,8 @@ function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
 }
 
 export default function Elu() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const p = useLocalSearchParams<Params>();
   const nom = p.nom || "Élu";
   /* 01/12/2026 (porteur) : le nom AFFICHÉ en casse d'usage ; `nom` reste la clé de recherche (memeNom, deputeParNom). */

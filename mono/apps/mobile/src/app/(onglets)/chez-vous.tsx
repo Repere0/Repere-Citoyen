@@ -71,6 +71,7 @@ import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { de } from "@repere/core";
 import { useBureau } from "../../lib/bureau";
 import { CommuneBureau } from "../../ui/bureau/commune";
+import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
 /* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
@@ -97,6 +98,8 @@ function SiteMairie({ insee }: { insee: string }) {
 }
 
 export default function ChezVous() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { choix, retenue } = useSelection();
   useMeta(choix && `${choix.nom} : budget, élus, projets et votes, avec leurs sources officielles.`);
   const { reessayer } = useCommuneChoisie();

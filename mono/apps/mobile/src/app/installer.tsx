@@ -8,6 +8,7 @@ import { Carte } from "../lib/composants";
 import { Page, Question } from "../ui/page";
 import { couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { estAutonome, estIos } from "../lib/installation";
+import { useTheme } from "../lib/themeChoix";
 
 type Etape = { icone: keyof typeof Ionicons.glyphMap; texte: string };
 const IOS: Etape[] = [
@@ -39,6 +40,8 @@ function Etapes({ titre, etapes, id }: { titre: string; etapes: Etape[]; id: str
 }
 
 export default function Installer() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const ios = typeof navigator !== "undefined" && estIos(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0);
   const deja = estAutonome();
   const blocs = [<Etapes key="i" titre="Sur iPhone ou iPad" etapes={IOS} id="etapes-ios" />, <Etapes key="a" titre="Sur Android" etapes={ANDROID} id="etapes-android" />];

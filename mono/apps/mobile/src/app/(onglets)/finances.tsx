@@ -6,8 +6,11 @@ import { Platform } from "react-native";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useBureau } from "../../lib/bureau";
 import EcranArgent from "../../ui/ecran-argent";
+import { useTheme } from "../../lib/themeChoix";
 
 export default function Finances() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { bureau } = useBureau();
   /* « Le budget en détail » (évolution, recettes, médiane), depuis Ma commune : l'écran complet, même sur ordinateur. */
   const { detail } = useLocalSearchParams<{ detail?: string }>();

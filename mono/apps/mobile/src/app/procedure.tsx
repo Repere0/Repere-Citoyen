@@ -14,6 +14,7 @@ import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
 import { Page, Question } from "../ui/page";
 import { useApparition } from "../ui/mouvement";
 import { enfonce } from "../ui/mouvement";
+import { useTheme } from "../lib/themeChoix";
 
 /* La navette : le texte passe d'une assemblee a l'autre, aller et retour. */
 function Navette() {
@@ -44,6 +45,8 @@ function Etape({ indice }: { indice: number }) {
 }
 
 export default function Procedure() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [etape, setEtape] = useState(0);
   const dernier = ETAPES_LOI.length - 1;
   const aller = (i: number) => setEtape(Math.max(0, Math.min(dernier, i)));

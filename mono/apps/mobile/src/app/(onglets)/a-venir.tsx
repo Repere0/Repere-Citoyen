@@ -46,6 +46,7 @@ import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
 import { TitreDepliable } from "../../ui/titre-depliable";
 import { SemaineParlement } from "../../ui/semaine";
+import { useTheme } from "../../lib/themeChoix";
 
 type Ev = { titre: string; debut: string; institution: string; categorie?: string; lieu?: string; description?: string; source: Record<string, string> };
 type Groupe = { jour: string; institution: string; titre: string; debut: string; debuts: string[]; fins?: (string | null)[]; seances: number;
@@ -183,6 +184,8 @@ const secondaire = {
 };
 
 export default function AVenir() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { reessayer } = useCommuneChoisie();
   /* Filtre par institution : null = les deux. */
   const [institution, setInstitution] = useState<string | null>(null);

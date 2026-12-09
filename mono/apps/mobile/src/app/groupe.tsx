@@ -38,6 +38,7 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useEffect, useState } from "react";
 import { chargerDeputes } from "../lib/donnees";
 import { useSelection } from "../lib/selection";
+import { useTheme } from "../lib/themeChoix";
 
 const famille = (nom: string) => nom.split(/\s+/).slice(1).join(" ") || nom;
 
@@ -76,6 +77,8 @@ function useDepartementParRef(): Record<string, string> {
 }
 
 export default function Groupe() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { g = GROUPE_INCONNU } = useLocalSearchParams<{ g?: string }>();
   const fichier = useFichierGroupes();
   const depParRef = useDepartementParRef();

@@ -21,6 +21,7 @@ import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { RepereDuJourStory } from "../ui/partage-repere-du-jour";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
+import { useTheme } from "../lib/themeChoix";
 
 /* REFONTE DU 13/11/2026 (porteur : « le contenu ne sert à rien, le partage n'a aucun intérêt ») — « LA MINUTE CITOYENNE ».
  *
@@ -42,6 +43,8 @@ function Bloc({ etiquette, children }: { etiquette: string; children: ReactNode 
 }
 
 export default function RepereDuJourEcran() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { choix } = useSelection();
   const [explication, setExplication] = useState(false);
   return (

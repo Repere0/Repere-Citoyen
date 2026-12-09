@@ -36,6 +36,7 @@ import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { chaineDecision, memeNom, nomPropre, ordinal } from "@repere/core";
 import { useSelection } from "../lib/selection";
 import { useCommuneChoisie } from "../lib/useCommune";
+import { useTheme } from "../lib/themeChoix";
 
 /* LES FILTRES PAR FONCTION (porteur, 09/11/2026). L'annuaire porte les députés et les exécutifs
    régionaux ; sénateurs et conseillers départementaux n'y sont pas encore : le filtre le dit. */
@@ -98,6 +99,8 @@ function VosElus({ fiches }: { fiches: Fiche[] }) {
 }
 
 export default function Elus() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const [etat, setEtat] = useState<string>(ETATS.EN_COURS);
   const [fiches, setFiches] = useState<Fiche[]>([]);
   const [filtre, setFiltre] = useState("");

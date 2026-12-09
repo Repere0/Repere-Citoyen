@@ -12,6 +12,7 @@ import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
 import { Carte } from "../lib/composants";
 import { enfonce } from "../ui/mouvement";
+import { useTheme } from "../lib/themeChoix";
 
 const ETIQUETTE_CONTRASTE: Record<string, string> = { normal: "Normal", eleve: "Élevé" };
 
@@ -26,6 +27,8 @@ function Choix({ texte, actif, onPress, etiquette }: { texte: string; actif: boo
 }
 
 export default function ConfortLecture() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const { profil, modifier } = useProfil();
   const p = profil ?? { tailleTexte: 16, espacement: 1.5, contraste: "normal", animationsReduites: false, masquerImages: false, niveauZoom: "france", policeDyslexie: false, modeDaltonien: false };
   const bas = useBasSur();

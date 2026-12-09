@@ -21,10 +21,13 @@ import { ElusStory } from "../ui/partage/variantes/elu.story";
 import { messageElu } from "../ui/partage/messages";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+import { useTheme } from "../lib/themeChoix";
 
 type Params = Partial<Fiche>;
 
 export default function AnnuaireFiche() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const p = useLocalSearchParams<Params>();
   const nom = p.nom || "Élu";
   const fonction = p.fonction || "";

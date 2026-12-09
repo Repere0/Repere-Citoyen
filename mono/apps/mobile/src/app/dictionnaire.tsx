@@ -29,11 +29,14 @@ import { CATEGORIES, CATEGORIE_DE, categorieDuMot, type Categorie } from "../lib
 import { quizPossible } from "../lib/quiz";
 import { Repliable } from "../ui/repliable";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
+import { useTheme } from "../lib/themeChoix";
 const normaliser = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 type Entree = { cle: string; titre: string; corps: string; lettre: string };
 
 export default function Dictionnaire() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const parametres = useLocalSearchParams<{ mot?: string | string[] }>();
   const cleMot = Array.isArray(parametres.mot) ? parametres.mot[0] : parametres.mot;
   /* 12/11/2026 (porteur) : le quiz d'abord ; un mot tapable dans une phrase (?mot=) ouvre la liste, avec ce mot cherché. */

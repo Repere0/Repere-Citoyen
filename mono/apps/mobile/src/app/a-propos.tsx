@@ -10,11 +10,14 @@ import { Bouton, Carte } from "../lib/composants";
 import { Logo } from "../ui/logo";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { useTheme } from "../lib/themeChoix";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL;
 const CORPS_AVIS = "Ce que j'ai aimé :\n\nCe qui m'a gêné :\n\nUne idée :\n";
 
 export default function APropos() {
+  /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
+  useTheme();
   const bas = useBasSur();
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
