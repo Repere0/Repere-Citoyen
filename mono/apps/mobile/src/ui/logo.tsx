@@ -15,7 +15,7 @@ import { couleurs } from "../lib/theme";
 export type Teinte = { encre: string; sourd?: string };
 export type VarianteLogo = Mode | "mono" | "theme";
 
-export function Logo({ size = 48, variant = "theme", c, couleur, centre }: { size?: number; variant?: VarianteLogo; c?: Teinte; couleur?: string; centre?: string }) {
+export function Logo({ size = 48, variant = "theme", c, couleur }: { size?: number; variant?: VarianteLogo; c?: Teinte; couleur?: string }) {
   /* « currentColor » (porteur, 08/12/2026 : « le logo est incohérent ») : UNE seule couleur pour le contour, l'anneau et
      le point, celle du texte autour — noire sur fond blanc, blanche sur fond noir. React Native n'hérite pas la couleur
      comme le CSS : on la passe (`couleur`), sinon c'est l'encre du thème actif, c'est-à-dire la couleur du texte de
@@ -23,12 +23,11 @@ export function Logo({ size = 48, variant = "theme", c, couleur, centre }: { siz
      « c » sert aux cartes de partage (palette fixe) ; « sombre »/« clair » aux fonds qui ne suivent pas le thème. */
   const encre = couleur ?? c?.encre ?? (variant === "sombre" || variant === "clair" ? NEUTRES_PAR_MODE[variant].encre : couleurs.encre);
   /* 09/12/2026 (porteur, « trop fin, trop timide ») : traits épaissis (contour 7,5 → 11 %, anneau 5 → 8 % à 70 %
-     d'opacité, point 20 → 26 %). « centre » : la couleur du point seul ; la barre latérale de l'ordinateur y met
-     l'ambre de l'ADR 0018 (une cible, un œil) ; partout ailleurs, le point garde la couleur du texte. */
+     d'opacité, point 20 → 26 %). Toujours une seule couleur (le point ambre essayé le 09/12 a été retiré). */
   const anneau = Math.max(2, Math.round(size * 0.11));
   const point = Math.round(size * 0.26);
   const intermediaire = Math.round(size * 0.56);
-  const dot = <View testID="logo-point" style={{ width: point, height: point, borderRadius: point / 2, backgroundColor: centre ?? encre }} />;
+  const dot = <View testID="logo-point" style={{ width: point, height: point, borderRadius: point / 2, backgroundColor: encre }} />;
   /* Mise en page en flux (flexbox imbriquée), sans position absolue : le logo
      se place comme n'importe quel bloc, dans un en-tête comme dans une capture. */
   return (

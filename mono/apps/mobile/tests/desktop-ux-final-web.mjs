@@ -73,8 +73,7 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
     const carte = document.querySelector('[data-testid="panneau-budget"]'); const cs = carte ? getComputedStyle(carte) : null;
     const titre = [...document.querySelectorAll('h1, [role="heading"][aria-level="1"]')].find(e => e.getBoundingClientRect().width > 0);
     /* Aucun ambre (ADR 0018, clair et sombre, lus en rgb) : ni texte, ni fond, ni filet, ni icône. */
-    /* Sauf le point du logo de la barre latérale (porteur, 09/12/2026, « logo premium »). */
-    const ambre = [...document.querySelectorAll("body *")].filter(e => e.getAttribute("data-testid") !== "logo-point").filter(e => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, s.borderTopColor, s.fill].some(c => /154, 91, 19|232, 155, 74/.test(c)) && e.getBoundingClientRect().width > 0; }).length;
+    const ambre = [...document.querySelectorAll("body *")].filter(e => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, s.borderTopColor, s.fill].some(c => /154, 91, 19|232, 155, 74/.test(c)) && e.getBoundingClientRect().width > 0; }).length;
     const liens = [...document.querySelectorAll('[data-testid="page-commune"] [role="link"]')].filter(e => e.getBoundingClientRect().width > 0 && !e.closest('[data-testid="date-donnee"]') && getComputedStyle(e).backgroundColor === "rgba(0, 0, 0, 0)" && (e.innerText || "").trim().length > 3)
       .map(e => { const txt = [...e.querySelectorAll("*")].filter(n => !n.children.length && (n.innerText || "").trim().length > 2).sort((x, y) => y.innerText.length - x.innerText.length)[0]; const s = txt ? getComputedStyle(txt) : null; return s ? { c: hex(rgb(s.color)), w: /Bold/.test(s.fontFamily) ? 700 : Number(s.fontWeight), t: txt.innerText.trim() } : null; }).filter(Boolean);
     return { html, carte: cs && hex(rgb(cs.backgroundColor)), filet: cs && cs.borderTopWidth + " " + hex(rgb(cs.borderTopColor)), titre: titre && hex(rgb(getComputedStyle(titre).color)), ambre, liens };
@@ -128,9 +127,8 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
     const f = window.__m.fond(barre);
     return { contour: c(getComputedStyle(l).borderTopColor), anneau: anneau ? c(getComputedStyle(anneau).borderTopColor) : null, point: point ? c(getComputedStyle(point).backgroundColor) : null, fond: hex(f), ecart: Math.round(window.__m.contraste(f, { r: 0, g: 0, b: 0 }) * 10) / 10 };
   });
-  /* 09/12/2026 (porteur, « logo premium ») : le point central passe à l'ambre clair de l'ADR 0018. */
-  verifier(logo && logo.contour === "#000000" && logo.anneau === "#000000" && logo.point === "#" + "E89B4A" && logo.ecart >= 15,
-    `logo clair : noir sur fond blanc, contour et anneau noirs, point ambre ${JSON.stringify(logo)}`);
+  verifier(logo && logo.contour === "#000000" && logo.anneau === "#000000" && logo.point === "#000000" && logo.ecart >= 15,
+    `logo clair : noir sur fond blanc, une seule couleur pour le contour, l'anneau et le point ${JSON.stringify(logo)}`);
   if (CAP) await page.screenshot({ path: `${CAP}/commune-clair.png` });
   verifier(erreurs.length === 0, `Ma commune clair : aucune erreur JavaScript (${erreurs.join(" | ")})`);
 
