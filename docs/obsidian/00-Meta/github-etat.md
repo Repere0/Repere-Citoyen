@@ -22,6 +22,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0f5373d`](https://github.com/Repere0/Repere-Citoyen/commit/0f5373d41153d45591cfd0bbb524f2fb3981942e) 2026-12-09 — Merge pull request #104 from Repere0/feat/v2-deliberations-ecran
+- [`6e9b945`](https://github.com/Repere0/Repere-Citoyen/commit/6e9b9450f1a01c44c56cee4e5cda3eced3374a18) 2026-12-09 — Délibérations au téléphone : carte sur l'accueil et écran dédié (porteur) ; « delib » admis par la garde du magasin
+- [`d4c0a07`](https://github.com/Repere0/Repere-Citoyen/commit/d4c0a076fef55bf7f68ca91f0d150ecb1c9f8cec) 2026-12-09 — Délibérations : aucune section sans données ouvertes (accueil en 2 écrans), date et acte sur une ligne
+- [`3a856fb`](https://github.com/Repere0/Repere-Citoyen/commit/3a856fb0d9a3317dc76abc78642d29a9190fd700) 2026-12-09 — Délibérations récentes sur la page Commune (mobile et PC) : chargement à la demande, recherche, thèmes à règle fixe
+- [`f645037`](https://github.com/Repere0/Repere-Citoyen/commit/f645037678ae3b2f99b7078e6e5359137e3e79c9) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`e59a2cb`](https://github.com/Repere0/Repere-Citoyen/commit/e59a2cb87c87015d7ce3a047cbe56b66ed99650b) 2026-12-09 — Collecte du 09/12/2026
 - [`4d770d0`](https://github.com/Repere0/Repere-Citoyen/commit/4d770d04aa23ced76c6b8169f32478677eeacdf3) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`521b28e`](https://github.com/Repere0/Repere-Citoyen/commit/521b28ec160ca029c8b43efbea3a8d8452680349) 2026-12-09 — Merge pull request #103 from Repere0/feat/v2-deliberations
@@ -32,9 +37,4 @@ genere: true
 - [`8933242`](https://github.com/Repere0/Repere-Citoyen/commit/8933242f0e0d063be373f08b6aea6cb5de7f39b4) 2026-12-09 — Délibérations : diagnostic des portails sans jeu SCDL (taille du catalogue, colonnes des jeux « délibérations »)
 - [`4a131e6`](https://github.com/Repere0/Repere-Citoyen/commit/4a131e67aa814af5b8c04a0c8188bca28b853154) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`5b2113c`](https://github.com/Repere0/Repere-Citoyen/commit/5b2113cd6bc4df7c04d375aa38471d9eb9c9f840) 2026-12-09 — Collecte du 09/12/2026
-- [`48e87d9`](https://github.com/Repere0/Repere-Citoyen/commit/48e87d92d3c3f628593453a0f9b51f676c2a4eb6) 2026-12-09 — Délibérations : tout le catalogue Opendatasoft parcouru (la recherche par mot-clé manquait des jeux) ; 13 portails morts retirés
-- [`13b7a94`](https://github.com/Repere0/Repere-Citoyen/commit/13b7a9418caf4dd17e22839a0770aa6049def5a2) 2026-12-09 — Délibérations : portails de Grand Paris Sud et de Cachan au registre (attestés ou supposés, à confirmer par l'essai)
-- [`266ceec`](https://github.com/Repere0/Repere-Citoyen/commit/266ceec134519a6e8df1e97b46f5d3995be4ec96) 2026-12-09 — Délibérations : rattachement « Ville de », commune de la source en repli, diagnostic des rejets
-- [`a2af592`](https://github.com/Repere0/Repere-Citoyen/commit/a2af59248435772510608621f709fcd3a98828fc) 2026-12-09 — Délibérations : la table des communes versionnée (scripts/decoupage-idf.json)
-- [`e29b4c4`](https://github.com/Repere0/Repere-Citoyen/commit/e29b4c477b01e38dd6832ba25541199a0bdb53c6) 2026-12-09 — Délibérations : collecteur des portails ouverts (SCDL), essai en réseau réel sur le runner
 
