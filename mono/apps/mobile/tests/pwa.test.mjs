@@ -58,7 +58,7 @@ test("partage sur X et LinkedIn (porteur, 09/12/2026) : titre, description et im
   const adresse = app.expo.extra.adressePublique.replace(/\/$/, "");
   const TITRE = "Repère - La vie publique, près de chez vous.";
   const DESCRIPTION = "Comprenez les décisions publiques, les budgets et les votes près de chez vous. Application civique neutre, open source et sans tracking. (Bêta)";
-  assert.match(h, new RegExp(`<title>${TITRE.replace(/[.()]/g, "\\$&")}</title>`), "<title>");
+  assert.ok(h.includes(`<title>${TITRE}</title>`), "<title>");
   for (const [cle, val] of [["og:title", TITRE], ["og:description", DESCRIPTION], ["og:image", `${adresse}/og-image.jpg`], ["og:type", "website"]])
     assert.ok(h.includes(`<meta property="${cle}" content="${val}" />`), cle);
   for (const [cle, val] of [["twitter:card", "summary_large_image"], ["twitter:title", TITRE], ["twitter:description", DESCRIPTION], ["twitter:image", `${adresse}/og-image.jpg`]])
