@@ -51,8 +51,8 @@ import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { ArrondissementParis } from "../../ui/arrondissement-paris";
 import { AvecDonnees, Page } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
-import { BandeauRepere } from "../../ui/bandeau-repere";
-import { repereDuJourPour } from "../../lib/repere-jour";
+import { BandeauSemaine } from "../../ui/BriefingHebdo";
+import { faitsAffichables, repereDuJourPour } from "../../lib/repere-jour";
 import { Etiquette } from "../../ui/resume";
 import { Reponse, typo } from "../../ui/reponse";
 import { BarrePart, Repartition } from "../../ui/visuels";
@@ -158,7 +158,10 @@ export default function ChezVous() {
              V54 : zone tactile 44 px ; marges réduites (bandeau -> R1 : 4 px ; entre réponses : 2 px)
              pour que la troisième réponse reste à 843 px à 390 x 844 (BLOCAGES §58). */}
           <View style={{ paddingBottom: PAS / 2 }}>
-            <BandeauRepere faits={repereDuJour} sources={sourcesRepere} onOuvrir={() => router.push("/repere-du-jour")} />
+            {/* 09/12/2026 (porteur, 22 h 10) : « Cette semaine » prend la place du « Repère du jour », qui passe dans
+                « Aller plus loin ». La carte entière, même réduite à 3 publications, portait l'accueil de Melun à 2 140 px
+                (plafond 1 688) : ici la même forme que l'ancien bandeau ; la liste et sa règle sont à un geste. */}
+            <BandeauSemaine insee={choix ? choix.insee : null} dep={d.dep} />
           </View>
           {/* Pas d'étiquette « Votre commune » : le titre de la page est la commune, et la réponse héros doit tenir
              dans le premier écran. Les rubriques suivantes, elles, sont nommées (« Au Parlement », « Le pays »). */}
@@ -286,6 +289,7 @@ export default function ChezVous() {
                 /* 01/12/2026 : le rappel de l'élection (V37) a quitté l'accueil ; le lien le garde, dans la même règle
                    (lib/elections.ts : seulement dans les 180 jours, dates sourcées). */
                 { t: rappel && rappel.election.type === "presidentielle" ? `Présidentielle 2027 · ${rappel.jours === 0 ? "aujourd'hui" : rappel.jours === 1 ? "dans 1 jour" : `dans ${rappel.jours} jours`}` : "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
+                /* 09/12/2026 (porteur) : le Repère du jour a quitté le haut de l'accueil ; il reste ici, à un geste. */
                 { t: "Le Parlement", i: "business-outline", o: () => router.push("/scrutins") },
                 { t: "Explorer", n: "Explorer les comptes et les décisions", i: "analytics-outline", o: () => router.push("/explorer") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },

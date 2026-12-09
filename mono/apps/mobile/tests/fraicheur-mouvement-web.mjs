@@ -56,8 +56,9 @@ const vu = await chiffre.evaluate(e => e.textContent.replace(/[\s  €]/g, ""
 const dit = await chiffre.getAttribute("aria-label");
 verifier(vu === dit.replace(/[\s  ]/g, "").replace("euros", ""), "accueil : le chiffre affiché finit sur la valeur lue (" + vu + " = " + dit + ")");
 
-/* Repère du jour : bordure fraîche seulement si la publication est la courante */
-verifier(await page.getByTestId("repere-frais").count() === 1, "repère du jour : bordure « fraîche » quand la publication est la courante");
+/* 09/12/2026 (porteur) : sur le téléphone, « Cette semaine » a pris la place du Repère du jour en haut de l'accueil ;
+   la bordure « fraîche » du Repère du jour se vérifie sur l'ordinateur (page Commune), en fin de fichier. */
+verifier(await page.getByTestId("bandeau-semaine").count() === 1 && await page.getByTestId("repere-frais").count() === 0, "accueil du téléphone : « Cette semaine » en tête, plus de bandeau du Repère du jour");
 
 /* Index injoignable, copie gardée sur l'appareil : « publication précédente », donc plus d'effet « frais » */
 await contexte.route("**/data/index.json", r => r.abort());
@@ -68,10 +69,10 @@ await page.getByLabel(/Où habitez-vous/).fill("Paris");
 await page.getByRole("button", { name: /^Paris,/ }).first().click();
 await page.getByText("Aller plus loin").first().waitFor({ timeout: 20000 }).catch(() => {});
 await page.waitForTimeout(1500);
-const avecBandeau = await page.getByRole("button", { name: "Ouvrir le Repère du jour" }).count();
-verifier(avecBandeau === 1, "repère du jour : le bandeau est affiché depuis la copie gardée");
+const avecBandeau = await page.getByTestId("bandeau-semaine").count();
+verifier(avecBandeau === 1, "cette semaine : le bandeau est affiché depuis la copie gardée");
 verifier(await page.getByTestId("fraicheur").count() >= 1, "fraîcheur : l'écran dit que la publication n'est pas la courante");
-verifier(await page.getByTestId("repere-frais").count() === 0, "repère du jour : aucune bordure « fraîche » en publication précédente");
+verifier(await page.getByTestId("repere-frais").count() === 0, "aucune bordure « fraîche » en publication précédente");
 await contexte.unroute("**/data/index.json");
 
 /* Présidentielle : illustration d'attente, phrase vraie conservée.
@@ -88,6 +89,20 @@ await page.getByRole("tab", { name: "Candidats", exact: true }).click();   /* 13
 await page.getByText("Bientôt", { exact: true }).first().waitFor({ timeout: 15000 }).catch(() => {});
 verifier(await page.getByText("Bientôt", { exact: true }).count() >= 1, "présidentielle : l'illustration d'attente est là");
 verifier(await page.getByText("Aucun nom n'est affiché avant la liste officielle", { exact: false }).count() >= 1, "présidentielle : la phrase vraie reste sous l'illustration");
+
+/* Repère du jour (ordinateur, page Commune) : bordure fraîche seulement si la publication est la courante. */
+{
+  const pc = await navigateur.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+  await pc.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  const p3 = await pc.newPage();
+  await p3.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await p3.waitForTimeout(2500);
+  verifier(await p3.getByTestId("repere-frais").count() === 1, "repère du jour (ordinateur) : bordure « fraîche » quand la publication est la courante");
+  await pc.route("**/data/index.json", r => r.abort());
+  await p3.reload({ waitUntil: "networkidle" }); await p3.waitForTimeout(2500);
+  verifier(await p3.getByRole("button", { name: "Ouvrir le Repère du jour" }).count() === 1, "repère du jour (ordinateur) : le bandeau est affiché depuis la copie gardée");
+  verifier(await p3.getByTestId("repere-frais").count() === 0, "repère du jour (ordinateur) : aucune bordure « fraîche » en publication précédente");
+  await pc.close();
+}
 
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
 await navigateur.close();

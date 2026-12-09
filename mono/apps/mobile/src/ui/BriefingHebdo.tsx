@@ -6,7 +6,9 @@
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { LIBELLE_SORTE_BRIEFING, REGLE_BRIEFING, briefingHebdo, dateFr, deliberationsCommune, jourParis, phraseBriefing, titreLisible } from "@repere/core";
+import { useProfil } from "../lib/profil";
 import { chargerCatalogueScrutins, chargerDeliberations, chargerEvenements } from "../lib/donnees";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
@@ -21,7 +23,8 @@ function ouvrir(e: Element) {
   else router.push("/actus");
 }
 
-export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: string | null }) {
+/* Les publications de la semaine, choisies par la règle du cœur : null tant que les fichiers ne sont pas lus. */
+export function useBriefing(insee: string | null, dep: string | null) {
   const [elements, setElements] = useState<Element[] | null>(null);
   useEffect(() => {
     let vivant = true;
@@ -41,7 +44,11 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
     });
     return () => { vivant = false; };
   }, [insee, dep]);
+  return elements;
+}
 
+export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: string | null }) {
+  const elements = useBriefing(insee, dep);
   return (
     <View testID="briefing-hebdo" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
       <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Cette semaine</Text>
@@ -60,5 +67,33 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
         </>
       )}
     </View>
+  );
+}
+
+/* SUR L'ACCUEIL DU TÉLÉPHONE (porteur, 09/12/2026, 22 h 10) : à la place du bandeau « Repère du jour », la même forme
+   (étiquette, deux lignes, chevron) : le nombre de publications de la semaine et la plus récente ; un geste ouvre
+   l'écran « Cette semaine », qui porte la liste et sa règle. La carte entière n'y tient pas (2 écrans au plus). */
+export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: string | null }) {
+  const elements = useBriefing(insee, dep);
+  const { profil } = useProfil();
+  if (elements === null) return null;
+  const premier = elements[0];
+  return (
+    <Pressable testID="bandeau-semaine" onPress={() => router.push("/semaine")} accessibilityRole="button"
+      accessibilityLabel={`Cette semaine : ${phraseBriefing(elements.length)} Ouvrir la liste`}
+      style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, enfonce(pressed)]}>
+      <View style={{ minHeight: 32, paddingVertical: PAS, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[TYPO.micro, { letterSpacing: 0.6, color: couleurs.sourd }]}>
+            CETTE SEMAINE · {elements.length ? `${elements.length} PUBLICATION${elements.length > 1 ? "S" : ""}` : "RIEN DE PUBLIÉ"}
+          </Text>
+          {/* Une ligne à 16 px (l'accueil tient en 2 écrans) ; aux grands caractères, aucune coupe (règle UX-12 du bandeau). */}
+          <Text numberOfLines={(profil?.tailleTexte ?? 16) >= 22 ? undefined : 1} style={[TYPO.note, { color: couleurs.encre }]}>
+            {premier ? `${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}` : phraseBriefing(0)}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      </View>
+    </Pressable>
   );
 }

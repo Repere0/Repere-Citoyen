@@ -23,6 +23,21 @@ for (const avec of [true, false]) {
   const page = await ctx.newPage();
   const erreurs = []; page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
   if (avec) {
+    /* 09/12/2026, 22 h 10 (porteur) : sur l'accueil, à la place du Repère du jour, et l'accueil tient en 2 écrans.
+       Sans le paquet de délibérations simulé : avec lui, Melun aurait la carte « Délibérations », qui dépasse les
+       2 écrans par décision du porteur (#104) ; ce n'est pas ce que l'on mesure ici. */
+    await ctx.unroute(/\/data\/deliberations\/77\.json/);
+    await ctx.route(/\/data\/deliberations\/77\.json/, r => r.fulfill({ status: 404, body: "" }));
+    await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
+    const b = await page.getByTestId("bandeau-semaine").innerText().catch(() => "");
+    verifier(/^CETTE SEMAINE · 5 PUBLICATIONS\nVote à l'Assemblée, /.test(b), `accueil : le bandeau « Cette semaine » en tête (${b.replace(/\n/g, " | ")})`);
+    verifier(await page.getByRole("button", { name: "Ouvrir le Repère du jour" }).count() === 0, "accueil du téléphone : plus de bandeau du Repère du jour");
+    const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
+    verifier(h > 0 && h <= 2 * 844, `accueil de Melun avec 5 publications : 2 écrans au plus (${h} px)`);
+    await page.getByTestId("bandeau-semaine").click(); await page.waitForTimeout(2000);
+    verifier(/\/semaine$/.test(page.url()), "le bandeau ouvre « Cette semaine »");
+    await ctx.unroute(/\/data\/deliberations\/77\.json/);
+    await ctx.route(/\/data\/deliberations\/77\.json/, json(DELIB));
     await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
     await page.getByTestId("lien-semaine").click(); await page.waitForTimeout(2500);
     verifier(/\/semaine$/.test(page.url()), `le Calendrier ouvre « Cette semaine » (${page.url()})`);
