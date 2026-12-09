@@ -39,7 +39,7 @@
       "output": "single",
       "name": "Repère",
       "shortName": "Repère",
-      "description": "Qui décide chez vous, où va votre argent. Neutre, sourcé.",
+      "description": "Comprenez les décisions publiques, les budgets et les votes près de chez vous. Application civique neutre, open source et sans tracking. (Bêta)",
       "lang": "fr",
       "display": "standalone",
       "orientation": "default",
@@ -56,6 +56,7 @@
     },
     "extra": {
       "adressePublique": "https://repere-enq.pages.dev",
+      "slogan": "La vie publique, près de chez vous.",
       "reseaux": {
         "instagram": "",
         "x": "",
