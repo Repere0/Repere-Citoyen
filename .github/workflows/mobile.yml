@@ -155,6 +155,7 @@ jobs:
           node apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811
           node apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811
           node apps/mobile/tests/questions-ecrites-web.mjs http://localhost:8811
+          node apps/mobile/tests/deliberations-web.mjs http://localhost:8811
           node apps/mobile/tests/pastilles-bureau-web.mjs http://localhost:8811
           node apps/mobile/tests/interactions-web.mjs http://localhost:8811
           node apps/mobile/tests/hemicycle-web.mjs http://localhost:8811

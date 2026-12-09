@@ -8,6 +8,7 @@
  *   3. Ce qui se passe : l'actualité de la ville, le dernier vote du député.
  * Mêmes données et mêmes sources que les écrans mobiles ; aucune donnée nouvelle, aucun calcul nouveau sauf
  * l'évolution, annoncée comme lecture des comptes publiés (OFGL), sans couleur de jugement (21/10/2026). */
+import { DeliberationsRecentes } from "../deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { Pressable, Text, View } from "react-native";
@@ -128,6 +129,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
           <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
+          {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, chargées à l'ouverture de la commune seulement. */}
+          {choix ? <DeliberationsRecentes insee={choix.insee} dep={d.dep} nom={nom} /> : null}
         </Panneau>
 
         {/* 2. L'ARGENT */}
