@@ -1,5 +1,9 @@
 {
  "_lisez_moi": "Portails OUVERTS publiant des délibérations au schéma SCDL (porteur, 09/12/2026). Aucune page de mairie (D28, ADR 0005). Opendatasoft : le collecteur prend sur chaque portail les jeux qui portent les colonnes delib_objet, delib_date, delib_id. data.gouv.fr : les jeux nommés ici, plus ceux que l'API trouve au schéma scdl/deliberations avec une zone en Île-de-France. Repérés par recherche le 09/12/2026, vérifiés par la collecte du runner (le conteneur de développement ne joint pas ces sites).",
+ "jeux_epci": {
+  "_note": "Jeux d'une intercommunalité rediffusés par des portails communaux : rattachés à l'EPCI (SIREN), jamais à la commune du portail (essai du 09/12/2026).",
+  "deliberation-de-grand-paris-sud": "200059228"
+ },
  "sources": [
   {
    "type": "opendatasoft",
