@@ -23,6 +23,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3480cb0`](https://github.com/Repere0/Repere-Citoyen/commit/3480cb09e8db10d7aaeb0ac7defd34d1a8537864) 2026-12-09 — Merge pull request #111 from Repere0/feat/briefing-accueil
+- [`f1322b2`](https://github.com/Repere0/Repere-Citoyen/commit/f1322b238ad366d896b23d53e695ced7a2dac5ac) 2026-12-09 — Accueil du téléphone : « Cette semaine » prend la place du Repère du jour (porteur, 09/12/2026, 22 h 10)
+- [`942e37a`](https://github.com/Repere0/Repere-Citoyen/commit/942e37ac7bda2cf84b6ac271f3eb74ee36f77f45) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`3c92060`](https://github.com/Repere0/Repere-Citoyen/commit/3c920603378c0a2b2e1514b691d9010767930f5b) 2026-12-09 — Collecte du 09/12/2026
 - [`8cb5331`](https://github.com/Repere0/Repere-Citoyen/commit/8cb5331b975ec98ddaaa9040923bfd9c4028428b) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`248d739`](https://github.com/Repere0/Repere-Citoyen/commit/248d739a8385ad0c175fa169858962534242c75c) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
@@ -35,7 +38,4 @@ genere: true
 - [`4f4212b`](https://github.com/Repere0/Repere-Citoyen/commit/4f4212bdbec36b523442557ead3db1bfa9c184b3) 2026-12-09 — Explorateur : comptes publiés exercice par exercice et recherche dans les décisions (lot 3 de la V2)
 - [`752b70d`](https://github.com/Repere0/Repere-Citoyen/commit/752b70dcb649dca77f37c550b0c49d580e90c4f8) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`ddb704d`](https://github.com/Repere0/Repere-Citoyen/commit/ddb704d5cd2bf1cea02e151573e0c6eb495e3054) 2026-12-09 — Collecte du 09/12/2026
-- [`658f855`](https://github.com/Repere0/Repere-Citoyen/commit/658f8558f35e49ab312d4e659e616e7f3b42fea5) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`8f9537b`](https://github.com/Repere0/Repere-Citoyen/commit/8f9537bc66ddcb52abc7a9ad1e3b025503f62123) 2026-12-09 — Fusion de main (#107) dans feat/v2-briefing : listes de tests réunies
-- [`f997de7`](https://github.com/Repere0/Repere-Citoyen/commit/f997de7b44525b1ca5b070f89cf050c7e2963deb) 2026-12-09 — Merge pull request #107 from Repere0/feat/v2-insee
 
