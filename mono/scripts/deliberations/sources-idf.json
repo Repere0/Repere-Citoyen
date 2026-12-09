@@ -53,6 +53,149 @@
    "domaine": "data.meudon.fr",
    "insee": "92048",
    "note": "Meudon : le jeu data.gouv.fr renvoie vers ce portail (404 sur l'export CSV, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "bondoufle-grandparissud.opendatasoft.com",
+   "insee": "91086",
+   "note": "Bondoufle : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "cesson-grandparissud.opendatasoft.com",
+   "insee": "77067",
+   "note": "Cesson : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "nandy-grandparissud.opendatasoft.com",
+   "insee": "77326",
+   "note": "Nandy : portail attesté (Wikidata ou OpenDataArchives, 09/12/2026)"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "savigny-le-temple-grandparissud.opendatasoft.com",
+   "insee": "77445",
+   "suppose": true,
+   "note": "Savigny-le-Temple : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "combs-la-ville-grandparissud.opendatasoft.com",
+   "insee": "77122",
+   "suppose": true,
+   "note": "Combs-la-Ville : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "lieusaint-grandparissud.opendatasoft.com",
+   "insee": "77251",
+   "suppose": true,
+   "note": "Lieusaint : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "moissy-cramayel-grandparissud.opendatasoft.com",
+   "insee": "77296",
+   "suppose": true,
+   "note": "Moissy-Cramayel : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "ris-orangis-grandparissud.opendatasoft.com",
+   "insee": "91521",
+   "suppose": true,
+   "note": "Ris-Orangis : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "grigny-grandparissud.opendatasoft.com",
+   "insee": "91286",
+   "suppose": true,
+   "note": "Grigny : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "villabe-grandparissud.opendatasoft.com",
+   "insee": "91659",
+   "suppose": true,
+   "note": "Villabé : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "tigery-grandparissud.opendatasoft.com",
+   "insee": "91617",
+   "suppose": true,
+   "note": "Tigery : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "saint-pierre-du-perray-grandparissud.opendatasoft.com",
+   "insee": "91573",
+   "suppose": true,
+   "note": "Saint-Pierre-du-Perray : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "etiolles-grandparissud.opendatasoft.com",
+   "insee": "91225",
+   "suppose": true,
+   "note": "Étiolles : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "soisy-sur-seine-grandparissud.opendatasoft.com",
+   "insee": "91600",
+   "suppose": true,
+   "note": "Soisy-sur-Seine : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "saintry-sur-seine-grandparissud.opendatasoft.com",
+   "insee": "91577",
+   "suppose": true,
+   "note": "Saintry-sur-Seine : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "morsang-sur-seine-grandparissud.opendatasoft.com",
+   "insee": "91435",
+   "suppose": true,
+   "note": "Morsang-sur-Seine : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "le-coudray-montceaux-grandparissud.opendatasoft.com",
+   "insee": "91179",
+   "suppose": true,
+   "note": "Le Coudray-Montceaux : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "saint-germain-les-corbeil-grandparissud.opendatasoft.com",
+   "insee": "91553",
+   "suppose": true,
+   "note": "Saint-Germain-lès-Corbeil : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "vert-saint-denis-grandparissud.opendatasoft.com",
+   "insee": "77495",
+   "suppose": true,
+   "note": "Vert-Saint-Denis : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "reau-grandparissud.opendatasoft.com",
+   "insee": "77384",
+   "suppose": true,
+   "note": "Réau : nom de portail SUPPOSÉ (modèle <commune>-grandparissud), à confirmer par l'essai"
+  },
+  {
+   "type": "opendatasoft",
+   "domaine": "cachan.opendatasoft.com",
+   "insee": "94016",
+   "note": "Cachan : portail attesté (OpenDataArchives, 09/12/2026)"
   }
  ]
 }
