@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#103](https://github.com/Repere0/Repere-Citoyen/pull/103) Délibérations d'Île-de-France : collecteur des portails ouverts (SCDL) (brouillon)
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
@@ -23,19 +22,19 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`521b28e`](https://github.com/Repere0/Repere-Citoyen/commit/521b28ec160ca029c8b43efbea3a8d8452680349) 2026-12-09 — Merge pull request #103 from Repere0/feat/v2-deliberations
+- [`0b08fcf`](https://github.com/Repere0/Repere-Citoyen/commit/0b08fcf20da6dfbed34626a75e8a9232dd5a75cd) 2026-12-09 — Délibérations : l'échantillon CSV des tests versionné (exception à « *.csv » pour les échantillons seulement)
+- [`f609363`](https://github.com/Repere0/Repere-Citoyen/commit/f609363fc02538b894b5785ad725d027ee00b503) 2026-12-09 — Délibérations : test cité par la CI, YAML de l'essai corrigé, catalogue des sources (10 communes, statut Indisponible)
+- [`93d3f89`](https://github.com/Repere0/Repere-Citoyen/commit/93d3f89f6a7e295d570ac38b52fb5d6fd1b58728) 2026-12-09 — Délibérations : chaîne quotidienne (non bloquante), publication par département, mesure du poids ; Meudon (404) retiré
+- [`56bb3ea`](https://github.com/Repere0/Repere-Citoyen/commit/56bb3eadf11c74328658fc9d1a22678ec8e8eda6) 2026-12-09 — Délibérations : variantes réelles des colonnes SCDL (delib_num, vote_abst, exports « libellés »), table fermée
+- [`8933242`](https://github.com/Repere0/Repere-Citoyen/commit/8933242f0e0d063be373f08b6aea6cb5de7f39b4) 2026-12-09 — Délibérations : diagnostic des portails sans jeu SCDL (taille du catalogue, colonnes des jeux « délibérations »)
+- [`4a131e6`](https://github.com/Repere0/Repere-Citoyen/commit/4a131e67aa814af5b8c04a0c8188bca28b853154) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`5b2113c`](https://github.com/Repere0/Repere-Citoyen/commit/5b2113cd6bc4df7c04d375aa38471d9eb9c9f840) 2026-12-09 — Collecte du 09/12/2026
+- [`48e87d9`](https://github.com/Repere0/Repere-Citoyen/commit/48e87d92d3c3f628593453a0f9b51f676c2a4eb6) 2026-12-09 — Délibérations : tout le catalogue Opendatasoft parcouru (la recherche par mot-clé manquait des jeux) ; 13 portails morts retirés
+- [`13b7a94`](https://github.com/Repere0/Repere-Citoyen/commit/13b7a9418caf4dd17e22839a0770aa6049def5a2) 2026-12-09 — Délibérations : portails de Grand Paris Sud et de Cachan au registre (attestés ou supposés, à confirmer par l'essai)
+- [`266ceec`](https://github.com/Repere0/Repere-Citoyen/commit/266ceec134519a6e8df1e97b46f5d3995be4ec96) 2026-12-09 — Délibérations : rattachement « Ville de », commune de la source en repli, diagnostic des rejets
+- [`a2af592`](https://github.com/Repere0/Repere-Citoyen/commit/a2af59248435772510608621f709fcd3a98828fc) 2026-12-09 — Délibérations : la table des communes versionnée (scripts/decoupage-idf.json)
+- [`e29b4c4`](https://github.com/Repere0/Repere-Citoyen/commit/e29b4c477b01e38dd6832ba25541199a0bdb53c6) 2026-12-09 — Délibérations : collecteur des portails ouverts (SCDL), essai en réseau réel sur le runner
 - [`fc260e8`](https://github.com/Repere0/Repere-Citoyen/commit/fc260e814deee7ec1246813fbafde7b2451fa2c1) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`cd102d1`](https://github.com/Repere0/Repere-Citoyen/commit/cd102d1f5a48a0fc56f644bea95bb04aca78c6eb) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`cbdff4f`](https://github.com/Repere0/Repere-Citoyen/commit/cbdff4fc3fb74b75c5cf7b5f93d3f60aed8635fe) 2026-12-09 — Merge pull request #102 from Repere0/feat/obsidian-cockpit
-- [`278a7c0`](https://github.com/Repere0/Repere-Citoyen/commit/278a7c02bead0e057366d83cd81608caa6fea23d) 2026-12-09 — Merge pull request #100 from Repere0/fix/pc-idf-premium
-- [`ddb6c2a`](https://github.com/Repere0/Repere-Citoyen/commit/ddb6c2a272ce898054812e1aabaeb53242fc1219) 2026-12-09 — Merge pull request #99 from Repere0/feat/v2-questions-ecrites
-- [`e8b66ca`](https://github.com/Repere0/Repere-Citoyen/commit/e8b66cabb268f297e431cc6b64b39caed2810266) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`52ac0a0`](https://github.com/Repere0/Repere-Citoyen/commit/52ac0a00c5ac736c94d39f5a270c23200129d62f) 2026-12-09 — Merge pull request #101 from Repere0/fix/open-graph
-- [`9c785c5`](https://github.com/Repere0/Repere-Citoyen/commit/9c785c5082c77d596857013f91f8d5bfe6a7edbd) 2026-12-09 — Test du partage : le <title> cherché comme texte, sans expression régulière (alerte CodeQL)
-- [`ad61989`](https://github.com/Repere0/Repere-Citoyen/commit/ad619890dc75c0ae3b50986de6bda553bc8c28e0) 2026-12-09 — [Obsidian-Cockpit] Testeurs, catalogue vivant des sources, Kanban de la roadmap
-- [`178c632`](https://github.com/Repere0/Repere-Citoyen/commit/178c6328187ade6e734b1800a3cbe8e933049bd6) 2026-12-09 — Partage du lien (X, LinkedIn) : titre et description du porteur, image JPEG neuve, balises twitter explicites
-- [`a482803`](https://github.com/Repere0/Repere-Citoyen/commit/a4828038f1de5ca50d6a66fcbdbb18956c18c945) 2026-12-09 — Accueil sur PC : bloc Île-de-France sans barre de défilement, recherche de commune, grille non étirée
-- [`d76c6ed`](https://github.com/Repere0/Repere-Citoyen/commit/d76c6ed921cbfbb5c9f1aed6df8d11fa594d843c) 2026-12-09 — Nettoyage du HTML de l'Assemblée : règle du cœur, balises retirées jusqu'à la dernière, « &amp; » décodé en dernier
-- [`19f4842`](https://github.com/Repere0/Repere-Citoyen/commit/19f48420bda01504902149544fa46a58f0e0b442) 2026-12-09 — Questions écrites des députés : collecte quotidienne, onglet du Parlement, recherche
-- [`061a187`](https://github.com/Repere0/Repere-Citoyen/commit/061a18734d6b4a457c7cb36ab738d8e6ea737837) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 
