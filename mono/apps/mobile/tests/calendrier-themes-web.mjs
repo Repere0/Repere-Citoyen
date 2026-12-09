@@ -3,6 +3,7 @@
  * le rangement est dit calcul Repère (les sources ne publient pas de thème).
  * Usage : node apps/mobile/tests/calendrier-themes-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
@@ -30,6 +31,7 @@ await page.addInitScript(() => {
   localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" }));
 });
 await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" });
+await deplierCalendrier(page, { filtres: true, officiels: true });
 await page.getByText("ESSAI Projet de loi de finances", { exact: false }).first().waitFor({ timeout: 20000 });
 const voit = async t => (await page.getByText(t, { exact: false }).filter({ visible: true }).count()) > 0;
 const TOUS = ["Suite PLFSS", "Projet de loi de finances", "logement", "ordre du jour non encore publié"];
@@ -40,20 +42,24 @@ verifier((await Promise.all(TOUS.map(voit))).every(Boolean), "à l'arrivée, tou
 
 await page.getByRole("button", { name: "Thème Santé" }).click();
 await page.waitForTimeout(500);
+await deplierCalendrier(page, { officiels: true });
 verifier(await voit("Suite PLFSS") && !(await voit("Projet de loi de finances")) && !(await voit("logement")) && !(await voit("ordre du jour non encore publié")), "« Santé » : seul le PLFSS reste");
 verifier(await page.getByTestId("calendrier-note-theme").count() === 1 && /calcul|rangement fait par Repère/.test(await page.getByTestId("calendrier-note-theme").innerText()), "le rangement est dit : fait par Repère, pas par la source");
 if (CAP) await page.screenshot({ path: `${CAP}/calendrier-sante.png` });
 
 await page.getByRole("button", { name: /^Thème Budget/ }).click();
 await page.waitForTimeout(500);
+await deplierCalendrier(page, { officiels: true });
 verifier(await voit("Projet de loi de finances") && !(await voit("Suite PLFSS")) && !(await voit("logement")), "« Budget » : seule la loi de finances reste");
 
 await page.getByRole("button", { name: /^Thème Budget/ }).click();
 await page.waitForTimeout(500);
+await deplierCalendrier(page, { officiels: true });
 verifier((await Promise.all(TOUS.map(voit))).every(Boolean), "un second toucher retire le filtre : tout revient");
 
 await page.getByRole("button", { name: "Thème Écologie" }).click();
 await page.waitForTimeout(500);
+await deplierCalendrier(page, { officiels: true });
 verifier(await page.getByText("Rien de publié", { exact: false }).count() >= 1, "un thème sans rendez-vous le dit, sans rien inventer");
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
 await nav.close();

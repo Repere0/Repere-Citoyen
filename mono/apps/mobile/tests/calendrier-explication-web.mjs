@@ -4,6 +4,7 @@
  * une explication du titre de la séance (invariant 4).
  * Usage : node apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 let echecs = 0;
@@ -34,6 +35,7 @@ async function ouvrir(valide) {
     localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" }));
   });
   await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" });
+  await deplierCalendrier(page, { officiels: true });
   await page.getByText("ESSAI Discussion du projet de loi montagne", { exact: false }).first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(800);
   return { ctx, page };

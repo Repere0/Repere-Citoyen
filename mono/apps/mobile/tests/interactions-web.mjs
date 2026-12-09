@@ -7,6 +7,7 @@
  * jusqu'à ce qu'il montre. Agenda d'ESSAI injecté, jamais une donnée réelle.
  * Usage : node apps/mobile/tests/interactions-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./outil-calendrier.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
@@ -94,6 +95,7 @@ const enHaut = async (page, testid) => { const b = await page.getByTestId(testid
 {
   const { ctx, page, erreurs } = await ouvrir("/a-venir");
   await page.locator('[data-testid="jour-frise"]:visible').first().waitFor({ timeout: 15000 }).catch(() => {});
+  await deplierCalendrier(page);
   const picto = await page.locator('[data-testid="picto-seance"]').first().evaluate(e => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
   verifier(picto >= 20, `calendrier : le pictogramme du type de séance est lisible d'un coup d'œil (${picto} px, 16 avant)`);
   const noeud = page.locator('[data-testid="noeud-jour"]').first();

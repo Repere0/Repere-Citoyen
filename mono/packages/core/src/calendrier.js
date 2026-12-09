@@ -87,3 +87,22 @@ export function ageReleve(releve_le, maintenant) {
   return Math.round((auj - rel) / 864e5);
 }
 export const AGE_RELEVE_NORMAL = 1;
+
+/* LE SUJET COURT D'UN RENDEZ-VOUS (porteur, 09/12/2026, calendrier simplifié). Une règle fixe, jamais une réécriture
+   (CONTEXTE § 10 : aucun résumé écrit par une machine) : on coupe au premier « : », tiret long ou parenthèse quand ce
+   qui précède fait au moins deux mots ; on abrège deux sigles officiels (PLF, PLFSS) ; on garde huit mots au plus, et
+   la coupure se voit (« … »). Le titre officiel reste à un geste (« Voir le texte officiel »). */
+/** @param {string | null | undefined} titre @returns {string} */
+export function sujetCourt(titre) {
+  let x = String(titre ?? "").trim().replace(/\.\s*$/, "");
+  if (!x) return "";
+  const coupe = x.search(/\s:\s|\s[—–]\s|\s?\(/);
+  if (coupe > 0) {
+    const avant = x.slice(0, coupe).trim();
+    if (avant.split(/\s+/).length >= 2) x = avant;
+  }
+  x = x.replace(/projet de loi de financement de la sécurité sociale pour (\d{4})/i, "PLFSS $1")
+    .replace(/projet de loi de finances pour (\d{4})/i, "PLF $1");
+  const mots = x.split(/\s+/);
+  return mots.length > 8 ? mots.slice(0, 8).join(" ") + "…" : x;
+}
