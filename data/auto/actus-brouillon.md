@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-09T13:23:13.554Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-09T14:44:04.563Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -566,6 +566,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coulommes (77130)
 
+- **➡️ Arrêté 39-2026 : règlementation de circulation**
+  - Date : 2026-12-09
+  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-39-2026-reglementation-de-circulation/
+  - Résumé : 
+
 - **🎄Le premier marché de Noël à Coulommes 🎄**
   - Date : 2026-12-07
   - Lien : https://coulommes.fr/%f0%9f%8e%84le-premier-marche-de-noel-a-coulommes-%f0%9f%8e%84/
@@ -575,11 +580,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-05
   - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-38-2026-autorisation-temporaire-dutilisation-du-domaine-public/
   - Résumé : 
-
-- **🎄 Pour les fêtes, la seule visite surprise que l’on attend, c’est celle du Père Noël !**
-  - Date : 2026-12-02
-  - Lien : https://coulommes.fr/%f0%9f%8e%84-pour-les-fetes-la-seule-visite-surprise-que-lon-attend-cest-celle-du-pere-noel/
-  - Résumé : La période de fin d’année peut favoriser les cambriolages. Avant de partir, pensez à simuler une présence, à fermer soigneusement portes et fenêtres et à signaler toute présence suspecte en composant le 17.
 
 ## Coulommiers (77131)
 
@@ -872,6 +872,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## La Genevraye (77202)
 
+- **12/12 : Expo décoration sur verre à La Genevraye**
+  - Date : 2026-12-09
+  - Lien : https://lagenevraye.fr/12-12-expo-decoration-sur-verre-a-la-genevraye/?utm_source=rss&utm_medium=rss&utm_campaign=12-12-expo-decoration-sur-verre-a-la-genevraye
+  - Résumé : Le samedi 12 décembre aura lieu à l’auberge de La Genevraye une exposition d’objets d’art de notre verrière-décoratrice Amélie Toumi. Venez en famille, de 10H à 19H, découvrir ses nombreux […] L’article 12/12 : Expo décoration sur verre à La Genevraye est apparu en premier sur Commune de La…
+
 - **12/12 : Fête de Noël à l’école avec Collage**
   - Date : 2026-12-09
   - Lien : https://lagenevraye.fr/12-12-fete-de-noel-a-lecole-avec-collage/?utm_source=rss&utm_medium=rss&utm_campaign=12-12-fete-de-noel-a-lecole-avec-collage
@@ -881,11 +886,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-08
   - Lien : https://lagenevraye.fr/horaires-de-la-mairie-en-fin-dannee/?utm_source=rss&utm_medium=rss&utm_campaign=horaires-de-la-mairie-en-fin-dannee
   - Résumé : Voici les horaires dès le 21 décembre. L’article Horaires de la Mairie en fin d’année est apparu en premier sur Commune de La Genevraye.
-
-- **Repas des anciens de La Genevraye**
-  - Date : 2026-12-08
-  - Lien : https://lagenevraye.fr/repas-des-anciens-de-la-genevraye/?utm_source=rss&utm_medium=rss&utm_campaign=repas-des-anciens-de-la-genevraye
-  - Résumé : Organisé conjointement avec le CCAS et la mairie de Nonville, nos aînés se sont réunis dans la salle des fêtes de Nonville pour partager le traditionnel repas des anciens de […] L’article Repas des anciens de La Genevraye est apparu en premier sur Commune de La Genevraye.
 
 ## Giremoutiers (77206)
 
@@ -1136,6 +1136,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Mitry-Mory (77294)
 
+- **Sécheresse 2026 : demande de reconnaissance de catastrophe naturelle**
+  - Date : 2026-12-09
+  - Lien : https://www.mitry-mory.fr/actualite/secheresse-2026-demande-de-reconnaissance-de-catastrophe-naturelle/
+  - Résumé : La Ville va déposer un dossier de demande de reconnaissance de catastrophe naturelle suite à l’épisode de sécheresse de cet été auprès des services préfectoraux. Depuis septembre la Ville recense les habitations concernées par ce phénomène.
+
 - **Attention arnaque : la police nationale vous prévient !**
   - Date : 2026-12-08
   - Lien : https://www.mitry-mory.fr/actualite/attention-arnaque-la-police-nationale-vous-previent/
@@ -1145,11 +1150,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.mitry-mory.fr/evenement/train-de-noel/
   - Résumé : Le train de Noël du RER B est une animation solidaire et festive. Une rame du RER B est spécialement décorée et transformée en traîneau du Père Noël.
-
-- **Implantation d’une nouvelle antenne relais**
-  - Date : 2026-11-27
-  - Lien : https://www.mitry-mory.fr/actualite/implantation-dune-nouvelle-antenne-relais-6/
-  - Résumé : Conformément aux dispositions de la loi n° 2015-136 du 9 février 2015 relative à la sobriété, à la transparence, à l’information et à la concertation en matière d’exposition aux ondes électromagnétiques (dite loi Abeille) et à ses décrets d’application, la Ville vous informe avoir reçu le…
 
 ## Moisenay (77295)
 
@@ -1633,6 +1633,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Servon (77450)
 
+- **Spectacle de Noël à l’école !**
+  - Date : 2026-12-09
+  - Lien : https://www.servon.fr/spectacle-de-noel-a-lecole/
+  - Résumé : Un spectacle de Noël pour nos écoliers. La magie de Noël s’est invitée en salle Roger Coudert l’occasion d’un joli spectacle de Noël offert par la municipalité aux enfants des ...
+
 - **Marché de Noël 2026 : trois jours de festivités sur Servon**
   - Date : 2026-12-09
   - Lien : https://www.servon.fr/marche-de-noel-2026/
@@ -1642,11 +1647,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-09
   - Lien : https://www.servon.fr/fermetures-exceptionnelles-de-votre-mairie/
   - Résumé : INFORMATIONS – FERMETURES EXCEPTIONNELLES DE LA MAIRIE La Ville de Servon vous informe des prochaines fermetures exceptionnelles de la mairie : Jeudi 17 décembre 2026 à partir de 12h30 Samedi ... The post Fermetures exceptionnelles de votre mairie appeared first on Servon.
-
-- **Don de sang à Servon : le 10 décembre, sauvez des vies près de chez vous !**
-  - Date : 2026-12-03
-  - Lien : https://www.servon.fr/don-de-sang-a-servon-le-10-decembre-sauvez-des-vies-pres-de-chez-vous/
-  - Résumé : L’Établissement Français du Sang (EFS) vous donne rendez-vous le jeudi 10 décembre, de 15h00 à 19h30, à la Salle Roger Coudert (15 rue de la Poste). Saviez-vous qu’une heure de ...
 
 ## Signy-Signets (77451)
 
@@ -1985,20 +1985,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Achères (78005)
 
-- ****Bibliothèque** – « La nouvelle année du Club Ado » mercredi 27 janvier**
+- **Thé dansant – Dimanche 04 Avril 2027**
   - Date : 2026-12-09
-  - Lien : https://mairie-acheres78.fr/evenement/bibliotheque-la-nouvelle-annee-du-club-ado-mercredi-27-janvier/
-  - Résumé : Mercredi 27 janvier – 16h30 – Bibliothèque Imagine ton année 2027 sous forme de collage Club ado.
+  - Lien : https://mairie-acheres78.fr/evenement/the-dansant-dimanche-04-avril-2027/
+  - Résumé : Dimanche 04 Avril 2027 – de 14h à 18h30 – Espace Boris-Vian Organisé par l’association ALC. Avec l’orchestre Tony Calvés et deux taxis-danseurs.
 
-- ****Bibliothèque** – Activités ludiques autour de l’exposition « La fabrication d’un livre »**
+- **Thé dansant – Dimanche 07 Mars 2027**
   - Date : 2026-12-09
-  - Lien : https://mairie-acheres78.fr/evenement/bibliotheque-activites-ludiques-autour-de-lexposition-la-fabrication-dun-livre/
-  - Résumé : Samedi 23 janvier – 19h – Bibliothèque Découvrez en vous amusant comment on fabrique un livre, de A à Z ! Exposition conçue par L’Ecole des loisirs.
+  - Lien : https://mairie-acheres78.fr/evenement/the-dansant-dimanche-07-mars-2027/
+  - Résumé : Dimanche 07 Mars 2027 – de 14h à 18h30 – Espace Boris-Vian Organisé par l’association ALC. Avec l’orchestre Franck Vilain et deux taxis-danseurs.
 
-- ****Bibliothèque** – Grand Loup-Garou – Samedi 23 janvier**
+- **Thé dansant – Dimanche 07 Février 2027**
   - Date : 2026-12-09
-  - Lien : https://mairie-acheres78.fr/evenement/bibliotheque-grand-loup-garou-samedi-23-janvier/
-  - Résumé : Samedi 23 janvier – 19h – Bibliothèque Tentez de démasquer et d’éliminer tous les loups-garous… Jeu animé par la Ludothèque d’Achères Sur inscription au 01 39 11 22 95 Le samedi 23 janvier 2027 à 19h00 Pour adultes et jeunes à partir de 16 ans Adulte
+  - Lien : https://mairie-acheres78.fr/evenement/the-dansant-dimanche-07-fevrier-2027/
+  - Résumé : Dimanche 7 février – de 14h à 18h30 – Espace Boris-Vian Organisé par l’association ALC. Avec l’orchestre Chevauché et deux taxis-danseurs.
 
 ## Auffargis (78030)
 
@@ -3134,23 +3134,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.cheptainville.fr/conseil-municipal-du-11-juin-2026/
   - Résumé : Télécharger le compte-rendu du conseil municipal du 11 juin 2026
 
-## Chilly-Mazarin (91161)
-
-- **La nouvelle promotion 2026-2027 du Conseil Municipal des Enfants !**
-  - Date : 2026-12-08
-  - Lien : https://www.ville-chilly-mazarin.fr/la-nouvelle-promotion-2026-2027-du-conseil-municipal-des-enfants/
-  - Résumé : Cette semaine, le Conseil municipal des enfants a accueilli ses nouveaux membres à l’occasion de sa séance plénière d’installation, en présence de Madame la Maire Rafika REZGUI, de Dany Loyau, adjointe à la maire déléguée à l’Éducation, et de Franck Mouge, conseiller municipal délégué……
-
-- **Fadimata Amadou**
-  - Date : 2026-12-08
-  - Lien : https://www.ville-chilly-mazarin.fr/fadimata-amadou/
-  - Résumé : Fadimata Amadou, Un combat après l’autre Lorsque Fadimata Amadou est sacrée championne d’Europe IFMA de Muay Thaï, en octobre dernier à Paris, elle ne pense pas seulement à la médaille d’or qu’elle vient de remporter avec l’équipe de France. Elle repense au chemin parcouru.
-
-- **Retour en images : Marché de Noël**
-  - Date : 2026-12-01
-  - Lien : https://www.ville-chilly-mazarin.fr/retour-en-images-marche-de-noel/
-  - Résumé : Pendant deux jours, le marché de Noël a fait le bonheur des petits et des grands !
-
 ## Courson-Monteloup (91186)
 
 - **Conseil Municipal du 27 novembre 2026**
@@ -3204,6 +3187,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Épinay-sous-Sénart (91215)
 
+- **CSC – Programme des vacances de Noël 2026**
+  - Date : 2026-12-09
+  - Lien : https://www.ville-epinay-senart.fr/csc-programme-des-vacances-de-noel-2026/
+  - Résumé : Ateliers, animations, activités en famille… découvrez tous les services et animations proposés pour un mois de décembre dynamique ! Sorties en famille, spectacles, activités créatives… Tant d’occasions de partager des moments conviviaux au Centre Socioculturel !
+
 - **Horaires des ACM modifiés les 24 et 31 décembre**
   - Date : 2026-12-09
   - Lien : https://www.ville-epinay-senart.fr/fermeture-des-acm-lundi-31-aout/
@@ -3213,11 +3201,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-08
   - Lien : https://www.ville-epinay-senart.fr/coupures-de-courant/
   - Résumé : Pour répondre aux besoins de sa clientèle, Enedis a prévu de réaliser sur le réseau de distribution des travaux qui entraîneront une ou plusieurs coupures d’électricité.
-
-- **SIVOM  Adaptation des collectes et des services durant la période hivernale**
-  - Date : 2026-12-07
-  - Lien : https://www.ville-epinay-senart.fr/sivom-adaptation-des-collectes-et-des-services-durant-la-periode-hivernale/
-  - Résumé : À l’approche des festivités de fin d’année, les collectes de déchets du SIVOM seront exceptionnellement suspendues les 25 décembre 2026 et 1er janvier 2027. Afin d’assurer la continuité du service, des collectes supplémentaires seront organisées la veille : – Le jeudi 24 décembre 2026, en…
 
 ## Épinay-sur-Orge (91216)
 
@@ -3272,6 +3255,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Fontenay-lès-Briis (91243)
 
+- **Séance du Conseil municipal le lundi 14 décembre à 19h**
+  - Date : 2026-12-08
+  - Lien : https://www.fontenay-les-briis.fr/actualites/vie-locale/seance-du-conseil-municipal-le-lundi-21-septembre-a-19h/
+  - Résumé : Une séance du Conseil municipal se tiendra le lundi 14 décembre à 19h en mairie salle Georges Blanc.
+
 - **L’ESSONNE de demain, à vous de l’écrire !**
   - Date : 2026-11-21
   - Lien : https://www.fontenay-les-briis.fr/non-classe/lessonne-de-demain-a-vous-de-lecrire/
@@ -3281,11 +3269,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-15
   - Lien : https://www.fontenay-les-briis.fr/actualites/vie-locale/don-de-plants-darbustes-et-darbres-fruitiers/
   - Résumé : Si nous en doutions encore, les canicules nous le rappellent : il est temps de planter des arbres, des végétaux !
-
-- **Envie d’animer la pause déjeuner des écoliers ainsi que les temps d’études périscolaires ? Le service périscolaire recrute !**
-  - Date : 2026-11-10
-  - Lien : https://www.fontenay-les-briis.fr/actualites/vie-locale/envie-danimer-la-pause-dejeuner-des-ecoliers-le-service-periscolaire-recrute/
-  - Résumé : Vous aimez travailler avec les enfants et souhaitez contribuer à leur bien-être au quotidien ? La commune de Fontenay-lès-Briis recherche un(e) animateur(rice) pour encadrer les écoliers pendant la pause méridienne, de 11h20 à 13h20, les jours d’école.
 
 ## La Forêt-le-Roi (91247)
 
@@ -3459,6 +3442,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Montgeron (91421)
 
+- **Gala de Magie**
+  - Date : 2026-12-09
+  - Lien : https://www.montgeron.fr/evenement/gala-de-magie/
+  - Résumé : Le Cercle Magique de Montgeron vous donne rendez-vous pour son spectacle annuel avec une soirée exceptionnelle placée sous le signe de la magie, de l’émerveillement et de la féerie de Noël ! Petits et grands, préparez-vous à vivre un moment hors du temps, où l’impossible devient possible […] The…
+
 - **Intoxications au monoxyde de carbone, les outils de prévention**
   - Date : 2026-12-09
   - Lien : https://www.montgeron.fr/actualite/intoxications-au-monoxyde-de-carbone-les-outils-de-prevention/
@@ -3468,11 +3456,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://www.montgeron.fr/evenement/galette-du-coeur/
   - Résumé : Passez au marché, acheter votre Galette du Cœur ! Le Conseil Municipal des Enfants (CME) organise sa vente annuelle des Galettes du Cœur le samedi 16 janvier, de 9h30 à 13h, au marché Saint-Hubert.
-
-- **Le marché Saint-Hubert fête Noël**
-  - Date : 2026-11-26
-  - Lien : https://www.montgeron.fr/evenement/le-marche-saint-hubert-fete-noel-2/
-  - Résumé : Le samedi 12 décembre, de 8h à 13h, les commerçants du marché Saint-Hubert vous invitent à célébrer Noël avant l’heure lors d’une matinée conviviale et festive. Au programme : animations pour petits et grands, ambiance chaleureuse, découvertes gourmandes et rencontres avec vos commerçants préférés.
 
 ## Montlhéry (91425)
 
@@ -3760,6 +3743,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Vigneux-sur-Seine (91657)
 
+- **Intoxications au monoxyde de carbone**
+  - Date : 2026-12-09
+  - Lien : https://www.vigneux91.fr/intoxications-au-monoxyde-de-carbone/
+  - Résumé : Le monoxyde de carbone (CO) est un gaz incolore, inodore, toxique et potentiellement mortel qui résulte d’une combustion incomplète, et ce quel que soit le combustible utilisé : bois, butane, charbon, essence, fuel, gaz naturel, pétrole, propane. Il diffuse très vite dans l’environnement.
+
 - **Remplacement de bacs de collecte du verre**
   - Date : 2026-12-07
   - Lien : https://www.vigneux91.fr/remplacement-de-bacs-de-collecte-du-verre/
@@ -3769,11 +3757,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://www.vigneux91.fr/modification-du-plan-local-durbanisme/
   - Résumé : Le public est informé que, par arrêté municipal n°26-192 en date du 28 mai 2026, Monsieur le Maire de Vigneux-sur-Seine a engagé une procédure de modification du Plan Local d’Urbanisme de la commune de Vigneux-sur-Seine.
-
-- **Sécheresse 2026 : le ville reconnue en état de catastrophe naturelle**
-  - Date : 2026-12-01
-  - Lien : https://www.vigneux91.fr/secheresse-2026-catastrophe-naturelle-vigneux/
-  - Résumé : Fissures aux murs, portes qui frottent… Si votre logement a souffert de la sécheresse en 2026, vous avez jusqu'au 21 décembre pour le déclarer à votre assureur.
 
 ## Villabé (91659)
 
@@ -4087,6 +4070,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Stains (93072)
 
+- **Conseil municipal – Les élus se réunissent ce soir**
+  - Date : 2026-12-09
+  - Lien : https://www.stains.fr/actualites/conseil-municipal-les-elus-se-reunissent-ce-soir/
+  - Résumé : Le Conseil municipal de Stains se réunira ce mercredi 9 décembre à 19 h, dans la salle des mariages de l’hôtel de ville.
+
 - **Fêtes de fin d’année / Solidarité – Des colis gourmands pour les seniors stanois**
   - Date : 2026-12-09
   - Lien : https://www.stains.fr/actualites/fetes-de-fin-dannee-solidarite-des-colis-gourmands-pour-les-seniors-stanois/
@@ -4097,27 +4085,22 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.stains.fr/actualites/secteur-centre-theme-retenu-la-securite/
   - Résumé : À l’issue du premier Conseil d’habitants du secteur Centre depuis le début du nouveau mandat, les habitants ont choisi de placer la sécurité au coeur…
 
-- **Secteur Sud – Une forte mobilisation et l’envie d’agir**
-  - Date : 2026-12-08
-  - Lien : https://www.stains.fr/actualites/secteur-sud-une-forte-mobilisation-et-lenvie-dagir/
-  - Résumé : La salle était pleine pour le premier Conseil d’habitants du secteur Sud de ce nouveau mandat, organisé le 24 novembre à la Maison pour tous…
-
 ## Arcueil (94003)
+
+- **La députée**
+  - Date : 2026-12-09
+  - Lien : https://www.arcueil.fr/la-ville/conseil-municipal-et-institution/la-deputee-et-le-senateur/
+  - Résumé : Rencontrer votre députée Sophie Taillé-Polian La députée de la circonscription, Sophie Taillé-Polian, tient des permanences à la mairie sur rendez-vous.
 
 - **Coloc en Val-de-Marne**
   - Date : 2026-12-08
   - Lien : https://www.arcueil.fr/evenement/coloc-en-val-de-marne/
   - Résumé : Présentation de notre Habitat Partagé et Accompagné, pour 9 adultes porteurs de troubles du neurodéveloppement et déficience intellectuelle, où restent quelques places libres... Les futurs habitants et leur famille répondront à toutes vos question sur cet habitat alternatif au foyer de vie.
 
-- **Ciné-atelier • Charlie et la chocolaterie, à l’espace Jean Vilar**
+- **Budget et fiscalité**
   - Date : 2026-12-08
-  - Lien : https://www.arcueil.fr/evenement/cine-atelier-charlie-et-la-chocolaterie-a-lespace-jean-vilar/
-  - Résumé : Dans le cadre du dispositif Au fil des saveursLa première étoile du guide Michelin a été décernée il y a 100 ans ! Quelle belle occasion de vous concocter un parcours culturel aux petits oignons.
-
-- **La Bobine d’or • L’histoire de Souleymane, à l’espace Jean Vilar**
-  - Date : 2026-12-08
-  - Lien : https://www.arcueil.fr/evenement/la-bobine-dor-lhistoire-de-souleymane-a-lespace-jean-vilar/
-  - Résumé : Venez (re)découvrir cette œuvre puissante, lauréate de la première édition de la Bobine d'or, pour une projection spéciale sur grand écran ! La séance sera précédée d’un pot d’accueil et suivie d'un moment rencontre/débat pour échanger à propos du film et de ses thématiques avec Isabelle…
+  - Lien : https://www.arcueil.fr/la-ville/conseil-municipal-et-institution/budget-et-fiscalite/
+  - Résumé : Le conseil municipal vote chaque année un budget qui prévoit et anticipe les recettes et les dépenses de la collectivité pour l’année à venir. C’est un moment fort qui permet de fixer les priorités et les engagements de la Ville.
 
 ## Créteil (94028)
 
@@ -4538,6 +4521,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Chauvry (95151)
 
+- **Fête de la galette à Chauvry : rendez-vous le 10 janvier 2027**
+  - Date : 2026-12-09
+  - Lien : https://chauvry.fr/2026/12/09/fete-de-la-galette-a-chauvry-rendez-vous-le-10-janvier-2027/
+  - Résumé : La commune de Chauvry vous invite à partager un moment gourmand et festif à l’occasion de la traditionnelle fête de la galette, le dimanche 10 janvier 2027 à 16h, à la salle des fêtes.
+
 - **Noël en lumière à Chauvry**
   - Date : 2026-11-23
   - Lien : https://chauvry.fr/2026/11/23/noel-en-lumiere-a-chauvry/
@@ -4547,11 +4535,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-06
   - Lien : https://chauvry.fr/2026/11/06/%f0%9f%8d%b7%f0%9f%8d%87-%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%9b%f0%9d%97%94%f0%9d%97%a8%f0%9d%97%a9%f0%9d%97%a5%f0%9d%97%ac-%f0%9d%97%a2%f0%9d%97%a1-%f0%9d%97%a6%f0%9d%97%98-%f0%9d%97%a5%f0%9d%97%98/
   - Résumé : Chers habitants,La mairie vous invite à partager un petit moment chaleureux entre Chauvriot(e)s à l’occasion de l’arrivée du Beaujolais nouveau ! 📅 Jeudi 19 novembre 2026🕢 À 19h30📍 À la mairie 🍷 Le Beaujolais nouveau est offert par la mairie !
-
-- **Recensement des jeunes de 16 ans : une nouvelle démarche numérique à effectuer**
-  - Date : 2026-11-02
-  - Lien : https://chauvry.fr/2026/11/02/recensement-des-jeunes-de-16-ans-une-nouvelle-demarche-numerique-a-effectuer/
-  - Résumé : Dans le cadre de la transformation numérique des services de l’État, les modalités de suivi des jeunes recensés évoluent. Les jeunes ayant effectué leur recensement citoyen en mairie doivent désormais poursuivre leurs démarches en créant un compte personnel sur la plateforme numérique du Service…
 
 ## Cléry-en-Vexin (95166)
 
@@ -5074,6 +5057,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Gratien (95555)
 
+- **Inscription Jeunesse – Vacances de Noël**
+  - Date : 2026-12-09
+  - Lien : https://ville-saintgratien.fr/actualites/inscription-jeunesse-vacances-de-noel/
+  - Résumé : Samedi 12 décembre 2026 - De 9h à 12h à l’Espace Jeunes du centre-ville ou l’Espace Jeunes des Raguenets Faites le plein d’activités pour les vacances d’été! 2 semaines d’activités pour les 11-17 ans !
+
 - **Pass « vis ma ville » : les créneaux de renouvellement**
   - Date : 2026-12-03
   - Lien : https://ville-saintgratien.fr/actualites/pass-vis-ma-ville-les-creneaux-de-renouvellement/
@@ -5083,11 +5071,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://ville-saintgratien.fr/actualites/partagez-donnez-votre-sang/
   - Résumé : Lundi 14 décembre de 14h30 à 19h30- Salle Georges Brassens Ensemble, sauvons des vies ! Votre don est un acte citoyen, solidaire et libre qui permet de répondre à des besoins quotidiens de manière bénévole.
-
-- **Technicien(ne) en charge de la sécurité incendie, de la salubrité et de l’accessibilité F/H.**
-  - Date : 2026-11-20
-  - Lien : https://ville-saintgratien.fr/actualites/technicienne-en-charge-de-la-securite-incendie-de-la-salubrite-et-de-laccessibilite-f-h/
-  - Résumé : LA VILLE RECRUTE ! Située aux portes de la vallée de Montmorency, à proximité de Paris et de La Défense, la ville de Saint-Gratien accueille près de 21 000 habitants dans un environnement privilégié, alliant dynamisme urbain, qualité du cadre de vie et richesse des équipements sportifs et culturels.
 
 ## Saint-Martin-du-Tertre (95566)
 
