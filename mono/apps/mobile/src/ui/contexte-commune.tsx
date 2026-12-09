@@ -1,0 +1,43 @@
+/* LA LIGNE DE CONTEXTE (porteur, 09/12/2026, lot 2 de la V2) : sous le nom de la commune, sa population et son taux de
+ * chômage AU SENS DU RECENSEMENT (règle ligneContexte du cœur), avec leur source (invariant 4). Au bureau, la France
+ * entière à côté, au même sens et la même année (ADR 0002). Une ligne au téléphone : l'accueil tient en 2 écrans. */
+import { useEffect, useState } from "react";
+import { View, Text } from "react-native";
+import { ligneContexte } from "@repere/core";
+import { chargerInseeIdf } from "../lib/donnees";
+import { lireDecoupage, useDecoupage } from "../lib/decoupage";
+import { PAS, TYPO } from "../lib/theme";
+import { PastilleSource } from "./source";
+
+type Insee = { maj: string; annee: string; source: { producteur: string; url: string; licence: string }; france: { taux: number }; communes: Record<string, number> };
+
+export function ContexteCommune({ code, france = false, court = false }: { code: string; france?: boolean; court?: boolean }) {
+  const decoupage = useDecoupage(code);
+  const [insee, setInsee] = useState<Insee | null>(null);
+  const [publieLe, setPublieLe] = useState<string | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    chargerInseeIdf().then(r => { if (vivant) setInsee((r.donnees as Insee | null) || null); }, () => {});
+    /* La date de la population : celle de la table des communes (paquet Etalab publié le 09/03/2026), lue dans le fichier. */
+    lireDecoupage().then(d => { if (vivant) setPublieLe(d?.source?.publie_le ?? null); }, () => {});
+    return () => { vivant = false; };
+  }, []);
+  const ligne = ligneContexte({ population: decoupage?.population ?? null, insee, code, france, court });
+  if (!ligne) return null;
+  return (
+    <View testID="contexte-commune" style={{ flexDirection: "row", flexWrap: court ? "nowrap" : "wrap", alignItems: "center", columnGap: PAS * 2,
+      /* Sur le téléphone, la rangée fait 48 dp (la cible de la pastille) pour un texte de 20 : la cible déborde sur l'écart
+         de la colonne au lieu de l'agrandir (l'accueil de Melun passait à 1 696 px, plafond 1 688). */
+      ...(court ? { marginVertical: -PAS * 2 } : null) }}>
+      {/* À 360 px, la ligne complète renvoyait la pastille seule sur une deuxième rangée (88 px) : sur le téléphone, le texte
+          se replie à côté de la pastille, dans la hauteur de sa cible. */}
+      <Text style={[TYPO.note, court ? { flexShrink: 1 } : null]}>{ligne}</Text>
+      <PastilleSource court nom="Insee" source={{
+        producteur: insee ? `${insee.source.producteur} ; population : Insee, découpage administratif Etalab` : "Insee, découpage administratif Etalab (population municipale)",
+        licence: insee ? insee.source.licence : "Licence Ouverte", url: insee ? insee.source.url : "https://github.com/etalab/decoupage-administratif",
+        releve: insee ? insee.maj : undefined, maj: publieLe ?? undefined,
+        usage: "Le taux de chômage au sens du recensement n'est pas le taux officiel du Bureau international du travail (enquête Emploi) : il est en général plus élevé.",
+      }} />
+    </View>
+  );
+}

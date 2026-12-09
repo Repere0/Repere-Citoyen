@@ -10,7 +10,7 @@ import { ecarts, sha256, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 export const BASE_PUBLIQUE = "https://repereapp.netlify.app/data";
 export const FICHIERS = [
   "scrutins-index.json", "scrutins-solennels.json", "scrutins-solennels-recents.json",
-  "questions-gouvernement-index.json", "questions-ecrites-index.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
+  "questions-gouvernement-index.json", "questions-ecrites-index.json", "insee-idf.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
   "actus-hebdo.json", "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
