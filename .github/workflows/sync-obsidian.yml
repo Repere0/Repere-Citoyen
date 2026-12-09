@@ -71,7 +71,13 @@ jobs:
           bash scripts/sync-obsidian.sh
 
       - name: Tests des automatisations du coffre
-        run: node --test scripts/tests/obsidian-automation.test.mjs
+        run: node --test scripts/tests/obsidian-automation.test.mjs scripts/tests/obsidian-cockpit.test.mjs
+
+      # Cockpit (porteur, 09/12/2026) : notes des testeurs et des sources, regenerees chaque jour.
+      - name: Testeurs et catalogue des sources
+        run: |
+          node scripts/sync-testeurs.mjs
+          node scripts/sync-sources.mjs
 
       - name: Journal des decisions (5 dernieres PR fusionnees)
         env:

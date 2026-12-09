@@ -36,3 +36,33 @@ WHERE type = "PR"
 SORT date DESC
 LIMIT 5
 ```
+
+## Testeurs actifs
+
+```dataview
+TABLE WITHOUT ID file.link AS "Testeur", appareil AS "Appareil", niveau_politique AS "Niveau", date_debut AS "Depuis"
+FROM "03-Retours/Testeurs"
+WHERE type = "testeur" AND statut = "actif"
+SORT id ASC
+```
+
+## Sources en erreur à la dernière collecte
+
+```dataview
+TABLE WITHOUT ID file.link AS "Source", producteur AS "Producteur", derniere_collecte AS "Dernière collecte réussie"
+FROM "09-Sources"
+WHERE type = "source" AND statut = "En erreur"
+```
+
+## Sources à intégrer
+
+```dataview
+TABLE WITHOUT ID file.link AS "Source", producteur AS "Producteur", licence AS "Licence"
+FROM "09-Sources"
+WHERE type = "source" AND statut = "À intégrer"
+SORT producteur ASC
+```
+
+## La roadmap
+
+Le tableau Kanban : [[Roadmap]] (module communautaire **Kanban**).

@@ -1,0 +1,4 @@
+{
+  "_lisez_moi": "Profils des testeurs, un objet par testeur : id (T01 à T99), nom, appareil, niveau_politique, date_debut (AAAA-MM-JJ), statut (actif, en pause, terminé). Le dépôt est PUBLIC : prénoms fictifs ou pseudonymes seulement, aucune opinion politique réelle. scripts/sync-testeurs.mjs en tire une note par testeur dans 03-Retours/Testeurs/.",
+  "testeurs": []
+}

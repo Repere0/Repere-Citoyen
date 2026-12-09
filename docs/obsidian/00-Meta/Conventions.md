@@ -34,6 +34,8 @@ commit, écrire « ADR 0014 » suffit : la synchro le transforme en lien vers la
 
 - `01-ADR/*` portant `genere: true` (copie de `docs/adr/`, qui reste la référence) ;
 - `00-Meta/github-etat.md` ;
+- `09-Sources/*` (depuis `docs/DATA-CATALOG.md` et le journal de la collecte : modifier le catalogue, pas la note) ;
+- le frontmatter de `03-Retours/Testeurs/*` (depuis `00-Meta/testeurs.json` ; le texte sous le frontmatter est gardé) ;
 - `03-Retours/github/*` ;
 - dans `04-Journal/AAAA-MM-JJ.md`, le bloc entre `<!-- sync-github:debut -->` et `<!-- sync-github:fin -->`.
 
