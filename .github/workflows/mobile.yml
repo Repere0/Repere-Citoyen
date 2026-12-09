@@ -187,6 +187,7 @@ jobs:
           node apps/mobile/tests/outils-web.mjs http://localhost:8811
           node apps/mobile/tests/budget-clair-web.mjs http://localhost:8811
           node apps/mobile/tests/alertes-web.mjs http://localhost:8811
+          node apps/mobile/tests/info-bulle-web.mjs http://localhost:8811
           node apps/mobile/tests/explorateur-web.mjs http://localhost:8811
           node apps/mobile/tests/briefing-web.mjs http://localhost:8811
           node apps/mobile/tests/audit-ui-web.mjs http://localhost:8811 apps/mobile/captures/audit
