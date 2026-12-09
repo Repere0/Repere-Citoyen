@@ -174,6 +174,7 @@ jobs:
           node apps/mobile/tests/mode-web.mjs http://localhost:8811
           node apps/mobile/tests/avis-web.mjs http://localhost:8811
           node apps/mobile/tests/bureau-web.mjs http://localhost:8811
+          node apps/mobile/tests/idf-premium-web.mjs http://localhost:8811
           node apps/mobile/tests/desktop-ux-final-web.mjs http://localhost:8811
           node apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811
           node apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
