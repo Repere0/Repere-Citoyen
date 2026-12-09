@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#103](https://github.com/Repere0/Repere-Citoyen/pull/103) Délibérations d'Île-de-France : collecteur des portails ouverts (SCDL) (brouillon)
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
 - [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
@@ -22,6 +23,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5b2113c`](https://github.com/Repere0/Repere-Citoyen/commit/5b2113cd6bc4df7c04d375aa38471d9eb9c9f840) 2026-12-09 — Collecte du 09/12/2026
+- [`fc260e8`](https://github.com/Repere0/Repere-Citoyen/commit/fc260e814deee7ec1246813fbafde7b2451fa2c1) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`cd102d1`](https://github.com/Repere0/Repere-Citoyen/commit/cd102d1f5a48a0fc56f644bea95bb04aca78c6eb) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 - [`cbdff4f`](https://github.com/Repere0/Repere-Citoyen/commit/cbdff4fc3fb74b75c5cf7b5f93d3f60aed8635fe) 2026-12-09 — Merge pull request #102 from Repere0/feat/obsidian-cockpit
 - [`278a7c0`](https://github.com/Repere0/Repere-Citoyen/commit/278a7c02bead0e057366d83cd81608caa6fea23d) 2026-12-09 — Merge pull request #100 from Repere0/fix/pc-idf-premium
@@ -35,6 +38,4 @@ genere: true
 - [`d76c6ed`](https://github.com/Repere0/Repere-Citoyen/commit/d76c6ed921cbfbb5c9f1aed6df8d11fa594d843c) 2026-12-09 — Nettoyage du HTML de l'Assemblée : règle du cœur, balises retirées jusqu'à la dernière, « &amp; » décodé en dernier
 - [`19f4842`](https://github.com/Repere0/Repere-Citoyen/commit/19f48420bda01504902149544fa46a58f0e0b442) 2026-12-09 — Questions écrites des députés : collecte quotidienne, onglet du Parlement, recherche
 - [`061a187`](https://github.com/Repere0/Repere-Citoyen/commit/061a18734d6b4a457c7cb36ab738d8e6ea737837) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`6491c1b`](https://github.com/Repere0/Repere-Citoyen/commit/6491c1b8555ecd15160a31d073ceca3ede360db2) 2026-12-09 — Merge pull request #98 from Repere0/fix/pc-anneaux-large
-- [`7bd25a9`](https://github.com/Repere0/Repere-Citoyen/commit/7bd25a9588a1928fd2931ce92399c11fd7335b2d) 2026-12-09 — Accueil sur PC : colonne « Qui décide » élargie (4 + 5 + 4), anneaux à 346 px, étiquette « Parlement » entière
 
