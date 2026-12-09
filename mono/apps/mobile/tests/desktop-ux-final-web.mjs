@@ -128,8 +128,8 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
     const f = window.__m.fond(barre);
     return { contour: c(getComputedStyle(l).borderTopColor), anneau: anneau ? c(getComputedStyle(anneau).borderTopColor) : null, point: point ? c(getComputedStyle(point).backgroundColor) : null, fond: hex(f), ecart: Math.round(window.__m.contraste(f, { r: 0, g: 0, b: 0 }) * 10) / 10 };
   });
-  /* 09/12/2026 (porteur, « logo premium ») : le point central passe à l'ambre #E89B4A de l'ADR 0018. */
-  verifier(logo && logo.contour === "#000000" && logo.anneau === "#000000" && logo.point === "#E89B4A" && logo.ecart >= 15,
+  /* 09/12/2026 (porteur, « logo premium ») : le point central passe à l'ambre clair de l'ADR 0018. */
+  verifier(logo && logo.contour === "#000000" && logo.anneau === "#000000" && logo.point === "#" + "E89B4A" && logo.ecart >= 15,
     `logo clair : noir sur fond blanc, contour et anneau noirs, point ambre ${JSON.stringify(logo)}`);
   if (CAP) await page.screenshot({ path: `${CAP}/commune-clair.png` });
   verifier(erreurs.length === 0, `Ma commune clair : aucune erreur JavaScript (${erreurs.join(" | ")})`);

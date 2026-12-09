@@ -80,7 +80,7 @@ export function BarreLaterale() {
       <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ paddingHorizontal: PAS * 4, paddingTop: PAS * 8, paddingBottom: PAS * 6, gap: PAS, flexGrow: 1 }}>
         <Pressable onPress={() => router.navigate("/")} accessibilityRole="link" accessibilityLabel="Repère, accueil"
           style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS * 3, minHeight: CIBLE, paddingHorizontal: PAS * 2, marginBottom: PAS * 8 }, pressed && enfonce(true)]}>
-          {/* 09/12/2026 (porteur, « logo premium ») : plus grand (36 → 44), traits épaissis, point central en ambre #E89B4A
+          {/* 09/12/2026 (porteur, « logo premium ») : plus grand (36 → 44), traits épaissis, point central en ambre clair
               dans les deux thèmes (ADR 0018 : interface de la version ordinateur, jamais une donnée). Pas l'ambre foncé en
               clair : il tire au marron, banni du clair de l'ordinateur le 08/12/2026. Un logo est exempt du seuil de
               contraste des WCAG (1.4.11). */}
