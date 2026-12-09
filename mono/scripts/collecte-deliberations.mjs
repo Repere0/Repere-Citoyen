@@ -11,9 +11,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { communesIdf, lireCsv, rattacher, versDecision } from "./deliberations/scdl.mjs";
+import { colonnesScdl, communesIdf, lireCsv, normaliserLigne, rattacher, versDecision } from "./deliberations/scdl.mjs";
 
-const COLONNES_SCDL = ["delib_objet", "delib_date", "delib_id"];
 const DEPS_IDF = ["75", "77", "78", "91", "92", "93", "94", "95"];
 
 async function lireReseau(url) {
@@ -32,7 +31,7 @@ async function lignesOpendatasoft(domaine, lire) {
     total = Number(cat.total_count ?? 0);
     vus += (cat.results || []).length;
     for (const j of cat.results || []) {
-      if (COLONNES_SCDL.every(c => (j.fields || []).some(f => f.name === c))) jeux.push(j);
+      if (colonnesScdl((j.fields || []).map(f => f.name))) jeux.push(j);
       /* Diagnostic : un jeu dont le nom évoque une délibération mais sans les colonnes SCDL, avec ses colonnes réelles. */
       else if (/d[ée]lib/i.test(j.dataset_id + " " + (j.metas?.default?.title || "")) && candidats.length < 3)
         candidats.push({ id: j.dataset_id, colonnes: (j.fields || []).map(f => f.name).slice(0, 12) });
@@ -53,7 +52,7 @@ async function lignesDatagouv(jeu, lire) {
   const res = [];
   for (const r of (d.resources || []).filter(r => /csv/i.test(r.format || "") && (!r.schema?.name || r.schema.name === "scdl/deliberations"))) {
     const lignes = lireCsv(await lire(r.url));
-    if (lignes.length && COLONNES_SCDL.every(c => c in lignes[0])) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/` });
+    if (lignes.length && colonnesScdl(Object.keys(lignes[0]))) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/` });
   }
   return res;
 }
@@ -90,7 +89,8 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
       let gardees = 0;
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
-      for (const { lignes, page } of paquets) for (const l of lignes) {
+      for (const { lignes, page } of paquets) for (const brute of lignes) {
+        const l = normaliserLigne(brute);
         if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
         const lieu = rattacher(l, communes, s.insee || null);
         if (!lieu) { rejets.non_rattachee++; const n = String(l.coll_nom ?? "(vide)"); if (exemples.non_rattachee.length < 3 && !exemples.non_rattachee.includes(n)) exemples.non_rattachee.push(n); continue; }

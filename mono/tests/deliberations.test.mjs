@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { lireCsv, versDecision, rattacher, communesIdf } from "../scripts/deliberations/scdl.mjs";
+import { lireCsv, versDecision, rattacher, communesIdf, normaliserLigne, colonnesScdl } from "../scripts/deliberations/scdl.mjs";
 import { collecter } from "../scripts/collecte-deliberations.mjs";
 
 const FIX = "tests/fixtures/deliberations";
@@ -98,6 +98,20 @@ test("collecter : chaque rejet est compté avec sa raison et un exemple (diagnos
   assert.equal(s.rejets.non_rattachee, 1); assert.equal(s.rejets.incomplete, 1);
   assert.deepEqual(s.exemples.non_rattachee, ["Inconnue-sur-Seine"]);
   assert.deepEqual(s.exemples.colonnes, ["coll_nom", "delib_date", "delib_id", "delib_objet"]);
+});
+
+test("variantes de colonnes réelles (essai du 09/12/2026) : Cesson, Cachan, Bondoufle ramenées au SCDL ; Paris « emploi » écarté", () => {
+  const cesson = ["coll_nom", "coll_siret", "budget_annee", "delib_num", "delib_date", "delib_objet", "vote_eff", "vote_votant", "vote_pour", "vote_contre", "vote_abst", "delib_url"];
+  const cachan = ["mandature", "matiere", "delib_num", "delib_date", "delib_objet", "pref_date", "fichier"];
+  const bondoufle = ["collectivite", "ndeg_siret", "code_interne", "code_instance", "date_seance", "annee", "ndeg_passage", "reference", "titre", "nom_du_budget"];
+  const parisEmploi = ["ville", "budget", "type_de_budget", "numero_de_deliberation", "date_de_deliberation", "direction_code"];
+  for (const c of [cesson, cachan, bondoufle]) assert.equal(colonnesScdl(c), true, c.join(","));
+  assert.equal(colonnesScdl(parisEmploi), false, "sans objet : pas une liste de délibérations");
+  const l = normaliserLigne({ delib_num: "2023-12", delib_date: "2023-12-14", delib_objet: "Budget", vote_abst: "2", fichier: "https://cachan.example/a.pdf" });
+  assert.deepEqual([l.delib_id, l.vote_abstention, l.delib_url], ["2023-12", "2", "https://cachan.example/a.pdf"]);
+  const b = normaliserLigne({ collectivite: "Bondoufle", ndeg_siret: "21910086000013", date_seance: "2024-05-21", reference: "2024-41", titre: "Subvention" });
+  assert.deepEqual([b.coll_nom, b.coll_siret, b.delib_date, b.delib_id, b.delib_objet], ["Bondoufle", "21910086000013", "2024-05-21", "2024-41", "Subvention"]);
+  assert.equal(normaliserLigne({ delib_id: "A", delib_num: "B" }).delib_id, "A", "la colonne SCDL officielle passe avant la variante");
 });
 
 test("registre réel : aucune source de type « page de mairie », chaque entrée a un type connu", () => {

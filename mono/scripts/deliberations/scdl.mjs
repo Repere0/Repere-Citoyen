@@ -28,6 +28,29 @@ export function lireCsv(texte) {
   return corps.map(l => Object.fromEntries(cles.map((k, i) => [k, (l[i] ?? "").trim()])));
 }
 
+/* VARIANTES RÉELLES DES COLONNES (essai en réseau réel du 09/12/2026, portails de Grand Paris Sud et de Cachan) :
+   versions anciennes du schéma (delib_num, vote_abst) et exports « libellés » d'Opendatasoft (collectivite, titre…).
+   Table FERMÉE : une colonne n'y entre que vue dans une vraie source. La colonne SCDL officielle passe toujours avant. */
+export const VARIANTES = {
+  coll_nom: ["collectivite"], coll_siret: ["ndeg_siret"],
+  delib_id: ["delib_num", "reference"], delib_date: ["date_seance"], delib_objet: ["titre"],
+  vote_abstention: ["vote_abst"], delib_url: ["fichier"],
+};
+export function normaliserLigne(l) {
+  const n = { ...l };
+  for (const [officielle, autres] of Object.entries(VARIANTES))
+    if (n[officielle] === undefined || n[officielle] === null || n[officielle] === "") {
+      const v = autres.map(k => l[k]).find(x => x !== undefined && x !== null && x !== "");
+      if (v !== undefined) n[officielle] = v;
+    }
+  return n;
+}
+/* Un jeu est une liste de délibérations s'il a un numéro, une date et un objet (sous leur nom officiel ou une variante). */
+export function colonnesScdl(noms) {
+  const a = new Set(noms);
+  return ["delib_id", "delib_date", "delib_objet"].every(k => a.has(k) || VARIANTES[k].some(v => a.has(v)));
+}
+
 const texte = v => (v === null || v === undefined ? "" : String(v).trim());
 const entier = v => { const n = Number(texte(v)); return texte(v) !== "" && Number.isInteger(n) && n >= 0 ? n : null; };
 function dateIso(v) {
