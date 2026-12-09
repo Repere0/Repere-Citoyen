@@ -77,6 +77,26 @@ test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par dé
   assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8")).decisions.length, 2);
 });
 
+test("rattacher : « Ville de », « Commune de », « Mairie de » et la casse ne gênent pas ; une source d'une seule commune la donne", () => {
+  for (const nom of ["Ville de Lisses", "COMMUNE DE LISSES", "Mairie de Lisses", "lisses"])
+    assert.equal(rattacher({ coll_nom: nom, coll_siret: "" }, COMMUNES)?.insee, "91340", nom);
+  assert.equal(rattacher({ coll_nom: "Conseil municipal", coll_siret: "" }, COMMUNES, "92040")?.insee, "92040", "repli : la commune de la source");
+  assert.equal(rattacher({ coll_nom: "Conseil municipal", coll_siret: "" }, COMMUNES, "99999"), null, "repli hors Île-de-France : rien");
+});
+
+test("collecter : chaque rejet est compté avec sa raison et un exemple (diagnostic sans deviner)", async () => {
+  const lire = async url => {
+    if (url.includes("/catalog/datasets?")) return { results: [{ dataset_id: "d", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] };
+    return [{ coll_nom: "Inconnue-sur-Seine", delib_id: "1", delib_date: "2024-01-01", delib_objet: "x" }, { coll_nom: "Lisses", delib_id: "", delib_date: "2024-01-01", delib_objet: "x" }];
+  };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-diag-"));
+  await collecter({ registre: { sources: [{ type: "opendatasoft", domaine: "x.example" }] }, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  const s = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8")).par_source[0];
+  assert.equal(s.rejets.non_rattachee, 1); assert.equal(s.rejets.incomplete, 1);
+  assert.deepEqual(s.exemples.non_rattachee, ["Inconnue-sur-Seine"]);
+  assert.deepEqual(s.exemples.colonnes, ["coll_nom", "delib_date", "delib_id", "delib_objet"]);
+});
+
 test("registre réel : aucune source de type « page de mairie », chaque entrée a un type connu", () => {
   const r = JSON.parse(fs.readFileSync("scripts/deliberations/sources-idf.json", "utf8"));
   assert.ok(r.sources.length >= 5);

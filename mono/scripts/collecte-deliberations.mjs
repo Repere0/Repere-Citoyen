@@ -50,7 +50,9 @@ async function decouvrir(lire, max = 20) {
     const page = await lire(`https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=${p}`);
     for (const d of page.data || []) {
       const zones = (d.spatial?.zones || []).map(z => String(z.id || z));
-      if (zones.some(z => DEPS_IDF.some(dep => z.startsWith(`fr:departement:${dep}`) || z.startsWith(`fr:commune:${dep}`)))) trouves.push(d.slug || d.id);
+      if (!zones.some(z => DEPS_IDF.some(dep => z.startsWith(`fr:departement:${dep}`) || z.startsWith(`fr:commune:${dep}`)))) continue;
+      const communesZone = zones.map(z => /^fr:commune:(\d[\dAB]\d{3})/.exec(z)?.[1]).filter(Boolean);
+      trouves.push({ jeu: d.slug || d.id, insee: communesZone.length === 1 ? communesZone[0] : null });
     }
     if (!page.next_page) break;
   }
@@ -61,7 +63,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
   const sources = [...registre.sources];
   const erreurs = [];
   if (decouvrirDatagouv) {
-    try { for (const jeu of await decouvrir(lire)) if (!sources.some(s => s.jeu === jeu)) sources.push({ type: "datagouv", jeu, decouvert: true }); }
+    try { for (const t of await decouvrir(lire)) if (!sources.some(s => s.jeu === t.jeu)) sources.push({ type: "datagouv", jeu: t.jeu, insee: t.insee, decouvert: true }); }
     catch (e) { erreurs.push({ source: "data.gouv.fr (découverte)", erreur: String(e.message || e) }); }
   }
   const parDep = new Map(DEPS_IDF.map(d => [d, new Map()]));
@@ -70,15 +72,19 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     const nom = s.type === "opendatasoft" ? s.domaine : s.jeu;
     try {
       const paquets = s.type === "opendatasoft" ? await lignesOpendatasoft(s.domaine, lire) : await lignesDatagouv(s.jeu, lire);
-      let gardees = 0, horsIdf = 0;
+      /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
+      let gardees = 0;
+      const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       for (const { lignes, page } of paquets) for (const l of lignes) {
-        const lieu = rattacher(l, communes);
-        if (!lieu) { horsIdf++; continue; }
+        if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
+        const lieu = rattacher(l, communes, s.insee || null);
+        if (!lieu) { rejets.non_rattachee++; const n = String(l.coll_nom ?? "(vide)"); if (exemples.non_rattachee.length < 3 && !exemples.non_rattachee.includes(n)) exemples.non_rattachee.push(n); continue; }
         const d = versDecision(l, { insee: lieu.insee, epci: lieu.epci, source: page });
-        if (!d) continue;
-        if (!parDep.get(lieu.dep).has(d.id)) { parDep.get(lieu.dep).set(d.id, d); gardees++; }
+        if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
+        if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
+        parDep.get(lieu.dep).set(d.id, d); gardees++;
       }
-      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, hors_idf_ou_non_rattachees: horsIdf, ...(s.decouvert ? { decouvert: true } : {}) });
+      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(s.decouvert ? { decouvert: true } : {}) });
     } catch (e) {
       erreurs.push({ source: nom, erreur: String(e.message || e) });
       parSource.push({ source: nom, type: s.type, jeux: 0, decisions: 0, erreur: String(e.message || e) });
@@ -106,7 +112,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const communes = communesIdf(JSON.parse(fs.readFileSync(process.argv[4] || path.join(ici, "decoupage-idf.json"), "utf8")));
   const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
   const b = await collecter({ registre, communes, sortie, jour });
-  for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`);
+  for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`
+    + (s.rejets && (s.rejets.non_rattachee || s.rejets.incomplete) ? ` | rejets ${JSON.stringify(s.rejets)} exemples ${JSON.stringify(s.exemples)}` : ""));
   console.log(`délibérations : ${b.communes.length} commune(s) d'Île-de-France couverte(s) : ${b.communes.join(", ")}`);
   const min = Number(process.env.COMMUNES_MIN || 0);
   if (b.communes.length < min) { console.error(`moins de ${min} communes couvertes`); process.exit(1); }

@@ -53,25 +53,30 @@ export function versDecision(l, { insee = null, epci = null, source = null } = {
   };
 }
 
-const cleNom = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/* « Ville de Lisses », « COMMUNE DE LISSES », « Mairie d'Issy… » : le nom officiel, sans accent ni casse. */
+const cleNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+  .replace(/^(ville|commune|mairie|conseil municipal) (de la |de l |du |des |d |de )?/, "");
 /* Les communes d'Île-de-France (data/decoupage-idf.json) : par nom sans accent (homonymes écartés), et les SIREN
    d'intercommunalité avec leur département le plus représenté. */
 export function communesIdf(decoupage) {
-  const parNom = new Map(), doublons = new Set(), epci = new Map();
+  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map();
   for (const c of decoupage.communes || []) {
+    parInsee.set(c.codeInsee, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
     const k = cleNom(c.nom);
     if (parNom.has(k)) doublons.add(k); else parNom.set(k, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
     if (c.epci?.code) { const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e); }
   }
   for (const k of doublons) parNom.delete(k);
   const epciDep = new Map([...epci].map(([code, deps]) => [code, Object.entries(deps).sort((a, b) => b[1] - a[1])[0][0]]));
-  return { parNom, epciDep };
+  return { parNom, epciDep, parInsee };
 }
 
-export function rattacher(l, { parNom, epciDep }) {
+/* `insee` : la commune de la source quand la source n'en couvre qu'une (registre, ou zone du jeu sur data.gouv.fr),
+   en dernier recours seulement : le nom écrit dans la ligne, puis l'intercommunalité, passent d'abord. */
+export function rattacher(l, { parNom, epciDep, parInsee }, insee = null) {
   const commune = parNom.get(cleNom(l.coll_nom));
   if (commune) return { ...commune };
   const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
   if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
-  return null;
+  return insee && parInsee?.has(insee) ? { ...parInsee.get(insee) } : null;
 }
