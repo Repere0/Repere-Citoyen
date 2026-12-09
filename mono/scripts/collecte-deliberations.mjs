@@ -1,8 +1,8 @@
 /* DÉLIBÉRATIONS D'ÎLE-DE-FRANCE (porteur, 09/12/2026) — le collecteur. Portails OUVERTS seulement :
  *   - data.gouv.fr : les jeux du registre, et ceux que l'API trouve au schéma « scdl/deliberations » dont la zone est
  *     en Île-de-France ;
- *   - Opendatasoft : sur chaque portail du registre, les jeux qui portent les colonnes SCDL (delib_objet, delib_date,
- *     delib_id), lus par l'API Explore v2.1.
+ *   - Opendatasoft : sur chaque portail du registre, TOUT le catalogue parcouru, et les jeux qui portent les colonnes
+ *     SCDL (delib_objet, delib_date, delib_id), lus par l'API Explore v2.1.
  * AUCUNE page de mairie n'est lue (D28, ADR 0005) : une commune sans portail ouvert est « non couverte ».
  * Sorties (un fichier par département, invariant 2) : <sortie>/<dep>.json, <sortie>/meta.json (compteurs par source),
  * <sortie>/journal.json (erreurs). Idempotent : clé SIRET + numéro ; relancé, il réécrit le même résultat.
@@ -23,8 +23,15 @@ async function lireReseau(url) {
 }
 
 async function lignesOpendatasoft(domaine, lire) {
-  const cat = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets?where=search(%22d%C3%A9lib%C3%A9rations%22)&limit=100`);
-  const jeux = (cat.results || []).filter(j => COLONNES_SCDL.every(c => (j.fields || []).some(f => f.name === c)));
+  /* Tout le catalogue, page par page : la recherche par mot-clé de l'API manquait des jeux (0 sur data.grandparissud.fr,
+     qui publie pourtant ses délibérations, essai du 09/12/2026). Un jeu est retenu à ses colonnes, jamais à son titre. */
+  const jeux = [];
+  for (let offset = 0, total = Infinity; offset < total && offset < 2000; offset += 100) {
+    const cat = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets?limit=100&offset=${offset}`);
+    total = Number(cat.total_count ?? 0);
+    jeux.push(...(cat.results || []).filter(j => COLONNES_SCDL.every(c => (j.fields || []).some(f => f.name === c))));
+    if (!(cat.results || []).length) break;
+  }
   const res = [];
   for (const j of jeux) {
     const lignes = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets/${j.dataset_id}/exports/json`);

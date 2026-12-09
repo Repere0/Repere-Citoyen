@@ -46,9 +46,12 @@ test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par dé
   const reponses = {
     "https://www.data.gouv.fr/api/1/datasets/pontault/": { resources: [{ format: "csv", url: "https://static/pontault.csv", schema: { name: "scdl/deliberations" } }], page: "https://www.data.gouv.fr/x" },
     "https://static/pontault.csv": fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"),
-    "https://evry.example/api/explore/v2.1/catalog/datasets?where=search(%22d%C3%A9lib%C3%A9rations%22)&limit=100": { results: [{ dataset_id: "deliberations0", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }, { dataset_id: "budget", fields: [{ name: "montant" }] }] },
+    "https://evry.example/api/explore/v2.1/catalog/datasets?limit=100&offset=0": { results: [{ dataset_id: "deliberations0", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }, { dataset_id: "budget", fields: [{ name: "montant" }] }] },
     "https://evry.example/api/explore/v2.1/catalog/datasets/deliberations0/exports/json": JSON.parse(fs.readFileSync(path.join(FIX, "evry-ods.json"), "utf8")),
-    "https://gps.example/api/explore/v2.1/catalog/datasets?where=search(%22d%C3%A9lib%C3%A9rations%22)&limit=100": { results: [{ dataset_id: "deliberation-gps", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] },
+    "https://gps.example/api/explore/v2.1/catalog/datasets?limit=100&offset=0": { total_count: 101, results: [{ dataset_id: "deliberation-gps", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] },
+    /* Catalogue sur deux pages : le jeu SCDL est trouvé à la seconde, quel que soit son titre. */
+    "https://gps.example/api/explore/v2.1/catalog/datasets?limit=100&offset=100": { total_count: 101, results: [{ dataset_id: "actes-2024", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] },
+    "https://gps.example/api/explore/v2.1/catalog/datasets/actes-2024/exports/json": [{ coll_nom: "Lisses", coll_siret: "21910340000010", delib_id: "L1", delib_date: "2024-03-01", delib_objet: "Budget" }],
     "https://gps.example/api/explore/v2.1/catalog/datasets/deliberation-gps/exports/json": JSON.parse(fs.readFileSync(path.join(FIX, "gps-ods.json"), "utf8")),
   };
   const lire = async url => { if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };
@@ -60,12 +63,12 @@ test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par dé
   ] };
   const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-"));
   const bilan = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
-  assert.deepEqual(bilan.communes.sort(), ["77373", "91228"]);
+  assert.deepEqual(bilan.communes.sort(), ["77373", "91228", "91340"]);
   const d77 = JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8"));
   assert.equal(d77.decisions.length, 2, "doublon (même SIRET et numéro) écarté, ligne sans numéro ignorée");
   assert.ok(d77.source && d77.maj === "2026-12-09");
   const d91 = JSON.parse(fs.readFileSync(path.join(sortie, "91.json"), "utf8"));
-  assert.equal(d91.decisions.length, 3, "deux d'Évry, une de l'agglomération");
+  assert.equal(d91.decisions.length, 4, "deux d'Évry, une de l'agglomération, une de Lisses trouvée en page 2");
   assert.equal(d91.decisions.find(x => x.numero === "CC2024-120").epci, "200059228");
   const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
   assert.equal(meta.par_source.length, 4);
@@ -86,7 +89,7 @@ test("rattacher : « Ville de », « Commune de », « Mairie de » et la casse 
 
 test("collecter : chaque rejet est compté avec sa raison et un exemple (diagnostic sans deviner)", async () => {
   const lire = async url => {
-    if (url.includes("/catalog/datasets?")) return { results: [{ dataset_id: "d", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] };
+    if (url.includes("/catalog/datasets?")) return { total_count: 1, results: [{ dataset_id: "d", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] };
     return [{ coll_nom: "Inconnue-sur-Seine", delib_id: "1", delib_date: "2024-01-01", delib_objet: "x" }, { coll_nom: "Lisses", delib_id: "", delib_date: "2024-01-01", delib_objet: "x" }];
   };
   const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-diag-"));
