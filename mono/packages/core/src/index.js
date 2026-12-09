@@ -54,3 +54,4 @@ export * from "./presidentielle.js";
 /** @typedef {import("./types/elections").PresidentialMeeting} PresidentialMeeting */
 /** @typedef {import("./types/elections").PresidentialMeta} PresidentialMeta */
 /** @typedef {import("./types/elections").PresidentialData} PresidentialData */
+export * from "./briefing.js";

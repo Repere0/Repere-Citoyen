@@ -25,7 +25,13 @@ export function nettoyerAlertes(v) {
 
 const JOUR = /^\d{4}-\d{2}-\d{2}$/;
 const ecart = (iso, ref) => Math.round((Date.UTC(+ref.slice(0, 4), +ref.slice(5, 7) - 1, +ref.slice(8, 10)) - Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))) / 86400000);
-const recent = (iso, ref) => JOUR.test(String(iso).slice(0, 10)) && ecart(String(iso).slice(0, 10), ref) >= 0 && ecart(String(iso).slice(0, 10), ref) < FENETRE_ALERTES_JOURS;
+/* Publié dans les `jours` derniers jours, aujourd'hui compris (dates à Paris, AAAA-MM-JJ) ; une date future ou illisible : non.
+   Partagée avec le briefing de la semaine (briefing.js) : une seule règle pour « cette semaine ». */
+export function publieCesJours(iso, aujourdhui, jours = FENETRE_ALERTES_JOURS) {
+  const j = String(iso || "").slice(0, 10);
+  return JOUR.test(j) && JOUR.test(String(aujourdhui)) && ecart(j, aujourdhui) >= 0 && ecart(j, aujourdhui) < jours;
+}
+const recent = (iso, ref) => publieCesJours(iso, ref);
 
 /* Les nouveautés des sujets choisis. `aujourdhui` : la date du jour à Paris (AAAA-MM-JJ), donnée par l'appelant.
    Entrées : scrutins [{n,d,t}], evenements [{id,d,t}], actus [{titre,date,lien}], election {nom,jours}|null.
