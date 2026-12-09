@@ -74,3 +74,13 @@ test("Netlify : le build du site appelle bien entetes-netlify.mjs (sinon _header
   const web = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "web", "package.json"), "utf8"));
   assert.match(web.scripts.build, /entetes-netlify\.mjs dist$/);
 });
+
+test("image de partage (09/12/2026) : lisible par les autres sites, le reste du site garde CORP same-origin", async () => {
+  const { entetes } = await import("../scripts/cloudflare.mjs");
+  const t = entetes("<html><head></head></html>");
+  const blocs = t.split(/\n(?=\/)/);
+  const image = blocs.find(b => b.startsWith("/og-image.jpg\n"));
+  assert.ok(image, "un bloc pour /og-image.jpg");
+  assert.match(image, /^  ! Cross-Origin-Resource-Policy$/m, "CORP retiré pour l'image (syntaxe « ! » de Cloudflare)");
+  assert.match(blocs.find(b => b.startsWith("/*\n")), /Cross-Origin-Resource-Policy: same-origin/, "le reste du site inchangé");
+});

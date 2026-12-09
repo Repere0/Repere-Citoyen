@@ -30,27 +30,34 @@ export function construireManifeste(appJson) {
 /* PARTAGE D'UN LIEN (17/11/2026) : Open Graph et carte « summary », communs a tout le site. Une seule page HTML
    est servie (export « single ») : un robot de reseau social n'execute pas le JavaScript, il lit ces balises-ci
    pour toutes les adresses.
-   23/11/2026 (audit C6) : og:url et og:image (1200 x 630, public/og-image.png), carte « summary_large_image ».
+   23/11/2026 (audit C6) : og:url et og:image (1200 x 630 ; public/og-image.jpg depuis le 09/12/2026, fabriquée par outils/og_image.py), carte « summary_large_image ».
    L'adresse absolue vient d'app.json (expo.extra.adressePublique), la meme que l'application. Sans elle (cle
    absente), ces deux balises ne sont pas ecrites : mieux vaut un apercu sans image qu'une image introuvable. */
 const echapper = t => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const PARTAGE = (nom, description, adresse) => [
+/* 09/12/2026 (porteur : « un carré gris vide » sur X) : titre « Repère - <slogan> », image JPEG, et les balises
+   twitter:title, twitter:description, twitter:image écrites en toutes lettres (X sait lire og:, mais on ne compte plus
+   sur ce repli). L'image est rendue lisible par les autres sites (en-tête CORP retiré pour elle, scripts/cloudflare.mjs). */
+const PARTAGE = (nom, description, adresse, titre) => [
   `<meta property="og:type" content="website" />`,
   `<meta property="og:site_name" content="${echapper(nom)}" />`,
-  `<meta property="og:title" content="${echapper(nom)}" />`,
+  `<meta property="og:title" content="${echapper(titre)}" />`,
   `<meta property="og:description" content="${echapper(description)}" />`,
   `<meta property="og:locale" content="fr_FR" />`,
   ...(adresse ? [
     `<meta property="og:url" content="${echapper(adresse)}/" />`,
-    `<meta property="og:image" content="${echapper(adresse)}/og-image.png" />`,
+    `<meta property="og:image" content="${echapper(adresse)}/og-image.jpg" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${echapper(nom)} : qui décide chez vous, où va votre argent." />`,
+    `<meta property="og:image:alt" content="${echapper(titre)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${echapper(titre)}" />`,
+    `<meta name="twitter:description" content="${echapper(description)}" />`,
+    `<meta name="twitter:image" content="${echapper(adresse)}/og-image.jpg" />`,
   ] : [`<meta name="twitter:card" content="summary" />`]),
 ];
-const BALISES = (nom, couleur, description, adresse, fond) => [
-  ...PARTAGE(nom, description, adresse),
+const BALISES = (nom, couleur, description, adresse, fond, titre) => [
+  ...PARTAGE(nom, description, adresse, titre),
   '<link rel="manifest" href="/manifest.json" />',
   // 12/11/2026 : sizes + ?v= pour que Safari redemande l'icone (cache tenace). A incrementer si l'icone change.
   '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />',
@@ -83,7 +90,11 @@ export function injecterBalises(html, appJson) {
   let sortie = html.replace(/(<meta name="viewport" content="[^"]*?)"/, (m, a) => (a.includes("viewport-fit") ? m : `${a}, viewport-fit=cover"`));
   const adresse = (appJson.expo.extra?.adressePublique || "").replace(/\/$/, "");
   const couleur = /<meta name="theme-color"/.test(sortie) ? null : w.themeColor;
-  sortie = sortie.replace("</head>", `  ${BALISES(w.shortName || appJson.expo.name, couleur, w.description, adresse, w.backgroundColor || "#09090B")}\n    ${ENREGISTRE}\n  </head>`);
+  const nom = w.shortName || appJson.expo.name;
+  const titre = appJson.expo.extra?.slogan ? `${nom} - ${appJson.expo.extra.slogan}` : nom;
+  sortie = sortie.replace("</head>", `  ${BALISES(nom, couleur, w.description, adresse, w.backgroundColor || "#09090B", titre)}\n    ${ENREGISTRE}\n  </head>`);
+  /* Le titre lu par les robots (le navigateur le remplace ensuite par celui de l'écran, lib/meta.ts). */
+  sortie = /<title>[^<]*<\/title>/.test(sortie) ? sortie.replace(/<title>[^<]*<\/title>/, `<title>${echapper(titre)}</title>`) : sortie.replace("</head>", `  <title>${echapper(titre)}</title>\n  </head>`);
   /* Sans JavaScript, Expo affiche « You need to enable JavaScript to run this app. » : en anglais (audit V1, 27/11/2026). */
   sortie = sortie.replace(/<noscript>[\s\S]*?<\/noscript>/, NOSCRIPT);
   /* Langue du document : sans elle, lecteurs d'ecran et moteurs lisent le francais avec une voix anglaise. */

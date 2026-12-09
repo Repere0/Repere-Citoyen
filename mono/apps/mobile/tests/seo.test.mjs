@@ -35,3 +35,11 @@ test("au build : fichiers écrits ; un aperçu n'a pas de sitemap", () => {
   ecrireSeo(d, { adresse: "https://repere-enq.pages.dev", jour: "2026-11-26" });
   assert.ok(fs.existsSync(path.join(d, "sitemap.xml")));
 });
+
+test("une page par écran (09/12/2026) : les balises de X suivent le titre et la description de l'écran", () => {
+  const avecX = INDEX.replace("</head>", '<meta name="twitter:title" content="Repère - Accueil" />\n<meta name="twitter:description" content="Qui décide chez vous." /></head>');
+  const h = pageEcran(avecX, { titre: "Le calendrier", description: "Les séances" });
+  assert.match(h, /<meta name="twitter:title" content="Le calendrier - Repère" \/>/);
+  assert.match(h, /<meta name="twitter:description" content="Les séances" \/>/);
+  assert.doesNotMatch(h, /Repère - Accueil/);
+});

@@ -80,6 +80,9 @@ export function entetesSecurite(html) {
 export function entetes(html) {
   return [
     ...entetesSecurite(html),
+    /* 09/12/2026 : l'image de partage est faite pour être lue par d'autres sites (aperçus de X, LinkedIn,
+       messageries) ; CORP « same-origin » le leur interdit dans un navigateur. « ! » retire l'en-tête posé par « /* ». */
+    "/og-image.jpg", "  ! Cross-Origin-Resource-Policy",
     "/sw.js", "  Cache-Control: no-cache, max-age=0, must-revalidate",
     "/", "  Cache-Control: no-cache",
     "/_expo/static/*", "  Cache-Control: public, max-age=31536000, immutable",

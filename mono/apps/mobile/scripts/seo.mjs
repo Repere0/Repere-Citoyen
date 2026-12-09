@@ -36,6 +36,9 @@ export function pageEcran(html, { titre, description }, nomSite = "Repère") {
   remplacer(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${echapper(description)}" />`, "meta description");
   remplacer(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${echapper(t)}" />`, "og:title");
   remplacer(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${echapper(description)}" />`, "og:description");
+  /* 09/12/2026 : les balises de X suivent, quand la page les porte (production : adresse publique connue). */
+  html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${echapper(t)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${echapper(description)}" />`);
   return html;
 }
 

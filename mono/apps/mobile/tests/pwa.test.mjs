@@ -44,13 +44,31 @@ test("aperçu de lien (23/11/2026, audit C6) : og:url et og:image absolus, grand
   const adresse = app.expo.extra.adressePublique.replace(/\/$/, "");
   assert.match(adresse, /^https:\/\//, "adresse publique en https dans app.json");
   assert.ok(h.includes(`<meta property="og:url" content="${adresse}/" />`), "og:url");
-  assert.ok(h.includes(`<meta property="og:image" content="${adresse}/og-image.png" />`), "og:image absolue");
+  assert.ok(h.includes(`<meta property="og:image" content="${adresse}/og-image.jpg" />`), "og:image absolue");
   assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image" />'), "grande carte");
-  assert.ok(existsSync(new URL("../public/og-image.png", import.meta.url)), "public/og-image.png existe");
+  assert.ok(existsSync(new URL("../public/og-image.jpg", import.meta.url)), "public/og-image.jpg existe");
   const avecTheme = injecterBalises(HTML.replace("</head>", '<meta name="theme-color" content="#09090B">\n</head>'), app);
   assert.equal((avecTheme.match(/name="theme-color"/g) || []).length, 1, "theme-color écrit une seule fois");
   const sansAdresse = { ...app, expo: { ...app.expo, extra: {} } };
   assert.ok(!injecterBalises(HTML, sansAdresse).includes("og:image"), "sans adresse : pas d'image introuvable");
+});
+
+test("partage sur X et LinkedIn (porteur, 09/12/2026) : titre, description et image JPEG, balises twitter explicites", () => {
+  const h = injecterBalises(HTML, app);
+  const adresse = app.expo.extra.adressePublique.replace(/\/$/, "");
+  const TITRE = "Repère - La vie publique, près de chez vous.";
+  const DESCRIPTION = "Comprenez les décisions publiques, les budgets et les votes près de chez vous. Application civique neutre, open source et sans tracking. (Bêta)";
+  assert.match(h, new RegExp(`<title>${TITRE.replace(/[.()]/g, "\\$&")}</title>`), "<title>");
+  for (const [cle, val] of [["og:title", TITRE], ["og:description", DESCRIPTION], ["og:image", `${adresse}/og-image.jpg`], ["og:type", "website"]])
+    assert.ok(h.includes(`<meta property="${cle}" content="${val}" />`), cle);
+  for (const [cle, val] of [["twitter:card", "summary_large_image"], ["twitter:title", TITRE], ["twitter:description", DESCRIPTION], ["twitter:image", `${adresse}/og-image.jpg`]])
+    assert.ok(h.includes(`<meta name="${cle}" content="${val}" />`), cle);
+  assert.ok(h.includes('<meta property="og:image:type" content="image/jpeg" />'), "og:image:type");
+  assert.equal((h.match(/<title>/g) || []).length, 1, "un seul <title>");
+  const jpg = readFileSync(new URL("../public/og-image.jpg", import.meta.url));
+  assert.equal(jpg[0], 0xff); assert.equal(jpg[1], 0xd8, "public/og-image.jpg est un JPEG");
+  assert.equal(jpg.readUInt16BE(jpg.indexOf(Buffer.from([0xff, 0xc0])) + 5), 630, "630 px de haut");
+  assert.equal(jpg.readUInt16BE(jpg.indexOf(Buffer.from([0xff, 0xc0])) + 7), 1200, "1200 px de large");
 });
 
 test("la garde voit une balise manquante", () => {
