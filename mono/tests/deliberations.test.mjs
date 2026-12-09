@@ -1,0 +1,84 @@
+/* DÉLIBÉRATIONS D'ÎLE-DE-FRANCE (porteur, 09/12/2026). Écrit AVANT le collecteur.
+ * Portails ouverts seulement (data.gouv.fr, Opendatasoft) au schéma SCDL « délibérations » ; aucune page de mairie lue
+ * (D28, ADR 0005) ; de chaque délibération : objet, date, lien, jamais le texte entier (décision du porteur, RGPD).
+ * Échantillons au format réel des deux sources ; aucun réseau (fetch simulé). */
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { lireCsv, versDecision, rattacher, communesIdf } from "../scripts/deliberations/scdl.mjs";
+import { collecter } from "../scripts/collecte-deliberations.mjs";
+
+const FIX = "tests/fixtures/deliberations";
+const COMMUNES = communesIdf(JSON.parse(fs.readFileSync("data/decoupage-idf.json", "utf8")));
+
+test("lireCsv : séparateur « ; » ou « , », guillemets, en-têtes SCDL en minuscules", () => {
+  const l = lireCsv(fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"));
+  assert.equal(l.length, 4);
+  assert.equal(l[0].delib_objet, "Budget primitif 2024 ; vote du budget principal");
+  assert.equal(l[0].coll_siret, "21770373500017");
+  assert.deepEqual(lireCsv("A,B\n1,\"x, y\"\n"), [{ a: "1", b: "x, y" }]);
+});
+
+test("versDecision : le modèle « Décision publique », objet tronqué à 200 caractères, aucun texte entier", () => {
+  const [l] = lireCsv(fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"));
+  const d = versDecision(l, { insee: "77373", source: "https://www.data.gouv.fr/x" });
+  assert.match(d.id, /^[0-9a-f]{16}$/);
+  assert.deepEqual({ ...d, id: "" }, { id: "", institution: "Pontault-Combault", siret: "21770373500017", insee: "77373", date: "2023-12-14",
+    numero: "2023-12-01", sujet: "Budget primitif 2024 ; vote du budget principal", matiere: "Décisions budgétaires", montant: null, statut: "voté",
+    vote: { pour: 30, contre: 7, abstention: 0 }, lien_source: "https://www.pontault-combault.fr/delib/2023-12-01.pdf", jeu: "https://www.data.gouv.fr/x" });
+  assert.equal(versDecision({ ...l, delib_objet: "x".repeat(300) }, {}).sujet.length, 200);
+  assert.equal(versDecision({ ...l, delib_id: "" }, {}), null, "sans numéro : pas de clé unique, ligne ignorée");
+  assert.equal(versDecision({ ...l, delib_date: "14/12/2023" }, {}).date, "2023-12-14", "date française acceptée");
+  assert.equal(versDecision({ ...l, delib_date: "bientôt" }, {}), null, "date illisible : ligne ignorée");
+  assert.ok(!("texte_extrait" in d));
+});
+
+test("rattacher : par le nom de la commune (sans accent), ou par le SIREN de l'intercommunalité", () => {
+  assert.deepEqual(rattacher({ coll_nom: "Evry-Courcouronnes", coll_siret: "20008352500010" }, COMMUNES), { insee: "91228", dep: "91", nom: "Évry-Courcouronnes" });
+  const epci = rattacher({ coll_nom: "Communauté d'agglomération GPS", coll_siret: "20005922800014" }, COMMUNES);
+  assert.equal(epci.dep, "91"); assert.equal(epci.insee, null); assert.equal(epci.epci, "200059228");
+  assert.equal(rattacher({ coll_nom: "Boé", coll_siret: "21470032800017" }, COMMUNES), null, "hors Île-de-France : rien");
+});
+
+test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par département, journal et compteurs", async () => {
+  const reponses = {
+    "https://www.data.gouv.fr/api/1/datasets/pontault/": { resources: [{ format: "csv", url: "https://static/pontault.csv", schema: { name: "scdl/deliberations" } }], page: "https://www.data.gouv.fr/x" },
+    "https://static/pontault.csv": fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"),
+    "https://evry.example/api/explore/v2.1/catalog/datasets?where=search(%22d%C3%A9lib%C3%A9rations%22)&limit=100": { results: [{ dataset_id: "deliberations0", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }, { dataset_id: "budget", fields: [{ name: "montant" }] }] },
+    "https://evry.example/api/explore/v2.1/catalog/datasets/deliberations0/exports/json": JSON.parse(fs.readFileSync(path.join(FIX, "evry-ods.json"), "utf8")),
+    "https://gps.example/api/explore/v2.1/catalog/datasets?where=search(%22d%C3%A9lib%C3%A9rations%22)&limit=100": { results: [{ dataset_id: "deliberation-gps", fields: [{ name: "delib_objet" }, { name: "delib_date" }, { name: "delib_id" }] }] },
+    "https://gps.example/api/explore/v2.1/catalog/datasets/deliberation-gps/exports/json": JSON.parse(fs.readFileSync(path.join(FIX, "gps-ods.json"), "utf8")),
+  };
+  const lire = async url => { if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };
+  const registre = { sources: [
+    { type: "datagouv", jeu: "pontault" },
+    { type: "opendatasoft", domaine: "evry.example" },
+    { type: "opendatasoft", domaine: "gps.example" },
+    { type: "opendatasoft", domaine: "absent.example" },
+  ] };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-"));
+  const bilan = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  assert.deepEqual(bilan.communes.sort(), ["77373", "91228"]);
+  const d77 = JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8"));
+  assert.equal(d77.decisions.length, 2, "doublon (même SIRET et numéro) écarté, ligne sans numéro ignorée");
+  assert.ok(d77.source && d77.maj === "2026-12-09");
+  const d91 = JSON.parse(fs.readFileSync(path.join(sortie, "91.json"), "utf8"));
+  assert.equal(d91.decisions.length, 3, "deux d'Évry, une de l'agglomération");
+  assert.equal(d91.decisions.find(x => x.numero === "CC2024-120").epci, "200059228");
+  const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
+  assert.equal(meta.par_source.length, 4);
+  assert.equal(meta.par_source.find(s => s.source === "absent.example").erreur.startsWith("404"), true, "une source en panne ne bloque pas les autres");
+  const journal = JSON.parse(fs.readFileSync(path.join(sortie, "journal.json"), "utf8"));
+  assert.ok(journal.erreurs.length >= 1);
+  /* Idempotence : relancé, le même résultat */
+  await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8")).decisions.length, 2);
+});
+
+test("registre réel : aucune source de type « page de mairie », chaque entrée a un type connu", () => {
+  const r = JSON.parse(fs.readFileSync("scripts/deliberations/sources-idf.json", "utf8"));
+  assert.ok(r.sources.length >= 5);
+  for (const s of r.sources) assert.ok(["datagouv", "opendatasoft"].includes(s.type), JSON.stringify(s));
+});

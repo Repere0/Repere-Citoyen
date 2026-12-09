@@ -1,0 +1,77 @@
+/* DÉLIBÉRATIONS — le schéma SCDL « délibérations » et le modèle « Décision publique » de Repère (09/12/2026).
+ * Schéma : https://schema.data.gouv.fr/scdl/deliberations/ (colonnes COLL_NOM, COLL_SIRET, DELIB_ID, DELIB_DATE,
+ * DELIB_MATIERE_NOM, DELIB_OBJET, VOTE_POUR, VOTE_CONTRE, VOTE_ABSTENTION, DELIB_URL…). Opendatasoft les écrit en
+ * minuscules ; on travaille en minuscules.
+ * Gardé de chaque délibération : objet (200 caractères au plus), date, numéro, matière, voix, lien vers l'acte.
+ * JAMAIS le texte entier (décision du porteur, 09/12/2026 : une délibération nomme des personnes, RGPD).
+ * Montant : le schéma n'en a pas ; null, jamais deviné. */
+import { createHash } from "node:crypto";
+
+/* CSV : séparateur deviné sur l'en-tête (« ; » ou « , »), guillemets doublés, retours à la ligne dans les guillemets. */
+export function lireCsv(texte) {
+  const t = String(texte || "").replace(/^﻿/, "");
+  const entete = t.split(/\r?\n/, 1)[0] || "";
+  const sep = (entete.match(/;/g) || []).length > (entete.match(/,/g) || []).length ? ";" : ",";
+  const lignes = []; let champ = "", ligne = [], dans = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (dans) { if (c === '"' && t[i + 1] === '"') { champ += '"'; i++; } else if (c === '"') dans = false; else champ += c; }
+    else if (c === '"') dans = true;
+    else if (c === sep) { ligne.push(champ); champ = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; ligne.push(champ); champ = ""; if (ligne.some(x => x !== "")) lignes.push(ligne); ligne = []; }
+    else champ += c;
+  }
+  if (champ !== "" || ligne.length) { ligne.push(champ); if (ligne.some(x => x !== "")) lignes.push(ligne); }
+  const [tete, ...corps] = lignes;
+  if (!tete) return [];
+  const cles = tete.map(x => x.trim().toLowerCase());
+  return corps.map(l => Object.fromEntries(cles.map((k, i) => [k, (l[i] ?? "").trim()])));
+}
+
+const texte = v => (v === null || v === undefined ? "" : String(v).trim());
+const entier = v => { const n = Number(texte(v)); return texte(v) !== "" && Number.isInteger(n) && n >= 0 ? n : null; };
+function dateIso(v) {
+  const s = texte(v);
+  let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+}
+
+export function versDecision(l, { insee = null, epci = null, source = null } = {}) {
+  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, ""), date = dateIso(l.delib_date), sujet = texte(l.delib_objet);
+  if (!numero || !date || !sujet) return null;
+  const vote = [entier(l.vote_pour), entier(l.vote_contre), entier(l.vote_abstention)];
+  const lien = /^https:\/\//.test(texte(l.delib_url)) ? texte(l.delib_url) : null;
+  return {
+    id: createHash("sha256").update(siret + "|" + numero).digest("hex").slice(0, 16),
+    institution: texte(l.coll_nom) || null, siret: siret || null, insee, ...(epci ? { epci } : {}), date, numero,
+    sujet: sujet.length > 200 ? sujet.slice(0, 199) + "…" : sujet, matiere: texte(l.delib_matiere_nom) || null,
+    montant: null, statut: "voté",
+    vote: vote.every(x => x === null) ? null : { pour: vote[0], contre: vote[1], abstention: vote[2] },
+    lien_source: lien, jeu: source,
+  };
+}
+
+const cleNom = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/* Les communes d'Île-de-France (data/decoupage-idf.json) : par nom sans accent (homonymes écartés), et les SIREN
+   d'intercommunalité avec leur département le plus représenté. */
+export function communesIdf(decoupage) {
+  const parNom = new Map(), doublons = new Set(), epci = new Map();
+  for (const c of decoupage.communes || []) {
+    const k = cleNom(c.nom);
+    if (parNom.has(k)) doublons.add(k); else parNom.set(k, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
+    if (c.epci?.code) { const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e); }
+  }
+  for (const k of doublons) parNom.delete(k);
+  const epciDep = new Map([...epci].map(([code, deps]) => [code, Object.entries(deps).sort((a, b) => b[1] - a[1])[0][0]]));
+  return { parNom, epciDep };
+}
+
+export function rattacher(l, { parNom, epciDep }) {
+  const commune = parNom.get(cleNom(l.coll_nom));
+  if (commune) return { ...commune };
+  const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
+  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
+  return null;
+}
