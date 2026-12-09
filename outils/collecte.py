@@ -75,6 +75,19 @@ SOURCES = [
         "note": "Source officielle ; le schéma doit être décrit sur l'archive réelle avant publication dans Repère.",
     },
     {
+        "cle": "questions_ecrites",
+        "titre": "Assemblée nationale — Questions écrites",
+        # 09/12/2026 (porteur) : même dépôt que les Questions au Gouvernement. La page du portail ne liste que la
+        # 16e législature ; l'adresse de la 17e suit le schéma de toutes les autres archives de la 17e. Si elle
+        # répond autrement, le journal le dit et l'onglet « Questions écrites » affiche l'absence (invariant 5).
+        "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip",
+        "fichier": "Questions_ecrites.json.zip",
+        "poids": "à mesurer",
+        "cadence": "quotidienne",
+        "licence": "Licence ouverte",
+        "note": "Source officielle ; le schéma est décrit sur l'archive réelle (docs/schema_questions_ecrites.md).",
+    },
+    {
         "cle": "scrutins_an",
         "titre": "Assemblee nationale — scrutins publics",
         "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",

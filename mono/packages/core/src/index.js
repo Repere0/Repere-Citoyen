@@ -23,6 +23,8 @@ export * from "./faits.js";
 export * from "./comptes.js";
 export * from "./aujourdhui.js";
 export * from "./recherche.js";
+export * from "./questions.js";
+export * from "./texte-an.js";
 export * from "./resumes.js";
 export * from "./paris.js";
 export * from "./adresse.js";
