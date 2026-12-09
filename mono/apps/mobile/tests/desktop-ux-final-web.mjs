@@ -107,7 +107,7 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
   const barres = await mesurer(page, () => {
     const { rgb, contraste, fond } = window.__m;
     const ev = document.querySelector('[data-testid="evolution-depenses"]'); if (!ev) return null;
-    return [...ev.querySelectorAll("div")].filter(e => { const r = e.getBoundingClientRect(); return r.width === 36 && r.height >= 6 && (window.__m.rgb(getComputedStyle(e).backgroundColor) || { a: 0 }).a > 0; })
+    return [...ev.querySelectorAll('[data-testid="barre-evolution"]')]
       .map(e => Math.round(contraste(rgb(getComputedStyle(e).backgroundColor), fond(e.parentElement)) * 100) / 100);
   });
   verifier(barres && barres.length >= 2 && barres.every(c => c >= 3), `clair : barres de l'évolution visibles, contraste contre la carte ${JSON.stringify(barres)} (seuil 3:1)`);
@@ -206,7 +206,7 @@ for (const mode of ["clair", "sombre"]) {
       const l = document.querySelector('[data-testid="barre-laterale"] [data-testid="logo"]');
       const anneau = l && l.querySelector('[data-testid="logo-anneau"]');
       const ev = document.querySelector('[data-testid="evolution-depenses"]');
-      const barres = ev ? [...ev.querySelectorAll("div")].filter(e => { const r = e.getBoundingClientRect(); return r.width === 36 && r.height >= 6 && (window.__m.rgb(getComputedStyle(e).backgroundColor) || { a: 0 }).a > 0; })
+      const barres = ev ? [...ev.querySelectorAll('[data-testid="barre-evolution"]')]
         .map(e => Math.round(contraste(rgb(getComputedStyle(e).backgroundColor), fond(e.parentElement)) * 100) / 100) : null;
       return { contour: l ? hex(rgb(getComputedStyle(l).borderTopColor)) : null, anneau: anneau ? hex(rgb(getComputedStyle(anneau).borderTopColor)) : null, barres };
     });

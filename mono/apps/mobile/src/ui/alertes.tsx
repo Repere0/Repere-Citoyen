@@ -16,7 +16,9 @@ import { niveauTitre } from "./titre";
 
 type Nouveaute = { sujet: string; d: string; texte: string; lien?: string };
 
-const carte = { gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...OMBRE };
+/* 09/12/2026 (porteur, mega-patch v3) : le style se calcule à chaque rendu. Calculé une fois au chargement du module, il
+   gardait le fond du thème de l'ouverture (noir après une bascule vers le clair). Fond doux, bordure fine, sans ombre. */
+const carteAlerte = () => ({ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait });
 
 function Action({ texte, onPress, plein = false, testID }: { texte: string; onPress: () => void; plein?: boolean; testID?: string }) {
   return (
@@ -53,7 +55,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
   if (!profil) return null;
   /* Jamais demandé : une proposition, refusable en un geste. Rien ne bloque l'accueil. */
   if (sujets === null) return (
-    <View style={carte} testID="alertes-proposition">
+    <View style={carteAlerte()} testID="alertes-proposition">
       {/* 01/12/2026 (accueil en 2 écrans) : l'icône sur la ligne du titre, le texte sur toute la largeur. */}
       <View style={{ flexDirection: "row", gap: PAS * 2, alignItems: "center" }}>
         <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -68,7 +70,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
   );
   if (!sujets.length || liste === null) return null;
   return (
-    <View style={carte} testID="alertes-bandeau">
+    <View style={carteAlerte()} testID="alertes-bandeau">
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>

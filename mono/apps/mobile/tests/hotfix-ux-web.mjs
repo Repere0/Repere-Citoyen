@@ -10,6 +10,7 @@
  * Usage : node apps/mobile/tests/hotfix-ux-web.mjs http://localhost:8811 [dossier de captures] */
 import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -122,6 +123,9 @@ for (const chemin of ["/chez-vous", "/finances"]) {
   const page = await contexte0.newPage();
   const contexte = contexte0;
   await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" });
+  /* 09/12/2026 (calendrier simplifié) : H3 change de forme. Le titre lu d'abord est le sujet court (règle fixe), deux
+     lignes au plus ; le titre publié, entier, est derrière « Voir le texte officiel » (et non plus « Lire tout »). */
+  await deplierCalendrier(page);
   await page.getByTestId("cal-ligne").first().waitFor({ timeout: 20000 });
   const lignes = await page.getByTestId("cal-titre").evaluateAll(els => els.map(e => {
     const s = getComputedStyle(e); const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.3;
@@ -130,22 +134,15 @@ for (const chemin of ["/chez-vous", "/finances"]) {
   const max = Math.max(...lignes);
   verifier(lignes.length >= 6, `H3 · ${lignes.length} titres de séance mesurés`);
   verifier(max <= 2, `H3 · aucun titre de séance au-delà de 2 lignes (max ${max})`);
-  const boutons = page.getByRole("button", { name: /^Lire tout le titre/ });
+  const boutons = page.getByRole("button", { name: /^Voir le texte officiel/ });
   const n = await boutons.count();
-  verifier(n > 0, `H3 · « Lire tout » est proposé sur les titres longs (${n})`);
+  verifier(n > 0, `H3 · « Voir le texte officiel » est proposé sur les titres longs (${n})`);
   if (n) {
     const b = await boutons.first().boundingBox();
-    verifier(b && b.height >= 44, `H3 · « Lire tout » : cible de 44 px au moins (${b && Math.round(b.height)})`);
-    const titre = page.getByTestId("cal-titre").filter({ has: page.locator("xpath=.") }).first();
+    verifier(b && b.height >= 44, `H3 · « Voir le texte officiel » : cible de 44 px au moins (${b && Math.round(b.height)})`);
     await boutons.first().click();
     await page.waitForTimeout(300);
-    const apres = await page.getByTestId("cal-titre").evaluateAll(els => els.map(e => {
-      const s = getComputedStyle(e); const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.3;
-      return Math.round(e.getBoundingClientRect().height / lh);
-    }));
-    verifier(Math.max(...apres) > 2, `H3 · « Lire tout » déplie le titre entier (${Math.max(...apres)} lignes)`);
-    verifier(await page.getByRole("button", { name: /^Réduire le titre/ }).count() === 1, "H3 · le titre déplié se replie");
-    void titre;
+    verifier(await page.getByTestId("cal-titre-officiel").count() >= 1, "H3 · le titre publié, entier, s'affiche");
   }
   if (CAP) await page.screenshot({ path: `${CAP}/hotfix-calendrier.png` });
   await contexte.close();

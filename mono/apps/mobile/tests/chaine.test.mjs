@@ -99,7 +99,7 @@ test("epreuve.yml n'ignore que apps/mobile, et mobile.yml se declenche sur ce ch
 // jamais, et la CI restait verte. Tout .mjs du dossier de tests doit etre cite
 // quelque part dans mobile.yml, sauf les aides explicitement listees ici.
 /* Les aides : du code partage par plusieurs tests, jamais lance seul. Le nom commence par « _ ». */
-const AIDES_NON_LANCEES = new Set(["_premier-lancement.mjs"]);
+const AIDES_NON_LANCEES = new Set(["_premier-lancement.mjs", "_outil-calendrier.mjs"]);
 test("chaque script .mjs de apps/mobile/tests est cite par mobile.yml (pas seulement les *.test.mjs)", () => {
   const yml = lire(join(DEPOT, ".github", "workflows", "mobile.yml"));
   const scripts = readdirSync(ICI).filter((f) => f.endsWith(".mjs") && !f.endsWith(".test.mjs") && !AIDES_NON_LANCEES.has(f));

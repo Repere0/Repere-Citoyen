@@ -74,12 +74,15 @@ function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }
   return (
     <View testID="evolution-depenses" style={{ gap: PAS * 2 }}>
       <Text style={TYPO.note}>Dépenses par habitant, exercice par exercice (comptes publiés).</Text>
-      <View style={{ flexDirection: "row", alignItems: "flex-end", gap: PAS * 3, height: 112 }}>
+      <View style={{ flexDirection: "row", alignItems: "flex-end", gap: PAS * 3, height: 128 }}>
         {points.map((p, i) => (
           <View key={p.an} style={{ flex: 1, alignItems: "center", gap: 4 }} accessible accessibilityLabel={`${p.an} : ${p.v.toLocaleString("fr-FR")} euros par habitant`}>
             <Text style={[TYPO.micro, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{p.v.toLocaleString("fr-FR")} €</Text>
-            <View style={{ width: 36, height: Math.max(6, Math.round((p.v / max) * 72)), borderRadius: 6, backgroundColor: i === points.length - 1 ? couleurs.encre : couleurs.sourd }} />
-            <Text style={TYPO.micro}>{p.an}</Text>
+            {/* 09/12/2026 (porteur, mega-patch v3 : « des barres avec des couleurs visibles ») : la teinte de l'échelon
+                commune (ADR 0020), qui dit « ces dépenses sont celles de la commune », jamais un jugement ; même teinte
+                pour chaque exercice (5:1 sur la carte claire, 3,3:1 sur la sombre), le dernier écrit en gras. */}
+            <View testID="barre-evolution" style={{ width: 44, height: Math.max(8, Math.round((p.v / max) * 88)), borderTopLeftRadius: 8, borderTopRightRadius: 8, borderBottomLeftRadius: 2, borderBottomRightRadius: 2, backgroundColor: couleurs.ville }} />
+            <Text style={[TYPO.micro, i === points.length - 1 && { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{p.an}</Text>
           </View>
         ))}
       </View>
@@ -105,7 +108,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
       {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
       <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice} srcComptes={d.srcComptes}
         producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
-      <Colonnes parts={[3, 4, 3]} testID="colonnes-commune">
+      {/* 09/12/2026 (porteur, mega-patch v3 : « le budget mis en avant ») : 3 / 5 / 3 au lieu de 3 / 4 / 3. */}
+      <Colonnes parts={[3, 5, 3]} testID="colonnes-commune">
         {/* 1. QUI */}
         <Panneau nu testID="panneau-qui">
           <View>
@@ -179,9 +183,10 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <InfoBulle texte={[vote.circo ? `Élu dans la ${ordinal(vote.circo)} circonscription${depIndex ? ` (${depIndex.nom})` : ""}` : "Député", groupeDe(vote.ref, groupes) ? `groupe ${groupeDe(vote.ref, groupes)}` : null].filter(Boolean).join(", ") + "."}>
                 <Pressable testID="lien-depute" accessibilityRole="link" accessibilityLabel={`Voir la fiche de ${vote.qui}`}
                   onPress={() => router.push({ pathname: "/elu", params: { nom: vote.qui, role: "Député", echelon: "france", niveau: "Parlement", institution: "Assemblée nationale", lieu: vote.circo ? `${ordinal(vote.circo)} circonscription` : "" } })}
-                  style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
+                  style={({ pressed }) => [{ minHeight: CIBLE, maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
                   <Ionicons name="person-circle-outline" size={18} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
-                  <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>La fiche de {vote.qui}</Text>
+                  {/* 09/12/2026 : la colonne s'est resserrée (budget élargi) ; le nom passe à la ligne au lieu de déborder. */}
+                  <Text style={[TYPO.corps, { flexShrink: 1, fontFamily: POLICE.texteGras, color: couleurs.accent }]}>La fiche de {vote.qui}</Text>
                 </Pressable>
               </InfoBulle>
               <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>

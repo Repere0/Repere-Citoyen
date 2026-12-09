@@ -181,7 +181,8 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     if (chemin === "/chez-vous") {
       const w = await page.getByTestId("colonnes-commune").locator(':scope > [data-testid^="colonne-"]').evaluateAll(es => es.map(e => e.getBoundingClientRect().width));
       const t = w.reduce((a, b) => a + b, 0);
-      verifier(w.length === 3 && Math.abs(w[0] / t - 0.3) < 0.02 && Math.abs(w[1] / t - 0.4) < 0.02, `Ma commune : trois colonnes 30 / 40 / 30 (${w.map(x => Math.round(x / t * 100)).join(" / ")})`);
+      /* 09/12/2026 (porteur, mega-patch v3 : le budget plus large) : 3 / 5 / 3, soit 27 / 45 / 27 (au lieu de 30 / 40 / 30). */
+      verifier(w.length === 3 && Math.abs(w[0] / t - 3 / 11) < 0.02 && Math.abs(w[1] / t - 5 / 11) < 0.02, `Ma commune : trois colonnes 27 / 45 / 27 (${w.map(x => Math.round(x / t * 100)).join(" / ")})`);
       verifier(await page.getByTestId("tuile-dette").isVisible() && await page.getByTestId("chiffre-heros").isVisible(), "Ma commune : le chiffre héros et la dette par habitant, sans défiler");
     }
     if (chemin === "/qui-decide") {

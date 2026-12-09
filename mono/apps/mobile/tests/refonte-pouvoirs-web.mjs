@@ -5,6 +5,7 @@
  * la prochaine élection tiré de lib/elections.ts.
  * Usage : node apps/mobile/tests/refonte-pouvoirs-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
@@ -87,6 +88,7 @@ const ouvrir = async chemin => {
   const { ctx, page, erreurs } = await ouvrir("/a-venir");
   /* La semaine est déjà visible en tête (« Cette semaine au Parlement », décision C8) : la refonte ne la double pas. */
   await page.locator('[data-testid="jour-frise"]:visible').first().waitFor({ timeout: 15000 }).catch(() => {});
+  await deplierCalendrier(page);
   verifier(/Cette semaine au Parlement/i.test(await page.locator("body").innerText()), "calendrier : la semaine au Parlement reste en tête");
   const jours = page.locator('[data-testid="jour-frise"]:visible');
   verifier(await jours.count() >= 1, `calendrier : un nœud par jour sur la frise (${await jours.count()})`);

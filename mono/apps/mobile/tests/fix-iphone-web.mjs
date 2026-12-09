@@ -6,6 +6,7 @@
  *     Jamais de vert ni de rouge (invariant 7) : vérifié sur les couleurs réellement calculées.
  * Usage : node apps/mobile/tests/fix-iphone-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
+import { deplierCalendrier } from "./_outil-calendrier.mjs";
 import { passerBienvenue } from "./_premier-lancement.mjs";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 
@@ -54,7 +55,11 @@ verifier(await page.getByRole("link", { name: /député de la 5e circonscription
 
 /* 2. Calendrier : Matin, Après-midi, Soir, dans cet ordre */
 await page.getByRole("tab", { name: /Calendrier/i }).first().click();
-await page.getByText("ESSAI — réunion du matin").first().waitFor({ timeout: 15000 });
+/* 09/12/2026 (mega-patch v3) : les jours sont repliés par défaut ; on les ouvre, et l'on mesure dans la liste
+   visible seulement (la carte de partage, cachée hors écran, reprend le prochain rendez-vous en grand). */
+await page.getByTestId("jour-entete").first().waitFor({ timeout: 15000 });
+await deplierCalendrier(page);
+await page.getByTestId("cal-titre").filter({ hasText: "ESSAI — réunion du matin" }).first().waitFor({ timeout: 15000 });
 const ordre = await page.evaluate(() => {
   const corps = document.body.innerText;
   return ["MATIN", "APRÈS-MIDI", "SOIR"].map(m => corps.indexOf(m));
@@ -63,7 +68,7 @@ verifier(ordre.every(i => i >= 0) && ordre[0] < ordre[1] && ordre[1] < ordre[2],
 const avant = await page.evaluate(() => { const t = document.body.innerText; return t.indexOf("ESSAI — séance du soir") > t.indexOf("ESSAI — réunion du matin"); });
 verifier(avant, "calendrier : la séance du soir vient après celle du matin, même publiée avant");
 const tailles = await page.evaluate(() => {
-  const el = t => [...document.querySelectorAll("*")].find(e => e.children.length === 0 && e.textContent === t);
+  const el = t => [...document.querySelectorAll('[data-testid="cal-titre"]')].find(e => e.textContent === t);
   const cs = e => e ? getComputedStyle(e).fontSize : null;
   return { titre: cs(el("ESSAI — réunion du matin")), heure: cs([...document.querySelectorAll("*")].find(e => e.children.length === 0 && /^9 h 30$/.test((e.textContent || "").replace(/ /g, " ")))) };
 });

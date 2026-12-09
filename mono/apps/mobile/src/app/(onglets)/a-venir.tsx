@@ -21,7 +21,7 @@ import { useRef, useState, type ComponentRef } from "react";
 import { Animated, Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import {
-  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous,
+  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, sujetCourt, THEMES_CALENDRIER, themesDuRendezVous,
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
@@ -44,7 +44,7 @@ import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
-import { TitreDepliable } from "../../ui/titre-depliable";
+import { LienFleche } from "../../ui/liens-premium";
 import { SemaineParlement } from "../../ui/semaine";
 import { useTheme } from "../../lib/themeChoix";
 
@@ -133,7 +133,14 @@ function Ligne({ g, resumes }: { g: Groupe; resumes: unknown }) {
       {/* Retour iPhone (11/11/2026) : l'heure ne doit plus écraser le titre. Le titre (17 px, encre) se lit
           d'abord ; l'heure passe dessous, en 13 px gris. */}
       {/* 28/11/2026 (hotfix H3) : deux lignes au plus, « Lire tout » déplie (titres de 4 à 11 lignes mesurés). */}
-      <TitreDepliable testID="cal-titre" style={TYPO.reponse} texte={g.titre} />
+      {/* 09/12/2026 (porteur, calendrier simplifié) : le sujet court d'abord (règle fixe, core/calendrier.js : jamais
+          réécrit), le titre publié derrière « Voir le texte officiel », mot pour mot. */}
+      <Text testID="cal-titre" style={TYPO.reponse}>{sujetCourt(g.titre)}</Text>
+      {sujetCourt(g.titre) !== g.titre.trim().replace(/\.\s*$/, "") ? (
+        <Depli titre="Voir le texte officiel">
+          <Text testID="cal-titre-officiel" style={TYPO.note}>{g.titre}</Text>
+        </Depli>
+      ) : null}
       <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{heures || "Heure non publiée"}</Text>
       <Text style={TYPO.note}>
         {[g.institution, g.categorie, g.lieu, g.seances > 1 ? `${g.seances} séances ce jour-là` : null].filter(Boolean).join(" · ")}
@@ -198,7 +205,12 @@ export default function AVenir() {
   /* 02/12/2026 (porteur) : un jour touché amène à la frise, en douceur (« Réduire les animations » : d'un coup). */
   const ancreFrise = useRef<ComponentRef<typeof Text>>(null);
   const reduit = useMouvementReduit();
-  const choisirJour = (c: string) => { setJour(c); setChoisi(true); defilerVers(ancreFrise, reduit); };
+  /* 09/12/2026 (porteur, calendrier simplifié) : les jours sont des accordéons fermés ; un toucher (ou un jour de la
+     bande de la semaine) en ouvre un. Les filtres sont repliés sous « Filtrer ». */
+  const [ouverts, setOuverts] = useState<Set<string>>(() => new Set());
+  const basculerJour = (c: string) => setOuverts(o => { const n = new Set(o); if (n.has(c)) n.delete(c); else n.add(c); return n; });
+  const [filtres, setFiltres] = useState(false);
+  const choisirJour = (c: string) => { setJour(c); setChoisi(true); setOuverts(o => new Set(o).add(c)); defilerVers(ancreFrise, reduit); };
   const [mois, setMois] = useState(false);
   /* 13/11/2026 : avec le vrai agenda de l'Assemblée (17 rendez-vous sur deux semaines), l'écran mesurait 6 269 px de
      haut. La liste montre les trois premiers jours ; les suivants s'ouvrent d'un geste. */
@@ -254,6 +266,10 @@ export default function AVenir() {
       const suivant = affiches[0];
       /* Ce qui est montre dans la carte : les rendez-vous a venir, sinon le dernier passe (jamais en carte de partage). */
       const montres = affiches.length ? affiches : !choisi && dernierPasse ? (regrouperParJour([dernierPasse]) as Groupe[]) : [];
+      /* 09/12/2026 (porteur) : à l'arrivée, la semaine en cours seulement (jusqu'à dimanche) ; vide, les premiers jours publiés. */
+      const finSemaine = decaler(aujourdhui, 7 - rangLundi(aujourdhui));
+      const semaineEnCours = parJour(montres).filter(([iso]) => iso < finSemaine);
+      const visiblesDefaut = semaineEnCours.length ? semaineEnCours : parJour(montres).slice(0, JOURS_OUVERTS);
       const lue = suivant ? lues.find(x => x.institution === suivant.institution) : undefined;
       const quand = suivant ? [jourFr(suivant.jour), suivant.institution].filter(Boolean).join(", ") : "";
       return (
@@ -290,16 +306,22 @@ export default function AVenir() {
                 const quandCourt = ecart <= 0 ? "Aujourd'hui" : ecart === 1 ? "Demain" : `Dans ${ecart} jours`;
                 const heure = heureFr(g.debuts[0] || g.debut);
                 return (
+                  /* 09/12/2026 (porteur) : une phrase, lisible sans défiler : « Aujourd'hui : Examen du PLF 2027 ». */
                   <View testID="cal-prochain" accessible accessibilityLabel={`Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}. ${g.titre}. ${g.institution}.`}
-                    style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte + 4, backgroundColor: couleurs.carte }}>
-                    <Text style={TYPO.etiquette}>Prochain rendez-vous</Text>
-                    <Text style={[TYPO.affiche, { fontSize: 28, lineHeight: 40 }]}>{quandCourt}</Text>
-                    <Text style={TYPO.reponse} numberOfLines={2}>{g.titre}</Text>
-                    <Text style={TYPO.note}>{[majuscule(jourFr(g.jour) || ""), heure ? heure.replace(/ /g, "\u00a0") : null, g.institution].filter(Boolean).join(" · ")}</Text>
+                    style={{ gap: PAS, paddingVertical: PAS * 4, paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+                    <Text style={TYPO.reponse} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{quandCourt} : </Text>{sujetCourt(g.titre)}</Text>
+                    <Text style={TYPO.note}>{[heure ? heure.replace(/ /g, "\u00a0") : null, g.institution].filter(Boolean).join(" · ")}</Text>
                   </View>
                 );
               })() : null}
 
+              <Pressable onPress={() => setFiltres(f => !f)} accessibilityRole="button" accessibilityState={{ expanded: filtres }} aria-expanded={filtres}
+                accessibilityLabel={filtres ? "Masquer les filtres" : "Filtrer : institution, thème, jour du mois"}
+                style={({ pressed }) => [secondaire.bouton, { flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
+                <Ionicons name="options-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+                <Text style={secondaire.texte}>{filtres ? "Masquer les filtres" : `Filtrer${institution || theme ? " (actif)" : ""}`}</Text>
+              </Pressable>
+              {filtres ? <>
               {/* Filtre : trois choix, sans compteur (13/11/2026). */}
               <Onglets etiquette="Afficher une institution" actif={institution ?? "tout"} choisir={c => setInstitution(c === "tout" ? null : c)}
                 valeurs={[{ cle: "tout", texte: "Tout" }, { cle: "Assemblée nationale", texte: "Assemblée" }, { cle: "Sénat", texte: "Sénat" }]} />
@@ -332,6 +354,7 @@ export default function AVenir() {
                   ))}
                 </View>
               ) : null}
+              </> : null}
 
               <Text ref={ancreFrise} testID="ancre-frise" style={[TYPO.corps, { fontWeight: "600" }]}>{choisi && etiquetteJour ? `${etiquetteJour}. ` : ""}{phrase}</Text>
               {choisi ? (
@@ -342,29 +365,36 @@ export default function AVenir() {
               ) : null}
 
               {/* V35 bloc 2 (D68) : un bloc par jour (« Mardi 3 novembre »), puis la source. */}
-              {(choisi || suite ? parJour(montres) : parJour(montres).slice(0, JOURS_OUVERTS)).map(([iso, items], rang) => (
+              {(choisi || suite ? parJour(montres) : visiblesDefaut).map(([iso, items], rang) => {
+                const ouvert = choisi || ouverts.has(iso);
+                return (
                 <View key={iso} testID="jour-frise">
                 <Carte echelon="france">
-                  {/* 02/12/2026 (refonte) : le jour devient un nœud de la frise, un rond avec son numéro et son mois. */}
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
+                  {/* 09/12/2026 (porteur, calendrier simplifié) : l'en-tête du jour est un accordéon, fermé à l'arrivée ; il
+                      dit le nombre de rendez-vous et le sujet court du premier. */}
+                  <Pressable testID="jour-entete" onPress={() => basculerJour(iso)} accessibilityRole="button"
+                    accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+                    accessibilityLabel={`${jourFr(iso) || iso}, ${items.length} rendez-vous. ${ouvert ? "Fermer" : "Ouvrir"} ce jour`}
+                    style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, ...enfonce(pressed) })}>
                     <NoeudJour iso={iso} rang={rang} />
-                    <Text {...niveauTitre(2)} style={[TYPO.corps, { flex: 1, fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
-                  </View>
-                  {parMoment(items).map(([moment, liste]) => (
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text {...niveauTitre(2)} style={[TYPO.corps, { fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
+                      {ouvert ? null : <Text style={TYPO.note} numberOfLines={1}>{`${items.length} rendez-vous · ${sujetCourt(items[0].titre)}`}</Text>}
+                    </View>
+                    <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+                  </Pressable>
+                  {ouvert ? parMoment(items).map(([moment, liste]) => (
                     <View key={moment} style={{ gap: PAS * 4 }}>
                       <Text {...niveauTitre(2)} style={[TYPO.etiquette, { paddingTop: PAS * 2 }]}>{moment}</Text>
                       {liste.map((g, i) => <Ligne key={g.debut + i} g={g} resumes={resumes} />)}
                     </View>
-                  ))}
+                  )) : null}
                 </Carte>
                 </View>
-              ))}
-              {!choisi && !suite && parJour(montres).length > JOURS_OUVERTS ? (
-                <Pressable onPress={() => setSuite(true)} accessibilityRole="button"
-                  accessibilityLabel={`Voir les ${parJour(montres).length - JOURS_OUVERTS} jours suivants`}
-                  style={({ pressed }) => ({ minHeight: CIBLE + 4, borderRadius: 999, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 6, backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>
-                  <Text style={{ fontSize: 16, fontFamily: POLICE.section, color: ACCENTS.surAutorite }}>Voir les {parJour(montres).length - JOURS_OUVERTS} jours suivants</Text>
-                </Pressable>
+                );
+              })}
+              {!choisi && !suite && parJour(montres).length > visiblesDefaut.length ? (
+                <LienFleche role="button" texte={`Voir les ${parJour(montres).length - visiblesDefaut.length} jours suivants`} onPress={() => setSuite(true)} />
               ) : null}
               {montres.length ? (
                 <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
@@ -410,33 +440,12 @@ export default function AVenir() {
             </>
           )}
 
-          <Pressable
-            onPress={() => router.push("/procedure")}
-            accessibilityRole="button"
-            accessibilityLabel="Ouvrir : comment une loi devient loi"
-            style={({ pressed }) => ({ minHeight: 52, padding: 16, borderRadius: 12, backgroundColor: couleurs.carte, ...enfonce(pressed) })}
-          >
-            <Text style={{ fontWeight: "500", color: couleurs.encre }}>Comment une loi devient loi</Text>
-            <Text style={{ marginTop: 4, color: couleurs.sourd }}>{ETAPES_LOI.length} étapes, du dépôt à la publication, avec la navette.</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => router.push("/scrutins?mode=qag")}
-            accessibilityRole="button"
-            accessibilityLabel="Ouvrir les Questions au Gouvernement"
-            style={({ pressed }) => ({ minHeight: 52, padding: 16, borderRadius: 12, backgroundColor: couleurs.carte, ...enfonce(pressed) })}
-          >
-            <Text style={{ fontWeight: "500", color: couleurs.encre }}>Questions au Gouvernement</Text>
-            <Text style={{ marginTop: 4, color: couleurs.sourd }}>Voir les questions posées et les réponses publiées.</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => router.push("/dictionnaire")}
-            accessibilityRole="button"
-            accessibilityLabel="Ouvrir le dictionnaire citoyen"
-            style={({ pressed }) => ({ minHeight: 52, padding: 16, borderRadius: 12, backgroundColor: couleurs.carte, ...enfonce(pressed) })}
-          >
-            <Text style={{ fontWeight: "500", color: couleurs.encre }}>Dictionnaire citoyen</Text>
-            <Text style={{ marginTop: 4, color: couleurs.sourd }}>Ce que veulent dire les mots du Parlement et des collectivités.</Text>
-          </Pressable>
+          {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
+          <View style={{ gap: 0 }}>
+            <LienFleche icone="git-network-outline" texte="Comment une loi devient loi" etiquette={`Ouvrir : comment une loi devient loi, ${ETAPES_LOI.length} étapes`} onPress={() => router.push("/procedure")} />
+            <LienFleche icone="help-circle-outline" texte="Questions au Gouvernement" etiquette="Ouvrir les Questions au Gouvernement" onPress={() => router.push("/scrutins?mode=qag")} />
+            <LienFleche icone="book-outline" texte="Dictionnaire citoyen" etiquette="Ouvrir le dictionnaire citoyen" onPress={() => router.push("/dictionnaire")} />
+          </View>
         </Page>
       );
     }} />

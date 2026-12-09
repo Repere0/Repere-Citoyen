@@ -16,11 +16,11 @@ export function InfoBulle({ mot, texte, children }: { mot?: string; texte?: stri
   const contenu = def ? `${def.titre} : ${def.corps}` : texte;
   if (!contenu) return <>{children}</>;
   return (
-    <View style={{ position: "relative", zIndex: ouverte ? 50 : 1, flexDirection: "row", alignItems: "center" }}>
+    <View style={{ position: "relative", zIndex: ouverte ? 50 : 1, maxWidth: "100%", flexDirection: "row", alignItems: "center" }}>
       <Pressable onHoverIn={() => setOuverte(true)} onHoverOut={() => setOuverte(false)} onFocus={() => setOuverte(true)} onBlur={() => setOuverte(false)}
         accessibilityRole={children ? undefined : "button"} accessibilityLabel={children ? undefined : `Définition : ${contenu}`} testID="info-bulle"
         onPress={() => setOuverte(o => !o)}
-        style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS }, pressed && enfonce(true)]}>
+        style={({ pressed }) => [{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: PAS }, pressed && enfonce(true)]}>
         {children}
         {children ? null : <Ionicons name="information-circle-outline" size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />}
       </Pressable>
