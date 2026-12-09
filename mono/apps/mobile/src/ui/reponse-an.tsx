@@ -4,30 +4,13 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { resumeExtractif } from "../lib/resume-extractif";
+import { texteSansBalises } from "@repere/core";
 import { BOUTON, PAS, TYPO, couleurs, RAYON, POLICE } from "../lib/theme";
 
 const boutonSecondaire = () => ({ minHeight: 48, borderRadius: RAYON.pastille, alignItems: "center" as const, justifyContent: "center" as const, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile });
 
-/* Les archives QAG contiennent du HTML dans certains champs. Repère n'affiche
- * jamais les balises brutes : on nettoie uniquement la présentation, sans
- * reconstituer ni résumer le contenu absent. */
-export function textePropre(value: string | null | undefined) {
-  if (!value) return null;
-  return value
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/p>/gi, "\n\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
+/* Le nettoyage du HTML de l'Assemblée est une règle du cœur (texteSansBalises), testée dans tests/questions-ecrites. */
+export const textePropre = (value: string | null | undefined) => texteSansBalises(value);
 
 /* 12/11/2026 : l'essentiel de la réponse d'abord (2 ou 3 phrases recopiées, choisies par un calcul de
    Repère : lib/resume-extractif), la réponse entière à un geste. Réponse courte : affichée entière. */

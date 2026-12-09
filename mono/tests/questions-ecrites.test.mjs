@@ -79,3 +79,13 @@ test("adresses : l'index et les lots des questions écrites ; un lot absent ne d
   assert.equal(typeof c.chargerQuestionsEcritesIndex, "function");
   assert.equal(typeof c.chargerQuestionEcriteLot, "function");
 });
+
+test("texteSansBalises : aucune balise ne survit, même imbriquée ; « &amp;lt; » n'est décodé qu'une fois", async () => {
+  const { texteSansBalises } = await import("../packages/core/src/index.js");
+  assert.equal(texteSansBalises("<p>Bonjour&nbsp;Madame</p><br/>la ministre"), "Bonjour Madame\n\nla ministre");
+  assert.doesNotMatch(texteSansBalises("<scr<script>ipt>alert(1)</script>"), /<script/i);
+  assert.equal(texteSansBalises("A &amp;lt; B"), "A &lt; B");
+  assert.equal(texteSansBalises("l&#39;Assemblée &quot;nationale&quot; &amp; le S&eacute;nat"), "l'Assemblée \"nationale\" & le S&eacute;nat");
+  assert.equal(texteSansBalises(""), null);
+  assert.equal(texteSansBalises(null), null);
+});
