@@ -244,17 +244,21 @@ const NIVEAUX_MINI: { echelon: Echelon; niveau: string; institution: string }[] 
   { echelon: "france", niveau: "Parlement", institution: "Assemblée nationale et Sénat" },
 ];
 /* 09/12/2026 (porteur, mega-patch v3 : « des anneaux plus grands ») : la taille suit la largeur réellement disponible
-   (dessin de base : 296 px), entre 0,8 et 1,25 fois : il grandit sans jamais sortir de la carte, et rapetisse sur un écran
-   étroit (à 1 280 px, la carte n'a que 262 px utiles ; le dessin de 296 px y débordait déjà avant ce correctif). */
+   (dessin de base : 296 px), entre 0,8 et 1,17 fois : il grandit sans jamais sortir de la carte, et rapetisse sur un écran
+   étroit (à 1 280 px, la carte n'a que 262 px utiles ; le dessin de 296 px y débordait déjà avant ce correctif).
+   09/12/2026, 11 h 12 (porteur) : la colonne s'élargit (4 + 5 + 4) ; le plafond de 1,17 (346 px) et un espacement
+   intérieur resserré gardent la page sans défilement à 1 440 x 900 (décision 2) : à 1,25, elle dépassait de 29 px. */
 const BASE_ANNEAUX = 296;
+const ECHELLE_MAX = 1.17;
 function QuiDecideMini() {
   const [k, setK] = useState(1);
   return (
-    <Widget testID="widget-qui-decide" titre="Qui décide" interactif lien={{ texte: "Qui décide quoi chez moi", aller: () => router.push("/qui-decide") }}>
+    <Widget testID="widget-qui-decide" titre="Qui décide" interactif style={{ gap: PAS * 2 }} lien={{ texte: "Qui décide quoi chez moi", aller: () => router.push("/qui-decide") }}>
       {/* Le sous-titre « Du plus proche au plus lointain » est retiré (09/12) : les étiquettes des anneaux disent déjà
           l'ordre, et sa hauteur revient aux anneaux sans faire défiler la page à 1 440 x 900 (décision 2). La boîte
-          mesurée ne peut pas grandir avec son contenu (minWidth 0, overflow masqué), sinon la mesure suivrait le débordement. */}
-      <View style={{ alignSelf: "stretch", minWidth: 0, overflow: "hidden", alignItems: "center" }} onLayout={e => { const w = e.nativeEvent.layout.width; setK(Math.max(0.8, Math.min(1.25, Math.floor((w / BASE_ANNEAUX) * 100) / 100))); }}>
+          mesurée prend la largeur de la carte (alignSelf stretch, minWidth 0) : elle ne grandit pas avec son contenu. Pas
+          d'overflow masqué : il rognait l'étiquette « Parlement », posée sur le haut de l'anneau extérieur. */}
+      <View style={{ alignSelf: "stretch", minWidth: 0, alignItems: "center" }} onLayout={e => { const w = e.nativeEvent.layout.width; setK(Math.max(0.8, Math.min(ECHELLE_MAX, Math.floor((w / BASE_ANNEAUX) * 100) / 100))); }}>
         <CerclesPouvoirs echelle={k} niveaux={NIVEAUX_MINI} actif={null} sansLegende
           choisir={e => router.push({ pathname: "/qui-decide", params: { niveau: e } })} />
       </View>
@@ -391,7 +395,7 @@ export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [strin
   return (
     <View testID="tableau-de-bord" style={{ gap: PAS * 3, marginTop: 0 }}>
       <Explorer />
-      {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [4, <QuiDecideMini />], [4, <DerniersVotes />]])}
+      {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [5, <QuiDecideMini />], [4, <DerniersVotes />]])}
       {rangee("2", [[8, <Agenda />], [4, <LeSaviezVous />]])}
     </View>
   );

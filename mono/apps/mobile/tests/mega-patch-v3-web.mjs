@@ -2,8 +2,8 @@
  *   1. « Être prévenu » : en clair, fond doux (carte #F4F4F5), texte foncé, bordure fine (#E4E4E7) ; après une bascule
  *      sombre -> clair dans la même session aussi (le style était figé au chargement du module).
  *   2. Ma commune : la colonne du budget est la plus large ; l'évolution se lit en barres de couleur (commune), pas en noir.
- *   3. Accueil : les anneaux de « Qui décide » sont plus grands que les 296 px de base, sans sortir de leur carte
- *      (la ligne reste en 4 + 4 + 4, décision 4 du 03/12), et portent les teintes bijou.
+ *   3. Accueil : les anneaux de « Qui décide » mesurent au moins 340 px (colonne élargie, 4 + 5 + 4, porteur le
+ *      09/12/2026 à 11 h 12), sans sortir de leur carte, et portent les teintes bijou.
  *   4. Île-de-France : les départements en blocs teintés (teinte du département), pas des carrés gris.
  * Usage : node apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -61,11 +61,18 @@ const fond = (page, id) => page.getByTestId(id).first().evaluate(e => { const s 
   const { ctx, page } = await ouvrir("sombre", { alertes: [] });
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
   const d = await page.locator('[data-testid="anneau"]').evaluateAll(es => Math.max(...es.map(e => Math.round(e.getBoundingClientRect().width))));
-  verifier(d > 296, `accueil : les anneaux de « Qui décide » sont plus grands que le dessin de base de 296 px (${d})`);
+  verifier(d >= 340, `accueil : les anneaux de « Qui décide » mesurent au moins 340 px (${d})`);
   /* Plus grands, mais jamais hors de leur carte (padding compris), ici et sur un écran de 1280 px. */
   const dedans = async () => page.evaluate(() => { const w = document.querySelector('[data-testid="widget-qui-decide"]').getBoundingClientRect();
     const a = [...document.querySelectorAll('[data-testid="anneau"]')].map(e => e.getBoundingClientRect()); return a.every(r => r.left >= w.left + 16 && r.right <= w.right - 16); });
   verifier(await dedans(), "accueil 1440 : les anneaux restent dans leur carte, marge comprise");
+  /* L'étiquette « Parlement », posée sur le haut de l'anneau extérieur, ne doit pas être rognée par la boîte mesurée. */
+  const rogne = await page.evaluate(() => { const w = document.querySelector('[data-testid="widget-qui-decide"]');
+    const e = [...w.querySelectorAll("div")].find(x => x.children.length === 0 && x.textContent === "Parlement"); if (!e) return "absente";
+    const r = e.getBoundingClientRect(); let p = e.parentElement;
+    while (p && p !== w) { const cs = getComputedStyle(p); if (/hidden|clip/.test(cs.overflow + cs.overflowY)) { const q = p.getBoundingClientRect(); if (r.top < q.top - 0.5 || r.bottom > q.bottom + 0.5) return "rognée de " + Math.round(q.top - r.top) + " px"; } p = p.parentElement; }
+    return ""; });
+  verifier(rogne === "", `accueil : l'étiquette « Parlement » est entière (${rogne || "entière"})`);
   await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(800);
   verifier(await dedans(), "accueil 1280 : les anneaux restent dans leur carte, marge comprise");
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(800);
