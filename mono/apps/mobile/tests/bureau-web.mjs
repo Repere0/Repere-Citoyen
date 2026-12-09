@@ -47,7 +47,7 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   const entrees = await page.locator('[data-testid="barre-laterale"] [data-testid^="barre-"][role="link"]').evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
   /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
-  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils", "Réglages", "Soutenir"]), "les neuf entrées, dans l'ordre : " + entrees.join(", "));
+  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Qui décide", "Le Parlement", "Le calendrier", "Explorer", "Quiz", "Outils", "Réglages", "Soutenir"]), "les dix entrées (Explorer depuis le 09/12/2026), dans l'ordre : " + entrees.join(", "));
   verifier(await page.getByTestId("hero-logo").isVisible(), "première visite : le logo en tête");
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;

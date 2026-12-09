@@ -287,6 +287,7 @@ export default function ChezVous() {
                    (lib/elections.ts : seulement dans les 180 jours, dates sourcées). */
                 { t: rappel && rappel.election.type === "presidentielle" ? `Présidentielle 2027 · ${rappel.jours === 0 ? "aujourd'hui" : rappel.jours === 1 ? "dans 1 jour" : `dans ${rappel.jours} jours`}` : "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
                 { t: "Le Parlement", i: "business-outline", o: () => router.push("/scrutins") },
+                { t: "Explorer", n: "Explorer les comptes et les décisions", i: "analytics-outline", o: () => router.push("/explorer") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },
                 { t: "Élus", i: "people-outline", o: () => router.push("/elus") },
                 { t: "Actualités", n: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },

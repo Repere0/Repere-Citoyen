@@ -1,0 +1,51 @@
+// Explorateur (porteur, 09/12/2026, lot 3 de la V2) : série des comptes publiés et recherche documentaire sans IA.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { serieBudget, rechercheDocumentaire, extrait, AGREGAT_MEDIANE } from "../packages/core/src/index.js";
+
+/* [population, m0, hab0, m1, hab1, ...] : recettes (0), dépenses totales (1), dette (2). */
+const fiche = { comptes: { "2021": [100, 1, 10, 2, 20, 3, 30], "2024": [100, 1, 11, 2, 22, null, null], "2025": [100, 1, 12, null, null, 4, 40] } };
+const idf = { exercices: { "2021": { mediane: 19, n: 1200 }, "2024": { mediane: 25, n: 1210 } } };
+
+test("série : les exercices publiés seulement, jamais une année inventée ; la médiane pour les dépenses totales seulement", () => {
+  assert.deepEqual(serieBudget(fiche, AGREGAT_MEDIANE, idf), [
+    { an: "2021", commune: 20, mediane: 19, n: 1200 },
+    { an: "2024", commune: 22, mediane: 25, n: 1210 },
+  ]);
+  /* La dette : pas de médiane pré-calculée, et 2024 n'est pas publiée. */
+  assert.deepEqual(serieBudget(fiche, 2, idf).map(p => [p.an, p.commune, p.mediane]), [["2021", 30, null], ["2025", 40, null]]);
+  assert.deepEqual(serieBudget(null, 1, idf), []);
+});
+
+const deliberations = [
+  { id: "a", date: "2025-03-10", sujet: "Vote du budget primitif 2025", matiere: null, lien_source: "https://exemple.fr/a.pdf" },
+  { id: "b", date: "2024-06-02", sujet: "Modification du plan local d'urbanisme", matiere: null, lien_source: null },
+  { id: "c", date: "2025-01-15", sujet: "Création de postes d'agents à l'école", matiere: null, lien_source: null },
+];
+const scrutins = [{ n: "4012", d: "2025-02-01", t: "Projet de loi de finances pour 2025 (vote solennel sur l'ensemble du budget)" }];
+
+test("recherche : chaque mot tapé commence un mot du texte, sans accents ; date décroissante ; votes et délibérations", () => {
+  const r = rechercheDocumentaire({ saisie: "budg", deliberations, scrutins });
+  assert.deepEqual(r.resultats.map(x => [x.sorte, x.cle]), [["deliberation", "a"], ["vote", "4012"]]);
+  assert.equal(r.resultats[0].lien, "https://exemple.fr/a.pdf");
+  assert.equal(rechercheDocumentaire({ saisie: "ecole", deliberations, scrutins }).total, 1);
+  assert.equal(rechercheDocumentaire({ saisie: "udget", deliberations, scrutins }).total, 0);
+});
+
+test("filtres : l'année, puis le thème (règle fixe des délibérations)", () => {
+  assert.equal(rechercheDocumentaire({ saisie: "budget", annee: "2024", deliberations, scrutins }).total, 0);
+  assert.deepEqual(rechercheDocumentaire({ saisie: "plan", theme: "urbanisme", deliberations, scrutins }).resultats.map(x => x.cle), ["b"]);
+  assert.equal(rechercheDocumentaire({ saisie: "plan", theme: "budget", deliberations, scrutins }).total, 0);
+});
+
+test("une saisie vide ou d'une lettre ne liste rien (jamais tout le paquet)", () => {
+  assert.equal(rechercheDocumentaire({ saisie: "", deliberations, scrutins }).total, 0);
+  assert.equal(rechercheDocumentaire({ saisie: "b", deliberations, scrutins }).total, 0);
+});
+
+test("extrait : le texte publié, coupé autour du mot trouvé, la coupe signalée", () => {
+  assert.equal(extrait("Court", "court"), "Court");
+  const long = "Préambule ".repeat(40) + "convention de mutualisation " + "suite ".repeat(40);
+  const e = extrait(long, "mutualisation");
+  assert.ok(e.length <= 186 && e.startsWith("… ") && e.endsWith(" …") && /mutualisation/.test(e), e);
+});
