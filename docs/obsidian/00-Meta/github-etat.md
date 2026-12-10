@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#114](https://github.com/Repere0/Repere-Citoyen/pull/114) Ordinateur : identité propre (barre en haut, hub des cercles, Ctrl K vers les pages) et bulles réparées
 - [#113](https://github.com/Repere0/Repere-Citoyen/pull/113) Ordinateur : bulles d'aide au premier plan, Explorateur sans colonne vide (captures 04 et 09)
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
@@ -24,6 +25,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`8422566`](https://github.com/Repere0/Repere-Citoyen/commit/8422566a60f5fb0f2147c3febb237e48508dd207) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`2532ec0`](https://github.com/Repere0/Repere-Citoyen/commit/2532ec07d2164e57734b892f66578c3d443d00f4) 2026-12-10 — Merge pull request #112 from Repere0/fix/explorateur-recherche-ux
 - [`f7852ab`](https://github.com/Repere0/Repere-Citoyen/commit/f7852ab8fc70b8309f0da19232a385c517bc5688) 2026-12-09 — Explorateur : recherche réparée sur données réelles (P0) et accès visible (P1)
 - [`e15294b`](https://github.com/Repere0/Repere-Citoyen/commit/e15294b579e607612323f548016e86284f0ee384) 2026-12-09 — Essai de la recherche sur les données publiées ; recherche tolérante aux fautes
@@ -38,5 +40,4 @@ genere: true
 - [`3cea69d`](https://github.com/Repere0/Repere-Citoyen/commit/3cea69da087724c35ba36400a967e2c3d1a04ab1) 2026-12-09 — Merge pull request #110 from Repere0/fix/collecte-concurrence
 - [`20b5a2e`](https://github.com/Repere0/Repere-Citoyen/commit/20b5a2e4e2369d3ec820a6b02625631ce64611f4) 2026-12-09 — Collecte : une seule à la fois (concurrency), après le chevauchement du 09/12/2026
 - [`e1fc034`](https://github.com/Repere0/Repere-Citoyen/commit/e1fc0344fc2f62eff9dc05fcdf6eb8f567be665d) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`ddc64f1`](https://github.com/Repere0/Repere-Citoyen/commit/ddc64f1632388b56bee9e9dab27576a35b514abe) 2026-12-09 — Fusion de main (#108) dans feat/v3-explorateur
 
