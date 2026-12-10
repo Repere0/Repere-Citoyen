@@ -23,6 +23,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6f4c546`](https://github.com/Repere0/Repere-Citoyen/commit/6f4c546e3c188ee2c83eabda83d637eeb2ef4e91) 2026-12-10 — Collecte du 10/12/2026
+- [`56f4596`](https://github.com/Repere0/Repere-Citoyen/commit/56f45965f6cfa8bf501feab333ad27cf95468f64) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`639058f`](https://github.com/Repere0/Repere-Citoyen/commit/639058fbe4758573142d46a8f82dc171741995b4) 2026-12-10 — Merge pull request #115 from Repere0/ci/collecte-secours
 - [`4929b41`](https://github.com/Repere0/Repere-Citoyen/commit/4929b416d1727b2b18ff309c7b17931b4ad0a09f) 2026-12-10 — Collecte : horaire de secours à 12 h 47 UTC, et une seule collecte planifiée par jour
 - [`0281533`](https://github.com/Repere0/Repere-Citoyen/commit/0281533e293606271169117efb6754f67b55165c) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
@@ -36,6 +38,4 @@ genere: true
 - [`2532ec0`](https://github.com/Repere0/Repere-Citoyen/commit/2532ec07d2164e57734b892f66578c3d443d00f4) 2026-12-10 — Merge pull request #112 from Repere0/fix/explorateur-recherche-ux
 - [`aa5ea76`](https://github.com/Repere0/Repere-Citoyen/commit/aa5ea76642cb0286a4747e9e162fdd9b6e5a4e1e) 2026-12-09 — Ordinateur : bulles d'aide au premier plan, Explorateur sans colonne vide (captures 04 et 09)
 - [`f7852ab`](https://github.com/Repere0/Repere-Citoyen/commit/f7852ab8fc70b8309f0da19232a385c517bc5688) 2026-12-09 — Explorateur : recherche réparée sur données réelles (P0) et accès visible (P1)
-- [`e15294b`](https://github.com/Repere0/Repere-Citoyen/commit/e15294b579e607612323f548016e86284f0ee384) 2026-12-09 — Essai de la recherche sur les données publiées ; recherche tolérante aux fautes
-- [`1de0900`](https://github.com/Repere0/Repere-Citoyen/commit/1de0900f86609de23c42967ea765e1a35bff7e41) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 

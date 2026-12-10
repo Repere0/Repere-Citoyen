@@ -102,3 +102,14 @@ test("10/12 : aucune part de la jauge du budget ne tire vers le bleu", async () 
   }
   assert.deepEqual(fautes, []);
 });
+
+/* Porteur (10/12/2026, neutralité) : la légende de la barre de vote nomme toujours les trois positions, même à 0.
+   Mesuré : la CI du 10/12 lisait « Pour Abstention 0 % » sur un vote sans aucun « contre » (la légende filtrait les
+   positions à 0). Garde statique : la légende parcourt tous les segments, pas seulement ceux qui ont des voix. */
+test("10/12 : la légende du vote affiche Pour, Contre et Abstention, même à 0", () => {
+  const s = lire("ui/visuels.tsx");
+  const legende = (s.match(/testID="legende-vote"[\s\S]*?<\/View>\n      \) : null\}/) || [""])[0];
+  assert.ok(legende.length > 0, "légende introuvable");
+  assert.match(legende, /\{segments\.map\(x =>/, "la légende doit parcourir tous les segments");
+  assert.doesNotMatch(legende, /vus\.map/, "la légende ne doit pas filtrer les positions à 0");
+});
