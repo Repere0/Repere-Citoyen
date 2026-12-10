@@ -38,15 +38,15 @@ une seule fois sont reprises a part, plus bas.
 | `question.minInt.organeRef` | texte | 3000 | PO847641 · PO855123 |
 | `question.minInt.abrege` | texte | 3000 | Justice · Transports |
 | `question.minInt.developpe` | texte | 3000 | Ministère de la justice · Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... |
-| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1650 | JO_QUESTION |
-| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1650 | 2024-10-01 · 2024-10-15 |
-| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1650 |  |
-| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1650 |  |
-| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1650 |  |
-| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1650 |  |
-| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1650 | PO847641 · PO847661 |
-| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1650 | Justice · Agriculture, souveraineté alimentaire et forêt |
-| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1650 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
+| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1649 | JO_QUESTION |
+| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1649 | 2024-10-01 · 2024-10-15 |
+| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1649 |  |
+| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1649 |  |
+| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1649 |  |
+| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1649 |  |
+| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1649 | PO847641 · PO847661 |
+| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1649 | Justice · Agriculture, souveraineté alimentaire et forêt |
+| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1649 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
 | `question.textesQuestion.texteQuestion.infoJO.typeJO` | texte | 2999 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion.infoJO.dateJO` | texte | 2999 | 2024-10-01 · 2025-09-30 |
 | `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte | 2999 | 5016 · 8338 |
@@ -61,9 +61,9 @@ une seule fois sont reprises a part, plus bas.
 | `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1888 |  |
 | `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1888 |  |
 | `question.textesReponse.texteReponse.texte` | texte | 1888 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
-| `question.cloture.codeCloture` | texte | 1977 | REP_PUB · FM |
-| `question.cloture.libelleCloture` | texte | 1977 | Réponse publiée · Fin de mandat |
-| `question.cloture.dateCloture` | texte | 1977 | 2024-12-10 · 2026-06-23 |
+| `question.cloture.codeCloture` | texte | 1979 | REP_PUB · FM |
+| `question.cloture.libelleCloture` | texte | 1979 | Réponse publiée · Fin de mandat |
+| `question.cloture.dateCloture` | texte | 1979 | 2024-12-10 · 2026-06-23 |
 | `question.cloture.infoJO.typeJO` | texte | 1888 | JO_QUESTION |
 | `question.cloture.infoJO.dateJO` | texte | 1888 | 2024-12-10 · 2026-06-23 |
 | `question.cloture.infoJO.pageJO` | texte | 1888 | 6668 · 5733 |
@@ -72,16 +72,16 @@ une seule fois sont reprises a part, plus bas.
 | `question.cloture.infoJO.referenceNOR` | vide | 1888 |  |
 | `question.signalement` | vide | 2845 |  |
 | `question.renouvellements` | vide | 2673 |  |
-| `question.minAttribs.minAttrib[]` | liste | 1350 | de 2 a 8 entrees |
-| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3793 | JO_QUESTION · JO_LOI_DECRET |
-| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3793 | 2025-09-30 · 2025-10-07 |
-| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3793 |  |
-| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3793 |  |
-| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3793 |  |
-| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3793 |  |
-| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3793 | PO855123 · PO855077 |
-| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3793 | Transports · Intérieur |
-| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3793 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
+| `question.minAttribs.minAttrib[]` | liste | 1351 | de 2 a 8 entrees |
+| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3795 | JO_QUESTION · JO_LOI_DECRET |
+| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3795 | 2025-09-30 · 2025-10-07 |
+| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3795 |  |
+| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3795 |  |
+| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3795 |  |
+| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3795 |  |
+| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3795 | PO855123 · PO855077 |
+| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3795 | Transports · Intérieur |
+| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3795 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
 | `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 230 | JO_QUESTION |
 | `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 230 | 2026-02-17 · 2026-02-10 |
 | `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 230 |  |
@@ -89,7 +89,7 @@ une seule fois sont reprises a part, plus bas.
 | `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 230 |  |
 | `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 230 |  |
 | `question.textesReponse` | vide | 1112 |  |
-| `question.cloture` | vide | 1023 |  |
+| `question.cloture` | vide | 1021 |  |
 | `question.renouvellements.renouvellement[]` | liste | 97 | de 2 a 7 entrees |
 | `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 269 | JO_QUESTION |
 | `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 269 | 2026-01-13 · 2026-05-05 |
@@ -104,7 +104,7 @@ une seule fois sont reprises a part, plus bas.
 | `question.signalement.infoJO.numJO` | texte | 155 | 20260012 · 20250020 |
 | `question.signalement.infoJO.urlLegifrance` | vide | 155 |  |
 | `question.signalement.infoJO.referenceNOR` | vide | 155 |  |
-| `question.cloture.infoJO` | vide | 89 |  |
+| `question.cloture.infoJO` | vide | 91 |  |
 | `question.textesQuestion.texteQuestion[]` | liste | 1 | 2 entree(s) |
 | `question.textesQuestion.texteQuestion[].infoJO.typeJO` | texte | 2 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion[].infoJO.dateJO` | texte | 2 | 2026-04-14 · 2026-04-21 |
