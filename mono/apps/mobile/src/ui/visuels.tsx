@@ -269,16 +269,16 @@ export function Repartition({ segments, total, position, qui, compact }: {
           légende nomme chaque segment (la couleur seule ne porte pas l'information, WCAG 1.4.1). */}
       {compact ? (
         <View testID="legende-vote" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 2, rowGap: PAS, marginTop: -PAS }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {(() => {
-            return vus.map((x, i) => (
+          {/* 10/12/2026 (porteur, neutralité) : les trois positions, toujours. Un vote sans aucun « contre » disait
+              « Pour Abstention 0 % » : taire la position à zéro cachait un fait. Une position à 0 s'écrit « 0 % ». */}
+          {segments.map(x => (
               <View key={x.cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
                 <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE] }} />
                 {/* Le pourcentage est dans la barre quand le segment est assez large (BarreSegments, 14 % et plus) ;
                     sinon, ici, pour qu'aucun chiffre ne manque. Une seule ligne à 390 px. */}
-                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pcts[i]}\u00a0%`}</Text>
+                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pctDe(x.cle)}\u00a0%`}</Text>
               </View>
-            ));
-          })()}
+          ))}
         </View>
       ) : null}
       {compact ? null : <View style={{ gap: PAS * 2 }}>

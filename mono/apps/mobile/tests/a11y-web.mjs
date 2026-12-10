@@ -61,7 +61,7 @@ const reperes = page => page.evaluate(() => {
   const legende = page.locator('[data-testid="legende-vote"]:visible');
   if (await legende.count()) {
     const t = await legende.first().innerText();
-    verifier(/Pour/.test(t) && /Contre/.test(t), `accueil : la barre de vote nomme ses segments (« ${t.replace(/\s+/g, " ")} »)`);
+    verifier(/Pour/.test(t) && /Contre/.test(t) && /Abstention/.test(t), `accueil : la barre de vote nomme ses trois segments, même à 0 (10/12/2026) (« ${t.replace(/\s+/g, " ")} »)`);
     /* Les pourcentages : dans la barre pour les grands segments, dans la légende pour les petits ; ensemble, 100. */
     const barre = await legende.first().evaluate(e => (e.previousElementSibling && e.previousElementSibling.innerText) || "");
     const somme = [...(barre + " " + t).matchAll(/(\d+)\s*%/g)].reduce((n, m) => n + Number(m[1]), 0);
