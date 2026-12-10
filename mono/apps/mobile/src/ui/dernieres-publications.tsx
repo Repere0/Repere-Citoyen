@@ -36,7 +36,7 @@ export function dernieres(scrutins: { n: string; d: string; t: string }[], evene
   return tout.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : a.cle < b.cle ? 1 : -1)).slice(0, n);
 }
 
-export function DernieresPublications() {
+export function DernieresPublications({ n = 3, compact = false }: { n?: number; compact?: boolean }) {
   const [liste, setListe] = useState<Entree[]>([]);
   useEffect(() => {
     let vivant = true;
@@ -44,10 +44,10 @@ export function DernieresPublications() {
       if (!vivant) return;
       const sc = c.donnees ? ((c.donnees as { scrutins?: { n: string; d: string; t: string }[] }).scrutins || []) : [];
       const ev = e.donnees ? ((e.donnees as { r?: { id: string; d: string; t: string }[] }).r || []) : [];
-      setListe(dernieres(sc, ev));
+      setListe(dernieres(sc, ev, n));
     }).catch(() => {});
     return () => { vivant = false; };
-  }, []);
+  }, [n]);
   const age0 = liste.length ? ageReleve(liste[0].d) : null;
   if (age0 === null || age0 < 0 || age0 >= RECENT_JOURS) return null;
   return (
@@ -57,7 +57,9 @@ export function DernieresPublications() {
         const age = ageReleve(x.d);
         return (
           <View key={x.cle} style={{ gap: 2 }}>
-            <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
+            {/* « compact » (porteur, 10/12/2026, accueil en deux écrans) : la date du fait seule, sur une ligne ; « il y a N jours »
+                s'en déduit et poussait la ligne sur deux. */}
+            <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{!compact && age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
             <Text style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} numberOfLines={2}>{x.texte}</Text>
           </View>
         );
