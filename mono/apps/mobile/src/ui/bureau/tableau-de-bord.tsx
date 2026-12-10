@@ -422,6 +422,21 @@ function Explorer() {
    à 1 440 x 900. Ligne 1 : Ma commune (chiffre clé ; sans commune, la carte d'IDF), Qui décide, Derniers votes
    (4 + 4 + 4). Ligne 2 : l'agenda de la semaine (8), Le saviez-vous ? (4). En lg (moins de 1 280 px), la ligne 1
    passe à 6 + 6 puis 12 ; chaque carte garde sa hauteur de contenu. */
+/* LE MOTIF DES CERCLES (porteur, 10/12/2026) : les anneaux du logo, en filigrane derrière l'accueil de l'ordinateur.
+   Décoratif seulement (caché aux lecteurs d'écran, ne prend aucun clic) ; l'encre au trait du thème, jamais une couleur
+   de donnée (invariant 7). */
+function Filigrane() {
+  const anneaux = [720, 520, 320];
+  return (
+    <View testID="filigrane-cercles" pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" aria-hidden
+      style={{ position: "absolute", top: -260, right: -220, width: 720, height: 720, alignItems: "center", justifyContent: "center", zIndex: -1 }}>
+      {anneaux.map((d, i) => (
+        <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: i === anneaux.length - 1 ? 24 : 2, borderColor: couleurs.trait, opacity: 0.55 }} />
+      ))}
+    </View>
+  );
+}
+
 export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void; aCommune: boolean }) {
   const { large } = useBureau();
   const rangee = (cle: string, cartes: [number, ReactNode][]) => (
@@ -434,7 +449,8 @@ export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [strin
     </View>
   );
   return (
-    <View testID="tableau-de-bord" style={{ gap: PAS * 3, marginTop: 0 }}>
+    <View testID="tableau-de-bord" style={{ gap: PAS * 3, marginTop: 0, position: "relative" }}>
+      <Filigrane />
       <Explorer />
       {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [5, <QuiDecideMini />], [4, <DerniersVotes />]])}
       {rangee("2", [[8, <Agenda />], [4, <LeSaviezVous />]])}

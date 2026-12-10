@@ -31,7 +31,7 @@ const attendre = async (morceau, ms = 12000) => {
   }
   return false;
 };
-const CHAMP = "Rechercher une commune, un élu ou un scrutin";
+const CHAMP = "Rechercher une page, une commune, un élu ou un scrutin";
 
 try {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });

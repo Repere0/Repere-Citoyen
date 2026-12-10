@@ -24,7 +24,7 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   const page = await ctx.newPage();
   const erreurs = []; page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
-  if (nom === "ordinateur") await page.getByRole("link", { name: "Explorer", exact: true }).first().click();
+  if (nom === "ordinateur") await page.getByRole("link", { name: "Explorer les données", exact: true }).first().click();
   else await page.getByRole("button", { name: "Explorer les comptes et les décisions" }).click();
   await page.waitForTimeout(2500);
   verifier(/\/explorer$/.test(page.url()), `${nom} : le menu ouvre l'Explorateur (${page.url()})`);

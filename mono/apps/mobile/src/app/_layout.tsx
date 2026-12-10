@@ -37,7 +37,7 @@ import { NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, OMBRE_CARTE_BUREAU, OMBRE_CARTE
 import { LIBELLES } from "@repere/core";
 import { Retour } from "../ui/retour";
 import { fondreEcran, poserStylesWeb, useBureau } from "../lib/bureau";
-import { BarreLaterale } from "../ui/bureau/barre-laterale";
+import { BarreNavigation } from "../ui/bureau/barre-laterale";
 
 /* Le theme de navigation reprend les neutres de la palette (aucune couleur ici). */
 function themeDe(mode: Mode, bureau: boolean) {
@@ -132,8 +132,9 @@ export default function Coquille() {
             <AdresseCommune />
             <StatusBar style={mode === "sombre" ? "light" : "dark"} />
             <ThemeProvider value={tema}>
-              <View style={{ flex: 1, display: dressee ? "none" : "flex", flexDirection: bureau ? "row" : "column" }} testID="application" accessibilityElementsHidden={dressee} importantForAccessibility={dressee ? "no-hide-descendants" : "auto"}>
-              {bureau ? <BarreLaterale /> : null}
+              <View style={{ flex: 1, display: dressee ? "none" : "flex", flexDirection: "column" }} testID="application" accessibilityElementsHidden={dressee} importantForAccessibility={dressee ? "no-hide-descendants" : "auto"}>
+              {/* 10/12/2026 (porteur, « A + B + C ») : la navigation de l'ordinateur est une barre en haut (ui/bureau/barre-laterale.tsx). */}
+              {bureau ? <BarreNavigation /> : null}
               <View style={{ flex: 1 }} testID="pile">
               {/* 01/12/2026 (UX-21) : « Aller au contenu », premier arrêt du clavier sur le web. */}
               <LienEvitement />

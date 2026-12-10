@@ -119,7 +119,7 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
   /* Le logo : une seule couleur, celle du texte de la barre latérale (noir sur fond blanc). */
   const logo = await mesurer(page, () => {
     const { rgb, hex } = window.__m;
-    const barre = document.querySelector('[data-testid="barre-laterale"]');
+    const barre = document.querySelector('[data-testid="barre-navigation"]');
     const l = barre && barre.querySelector('[data-testid="logo"]'); if (!l) return null;
     const anneau = l.querySelector('[data-testid="logo-anneau"]');
     const point = l.lastElementChild !== anneau ? l.lastElementChild : null;
@@ -203,7 +203,7 @@ for (const mode of ["clair", "sombre"]) {
     await aller(page, "/chez-vous");
     const s = await mesurer(page, () => {
       const { rgb, hex, contraste, fond } = window.__m;
-      const l = document.querySelector('[data-testid="barre-laterale"] [data-testid="logo"]');
+      const l = document.querySelector('[data-testid="barre-navigation"] [data-testid="logo"]');
       const anneau = l && l.querySelector('[data-testid="logo-anneau"]');
       const ev = document.querySelector('[data-testid="evolution-depenses"]');
       const barres = ev ? [...ev.querySelectorAll('[data-testid="barre-evolution"]')]

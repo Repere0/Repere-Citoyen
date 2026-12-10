@@ -1,12 +1,12 @@
 /* LE MODE BUREAU (dashboard desktop, porteur, 25/11/2026). Au-dessus de 1024 px de large, sur le web
- * (et, depuis le 08/12/2026, sur une tablette native en paysage) : barre latérale à gauche au lieu de la barre d'onglets en bas, et tableau de bord sur l'accueil. En dessous,
+ * (et, depuis le 08/12/2026, sur une tablette native en paysage) : barre de navigation en haut (barre latérale à gauche jusqu'au 10/12/2026) au lieu de la barre d'onglets en bas, et tableau de bord sur l'accueil. En dessous,
  * l'application mobile est inchangée. Les deux seuils reprennent ceux de Tailwind (lg 1024, xl 1280) ; le porteur a
  * choisi de garder theme.ts plutôt que Tailwind (25/11/2026). */
 import { Platform, useWindowDimensions } from "react-native";
 import { VOILE_SURVOL } from "./palette";
 
 export const LG = 1024, XL = 1280;
-export const LARGEUR_BARRE = 240; /* porteur, 26/11/2026 (264 le 25/11) */
+/* La barre latérale (240 px, 26/11/2026) a laissé la place à une barre en haut le 10/12/2026 (ui/bureau/barre-laterale.tsx). */
 /* La grille du tableau de bord (12 colonnes, 8 + 4) : ui/bureau/tableau-de-bord.tsx. */
 
 /* Bench du 08/12/2026 (porteur) : une tablette native en paysage (1 024 dp et plus) prend la version ordinateur, au

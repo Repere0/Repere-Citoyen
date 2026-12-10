@@ -27,6 +27,7 @@ import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
 import { useTheme } from "../lib/themeChoix";
+import { pagesPour } from "../lib/pages";
 
 /* Au plus cette quantité par section : le lecteur affine plutôt que de faire défiler une liste de mille lignes. */
 const PAR_SECTION = 8;
@@ -165,7 +166,9 @@ export default function Recherche() {
   const voirToutes = () => router.navigate({ pathname: "/", params: { toutes: String(Date.now()) } });
 
   const tousCharges = [communes, elus, scrutins, questions].every(x => x.etat !== EN_COURS);
-  const rien = resultats !== null && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length === 0;
+  /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
+  const pages = useMemo(() => pagesPour(filtre), [filtre]);
+  const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length === 0;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -178,9 +181,9 @@ export default function Recherche() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
-        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu ou scrutin"
+        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Page, commune, élu ou scrutin"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"
-          accessibilityLabel="Rechercher une commune, un élu ou un scrutin"
+          accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin"
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={{ flex: 1, minHeight: CIBLE + 8, paddingHorizontal: PAS * 2, fontSize: 16, color: couleurs.encre, outlineStyle: "none" } as object} />
       </View>
@@ -225,6 +228,14 @@ export default function Recherche() {
         <Text style={TYPO.note}>{resultats.codePostal.disponible
           ? `Aucune commune d'Île-de-France pour le code postal ${resultats.codePostal.saisi}.`
           : "La recherche par code postal n'est pas encore disponible : tapez le nom de la commune."}</Text>
+      ) : null}
+
+      {pages.length ? (
+        <Section titre="Pages" source={ETATS.SERVI} total={pages.length}>
+          {pages.slice(0, PAR_SECTION).map(p => (
+            <Resultat key={p.chemin} icone={p.icone} etiquette={`Page : ${p.titre}. ${p.detail}. Ouvrir.`} titre={p.titre} detail={p.detail} onPress={() => router.navigate(p.chemin as never)} />
+          ))}
+        </Section>
       ) : null}
 
       {resultats !== null && (resultats.communes.length > 0 || communes.etat !== ETATS.SERVI) ? (
