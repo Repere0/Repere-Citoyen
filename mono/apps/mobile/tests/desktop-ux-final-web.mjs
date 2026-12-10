@@ -103,7 +103,9 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
   });
   verifier(o.qui < o.budget && o.budget < o.actu && o.maireAgauche && o.repereAdroite, `Ma commune : Ville/Maire à gauche, Budget au centre, Actu (avec le Repère du jour) à droite ${JSON.stringify(o)}`);
 
-  /* Les barres de l'évolution : chacune à 3:1 au moins contre la carte (WCAG 1.4.11). */
+  /* Les barres de l'évolution : chacune à 3:1 au moins contre la carte (WCAG 1.4.11). Depuis le 10/12/2026, dans
+     l'accordéon « Plus de détails sur le budget » (aucun défilement dans une carte). */
+  await page.getByTestId("budget-details").click(); await page.waitForTimeout(400);
   const barres = await mesurer(page, () => {
     const { rgb, contraste, fond } = window.__m;
     const ev = document.querySelector('[data-testid="evolution-depenses"]'); if (!ev) return null;
@@ -112,7 +114,8 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
   });
   verifier(barres && barres.length >= 2 && barres.every(c => c >= 3), `clair : barres de l'évolution visibles, contraste contre la carte ${JSON.stringify(barres)} (seuil 3:1)`);
 
-  /* Toujours zéro défilement de page. */
+  /* Toujours zéro défilement de page, accordéon refermé (ouvert, la page défile : c'est voulu, docs/DESIGN.md). */
+  await page.getByTestId("budget-details").click(); await page.waitForTimeout(400);
   const deborde = await page.evaluate(() => { let p = 0; for (const e of document.querySelectorAll("*")) { const r = e.getBoundingClientRect(); if (r.width > innerWidth * 0.6 && e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) p = Math.max(p, e.scrollHeight - e.clientHeight); } return p; });
   verifier(deborde === 0, `Ma commune : aucun défilement de page à 1440 x 900 (${deborde} px)`);
 
@@ -201,6 +204,7 @@ for (const mode of ["clair", "sombre"]) {
   if (mode === "sombre") {
     /* Logo sombre : blanc sur fond noir, une seule couleur. Barres de l'évolution visibles en sombre aussi. */
     await aller(page, "/chez-vous");
+    await page.getByTestId("budget-details").click(); await page.waitForTimeout(400);
     const s = await mesurer(page, () => {
       const { rgb, hex, contraste, fond } = window.__m;
       const l = document.querySelector('[data-testid="barre-navigation"] [data-testid="logo"]');

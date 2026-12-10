@@ -48,11 +48,14 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   const entrees = await page.locator('[data-testid="barre-navigation"] [data-testid^="barre-"][role="link"]').evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
   /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
-  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils", "Réglages", "Soutenir"]), "les dix entrées (Explorer depuis le 09/12/2026), dans l'ordre : " + entrees.join(", "));
+  /* 10/12/2026 (porteur) : Réglages et Soutenir passent dans le menu « Options » (tests/design-system-v3-web.mjs). */
+  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils"]), "les huit destinations dans l'ordre, Réglages et Soutenir dans Options : " + entrees.join(", "));
   verifier(await page.getByTestId("hero-logo").isVisible(), "première visite : le logo en tête");
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;
-  verifier(Math.abs(await x("dep-92") - await x("dep-95")) < 2 && Math.abs(await x("dep-91") - await x("dep-92")) < 2, "carte : les cases d'une même colonne sont alignées");
+  /* 10/12/2026 (porteur) : grille 3 x 3 ; colonne 1 : 78, 92, 91 ; colonne 2 : 95, 75, 94. */
+  verifier(Math.abs(await x("dep-78") - await x("dep-92")) < 2 && Math.abs(await x("dep-91") - await x("dep-92")) < 2
+    && Math.abs(await x("dep-95") - await x("dep-75")) < 2 && Math.abs(await x("dep-94") - await x("dep-75")) < 2, "carte : les cases d'une même colonne sont alignées");
   /* Cockpit (décision 4, amendée par le porteur le 09/12/2026 : « l'infographie prime sur la symétrie ») : ligne 1 en
      4 + 5 + 4, la carte « Qui décide » au milieu, plus large ; les deux autres de même largeur, sur la même ligne. */
   const l1 = await page.getByTestId("rangee").first().evaluate(r => [...r.children].map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), e.dataset.testid]; }));

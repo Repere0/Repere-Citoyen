@@ -178,6 +178,8 @@ jobs:
           node apps/mobile/tests/bureau-web.mjs http://localhost:8811
           node apps/mobile/tests/idf-premium-web.mjs http://localhost:8811
           node apps/mobile/tests/desktop-ux-final-web.mjs http://localhost:8811
+          # 10/12/2026 (porteur, docs/DESIGN.md) : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC.
+          node apps/mobile/tests/design-system-v3-web.mjs http://localhost:8811 apps/mobile/captures
           node apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811
           node apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
           node apps/mobile/tests/v1-2-web.mjs http://localhost:8811

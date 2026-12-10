@@ -21,9 +21,22 @@ import { Logo } from "./logo";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
 import { niveauTitre } from "./titre";
+import { useBureau } from "../lib/bureau";
+import Ionicons from "@expo/vector-icons/Ionicons";
+
+/* L'INTRODUCTION DE L'ORDINATEUR (porteur, 10/12/2026) : avant la question du prénom, la promesse et trois points clés.
+   Ordinateur seul (≥ 1 024 px) ; le téléphone garde son parcours en trois étapes. Rien n'est gardé (invariant 2) :
+   tant que la question du prénom n'a pas sa réponse, l'introduction revient. */
+const POINTS: { icone: keyof typeof Ionicons.glyphMap; titre: string; texte: string }[] = [
+  { icone: "business-outline", titre: "Qui décide chez vous", texte: "Le maire, l'intercommunalité, le département, la région et le Parlement, du plus proche au plus lointain." },
+  { icone: "wallet-outline", titre: "Où va l'argent public", texte: "Le budget de votre commune, par habitant, d'après les comptes publiés." },
+  { icone: "megaphone-outline", titre: "Ce que votent vos élus", texte: "Les scrutins de l'Assemblée nationale, la position de votre député écrite en toutes lettres." },
+];
 
 export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
   const { enregistrer, profil } = useProfil();
+  const { bureau } = useBureau();
+  const [introVue, setIntroVue] = useState(false);
   const marges = useSafeAreaInsets();
   const [saisie, setSaisie] = useState("");
   const apparition = useApparition();
@@ -91,7 +104,27 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
       <Animated.View testID="bienvenue-prenom" style={{ flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
         justifyContent: "center", gap: PAS * 6, maxWidth: 520, width: "100%", alignSelf: "center",
         opacity: Animated.multiply(apparition, sortie), transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
-        {accueil ? (
+        {accueil && bureau && !introVue ? (
+          <View testID="intro-bureau" style={{ gap: PAS * 8 }}>
+            <View style={{ alignItems: "center", gap: PAS * 4 }}>
+              <Logo size={72} />
+              <Text testID="promesse" style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
+              <Text style={[TYPO.corps, { textAlign: "center", color: couleurs.sourd }]}>Chaque information avec sa source officielle et sa date. Aucune opinion.</Text>
+            </View>
+            <View style={{ gap: PAS * 4 }}>
+              {POINTS.map(p => (
+                <View key={p.titre} testID="intro-point" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start", padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+                  <Ionicons name={p.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                  <View style={{ flex: 1, gap: PAS }}>
+                    <Text style={[TYPO.reponse, { color: couleurs.encre }]} {...niveauTitre(2)}>{p.titre}</Text>
+                    <Text style={TYPO.note}>{p.texte}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+            {bouton("Commencer", "Commencer", () => setIntroVue(true), "intro-commencer")}
+          </View>
+        ) : accueil ? (
           <>
             {/* ÉTAPE 1 : accueillir avant de demander. Le logo officiel, la promesse, puis une seule question, facultative. */}
             <View style={{ alignItems: "center", gap: PAS * 4 }}>

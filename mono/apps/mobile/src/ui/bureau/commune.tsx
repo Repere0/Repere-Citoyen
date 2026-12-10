@@ -12,6 +12,7 @@ import { ContexteCommune } from "../contexte-commune";
 import { DeliberationsRecentes } from "../deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
+import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
@@ -92,6 +93,21 @@ function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }
   );
 }
 
+/* Un accordéon fermé par défaut : la carte garde sa hauteur, le lecteur déplie s'il veut plus (porteur, 10/12/2026). */
+function Details({ children }: { children: ReactNode }) {
+  const [ouvert, setOuvert] = useState(false);
+  return (
+    <View style={{ gap: PAS * 4 }}>
+      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} testID="budget-details"
+        style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
+        <Text style={TYPO.lien}>{ouvert ? "Moins de détails" : "Plus de détails sur le budget"}</Text>
+        <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
+      </Pressable>
+      {ouvert ? children : null}
+    </View>
+  );
+}
+
 export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const { d } = r;
   const nom = d.nomCommune;
@@ -106,14 +122,14 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
   const filet = useFiletCarte();
   return (
-    <EcranBureau testID="page-commune">
+    <EcranBureau defile testID="page-commune">
       {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
       <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice} srcComptes={d.srcComptes}
         producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
       {/* 09/12/2026 (porteur, mega-patch v3 : « le budget mis en avant ») : 3 / 5 / 3 au lieu de 3 / 4 / 3. */}
       <Colonnes parts={[3, 5, 3]} testID="colonnes-commune">
         {/* 1. QUI */}
-        <Panneau nu testID="panneau-qui">
+        <Panneau nu statique testID="panneau-qui">
           <View>
             <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
@@ -137,7 +153,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
         </Panneau>
 
         {/* 2. L'ARGENT */}
-        <Panneau testID="panneau-budget">
+        <Panneau statique testID="panneau-budget">
           <Titre texte={d.exercice ? `Le budget ${de(nom)}, ${d.exercice.an}` : `Le budget ${de(nom)}`} />
           {d.exercice && hab && hab.depenses !== null ? (
             <>
@@ -154,16 +170,19 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                 <Tuile testID="tuile-dette" cle="Dette (encours)" valeur={hab.dette} />
                 <Tuile cle="Investissement" mot="investissement" valeur={hab.investissement} />
               </View>
-              <Evolution comptes={d.fiche?.comptes} />
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
               <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
                 {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
               </View>
-              <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" />
             </>
           ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
+          {/* 10/12/2026 (porteur : « jamais de barre de défilement dans une carte ») : mesuré à 1 440 x 900 sur Melun, le
+              budget dépassait sa carte de 363 px. L'évolution, les projets aidés et « En clair » passent dans un accordéon. */}
+          {(d.exercice && hab && hab.depenses !== null) || projets.length ? <Details>
+          {d.exercice && hab && hab.depenses !== null ? <Evolution comptes={d.fiche?.comptes} /> : null}
+          {d.exercice && hab && hab.depenses !== null ? <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" /> : null}
           {projets.length ? (
             <View style={{ gap: PAS * 2 }}>
               <Titre texte="Projets aidés par l'État" />
@@ -173,11 +192,12 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               })}
             </View>
           ) : null}
+          </Details> : null}
           <Bouton texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
         </Panneau>
 
         {/* 3. CE QUI SE PASSE (porteur, 08/12/2026 : l'actu à droite) : le Repère du jour d'abord, puis la ville, puis le Parlement. */}
-        <Panneau nu testID="panneau-actus">
+        <Panneau nu statique testID="panneau-actus">
           <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
           <Titre texte="Au Parlement" />
@@ -192,7 +212,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                   style={({ pressed }) => [{ minHeight: CIBLE, maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
                   <Ionicons name="person-circle-outline" size={18} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
                   {/* 09/12/2026 : la colonne s'est resserrée (budget élargi) ; le nom passe à la ligne au lieu de déborder. */}
-                  <Text style={[TYPO.corps, { flexShrink: 1, fontFamily: POLICE.texteGras, color: couleurs.accent }]}>La fiche de {vote.qui}</Text>
+                  <Text style={[TYPO.lien, { flexShrink: 1 }]}>La fiche de {vote.qui}</Text>
                 </Pressable>
               </InfoBulle>
               <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>

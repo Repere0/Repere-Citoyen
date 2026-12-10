@@ -34,7 +34,7 @@ const fond = (page, id) => page.getByTestId(id).first().evaluate(e => { const s 
 {
   const { ctx, page } = await ouvrir("sombre");
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByTestId("barre-navigation").getByRole("button", { name: "Passer en mode clair" }).click(); await page.waitForTimeout(600);
+  await page.getByTestId("barre-options").click(); await page.waitForTimeout(200); await page.getByTestId("menu-options").getByRole("menuitem", { name: "Passer en mode clair" }).click(); await page.waitForTimeout(600);
   const b = await fond(page, "alertes-proposition");
   verifier(b && b.bg === "rgb(244, 244, 245)", `« Être prévenu » suit la bascule sombre -> clair (${b && b.bg})`);
   await ctx.close();
@@ -50,6 +50,7 @@ const fond = (page, id) => page.getByTestId(id).first().evaluate(e => { const s 
   const debord = await page.evaluate(() => ["colonne-1", "colonne-3"].flatMap(id => { const c = document.querySelector(`[data-testid="${id}"]`); if (!c) return [id + " absente"]; const r = c.getBoundingClientRect().right;
     return [...c.querySelectorAll("div[dir], div")].filter(e => e.innerText && e.innerText.trim() && e.children.length === 0 && e.getBoundingClientRect().right > r + 1).map(e => e.innerText.trim().slice(0, 40)); }));
   verifier(debord.length === 0, `Ma commune : aucun texte ne déborde des colonnes latérales (${debord.join(" | ") || "aucun"})`);
+  await page.getByTestId("budget-details").click(); await page.waitForTimeout(400); /* 10/12/2026 : l'évolution est dans l'accordéon */
   const barres = await page.locator('[data-testid="barre-evolution"]').evaluateAll(es => es.map(e => getComputedStyle(e).backgroundColor));
   verifier(barres.length >= 2 && barres.every(c => !/^rgb\((0|24|72|82), (0|24|72|82), (0|27|74|91)\)$/.test(c)) && new Set(barres).size >= 1, `Ma commune : l'évolution en barres de couleur (${barres.join(", ")})`);
   if (CAP) await page.screenshot({ path: `${CAP}/pc-commune-clair.png` });

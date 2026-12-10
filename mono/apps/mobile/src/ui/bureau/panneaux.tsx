@@ -18,11 +18,19 @@ export function useFiletCarte(): object {
 
 export const LARGEUR_MAX_BUREAU = 1600;
 
-export function EcranBureau({ children, testID = "page-bureau" }: { children: ReactNode; testID?: string }) {
+/* « defile » (porteur, 10/12/2026 : jamais de barre de défilement dans une carte) : la PAGE défile si un accordéon
+   ouvert dépasse la fenêtre ; les panneaux « statiques » y prennent la hauteur de leur contenu. */
+export function EcranBureau({ children, testID = "page-bureau", defile = false }: { children: ReactNode; testID?: string; defile?: boolean }) {
   useTheme();
+  const contenu = { width: "100%" as const, maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center" as const, paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 };
+  if (defile) return (
+    <ScrollView {...MARQUE_DEFILEMENT} testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
+      <View style={contenu}>{children}</View>
+    </ScrollView>
+  );
   return (
     <View testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
-      <View style={{ flex: 1, minHeight: 0, width: "100%", maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center", paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 }}>
+      <View style={[contenu, { flex: 1, minHeight: 0 }]}>
         {children}
       </View>
     </View>
@@ -40,9 +48,15 @@ export function Colonnes({ parts, children, testID }: { parts: number[]; childre
   );
 }
 
-/* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte. */
-export function Panneau({ children, testID, nu = false }: { children: ReactNode; testID?: string; nu?: boolean }) {
+/* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte.
+   « statique » (10/12/2026) : jamais de défilement interne, la hauteur du contenu (dans un EcranBureau « defile »). */
+export function Panneau({ children, testID, nu = false, statique = false }: { children: ReactNode; testID?: string; nu?: boolean; statique?: boolean }) {
   const filet = useFiletCarte();
+  if (statique) return (
+    <View {...(nu ? {} : CARTE)} testID={testID} style={[{ padding: nu ? 0 : PAS * 6, gap: PAS * 4 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, ...filet }]}>
+      {children}
+    </View>
+  );
   return (
     <ScrollView {...MARQUE_DEFILEMENT} {...(nu ? {} : CARTE)} testID={testID} style={[{ flex: 1, minHeight: 0 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, ...filet }]}
       contentContainerStyle={{ padding: nu ? 0 : PAS * 6, gap: PAS * 4 }}>

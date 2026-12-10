@@ -283,13 +283,15 @@ test("votes — aucune couleur de vote n'est employée comme couleur de texte", 
 });
 
 /* ---- Décision du porteur (09/11/2026) : aucun texte souligné dans l'application. Un lien se
-   reconnaît à sa forme (carte, pastille, chevron, icône), pas au soulignement. */
-test("liens — aucun soulignement dans l'application", () => {
+   reconnaît à sa forme (carte, pastille, chevron, icône), pas au soulignement.
+   REMPLACÉE en partie (porteur, 10/12/2026, docs/DESIGN.md § 3.2) : le lien textuel, retiré de l'ambre, est souligné.
+   Le soulignement n'existe qu'à un endroit, le style TYPO.lien de lib/theme.ts ; nulle part ailleurs. */
+test("liens — le soulignement n'existe que dans TYPO.lien", () => {
   const fautes = [];
   for (const f of fichiers(SRC)) {
-    fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/textDecorationLine\s*:/.test(l) && /underline/.test(l)) fautes.push(`${path.relative(RACINE, f)}:${i + 1}`); });
+    fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/textDecorationLine\s*:/.test(l) && /underline/.test(l) && !/^\s*lien: \{/.test(l)) fautes.push(`${path.relative(RACINE, f)}:${i + 1}`); });
   }
-  assert.deepEqual(fautes, [], `texte souligné : ${fautes.join(", ")}`);
+  assert.deepEqual(fautes, [], `texte souligné hors de TYPO.lien : ${fautes.join(", ")}`);
 });
 
 /* ---- Fixtures fictives (09/11/2026) : elles vivent dans mono/tests/fixtures, jamais dans mono/data
@@ -431,6 +433,13 @@ test("accent d'interface (ADR 0018) : lisible et distinct de l'or de la jauge", 
   }
   const teinte = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); const M = Math.max(r, g, b), x = Math.min(r, g, b), d = M - x;
     if (!d) return 0; const t = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return (t * 60 + 360) % 360; };
+  /* 10/12/2026 : l'or des salaires devient un bronze désaturé, dont la teinte (35°) est proche de l'ambre mais
+     la saturation bien moindre : la teinte seule ne dit plus rien. On mesure l'écart perceptuel (ΔE CIE76 ≥ 20). */
   const or = JAUGE_BUDGET_PAR_MODE.sombre.salaires;
-  assert.ok(Math.abs(teinte(ACCENT_INTERFACE_PAR_MODE.sombre) - teinte(or)) >= 10, `teinte de l'accent ${teinte(ACCENT_INTERFACE_PAR_MODE.sombre).toFixed(0)}° contre l'or ${teinte(or).toFixed(0)}°`);
+  const lin = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const lab = h => { const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255)); const f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const X = f((r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047), Y = f(r * 0.2126 + g * 0.7152 + b * 0.0722), Z = f((r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883);
+    return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)]; };
+  const dE = Math.hypot(...lab(ACCENT_INTERFACE_PAR_MODE.sombre).map((v, i) => v - lab(or)[i]));
+  assert.ok(dE >= 20, `accent ${ACCENT_INTERFACE_PAR_MODE.sombre} contre salaires ${or} : ΔE ${dE.toFixed(1)} (teintes ${teinte(ACCENT_INTERFACE_PAR_MODE.sombre).toFixed(0)}° / ${teinte(or).toFixed(0)}°)`);
 });

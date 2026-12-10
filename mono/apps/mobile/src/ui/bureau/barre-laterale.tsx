@@ -59,13 +59,51 @@ function Pastille({ e, chemin, icones }: { e: (typeof ENTREES)[number]; chemin: 
   );
 }
 
-function BoutonRond({ icone, etiquette, onPress, testID, lien = false }: { icone: Icone; etiquette: string; onPress: () => void; testID?: string; lien?: boolean }) {
+/* D. LE MENU « OPTIONS » (porteur, 10/12/2026 : alléger la barre) : Réglages, Soutenir et la bascule du thème, à droite,
+   derrière un seul bouton. Échap, un clic à côté ou un changement de page le ferment. */
+function MenuOptions() {
+  const { mode, setChoix } = useTheme();
+  const chemin = usePathname();
+  const [ouvert, setOuvert] = useState(false);
+  useEffect(() => { setOuvert(false); }, [chemin]);
+  useEffect(() => {
+    if (!ouvert || Platform.OS !== "web" || typeof window === "undefined") return undefined;
+    const echap = (e: KeyboardEvent) => { if (e.key === "Escape") setOuvert(false); };
+    window.addEventListener("keydown", echap);
+    return () => window.removeEventListener("keydown", echap);
+  }, [ouvert]);
+  const sombre = mode === "sombre";
+  const items: { texte: string; icone: Icone; testID?: string; lien?: boolean; faire: () => void }[] = [
+    ...BAS.map(e => ({ texte: e.texte, icone: e.icone, testID: `barre-${e.chemin.replace(/\W/g, "")}`, lien: true, faire: () => router.navigate(e.chemin as never) })),
+    { texte: sombre ? "Passer en mode clair" : "Passer en mode sombre", icone: sombre ? "sunny-outline" : "moon-outline", faire: () => setChoix(sombre ? "clair" : "sombre") },
+  ];
   return (
-    <Pressable onPress={onPress} accessibilityRole={lien ? "link" : "button"} accessibilityLabel={etiquette} testID={testID}
-      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ width: CIBLE - 4, height: CIBLE - 4, borderRadius: (CIBLE - 4) / 2, alignItems: "center", justifyContent: "center",
-        backgroundColor: hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
-      <Ionicons name={icone} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-    </Pressable>
+    <View style={{ position: "relative" }}>
+      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityLabel="Options" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+        aria-haspopup="menu" testID="barre-options"
+        style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 8, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3,
+          borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: hovered || ouvert ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+        <Ionicons name="options-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        <Text style={[TYPO.note, { fontSize: 14, color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>Options</Text>
+      </Pressable>
+      {ouvert ? (<>
+        <Pressable onPress={() => setOuvert(false)} accessibilityLabel="Fermer les options" testID="options-fond"
+          style={({ pressed }) => [{ position: Platform.OS === "web" ? ("fixed" as never) : "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 40 }, pressed && enfonce(true)]} />
+        <View testID="menu-options" role={Platform.OS === "web" ? "menu" : undefined} aria-label="Options"
+          style={{ position: "absolute", top: CIBLE - 2, right: 0, zIndex: 50, minWidth: 280, padding: PAS * 2, gap: PAS, borderRadius: RAYON.bloc,
+            borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...OMBRE }}>
+          {items.map(x => (
+            <Pressable key={x.texte} onPress={() => { setOuvert(false); x.faire(); }} accessibilityRole={x.lien ? "link" : "button"} accessibilityLabel={x.texte} testID={x.testID}
+              role={Platform.OS === "web" ? "menuitem" : undefined}
+              style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 3,
+                borderRadius: RAYON.bloc, backgroundColor: hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+              <Ionicons name={x.icone} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.corps, { color: couleurs.encre }]}>{x.texte}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </>) : null}
+    </View>
   );
 }
 
@@ -152,7 +190,7 @@ function Hub({ fermer }: { fermer: () => void }) {
 
 export function BarreNavigation() {
   const chemin = usePathname();
-  const { mode, setChoix } = useTheme();
+  useTheme(); /* re-rendu à la bascule du thème */
   const { width } = useWindowDimensions();
   const [hub, setHub] = useState(false);
   const reduit = useMouvementReduit();
@@ -180,9 +218,7 @@ export function BarreNavigation() {
           {ENTREES.map(e => <Pastille key={e.chemin} e={e} chemin={chemin} icones={large} />)}
         </View>
         <Recherche compacte={!large} />
-        {BAS.map(e => <BoutonRond key={e.chemin} icone={e.icone} etiquette={e.texte} testID={`barre-${e.chemin.replace(/\W/g, "")}`} lien onPress={() => router.navigate(e.chemin as never)} />)}
-        <BoutonRond icone={mode === "sombre" ? "sunny-outline" : "moon-outline"} etiquette={mode === "sombre" ? "Passer en mode clair" : "Passer en mode sombre"}
-          onPress={() => setChoix(mode === "sombre" ? "clair" : "sombre")} />
+        <MenuOptions />
       </View>
       {hub ? <Hub fermer={() => setHub(false)} /> : null}
     </>

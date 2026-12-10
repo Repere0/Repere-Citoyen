@@ -6,6 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { CIBLE, PAS, couleurs, feuille } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
+import { useBureau } from "../lib/bureau";
 import { enfonce } from "./mouvement";
 /* LA DROITE DE L'EN-TÊTE D'UN ONGLET (23/11/2026, audit M3) : un écran qui ajoute un bouton (partager) garde la bascule
    et les réglages. Avant, Finances et le Calendrier les perdaient : trois dessins d'en-tête différents. */
@@ -15,6 +16,10 @@ export function DroiteEnTete({ children }: { children?: ReactNode }) {
 
 export function BoutonReglages() {
   const { mode, setChoix } = useTheme();
+  /* 10/12/2026 (porteur) : sur ordinateur, le thème et les réglages vivent dans le menu « Options » de la barre ;
+     les répéter dans l'en-tête de chaque page doublait la barre. Le téléphone garde ses deux boutons. */
+  const { bureau } = useBureau();
+  if (bureau) return null;
   const versClair = mode === "sombre";
   return (
     <>
