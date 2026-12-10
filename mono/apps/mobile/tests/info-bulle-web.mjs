@@ -31,6 +31,7 @@ await page.goto(BASE + "/explorer", { waitUntil: "networkidle" }); await page.wa
 const a = await page.getByTestId("explorer-budget").boundingBox(), r = await page.getByTestId("explorer-recherche").boundingBox();
 verifier(!!a && !!r && Math.abs(a.y - r.y) < 4 && r.x > a.x + a.width, "Explorateur : comptes et recherche côte à côte");
 const centre = a && r ? (a.x + r.x + r.width) / 2 : 0;
-verifier(Math.abs(centre - (240 + (1440 - 240) / 2)) < 40, `Explorateur : contenu centré dans la zone de lecture (milieu à ${Math.round(centre)} px)`);
+/* 10/12/2026 : sans barre latérale (navigation en haut), le milieu de la page est celui de l'écran. */
+verifier(Math.abs(centre - 1440 / 2) < 40, `Explorateur : contenu centré dans la zone de lecture (milieu à ${Math.round(centre)} px)`);
 await nav.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
