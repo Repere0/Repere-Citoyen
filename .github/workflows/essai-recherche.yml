@@ -1,0 +1,29 @@
+# ESSAI DE LA RECHERCHE DOCUMENTAIRE SUR LES DONNÉES PUBLIÉES (porteur, 10/12/2026). Le conteneur de développement ne
+# joint pas le dépôt public des données. Lecture seule : rien n'est publié ; le journal montre les comptes réels.
+name: Essai recherche (données publiées)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/essai-recherche.mjs"
+      - "mono/packages/core/src/explorer.js"
+      - ".github/workflows/essai-recherche.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Chercher « budget »
+        working-directory: mono
+        run: node scripts/essai-recherche.mjs
