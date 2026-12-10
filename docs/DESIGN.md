@@ -37,7 +37,7 @@ La marque Repère s'exprime par sa structure (les anneaux), sa typographie et la
 | Votes | pour `#00A896`, contre `#BE123C`, abstention `#94A3B8` ; daltonien `#0072B2` / `#B35900` / `#6E7781` | un fait (le sens d'un vote) | la position est toujours écrite en toutes lettres ; émeraude jamais en texte |
 | Groupes politiques | `COULEURS_GROUPES` (groupes de l'Assemblée), Sénat par famille | l'identité d'un élu (badge) | jamais un vote, une opinion, un score ; jamais sur un candidat à la présidentielle |
 | Échelons (ADR 0020, teintes « bijou ») | commune `#626a8a`, interco `#0e7490`, département `#b45309`, région `#a8409e`, Parlement `#1d1d1f` (encre du thème en sombre) | un niveau de décision | une teinte par niveau, aucune hiérarchie de valeur |
-| Jauge du budget | clair `#A68A64` (bronze, ADR 0021) / `#A3C9A8` / `#D3D3D3` ; sombre `#A68A64` (bronze, ADR 0021) / `#D4D4D8` / `#6B6B6B` | salaires / investissements / fonctionnement | jamais de rouge automatique pour une hausse (ADR 0015) |
+| Jauge du budget | clair `#8F7450` (bronze foncé, 4:1 sur la carte, ADR 0021) / `#A3C9A8` / `#D3D3D3` ; sombre `#A68A64` (bronze, ADR 0021) / `#D4D4D8` / `#6B6B6B` | salaires / investissements / fonctionnement | jamais de rouge automatique pour une hausse (ADR 0015) |
 | Quiz | juste `#4A7C59`, faux `#AA4A4A` | une bonne réponse publiée | au quiz seul, toujours avec la coche et le mot écrits |
 
 ### 3.2 Les couleurs d'interface

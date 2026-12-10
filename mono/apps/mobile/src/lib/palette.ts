@@ -290,8 +290,9 @@ export const REFLET_AVATAR = { clair: "rgba(255,255,255,0.22)", ombre: "rgba(0,0
    plus visible de l'application ; il devient le gris neutre Zinc-300 #D4D4D8 (12:1 sur la carte). 19 h 14 : l'ardoise bleutée 475569
    de « autres » devient le gris pur #6B6B6B (3,32:1 sur la carte au lieu de 2,34 ; 3,61:1 contre les investissements). */
 export const JAUGE_BUDGET_PAR_MODE = Object.freeze({
-  /* 10/12/2026 (porteur, ADR 0021) : le bleu lavande des salaires devient le même bronze qu'en sombre (« zéro bleu »). */
-  clair: { salaires: "#A68A64", investissement: "#A3C9A8", autres: "#D3D3D3" },
+  /* 10/12/2026 (porteur, ADR 0021) : le bleu lavande des salaires devient un bronze (« zéro bleu ») ; en clair, un bronze
+     plus foncé que celui du sombre, pour tenir 3:1 sur la carte de l'ordinateur (4,00:1 ; le bronze du sombre y faisait 2,97). */
+  clair: { salaires: "#8F7450", investissement: "#A3C9A8", autres: "#D3D3D3" },
   /* 10/12/2026 (porteur, ADR 0021) : l'or des salaires était à ΔE 15 du jaune du groupe EPR. Bronze désaturé : ΔE 50
      et plus de toute couleur de groupe, 37 des investissements, 29 des autres, 5,4:1 sur la carte. L'exemple gris
      chaud proposé a été écarté : ΔE 8 du gris des non-inscrits et 19 seulement des investissements. */

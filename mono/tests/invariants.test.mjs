@@ -169,7 +169,7 @@ test("invariant 7 — palette gelée ; couleurs de groupes seulement dans palett
      (amplitude) ne retient plus : quatre couleurs de données restent. */
   /* 28/11/2026, 19 h 14 : l'ardoise de « autres » devient elle aussi un gris neutre ; trois couleurs de données restent. */
   /* 10/12/2026 (porteur, ADR 0021) : l'or des salaires en sombre (ΔE 15 du jaune du groupe EPR) devient un bronze désaturé. */
-  assert.deepEqual(jauge, ["a68a64", "a3c9a8", "a68a64"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo et ardoise remplacés le 28/11/2026 (ADR 0015), or et lavande remplacés par le bronze le 10/12/2026 (ADR 0021)");
+  assert.deepEqual(jauge, ["8f7450", "a3c9a8", "a68a64"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo et ardoise remplacés le 28/11/2026 (ADR 0015), or et lavande remplacés par le bronze le 10/12/2026 (ADR 0021)");
   /* Accents d'interface et neutres Stitch (09/11/2026) : ces valeurs, dans palette.ts seulement. */
   const blocAccents = (lire("apps/mobile/src/lib/palette.ts").match(/export const ACCENTS_PAR_MODE[\s\S]*?\}\);/) || [""])[0];
   const accents = [...blocAccents.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase()).filter(h => amplitude(h) > AMPLITUDE_MAX);
