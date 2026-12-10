@@ -25,6 +25,7 @@ async function ouvrir(l, h, profil = true) {
 {
   const { ctx, page } = await ouvrir(1280, 360, false);
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.getByTestId("intro-commencer").click(); await page.waitForTimeout(500); /* 10/12/2026 : l'introduction de l'ordinateur d'abord */
   await page.getByLabel("Votre prénom, facultatif").click(); await page.waitForTimeout(700);
   const b = await page.getByTestId("continuer-1").boundingBox();
   verifier(!!b && b.y >= 0 && b.y + b.height <= 360 + 1, `clavier : toucher le prénom amène « Commencer » à l'écran (${b ? Math.round(b.y) + "→" + Math.round(b.y + b.height) : "absent"} pour 360 px)`);

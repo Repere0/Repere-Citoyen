@@ -161,6 +161,8 @@ function construire(m: Mode) {
     /* la réponse d'une carte */
     reponse: { fontFamily: POLICE.titre, fontSize: sz(16), lineHeight: lh(24), color: couleurs.encre },
     corps: { fontFamily: POLICE.texte, fontSize: sz(16), lineHeight: lh(24), color: couleurs.encre },
+    /* Porteur (10/12/2026, docs/DESIGN.md § 3.2) : un lien textuel est blanc ou noir, souligné en gris, jamais ambre. */
+    lien: { fontFamily: POLICE.texteGras, fontSize: sz(16), lineHeight: lh(24), color: couleurs.lien, textDecorationLine: "underline" as const, textDecorationColor: couleurs.sourd },
     note: { fontFamily: POLICE.texte, fontSize: sz(14), lineHeight: lh(20), color: couleurs.sourd },
     /* l'étiquette au-dessus d'une réponse, en capitales */
     etiquette: { fontFamily: POLICE.section, fontSize: sz(12), lineHeight: lh(16), letterSpacing: 0.6, textTransform: "uppercase" as const, color: couleurs.sourd },

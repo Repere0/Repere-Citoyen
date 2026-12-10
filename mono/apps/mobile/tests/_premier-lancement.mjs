@@ -5,6 +5,8 @@
 export async function passerBienvenue(page) {
   await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
   if (!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false))) return false;
+  /* 10/12/2026 (porteur) : sur ordinateur, une introduction (promesse + 3 points) précède la question du prénom. */
+  if (await page.getByTestId("intro-commencer").isVisible().catch(() => false)) await page.getByTestId("intro-commencer").click();
   await page.getByTestId("continuer-1").click();
   await page.getByTestId("barriere-bienvenue").waitFor({ state: "detached", timeout: 10000 });
   await page.waitForLoadState("networkidle").catch(() => {});

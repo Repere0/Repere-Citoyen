@@ -283,13 +283,15 @@ test("votes — aucune couleur de vote n'est employée comme couleur de texte", 
 });
 
 /* ---- Décision du porteur (09/11/2026) : aucun texte souligné dans l'application. Un lien se
-   reconnaît à sa forme (carte, pastille, chevron, icône), pas au soulignement. */
-test("liens — aucun soulignement dans l'application", () => {
+   reconnaît à sa forme (carte, pastille, chevron, icône), pas au soulignement.
+   REMPLACÉE en partie (porteur, 10/12/2026, docs/DESIGN.md § 3.2) : le lien textuel, retiré de l'ambre, est souligné.
+   Le soulignement n'existe qu'à un endroit, le style TYPO.lien de lib/theme.ts ; nulle part ailleurs. */
+test("liens — le soulignement n'existe que dans TYPO.lien", () => {
   const fautes = [];
   for (const f of fichiers(SRC)) {
-    fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/textDecorationLine\s*:/.test(l) && /underline/.test(l)) fautes.push(`${path.relative(RACINE, f)}:${i + 1}`); });
+    fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/textDecorationLine\s*:/.test(l) && /underline/.test(l) && !/^\s*lien: \{/.test(l)) fautes.push(`${path.relative(RACINE, f)}:${i + 1}`); });
   }
-  assert.deepEqual(fautes, [], `texte souligné : ${fautes.join(", ")}`);
+  assert.deepEqual(fautes, [], `texte souligné hors de TYPO.lien : ${fautes.join(", ")}`);
 });
 
 /* ---- Fixtures fictives (09/11/2026) : elles vivent dans mono/tests/fixtures, jamais dans mono/data

@@ -52,3 +52,15 @@ test("ADR 0020 (remplace C14) : la commune ne reprend aucune couleur de la jauge
   const jauge = Object.values(JAUGE_BUDGET_PAR_MODE).flatMap(m => Object.values(m)).map(c => String(c).toLowerCase());
   assert.ok(!jauge.includes(hex), `la commune ${hex} reprend une couleur de la jauge (${jauge.join(", ")})`);
 });
+
+/* Porteur (10/12/2026, docs/DESIGN.md § 3.2) : l'ambre est à ΔE 16 de l'orange du groupe DEM. Il ne colore plus aucun
+   texte cliquable ; un lien est blanc ou noir, souligné (TYPO.lien). L'ambre reste permis pour les icônes et les filets. */
+test("10/12 : aucun texte ne prend l'accent ambre ; les liens textuels passent par TYPO.lien", () => {
+  const fichiers = [];
+  const parcourir = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) parcourir(p); else if (p.endsWith(".tsx")) fichiers.push(p); } };
+  parcourir(path.join(ICI, "../src"));
+  const fautes = [];
+  for (const f of fichiers) fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/<Text\b/.test(l) && /couleurs\.accent/.test(l)) fautes.push(`${path.relative(ICI, f)}:${i + 1}`); });
+  assert.deepEqual(fautes, []);
+  assert.match(lire("lib/theme.ts"), /lien: \{[^}]*textDecorationLine: "underline"/);
+});

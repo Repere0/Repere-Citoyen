@@ -44,15 +44,39 @@ La marque Repère s'exprime par sa structure (les anneaux), sa typographie et la
 
 | Usage | Valeurs | Justification |
 |---|---|---|
-| **Accent ambre** (ADR 0018) | sombre `#E89B4A` (7,8:1 sur `#18181B`) ; clair `#9A5B13` défini, mais l'ordinateur clair utilise le noir `#000000` (`ACCENT_BUREAU_CLAIR`) | réservé aux liens, flèches, icônes d'action, entrée active de la barre latérale, filet de survol, sur ordinateur et tablette en paysage seulement. Il ne code **jamais** une donnée. Teinte 31°, choisie loin de l'or des salaires (46°) et du vert des votes. Gardé par décision du porteur du 10/12/2026. |
+| **Accent ambre** (ADR 0018, restreint le 10/12/2026) | sombre `#E89B4A` (7,8:1 sur `#18181B`) ; clair `#9A5B13` défini, mais l'ordinateur clair utilise le noir `#000000` (`ACCENT_BUREAU_CLAIR`) | **jamais sur un texte cliquable.** Permis seulement pour les icônes non politiques (flèche, partage, information) et les accents structurels (filet de survol, bordure de carte active, cercle intérieur d'un état vide), sur ordinateur et tablette en paysage. Il ne code **jamais** une donnée. Teinte 31°, loin de l'or des salaires (46°) et du vert des votes. |
+| **Liens textuels** (porteur, 10/12/2026) | `couleurs.lien` : `#FAFAFA` en sombre, `#18181B` (téléphone) ou `#000000` (ordinateur) en clair ; texte gras, soulignement discret en gris secondaire (`TYPO.lien`) | un lien se reconnaît à son soulignement, pas à une couleur. Raison : l'ambre est à ΔE 16 de l'orange du groupe Démocrate (mesure ci-dessous) ; un lien ambre près d'un badge DEM pouvait se lire comme une couleur de parti. |
 | Badge « déclaration de candidature » | clair fond `#FFEDD5` / texte `#9A3412` ; sombre `#3B2210` / `#FDBA74` | dit qu'un nom vient d'une annonce relevée, pas de la liste officielle. Une seule teinte pour tous les candidats : ni parti, ni opinion, ni rang. |
 | Hub Outils (ADR 0014) | une teinte pastel par catégorie de service public (`TEINTES_OUTILS`), variante daltonienne | aide à repérer une catégorie ; le nom de la catégorie est toujours écrit ; aucun logo, pour éviter toute apparence d'affiliation. |
 
-**Risque connu, non résolu (relevé le 10/12/2026).** L'ambre (31°), le badge « déclaration » (31°), l'orange du
-groupe Démocrate `DEM #F28C28` (30°) et le cuivre du département `#b45309` (26°) sont de la même famille de teinte.
-Mesuré : la distance RVB entre l'ambre et `DEM` n'est que de 38. Un lien ambre à côté d'un badge DEM peut se lire
-comme une couleur de parti. L'ADR 0018 a comparé l'ambre à l'or et au vert, pas aux couleurs de groupe.
-Décision du porteur requise si le risque doit être traité ; ce document ne le tranche pas.
+### 3.3 Proximité avec les couleurs de groupes (mesuré le 10/12/2026)
+
+Écart perceptuel ΔE (CIE76, Lab) entre chaque couleur non monochrome et la couleur de groupe la plus proche de
+`COULEURS_GROUPES`. Repère : sous 10, deux couleurs se confondent ; de 10 à 20, elles se ressemblent ; au-delà de 24,
+elles se distinguent.
+
+| Couleur | Valeur | Groupe le plus proche | ΔE | Lecture |
+|---|---|---|---|---|
+| **Filet du badge « déclaration » (clair)** | `#FB923C` | DEM `#F28C28` | **5,7** | **se confond** |
+| **Or des salaires, jauge du budget (sombre)** | `#D4AF37` | EPR `#FFC83D` | **15,1** | **se ressemblent** |
+| **Accent ambre (sombre)** | `#E89B4A` | DEM `#F28C28` | **16,3** | **se ressemblent** (d'où la règle des liens) |
+| Échelon département | `#b45309` | DEM | 24,0 | limite |
+| Filet du badge « déclaration » (sombre) | `#C2410C` | LFI `#E63946` | 26,2 | distinct |
+| Échelon intercommunalité | `#0e7490` | HOR `#12B5CB` | 26,2 | distinct |
+| Texte du badge « déclaration » (sombre) | `#FDBA74` | DEM | 28,5 | distinct |
+| Jauge, salaires (clair) | `#8B9DC3` | LR `#3FA2F6` | 28,7 | distinct |
+| Texte du badge « déclaration » (clair) | `#9A3412` | LFI | 30,0 | distinct |
+| Ambre (clair, non utilisé sur l'ordinateur clair) | `#9A5B13` | DEM | 30,9 | distinct |
+| Hub Outils, « Santé » (sombre) | `#4A2238` | GDR `#8F1D3F` | 32,7 | distinct |
+| Échelon région | `#a8409e` | SOC `#FF6FAE` | 33,2 | distinct |
+| Autres pastels du Hub, jauge « investissements », échelon commune | — | — | 35 et plus | distincts |
+
+**Décisions du porteur requises (non tranchées ici) :**
+- le filet orange du badge « déclaration » (ΔE 5,7 avec DEM) s'affiche sur des **candidats** ; or l'invariant 7 interdit
+  une couleur de parti sur un candidat. Il se lit comme l'orange du MoDem ;
+- l'or des salaires en sombre ressemble au jaune du groupe EPR (ΔE 15,1), sur la jauge du budget de chaque commune ;
+- le cuivre du département est à la limite (ΔE 24) de l'orange DEM.
+Le Hub Outils (ADR 0014) n'a aucune teinte proche d'un groupe.
 
 **Justification écartée.** La phrase « l'ambre est la couleur de solennité du Sénat, de Légifrance et de la Cour des
 comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification retenue est celle de l'ADR 0018.
@@ -99,6 +123,9 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 4. **Le logo ne se redessine pas.** Il est en `currentColor` (une seule couleur, celle du texte).
 5. Aucun anneau ne suggère que l'application localise le lecteur : la commune est **choisie**, jamais détectée.
 
+**Écart connu (relevé le 10/12/2026, non corrigé) :** sur l'accueil de l'ordinateur, la carte « Ma commune » montre la
+répartition du budget en **anneau partiel** (jauge circulaire). La règle 1 demande une barre. Décision du porteur requise.
+
 ## 8. Accessibilité
 
 - Cible **WCAG 2.2 AA** : 4,5:1 pour le texte, 3:1 pour les composants et les contours.
@@ -108,4 +135,4 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 ## 9. Ce qui est interdit
 
 Scores, classements, rouge automatique pour une hausse, emojis, couleur de parti sur un candidat, couleur nouvelle
-hors de `palette.ts`, bleu dans les surfaces, barre de défilement interne dans une carte sur ordinateur (porteur, 10/12/2026).
+hors de `palette.ts`, bleu dans les surfaces, ambre sur un texte cliquable (garde : `tests/decisions-ux.test.mjs`), barre de défilement interne dans une carte sur ordinateur (porteur, 10/12/2026).

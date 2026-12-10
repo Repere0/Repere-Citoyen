@@ -8,8 +8,7 @@
  * 25/11/2026 : SVG natif plutôt que Recharts). Couleurs : celles des votes et de la jauge (palette.ts, invariant 7). */
 import { createElement, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { GLOSSAIRE, correspond, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
@@ -45,7 +44,7 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
           style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
           {st => (
             <>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>{lien.texte}</Text>
+              <Text style={TYPO.lien}>{lien.texte}</Text>
               <Ionicons name="arrow-forward" size={18} color={couleurs.accent} style={[{ transform: [{ translateX: (st as { hovered?: boolean }).hovered ? 3 : 0 }] }, TRANSITION]} accessible={false} importantForAccessibility="no" />
             </>
           )}
@@ -300,18 +299,22 @@ const NOMS_DEP: Record<string, string> = { "75": "Paris", "77": "Seine-et-Marne"
    puis « Voir les N communes » ; la liste complète défile dans une boîte de hauteur fixe, sans barre visible, avec un
    fondu en bas. Séparations de 1 px. Ordre de A à Z, jamais une valeur (invariant 3). */
 const COMMUNES_VISIBLES = 6;
+/* 10/12/2026 (porteur : « jamais de barre de défilement dans une carte ») : la liste complète ne défile plus dans une
+   boîte de 264 px ; elle s'allonge par paquets de 24, la recherche reste le chemin court. */
+const PAQUET = 24;
 export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...unknown[]][]; ouvrir: (insee: string, nom: string) => void }) {
   const [dep, setDep] = useState<string | null>(null);
   const [saisie, setSaisie] = useState("");
-  const [toutes, setToutes] = useState(false);
+  const [nb, setNb] = useState(COMMUNES_VISIBLES);
   const liste = useMemo(() => {
     const cherches = motsRecherche(saisie);
     return communes.filter(c => (!dep || departementDe(c[0]) === dep) && (!cherches.length || correspond(cherches, motsCible(c[1]))))
       .sort((a, b) => a[1].localeCompare(b[1], "fr"));
   }, [dep, communes, saisie]);
-  const choisirDep = (d: string | null) => { setDep(d); setToutes(false); };
+  const choisirDep = (d: string | null) => { setDep(d); setNb(COMMUNES_VISIBLES); };
   const actifRecherche = !!saisie.trim();
-  const montrees = toutes ? liste : liste.slice(0, COMMUNES_VISIBLES);
+  const montrees = liste.slice(0, nb);
+  const encore = Math.min(PAQUET, liste.length - montrees.length);
   const ligne = (c: [string, string, ...unknown[]], i: number) => (
     <Pressable key={c[0]} testID="idf-commune" onPress={() => ouvrir(c[0], c[1])} accessibilityRole="button" accessibilityLabel={`Ouvrir ${c[1]}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 44, justifyContent: "center", paddingHorizontal: PAS * 2,
@@ -354,7 +357,7 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
           ))}
         </View>
         <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS * 2 }}>
-          <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setToutes(false); }}
+          <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
             placeholder={dep ? `Une commune en ${NOMS_DEP[dep]}` : "Le nom de votre commune"} placeholderTextColor={couleurs.sourd}
             accessibilityLabel={dep ? `Chercher une commune en ${NOMS_DEP[dep]}` : "Chercher une commune d'Île-de-France"}
             style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
@@ -364,21 +367,12 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
           : (
             <>
               <Text style={TYPO.note}>{liste.length.toLocaleString("fr-FR")} commune{liste.length > 1 ? "s" : ""}{dep ? ` en ${NOMS_DEP[dep]}` : " en Île-de-France"}, de A à Z</Text>
-              {toutes ? (
-                <View style={{ position: "relative" }}>
-                  <ScrollView {...MARQUE_DEFILEMENT} style={{ maxHeight: 264 }} showsVerticalScrollIndicator={false} testID="idf-defilement">
-                    {montrees.map(ligne)}
-                  </ScrollView>
-                  {/* Un fondu en trois paliers, à la couleur de la carte : il dit qu'il reste des communes plus bas. */}
-                  <View testID="idf-fondu" pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}>
-                    {[0.35, 0.7, 0.95].map(o => <View key={o} style={{ height: 8, backgroundColor: couleurs.carte, opacity: o }} />)}
-                  </View>
-                </View>
-              ) : montrees.map(ligne)}
-              {!toutes && liste.length > COMMUNES_VISIBLES ? (
-                <Pressable onPress={() => setToutes(true)} accessibilityRole="button" accessibilityLabel={`Voir les ${liste.length.toLocaleString("fr-FR")} communes`}
+              {montrees.map(ligne)}
+              {encore > 0 ? (
+                <Pressable onPress={() => setNb(n => n + PAQUET)} accessibilityRole="button" testID="idf-plus"
+                  accessibilityLabel={`Voir ${encore} commune${encore > 1 ? "s" : ""} de plus, sur ${liste.length.toLocaleString("fr-FR")}`}
                   style={({ pressed }) => [{ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
-                  <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir les {liste.length.toLocaleString("fr-FR")} communes</Text>
+                  <Text style={TYPO.lien}>Voir {encore} commune{encore > 1 ? "s" : ""} de plus</Text>
                   <Ionicons name="chevron-down" size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
                 </Pressable>
               ) : null}

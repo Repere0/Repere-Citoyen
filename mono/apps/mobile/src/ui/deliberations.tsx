@@ -56,7 +56,7 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
       <Text style={TYPO.corps} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{dateFr(derniere.date)}</Text> · {derniere.sujet}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
         <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} en données ouvertes</Text>
-        <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir →</Text>
+        <Text style={TYPO.lien}>Voir →</Text>
       </View>
     </Pressable>
   );
@@ -115,7 +115,7 @@ export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep:
       {filtrees.length > nombre ? (
         <Pressable onPress={() => setNombre(n => n + PAR_PAGE)} accessibilityRole="button" accessibilityLabel="Voir 5 délibérations de plus"
           style={({ pressed }) => [{ minHeight: CIBLE, alignSelf: "flex-start", justifyContent: "center" }, pressed && enfonce(true)]}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.accent }]}>Voir 5 de plus</Text>
+          <Text style={TYPO.lien}>Voir 5 de plus</Text>
         </Pressable>
       ) : null}
       <Text style={TYPO.micro}>Source : délibérations publiées par la commune en données ouvertes (schéma SCDL), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>

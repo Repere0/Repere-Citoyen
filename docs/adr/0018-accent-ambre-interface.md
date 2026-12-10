@@ -44,3 +44,12 @@ CSS `--accent` (posée par `_layout.tsx`).
 - Écarté : donner à la tablette la barre latérale sans le thème de l'ordinateur. Cela aurait créé une troisième
   interface (composants de l'ordinateur, ambre sur le fond clair du téléphone), jamais vue ni testée.
 - Inchangé : le téléphone, et l'interdit (l'ambre ne code jamais une donnée).
+
+## Amendement du 10 décembre 2026 : plus d'ambre sur un texte cliquable
+
+- Décision du porteur (10/12/2026) : « On retire l'ambre des liens textuels. » Mesuré : l'ambre `#E89B4A` est à ΔE 16,3
+  de l'orange du groupe Démocrate `DEM #F28C28` ; un lien ambre à côté d'un badge DEM pouvait se lire comme une couleur
+  de parti. Ce risque n'avait pas été vérifié le 03/12 (seuls l'or et le vert avaient été comparés).
+- Les liens textuels deviennent blancs (sombre) ou noirs (clair), gras, soulignés en gris secondaire (`TYPO.lien`).
+- L'ambre reste permis pour les icônes non politiques et les accents structurels (filet de survol, bordure de carte
+  active, état vide). Garde : `apps/mobile/tests/decisions-ux.test.mjs`. Inventaire complet : `docs/DESIGN.md` § 3.
