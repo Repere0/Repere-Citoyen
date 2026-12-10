@@ -6,12 +6,12 @@
  * agrégat pré-calculé). Une année non publiée n'est pas inventée : elle n'est pas dans la série. Comparaison factuelle,
  * annoncée comme calcul (invariant 3 amendé, ADR 0002), jamais un rang.
  *
- * RECHERCHE DOCUMENTAIRE : des mots-clés (chaque mot tapé doit commencer un mot du texte, sans accents : la règle de
- * recherche.js), dans les objets des délibérations de la commune et les titres des scrutins publics de l'Assemblée.
+ * RECHERCHE DOCUMENTAIRE : des mots-clés, sans casse ni accents ; chaque mot tapé doit commencer un mot du texte, ou en
+ * être à une faute de frappe près pour 5 lettres et plus (correspondFlou, la règle de la recherche des communes), dans les objets des délibérations de la commune et les titres des scrutins publics de l'Assemblée.
  * Aucune IA, aucun résumé : un extrait du texte publié, sa date, sa sorte. Ordre : la date, la plus récente d'abord. */
 import { valeur } from "./comptes.js";
 import { THEMES_DELIBERATION, themesDeliberation } from "./deliberations.js";
-import { correspond, motsCible, motsRecherche, mots } from "./recherche.js";
+import { correspondFlou, motsCible, motsRecherche, mots } from "./recherche.js";
 
 export const AGREGAT_MEDIANE = 1; /* « Dépenses totales » : le seul agrégat dont la médiane régionale est pré-calculée. */
 
@@ -45,20 +45,32 @@ export function extrait(texte, saisie, longueur = LONGUEUR_EXTRAIT) {
   return `${debut > 0 ? "… " : ""}${coupe.trim()}${debut + longueur < t.length ? " …" : ""}`;
 }
 
+/* ÉQUIVALENCES ÉCRITES (porteur, 10/12/2026) : l'Assemblée n'écrit jamais « budget » dans l'intitulé d'un scrutin, mais
+   « loi de finances » (mesuré sur les 10 381 scrutins publics de la législature : 0 « budget »). Une table fixe, courte,
+   lue ici et dite à l'écran ; aucune machine ne devine un sens. */
+export const EQUIVALENCES_RECHERCHE = { budget: ["finances"], budgets: ["finances"], budgetaire: ["finances"] };
+
 export const THEMES_EXPLORATEUR = THEMES_DELIBERATION.map(t => ({ cle: t.cle, libelle: t.libelle }));
 
 /** @param {{ saisie: string, theme?: string | null, annee?: string | null, deliberations?: {id: string, date: string, sujet: string, matiere?: string | null, lien_source?: string | null}[], scrutins?: {n: string, d: string, t: string}[], max?: number }} entree */
 export function rechercheDocumentaire({ saisie, theme = null, annee = null, deliberations = [], scrutins = [], max = 50 }) {
   const cherches = motsRecherche(saisie);
-  if (!cherches.length || mots(saisie).join("").length < 2) return { resultats: [], total: 0 };
-  const garde = (texte, date) => correspond(cherches, motsCible(texte))
+  if (!cherches.length || mots(saisie).join("").length < 2) return { resultats: [], total: 0, equivalences: [] };
+  const variantes = [cherches];
+  const equivalences = [];
+  cherches.forEach((m, i) => (EQUIVALENCES_RECHERCHE[m] || []).forEach(e => {
+    variantes.push(cherches.map((x, j) => (j === i ? e : x)));
+    equivalences.push([m, e]);
+  }));
+  const pour = [saisie, ...equivalences.map(e => e[1])].join(" ");
+  const garde = (texte, date) => variantes.some(v => correspondFlou(v, motsCible(texte)))
     && (!annee || String(date).slice(0, 4) === String(annee))
     && (!theme || themesDeliberation({ sujet: texte }).includes(theme));
   const tous = [
     ...deliberations.filter(d => d && d.sujet && garde([d.sujet, d.matiere].filter(Boolean).join(" "), d.date))
-      .map(d => ({ sorte: "deliberation", d: String(d.date).slice(0, 10), extrait: extrait(d.sujet, saisie), cle: String(d.id), lien: d.lien_source || null })),
+      .map(d => ({ sorte: "deliberation", d: String(d.date).slice(0, 10), extrait: extrait(d.sujet, pour), cle: String(d.id), lien: d.lien_source || null })),
     ...scrutins.filter(s => s && s.t && garde(s.t, s.d))
-      .map(s => ({ sorte: "vote", d: String(s.d).slice(0, 10), extrait: extrait(s.t, saisie), cle: String(s.n), lien: null })),
+      .map(s => ({ sorte: "vote", d: String(s.d).slice(0, 10), extrait: extrait(s.t, pour), cle: String(s.n), lien: null })),
   ].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0) || a.sorte.localeCompare(b.sorte) || a.cle.localeCompare(b.cle));
-  return { resultats: tous.slice(0, max), total: tous.length };
+  return { resultats: tous.slice(0, max), total: tous.length, equivalences };
 }

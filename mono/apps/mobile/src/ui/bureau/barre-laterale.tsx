@@ -15,14 +15,15 @@ import { enfonce } from "../mouvement";
 type Icone = keyof typeof Ionicons.glyphMap;
 /* Porteur, 03/12/2026 (refonte desktop) : sept entrées. Finances n'en a plus : le budget est dans « Ma commune »
    (page en trois colonnes) ; le dictionnaire reste à un clic depuis le quiz et le cockpit. */
-export const ENTREES: { chemin: string; texte: string; icone: Icone; actif?: (c: string) => boolean }[] = [
+export const ENTREES: { chemin: string; texte: string; icone: Icone; actif?: (c: string) => boolean; enAvant?: boolean }[] = [
   { chemin: "/", texte: "Accueil", icone: "home-outline", actif: c => c === "/" },
   { chemin: "/chez-vous", texte: "Ma commune", icone: "location-outline" },
+  /* 09/12/2026 (porteur, lot 3 de la V2) : comptes exercice par exercice et recherche dans les décisions. 10/12/2026
+     (porteur, P1) : remontée sous « Ma commune », dessinée en bouton (filet, icône ambre, ADR 0018) pour ressortir. */
+  { chemin: "/explorer", texte: "Explorer les données", icone: "analytics-outline", enAvant: true },
   { chemin: "/qui-decide", texte: "Qui décide", icone: "business-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", icone: "megaphone-outline" },
   { chemin: "/a-venir", texte: "Le calendrier", icone: "calendar-outline" },
-  /* 09/12/2026 (porteur, lot 3 de la V2) : comptes exercice par exercice et recherche dans les décisions. */
-  { chemin: "/explorer", texte: "Explorer", icone: "analytics-outline" },
   { chemin: "/quiz", texte: "Quiz", icone: "school-outline" },
   { chemin: "/outils", texte: "Outils", icone: "apps-outline" },
 ];
@@ -37,10 +38,11 @@ function Entree({ e, chemin }: { e: (typeof ENTREES)[number]; chemin: string }) 
     <Pressable onPress={() => router.navigate(e.chemin as never)} accessibilityRole="link" accessibilityLabel={e.texte}
       aria-current={actif ? "page" : undefined} testID={`barre-${e.chemin.replace(/\W/g, "") || "accueil"}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 4, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 3,
-        borderRadius: RAYON.bloc - 4, backgroundColor: actif ? couleurs.voile : hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+        borderRadius: RAYON.bloc - 4, backgroundColor: actif ? couleurs.voile : hovered ? couleurs.voile : "transparent" },
+        e.enAvant ? { borderWidth: 1, borderColor: couleurs.trait, marginVertical: 2 } : null, TRANSITION, pressed && enfonce(true)]}>
       {/* Une seule famille d'icônes (contour, 20 px), active ou non : l'état se lit au fond et à l'encre. */}
-      <Ionicons name={e.icone} size={20} color={actif ? couleurs.accent : couleurs.sourd} accessible={false} importantForAccessibility="no" />
-      <Text style={[TYPO.note, { fontSize: 14, color: actif ? couleurs.encre : couleurs.sourd, fontFamily: actif ? POLICE.section : POLICE.texteMoyen }]}>{e.texte}</Text>
+      <Ionicons name={e.icone} size={20} color={actif || e.enAvant ? couleurs.accent : couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      <Text style={[TYPO.note, { fontSize: 14, color: actif || e.enAvant ? couleurs.encre : couleurs.sourd, fontFamily: actif || e.enAvant ? POLICE.section : POLICE.texteMoyen }]}>{e.texte}</Text>
     </Pressable>
   );
 }

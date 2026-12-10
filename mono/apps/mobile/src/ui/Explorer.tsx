@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { AGREGAT_MEDIANE, THEMES_EXPLORATEUR, dateFr, de, deliberationsCommune, rechercheDocumentaire, serieBudget, titreLisible } from "@repere/core";
-import { chargerAgregatsRegionaux, chargerCatalogueScrutins, chargerDeliberations } from "../lib/donnees";
+import { chargerAgregatsRegionaux, chargerCatalogueScrutins, chargerDeliberations, chargerScrutinsIndex } from "../lib/donnees";
 import { phrasesMoyenne, type Moyenne } from "../lib/moyenne";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
@@ -63,10 +63,14 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
     if (!saisie.trim() || demande) return;
     setDemande(true);
     const rien = { donnees: null };
-    Promise.all([chargerDeliberations(dep).catch(() => rien), chargerCatalogueScrutins().catch(() => rien)]).then(([d, c]) => {
+    /* 10/12/2026 (porteur, P0) : les votes cherchés sont TOUS les scrutins publics de la législature (scrutins-index.json,
+       celui de la recherche générale), et non les douze du catalogue de l'accueil ; le catalogue reste le repli. */
+    Promise.all([chargerDeliberations(dep).catch(() => rien), chargerScrutinsIndex().catch(() => rien), chargerCatalogueScrutins().catch(() => rien)]).then(([d, i, c]) => {
+      const liste = (x: unknown) => ((x as { scrutins?: { n: string; d: string; t: string }[] } | null)?.scrutins || []);
+      const index = liste(i.donnees);
       setFichiers({
         deliberations: d.donnees ? deliberationsCommune(d.donnees as { decisions?: object[] }, insee) as never : [],
-        scrutins: c.donnees ? ((c.donnees as { scrutins?: { n: string; d: string; t: string }[] }).scrutins || []).map(x => ({ ...x, t: titreLisible(x.t) })) : [],
+        scrutins: (index.length ? index : liste(c.donnees)).map(x => ({ ...x, t: titreLisible(x.t) })),
       });
     });
   }, [saisie, demande, dep, insee]);
@@ -133,8 +137,20 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         </View>
         {!saisie.trim() ? null : !recherche ? <Text style={TYPO.note}>Lecture des fichiers…</Text> : (
           <>
+            {/* 10/12/2026 (porteur, P0) : « budget » à Paris ne trouvait rien, et la phrase laissait croire que les délibérations
+                avaient été lues : Paris ne publie pas les siennes dans le format que Repère lit (schéma SCDL). On le dit. */}
+            {fichiers && fichiers.deliberations.length === 0 ? (
+              <Text testID="explorer-sans-deliberations" style={[TYPO.note, { color: couleurs.encre }]}>
+                Les délibérations {de(nom)} ne sont pas encore publiées en données ouvertes dans un format que Repère sait lire : la recherche porte sur les {fichiers.scrutins.length.toLocaleString("fr-FR")} scrutins publics de l'Assemblée nationale.
+              </Text>
+            ) : null}
+            {recherche.equivalences.length ? (
+              <Text testID="explorer-equivalence" style={TYPO.note}>
+                {recherche.equivalences.map(([m, e]) => `« ${m} » cherche aussi « ${e} » : l'Assemblée écrit « loi de finances », jamais « budget ».`).join(" ")}
+              </Text>
+            ) : null}
             <Text testID="explorer-compte" style={TYPO.note}>
-              {recherche.total === 0 ? `Aucune délibération ni aucun vote ne contient « ${saisie.trim()} »${annee ? ` en ${annee}` : ""}.`
+              {recherche.total === 0 ? `${fichiers && fichiers.deliberations.length ? "Aucune délibération ni aucun vote" : "Aucun vote"} ne contient « ${saisie.trim()} »${annee ? ` en ${annee}` : ""}${theme ? " dans ce thème" : ""}.`
                 : `${recherche.total} résultat${recherche.total > 1 ? "s" : ""}${recherche.total > recherche.resultats.length ? `, les ${recherche.resultats.length} plus récents affichés` : ""}, du plus récent au plus ancien.`}
             </Text>
             {recherche.resultats.map(x => (
