@@ -9,6 +9,8 @@ genere: true
 
 ### PR ouvertes
 
+- [#117](https://github.com/Repere0/Repere-Citoyen/pull/117) Design system v3 : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC
+- [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
 - [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
@@ -23,6 +25,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`00f4b4f`](https://github.com/Repere0/Repere-Citoyen/commit/00f4b4f2a960f7b75fd6d29c35b813e93cce549d) 2026-12-10 — Vote : la légende affiche toujours Pour, Contre et Abstention, même à 0 (#118)
+- [`99dc84f`](https://github.com/Repere0/Repere-Citoyen/commit/99dc84f1ade65f391d331f78a64126979c50ae86) 2026-12-10 — fix(vote) : la légende de la barre de vote affiche toujours Pour, Contre et Abstention, même à 0
+- [`c1268ac`](https://github.com/Repere0/Repere-Citoyen/commit/c1268aca21e09f0555beded0706523a217f34be1) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`6f4c546`](https://github.com/Repere0/Repere-Citoyen/commit/6f4c546e3c188ee2c83eabda83d637eeb2ef4e91) 2026-12-10 — Collecte du 10/12/2026
 - [`56f4596`](https://github.com/Repere0/Repere-Citoyen/commit/56f45965f6cfa8bf501feab333ad27cf95468f64) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`639058f`](https://github.com/Repere0/Repere-Citoyen/commit/639058fbe4758573142d46a8f82dc171741995b4) 2026-12-10 — Merge pull request #115 from Repere0/ci/collecte-secours
@@ -35,7 +40,4 @@ genere: true
 - [`8422566`](https://github.com/Repere0/Repere-Citoyen/commit/8422566a60f5fb0f2147c3febb237e48508dd207) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`3d88754`](https://github.com/Repere0/Repere-Citoyen/commit/3d88754e1ba72a61c3c4f1e04444f331c9c5820d) 2026-12-10 — Fusion de main (#112) dans feat/desktop-identite-unique
 - [`ad887bc`](https://github.com/Repere0/Repere-Citoyen/commit/ad887bcc635d6a12464f5002a82792e60ce52bfa) 2026-12-10 — Ordinateur : navigation « A + B + C » (barre en haut, hub des cercles, Ctrl K vers les pages), motif des cercles
-- [`2532ec0`](https://github.com/Repere0/Repere-Citoyen/commit/2532ec07d2164e57734b892f66578c3d443d00f4) 2026-12-10 — Merge pull request #112 from Repere0/fix/explorateur-recherche-ux
-- [`aa5ea76`](https://github.com/Repere0/Repere-Citoyen/commit/aa5ea76642cb0286a4747e9e162fdd9b6e5a4e1e) 2026-12-09 — Ordinateur : bulles d'aide au premier plan, Explorateur sans colonne vide (captures 04 et 09)
-- [`f7852ab`](https://github.com/Repere0/Repere-Citoyen/commit/f7852ab8fc70b8309f0da19232a385c517bc5688) 2026-12-09 — Explorateur : recherche réparée sur données réelles (P0) et accès visible (P1)
 
