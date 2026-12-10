@@ -69,6 +69,17 @@ function BoutonRond({ icone, etiquette, onPress, testID, lien = false }: { icone
   );
 }
 
+function LigneMenu({ icone, texte, onPress, testID, lien = false }: { icone: Icone; texte: string; onPress: () => void; testID?: string; lien?: boolean }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole={lien ? "link" : "button"} accessibilityLabel={texte} testID={testID}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 4, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 3,
+        borderRadius: RAYON.bloc - 4, backgroundColor: hovered ? couleurs.voile : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+      <Ionicons name={icone} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      <Text style={[TYPO.note, { fontSize: 14, color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{texte}</Text>
+    </Pressable>
+  );
+}
+
 /* C. LA RECHERCHE GLOBALE : Ctrl K (Cmd K) depuis n'importe quel écran ; elle trouve aussi les pages. */
 function Recherche({ compacte }: { compacte: boolean }) {
   useEffect(() => {
@@ -155,11 +166,19 @@ export function BarreNavigation() {
   const { mode, setChoix } = useTheme();
   const { width } = useWindowDimensions();
   const [hub, setHub] = useState(false);
+  const [menu, setMenu] = useState(false);
   const reduit = useMouvementReduit();
+  /* Le menu se ferme avec Échap, et à chaque changement de page. */
+  useEffect(() => {
+    if (!menu || Platform.OS !== "web" || typeof window === "undefined") return undefined;
+    const echap = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", echap);
+    return () => window.removeEventListener("keydown", echap);
+  }, [menu]);
   /* Sous 1 440 px, les pastilles perdent leur icône, la recherche son mot, le logo son nom : tout tient sur une ligne
      dès 1 024 (mesuré : à 1 280 px, avec les icônes, les pastilles débordaient sur le logo et la recherche). */
   const large = width >= LARGE_NAV;
-  useEffect(() => { setHub(false); }, [chemin]);
+  useEffect(() => { setHub(false); setMenu(false); }, [chemin]);
   return (
     <>
       <View testID="barre-navigation" role={Platform.OS === "web" ? "navigation" : undefined} aria-label="Navigation principale"
@@ -180,9 +199,23 @@ export function BarreNavigation() {
           {ENTREES.map(e => <Pastille key={e.chemin} e={e} chemin={chemin} icones={large} />)}
         </View>
         <Recherche compacte={!large} />
-        {BAS.map(e => <BoutonRond key={e.chemin} icone={e.icone} etiquette={e.texte} testID={`barre-${e.chemin.replace(/\W/g, "")}`} lien onPress={() => router.navigate(e.chemin as never)} />)}
-        <BoutonRond icone={mode === "sombre" ? "sunny-outline" : "moon-outline"} etiquette={mode === "sombre" ? "Passer en mode clair" : "Passer en mode sombre"}
-          onPress={() => setChoix(mode === "sombre" ? "clair" : "sombre")} />
+        {/* 10/12/2026 (porteur, P0) : Réglages, Soutenir et le thème sont regroupés dans un menu, à droite. */}
+        <View style={{ position: "relative" }}>
+          <BoutonRond icone="ellipsis-horizontal" etiquette={menu ? "Fermer le menu" : "Plus : réglages, soutenir, thème"} testID="barre-menu"
+            onPress={() => setMenu(m => !m)} />
+          {menu ? (
+            <View testID="barre-menu-liste" role={Platform.OS === "web" ? "menu" : undefined}
+              style={{ position: "absolute", top: CIBLE, right: 0, minWidth: 220, padding: PAS * 2, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1,
+                borderColor: couleurs.trait, backgroundColor: couleurs.carte, zIndex: 50, ...OMBRE }}>
+              {BAS.map(e => (
+                <LigneMenu key={e.chemin} icone={e.icone} texte={e.texte} lien testID={`barre-${e.chemin.replace(/\W/g, "")}`}
+                  onPress={() => { setMenu(false); router.navigate(e.chemin as never); }} />
+              ))}
+              <LigneMenu icone={mode === "sombre" ? "sunny-outline" : "moon-outline"} texte={mode === "sombre" ? "Passer en mode clair" : "Passer en mode sombre"}
+                onPress={() => { setMenu(false); setChoix(mode === "sombre" ? "clair" : "sombre"); }} />
+            </View>
+          ) : null}
+        </View>
       </View>
       {hub ? <Hub fermer={() => setHub(false)} /> : null}
     </>

@@ -30,12 +30,12 @@ for (const chemin of CHEMINS) {
   await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   const avant = await fondsSous(page);
   verifier(avant.body === "rgb(9, 9, 11)", `${chemin} : body sombre au départ (${avant.body})`);
-  const bouton = page.getByTestId("barre-navigation").getByRole("button", { name: "Passer en mode clair" });
+  const bouton = (await page.getByTestId("barre-menu").click(), page.getByTestId("barre-menu-liste").getByRole("button", { name: "Passer en mode clair" }));
   await bouton.click(); await page.waitForTimeout(600);
   const apres = await fondsSous(page);
   verifier(apres.body === "rgb(255, 255, 255)", `${chemin} : body #FFFFFF après « Mode clair » (${apres.body})`);
   verifier(apres.sombres.length === 0, `${chemin} : aucune zone sombre ne reste au centre${apres.sombres.length ? " : " + apres.sombres.slice(0, 2).join(" ; ") : ""}`);
-  await page.getByTestId("barre-navigation").getByRole("button", { name: "Passer en mode sombre" }).click(); await page.waitForTimeout(600);
+  await (await page.getByTestId("barre-menu").click(), page.getByTestId("barre-menu-liste").getByRole("button", { name: "Passer en mode sombre" })).click(); await page.waitForTimeout(600);
   const retour = await fondsSous(page);
   verifier(retour.body === "rgb(9, 9, 11)", `${chemin} : retour au sombre (${retour.body})`);
   await ctx.close();

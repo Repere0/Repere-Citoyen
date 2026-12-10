@@ -18,11 +18,20 @@ export function useFiletCarte(): object {
 
 export const LARGEUR_MAX_BUREAU = 1600;
 
-export function EcranBureau({ children, testID = "page-bureau" }: { children: ReactNode; testID?: string }) {
+/* « defilable » (porteur, 10/12/2026, P0 : « pas de défilement dans les cartes ») : l'écran tient dans la fenêtre quand
+   son contenu y tient ; sinon c'est la PAGE qui défile, jamais une carte (une commune qui publie beaucoup de
+   délibérations, une petite fenêtre). */
+export function EcranBureau({ children, testID = "page-bureau", defilable = false }: { children: ReactNode; testID?: string; defilable?: boolean }) {
   useTheme();
+  const interieur = { width: "100%" as const, maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center" as const, paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 };
+  if (defilable) return (
+    <ScrollView {...MARQUE_DEFILEMENT} testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }} contentContainerStyle={[interieur, { flexGrow: 1, paddingBottom: PAS * 4 }]}>
+      {children}
+    </ScrollView>
+  );
   return (
     <View testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
-      <View style={{ flex: 1, minHeight: 0, width: "100%", maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center", paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 }}>
+      <View style={[interieur, { flex: 1, minHeight: 0 }]}>
         {children}
       </View>
     </View>
@@ -40,9 +49,16 @@ export function Colonnes({ parts, children, testID }: { parts: number[]; childre
   );
 }
 
-/* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte. */
-export function Panneau({ children, testID, nu = false }: { children: ReactNode; testID?: string; nu?: boolean }) {
+/* Un panneau : une surface qui défile seule quand son contenu dépasse. « nu » : sans fond de carte.
+   « fixe » (porteur, 10/12/2026, P0) : jamais de défilement interne ; le panneau prend la hauteur de son contenu, avec
+   des écarts plus serrés (12 px). Les fils longs (votes du Parlement) gardent leur défilement. */
+export function Panneau({ children, testID, nu = false, fixe = false }: { children: ReactNode; testID?: string; nu?: boolean; fixe?: boolean }) {
   const filet = useFiletCarte();
+  if (fixe) return (
+    <View {...(nu ? {} : CARTE)} testID={testID} style={[{ padding: nu ? 0 : PAS * 6, gap: PAS * 3 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, ...filet }]}>
+      {children}
+    </View>
+  );
   return (
     <ScrollView {...MARQUE_DEFILEMENT} {...(nu ? {} : CARTE)} testID={testID} style={[{ flex: 1, minHeight: 0 }, !nu && { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, ...filet }]}
       contentContainerStyle={{ padding: nu ? 0 : PAS * 6, gap: PAS * 4 }}>

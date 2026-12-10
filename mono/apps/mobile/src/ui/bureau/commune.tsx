@@ -29,7 +29,6 @@ import { Decideurs } from "../decideurs";
 import { DateDonnee } from "../fraicheur";
 import { PastilleSource } from "../source";
 import { BarreBudget } from "../visuels";
-import { EnClair } from "./tableau-de-bord";
 import { Colonnes, EcranBureau, Panneau, useFiletCarte } from "./panneaux";
 import { niveauTitre } from "../titre";
 import { enfonce } from "../mouvement";
@@ -106,14 +105,14 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
   const filet = useFiletCarte();
   return (
-    <EcranBureau testID="page-commune">
+    <EcranBureau testID="page-commune" defilable>
       {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
       <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice} srcComptes={d.srcComptes}
         producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
       {/* 09/12/2026 (porteur, mega-patch v3 : « le budget mis en avant ») : 3 / 5 / 3 au lieu de 3 / 4 / 3. */}
       <Colonnes parts={[3, 5, 3]} testID="colonnes-commune">
         {/* 1. QUI */}
-        <Panneau nu testID="panneau-qui">
+        <Panneau nu fixe testID="panneau-qui">
           <View>
             <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
@@ -132,12 +131,24 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
           <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
+          {/* 10/12/2026 (porteur, P0) : les projets aidés passent dans cette colonne, trop courte ; la colonne du budget
+              tient ainsi dans la fenêtre sans défiler (1 101 px de contenu pour 738, mesuré). */}
+          {projets.length ? (
+            <View style={{ gap: PAS * 2 }}>
+              <Titre texte="Projets aidés par l'État" />
+              {projets.map((x, i) => {
+                const f = financementProjet(x.p);
+                return <Text key={i} style={TYPO.corps} numberOfLines={2}>{String(x.p?.intitule || "")}{x.p?.annee ? ` (${x.p.annee})` : ""}{(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}</Text>;
+              })}
+            </View>
+          ) : null}
+
           {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, chargées à l'ouverture de la commune seulement. */}
           {choix ? <DeliberationsRecentes insee={choix.insee} dep={d.dep} nom={nom} /> : null}
         </Panneau>
 
         {/* 2. L'ARGENT */}
-        <Panneau testID="panneau-budget">
+        <Panneau fixe testID="panneau-budget">
           <Titre texte={d.exercice ? `Le budget ${de(nom)}, ${d.exercice.an}` : `Le budget ${de(nom)}`} />
           {d.exercice && hab && hab.depenses !== null ? (
             <>
@@ -156,28 +167,22 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               </View>
               <Evolution comptes={d.fiche?.comptes} />
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
-              <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
+              {/* 10/12/2026 (porteur, P0) : les deux suites sur une ligne (le détail, raccourci) ; « Investir, ça veut dire
+                  quoi ? » reste dans la bulle de « Investissement » (dictionnaire), sans ligne de plus. */}
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 }}>
+                <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
+                <Bouton texte="Le budget en détail" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
+              </View>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
                 {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
               </View>
-              <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" />
             </>
           ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
-          {projets.length ? (
-            <View style={{ gap: PAS * 2 }}>
-              <Titre texte="Projets aidés par l'État" />
-              {projets.map((x, i) => {
-                const f = financementProjet(x.p);
-                return <Text key={i} style={TYPO.corps} numberOfLines={2}>{String(x.p?.intitule || "")}{x.p?.annee ? ` (${x.p.annee})` : ""}{(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}</Text>;
-              })}
-            </View>
-          ) : null}
-          <Bouton texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
         </Panneau>
 
         {/* 3. CE QUI SE PASSE (porteur, 08/12/2026 : l'actu à droite) : le Repère du jour d'abord, puis la ville, puis le Parlement. */}
-        <Panneau nu testID="panneau-actus">
+        <Panneau nu fixe testID="panneau-actus">
           <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
           {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
           <Titre texte="Au Parlement" />
