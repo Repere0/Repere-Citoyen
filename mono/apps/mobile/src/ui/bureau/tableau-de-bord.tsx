@@ -290,9 +290,13 @@ function LeSaviezVous() {
    relative, pas leur forme. Les vrais contours (IGN, Licence ouverte) demandent un fichier que la collecte ne publie
    pas : on ne dessine pas une forme inventée en la présentant comme réelle, et la source le dit. Un département
    ouvre la liste de ses communes, de A à Z (aucun tri par une valeur, invariant 3). */
-const PLAN: [string, number, number][] = [ // code, colonne, ligne (grille 4 x 3)
-  ["95", 1, 0], ["78", 0, 1], ["92", 1, 1], ["75", 2, 1], ["93", 3, 1], ["91", 1, 2], ["94", 2, 2], ["77", 3, 2],
+/* 10/12/2026 (porteur, P0 : « les tuiles sont énormes, c'est le chaos ») : une grille 3 x 3 de petites cases, Paris au
+   centre, chaque département à sa place cardinale approximative (78 nord-ouest, 95 nord, 93 nord-est, 92 ouest,
+   77 est, 91 sud-ouest, 94 sud) ; la case sud-est reste vide. Un plan, pas une carte : la légende le dit. */
+const PLAN: [string, number, number][] = [ // code, colonne, ligne (grille 3 x 3)
+  ["78", 0, 0], ["95", 1, 0], ["93", 2, 0], ["92", 0, 1], ["75", 1, 1], ["77", 2, 1], ["91", 0, 2], ["94", 1, 2],
 ];
+const CASE = { largeur: 104, hauteur: 64 };
 const NOMS_DEP: Record<string, string> = { "75": "Paris", "77": "Seine-et-Marne", "78": "Yvelines", "91": "Essonne", "92": "Hauts-de-Seine", "93": "Seine-Saint-Denis", "94": "Val-de-Marne", "95": "Val-d'Oise" };
 
 /* 09/12/2026, 12 h 33 (porteur : « une scrollbar native grise très moche », « les deux autres cartes s'étirent ») :
@@ -324,34 +328,42 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
       source="Plan schématique : chaque case est un département à sa place relative, pas sa forme réelle. Communes : découpage administratif Etalab.">
       <View style={{ flexDirection: "row", gap: PAS * 6, flexWrap: "wrap" }}>
         {/* minWidth 0 (09/12) : à 320, la grille dépassait de la carte depuis l'élargissement de « Qui décide » (#98). */}
-        <View style={{ flexGrow: 3, flexBasis: "100%", minWidth: 0, gap: PAS }} accessibilityRole="radiogroup" aria-label="Départements d'Île-de-France">
+        {/* Un fond discret : les anneaux du logo, comme les couronnes autour de Paris (décoratif, caché aux lecteurs). */}
+        <View style={{ flexBasis: "100%", alignItems: "center", justifyContent: "center", paddingVertical: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile, overflow: "hidden" }}>
+        {[300, 200].map(d => (
+          <View key={d} pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" aria-hidden
+            style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: 1, borderColor: couleurs.trait }} />
+        ))}
+        <View testID="idf-grille" style={{ gap: PAS * 2 }} accessibilityRole="radiogroup" aria-label="Départements d'Île-de-France">
           {[0, 1, 2].map(ligne => (
-            <View key={ligne} style={{ flexDirection: "row", gap: PAS }}>
-              {[0, 1, 2, 3].map(col => {
+            <View key={ligne} style={{ flexDirection: "row", gap: PAS * 2 }}>
+              {[0, 1, 2].map(col => {
                 const x = PLAN.find(p => p[1] === col && p[2] === ligne);
                 /* Chaque case dans un emballage identique, pleine ou vide : sans lui, les rangées à case vide
                    (95 ; 91, 94, 77) se décalaient de 14 px par rapport à la rangée pleine (mesuré le 26/11). */
-                if (!x) return <View key={col} style={{ flex: 1, flexBasis: 0, minWidth: 0 }} />;
+                if (!x) return <View key={col} style={{ width: CASE.largeur, height: CASE.hauteur }} />;
                 const actif = dep === x[0];
                 return (
-                  <View key={col} style={{ flex: 1, flexBasis: 0, minWidth: 0 }}>
+                  <View key={col} style={{ width: CASE.largeur }}>
                   <Pressable onPress={() => choisirDep(actif ? null : x[0])} accessibilityRole="radio" accessibilityState={{ checked: actif }} aria-checked={actif}
                     accessibilityLabel={`${NOMS_DEP[x[0]]} (${x[0]})`} testID={`dep-${x[0]}`}
                     /* 09/12/2026 (porteur, mega-patch v3 : « un code couleur léger par département ») : chaque case prend la
                        teinte de l'échelon département (cuivre, ADR 0020), la même pour les huit : une couleur par
                        département serait une palette neuve (invariant 7) et pourrait se lire comme un ordre de valeur. Choisie,
                        la case passe au cuivre plein, texte blanc (5:1). */
-                    style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: 72, paddingVertical: PAS * 2, paddingHorizontal: PAS, borderRadius: RAYON.bloc, justifyContent: "center",
+                    style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ height: CASE.hauteur, paddingHorizontal: PAS, borderRadius: RAYON.bloc - 4, justifyContent: "center", alignItems: "center",
                       borderWidth: 1, borderColor: actif || hovered ? couleurs.dept : couleurs.trait, backgroundColor: actif ? couleurs.dept : TEINTES.dept }, TRANSITION, pressed && enfonce(true)]}>
-                    <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: actif ? couleurs.blanc : couleurs.encre }]}>{x[0]}</Text>
-                    {/* Le nom entier, coupé aux traits d'union (« Seine- / Saint- / Denis »), jamais tronqué. */}
-                    <Text style={[TYPO.micro, { color: actif ? couleurs.blanc : couleurs.encre }]}>{NOMS_DEP[x[0]].replace(/-/g, "-\u200B")}</Text>
+                    {/* Le numéro, puis le nom entier. */}
+                    <Text style={[TYPO.reponse, { color: actif ? couleurs.blanc : couleurs.encre }]}>{x[0]}</Text>
+                    {/* Le nom entier, coupé aux traits d'union (« Seine-Saint- / Denis »), jamais abrégé. */}
+                    <Text numberOfLines={2} style={[TYPO.micro, { fontSize: 12, lineHeight: 14, textAlign: "center", color: actif ? couleurs.blanc : couleurs.sourd }]}>{NOMS_DEP[x[0]].replace(/-/g, "-\u200B")}</Text>
                   </Pressable>
                   </View>
                 );
               })}
             </View>
           ))}
+        </View>
         </View>
         <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS * 2 }}>
           <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setToutes(false); }}
@@ -431,7 +443,7 @@ function Filigrane() {
     <View testID="filigrane-cercles" pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" aria-hidden
       style={{ position: "absolute", top: -260, right: -220, width: 720, height: 720, alignItems: "center", justifyContent: "center", zIndex: -1 }}>
       {anneaux.map((d, i) => (
-        <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: i === anneaux.length - 1 ? 24 : 2, borderColor: couleurs.trait, opacity: 0.55 }} />
+        <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: i === anneaux.length - 1 ? 24 : 2, borderColor: couleurs.trait, opacity: 0.25 }} />
       ))}
     </View>
   );

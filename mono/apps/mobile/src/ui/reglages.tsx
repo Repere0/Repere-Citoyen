@@ -4,13 +4,17 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
+import { useBureau } from "../lib/bureau";
 import { CIBLE, PAS, couleurs, feuille } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { enfonce } from "./mouvement";
 /* LA DROITE DE L'EN-TÊTE D'UN ONGLET (23/11/2026, audit M3) : un écran qui ajoute un bouton (partager) garde la bascule
    et les réglages. Avant, Finances et le Calendrier les perdaient : trois dessins d'en-tête différents. */
 export function DroiteEnTete({ children }: { children?: ReactNode }) {
-  return <View style={{ flexDirection: "row", alignItems: "center", marginRight: PAS }}>{children}<BoutonReglages /></View>;
+  /* 10/12/2026 (porteur, P0) : sur l'ordinateur, le thème et les réglages sont dans le menu de la barre du haut ; l'en-tête
+     de l'écran ne les répète pas (deux lunes et deux roues à l'écran, capture du 10/12). */
+  const { bureau } = useBureau();
+  return <View style={{ flexDirection: "row", alignItems: "center", marginRight: PAS }}>{children}{bureau ? null : <BoutonReglages />}</View>;
 }
 
 export function BoutonReglages() {

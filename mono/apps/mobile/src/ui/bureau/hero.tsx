@@ -43,16 +43,19 @@ export function HeroBureau({ actif, logo = false, compact = false, children }: {
   );
   const fermer = () => { if (!profil) passer(); setTour(false); };
   return (
-    <View testID="hero" style={{ gap: PAS * 8, paddingTop: PAS * 10, paddingBottom: PAS * 2 }}>
+    /* 10/12/2026 (porteur, P0, « above the fold ») : marges resserrées, le logo sur la ligne du titre (−150 px environ). */
+    <View testID="hero" style={{ gap: PAS * 4, paddingTop: PAS * 4, paddingBottom: PAS * 2 }}>
       <View style={{ gap: PAS * 3, maxWidth: 880 }}>
         {/* Onboarding (porteur, 26/11/2026) : sans commune choisie, le logo en tête, puis la recherche et la carte. */}
-        {logo ? <View testID="hero-logo" style={{ marginBottom: PAS * 4 }}><Logo size={56} /></View> : null}
+        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 4 }}>
+        {logo ? <View testID="hero-logo"><Logo size={48} /></View> : null}
         {/* hors échelle : titre du bureau, 56 px (porteur : des titres plus grands sur ordinateur). */}
         {/* Refonte premium : grand mais fin (demi-gras), interlettrage serré. */}
         <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : titre du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.4, color: couleurs.encre }} {...niveauTitre(1)}>
           {/* La promesse validée par le porteur (02/12/2026), la même que l'étape 1 de la bienvenue (ui/bienvenue.tsx). */}
           La vie publique, près de chez vous.
         </Text>
+        </View>
         <Text style={[TYPO.section, { fontFamily: POLICE.texte, color: couleurs.sourd, maxWidth: 640 }]}>
           Les données publiques de votre commune, de l'Assemblée et du Sénat. Chaque chiffre est daté et sourcé.
         </Text>

@@ -18,12 +18,25 @@ import { nettoyerPrenom, PRENOM_MAX, PROFIL_DEFAUT } from "@repere/core";
 import { MODE_INITIAL, useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Logo } from "./logo";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useBureau } from "../lib/bureau";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
 import { niveauTitre } from "./titre";
 
+/* 10/12/2026 (porteur, P0 : « arriver directement sur le prénom est trop brut ») : sur l'ordinateur seulement, un écran
+   d'introduction AVANT le prénom : ce qu'est Repère, en trois points, puis « Commencer ». Rien n'est gardé : vue une
+   fois par ouverture tant que le prénom n'a pas sa réponse (aucune clé de stockage nouvelle, invariant 2). */
+const TROIS_POINTS: { icone: keyof typeof Ionicons.glyphMap; titre: string; texte: string }[] = [
+  { icone: "people-outline", titre: "Qui décide chez vous", texte: "Votre maire, votre député, et qui vote quoi, de la commune à l'Assemblée." },
+  { icone: "wallet-outline", titre: "Où va votre argent", texte: "Le budget de votre commune, par habitant, exercice par exercice." },
+  { icone: "link-outline", titre: "Chaque chiffre sourcé", texte: "Une source officielle et une date pour chaque information. Aucun compte, aucune opinion." },
+];
+
 export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
   const { enregistrer, profil } = useProfil();
+  const { bureau } = useBureau();
+  const [intro, setIntro] = useState(true);
   const marges = useSafeAreaInsets();
   const [saisie, setSaisie] = useState("");
   const apparition = useApparition();
@@ -91,7 +104,28 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
       <Animated.View testID="bienvenue-prenom" style={{ flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
         justifyContent: "center", gap: PAS * 6, maxWidth: 520, width: "100%", alignSelf: "center",
         opacity: Animated.multiply(apparition, sortie), transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
-        {accueil ? (
+        {accueil && bureau && intro ? (
+          <View testID="intro-bureau" style={{ gap: PAS * 8 }}>
+            <View style={{ alignItems: "center", gap: PAS * 4 }}>
+              <Logo size={72} />
+              <Text testID="promesse" style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
+            </View>
+            <View style={{ gap: PAS * 4 }}>
+              {TROIS_POINTS.map(x => (
+                <View key={x.titre} testID="intro-point" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
+                  <View style={{ width: CIBLE, height: CIBLE, borderRadius: CIBLE / 2, borderWidth: 1, borderColor: couleurs.trait, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.carte }}>
+                    <Ionicons name={x.icone} size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                  </View>
+                  <View style={{ flex: 1, gap: PAS }}>
+                    <Text style={[TYPO.reponse, { color: couleurs.encre }]} {...niveauTitre(2)}>{x.titre}</Text>
+                    <Text style={[TYPO.corps, { color: couleurs.sourd }]}>{x.texte}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+            {bouton("Commencer", "Commencer", () => setIntro(false), "intro-commencer")}
+          </View>
+        ) : accueil ? (
           <>
             {/* ÉTAPE 1 : accueillir avant de demander. Le logo officiel, la promesse, puis une seule question, facultative. */}
             <View style={{ alignItems: "center", gap: PAS * 4 }}>
