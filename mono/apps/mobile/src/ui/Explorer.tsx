@@ -13,6 +13,7 @@ import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
+import { useBureau } from "../lib/bureau";
 import { PastilleSource } from "./source";
 import type { InfoSource } from "./source";
 
@@ -78,8 +79,11 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
     [fichiers, saisie, theme, annee]);
   const annees = [...new Set(serie.map(p => p.an))].reverse();
 
+  const { bureau } = useBureau();
+  /* Ordinateur (porteur, 10/12/2026) : centré, 1 200 px au plus ; les comptes à gauche, la recherche à droite. */
+  const grille = bureau ? { flexDirection: "row" as const, alignItems: "flex-start" as const, gap: PAS * 6 } : { gap: PAS * 6 };
   return (
-    <View style={{ gap: PAS * 6 }}>
+    <View style={[{ gap: PAS * 6 }, bureau ? { width: "100%", maxWidth: 1200, alignSelf: "center" } : null]}>
       {/* FILTRES : l'année (le graphique et la recherche), le thème (la recherche). */}
       <View testID="explorer-filtres" style={{ gap: PAS * 2 }}>
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>Année</Text>
@@ -89,7 +93,8 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         </View>
       </View>
 
-      <View testID="explorer-budget" style={carte}>
+      <View style={grille}>
+      <View testID="explorer-budget" style={[carte, bureau ? { flex: 1, minWidth: 0 } : null]}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Les comptes {de(nom)}, en euros par habitant</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
           {agregats.map((a, i) => <Puce key={a[0]} texte={a[0]} choisie={agregat === i} onPress={() => setAgregat(i)} />)}
@@ -125,7 +130,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         {source ? <PastilleSource court nom="Comptes" source={source} /> : null}
       </View>
 
-      <View testID="explorer-recherche" style={carte}>
+      <View testID="explorer-recherche" style={[carte, bureau ? { flex: 1, minWidth: 0 } : null]}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Chercher dans les décisions</Text>
         <Text style={TYPO.note}>Les délibérations {de(nom)} publiées en données ouvertes et les scrutins publics de l'Assemblée nationale. Par mots-clés, sans intelligence artificielle.</Text>
         <TextInput testID="explorer-saisie" value={saisie} onChangeText={setSaisie} placeholder="Budget, école, voirie..." placeholderTextColor={couleurs.sourd}
@@ -164,6 +169,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
             ))}
           </>
         )}
+      </View>
       </View>
     </View>
   );
