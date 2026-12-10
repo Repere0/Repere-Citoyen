@@ -113,3 +113,15 @@ test("10/12 : la légende du vote affiche Pour, Contre et Abstention, même à 0
   assert.match(legende, /\{segments\.map\(x =>/, "la légende doit parcourir tous les segments");
   assert.doesNotMatch(legende, /vus\.map/, "la légende ne doit pas filtrer les positions à 0");
 });
+
+/* Porteur (10/12/2026, 16 h, ADR 0021) : la part des salaires de la jauge claire tient 3:1 (WCAG 1.4.11) sur la carte
+   du téléphone et sur celle de l'ordinateur. Mesuré avant : le bronze du sombre y faisait 2,97:1 sur #F4F4F5. */
+test("10/12 : les salaires de la jauge claire tiennent 3:1 sur les cartes claires", async () => {
+  const { JAUGE_BUDGET_PAR_MODE, NEUTRES_PAR_MODE, NEUTRES_BUREAU_CLAIR } = await import("../src/lib/palette.ts");
+  const lin = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const lum = h => { const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ct = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const s = JAUGE_BUDGET_PAR_MODE.clair.salaires;
+  for (const fond of [NEUTRES_PAR_MODE.clair.carte, NEUTRES_PAR_MODE.clair.sol, NEUTRES_BUREAU_CLAIR.carte, NEUTRES_BUREAU_CLAIR.sol])
+    assert.ok(ct(s, fond) >= 3, `salaires ${s} sur ${fond} : ${ct(s, fond).toFixed(2)}:1`);
+});
