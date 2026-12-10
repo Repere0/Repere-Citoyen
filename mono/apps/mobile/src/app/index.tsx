@@ -534,7 +534,7 @@ export default function Accueil() {
         data={tout && !cherches.length ? toutes : trouvees}
         keyExtractor={l => l[0]}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: marges.top + (bureau ? PAS * 3 : PAS * 6), paddingBottom: marges.bottom + (bureau ? PAS * 2 : PAS * 6) }]}
+        contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: marges.top + (bureau ? PAS : PAS * 6), paddingBottom: marges.bottom + (bureau ? 0 : PAS * 6) }]}
         ListHeaderComponent={
           <View style={s.tete}>
             {/* L'EN-TÊTE (07/11/2026, refonte de la zone haute) : une barre (marque à gauche, deux

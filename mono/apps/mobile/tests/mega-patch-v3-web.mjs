@@ -34,7 +34,7 @@ const fond = (page, id) => page.getByTestId(id).first().evaluate(e => { const s 
 {
   const { ctx, page } = await ouvrir("sombre");
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByTestId("barre-laterale").getByRole("button", { name: "Passer en mode clair" }).click(); await page.waitForTimeout(600);
+  await page.getByTestId("barre-navigation").getByRole("button", { name: "Passer en mode clair" }).click(); await page.waitForTimeout(600);
   const b = await fond(page, "alertes-proposition");
   verifier(b && b.bg === "rgb(244, 244, 245)", `« Être prévenu » suit la bascule sombre -> clair (${b && b.bg})`);
   await ctx.close();

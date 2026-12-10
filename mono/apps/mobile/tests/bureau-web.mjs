@@ -30,7 +30,7 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   const { contexte, page, erreurs } = await ouvrir(1440, 900, null);
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page);
   await page.getByTestId("tableau-de-bord").waitFor({ timeout: 15000 });
-  verifier(await page.getByTestId("barre-laterale").isVisible(), "1440 px : la barre latérale est là");
+  verifier(await page.getByTestId("barre-navigation").isVisible(), "1440 px : la barre latérale est là");
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "1440 px : pas de barrière au prénom sur l'accueil");
   verifier(await page.getByPlaceholder(/Votre ville ou code postal/).isVisible(), "1440 px : la recherche de commune est visible");
   /* 02/12/2026 (D-1) : l'étape 1 tient lieu de présentation ; le tour ne s'ouvre plus de lui-même, il reste à un geste. */
@@ -43,8 +43,9 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   const largeur = (await page.getByTestId("tableau-de-bord").boundingBox()).width;
   verifier(largeur >= 1000, `à 1440 px, la grille prend la largeur (${Math.round(largeur)} px, attendu 1000 au moins)`);
   /* Porteur, 26/11/2026 : barre de 240 px, dix entrées dans l'ordre donné ; sans commune, logo et carte d'IDF. */
-  verifier(Math.round((await page.getByTestId("barre-laterale").boundingBox()).width) === 240, "la barre latérale fait 240 px");
-  const entrees = await page.locator('[data-testid="barre-laterale"] [data-testid^="barre-"][role="link"]').evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
+  /* 10/12/2026 (porteur, « A + B + C ») : la barre latérale de 240 px devient une barre en haut, sur toute la largeur. */
+  { const b = await page.getByTestId("barre-navigation").boundingBox(); verifier(Math.round(b.height) === 56 && Math.round(b.width) === 1440 && Math.round(b.y) === 0, `la barre de navigation est en haut, sur toute la largeur (${Math.round(b.width)} x ${Math.round(b.height)})`); }
+  const entrees = await page.locator('[data-testid="barre-navigation"] [data-testid^="barre-"][role="link"]').evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
   /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
   verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils", "Réglages", "Soutenir"]), "les dix entrées (Explorer depuis le 09/12/2026), dans l'ordre : " + entrees.join(", "));
@@ -83,7 +84,7 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   const { contexte, page } = await ouvrir(1440, 900, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] }, { d: "77", c: "77284" });
   await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   if (CAP) await page.screenshot({ path: CAP + "/bureau-qui-decide.png" });
-  verifier(await page.getByTestId("barre-laterale").isVisible(), "1440 px, onglet : barre latérale");
+  verifier(await page.getByTestId("barre-navigation").isVisible(), "1440 px, onglet : barre latérale");
   verifier(await page.getByRole("tab").count() === 0, "1440 px, onglet : plus de barre d'onglets en bas");
   verifier(await page.locator('[data-testid="barre-quidecide"][aria-current="page"]').count() === 1, "l'entrée « Qui décide » est marquée comme page courante");
   /* Pages de détail (hors écrans en panneaux) : deux colonnes de lecture sur ordinateur. */
@@ -213,7 +214,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
       verifier(l <= f, `${larg} px, ${chemin} : aucun défilement horizontal (${l} px pour ${f})`);
     }
     await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-    const anneau = await page.getByTestId("barre-laterale").getByTestId("logo-anneau").evaluate(e => getComputedStyle(e).borderTopColor);
+    const anneau = await page.getByTestId("barre-navigation").getByTestId("logo-anneau").evaluate(e => getComputedStyle(e).borderTopColor);
     /* 08/12/2026 (porteur, « currentColor ») : une seule couleur, celle du texte (noir en clair d'ordinateur, ivoire en sombre). */
     const attendu = mode === "sombre" ? "rgb(250, 250, 250)" : "rgb(0, 0, 0)";
     verifier(anneau === attendu, `${mode} : l'anneau du logo a la couleur du texte (${anneau}, attendu ${attendu})`);
@@ -241,7 +242,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
 {
   const { contexte, page } = await ouvrir(390, 844, { prenom: "Test", animationsReduites: true, mode: "clair", alertes: [] });
   await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
-  verifier(await page.getByTestId("barre-laterale").count() === 0, "390 px : pas de barre latérale");
+  verifier(await page.getByTestId("barre-navigation").count() === 0, "390 px : pas de barre latérale");
   verifier(await page.getByRole("tab").count() >= 4, "390 px : la barre d'onglets est là");
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1200);
   verifier(await page.getByTestId("tableau-de-bord").count() === 0, "390 px : l'accueil mobile, pas le tableau de bord");
