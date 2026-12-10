@@ -38,11 +38,31 @@ async function lignesOpendatasoft(domaine, lire) {
     }
     if (!(cat.results || []).length) break;
   }
-  const res = [];
+  /* Un jeu à la fois : un export en erreur n'emporte plus le portail entier (le 09/12/2026, un jeu fédéré en 404 faisait
+     perdre leurs propres délibérations à Lisses, Bondoufle, Cesson et Nandy). Un jeu FÉDÉRÉ (rediffusé d'un autre
+     portail) est lu sur son portail d'origine, que le catalogue donne (source_domain_address, source_dataset). */
+  const res = [], enErreur = [];
   for (const j of jeux) {
-    const lignes = await lire(`https://${domaine}/api/explore/v2.1/catalog/datasets/${j.dataset_id}/exports/json`);
-    res.push({ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${domaine}/explore/dataset/${j.dataset_id}/` });
+    const m = j.metas?.default || {};
+    /* Fédéré sans adresse d'origine, mais avec un domaine parent (Grand Paris Sud : parent_domain « grandparissud »,
+       journal de l'essai du 09/12/2026) : le jeu se lit chez le parent, sous le même identifiant. */
+    const origine = m.source_domain_address && m.source_dataset ? { domaine: String(m.source_domain_address).replace(/^https?:\/\//, "").replace(/\/.*$/, ""), id: m.source_dataset }
+      : m.federated && m.parent_domain && /^[a-z0-9-]+$/.test(String(m.parent_domain)) ? { domaine: `${m.parent_domain}.opendatasoft.com`, id: j.dataset_id }
+      : { domaine, id: j.dataset_id };
+    /* Trois voies documentées de l'API, dans l'ordre : l'export v2.1, les enregistrements v2.1 (par pages), le
+       téléchargement v1. La première qui répond est gardée ; sinon, le jeu est noté avec ses métadonnées de fédération. */
+    const base = `https://${origine.domaine}/api`;
+    const voies = [
+      async () => lire(`${base}/explore/v2.1/catalog/datasets/${origine.id}/exports/json`),
+      async () => { const out = []; for (let o = 0; o < 10000; o += 100) { const p = await lire(`${base}/explore/v2.1/catalog/datasets/${origine.id}/records?limit=100&offset=${o}`); out.push(...(p.results || [])); if ((p.results || []).length < 100) break; } return out; },
+      async () => { const p = await lire(`${base}/records/1.0/download/?dataset=${encodeURIComponent(origine.id)}&format=json`); return Array.isArray(p) ? p.map(x => x.fields || x) : []; },
+    ];
+    let lu = null; const essais = [];
+    for (const voie of voies) { try { lu = await voie(); break; } catch (e) { essais.push(String(e.message || e).slice(0, 120)); } }
+    if (lu) res.push({ lignes: Array.isArray(lu) ? lu : [], page: `https://${origine.domaine}/explore/dataset/${origine.id}/`, jeu: j.dataset_id });
+    else enErreur.push({ jeu: j.dataset_id, erreur: essais.join(" ; "), federation: Object.fromEntries(Object.entries(m).filter(([k]) => /source|federat|domain|uid/i.test(k))), uid: j.dataset_uid || null });
   }
+  res.enErreur = enErreur;
   res.diagnostic = { jeux_du_catalogue: vus, non_scdl: candidats };
   return res;
 }
@@ -58,15 +78,17 @@ async function lignesDatagouv(jeu, lire) {
 }
 
 /* La découverte sur data.gouv.fr : jeux au schéma SCDL dont une zone est une commune ou un département d'Île-de-France. */
-async function decouvrir(lire, max = 20) {
+async function decouvrir(lire, epcisIdf, max = 20) {
   const trouves = [];
   for (let p = 1; p <= max; p++) {
     const page = await lire(`https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=${p}`);
     for (const d of page.data || []) {
       const zones = (d.spatial?.zones || []).map(z => String(z.id || z));
-      if (!zones.some(z => DEPS_IDF.some(dep => z.startsWith(`fr:departement:${dep}`) || z.startsWith(`fr:commune:${dep}`)))) continue;
+      /* Une zone d'intercommunalité d'Île-de-France (fr:epci:<SIREN>) compte aussi (porteur, 09/12/2026). */
+      const epciZone = zones.map(z => /^fr:epci:(\d{9})/.exec(z)?.[1]).filter(z => z && epcisIdf.has(z));
+      if (!epciZone.length && !zones.some(z => DEPS_IDF.some(dep => z.startsWith(`fr:departement:${dep}`) || z.startsWith(`fr:commune:${dep}`)))) continue;
       const communesZone = zones.map(z => /^fr:commune:(\d[\dAB]\d{3})/.exec(z)?.[1]).filter(Boolean);
-      trouves.push({ jeu: d.slug || d.id, insee: communesZone.length === 1 ? communesZone[0] : null });
+      trouves.push({ jeu: d.slug || d.id, insee: communesZone.length === 1 ? communesZone[0] : null, epci: !communesZone.length && epciZone.length === 1 ? epciZone[0] : null });
     }
     if (!page.next_page) break;
   }
@@ -77,7 +99,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
   const sources = [...registre.sources];
   const erreurs = [];
   if (decouvrirDatagouv) {
-    try { for (const t of await decouvrir(lire)) if (!sources.some(s => s.jeu === t.jeu)) sources.push({ type: "datagouv", jeu: t.jeu, insee: t.insee, decouvert: true }); }
+    try { for (const t of await decouvrir(lire, communes.epciDep)) if (!sources.some(s => s.jeu === t.jeu)) sources.push({ type: "datagouv", jeu: t.jeu, insee: t.insee, epci: t.epci, decouvert: true }); }
     catch (e) { erreurs.push({ source: "data.gouv.fr (découverte)", erreur: String(e.message || e) }); }
   }
   const parDep = new Map(DEPS_IDF.map(d => [d, new Map()]));
@@ -89,17 +111,20 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
       let gardees = 0;
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
-      for (const { lignes, page } of paquets) for (const brute of lignes) {
+      const jeuxEpci = Object.fromEntries(Object.entries(registre.jeux_epci || {}).filter(([k]) => !k.startsWith("_")));
+      for (const { lignes, page, jeu } of paquets) for (const brute of lignes) {
         const l = normaliserLigne(brute);
         if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
-        const lieu = rattacher(l, communes, s.insee || null);
+        const lieu = rattacher(l, communes, s.insee || null, (jeu && jeuxEpci[jeu]) || s.epci || null);
         if (!lieu) { rejets.non_rattachee++; const n = String(l.coll_nom ?? "(vide)"); if (exemples.non_rattachee.length < 3 && !exemples.non_rattachee.includes(n)) exemples.non_rattachee.push(n); continue; }
         const d = versDecision(l, { insee: lieu.insee, epci: lieu.epci, source: page });
         if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
-        if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
-        parDep.get(lieu.dep).set(d.id, d); gardees++;
+        const deps = lieu.deps || [lieu.dep];
+        if (parDep.get(deps[0]).has(d.id)) { rejets.doublon++; continue; }
+        for (const dep of deps) parDep.get(dep).set(d.id, d);
+        gardees++;
       }
-      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(s.decouvert ? { decouvert: true } : {}) });
+      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(paquets.enErreur?.length ? { jeux_en_erreur: paquets.enErreur } : {}), ...(s.decouvert ? { decouvert: true } : {}) });
     } catch (e) {
       erreurs.push({ source: nom, erreur: String(e.message || e) });
       parSource.push({ source: nom, type: s.type, jeux: 0, decisions: 0, erreur: String(e.message || e) });
@@ -112,12 +137,17 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
   for (const [dep, m] of parDep) {
     const decisions = [...m.values()].sort((a, b) => b.date.localeCompare(a.date) || a.numero.localeCompare(b.numero));
     decisions.forEach(d => d.insee && toutes.add(d.insee));
-    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions }));
+    /* Les intercommunalités présentes dans ce paquet : leur nom et leurs communes, pour que l'écran d'une commune sans
+       délibérations ouvertes montre celles de son intercommunalité, en le disant (porteur, 09/12/2026). */
+    const epci = {};
+    for (const x of decisions) if (x.epci && !epci[x.epci]) epci[x.epci] = { nom: communes.epciNom?.get(x.epci) || null, communes: communes.epciCommunes?.get(x.epci) || [] };
+    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci }));
   }
   const communesCouvertes = [...toutes].sort();
-  fs.writeFileSync(path.join(sortie, "meta.json"), JSON.stringify({ v: 1, maj: jour, source: SOURCE, communes: communesCouvertes, par_source: parSource }, null, 1));
+  const epcisCouverts = [...new Set([...parDep.values()].flatMap(m => [...m.values()].map(d => d.epci).filter(Boolean)))].sort();
+  fs.writeFileSync(path.join(sortie, "meta.json"), JSON.stringify({ v: 1, maj: jour, source: SOURCE, communes: communesCouvertes, epci: epcisCouverts, par_source: parSource }, null, 1));
   fs.writeFileSync(path.join(sortie, "journal.json"), JSON.stringify({ v: 1, maj: jour, erreurs }, null, 1));
-  return { communes: communesCouvertes, parSource, erreurs };
+  return { communes: communesCouvertes, epci: epcisCouverts, parSource, erreurs };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -129,8 +159,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const b = await collecter({ registre, communes, sortie, jour });
   for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`
     + (s.rejets && (s.rejets.non_rattachee || s.rejets.incomplete) ? ` | rejets ${JSON.stringify(s.rejets)} exemples ${JSON.stringify(s.exemples)}` : "")
-    + (s.catalogue && !s.jeux ? ` | catalogue ${JSON.stringify(s.catalogue)}` : ""));
+    + (s.catalogue && !s.jeux ? ` | catalogue ${JSON.stringify(s.catalogue)}` : "")
+    + (s.jeux_en_erreur ? ` | jeux en erreur ${JSON.stringify(s.jeux_en_erreur)}` : ""));
   console.log(`délibérations : ${b.communes.length} commune(s) d'Île-de-France couverte(s) : ${b.communes.join(", ")}`);
+  console.log(`intercommunalités : ${b.epci.length} (${b.epci.join(", ")})`);
   const min = Number(process.env.COMMUNES_MIN || 0);
   if (b.communes.length < min) { console.error(`moins de ${min} communes couvertes`); process.exit(1); }
 }

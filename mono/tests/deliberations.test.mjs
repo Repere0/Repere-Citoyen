@@ -65,7 +65,8 @@ test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par dé
   const bilan = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
   assert.deepEqual(bilan.communes.sort(), ["77373", "91228", "91340"]);
   const d77 = JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8"));
-  assert.equal(d77.decisions.length, 2, "doublon (même SIRET et numéro) écarté, ligne sans numéro ignorée");
+  assert.equal(d77.decisions.filter(x => x.insee === "77373").length, 2, "doublon (même SIRET et numéro) écarté, ligne sans numéro ignorée");
+  assert.equal(d77.decisions.filter(x => x.epci === "200059228").length, 1, "l'acte de Grand Paris Sud aussi en Seine-et-Marne (l'agglomération y a des communes)");
   assert.ok(d77.source && d77.maj === "2026-12-09");
   const d91 = JSON.parse(fs.readFileSync(path.join(sortie, "91.json"), "utf8"));
   assert.equal(d91.decisions.length, 4, "deux d'Évry, une de l'agglomération, une de Lisses trouvée en page 2");
@@ -77,7 +78,7 @@ test("collecter : deux sources, idempotent (SIRET + numéro), un fichier par dé
   assert.ok(journal.erreurs.length >= 1);
   /* Idempotence : relancé, le même résultat */
   await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
-  assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8")).decisions.length, 2);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "77.json"), "utf8")).decisions.length, 3);
 });
 
 test("rattacher : « Ville de », « Commune de », « Mairie de » et la casse ne gênent pas ; une source d'une seule commune la donne", () => {
@@ -157,4 +158,64 @@ test("magasin : le paquet d'un département est gardé (hors ligne, sans retél�
   const paquet = { v: 1, maj: "2026-12-09", source: { producteur: "x" }, decisions: [] };
   assert.equal(estDonneePublique("delib:77", paquet), true, "« delib » rangé par département, comme « proj »");
   assert.equal(estDonneePublique("delib:77373", paquet), false, "jamais un code de commune");
+});
+
+/* ---------- INTERCOMMUNALITÉS (porteur, 09/12/2026, 17 h 47) ---------- */
+test("EPCI : un jeu déclaré d'une intercommunalité lui est rattaché (jamais à la commune du portail), dans chacun de ses départements", async () => {
+  const lignesGps = [{ oxyad: "x", instance: "Conseil communautaire", jour: "2024-10-08", annee: "2024", numero_de_registre: "CC2024-120", intitule_de_la_deliberation: "Plan local de mobilités", fichier_pdf: "https://data.grandparissud.fr/delib/CC2024-120.pdf" }];
+  const lire = async url => {
+    if (url.includes("/catalog/datasets?")) return { total_count: 1, results: [{ dataset_id: "deliberation-de-grand-paris-sud", fields: ["oxyad", "instance", "jour", "annee", "numero_de_registre", "intitule_de_la_deliberation", "dga", "fichier_pdf"].map(name => ({ name })) }] };
+    return lignesGps;
+  };
+  const registre = { jeux_epci: { "deliberation-de-grand-paris-sud": "200059228" }, sources: [
+    { type: "opendatasoft", domaine: "bondoufle.example", insee: "91086" }, { type: "opendatasoft", domaine: "cesson.example", insee: "77067" } ] };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-epci-"));
+  const bilan = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  assert.deepEqual(bilan.communes, [], "aucune commune : ce sont des actes de l'intercommunalité");
+  for (const dep of ["77", "91"]) {
+    const p = JSON.parse(fs.readFileSync(path.join(sortie, `${dep}.json`), "utf8"));
+    assert.equal(p.decisions.length, 1, `${dep} : une seule fois, malgré deux portails`);
+    const d = p.decisions[0];
+    assert.equal(d.insee, null); assert.equal(d.epci, "200059228");
+    assert.equal(d.sujet, "Plan local de mobilités"); assert.equal(d.date, "2024-10-08"); assert.equal(d.numero, "CC2024-120");
+    assert.equal(d.lien_source, "https://data.grandparissud.fr/delib/CC2024-120.pdf");
+    assert.equal(p.epci["200059228"].nom, "CA Grand Paris Sud Seine Essonne Sénart");
+    assert.ok(p.epci["200059228"].communes.includes("91086") && p.epci["200059228"].communes.includes("77067"));
+  }
+});
+
+test("deliberationsIntercommunalite : les actes de l'EPCI de la commune, avec son nom", async () => {
+  const { deliberationsIntercommunalite } = await import("../packages/core/src/index.js");
+  const paquet = { decisions: [{ id: "a", insee: null, epci: "200059228", date: "2024-10-08", sujet: "Plan local de mobilités" }, { id: "b", insee: "91086", date: "2024-11-01", sujet: "Budget" }],
+    epci: { "200059228": { nom: "CA Grand Paris Sud Seine Essonne Sénart", communes: ["91086", "77067"] } } };
+  const r = deliberationsIntercommunalite(paquet, "77067");
+  assert.equal(r.nom, "CA Grand Paris Sud Seine Essonne Sénart");
+  assert.deepEqual(r.decisions.map(d => d.id), ["a"]);
+  assert.equal(deliberationsIntercommunalite(paquet, "75056"), null);
+  assert.equal(deliberationsIntercommunalite(null, "77067"), null);
+});
+
+test("un jeu en erreur n'arrête pas son portail ; un jeu fédéré est lu sur son portail d'origine (essai du 09/12/2026)", async () => {
+  const SCDL = [{ name: "delib_id" }, { name: "delib_date" }, { name: "delib_objet" }];
+  const lire = async url => {
+    if (url === "https://bondoufle.example/api/explore/v2.1/catalog/datasets?limit=100&offset=0") return { total_count: 4, results: [
+      { dataset_id: "casse", fields: SCDL },
+      { dataset_id: "federe-parent", fields: SCDL, metas: { default: { federated: true, parent_domain: "gps-parent", source_domain_address: null, source_dataset: null } } },
+      { dataset_id: "deliberations-bondoufle", fields: SCDL },
+      { dataset_id: "deliberation-de-grand-paris-sud", fields: [{ name: "numero_de_registre" }, { name: "jour" }, { name: "intitule_de_la_deliberation" }],
+        metas: { default: { source_domain_address: "data.gps.example", source_dataset: "deliberation-gps" } } } ] };
+    if (url.endsWith("/casse/exports/json")) throw new Error("404 " + url);
+    if (url === "https://gps-parent.opendatasoft.com/api/explore/v2.1/catalog/datasets/federe-parent/exports/json") return [{ coll_nom: "Bondoufle", delib_id: "B2", delib_date: "2024-06-01", delib_objet: "Voirie" }];
+    if (url === "https://bondoufle.example/api/explore/v2.1/catalog/datasets/deliberations-bondoufle/exports/json") return [{ coll_nom: "Bondoufle", delib_id: "B1", delib_date: "2024-05-21", delib_objet: "Subvention" }];
+    if (url === "https://data.gps.example/api/explore/v2.1/catalog/datasets/deliberation-gps/exports/json") return [{ numero_de_registre: "CC1", jour: "2024-10-08", intitule_de_la_deliberation: "Mobilités" }];
+    throw new Error("404 " + url);
+  };
+  const registre = { jeux_epci: { "deliberation-de-grand-paris-sud": "200059228" }, sources: [{ type: "opendatasoft", domaine: "bondoufle.example", insee: "91086" }] };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-fed-"));
+  const b = await collecter({ registre, communes: COMMUNES, lire, sortie, jour: "2026-12-09", decouvrirDatagouv: false });
+  const s = b.parSource[0];
+  assert.equal(s.erreur, undefined, "le portail n'échoue pas pour un jeu");
+  assert.equal(s.decisions, 3, "Bondoufle, l'acte fédéré de l'agglomération, et le jeu fédéré lu chez son domaine parent");
+  assert.deepEqual(s.jeux_en_erreur.map(x => x.jeu), ["casse"]);
+  assert.deepEqual(b.communes, ["91086"]); assert.deepEqual(b.epci, ["200059228"]);
 });
