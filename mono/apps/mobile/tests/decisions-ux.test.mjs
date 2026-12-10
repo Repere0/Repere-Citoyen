@@ -90,3 +90,15 @@ test("10/12 : la jauge du budget et le badge « déclaration » restent loin de 
   }
   assert.deepEqual(fautes, []);
 });
+
+/* Porteur (10/12/2026, « zéro bleu », ADR 0021) : aucune part de la jauge du budget ne tire vers le bleu, dans aucun
+   thème. Mesuré avant : les salaires en clair (lavande) avaient 56 de bleu de plus que de rouge. */
+test("10/12 : aucune part de la jauge du budget ne tire vers le bleu", async () => {
+  const { JAUGE_BUDGET_PAR_MODE } = await import("../src/lib/palette.ts");
+  const fautes = [];
+  for (const [mode, j] of Object.entries(JAUGE_BUDGET_PAR_MODE)) for (const [part, c] of Object.entries(j)) {
+    const r = parseInt(c.slice(1, 3), 16), b = parseInt(c.slice(5, 7), 16);
+    if (b - r > 9) fautes.push(`${mode} ${part} ${c} (+${b - r} de bleu)`);
+  }
+  assert.deepEqual(fautes, []);
+});

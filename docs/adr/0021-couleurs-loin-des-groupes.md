@@ -33,8 +33,10 @@ outre sous 3:1 contre leur fond (1,98:1 en clair, 2,85:1 en sombre).
 groupe (hors gris des non-inscrits et « Inconnu », qui ne disent aucun bord) ; texte du badge à 4,5:1, filet à 3:1.
 Vue rouge sur la palette d'avant (EPR 15,1 ; DEM 5,7 ; filets 1,98 et 2,85:1), verte sur la nouvelle.
 
-## Hors champ
+## Complément du 10 décembre 2026 (après-midi) : le clair aussi
 
-La jauge en clair (`#8B9DC3`, un bleu lavande) n'a pas été changée : ΔE 28,7 du groupe LR, au-delà du seuil. Elle
-tire vers le bleu, ce que la règle « zéro bleu dans l'interface » (28/11/2026) n'a jamais visé pour les données ;
-à trancher si le porteur le souhaite.
+Décision du porteur : le bleu lavande des salaires en clair (`#8B9DC3`) est contraire à « zéro bleu » ; il prend le même
+bronze `#A68A64`. Mesuré : 3,26:1 sur la carte du téléphone (`#FFFFFF`), **2,97:1 sur la carte de l'ordinateur
+(`#F4F4F5`), juste sous le seuil de 3:1** (WCAG 1.4.11) ; l'ancien lavande y était plus bas encore. Les deux autres parts
+du clair (`#A3C9A8`, `#D3D3D3`) sont à 1,8:1 et 1,5:1 sur la carte depuis le 09/11/2026 : la jauge claire n'a jamais
+tenu 3:1, le sens est porté par la légende écrite (mot et montant). Écart avec les autres parts : ΔE 33 et 36.
