@@ -24,6 +24,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`cb39073`](https://github.com/Repere0/Repere-Citoyen/commit/cb3907326f97637c1e77207e3b3e5b1858f6c25c) 2026-12-10 — Jauge : un bronze plus foncé pour les salaires en clair, 4:1 (#119)
+- [`b9524c5`](https://github.com/Repere0/Repere-Citoyen/commit/b9524c5eca2b2b5bb9bed56621a390941c63caa0) 2026-12-10 — fix(jauge) : un bronze plus foncé pour les salaires en clair, 4:1 sur les cartes claires
+- [`e879866`](https://github.com/Repere0/Repere-Citoyen/commit/e87986621e3275481d35b04f394c645084fc5620) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`d36ad5b`](https://github.com/Repere0/Repere-Citoyen/commit/d36ad5bce8bf20bfcf1f85557e28756962f43d9d) 2026-12-10 — Design system v3 : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC, couleurs loin des groupes (#117)
 - [`077afa9`](https://github.com/Repere0/Repere-Citoyen/commit/077afa92e603a2f22ac54e00e2fe5dbf479627e2) 2026-12-10 — Merge remote-tracking branch 'origin/main' into feat/design-system-v3
 - [`e64374e`](https://github.com/Repere0/Repere-Citoyen/commit/e64374efba6a3dba42d428c8da656840624652bc) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
@@ -36,7 +39,4 @@ genere: true
 - [`6f4c546`](https://github.com/Repere0/Repere-Citoyen/commit/6f4c546e3c188ee2c83eabda83d637eeb2ef4e91) 2026-12-10 — Collecte du 10/12/2026
 - [`5df28fd`](https://github.com/Repere0/Repere-Citoyen/commit/5df28fdf08812c6f66be1b5d827b3f1e234404f1) 2026-12-10 — docs(design) : DESIGN.md v3, le système de design réel (Zinc, Inter, couleurs de sens, règles des anneaux)
 - [`56f4596`](https://github.com/Repere0/Repere-Citoyen/commit/56f45965f6cfa8bf501feab333ad27cf95468f64) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`639058f`](https://github.com/Repere0/Repere-Citoyen/commit/639058fbe4758573142d46a8f82dc171741995b4) 2026-12-10 — Merge pull request #115 from Repere0/ci/collecte-secours
-- [`4929b41`](https://github.com/Repere0/Repere-Citoyen/commit/4929b416d1727b2b18ff309c7b17931b4ad0a09f) 2026-12-10 — Collecte : horaire de secours à 12 h 47 UTC, et une seule collecte planifiée par jour
-- [`0281533`](https://github.com/Repere0/Repere-Citoyen/commit/0281533e293606271169117efb6754f67b55165c) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 

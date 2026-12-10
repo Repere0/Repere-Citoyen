@@ -51,3 +51,11 @@ bronze `#A68A64`. Mesuré : 3,26:1 sur la carte du téléphone (`#FFFFFF`), **2,
 (`#F4F4F5`), juste sous le seuil de 3:1** (WCAG 1.4.11) ; l'ancien lavande y était plus bas encore. Les deux autres parts
 du clair (`#A3C9A8`, `#D3D3D3`) sont à 1,8:1 et 1,5:1 sur la carte depuis le 09/11/2026 : la jauge claire n'a jamais
 tenu 3:1, le sens est porté par la légende écrite (mot et montant). Écart avec les autres parts : ΔE 33 et 36.
+
+## Complément du 10 décembre 2026 (16 h) : un bronze plus foncé en clair
+
+Décision du porteur : 2,97:1 ne passe pas. Le clair prend son propre bronze, **`#8F7450`** ; le sombre garde `#A68A64`.
+Mesuré : 4,00:1 sur la carte de l'ordinateur (`#F4F4F5`), 4,39:1 sur la carte du téléphone (`#FFFFFF`), 4,21:1 sur
+son fond (`#FAFAFA`). Distinct des autres parts (ΔE 38 des investissements `#A3C9A8`, 42 des autres `#D3D3D3`), du gris
+des non-inscrits (ΔE 34) et de tout groupe (ΔE 49 et plus) ; aucune dérive vers le bleu. C'est une exception assumée :
+deux bronzes, un par thème, pour une seule part (les salaires). Garde : `apps/mobile/tests/decisions-ux.test.mjs`.
