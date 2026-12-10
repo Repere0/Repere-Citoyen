@@ -176,7 +176,7 @@ export const SEUIL_POINT = 3;
 export const VOILE_MODAL = "rgba(0,0,0,0.4)";
 /* Logo : plus de gris propre (porteur, 08/12/2026, « currentColor ») ; il prend la couleur du texte (ui/logo.tsx). */
 /* L'ACCENT D'INTERFACE (porteur, 03/12/2026, ADR 0018, invariant 7 amendé) : un ambre réservé aux liens, icônes et
-   boutons d'action de la version ordinateur. Teinte 31°, loin de l'or des salaires de la jauge (#D4AF37, 46°) ;
+   boutons d'action de la version ordinateur. Teinte 31°, loin de l'or des salaires de la jauge de l'époque (46°, remplacé le 10/12/2026 par un bronze, ADR 0021) ;
    il ne code JAMAIS une donnée (ni vote, ni budget, ni parti). Sombre #E89B4A (7,8:1 sur #18181B), clair #9A5B13
    (5,2:1 sur #FAFAFA) : lisible en texte dans les deux thèmes. */
 /* Les cartes du bureau se détachent du fond (porteur, 03/12/2026, décision 4) : ombre portée, plus un filet clair en
@@ -291,15 +291,20 @@ export const REFLET_AVATAR = { clair: "rgba(255,255,255,0.22)", ombre: "rgba(0,0
    de « autres » devient le gris pur #6B6B6B (3,32:1 sur la carte au lieu de 2,34 ; 3,61:1 contre les investissements). */
 export const JAUGE_BUDGET_PAR_MODE = Object.freeze({
   clair: { salaires: "#8B9DC3", investissement: "#A3C9A8", autres: "#D3D3D3" },
-  sombre: { salaires: "#D4AF37", investissement: "#D4D4D8", autres: "#6B6B6B" },
+  /* 10/12/2026 (porteur, ADR 0021) : l'or des salaires était à ΔE 15 du jaune du groupe EPR. Bronze désaturé : ΔE 50
+     et plus de toute couleur de groupe, 37 des investissements, 29 des autres, 5,4:1 sur la carte. L'exemple gris
+     chaud proposé a été écarté : ΔE 8 du gris des non-inscrits et 19 seulement des investissements. */
+  sombre: { salaires: "#A68A64", investissement: "#D4D4D8", autres: "#6B6B6B" },
 });
 
 /* LE BADGE « DÉCLARATION DE CANDIDATURE » (12/11/2026, demande du porteur : badge orange). Il dit que le nom vient
    d'une annonce relevée dans la presse, pas de la liste officielle. Une seule teinte, la même pour tous les
-   candidats : elle ne code ni un parti, ni une opinion, ni un rang. Texte sur fond : 6,4:1 en clair, 8,8:1 en sombre. */
+   candidats : elle ne code ni un parti, ni une opinion, ni un rang. Contrastes gardés par tests/decisions-ux.test.mjs. */
+/* 10/12/2026 (porteur) : l'orange se confondait avec celui du groupe DEM (ΔE 5,7) sur des candidats (invariant 7).
+   Gris neutre : filet Zinc-500, texte Zinc-700 / Zinc-300 ; l'icône et le mot écrit portent le sens. */
 export const BADGE_DECLARATION_PAR_MODE = Object.freeze({
-  clair: { fond: "#FFEDD5", texte: "#9A3412", filet: "#FB923C" },
-  sombre: { fond: "#3B2210", texte: "#FDBA74", filet: "#C2410C" },
+  clair: { fond: "#F4F4F5", texte: "#3F3F46", filet: "#71717A" },
+  sombre: { fond: "#27272A", texte: "#D4D4D8", filet: "#71717A" },
 });
 
 /* FILET DES TUILES DE L'ACCUEIL (web, 12/11/2026, demande du porteur) : une tuile blanche sur fond presque blanc

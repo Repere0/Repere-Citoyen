@@ -168,7 +168,8 @@ test("invariant 7 — palette gelée ; couleurs de groupes seulement dans palett
   /* 28/11/2026 (porteur, ADR 0015) : l'indigo des investissements en sombre devient un gris neutre, que ce filtre
      (amplitude) ne retient plus : quatre couleurs de données restent. */
   /* 28/11/2026, 19 h 14 : l'ardoise de « autres » devient elle aussi un gris neutre ; trois couleurs de données restent. */
-  assert.deepEqual(jauge, ["8b9dc3", "a3c9a8", "d4af37"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo et ardoise remplacés le 28/11/2026 (ADR 0015)");
+  /* 10/12/2026 (porteur, ADR 0021) : l'or des salaires en sombre (ΔE 15 du jaune du groupe EPR) devient un bronze désaturé. */
+  assert.deepEqual(jauge, ["8b9dc3", "a3c9a8", "a68a64"].map(h => "#" + h), "la jauge du budget porte les couleurs de l'amendement du 09/11/2026, indigo et ardoise remplacés le 28/11/2026 (ADR 0015), or remplacé le 10/12/2026 (ADR 0021)");
   /* Accents d'interface et neutres Stitch (09/11/2026) : ces valeurs, dans palette.ts seulement. */
   const blocAccents = (lire("apps/mobile/src/lib/palette.ts").match(/export const ACCENTS_PAR_MODE[\s\S]*?\}\);/) || [""])[0];
   const accents = [...blocAccents.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase()).filter(h => amplitude(h) > AMPLITUDE_MAX);
@@ -179,7 +180,9 @@ test("invariant 7 — palette gelée ; couleurs de groupes seulement dans palett
      une seule teinte pour tous les candidats. */
   const blocBadge = (lire("apps/mobile/src/lib/palette.ts").match(/export const BADGE_DECLARATION_PAR_MODE[\s\S]*?\}\);/) || [""])[0];
   const badge = [...blocBadge.matchAll(/#[0-9a-fA-F]{6}\b/g)].map(m => m[0].toLowerCase()).filter(h => amplitude(h) > AMPLITUDE_MAX);
-  assert.deepEqual(badge, ["ffedd5", "9a3412", "fb923c", "3b2210", "fdba74", "c2410c"].map(h => "#" + h), "le badge de déclaration de candidature porte les couleurs de la décision du 12/11/2026");
+  /* 10/12/2026 (porteur, ADR 0021) : l'orange (ΔE 5,7 du groupe DEM, sur des candidats) devient un gris neutre : plus
+     aucune couleur au-delà de l'amplitude des neutres. */
+  assert.deepEqual(badge, [], "le badge de déclaration de candidature est gris (décision du 10/12/2026, remplace celle du 12/11/2026)");
   for (const h of badge) jauge.push(h);
   /* 13/11/2026 (porteur, ADR 0009) : le quiz civique a deux couleurs de retour, dans palette.ts seulement.
      Une question de vocabulaire a une bonne reponse : ces teintes disent juste ou faux, jamais un vote, une

@@ -1,6 +1,6 @@
 /* BLOC « L'ÎLE-DE-FRANCE » SUR ORDINATEUR (porteur, 09/12/2026, 12 h 33). Écrit AVANT le code, à 1440 x 900, sans commune.
  *   - la carte n'étire plus ses voisines : « Qui décide » garde sa hauteur quand un département s'ouvre ;
- *   - aucune barre de défilement visible ; six communes, puis « Voir les N communes » ;
+ *   - aucune barre de défilement visible ; cinq communes, puis « Voir 24 communes de plus » (10/12/2026) ;
  *   - une recherche au-dessus de la liste (dans le département, ou dans toute l'Île-de-France) ;
  *   - des séparations de 1 px entre les communes.
  * Usage : node apps/mobile/tests/idf-premium-web.mjs http://localhost:8811 [captures] */
@@ -36,7 +36,7 @@ for (const mode of ["clair", "sombre"]) {
   const qdApres = await h("widget-qui-decide"), carte = await h("widget-carte");
   verifier(Math.abs(qdApres - qdAvant) <= 1, `${mode} : « Qui décide » garde sa hauteur quand la Seine-et-Marne s'ouvre (${qdAvant} -> ${qdApres}, carte ${carte})`);
   const communes = page.getByTestId("idf-commune");
-  verifier(await communes.count() === 6, `${mode} : six communes par défaut (${await communes.count()})`);
+  verifier(await communes.count() === 5, `${mode} : cinq communes par défaut (${await communes.count()})`);
   /* 10/12/2026 (porteur : « jamais de barre de défilement dans une carte ») : plus de liste défilante, des paquets de 24. */
   const voir = page.getByTestId("idf-plus");
   verifier(await voir.count() === 1 && /Voir 24 communes de plus/.test(await voir.innerText()), `${mode} : un bouton « Voir 24 communes de plus »`);
@@ -44,9 +44,9 @@ for (const mode of ["clair", "sombre"]) {
     const s = getComputedStyle(e); return /auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 1 && (e.offsetWidth - e.clientWidth > 0 || s.scrollbarWidth !== "none"); }).length);
   verifier(await barres() === 0, `${mode} : aucune barre de défilement visible avant « Voir »`);
   const seps = await communes.evaluateAll(es => es.slice(1).map(e => getComputedStyle(e).borderTopWidth));
-  verifier(seps.length === 5 && seps.every(w => w === "1px"), `${mode} : séparations de 1 px entre les communes (${seps.join(", ")})`);
+  verifier(seps.length === 4 && seps.every(w => w === "1px"), `${mode} : séparations de 1 px entre les communes (${seps.join(", ")})`);
   await voir.click(); await page.waitForTimeout(600);
-  verifier(await communes.count() === 30, `${mode} : « Voir » ajoute 24 communes (${await communes.count()})`);
+  verifier(await communes.count() === 29, `${mode} : « Voir » ajoute 24 communes (${await communes.count()})`);
   verifier(await barres() === 0 && await page.getByTestId("idf-defilement").count() === 0, `${mode} : aucune liste défilante dans la carte`);
   verifier(Math.abs(await h("widget-qui-decide") - qdAvant) <= 1, `${mode} : liste complète ouverte, « Qui décide » n'est toujours pas étiré`);
   const champ = page.getByTestId("idf-recherche");

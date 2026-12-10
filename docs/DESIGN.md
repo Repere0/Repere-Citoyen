@@ -37,7 +37,7 @@ La marque Repère s'exprime par sa structure (les anneaux), sa typographie et la
 | Votes | pour `#00A896`, contre `#BE123C`, abstention `#94A3B8` ; daltonien `#0072B2` / `#B35900` / `#6E7781` | un fait (le sens d'un vote) | la position est toujours écrite en toutes lettres ; émeraude jamais en texte |
 | Groupes politiques | `COULEURS_GROUPES` (groupes de l'Assemblée), Sénat par famille | l'identité d'un élu (badge) | jamais un vote, une opinion, un score ; jamais sur un candidat à la présidentielle |
 | Échelons (ADR 0020, teintes « bijou ») | commune `#626a8a`, interco `#0e7490`, département `#b45309`, région `#a8409e`, Parlement `#1d1d1f` (encre du thème en sombre) | un niveau de décision | une teinte par niveau, aucune hiérarchie de valeur |
-| Jauge du budget | clair `#8B9DC3` / `#A3C9A8` / `#D3D3D3` ; sombre `#D4AF37` / `#D4D4D8` / `#6B6B6B` | salaires / investissements / fonctionnement | jamais de rouge automatique pour une hausse (ADR 0015) |
+| Jauge du budget | clair `#8B9DC3` / `#A3C9A8` / `#D3D3D3` ; sombre `#A68A64` (bronze, ADR 0021) / `#D4D4D8` / `#6B6B6B` | salaires / investissements / fonctionnement | jamais de rouge automatique pour une hausse (ADR 0015) |
 | Quiz | juste `#4A7C59`, faux `#AA4A4A` | une bonne réponse publiée | au quiz seul, toujours avec la coche et le mot écrits |
 
 ### 3.2 Les couleurs d'interface
@@ -46,7 +46,7 @@ La marque Repère s'exprime par sa structure (les anneaux), sa typographie et la
 |---|---|---|
 | **Accent ambre** (ADR 0018, restreint le 10/12/2026) | sombre `#E89B4A` (7,8:1 sur `#18181B`) ; clair `#9A5B13` défini, mais l'ordinateur clair utilise le noir `#000000` (`ACCENT_BUREAU_CLAIR`) | **jamais sur un texte cliquable.** Permis seulement pour les icônes non politiques (flèche, partage, information) et les accents structurels (filet de survol, bordure de carte active, cercle intérieur d'un état vide), sur ordinateur et tablette en paysage. Il ne code **jamais** une donnée. Teinte 31°, loin de l'or des salaires (46°) et du vert des votes. |
 | **Liens textuels** (porteur, 10/12/2026) | `couleurs.lien` : `#FAFAFA` en sombre, `#18181B` (téléphone) ou `#000000` (ordinateur) en clair ; texte gras, soulignement discret en gris secondaire (`TYPO.lien`) | un lien se reconnaît à son soulignement, pas à une couleur. Raison : l'ambre est à ΔE 16 de l'orange du groupe Démocrate (mesure ci-dessous) ; un lien ambre près d'un badge DEM pouvait se lire comme une couleur de parti. |
-| Badge « déclaration de candidature » | clair fond `#FFEDD5` / texte `#9A3412` ; sombre `#3B2210` / `#FDBA74` | dit qu'un nom vient d'une annonce relevée, pas de la liste officielle. Une seule teinte pour tous les candidats : ni parti, ni opinion, ni rang. |
+| Badge « déclaration de candidature » (gris depuis le 10/12/2026, ADR 0021) | clair fond `#F4F4F5` / texte `#3F3F46` ; sombre `#27272A` / `#D4D4D8` ; filet Zinc-500 `#71717A` ; icône porte-voix | dit qu'un nom vient d'une annonce relevée, pas de la liste officielle. Une seule teinte pour tous les candidats : ni parti, ni opinion, ni rang. |
 | Hub Outils (ADR 0014) | une teinte pastel par catégorie de service public (`TEINTES_OUTILS`), variante daltonienne | aide à repérer une catégorie ; le nom de la catégorie est toujours écrit ; aucun logo, pour éviter toute apparence d'affiliation. |
 
 ### 3.3 Proximité avec les couleurs de groupes (mesuré le 10/12/2026)
@@ -71,11 +71,9 @@ elles se distinguent.
 | Échelon région | `#a8409e` | SOC `#FF6FAE` | 33,2 | distinct |
 | Autres pastels du Hub, jauge « investissements », échelon commune | — | — | 35 et plus | distincts |
 
-**Décisions du porteur requises (non tranchées ici) :**
-- le filet orange du badge « déclaration » (ΔE 5,7 avec DEM) s'affiche sur des **candidats** ; or l'invariant 7 interdit
-  une couleur de parti sur un candidat. Il se lit comme l'orange du MoDem ;
-- l'or des salaires en sombre ressemble au jaune du groupe EPR (ΔE 15,1), sur la jauge du budget de chaque commune ;
-- le cuivre du département est à la limite (ΔE 24) de l'orange DEM.
+**Tranché le 10/12/2026 (ADR 0021)** : le badge « déclaration » devient gris (Zinc-500), l'or des salaires devient un
+bronze désaturé `#A68A64` (ΔE 50 et plus de tout groupe). Garde : `tests/decisions-ux.test.mjs`, seuil ΔE 20 (les gris
+des non-inscrits et « Inconnu » exceptés : ils ne disent aucun bord). Le tableau ci-dessus garde les mesures d'avant.
 Le Hub Outils (ADR 0014) n'a aucune teinte proche d'un groupe.
 
 **Justification écartée.** La phrase « l'ambre est la couleur de solennité du Sénat, de Légifrance et de la Cour des
@@ -123,8 +121,7 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 4. **Le logo ne se redessine pas.** Il est en `currentColor` (une seule couleur, celle du texte).
 5. Aucun anneau ne suggère que l'application localise le lecteur : la commune est **choisie**, jamais détectée.
 
-**Écart connu (relevé le 10/12/2026, non corrigé) :** sur l'accueil de l'ordinateur, la carte « Ma commune » montre la
-répartition du budget en **anneau partiel** (jauge circulaire). La règle 1 demande une barre. Décision du porteur requise.
+L'anneau partiel de la carte « Ma commune » de l'accueil a été remplacé par la barre `BarreBudget` le 10/12/2026.
 
 ## 8. Accessibilité
 

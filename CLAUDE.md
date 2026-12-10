@@ -56,10 +56,10 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
    JAMAIS un vote, une opinion, un score ou un classement. Votes (Stitch) : émeraude `#00A896` (pour), corail `#BE123C`
    (contre), ardoise `#94A3B8` (abstention) ; ils codent un FAIT, jamais un jugement, la position reste écrite en toutes
    lettres ; variante daltonienne (D56) : `#0072B2`, `#B35900`, `#6E7781`. Jauge du budget : clair `#8B9DC3` / `#A3C9A8` /
-   `#D3D3D3` (pastels), sombre `#D4AF37` / `#D4D4D8` / `#6B6B6B` (salaires / investissements / fonctionnement ; gris au lieu de l'indigo et de l'ardoise, ADR 0015), jamais politiques.
+   `#D3D3D3` (pastels), sombre `#A68A64` / `#D4D4D8` / `#6B6B6B` (salaires / investissements / fonctionnement ; gris au lieu de l'indigo et de l'ardoise, ADR 0015 ; bronze au lieu de l'or, ADR 0021), jamais politiques.
    Émeraude réservée aux données de vote, jamais en texte ; l'interface reste neutre (noir, ivoire, gris). Quiz (ADR 0009) :
    `#4A7C59` juste / `#AA4A4A` faux, au quiz seul, jamais un vote ni une opinion, jamais sans la coche et le mot écrits ;
-   groupes du Sénat : aucune couleur neuve, la teinte de la même famille, correspondance dans palette.ts. Tout dans palette.ts. D27 (ADR 0004) : photo d'élu sous licence libre Wikimedia Commons, crédit affiché ; jamais celles de l'AN. D27 étendu aux candidats à la présidentielle (ADR 0008, 12/11/2026) ; jamais une couleur de parti sur un candidat. Hub des outils (ADR 0014, 27/11/2026) : une teinte pastel par catégorie de service public, variante daltonienne, nom de la catégorie toujours écrit, dans palette.ts. Accent d'interface (ADR 0018, 03/12/2026, amendé 08/12/2026) : un ambre réservé aux liens, icônes et actions de la version ordinateur, tablette en paysage comprise (≥ 1 024 dp) (`#E89B4A` sombre, `#9A5B13` clair), jamais une donnée.
+   groupes du Sénat : aucune couleur neuve, la teinte de la même famille, correspondance dans palette.ts. Tout dans palette.ts. D27 (ADR 0004) : photo d'élu sous licence libre Wikimedia Commons, crédit affiché ; jamais celles de l'AN. D27 étendu aux candidats à la présidentielle (ADR 0008, 12/11/2026) ; jamais une couleur de parti sur un candidat. Hub des outils (ADR 0014, 27/11/2026) : une teinte pastel par catégorie de service public, variante daltonienne, nom de la catégorie toujours écrit, dans palette.ts. Accent d'interface (ADR 0018, 03/12/2026, amendé 08/12/2026) : un ambre réservé aux icônes et accents structurels de la version ordinateur, jamais sur un texte cliquable (ADR 0021), tablette en paysage comprise (≥ 1 024 dp) (`#E89B4A` sombre, `#9A5B13` clair), jamais une donnée.
 8. **Jamais le patrimoine d'un élu, jamais de donnée de présence ou d'absence.**
 9. **Fraîcheur** (décision du porteur, 30/09/2026). Une donnée gardée sur
    l'appareil peut être affichée pour préserver l'accès hors ligne, mais jamais
@@ -98,7 +98,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 | histoire de l'ère mono-fichier (avant le 23/09) | `CONTEXTE_PROJET.md` § 4 à 8 et 12 |
 | carte produit, questions citoyennes | `docs/PRODUCT_MAP_V1_2026-09-23.md` |
 | retour arrière de la production, couche éditoriale | `docs/MONO_PRODUCTION_ROLLBACK.md`, `docs/COUCHE_EDITORIALE.md` |
-| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0020) ; `docs/MANIFESTE.md` |
+| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0021) ; `docs/MANIFESTE.md` |
 
 ## Procédures — skills de `.claude/skills/`
 

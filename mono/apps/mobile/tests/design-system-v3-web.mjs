@@ -72,7 +72,18 @@ for (const mode of ["clair", "sombre"]) {
     await aller(page, "/");
     await page.getByTestId("dep-77").click(); await page.waitForTimeout(500);
     await page.getByTestId("idf-plus").click(); await page.waitForTimeout(500);
-    verifier(await page.getByTestId("idf-commune").count() === 30, `${mode} : « Voir 24 communes de plus » en ajoute 24 (${await page.getByTestId("idf-commune").count()})`);
+    verifier(await page.getByTestId("idf-commune").count() === 29, `${mode} : cinq communes, puis « Voir 24 communes de plus » en ajoute 24 (${await page.getByTestId("idf-commune").count()})`);
+    /* 10/12/2026 (porteur : « grille 3 x 3 propre, tuiles entières ») : 3 colonnes, 3 rangées, cases de même hauteur,
+       chacune entière dans la carte et sous la barre de navigation une fois la carte à l'écran. */
+    await page.getByTestId("widget-carte").evaluate(w => w.scrollIntoView({ block: "start" })); await page.waitForTimeout(300);
+    const g = await page.evaluate(() => {
+      const w = document.querySelector('[data-testid="widget-carte"]').getBoundingClientRect();
+      const barre = document.querySelector('[data-testid="barre-navigation"]').getBoundingClientRect().bottom;
+      const t = [...document.querySelectorAll('[data-testid^="dep-"]')].map(e => e.getBoundingClientRect());
+      return { n: t.length, cols: new Set(t.map(r => Math.round(r.left))).size, rangs: new Set(t.map(r => Math.round(r.top))).size,
+        hauteurs: new Set(t.map(r => Math.round(r.height))).size, dedans: t.every(r => r.left >= w.left && r.right <= w.right && r.top >= w.top), sousBarre: t.every(r => r.top >= barre) };
+    });
+    verifier(g.n === 8 && g.cols === 3 && g.rangs === 3 && g.hauteurs === 1 && g.dedans && g.sousBarre, `${mode} : 8 départements en grille 3 x 3, cases entières et de même hauteur ${JSON.stringify(g)}`);
     const dc = await page.getByTestId("widget-carte").evaluate(w => [...w.querySelectorAll("*")].filter(e => /(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1).length);
     verifier(dc === 0, `${mode} : aucune liste défilante dans la carte de l'Île-de-France`);
     if (CAP) await page.getByTestId("widget-carte").screenshot({ path: `${CAP}/v3-idf-${mode}.png` });
