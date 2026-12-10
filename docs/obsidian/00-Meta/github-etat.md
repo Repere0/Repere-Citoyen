@@ -23,6 +23,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`639058f`](https://github.com/Repere0/Repere-Citoyen/commit/639058fbe4758573142d46a8f82dc171741995b4) 2026-12-10 — Merge pull request #115 from Repere0/ci/collecte-secours
+- [`4929b41`](https://github.com/Repere0/Repere-Citoyen/commit/4929b416d1727b2b18ff309c7b17931b4ad0a09f) 2026-12-10 — Collecte : horaire de secours à 12 h 47 UTC, et une seule collecte planifiée par jour
+- [`0281533`](https://github.com/Repere0/Repere-Citoyen/commit/0281533e293606271169117efb6754f67b55165c) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`31c5fb6`](https://github.com/Repere0/Repere-Citoyen/commit/31c5fb67f9cbdadbd1f3f16a65f4e02424d74e7a) 2026-12-10 — Merge pull request #114 from Repere0/feat/desktop-identite-unique
 - [`62795bd`](https://github.com/Repere0/Repere-Citoyen/commit/62795bd01f0d9d1c55aba316a7c7097ff0e57099) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`278d53b`](https://github.com/Repere0/Repere-Citoyen/commit/278d53b444e49ec68155998547b8235987d206cb) 2026-12-10 — info-bulle-web : sans barre latérale, le milieu de la page est celui de l'écran
@@ -35,7 +38,4 @@ genere: true
 - [`f7852ab`](https://github.com/Repere0/Repere-Citoyen/commit/f7852ab8fc70b8309f0da19232a385c517bc5688) 2026-12-09 — Explorateur : recherche réparée sur données réelles (P0) et accès visible (P1)
 - [`e15294b`](https://github.com/Repere0/Repere-Citoyen/commit/e15294b579e607612323f548016e86284f0ee384) 2026-12-09 — Essai de la recherche sur les données publiées ; recherche tolérante aux fautes
 - [`1de0900`](https://github.com/Repere0/Repere-Citoyen/commit/1de0900f86609de23c42967ea765e1a35bff7e41) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
-- [`3480cb0`](https://github.com/Repere0/Repere-Citoyen/commit/3480cb09e8db10d7aaeb0ac7defd34d1a8537864) 2026-12-09 — Merge pull request #111 from Repere0/feat/briefing-accueil
-- [`f1322b2`](https://github.com/Repere0/Repere-Citoyen/commit/f1322b238ad366d896b23d53e695ced7a2dac5ac) 2026-12-09 — Accueil du téléphone : « Cette semaine » prend la place du Repère du jour (porteur, 09/12/2026, 22 h 10)
-- [`942e37a`](https://github.com/Repere0/Repere-Citoyen/commit/942e37ac7bda2cf84b6ac271f3eb74ee36f77f45) 2026-12-09 — Coffre Obsidian : synchro du 09/12/2026
 
