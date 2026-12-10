@@ -23,6 +23,11 @@ on:
     # 05h47 UTC — heure creuse, et volontairement pas ronde : les runners GitHub
     # sont satures a :00, et les serveurs de l'Assemblee aussi.
     - cron: "47 5 * * *"
+    # 10/12/2026 (porteur) : HORAIRE DE SECOURS. Depuis le 05/12, GitHub lance le cron de 5 h 47 avec 9 a 14 h de
+    # retard (14 h 42, 17 h 13, 19 h 27 UTC ; le 10/12, rien a 6 h 46). Celui-ci prend le relais s'il n'y a pas eu de
+    # collecte du jour. Le job « deja » ci-dessous fait passer son tour au second qui arrive ; le groupe de concurrence
+    # empeche deux collectes en meme temps. Si les deux echouent, la veille (veille-collecte.yml, 40 h) ouvre l'alerte.
+    - cron: "47 12 * * *"
   # workflow_dispatch : aussi depuis une autre branche que main (V17, 30/10/2026), pour
   # mesurer la couverture des collectes (photos, sites des mairies) avant fusion. Hors
   # de main, la chaine tourne mais RIEN n'est enregistre ni publie : voir HORS_MAIN.
@@ -56,7 +61,36 @@ permissions:
   actions: read
 
 jobs:
+  # 10/12/2026 : une collecte planifiee qui trouve sur main le commit « Collecte du <jour> » (UTC) passe son tour.
+  # Un lancement manuel ou un push sur la chaine tourne toujours. Lecture seule : aucun secret, aucune ecriture.
+  deja:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      faite: ${{ steps.lire.outputs.faite }}
+    steps:
+      - name: Collecte du jour deja faite ?
+        id: lire
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENEMENT: ${{ github.event_name }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          faite=non
+          if [ "$EVENEMENT" = "schedule" ]; then
+            jour="$(date -u +%d/%m/%Y)"
+            depuis="$(date -u +%Y-%m-%dT00:00:00Z)"
+            n="$(gh api "repos/$DEPOT/commits?sha=main&since=$depuis&per_page=100" --jq "[.[] | select(.commit.message | startswith(\"Collecte du $jour\"))] | length" || echo 0)"
+            [ "${n:-0}" -gt 0 ] && faite=oui
+            echo "collecte du $jour deja enregistree sur main : $faite ($n commit(s))"
+          fi
+          echo "faite=$faite" >> "$GITHUB_OUTPUT"
+
   collecte:
+    needs: deja
+    if: needs.deja.outputs.faite != 'oui'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
