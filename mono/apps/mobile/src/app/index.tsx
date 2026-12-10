@@ -166,25 +166,30 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
       <Text style={s.carteTitre}>{titreScrutin(dec) ?? (position ? `${nom} ${VERBE_VOTE[position] ?? "a voté"}.` : `${nom} : position non lue`)}</Text>
       {titreScrutin(dec) && position ? <Text style={[s.legende, { fontWeight: "600" }]}>{nom} {VERBE_VOTE[position] ?? "a voté"}.</Text> : null}
       {/* Groupe inconnu ici : badge gris, aucune couleur de parti (ADR 0001). */}
-      <View style={s.badge}><Text style={s.badgeTexte}>{libelleGroupe(groupeDe(acteur, groupes))}</Text></View>
-      <Text style={s.legende}>{ligne}</Text>
+      {/* 10/12/2026 (porteur : deux écrans) : le groupe et la circonscription sur une même ligne. */}
+      <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: PAS * 2 }}>
+        <View style={s.badge}><Text style={s.badgeTexte}>{libelleGroupe(groupeDe(acteur, groupes))}</Text></View>
+        <Text style={[s.legende, { flexShrink: 1 }]}>{ligne}</Text>
+      </View>
       {position ? <SensVote cle={position} texte={POSITION_MOT[position]} /> : <Text style={s.legende}>Le relevé de l'Assemblée ne donne pas de position vérifiable pour ce scrutin.</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-        <Text style={[s.legende, { flex: 1 }]}>{date} · {titre}</Text>
+        {/* 10/12/2026 (deux écrans) : trois lignes au plus ; le titre entier est dans « Tout voir ». */}
+        <Text style={[s.legende, { flex: 1 }]} numberOfLines={3}>{date} · {titre}</Text>
         <PourquoiJeVois etiquette={exemple ? "l'exemple de vote" : `le vote ${de(nom)}`} couleur={D.encre} fond={D.voile}
           p={{ source: { texte: exemple ? `Assemblée nationale, scrutin n° ${VOTE.n} du ${date}` : `Assemblée nationale, scrutin du ${date}`, lien },
             calcul: "Repère affiche la position du député et le décompte tels que l'Assemblée les publie pour ce scrutin. La position n'est retenue que si les deux relevés de l'Assemblée se correspondent ; sinon, aucune position n'est affichée.",
             ici: exemple ? "Exemple : affiché tant que votre commune n'est pas choisie, pour montrer la carte." : "Affiché parce que c'est le dernier vote publié de votre député." }} />
       </View>
+      {/* 10/12/2026 (porteur : deux écrans) : « Tout voir » et « Signaler une erreur » dans le décompte, à un geste. */}
       <Details titre="Décompte du scrutin" couleur={D.encre} lien={D.encre}>
         <BarreVote dec={dec} />
+        <Pressable onPress={() => setTout(true)} accessibilityRole="button"
+          accessibilityLabel={`Tout voir sur le vote ${de(nom)} : scrutin, décompte, lecture, lien officiel`}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+          <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : scrutin et lecture</Text>
+        </Pressable>
+        <SignalerErreur contexte={`le vote ${de(nom)}`} donnee={`${date} · ${titre} · ${exemple ? "exemple" : nom}`} />
       </Details>
-      <Pressable onPress={() => setTout(true)} accessibilityRole="button"
-        accessibilityLabel={`Tout voir sur le vote ${de(nom)} : scrutin, décompte, lecture, lien officiel`}
-        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-        <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : scrutin et lecture</Text>
-      </Pressable>
-      <SignalerErreur contexte={`le vote ${de(nom)}`} donnee={`${date} · ${titre} · ${exemple ? "exemple" : nom}`} />
       <ModaleExhaustif titre={`Vote ${de(nom)}`} visible={tout} onFermer={() => setTout(false)} sections={[
         { titre: "Le scrutin", contenu: `${date} · ${titre}`, source: "Assemblée nationale" },
         { titre: "Le décompte", contenu: dec ? decompte(dec) : "Le décompte n'est pas publié pour ce scrutin." },
@@ -419,6 +424,16 @@ export default function Accueil() {
   const depCible = departementDe(cible.insee);
   /* Les cartes glissent horizontalement : le chiffre, puis le vote. Au-dessus (refonte « légère »,
      09/11/2026) : les décideurs du quotidien et la dernière publication de la mairie. */
+  const toutVoir = argent ? (
+    <>
+      <Pressable onPress={() => setBudgetTout(true)} accessibilityRole="button"
+        accessibilityLabel={`Tout voir sur le budget ${de(argent.nom)} : méthode, sources, lien officiel`}
+        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+        <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : méthode et sources</Text>
+      </Pressable>
+      <SignalerErreur contexte={`le budget ${de(argent.nom)}`} donnee={`${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}`} />
+    </>
+  ) : null;
   const cartes = (
     <>
             {!exemple ? <ActuMairie insee={cible.insee} nom={cible.nom} /> : null}
@@ -473,14 +488,11 @@ export default function Accueil() {
                           </View>
                         ) : null}
                         {argent.avant ? <Text style={s.contexte}>En {argent.avant.an} : {argent.avant.depenses.toLocaleString("fr-FR")} € par habitant</Text> : null}
+                        {/* 10/12/2026 (porteur : l'accueil du téléphone en deux écrans) : « Tout voir » et « Signaler une
+                            erreur » passent dans le détail, à un geste ; la source reste visible en pied (invariant 4). */}
+                        {toutVoir}
                       </Details>
-                    ) : null}
-                    <Pressable onPress={() => setBudgetTout(true)} accessibilityRole="button"
-                      accessibilityLabel={`Tout voir sur le budget ${de(argent.nom)} : méthode, sources, lien officiel`}
-                      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-                      <Text style={[s.legende, { fontSize: 14 }]}>Tout voir : méthode et sources</Text>
-                    </Pressable>
-                    <SignalerErreur contexte={`le budget ${de(argent.nom)}`} donnee={`${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}`} />
+                    ) : toutVoir}
                     <ModaleExhaustif titre={`Budget ${de(argent.nom)}`} visible={budgetTout} onFermer={() => setBudgetTout(false)} sections={[
                       { titre: "Le montant", contenu: `${argent.depenses.toLocaleString("fr-FR")} € par habitant en ${argent.an}. ${USAGE_PAR_HABITANT}`, source: "Observatoire des finances et de la gestion publique locales (OFGL)" },
                       { titre: "La répartition", contenu: repartition ? `Sur 100 € dépensés : ${repartition.sal} € vont aux salaires des agents, ${repartition.inv} € aux investissements, ${repartition.aut} € aux autres dépenses.` : "Les comptes publiés ne permettent pas de calculer cette répartition.", source: "Observatoire des finances et de la gestion publique locales (OFGL)" },
@@ -536,7 +548,7 @@ export default function Accueil() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 10 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: marges.top + (bureau ? PAS : PAS * 6), paddingBottom: marges.bottom + (bureau ? 0 : PAS * 6) }]}
         ListHeaderComponent={
-          <View style={s.tete}>
+          <View style={[s.tete, !bureau && { gap: PAS * 2 }]}>
             {/* L'EN-TÊTE (07/11/2026, refonte de la zone haute) : une barre (marque à gauche, deux
                 outils à droite), une ligne d'état discrète (date des données, vue), puis le pitch,
                 UNE action principale (chercher une commune) et trois accès rapides en tuiles.
@@ -686,10 +698,10 @@ export default function Accueil() {
                   {ACCES.map(a => (
                     <Pressable key={a.texte} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
                       testID="tuile-accueil" style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.tuile, hovered && { borderColor: D.sourd }, pressed && enfonce(true)]}>
-                      <View style={s.tuileIcone}><Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" /></View>
+                      <Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" />
                       {/* 26/11/2026 (porteur) : un titre d'une ligne et une ligne d'aide, dans toutes les cartes ; plus de
                           « Présidentielle 2027 » cassé sur deux lignes. */}
-                      <View style={{ gap: 2 }}>
+                      <View style={{ gap: 2, flex: 1 }}>
                         <Text style={s.tuileTexte} numberOfLines={1}>{a.texte === "Présidentielle 2027" ? "Présidentielle" : a.texte}</Text>
                         <Text style={s.tuileSous} numberOfLines={1}>{a.sous}</Text>
                       </View>
@@ -706,7 +718,6 @@ export default function Accueil() {
                 {<Pressable onPress={() => router.push("/quiz")} accessibilityRole="link"
                   accessibilityLabel="Testez votre culture civique : jouer au quiz"
                   style={({ pressed }) => [s.jeunes, pressed && enfonce(true)]}>
-                  <Ionicons name="school-outline" size={28} color={ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={[s.tuileTexte, { fontSize: 16 }]}>Testez votre culture civique</Text>
                     <Text style={s.note}>Quatre définitions, une seule juste.</Text>
@@ -729,10 +740,10 @@ export default function Accueil() {
                 ) : (
                   <>
                     {/* 12/11/2026 (porteur) : les thèmes en un geste ; la recherche s'ouvre filtrée. Six sur l'accueil (14/11). */}
-                    <ChipsThemes themes={THEMES_ACCUEIL} />
+                    <ChipsThemes themes={THEMES_ACCUEIL} ligne />
                     {/* V37 bloc 6 : le rappel de la prochaine élection, s'il tombe dans les 180 jours. */}
-                    <View style={{ marginTop: PAS * 4 }}><RappelElection /></View>
-                    <DernieresPublications />
+                    <RappelElection compact />
+                    <DernieresPublications n={2} compact />
                     {cartes}
                   </>
                 )}
@@ -767,30 +778,19 @@ export default function Accueil() {
             {/* Bureau : le tableau de bord se suffit ; ces rappels vivent dans la FAQ et la page Confidentialité. */}
             {!bureau && etat === ETATS.SERVI && !cherches.length && !tout && !recherchant && !premiere ? (
               <>
-                <Text style={s.note}>La bêta couvre les {communes.length} communes d'Île-de-France qui ont une fiche.</Text>
-                {/* Maquette Stitch : les réassurances en pied. « Compris en 4 secondes » n'est pas
-                    repris : ce n'est pas mesuré. « Données certifiées » devient « publiques et sourcées ». */}
-                <View style={s.reassurances}>
-                  {([["person-remove-outline", "Aucun compte"], ["document-text-outline", "Données publiques, chacune avec sa source"]] as [keyof typeof Ionicons.glyphMap, string][]).map(([i, t]) => (
-                    <View key={t} style={s.reassurance}>
-                      <Ionicons name={i} size={18} color={ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
-                      <Text style={[s.note, { color: D.encre, flex: 1 }]}>{t}</Text>
-                    </View>
-                  ))}
-                </View>
+                {/* 10/12/2026 (porteur : deux écrans) : la couverture de la bêta et les deux réassurances (« Aucun compte »,
+                    « Données publiques ») tiennent dans la ligne de confiance et son détail ; rien n'est retiré. */}
                 {/* CE QUE REPERE SAIT DE VOUS : rien. Phrase vraie a la lettre :
                     les adresses se composent par departement (client.js), et la
                     commune n'est gardee que sur demande (lib/memoire.ts). */}
                 {/* Audit 5 s (V19) : une ligne ; l'explication complete est dans la FAQ. */}
                 <Pressable onPress={() => router.push("/faq")} accessibilityRole="link"
-                  accessibilityLabel="Pas de compte, pas d'e-mail. Pourquoi ? Ouvre les questions fréquentes"
+                  accessibilityLabel="Aucun compte, données sourcées. Pourquoi ? Ouvre les questions fréquentes"
                   style={({ pressed }) => [s.confiance, { minHeight: 48, justifyContent: "center" }, pressed && enfonce(true)]}>
-                  <Text style={[s.note, { color: D.encre, fontWeight: "500" }]}>Pas de compte, pas d'e-mail. <Text style={{ fontWeight: "400", color: D.sourd }}>Pourquoi ?</Text></Text>
+                  <Text style={[s.note, { color: D.encre, fontWeight: "500" }]}>Aucun compte, données sourcées. <Text style={{ fontWeight: "400", color: D.sourd }}>Pourquoi ?</Text></Text>
                 </Pressable>
-                {/* V29 bloc 1 (audit D51) : phrase retirée de l'accueil en V20, réintégrée au niveau 2. */}
-                <Details titre="Repère ne sait pas qui vous êtes" couleur={D.encre} lien={D.encre}>
-                  <Text style={[s.note, { color: D.sourd }]}>Pour afficher votre commune, il télécharge le fichier public de tout votre département, et ne garde votre commune sur cet appareil que si vous le lui demandez.</Text>
-                </Details>
+                {/* 10/12/2026 (porteur : deux écrans) : « Repère ne sait pas qui vous êtes » et la couverture de la bêta vivent
+                    dans la FAQ, à un geste par « Pourquoi ? » (faq.tsx dit déjà le téléchargement par département). */}
               </>
             ) : null}
             {/* V13 bloc D : sous le pitch et la recherche, au-dessus des cartes. Masquee sans fait de moins de 7 jours. */}
@@ -858,7 +858,9 @@ const s = feuille(() => StyleSheet.create({
   /* Step Up (25/11/2026) : des cartes aérées, l'icône dans une pastille, une ombre douce au lieu du filet. */
   /* Polish (25/11/2026) : une grille régulière — même hauteur, icône au même endroit, titre sur deux lignes au plus,
      un filet fin au lieu de l'ombre. */
-  tuile: { width: "48%", flexGrow: 1, height: 128, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: D.carte, borderWidth: 1, borderColor: D.trait, justifyContent: "space-between" },
+  /* 10/12/2026 (porteur : l'accueil du téléphone en deux écrans) : l'icône sans pastille, au-dessus du texte ; 92 px au
+     lieu de 128. L'icône à gauche du texte a été essayée : à 390 px, elle coupait « Trouver mes élus ». */
+  tuile: { width: "48%", flexGrow: 1, minHeight: 92, gap: PAS, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: D.carte, borderWidth: 1, borderColor: D.trait },
   tuileIcone: { width: 40, height: 40, borderRadius: RAYON.bloc, backgroundColor: D.voile, alignItems: "center", justifyContent: "center" },
   tuileTexte: { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 24, color: D.encre },
   tuileSous: { fontFamily: POLICE.texte, fontSize: 14, lineHeight: 20, color: D.sourd },
@@ -868,7 +870,7 @@ const s = feuille(() => StyleSheet.create({
   titreCache: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 },
   chercherTexte: { fontFamily: POLICE.titre, fontSize: 16, color: D.encre },
   citation: { fontFamily: POLICE.affiche, fontSize: 28, lineHeight: 40, letterSpacing: -0.8, color: D.encre, marginTop: PAS * 6 },
-  carte: { gap: PAS * 3, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: D.carte, ...OMBRE },
+  carte: { gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: D.carte, ...OMBRE }, /* 24 -> 16 (10/12/2026, deux écrans ; grille de 4) */
   etiquette: { fontSize: 14, fontWeight: "500", color: D.sourd },
   carteTitre: { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 24, color: D.encre },
   chiffre: { fontFamily: POLICE.donneeForte, fontSize: 28, lineHeight: 34, letterSpacing: -0.5, color: D.encre },
