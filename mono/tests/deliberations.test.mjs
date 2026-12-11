@@ -47,6 +47,11 @@ test("versDecision : date compacte JJMMAAAA (Cachan, essai réel du 11/12/2026),
   assert.equal(date("12345678"), null, "ni JJMMAAAA ni AAAAMMJJ valide : ligne ignorée");
   assert.equal(date("1032"), null, "trop court : ligne ignorée");
   assert.equal(date("2023-12-14"), "2023-12-14", "la forme ISO reste lue comme avant");
+  /* Essai réseau réel du 11/12/2026 (run 48778583956) : il reste 464 rejets à Cachan, au format « 12_12_24 ». */
+  assert.equal(date("12_12_24"), "2024-12-12", "JJ_MM_AA : année à deux chiffres, siècle 2000");
+  assert.equal(date("3_7_25"), "2025-07-03", "jour et mois sans zéro");
+  assert.equal(date("31_02_24"), null, "date qui n'existe pas : ignorée");
+  assert.equal(date("12_12_99"), null, "2099 est dans le futur : jamais une date de délibération, ignorée");
 });
 
 test("rattacher : par le nom de la commune (sans accent), ou par le SIREN de l'intercommunalité", () => {
