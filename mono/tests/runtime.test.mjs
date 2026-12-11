@@ -988,7 +988,10 @@ verif("parcours — le premier ecran ne pose plus qu'une question", cibles <= 4,
   cibles + " cibles visibles a l'ouverture (etaient 106)");
 
 await pageDirect.getByLabel(/Où habitez-vous/).fill("bagnolet");
-await pageDirect.waitForTimeout(300);
+/* 11/12/2026 : la collecte du jour a echoue ici (« -> [] ») alors que le controle suivant, meme recherche,
+   passait : l'index des communes arrivait apres les 300 ms fixes sur un runner charge. On attend la
+   premiere proposition (5 s au plus) ; si elle ne vient jamais, le controle echoue comme avant. */
+await pageDirect.waitForSelector(".entree .liste .puce", { timeout: 5000 }).catch(() => {});
 const propositions = await pageDirect.evaluate(() =>
   [...document.querySelectorAll(".entree .liste .puce")].map(e => e.innerText.replace(/\n+/g, " ")));
 verif("parcours — une commune se trouve sans connaitre son departement",
@@ -1000,7 +1003,7 @@ verif("parcours — une commune se trouve sans connaitre son departement",
    peuplee de France arrivait troisieme sur son propre nom, parce que « paris »
    est le debut du mot « Parisis » et que l'ordre etait alphabetique. */
 await pageDirect.getByLabel(/Où habitez-vous/).fill("paris");
-await pageDirect.waitForTimeout(300);
+await pageDirect.waitForFunction(() => /^Paris$/m.test([...document.querySelectorAll(".entree .liste .puce")].map(e => e.innerText).join("\n")), null, { timeout: 5000 }).catch(() => {});
 const ordreParis = await pageDirect.evaluate(() =>
   [...document.querySelectorAll(".entree .liste .puce")].map(e => e.innerText.split("\n")[0].trim()));
 verif("recherche — le nom exact passe devant les noms qui le contiennent",
