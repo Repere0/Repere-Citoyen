@@ -35,6 +35,29 @@ test("versDecision : le modèle « Décision publique », objet tronqué à 200 
   assert.ok(!("texte_extrait" in d));
 });
 
+test("versDecision : date compacte JJMMAAAA (Cachan, essai réel du 11/12/2026), jamais devinée", () => {
+  const [l] = lireCsv(fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"));
+  const date = v => versDecision({ ...l, delib_date: v }, {})?.date ?? null;
+  /* Cachan publie delib_date en nombre : 21032026. Le 11/12/2026, 811 délibérations sur 1 062 étaient rejetées. */
+  assert.equal(date(21032026), "2026-03-21", "JJMMAAAA en nombre");
+  assert.equal(date("21032026"), "2026-03-21", "JJMMAAAA en texte");
+  assert.equal(date(1032026), "2026-03-01", "nombre sans le zéro de tête du jour");
+  assert.equal(date("20231214"), "2023-12-14", "AAAAMMJJ");
+  assert.equal(date("31022026"), null, "31 février : n'existe pas, ligne ignorée");
+  assert.equal(date("12345678"), null, "ni JJMMAAAA ni AAAAMMJJ valide : ligne ignorée");
+  assert.equal(date("1032"), null, "trop court : ligne ignorée");
+  assert.equal(date("2023-12-14"), "2023-12-14", "la forme ISO reste lue comme avant");
+  /* Essai réseau réel du 11/12/2026 (run 48778583956) : il reste 464 rejets à Cachan, au format « 12_12_24 ». */
+  assert.equal(date("12_12_24"), "2024-12-12", "JJ_MM_AA : année à deux chiffres, siècle 2000");
+  assert.equal(date("3_7_25"), "2025-07-03", "jour et mois sans zéro");
+  assert.equal(date("31_02_24"), null, "date qui n'existe pas : ignorée");
+  assert.equal(date("12_12_99"), null, "2099 est dans le futur : jamais une date de délibération, ignorée");
+  /* 2e essai réel (run 48783577329) : 431 rejets restants, dont « 20_05_2020 » et « 01-01-28 ». */
+  assert.equal(date("20_05_2020"), "2020-05-20", "JJ_MM_AAAA");
+  assert.equal(date("3.7.2025"), "2025-07-03", "JJ.MM.AAAA");
+  assert.equal(date("01-01-28"), null, "2028 : année future, jamais devinée");
+});
+
 test("rattacher : par le nom de la commune (sans accent), ou par le SIREN de l'intercommunalité", () => {
   assert.deepEqual(rattacher({ coll_nom: "Evry-Courcouronnes", coll_siret: "20008352500010" }, COMMUNES), { insee: "91228", dep: "91", nom: "Évry-Courcouronnes" });
   const epci = rattacher({ coll_nom: "Communauté d'agglomération GPS", coll_siret: "20005922800014" }, COMMUNES);
