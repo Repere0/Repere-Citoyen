@@ -58,7 +58,18 @@ function dateIso(v) {
   let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
   m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
-  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  /* Forme compacte (Cachan, 11/12/2026 : delib_date = 21032026, en nombre, donc 1032026 pour le 1er mars).
+     JJMMAAAA ou AAAAMMJJ : retenue seulement si UNE lecture donne une date réelle ; deux ou aucune : ignorée. */
+  if (!/^\d{7,8}$/.test(s)) return null;
+  const c = s.padStart(8, "0");
+  const lectures = [[c.slice(4), c.slice(2, 4), c.slice(0, 2)], [c.slice(0, 4), c.slice(4, 6), c.slice(6)]]
+    .filter(([a, mo, j]) => +a >= 1990 && +a <= 2100 && dateReelle(+a, +mo, +j)).map(x => x.join("-"));
+  return lectures.length === 1 ? lectures[0] : null;
+}
+function dateReelle(a, mo, j) {
+  const d = new Date(Date.UTC(a, mo - 1, j));
+  return d.getUTCFullYear() === a && d.getUTCMonth() === mo - 1 && d.getUTCDate() === j;
 }
 
 export function versDecision(l, { insee = null, epci = null, source = null } = {}) {
