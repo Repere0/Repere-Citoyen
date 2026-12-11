@@ -77,6 +77,36 @@ def code_commune(l, c_dep, c_com):
     return code
 
 
+def maires_de_secours(communes, entete, lignes):
+    """Le maire d'une commune ABSENTE de la table des maires, lu dans la table des conseillers municipaux (même
+    producteur) : fonction exactement « Maire », une seule ligne par commune. Deux lignes : ambiguë, rien n'est pris ;
+    « Maire délégué » n'est pas « Maire ». Une commune déjà relevée n'est jamais touchée. Rend (ajoutés, ambigus)."""
+    d_dep, d_com = colonne(entete, "code", "departement"), colonne(entete, "code", "commune")
+    d_fon, d_deb = colonne(entete, "libelle", "fonction"), colonne(entete, "debut", "fonction")
+    d_nom, d_pre = colonne(entete, "nom", "elu", sauf=("prenom",)), colonne(entete, "prenom")
+    if None in (d_com, d_fon, d_nom, d_pre):
+        return [], []
+    trouves = {}
+    for l in lignes:
+        if len(l) <= max(d_com, d_fon, d_nom, d_pre) or norm(l[d_fon]) != "MAIRE":
+            continue
+        code = code_commune(l, d_dep, d_com)
+        if code in communes:
+            continue
+        trouves.setdefault(code, []).append(l)
+    ajoutes, ambigus = [], []
+    for code in sorted(trouves):
+        if len(trouves[code]) != 1:
+            ambigus.append(code)
+            continue
+        l = trouves[code][0]
+        communes[code] = {"maire": ("%s %s" % (l[d_pre].strip(), l[d_nom].strip())).strip(),
+                          "debut": (l[d_deb].strip() or None) if d_deb is not None else None,
+                          "adjoints": None, "depuis": "conseillers municipaux"}
+        ajoutes.append(code)
+    return ajoutes, ambigus
+
+
 def produire():
     meta = json.loads(telecharger(JEU))
     ress = {(r.get("title") or "").lower(): r for r in meta.get("resources", [])}
@@ -118,6 +148,12 @@ def produire():
             d_fon = colonne(entete, "libelle", "fonction")
             if d_com is None or d_fon is None:
                 raise ValueError("colonnes commune/fonction non reconnues")
+            lignes = list(lignes)
+            ajoutes, ambigus = maires_de_secours(communes, entete, lignes)
+            idf = [c for c in ajoutes if c[:2] in ("75", "77", "78", "91", "92", "93", "94", "95")]
+            annoncer("maires de secours", "%d commune(s) absente(s) de la table des maires, maire lu chez les conseillers "
+                     "municipaux (%s en IDF : %s) ; %d ambigue(s) ecartee(s) %s" % (
+                         len(ajoutes), len(idf), ", ".join(idf) or "aucune", len(ambigus), ambigus[:10]))
             compte = {}
             for l in lignes:
                 if len(l) <= max(d_com, d_fon):

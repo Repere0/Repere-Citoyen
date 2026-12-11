@@ -553,6 +553,7 @@ banc "collecte" python3 outils/test_collecte.py
 # par la source, et ne la devine jamais. Le controle tourne sur un agenda factice.
 banc "agenda : heure de fin" python3 outils/test_agenda_an.py
 banc "autres élus locaux (RNE)" python3 -m unittest outils/test_rne_elus.py
+banc "maires absents de la table des maires (RNE)" python3 -m unittest outils/test_rne.py
 banc "scrutins : de quoi parle le texte" python3 outils/test_scrutins_an_dossier.py
 banc "liens sortants : robot, reseau simule" python3 outils/test_verifier_liens.py
 banc "teaser des scrutins : etat annonce" bash outils/test_teaser_scrutins_etat.sh
