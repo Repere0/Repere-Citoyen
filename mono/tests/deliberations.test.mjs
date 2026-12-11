@@ -52,6 +52,10 @@ test("versDecision : date compacte JJMMAAAA (Cachan, essai réel du 11/12/2026),
   assert.equal(date("3_7_25"), "2025-07-03", "jour et mois sans zéro");
   assert.equal(date("31_02_24"), null, "date qui n'existe pas : ignorée");
   assert.equal(date("12_12_99"), null, "2099 est dans le futur : jamais une date de délibération, ignorée");
+  /* 2e essai réel (run 48783577329) : 431 rejets restants, dont « 20_05_2020 » et « 01-01-28 ». */
+  assert.equal(date("20_05_2020"), "2020-05-20", "JJ_MM_AAAA");
+  assert.equal(date("3.7.2025"), "2025-07-03", "JJ.MM.AAAA");
+  assert.equal(date("01-01-28"), null, "2028 : année future, jamais devinée");
 });
 
 test("rattacher : par le nom de la commune (sans accent), ou par le SIREN de l'intercommunalité", () => {
