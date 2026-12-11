@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#120](https://github.com/Repere0/Repere-Citoyen/pull/120) Téléphone : l'accueil en deux écrans (2 585 → 1 629 px)
 - [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
@@ -20,10 +21,11 @@ genere: true
 
 ### Issues ouvertes
 
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`13b08be`](https://github.com/Repere0/Repere-Citoyen/commit/13b08be306a8ce4c3bc5f080a049ac00af51df32) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`cb39073`](https://github.com/Repere0/Repere-Citoyen/commit/cb3907326f97637c1e77207e3b3e5b1858f6c25c) 2026-12-10 — Jauge : un bronze plus foncé pour les salaires en clair, 4:1 (#119)
 - [`b9524c5`](https://github.com/Repere0/Repere-Citoyen/commit/b9524c5eca2b2b5bb9bed56621a390941c63caa0) 2026-12-10 — fix(jauge) : un bronze plus foncé pour les salaires en clair, 4:1 sur les cartes claires
 - [`e879866`](https://github.com/Repere0/Repere-Citoyen/commit/e87986621e3275481d35b04f394c645084fc5620) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
@@ -38,5 +40,4 @@ genere: true
 - [`c1268ac`](https://github.com/Repere0/Repere-Citoyen/commit/c1268aca21e09f0555beded0706523a217f34be1) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`6f4c546`](https://github.com/Repere0/Repere-Citoyen/commit/6f4c546e3c188ee2c83eabda83d637eeb2ef4e91) 2026-12-10 — Collecte du 10/12/2026
 - [`5df28fd`](https://github.com/Repere0/Repere-Citoyen/commit/5df28fdf08812c6f66be1b5d827b3f1e234404f1) 2026-12-10 — docs(design) : DESIGN.md v3, le système de design réel (Zinc, Inter, couleurs de sens, règles des anneaux)
-- [`56f4596`](https://github.com/Repere0/Repere-Citoyen/commit/56f45965f6cfa8bf501feab333ad27cf95468f64) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 
