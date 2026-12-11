@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "à chaque scrutin législatif"
 statut: "Intégrée"
 cle_collecte: "circos_bv"
-derniere_collecte: 2026-12-10
+derniere_collecte: 2026-12-11
 genere: true
 tags: [source]
 ---
