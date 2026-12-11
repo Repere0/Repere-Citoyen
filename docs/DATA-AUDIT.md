@@ -16,7 +16,7 @@ Le conteneur de travail ne joint ni data.gouv.fr, ni data.ofgl.fr, ni les portai
 | | État | Action |
 |---|---|---|
 | Collecte du 11/12 | **Échec** : rien n'a été publié, les données servies datent du 10/12 | PR #121 (test fragile) |
-| Délibérations de Cachan | **811 sur 1 062 rejetées** (format de date non lu) | PR #122 : 251 → 598 mesurées, le reste attendu au prochain essai |
+| Délibérations de Cachan | **811 sur 1 062 rejetées** (format de date non lu) | PR #122 : **251 → 1 054** mesurées à l'essai réel, 8 rejets restants |
 | Villecresnes (94075) | **Aucune fiche** depuis septembre (absente de la table des maires du RNE) | PR #123 (secours par la table des conseillers) |
 | Affichage de la fraîcheur | Source et date sur chaque écran de données relevé ; bandeau « publication précédente » | Rien à corriger en P0 |
 | Couverture des délibérations | 10 communes sur 1 266, dont 1 jeu arrêté en 2021 | « 10 nouvelles communes » **non promettable** cette semaine (voir § 5) |
@@ -113,8 +113,8 @@ Huit portails déclarés ne donnent **aucun** jeu au schéma SCDL :
 
 | # | Défaut | Mesure | Gravité | État |
 |---|---|---|---|---|
-| Q1 | Dates JJMMAAAA (nombre) non lues | Cachan : 811 rejets sur 1 062 | P0 (donnée existante, invisible) | **PR #122**, 251 → 598 mesurées au runner |
-| Q2 | Dates JJ_MM_AA non lues | Cachan : 464 rejets restants à l'essai | P0 | **PR #122**, 2e commit, à confirmer à l'essai |
+| Q1 | Dates JJMMAAAA (nombre) non lues | Cachan : 811 rejets sur 1 062 | P0 (donnée existante, invisible) | **PR #122**, 251 → 1 054 mesurées au runner (3 essais réels) |
+| Q2 | Dates JJ_MM_AA non lues | Cachan : 464 rejets restants à l'essai | P0 | **PR #122**, confirmé : rejets 811 → 8 (JJ_MM_AA, JJ_MM_AAAA, séparateurs `_ - . /`) |
 | Q3 | Maire absent de la table des maires | Villecresnes (11 647 hab.) sans fiche ; maire élu en mars 2026 selon le ministère | P0 (une commune entière manque) | **PR #123**, résultat lu à l'annotation « maires de secours » |
 | Q4 | Test d'interface fragile qui bloque la publication | Run du 11/12 : `[]` à 300 ms, même recherche réussie au contrôle suivant | P0 (rien publié) | **PR #121** |
 | Q5 | Deux versions du même référentiel | découpage en 6.0.0, noms en 6.1.0 | P2 | à aligner (une seule version) |
@@ -172,7 +172,7 @@ Aucune des trois sources n'est vérifiable depuis le conteneur. Coder un collect
 | Ordre | PR | Contenu | État | Phrase de patch note possible, **si fusionnée et confirmée** |
 |---|---|---|---|---|
 | 1 | #121 | Test fragile, collecte débloquée | ouverte, Épreuve verte | « La publication quotidienne ne s'arrête plus sur un faux échec. » |
-| 2 | #122 | Dates des délibérations (deux formats) | ouverte ; essai réel 251 → 598 | « Cachan : plus de deux fois plus de délibérations. » (le chiffre exact au prochain essai) |
+| 2 | #122 | Dates des délibérations (deux formats) | ouverte ; essai réel 251 → 1 054 | « Cachan : quatre fois plus de délibérations (1 054 au lieu de 251). » |
 | 3 | #123 | Maires absents de la table des maires | ouverte | « Villecresnes a enfin sa fiche. » **seulement si** l'annotation le confirme |
 | 4 | à ouvrir | Badge « Sources vérifiées par Repère le … » (spec V1.1 validée) | spec validée le 28/11, code à écrire | « Chaque écran dit quand Repère a vérifié ses sources. » |
 | 5 | à ouvrir | Questions écrites sur la fiche du député | — | « Les questions écrites de votre député, depuis sa fiche. » |
@@ -181,6 +181,6 @@ Aucune des trois sources n'est vérifiable depuis le conteneur. Coder un collect
 
 ### Ce que le patch note ne peut **pas** dire, mesures à l'appui
 
-- **« 10 nouvelles communes »** : non. Aucune nouvelle source communale vérifiée. Ce qui est réaliste : « plus de délibérations pour Cachan », et peut-être « les délibérations de Grand Paris Sud ».
+- **« 10 nouvelles communes »** : non. Aucune nouvelle source communale vérifiée. Ce qui est réaliste : « quatre fois plus de délibérations pour Cachan », et peut-être « les délibérations de Grand Paris Sud ».
 - **« Fini les données périmées »** : non. Les données de Repère ont l'âge de leurs sources : RNE du 20/11, OFGL du 29/07, recensement 2023. Repère ne peut pas les rendre plus fraîches. Ce qui est vrai et vérifiable : « chaque écran dit la date de sa source et le jour où Repère l'a vérifiée ».
   - L'invariant 9 et votre refus de « données mises à jour » (28/11) vont dans le même sens. Une promesse de fraîcheur générale serait contredite par l'écran Finances lui-même (« il y a 135 jours »).
