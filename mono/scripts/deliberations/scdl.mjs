@@ -59,11 +59,12 @@ function dateIso(v) {
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
   m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
-  /* JJ_MM_AA (Cachan, essai réseau réel du 11/12/2026 : « 12_12_24 »). Année à deux chiffres : siècle 2000 seulement,
+  /* JJ_MM_AA ou JJ_MM_AAAA, séparateur _ - . / (Cachan, essais réels du 11/12/2026 : « 12_12_24 », « 20_05_2020 »).
+     Année à deux chiffres : siècle 2000 seulement,
      et jamais après l'année en cours (une délibération n'est pas datée du futur). */
-  m = /^(\d{1,2})_(\d{1,2})_(\d{2})$/.exec(s);
+  m = /^(\d{1,2})[_.\/-](\d{1,2})[_.\/-](\d{2}|\d{4})$/.exec(s);
   if (m) {
-    const a = 2000 + +m[3];
+    const a = m[3].length === 4 ? +m[3] : 2000 + +m[3];
     return a <= new Date().getUTCFullYear() && dateReelle(a, +m[2], +m[1]) ? `${a}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
   }
   /* Forme compacte (Cachan, 11/12/2026 : delib_date = 21032026, en nombre, donc 1032026 pour le 1er mars).
