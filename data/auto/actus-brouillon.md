@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-11T22:36:29.563Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-12T06:21:26.901Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -1115,6 +1115,13 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.lemeesurseine.fr/2026/10/05/piles-et-batteries-jamais-dans-vos-poubelles/
   - Résumé : Une batterie jetée dans un bac jaune a récemment provoqué un incident lors d’une collecte. Les piles et batteries ne […] L'article Piles et batteries : jamais dans vos poubelles !
 
+## Melz-sur-Seine (77289)
+
+- **NOUVEAU SITE INTERNET DE MELZ-SUR-SEINE !**
+  - Date : 2024-11-26
+  - Lien : https://www.melzsurseine.fr/nouveau-site-internet/
+  - Résumé : Votre village se dote d’un site Internet fonctionnel, esthétique et dispensant toutes les informations du quotidien. À consulter sans modération !
+
 ## Méry-sur-Marne (77290)
 
 - **Conseil municipale 17.12.2020**
@@ -1452,7 +1459,46 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.saint-augustin77.fr/non-classe/difficultes-financieres/
   - Résumé : L’article Difficultés financières est apparu en premier sur Mairie de Saint Augustin.
 
+## Saint-Germain-Laval (77409)
+
+- **SOS ENCOMBRANTS**
+  - Date : 2026-11-24
+  - Lien : https://www.saint-germain-laval.fr/sos-encombrants/
+  - Résumé : Un encombrant difficile à transporter en déchèterie ? Vous ne disposez […] L’article SOS ENCOMBRANTS est apparu en premier sur Saint-Germain-Laval.
+
+- **ATELIERS NUMÉRIQUES**
+  - Date : 2026-11-16
+  - Lien : https://www.saint-germain-laval.fr/ateliers-numeriques/
+  - Résumé : Le Centre Communal d’Action Sociale de Saint-Germain-Laval, en partenariat avec Esprit Ouvert du Crédit Agricole, organise des ateliers numériques entièrement gratuits les lundis de 14h00 à 17h00, à partir du […] L’article ATELIERS NUMÉRIQUES est apparu en premier sur Saint-Germain-Laval.
+
+- **ÉLECTIONS PRÉSIDENTIELLES**
+  - Date : 2026-11-04
+  - Lien : https://www.saint-germain-laval.fr/elections-presidentielles-2/
+  - Résumé : Pour pouvoir voter, il est indispensable d’être inscrit sur les listes électorales de la commune où vous résidez. Vous […] L’article ÉLECTIONS PRÉSIDENTIELLES est apparu en premier sur Saint-Germain-Laval.
+
+## Saint-Germain-sur-École (77412)
+
+- **Activités enfance et jeunesse**
+  - Date : 2020-06-13
+  - Lien : https://www.saintgermainsurecole.fr/activites-enfance-et-jeunesse/
+  - Résumé : 
+
+- **Compte rendu de conseil municipal**
+  - Date : 2020-06-12
+  - Lien : https://www.saintgermainsurecole.fr/compte-rendu-de-conseil-municipal/
+  - Résumé : 
+
+- **Eau d’arrosage au cimetière**
+  - Date : 2020-06-12
+  - Lien : https://www.saintgermainsurecole.fr/eau-darrosage-au-cimetiere/
+  - Résumé : 
+
 ## Saint-Mammès (77419)
+
+- **Villemerveilleux**
+  - Date : 2026-12-12
+  - Lien : https://www.saint-mammes.com/villemerveilleux/
+  - Résumé : Une fête pleine de magie ! 𝗩𝗜𝗟𝗟𝗘𝗠𝗘𝗥𝗩𝗘𝗜𝗟𝗟𝗘𝗨𝗫Noël à travers le monde : une fête pleine de magie !
 
 - **Sondage : jours & horaires bibliothèque**
   - Date : 2026-12-04
@@ -1463,11 +1509,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.saint-mammes.com/ccas-fermeture-exceptionnelle/
   - Résumé : Le Centre Communal d’Action Sociale sera exceptionnellement fermé du 21 décembre 2026 au 3 janvier 2027. Réouverture le lundi 4 janvier 2027.
-
-- **Don du sang**
-  - Date : 2026-12-01
-  - Lien : https://www.saint-mammes.com/don-du-sang/
-  - Résumé : Dates des prochaines collectes Collectes de décembre 2026 : Moret le 01/12 de 15h00 à 19h30, salle Roland Dagnaud Fontainebleau le 09/12 de 15h00 à 19h30, Hôtel de Ville Montereau le 26/12 de 10h30 à 15h30, salle Nodet-Semisoroff Champagne le 30/12 de 15h00 à 19h30, salle Marcel Pagnol Tous les…
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -2162,6 +2203,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-12
   - Lien : https://mairie-chateaufort78.fr/fermeture-de-lautoroute-a13-informations-pratiques/
   - Résumé : La fermeture du tunnel de Saint-Cloud de l’autoroute A13 dans le sens Paris-province à partir du 16 novembre prochain va... L’article Fermeture de l’autoroute A13 – informations pratiques est apparu en premier sur Commune de Châteaufort.
+
+## Condé-sur-Vesgre (78171)
+
+- **Les Certificats d’Économies d’Énergie (CEE)**
+  - Date : 2026-11-23
+  - Lien : https://www.mairie-condesurvesgre.fr/infos-mairie/les-certificats-deconomies-denergie-cee/
+  - Résumé : Les Certificats d’Économies d’Énergie, ou CEE, obligent les fournisseurs d’énergie à encourager la baisse de la consommation. Dans ce cadre, les particuliers peuvent recevoir une prime pour financer des travaux […] The post Les Certificats d’Économies d’Énergie (CEE) appeared first on…
+
+- **COMMÉMORATION DU 11 NOVEMBRE 1918**
+  - Date : 2026-11-09
+  - Lien : https://www.mairie-condesurvesgre.fr/a-la-une/commemoration-du-11-novembre-1918/
+  - Résumé : The post COMMÉMORATION DU 11 NOVEMBRE 1918 appeared first on Condé-sur-Vesgre.
+
+- **La Complémentaire Santé Solidaire**
+  - Date : 2026-11-02
+  - Lien : https://www.mairie-condesurvesgre.fr/a-la-une/la-complementaire-sante-solidaire/
+  - Résumé : La Complémentaire Santé Solidaire (CSS) facilite l’accès aux soins des personnes disposant de ressources modestes, en complétant les remboursements de l’Assurance Maladie. Pour les actes remboursables réalisés dans les conditions […] The post La Complémentaire Santé Solidaire appeared first on…
 
 ## Conflans-Sainte-Honorine (78172)
 
@@ -3289,6 +3347,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-25
   - Lien : https://igny.fr/actualite/cet-hiver-la-collecte-des-vegetaux-passe-a-un-ramassage-toutes-les-deux-semaines/
   - Résumé : Quand sortir vos déchets végétaux ? Gardez votre jour habituel de collecte et repérez les dates qui vous concernent.
+
+## Itteville (91315)
+
+- **[SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses affluents (hors Juine)**
+  - Date : 2026-12-07
+  - Lien : https://www.itteville.fr/siarce-consultation-du-public-renouvellement-dig-entretien-de-lessonne-et-de-ses-affluents-hors-juine/
+  - Résumé : Dans le cadre de sa compétence GEMAPI et pour assurer l’entretien des cours d’eau de son territoire, le SIARCE dispose d’une Déclaration d’intérêt général (DIG) pour l’entretien de la rivière … The post [SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses…
+
+- **TÉLÉTHON : RÉSULTAT DU PANIER GARNI !**
+  - Date : 2026-11-30
+  - Lien : https://www.itteville.fr/telethon-resultat-du-panier-garni/
+  - Résumé : Marché de Noël – TÉLÉTHON : RÉSULTAT DU PANIER GARNI ! Le grand gagnant du panier garni du Téléthon est le détenteur du ticket n°94 !
+
+- **Renforcement du réseau de défense incendie : un investissement majeur pour la sécurité des Ittevillois**
+  - Date : 2026-11-09
+  - Lien : https://www.itteville.fr/renforcement-du-reseau-de-defense-incendie-un-investissement-majeur-pour-la-securite-des-ittevillois/
+  - Résumé : Renforcement du réseau de défense incendie : un investissement majeur pour la sécurité des Ittevillois La commune d’Itteville poursuit son programme pluriannuel de renforcement de la défense extérieure contre l’incendie … The post Renforcement du réseau de défense incendie : un investissement…
 
 ## Limours (91338)
 
