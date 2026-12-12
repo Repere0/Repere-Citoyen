@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "dossiers_an"
-derniere_collecte: 2026-12-11
+derniere_collecte: 2026-12-12
 genere: true
 tags: [source]
 ---
