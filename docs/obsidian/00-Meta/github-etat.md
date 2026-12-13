@@ -28,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
+- [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
 - [`1e7b376`](https://github.com/Repere0/Repere-Citoyen/commit/1e7b3762a8f1004cc4d78d5cdd5b49a5802c4bff) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
 - [`fa90f28`](https://github.com/Repere0/Repere-Citoyen/commit/fa90f28efaf9d8abb641a75a8be54bb49736829e) 2026-12-12 — Collecte du 12/12/2026
 - [`ca80ab5`](https://github.com/Repere0/Repere-Citoyen/commit/ca80ab549aa33a00600ba4f012e82acdc9ddf7f7) 2026-12-11 — Coffre Obsidian : synchro du 11/12/2026
@@ -41,6 +43,4 @@ genere: true
 - [`077afa9`](https://github.com/Repere0/Repere-Citoyen/commit/077afa92e603a2f22ac54e00e2fe5dbf479627e2) 2026-12-10 — Merge remote-tracking branch 'origin/main' into feat/design-system-v3
 - [`e64374e`](https://github.com/Repere0/Repere-Citoyen/commit/e64374efba6a3dba42d428c8da656840624652bc) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`00f4b4f`](https://github.com/Repere0/Repere-Citoyen/commit/00f4b4f2a960f7b75fd6d29c35b813e93cce549d) 2026-12-10 — Vote : la légende affiche toujours Pour, Contre et Abstention, même à 0 (#118)
-- [`dd1f41a`](https://github.com/Repere0/Repere-Citoyen/commit/dd1f41a38bf39b9cab4561b5382ee7ca0c5c564c) 2026-12-10 — fix(jauge) : les salaires en clair passent du bleu lavande au bronze (« zéro bleu »)
-- [`99dc84f`](https://github.com/Repere0/Repere-Citoyen/commit/99dc84f1ade65f391d331f78a64126979c50ae86) 2026-12-10 — fix(vote) : la légende de la barre de vote affiche toujours Pour, Contre et Abstention, même à 0
 

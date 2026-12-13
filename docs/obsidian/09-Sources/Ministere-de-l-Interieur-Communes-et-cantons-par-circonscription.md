@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "figée (découpage de 2010)"
 statut: "Intégrée"
 cle_collecte: "circos_min"
-derniere_collecte: 2026-12-12
+derniere_collecte: 2026-12-13
 genere: true
 tags: [source]
 ---
