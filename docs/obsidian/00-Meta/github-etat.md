@@ -28,6 +28,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`f8823a8`](https://github.com/Repere0/Repere-Citoyen/commit/f8823a833e764556d779623d9576040970a3906a) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
 - [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
 - [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
 - [`1e7b376`](https://github.com/Repere0/Repere-Citoyen/commit/1e7b3762a8f1004cc4d78d5cdd5b49a5802c4bff) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
@@ -42,5 +43,4 @@ genere: true
 - [`d36ad5b`](https://github.com/Repere0/Repere-Citoyen/commit/d36ad5bce8bf20bfcf1f85557e28756962f43d9d) 2026-12-10 — Design system v3 : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC, couleurs loin des groupes (#117)
 - [`077afa9`](https://github.com/Repere0/Repere-Citoyen/commit/077afa92e603a2f22ac54e00e2fe5dbf479627e2) 2026-12-10 — Merge remote-tracking branch 'origin/main' into feat/design-system-v3
 - [`e64374e`](https://github.com/Repere0/Repere-Citoyen/commit/e64374efba6a3dba42d428c8da656840624652bc) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`00f4b4f`](https://github.com/Repere0/Repere-Citoyen/commit/00f4b4f2a960f7b75fd6d29c35b813e93cce549d) 2026-12-10 — Vote : la légende affiche toujours Pour, Contre et Abstention, même à 0 (#118)
 
