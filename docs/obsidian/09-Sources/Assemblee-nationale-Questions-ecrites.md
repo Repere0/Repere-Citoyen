@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "questions_ecrites"
-derniere_collecte: 2026-12-13
+derniere_collecte: 2026-12-14
 genere: true
 tags: [source]
 ---

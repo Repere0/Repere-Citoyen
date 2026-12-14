@@ -28,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`870f6f9`](https://github.com/Repere0/Repere-Citoyen/commit/870f6f9eb4b2cb787ce5cef56140642e787731ca) 2026-12-14 — Collecte du 14/12/2026
+- [`b2e186d`](https://github.com/Repere0/Repere-Citoyen/commit/b2e186d9c314b4143b74840741aef60d51fa2cae) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
 - [`f8823a8`](https://github.com/Repere0/Repere-Citoyen/commit/f8823a833e764556d779623d9576040970a3906a) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
 - [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
 - [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
@@ -41,6 +43,4 @@ genere: true
 - [`b9524c5`](https://github.com/Repere0/Repere-Citoyen/commit/b9524c5eca2b2b5bb9bed56621a390941c63caa0) 2026-12-10 — fix(jauge) : un bronze plus foncé pour les salaires en clair, 4:1 sur les cartes claires
 - [`e879866`](https://github.com/Repere0/Repere-Citoyen/commit/e87986621e3275481d35b04f394c645084fc5620) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`d36ad5b`](https://github.com/Repere0/Repere-Citoyen/commit/d36ad5bce8bf20bfcf1f85557e28756962f43d9d) 2026-12-10 — Design system v3 : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC, couleurs loin des groupes (#117)
-- [`077afa9`](https://github.com/Repere0/Repere-Citoyen/commit/077afa92e603a2f22ac54e00e2fe5dbf479627e2) 2026-12-10 — Merge remote-tracking branch 'origin/main' into feat/design-system-v3
-- [`e64374e`](https://github.com/Repere0/Repere-Citoyen/commit/e64374efba6a3dba42d428c8da656840624652bc) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 
