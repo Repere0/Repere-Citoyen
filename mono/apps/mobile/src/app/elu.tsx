@@ -42,6 +42,7 @@ import { PourquoiJeVois } from "../ui/pourquoi";
 import { AvecPicto } from "../ui/picto";
 import { ContacterElu, SignalerErreur } from "../ui/contact";
 import { Details } from "../ui/details";
+import { QuestionsDepute } from "../ui/questions-depute";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
@@ -310,6 +311,14 @@ export default function Elu() {
             ) : (
               <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
             )}
+
+            {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
+                n'est demandé qu'à l'ouverture. */}
+            {depute && refDepute ? (
+              <Details titre="Questions écrites posées">
+                <QuestionsDepute refDepute={refDepute} nom={nomVu} />
+              </Details>
+            ) : null}
 
             {/* NIVEAU 2 (V28, bloc 5) : la fonction et ce que ce niveau décide. Fermé pour un député
                 (ses votes sont au niveau 1) ; ouvert pour les autres fonctions, qui n'ont que cela. */}
