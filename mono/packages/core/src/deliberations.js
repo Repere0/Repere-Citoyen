@@ -28,3 +28,13 @@ export function deliberationsCommune(paquet, insee, { saisie = "", theme = null 
     .filter(d => !cherches.length || correspond(cherches, motsCible([d.sujet, d.matiere, d.numero].filter(Boolean).join(" "))))
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.numero || "").localeCompare(String(a.numero || "")));
 }
+
+/* LES DÉLIBÉRATIONS DE L'INTERCOMMUNALITÉ (porteur, 09/12/2026) : pour une commune sans délibérations ouvertes, celles
+   de son EPCI, avec son nom (l'écran dit que c'est l'EPCI qui a voté, pas la commune). null s'il n'y en a pas. */
+export function deliberationsIntercommunalite(paquet, insee, options = {}) {
+  const epci = paquet && paquet.epci ? Object.entries(paquet.epci).find(([, e]) => Array.isArray(e.communes) && e.communes.includes(insee)) : null;
+  if (!epci) return null;
+  const [siren, e] = epci;
+  const decisions = deliberationsCommune({ decisions: (paquet.decisions || []).filter(d => d && d.epci === siren).map(d => ({ ...d, insee: "epci" })) }, "epci", options);
+  return decisions.length ? { siren, nom: e.nom || "votre intercommunalité", decisions } : null;
+}

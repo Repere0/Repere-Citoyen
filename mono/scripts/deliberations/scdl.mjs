@@ -33,8 +33,8 @@ export function lireCsv(texte) {
    Table FERMÉE : une colonne n'y entre que vue dans une vraie source. La colonne SCDL officielle passe toujours avant. */
 export const VARIANTES = {
   coll_nom: ["collectivite"], coll_siret: ["ndeg_siret"],
-  delib_id: ["delib_num", "reference"], delib_date: ["date_seance"], delib_objet: ["titre"],
-  vote_abstention: ["vote_abst"], delib_url: ["fichier"],
+  delib_id: ["delib_num", "reference", "numero_de_registre"], delib_date: ["date_seance", "jour"],
+  delib_objet: ["titre", "intitule_de_la_deliberation"], vote_abstention: ["vote_abst"], delib_url: ["fichier", "fichier_pdf"],
 };
 export function normaliserLigne(l) {
   const n = { ...l };
@@ -62,7 +62,8 @@ function dateIso(v) {
 }
 
 export function versDecision(l, { insee = null, epci = null, source = null } = {}) {
-  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, ""), date = dateIso(l.delib_date), sujet = texte(l.delib_objet);
+  /* Sans SIRET dans la ligne (jeux de Grand Paris Sud), la clé unique prend le SIREN de l'intercommunalité. */
+  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, "") || (epci ? String(epci) : ""), date = dateIso(l.delib_date), sujet = texte(l.delib_objet);
   if (!numero || !date || !sujet) return null;
   const vote = [entier(l.vote_pour), entier(l.vote_contre), entier(l.vote_abstention)];
   const lien = /^https:\/\//.test(texte(l.delib_url)) ? texte(l.delib_url) : null;
@@ -82,24 +83,32 @@ const cleNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
 /* Les communes d'Île-de-France (data/decoupage-idf.json) : par nom sans accent (homonymes écartés), et les SIREN
    d'intercommunalité avec leur département le plus représenté. */
 export function communesIdf(decoupage) {
-  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map();
+  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map(), epciNom = new Map(), epciCommunes = new Map();
   for (const c of decoupage.communes || []) {
     parInsee.set(c.codeInsee, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
     const k = cleNom(c.nom);
     if (parNom.has(k)) doublons.add(k); else parNom.set(k, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
-    if (c.epci?.code) { const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e); }
+    if (c.epci?.code) {
+      const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e);
+      epciNom.set(c.epci.code, c.epci.nom); epciCommunes.set(c.epci.code, [...(epciCommunes.get(c.epci.code) || []), c.codeInsee]);
+    }
   }
   for (const k of doublons) parNom.delete(k);
   const epciDep = new Map([...epci].map(([code, deps]) => [code, Object.entries(deps).sort((a, b) => b[1] - a[1])[0][0]]));
-  return { parNom, epciDep, parInsee };
+  /* Une intercommunalité peut couvrir plusieurs départements (Grand Paris Sud : 77 et 91) : ses actes vont dans chacun. */
+  const epciDeps = new Map([...epci].map(([code, deps]) => [code, Object.keys(deps).sort()]));
+  return { parNom, epciDep, parInsee, epciNom, epciCommunes, epciDeps };
 }
 
 /* `insee` : la commune de la source quand la source n'en couvre qu'une (registre, ou zone du jeu sur data.gouv.fr),
    en dernier recours seulement : le nom écrit dans la ligne, puis l'intercommunalité, passent d'abord. */
-export function rattacher(l, { parNom, epciDep, parInsee }, insee = null) {
+export function rattacher(l, { parNom, epciDep, parInsee, epciDeps }, insee = null, epciDuJeu = null) {
+  /* Un jeu déclaré d'une intercommunalité (registre « jeux_epci ») : rattaché à elle, jamais à la commune du portail
+     qui le rediffuse (les portails communaux de Grand Paris Sud portent tous le jeu de l'agglomération). */
+  if (epciDuJeu && epciDep.has(epciDuJeu)) return { insee: null, dep: epciDep.get(epciDuJeu), deps: epciDeps?.get(epciDuJeu) || [epciDep.get(epciDuJeu)], nom: texte(l.coll_nom), epci: epciDuJeu };
   const commune = parNom.get(cleNom(l.coll_nom));
   if (commune) return { ...commune };
   const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
-  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
+  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), deps: epciDeps?.get(siren) || [epciDep.get(siren)], nom: texte(l.coll_nom), epci: siren };
   return insee && parInsee?.has(insee) ? { ...parInsee.get(insee) } : null;
 }
