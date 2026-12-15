@@ -105,7 +105,8 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
     votes.length && !compact ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
     manquantes.length && compact ? `${manquantes[0] === "Sénat" ? "Sénat" : "Assemblée"} : calendrier pas encore arrivé, seul${lues[0] === "Sénat" ? " le Sénat est compté" : "e l'Assemblée est comptée"}.` : null,
     manquantes.length && !compact ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
-    horsParis() ? "Jours et heures à l'heure de Paris, comme l'agenda publié." : null,
+    /* Ordinateur : formulation courte (mesuré le 15/12/2026 : hors du fuseau de Paris, la note longue repliait la ligne). */
+    horsParis() ? (compact ? "Heures de Paris." : "Jours et heures à l'heure de Paris, comme l'agenda publié.") : null,
     /* 08/10/2026 : l'age du releve, comme le site et le calendrier (invariant 9) */
     ...sp.institutions.map(x => ({ x, age: ageReleve(x.source && x.source.releve_le) }))
       .filter(({ age }) => age !== null && age > AGE_RELEVE_NORMAL)

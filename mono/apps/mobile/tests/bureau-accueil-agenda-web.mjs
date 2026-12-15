@@ -37,7 +37,9 @@ for (const [mode, chargee] of [["sombre", false], ["clair", false], ["sombre", t
   const AGENDA = semaine(chargee);
   const nomSemaine = chargee ? "semaine chargée" : "semaine normale";
   const plafond = chargee ? TOLERANCE_CHARGEE : 0;
-  const ctx = await nav.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+  /* Fuseau FIXÉ hors de Paris (15/12/2026) : la CI tourne en UTC, ce qui ajoute la note « heures de Paris » ; un lecteur
+     des Antilles la voit aussi. Le local mesurait 37 px libres en heure de Paris, la CI 17 : le pire cas est essayé partout. */
+  const ctx = await nav.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", timezoneId: "America/Guadeloupe" });
   await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
   await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(AGENDA) }));
   await ctx.addInitScript(m => {
