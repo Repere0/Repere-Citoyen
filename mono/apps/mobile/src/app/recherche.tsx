@@ -4,6 +4,9 @@
  *   - Communes : la liste publiée (bêta, Île-de-France), recherche et ordre du site (trouverCommunes) ;
  *   - Élus : la liste de l'onglet « Élus » (députés, exécutifs régionaux), recherche tolérante aux fautes ;
  *   - Scrutins : titre et date, comme l'écran « Scrutins publics ».
+ *   - Délibérations de la commune choisie et questions écrites (audit V4, R2, 15/12/2026) : chargées à la première
+ *     saisie seulement (le paquet du département, l'index des questions), cherchées par les règles de core
+ *     (deliberationsCommune, filtrerQuestions), les mêmes que leurs écrans.
  * Chaque résultat ouvre sa fiche. Aucune donnée nouvelle : chaque lecture est celle d'un écran existant,
  * mise en mémoire pour la session (lib/donnees). Ce qui n'est pas cherché ici : les maires et les
  * conseillers, rangés par département (l'onglet « Élus » le dit). */
@@ -16,8 +19,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes } from "@repere/core";
-import { chargerCodesPostaux, chargerCommunesBeta, chargerIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
+import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, filtrerQuestions, de } from "@repere/core";
+import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
 import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Vide } from "../lib/composants";
@@ -37,6 +40,10 @@ type Elu = Fiche & { cible: string[] };
 type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
 type Charge<T> = { etat: string; liste: T[] };
+type Decision = { id: string; insee: string; date: string; sujet: string; matiere?: string | null; numero?: string | null };
+type QuestionEcrite = { uid: string; n: string; d?: string; ministere?: string | null; analyse?: string | null; auteur?: { nom?: string | null } };
+/* Questions écrites : au plus tant de correspondances comptées (filtrerQuestions part des plus récentes). */
+const MAX_QE = 500;
 type Departement = { code: string; nom?: string };
 
 const EN_COURS = ETATS.EN_COURS as string;
@@ -69,7 +76,7 @@ function Section({ titre, source, total, children }: { titre: string; source: st
 export default function Recherche() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
-  const { choisir } = useSelection();
+  const { choisir, choix } = useSelection();
   const [filtre, setFiltre] = useState("");
   /* 12/11/2026 (porteur) : un thème, choisi sur l'accueil ou ici, filtre les scrutins et les questions. */
   const params = useLocalSearchParams<{ theme?: string }>();
@@ -83,6 +90,33 @@ export default function Recherche() {
   const [departements, setDepartements] = useState<Departement[]>([]);
   const [codesPostaux, setCodesPostaux] = useState<Record<string, string[]> | null>(null);
   const cpTape = /^\d{5}$/.test(filtre.trim());
+  /* Les décisions : à la première saisie, jamais à l'ouverture (le paquet d'un département pèse jusqu'à 157 Ko compressé,
+     l'index des questions écrites davantage). */
+  const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null }>({ etat: EN_COURS, liste: [], pour: null });
+  const [ecrites, setEcrites] = useState<Charge<QuestionEcrite>>({ etat: EN_COURS, liste: [] });
+  const [decisionsDemandees, setDecisionsDemandees] = useState(false);
+  useEffect(() => { if (filtre.trim().length >= 2) setDecisionsDemandees(true); }, [filtre]);
+  useEffect(() => {
+    if (!decisionsDemandees) return undefined;
+    let vivant = true;
+    chargerQuestionsEcritesIndex().then(r => {
+      if (!vivant) return;
+      const q = r.donnees as { questions?: QuestionEcrite[] } | null;
+      setEcrites({ etat: q && Array.isArray(q.questions) ? ETATS.SERVI : r.etat, liste: q && Array.isArray(q.questions) ? q.questions : [] });
+    }, () => { if (vivant) setEcrites({ etat: ETATS.ECHEC, liste: [] }); });
+    return () => { vivant = false; };
+  }, [decisionsDemandees]);
+  useEffect(() => {
+    if (!decisionsDemandees || !choix) return undefined;
+    let vivant = true;
+    setPaquet({ etat: EN_COURS, liste: [], pour: choix.insee });
+    chargerDeliberations(choix.dep).then(r => {
+      if (!vivant) return;
+      const p = r.donnees as { decisions?: Decision[] } | null;
+      setPaquet({ etat: p && Array.isArray(p.decisions) ? ETATS.SERVI : r.etat, liste: p && Array.isArray(p.decisions) ? p.decisions : [], pour: choix.insee });
+    }, () => { if (vivant) setPaquet({ etat: ETATS.ECHEC, liste: [], pour: choix.insee }); });
+    return () => { vivant = false; };
+  }, [decisionsDemandees, choix]);
   useEffect(() => {
     if (!cpTape || codesPostaux) return undefined;
     let vivant = true;
@@ -143,8 +177,13 @@ export default function Recherche() {
     const q = theme ? questions.liste
       .filter(x => duTheme(x.ministere ?? "") && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? "")) : [];
-    return { communes: c, suggestions: rc.suggestions as Ligne[], codePostal: rc.codePostal as { saisi: string; disponible: boolean } | null, elus: e, scrutins: s, questions: q };
-  }, [filtre, theme, communes, elus, scrutins, questions, codesPostaux]);
+    /* Délibérations de la commune choisie, questions écrites : les règles de leurs écrans, sans thème (rangement propre). */
+    const dl = !theme && cherches.length && choix ? deliberationsCommune({ decisions: paquet.liste }, choix.insee, { saisie: filtre }) as Decision[] : [];
+    const delibCommune = !theme && choix ? paquet.liste.some(d => d && d.insee === choix.insee) : false;
+    const qe = !theme && cherches.length ? filtrerQuestions(ecrites.liste, filtre, MAX_QE) as QuestionEcrite[] : [];
+    return { communes: c, suggestions: rc.suggestions as Ligne[], codePostal: rc.codePostal as { saisi: string; disponible: boolean } | null, elus: e, scrutins: s, questions: q,
+      deliberations: dl, delibCommune, ecrites: qe };
+  }, [filtre, theme, communes, elus, scrutins, questions, codesPostaux, paquet, ecrites, choix]);
 
   const nomDep = (insee: string) => {
     const code = departementDe(insee);
@@ -165,12 +204,14 @@ export default function Recherche() {
   /* L'accueil lit le paramètre « toutes » : il ouvre la liste complète des communes. */
   const voirToutes = () => router.navigate({ pathname: "/", params: { toutes: String(Date.now()) } });
 
-  const tousCharges = [communes, elus, scrutins, questions].every(x => x.etat !== EN_COURS);
+  const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites] : [ecrites]) : [];
+  const tousCharges = [communes, elus, scrutins, questions, ...sourcesDecisions].every(x => x.etat !== EN_COURS);
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
-  const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length === 0;
+  const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
+    + resultats.deliberations.length + resultats.ecrites.length === 0;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
-  const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat].some(e => e !== ETATS.SERVI && e !== EN_COURS);
+  const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
   const bas = useBasSur();
   return (
@@ -181,9 +222,9 @@ export default function Recherche() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
-        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Page, commune, élu ou scrutin"
+        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"
-          accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin"
+          accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin, et dans les délibérations et les questions écrites"
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={{ flex: 1, minHeight: CIBLE + 8, paddingHorizontal: PAS * 2, fontSize: 16, color: couleurs.encre, outlineStyle: "none" } as object} />
       </View>
@@ -205,6 +246,7 @@ export default function Recherche() {
             { icone: "location-outline", texte: "Les communes publiées sont celles de la bêta (Île-de-France)." },
             { icone: "people-outline", texte: "Les élus publiés sont les députés et les exécutifs régionaux : l'onglet « Élus » dit ce qui n'y figure pas." },
             { icone: "stats-chart-outline", texte: "Les scrutins sont ceux de l'Assemblée nationale publiés par Repère." },
+            { icone: "document-text-outline", texte: "Les délibérations sont celles de votre commune, quand elle les publie en données ouvertes ; les questions écrites sont celles des députés." },
           ]} />
         </View>
       ) : null}
@@ -261,6 +303,31 @@ export default function Recherche() {
           {resultats.scrutins.slice(0, PAR_SECTION).map(x => (
             <Resultat key={x.n} icone="stats-chart-outline" etiquette={`Scrutin n°${x.n}, ${x.d ? dateFr(x.d) : "date non fournie"}. Ouvrir le scrutin.`}
               titre={titreLisible(x.t)} detail={`${x.d ? dateFr(x.d) : "Date non fournie"} · n° ${x.n}`} onPress={() => ouvrirScrutin(x.n)} />
+          ))}
+        </Section>
+      ) : null}
+
+      {/* Audit V4 (R2, 15/12/2026) : les décisions. Une commune qui ne publie pas ses délibérations le dit (invariant 5). */}
+      {resultats !== null && !theme && cherches.length > 0 && choix && decisionsDemandees ? (
+        resultats.deliberations.length > 0 || paquet.etat !== ETATS.SERVI ? (
+          <Section titre={`Délibérations ${de(choix.nom)}`} source={paquet.etat} total={resultats.deliberations.length}>
+            {resultats.deliberations.slice(0, PAR_SECTION).map(x => (
+              <Resultat key={x.id} icone="document-text-outline" etiquette={`Délibération du ${dateFr(x.date)} : ${x.sujet}. Ouvrir les délibérations.`}
+                titre={x.sujet} detail={`${dateFr(x.date)}${x.numero ? ` · n° ${x.numero}` : ""} · conseil municipal`}
+                onPress={() => router.push({ pathname: "/deliberations", params: { q: filtre.trim() } })} />
+            ))}
+          </Section>
+        ) : !resultats.delibCommune ? (
+          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{choix.nom} ne publie pas ses délibérations en données ouvertes : Repère ne peut pas y chercher. Le site de la mairie les publie peut-être.</Text>
+        ) : null
+      ) : null}
+
+      {resultats !== null && !theme && cherches.length > 0 && decisionsDemandees && (resultats.ecrites.length > 0 || ecrites.etat !== ETATS.SERVI) ? (
+        <Section titre="Questions écrites" source={ecrites.etat} total={resultats.ecrites.length}>
+          {resultats.ecrites.slice(0, PAR_SECTION).map(x => (
+            <Resultat key={x.uid} icone="create-outline" etiquette={`Question écrite n°${x.n}, ${x.d ? dateFr(x.d) : "date non fournie"} : ${x.analyse ?? x.ministere ?? ""}. Ouvrir les questions écrites.`}
+              titre={x.analyse || x.ministere || `Question n° ${x.n}`} detail={`${x.d ? dateFr(x.d) : "Date non fournie"} · ${x.auteur?.nom ?? "Auteur non identifié"} · ${x.ministere ?? "ministère non précisé"}`}
+              onPress={() => router.push({ pathname: "/scrutins", params: { mode: "qe", q: filtre.trim() } })} />
           ))}
         </Section>
       ) : null}

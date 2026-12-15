@@ -62,9 +62,10 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
   );
 }
 
-export function DeliberationsRecentes({ insee, dep, nom }: { insee: string; dep: string; nom: string }) {
+export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: { insee: string; dep: string; nom: string; saisieInitiale?: string }) {
   const { paquet, etat } = usePaquet(dep);
-  const [saisie, setSaisie] = useState("");
+  /* 15/12/2026 (audit V4, R2) : ouverte depuis la recherche générale, la liste arrive déjà filtrée par le mot cherché. */
+  const [saisie, setSaisie] = useState(saisieInitiale);
   const [theme, setTheme] = useState<string | null>(null);
   const [nombre, setNombre] = useState(PAR_PAGE);
 

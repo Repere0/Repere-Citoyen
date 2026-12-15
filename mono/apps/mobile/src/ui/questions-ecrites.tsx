@@ -26,10 +26,11 @@ type Index = { total: number; source: Source; questions: Resume[] };
 const URL_SOURCE = "https://data.assemblee-nationale.fr/travaux-parlementaires/questions/questions-ecrites";
 const MAX = 50;
 
-export function QuestionsEcrites() {
+export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: string } = {}) {
   const [index, setIndex] = useState<Index | null>(null);
   const [charge, setCharge] = useState(false);
-  const [saisie, setSaisie] = useState("");
+  /* 15/12/2026 (audit V4, R2) : ouverte depuis la recherche générale, déjà filtrée par le mot cherché. */
+  const [saisie, setSaisie] = useState(saisieInitiale);
   const [ouverte, setOuverte] = useState<string | null>(null);
   const [detail, setDetail] = useState<Detail | null>(null);
 
