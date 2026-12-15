@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#139](https://github.com/Repere0/Repere-Citoyen/pull/139) fix(votes): écrire le résultat du scrutin (V10 P0-1 bis)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
@@ -27,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`7d6cfba`](https://github.com/Repere0/Repere-Citoyen/commit/7d6cfba67f3618497d7d754e7d9ac549d1eb5b2c) 2026-12-15 — Collecte du 15/12/2026
+- [`189c0cc`](https://github.com/Repere0/Repere-Citoyen/commit/189c0cc83e0a27efc0592de260f390e0a0cb6969) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`361f6e5`](https://github.com/Repere0/Repere-Citoyen/commit/361f6e544a56700eb7b4373d5c2c4fd95a079c9d) 2026-12-15 — Merge pull request #138 from Repere0/feat/v8-batch
 - [`aa79d15`](https://github.com/Repere0/Repere-Citoyen/commit/aa79d15d5e75c70a7832b141d2a79f5082b42885) 2026-12-15 — feat(deliberations): une réponse pour chaque commune ; essai au minimum mesuré de 14 communes
 - [`0ae8b6a`](https://github.com/Repere0/Repere-Citoyen/commit/0ae8b6abc6857142fd759971a79433eeb336afeb) 2026-12-15 — fix(deliberations): une source découverte ne fait entrer une commune qu'avec au moins 20 décisions
@@ -40,6 +43,4 @@ genere: true
 - [`e55e9ab`](https://github.com/Repere0/Repere-Citoyen/commit/e55e9ab327043ddbf175df8b80691f7d2220b248) 2026-12-15 — Merge branch 'docs/sources' into feat/v8-batch
 - [`385b600`](https://github.com/Repere0/Repere-Citoyen/commit/385b600c47726048baf011b27d59d1d5911bee35) 2026-12-15 — Merge branch 'feat/monitoring-collectes' into feat/v8-batch
 - [`2f46544`](https://github.com/Repere0/Repere-Citoyen/commit/2f465444b04c3d2c59c918523b7a4cb2ebbea8bc) 2026-12-15 — Merge branch 'feat/amendements' into feat/v8-batch
-- [`08bd9bd`](https://github.com/Repere0/Repere-Citoyen/commit/08bd9bde630622d99aa18433f5355356002fede6) 2026-12-15 — Merge branch 'feat/questions-ecrites-liees' into feat/v8-batch
-- [`3132eb7`](https://github.com/Repere0/Repere-Citoyen/commit/3132eb7a87799616005e9925c3a4962a77e8b514) 2026-12-15 — Merge branch 'fix/ux-audit-1' into feat/v8-batch
 
