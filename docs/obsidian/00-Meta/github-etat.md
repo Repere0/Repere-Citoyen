@@ -9,6 +9,10 @@ genere: true
 
 ### PR ouvertes
 
+- [#129](https://github.com/Repere0/Repere-Citoyen/pull/129) fix(a11y) : onglets lus sans glyphe d'icône ; bouton retour qui nomme toujours l'écran (audit V4, R9 et 4.2)
+- [#127](https://github.com/Repere0/Repere-Citoyen/pull/127) feat(recherche) : chercher aussi dans les délibérations de la commune et les questions écrites (audit V4, R2)
+- [#126](https://github.com/Repere0/Repere-Citoyen/pull/126) fix(confiance) : la population du calcul OFGL écrite à côté de celle de l'Insee (audit V4, R3)
+- [#125](https://github.com/Repere0/Repere-Citoyen/pull/125) fix(mobile) P0 : l'accueil du téléphone en deux écrans, PC inchangé (remplace #120)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
@@ -24,10 +28,18 @@ genere: true
 
 ### Issues ouvertes
 
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`744c9c3`](https://github.com/Repere0/Repere-Citoyen/commit/744c9c3b29a09d56ca0e450e22dbb6ce78eef466) 2026-12-15 — Merge pull request #130 from Repere0/fix/bureau-debordement-20px
+- [`be5e19b`](https://github.com/Repere0/Repere-Citoyen/commit/be5e19b035a1e8f05d0df50ddacb3a14d85d247b) 2026-12-15 — Merge branch 'fix/garde-dates-accents' of https://github.com/Repere0/repere-citoyen into fix/bureau-debordement-20px
+- [`ce3c973`](https://github.com/Repere0/Repere-Citoyen/commit/ce3c973b12495c94a7a8766274c5cce03077f546) 2026-12-15 — test(mega-patch-v3) : les anneaux de l'accueil à 296 px, décision du porteur du 15/12 (levier a)
+- [`0deab91`](https://github.com/Repere0/Repere-Citoyen/commit/0deab910c561d7a8faa1e245c8b996d7a4a8c29c) 2026-12-15 — fix(bureau) : la pastille DÉMO suit l'échelle du design system (TYPO.micro, sans 11 px en dur)
+- [`352202b`](https://github.com/Repere0/Repere-Citoyen/commit/352202ba6e491bfe809ab81ce7c4f9d340394b5e) 2026-12-15 — fix(bureau) : l'accueil de l'ordinateur tient à 1 440 x 900 (leviers a, b, c du porteur)
+- [`b36b385`](https://github.com/Repere0/Repere-Citoyen/commit/b36b3850338c5ad87812f7773ac850478df949b9) 2026-12-15 — wip(bureau) : agenda compact sur l'accueil de l'ordinateur ; garde d'une semaine chargée (encore rouge)
+- [`345665d`](https://github.com/Repere0/Repere-Citoyen/commit/345665d655927373b8d3e3639366c0d2db148099) 2026-12-15 — fix(banc) : la garde des dates des votes lit les mois accentués (décembre, février, août) et « 1er »
+- [`3f2407d`](https://github.com/Repere0/Repere-Citoyen/commit/3f2407d6a47871aa5833df920b2669fbec17ee8f) 2026-12-14 — Coffre Obsidian : synchro du 14/12/2026
 - [`0f46e19`](https://github.com/Repere0/Repere-Citoyen/commit/0f46e19c81e3b8354a4f68aca80431db2e379543) 2026-12-14 — Coffre Obsidian : synchro du 14/12/2026
 - [`870f6f9`](https://github.com/Repere0/Repere-Citoyen/commit/870f6f9eb4b2cb787ce5cef56140642e787731ca) 2026-12-14 — Collecte du 14/12/2026
 - [`b2e186d`](https://github.com/Repere0/Repere-Citoyen/commit/b2e186d9c314b4143b74840741aef60d51fa2cae) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
@@ -35,12 +47,4 @@ genere: true
 - [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
 - [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
 - [`1e7b376`](https://github.com/Repere0/Repere-Citoyen/commit/1e7b3762a8f1004cc4d78d5cdd5b49a5802c4bff) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
-- [`fa90f28`](https://github.com/Repere0/Repere-Citoyen/commit/fa90f28efaf9d8abb641a75a8be54bb49736829e) 2026-12-12 — Collecte du 12/12/2026
-- [`ca80ab5`](https://github.com/Repere0/Repere-Citoyen/commit/ca80ab549aa33a00600ba4f012e82acdc9ddf7f7) 2026-12-11 — Coffre Obsidian : synchro du 11/12/2026
-- [`9e45fb5`](https://github.com/Repere0/Repere-Citoyen/commit/9e45fb524211eb0b9f09c0e921f37dd895c9a522) 2026-12-11 — Collecte du 11/12/2026
-- [`d3c7dd7`](https://github.com/Repere0/Repere-Citoyen/commit/d3c7dd7403fe679d76736e587291bf160df7c03b) 2026-12-11 — Coffre Obsidian : synchro du 11/12/2026
-- [`13b08be`](https://github.com/Repere0/Repere-Citoyen/commit/13b08be306a8ce4c3bc5f080a049ac00af51df32) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`cb39073`](https://github.com/Repere0/Repere-Citoyen/commit/cb3907326f97637c1e77207e3b3e5b1858f6c25c) 2026-12-10 — Jauge : un bronze plus foncé pour les salaires en clair, 4:1 (#119)
-- [`b9524c5`](https://github.com/Repere0/Repere-Citoyen/commit/b9524c5eca2b2b5bb9bed56621a390941c63caa0) 2026-12-10 — fix(jauge) : un bronze plus foncé pour les salaires en clair, 4:1 sur les cartes claires
-- [`e879866`](https://github.com/Repere0/Repere-Citoyen/commit/e87986621e3275481d35b04f394c645084fc5620) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 
