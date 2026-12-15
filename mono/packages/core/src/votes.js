@@ -201,3 +201,24 @@ export function decompteLisible(sc) {
     parts: ["pour", "contre", "abstentions"].filter(k => !decompteAbsent(dec[k])).map(k => ({ cle: k, valeur: nombreDecompte(dec[k]) })),
   };
 }
+
+/* L'ARRONDI DES POURCENTAGES D'UN VOTE (V10.1 P1-1, 15/12/2026). Mesuré : 420 pour, 0 contre, 1 abstention donnaient
+ * « Pour 100 % » et « Abstention 0 % ». Une part non nulle n'est jamais « 0 % » (« moins de 1 % ») ; une part n'est
+ * « 100 % » que si elle est seule (sinon « plus de 99 % »). Ailleurs, la méthode des plus forts restes : les entiers
+ * affichés font 100. Aucun vote : null partout, aucun pourcentage inventé. Entrée : des nombres, dans l'ordre affiché. */
+export function pourcentagesVote(nombres) {
+  const n = (nombres || []).map(x => (Number(x) > 0 ? Number(x) : 0));
+  const total = n.reduce((a, b) => a + b, 0);
+  if (!total) return n.map(() => null);
+  const brut = n.map(x => (x * 100) / total);
+  const ent = brut.map(Math.floor);
+  let reste = 100 - ent.reduce((a, b) => a + b, 0);
+  brut.map((b, i) => ({ i, r: b - ent[i] })).sort((a, b) => b.r - a.r || a.i - b.i)
+    .forEach(({ i }) => { if (reste > 0 && n[i] > 0) { ent[i]++; reste--; } });
+  const nonNuls = n.filter(x => x > 0).length;
+  return ent.map((p, i) => {
+    if (n[i] > 0 && p === 0) return "moins de 1 %";
+    if (p >= 100 && nonNuls > 1) return "plus de 99 %";
+    return `${p} %`;
+  });
+}
