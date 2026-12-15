@@ -176,15 +176,8 @@ function MaCommune() {
       </View>
       {/* 10/12/2026 (porteur, docs/DESIGN.md § 7 : « aucun arc partiel ») : la répartition en barre, comme sur Ma commune. */}
       {rep ? <BarreBudget parts={rep} /> : null}
-      {/* Refonte desktop (03/12/2026) : recettes et encours de dette par habitant, publiés par l'OFGL (même source). */}
-      <View style={{ flexDirection: "row", gap: PAS * 4 }}>
-        {([["Recettes / habitant", hab.recettes], ["Dette / habitant", hab.dette]] as [string, number | null][]).map(([cle, v]) => (
-          <View key={cle} testID="chiffre-secondaire" style={{ flex: 1, gap: 2, padding: PAS * 3, borderRadius: RAYON.bloc - 4, backgroundColor: couleurs.voile }}>
-            <Text style={TYPO.micro} numberOfLines={1}>{cle}</Text>
-            <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{v === null ? "Non publié" : `${v.toLocaleString("fr-FR")} €`}</Text>
-          </View>
-        ))}
-      </View>
+      {/* 15/12/2026 (porteur, levier b) : recettes et dette par habitant quittent l'accueil (elles restent sur Ma commune,
+          à un clic : « Tout sur ma commune ») ; l'accueil de 1 440 x 900 dépassait selon l'agenda de la semaine. */}
     </Widget>
   );
 }
@@ -199,8 +192,8 @@ function Agenda() {
   /* Le calendrier a déjà sa carte (ui/semaine.tsx) : on lui donne l'habit des autres cartes, sans l'emboîter. */
   return (
     <View testID="widget-agenda" style={{ flex: 1 }}>
-      <SemaineParlement sp={r.d.semaineParlement} lu={r.agendaLu} nom={r.d.nomCommune}
-        style={{ flex: 1, padding: PAS * 6, gap: PAS * 3, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
+      <SemaineParlement compact sp={r.d.semaineParlement} lu={r.agendaLu} nom={r.d.nomCommune}
+        style={{ flex: 1, paddingHorizontal: PAS * 6, paddingVertical: PAS * 3, gap: PAS * 2, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
     </View>
   );
 }
@@ -220,7 +213,9 @@ const NIVEAUX_MINI: { echelon: Echelon; niveau: string; institution: string }[] 
    09/12/2026, 11 h 12 (porteur) : la colonne s'élargit (4 + 5 + 4) ; le plafond de 1,17 (346 px) et un espacement
    intérieur resserré gardent la page sans défilement à 1 440 x 900 (décision 2) : à 1,25, elle dépassait de 29 px. */
 const BASE_ANNEAUX = 296;
-const ECHELLE_MAX = 1.17;
+/* 15/12/2026 (porteur, levier a) : 1, soit 296 px ; à 1,17, la carte « Qui décide » était la plus haute de la rangée
+   (476 px contre 426 et 460) et fixait sa hauteur. */
+const ECHELLE_MAX = 1;
 function QuiDecideMini() {
   const [k, setK] = useState(1);
   return (
@@ -416,7 +411,8 @@ export function TableauDeBord({ communes, ouvrir, aCommune }: { communes: [strin
     </View>
   );
   return (
-    <View testID="tableau-de-bord" style={{ gap: PAS * 3, marginTop: 0, position: "relative" }}>
+    /* 15/12/2026 : 8 px entre les rangées (12 avant), pour tenir 1 440 x 900 en semaine normale. */
+    <View testID="tableau-de-bord" style={{ gap: PAS * 2, marginTop: 0, position: "relative" }}>
       <Filigrane />
       <Explorer />
       {rangee("1", [[4, aCommune ? <MaCommune /> : <CarteIdf communes={communes} ouvrir={ouvrir} />], [5, <QuiDecideMini />], [4, <DerniersVotes />]])}
