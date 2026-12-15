@@ -263,7 +263,7 @@ export default function QuiDecide() {
             sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
           {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
           <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
-            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(new Set<Echelon>([e])); defilerVers(ancre, reduit); } }} />
+            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(new Set([e] as Echelon[])); defilerVers(ancre, reduit); } }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
@@ -274,7 +274,7 @@ export default function QuiDecide() {
             {SUJETS.map(x => {
               const on = sujet === x.cle;
               return (
-                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(new Set<Echelon>([x.echelon])); defilerVers(ancre, reduit); } }}
+                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(new Set([x.echelon] as Echelon[])); defilerVers(ancre, reduit); } }}
                   accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
