@@ -33,14 +33,14 @@ import { PanneauSenat } from "../ui/senat";
 import { Onglets as SegmentsStitch } from "../ui/stitch";
 
 type Chambre = "an" | "senat";
-import { couleurGroupe, GROUPE_INCONNU, sigleDuNom } from "../lib/groupes";
+import { couleurGroupe, GROUPE_INCONNU, sigleDuNom, useFichierGroupes } from "../lib/groupes";
 import { StatCard } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible } from "@repere/core";
+import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
@@ -239,6 +239,10 @@ function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) 
 }
 
 export default function Scrutins() {
+  /* V10.1 P0-2 : l'effectif en exercice, lu dans le fichier des groupes, avec sa date (phraseVotants). */
+  const fichierGroupes = useFichierGroupes();
+  const effectif = fichierGroupes && fichierGroupes.groupes && fichierGroupes.genere_le
+    ? { membres: Object.keys(fichierGroupes.groupes).length, date: fichierGroupes.genere_le } : null;
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string; q?: string }>();
@@ -405,6 +409,9 @@ export default function Scrutins() {
                   {/* V10 (15/12/2026) : le RÉSULTAT d'abord, lu dans le champ publié (jamais déduit des nombres). */}
                   {issueDuScrutin(detail) ? <Text testID="issue-scrutin" style={s.phraseResultat}>{issueDuScrutin(detail)!.libelle}</Text> : null}
                   <Text testID="decompte-scrutin" style={TYPO.corps}>{decompteLisible(detail).phrase}</Text>
+                  {/* V10.1 P0-2 (porteur, 15/12/2026) : « X députés ont voté », et l'effectif daté ; jamais d'absents calculés
+                      (invariant 8, ADR 0024 non appliquée). */}
+                  {phraseVotants(detail, effectif) ? <Text testID="votants-scrutin" style={TYPO.note}>{phraseVotants(detail, effectif)}</Text> : null}
                   <StatutVote detail={detail} />
                   {decompteLisible(detail).note ? <Text testID="note-censure" style={TYPO.note}>{decompteLisible(detail).note}</Text> : null}
                 </View>
