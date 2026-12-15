@@ -151,7 +151,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         : s.type === "hub" ? await lignesHub(s.id, lire)
         : await lignesDatagouv(s.jeu, lire);
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
-      let gardees = 0;
+      let gardees = 0; const communesSource = new Set();
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       for (const { lignes, page } of paquets) for (const brute of lignes) {
         const l = normaliserLigne(brute);
@@ -161,9 +161,9 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         const d = versDecision(l, { insee: lieu.insee, epci: lieu.epci, source: page });
         if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
         if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
-        parDep.get(lieu.dep).set(d.id, d); gardees++;
+        parDep.get(lieu.dep).set(d.id, d); gardees++; if (lieu.insee) communesSource.add(lieu.insee);
       }
-      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(s.decouvert ? { decouvert: s.decouvert } : {}), ...(s.licence ? { licence: s.licence } : {}) });
+      parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, communes: [...communesSource].sort(), rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(s.decouvert ? { decouvert: s.decouvert } : {}), ...(s.licence ? { licence: s.licence } : {}) });
     } catch (e) {
       erreurs.push({ source: nom, erreur: String(e.message || e) });
       parSource.push({ source: nom, type: s.type, jeux: 0, decisions: 0, erreur: String(e.message || e), ...(s.decouvert ? { decouvert: s.decouvert } : {}), ...(s.licence ? { licence: s.licence } : {}) });
@@ -192,7 +192,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     JSON.parse(fs.readFileSync(path.join(ici, "deliberations/siren-idf.json"), "utf8")));
   const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
   const b = await collecter({ registre, communes, sortie, jour, decouvrirHub: true, decouvrirTexte: true });
-  for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.erreur ? " — " + s.erreur : ""}`
+  for (const s of b.parSource) console.log(`${s.erreur ? "ECHEC" : "ok   "} ${s.source} : ${s.jeux} jeu(x), ${s.decisions} décision(s)${s.communes && s.communes.length ? " [" + s.communes.join(" ") + "]" : ""}${s.erreur ? " — " + s.erreur : ""}`
     + (s.rejets && (s.rejets.non_rattachee || s.rejets.incomplete) ? ` | rejets ${JSON.stringify(s.rejets)} exemples ${JSON.stringify(s.exemples)}` : "")
     + (s.catalogue && !s.jeux ? ` | catalogue ${JSON.stringify(s.catalogue)}` : ""));
   console.log(`délibérations : ${b.communes.length} commune(s) d'Île-de-France couverte(s) : ${b.communes.join(", ")}`);
