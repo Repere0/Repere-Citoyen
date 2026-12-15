@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#137](https://github.com/Repere0/Repere-Citoyen/pull/137) feat(deliberations) : rattachement par SIREN, découverte élargie, objectif 30 communes (V8 1.5)
+- [#136](https://github.com/Repere0/Repere-Citoyen/pull/136) feat(insee) : mention visible de la licence ODbL sous le chômage
+- [#135](https://github.com/Repere0/Repere-Citoyen/pull/135) fix(accueil-pc) : main rouge, l'accueil PC débordait de 27 px sur la CI
 - [#134](https://github.com/Repere0/Repere-Citoyen/pull/134) docs(sources) : SOURCES.md généré, décisions de non-collecte, licence ODbL (V8 1.4)
 - [#133](https://github.com/Repere0/Repere-Citoyen/pull/133) feat(collecte) : surveillance source par source, note de veille jamais datée du futur (V8 1.3)
 - [#132](https://github.com/Repere0/Repere-Citoyen/pull/132) feat(amendements) : lecture, publication par département, mesure du volume réel (V8 1.2)
@@ -36,6 +39,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5e9bc88`](https://github.com/Repere0/Repere-Citoyen/commit/5e9bc8801e605eb3dd50d6e7a18750a17bfca2a5) 2026-12-15 — Collecte du 15/12/2026
+- [`010b29c`](https://github.com/Repere0/Repere-Citoyen/commit/010b29ccb759f232cef331e168c167c8b99827fe) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`efb87ff`](https://github.com/Repere0/Repere-Citoyen/commit/efb87ff5d6dfab8c7783c37d787f93034a5f7130) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`744c9c3`](https://github.com/Repere0/Repere-Citoyen/commit/744c9c3b29a09d56ca0e450e22dbb6ce78eef466) 2026-12-15 — Merge pull request #130 from Repere0/fix/bureau-debordement-20px
 - [`be5e19b`](https://github.com/Repere0/Repere-Citoyen/commit/be5e19b035a1e8f05d0df50ddacb3a14d85d247b) 2026-12-15 — Merge branch 'fix/garde-dates-accents' of https://github.com/Repere0/repere-citoyen into fix/bureau-debordement-20px
@@ -49,6 +54,4 @@ genere: true
 - [`870f6f9`](https://github.com/Repere0/Repere-Citoyen/commit/870f6f9eb4b2cb787ce5cef56140642e787731ca) 2026-12-14 — Collecte du 14/12/2026
 - [`b2e186d`](https://github.com/Repere0/Repere-Citoyen/commit/b2e186d9c314b4143b74840741aef60d51fa2cae) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
 - [`f8823a8`](https://github.com/Repere0/Repere-Citoyen/commit/f8823a833e764556d779623d9576040970a3906a) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
-- [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
-- [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
 
