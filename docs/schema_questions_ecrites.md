@@ -3,11 +3,11 @@
 Produit par `outils/echantillon_scrutins.py` a partir du fichier telecharge
 par la collecte quotidienne. **Ce document est engendre : ne le modifie pas a la main.**
 
-- Fichiers dans l'archive : **20364**
+- Fichiers dans l'archive : **20564**
 - Fichiers ouverts pour le tirage : **3000** (pas de 6)
 - Fichiers decrits : **3000** — tous ceux qui ont ete ouverts
-- Cles distinctes trouvees : **95**
-- Fichier montre en entier plus bas : `QANR5L17QE3059.json` (le plus riche de l'echantillon)
+- Cles distinctes trouvees : **104**
+- Fichier montre en entier plus bas : `QANR5L17QE6465.json` (le plus riche de l'echantillon)
 
 ## Arborescence des cles
 
@@ -38,73 +38,73 @@ une seule fois sont reprises a part, plus bas.
 | `question.minInt.organeRef` | texte | 3000 | PO847641 · PO855123 |
 | `question.minInt.abrege` | texte | 3000 | Justice · Transports |
 | `question.minInt.developpe` | texte | 3000 | Ministère de la justice · Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... |
-| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1648 | JO_QUESTION |
-| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1648 | 2024-10-01 · 2024-10-15 |
-| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1648 |  |
-| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1648 |  |
-| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1648 |  |
-| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1648 |  |
-| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1648 | PO847641 · PO847661 |
-| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1648 | Justice · Agriculture, souveraineté alimentaire et forêt |
-| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1648 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
+| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1689 | JO_QUESTION |
+| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1689 | 2024-10-01 · 2024-10-15 |
+| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1689 |  |
+| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1689 |  |
+| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1689 |  |
+| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1689 |  |
+| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1689 | PO847641 · PO847661 |
+| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1689 | Justice · Agriculture, souveraineté alimentaire et forêt |
+| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1689 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
 | `question.textesQuestion.texteQuestion.infoJO.typeJO` | texte | 2999 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion.infoJO.dateJO` | texte | 2999 | 2024-10-01 · 2025-09-30 |
-| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte | 2999 | 5016 · 8338 |
-| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte | 2999 | 20240025 · 20250039 |
+| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte/vide | 2999 | 5016 · 8338 |
+| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte/vide | 2999 | 20240025 · 20250039 |
 | `question.textesQuestion.texteQuestion.infoJO.urlLegifrance` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.infoJO.referenceNOR` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.texte` | texte | 2999 | M. Antoine Villedieu attire l'attention de M. le garde des sceaux, ministre de la justi... · M. Julien Rancoule attire l'attention de M. le ministre auprès du ministre de l'aménage... |
-| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1888 | JO_QUESTION |
-| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1888 | 2024-12-10 · 2026-06-23 |
-| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1888 | 6668 · 5733 |
-| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1888 | 20240035 · 20260025 |
-| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1888 |  |
-| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1888 |  |
-| `question.textesReponse.texteReponse.texte` | texte | 1888 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
-| `question.cloture.codeCloture` | texte | 1979 | REP_PUB · FM |
-| `question.cloture.libelleCloture` | texte | 1979 | Réponse publiée · Fin de mandat |
-| `question.cloture.dateCloture` | texte | 1979 | 2024-12-10 · 2026-06-23 |
-| `question.cloture.infoJO.typeJO` | texte | 1888 | JO_QUESTION |
-| `question.cloture.infoJO.dateJO` | texte | 1888 | 2024-12-10 · 2026-06-23 |
-| `question.cloture.infoJO.pageJO` | texte | 1888 | 6668 · 5733 |
-| `question.cloture.infoJO.numJO` | texte | 1888 | 20240035 · 20260025 |
-| `question.cloture.infoJO.urlLegifrance` | vide | 1888 |  |
-| `question.cloture.infoJO.referenceNOR` | vide | 1888 |  |
-| `question.signalement` | vide | 2845 |  |
-| `question.renouvellements` | vide | 2673 |  |
-| `question.minAttribs.minAttrib[]` | liste | 1352 | de 2 a 8 entrees |
-| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3797 | JO_QUESTION · JO_LOI_DECRET |
-| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3797 | 2025-09-30 · 2025-10-07 |
-| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3797 |  |
-| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3797 |  |
-| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3797 |  |
-| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3797 |  |
-| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3797 | PO855123 · PO855077 |
-| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3797 | Transports · Intérieur |
-| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3797 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
-| `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 230 | JO_QUESTION |
-| `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 230 | 2026-02-17 · 2026-02-10 |
-| `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 230 |  |
-| `question.renouvellements.renouvellement.infoJO.numJO` | texte | 230 | 20260007 · 20260006 |
-| `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 230 |  |
-| `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 230 |  |
-| `question.textesReponse` | vide | 1112 |  |
-| `question.cloture` | vide | 1021 |  |
-| `question.renouvellements.renouvellement[]` | liste | 97 | de 2 a 7 entrees |
-| `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 269 | JO_QUESTION |
-| `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 269 | 2026-01-13 · 2026-05-05 |
-| `question.renouvellements.renouvellement[].infoJO.pageJO` | vide | 269 |  |
-| `question.renouvellements.renouvellement[].infoJO.numJO` | texte | 269 | 20260002 · 20260018 |
-| `question.renouvellements.renouvellement[].infoJO.urlLegifrance` | vide | 269 |  |
-| `question.renouvellements.renouvellement[].infoJO.referenceNOR` | vide | 269 |  |
-| `question.signalement.dateDepotSignal` | texte | 155 | 2026-03-23 · 2025-05-19 |
-| `question.signalement.infoJO.typeJO` | texte | 155 | JO_QUESTION |
-| `question.signalement.infoJO.dateJO` | texte | 155 | 2026-03-24 · 2025-05-20 |
-| `question.signalement.infoJO.pageJO` | vide | 155 |  |
-| `question.signalement.infoJO.numJO` | texte | 155 | 20260012 · 20250020 |
-| `question.signalement.infoJO.urlLegifrance` | vide | 155 |  |
-| `question.signalement.infoJO.referenceNOR` | vide | 155 |  |
-| `question.cloture.infoJO` | vide | 91 |  |
+| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1852 | JO_QUESTION |
+| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1852 | 2024-12-10 · 2026-06-23 |
+| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1852 | 6668 · 5733 |
+| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1852 | 20240035 · 20260025 |
+| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1852 |  |
+| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1852 |  |
+| `question.textesReponse.texteReponse.texte` | texte | 1852 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
+| `question.cloture.codeCloture` | texte | 1985 | REP_PUB · FM |
+| `question.cloture.libelleCloture` | texte | 1985 | Réponse publiée · Fin de mandat |
+| `question.cloture.dateCloture` | texte | 1985 | 2024-12-10 · 2026-06-23 |
+| `question.cloture.infoJO.typeJO` | texte | 1897 | JO_QUESTION |
+| `question.cloture.infoJO.dateJO` | texte | 1897 | 2024-12-10 · 2026-06-23 |
+| `question.cloture.infoJO.pageJO` | texte/vide | 1897 | 6668 · 5733 |
+| `question.cloture.infoJO.numJO` | texte/vide | 1897 | 20240035 · 20260025 |
+| `question.cloture.infoJO.urlLegifrance` | vide | 1897 |  |
+| `question.cloture.infoJO.referenceNOR` | vide | 1897 |  |
+| `question.signalement` | vide | 2842 |  |
+| `question.renouvellements` | vide | 2664 |  |
+| `question.minAttribs.minAttrib[]` | liste | 1311 | de 2 a 9 entrees |
+| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3744 | JO_QUESTION · JO_LOI_DECRET |
+| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3744 | 2025-09-30 · 2025-10-07 |
+| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3744 |  |
+| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3744 |  |
+| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3744 |  |
+| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3744 |  |
+| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3744 | PO855123 · PO855077 |
+| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3744 | Transports · Intérieur |
+| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3744 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
+| `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 238 | JO_QUESTION |
+| `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 238 | 2026-02-17 · 2026-02-10 |
+| `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 238 |  |
+| `question.renouvellements.renouvellement.infoJO.numJO` | texte/vide | 238 | 20260007 · 20260006 |
+| `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 238 |  |
+| `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 238 |  |
+| `question.textesReponse` | vide | 1147 |  |
+| `question.cloture` | vide | 1015 |  |
+| `question.renouvellements.renouvellement[]` | liste | 98 | de 2 a 8 entrees |
+| `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 275 | JO_QUESTION |
+| `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 275 | 2026-01-13 · 2026-05-05 |
+| `question.renouvellements.renouvellement[].infoJO.pageJO` | vide | 275 |  |
+| `question.renouvellements.renouvellement[].infoJO.numJO` | texte/vide | 275 | 20260002 · 20260018 |
+| `question.renouvellements.renouvellement[].infoJO.urlLegifrance` | vide | 275 |  |
+| `question.renouvellements.renouvellement[].infoJO.referenceNOR` | vide | 275 |  |
+| `question.signalement.dateDepotSignal` | texte | 158 | 2026-03-23 · 2025-05-19 |
+| `question.signalement.infoJO.typeJO` | texte | 158 | JO_QUESTION |
+| `question.signalement.infoJO.dateJO` | texte | 158 | 2026-03-24 · 2025-05-20 |
+| `question.signalement.infoJO.pageJO` | vide | 158 |  |
+| `question.signalement.infoJO.numJO` | texte/vide | 158 | 20260012 · 20250020 |
+| `question.signalement.infoJO.urlLegifrance` | vide | 158 |  |
+| `question.signalement.infoJO.referenceNOR` | vide | 158 |  |
+| `question.cloture.infoJO` | vide | 88 |  |
 | `question.textesQuestion.texteQuestion[]` | liste | 1 | 2 entree(s) |
 | `question.textesQuestion.texteQuestion[].infoJO.typeJO` | texte | 2 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion[].infoJO.dateJO` | texte | 2 | 2026-04-14 · 2026-04-21 |
@@ -114,6 +114,15 @@ une seule fois sont reprises a part, plus bas.
 | `question.textesQuestion.texteQuestion[].infoJO.referenceNOR` | vide | 2 |  |
 | `question.textesQuestion.texteQuestion[].texte` | texte | 2 | M. Sylvain Carrière alerte Mme la ministre de la santé, des familles, de l'autonomie et... |
 | `question.textesQuestion.texteQuestion[].erratum` | texte | 1 | Au lieu de « 1,1g/L, pouvant atteindre 25 g/L localement. Dans dix villages proches de ... |
+| `question.textesReponse.texteReponse[]` | liste | 1 | 2 entree(s) |
+| `question.textesReponse.texteReponse[].infoJO.typeJO` | texte | 2 | JO_QUESTION |
+| `question.textesReponse.texteReponse[].infoJO.dateJO` | texte | 2 | 2025-05-06 · 2025-06-03 |
+| `question.textesReponse.texteReponse[].infoJO.pageJO` | texte | 2 | 3299 · 4618 |
+| `question.textesReponse.texteReponse[].infoJO.numJO` | texte | 2 | 20250018 · 20250022 |
+| `question.textesReponse.texteReponse[].infoJO.urlLegifrance` | vide | 2 |  |
+| `question.textesReponse.texteReponse[].infoJO.referenceNOR` | vide | 2 |  |
+| `question.textesReponse.texteReponse[].texte` | texte | 2 | Des règles spécifiques concernant la durée du travail régissent le secteur de l'animati... · <p>Des règles spécifiques concernant la durée du travail régissent le secteur de l’anim... |
+| `question.textesReponse.texteReponse[].erratum` | texte | 1 | Les agents de contrôle de l’inspection du travail en charge du suivi des différents éta... |
 
 ## Cles vues UNE SEULE FOIS
 
@@ -124,6 +133,8 @@ comme facultatives.
 
 - `question.textesQuestion.texteQuestion[]`
 - `question.textesQuestion.texteQuestion[].erratum`
+- `question.textesReponse.texteReponse[]`
+- `question.textesReponse.texteReponse[].erratum`
 
 ## Un fichier entier, listes tronquees a trois entrees
 
@@ -133,51 +144,51 @@ comme facultatives.
     "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
     "@xsi:type": "QuestionEcrite_Type",
-    "uid": "QANR5L17QE3059",
+    "uid": "QANR5L17QE6465",
     "identifiant": {
-      "numero": "3059",
+      "numero": "6465",
       "regime": "5eme Republique",
       "legislature": "17"
     },
     "type": "QE",
     "indexationAN": {
-      "rubrique": "agriculture",
+      "rubrique": "mort et décès",
       "teteAnalyse": null,
       "analyses": {
-        "analyse": "Application de la responsabilité élargie du producteur aux emballages horticoles"
+        "analyse": "Formation des thanatopracteurs"
       }
     },
     "auteur": {
       "identite": {
-        "acteurRef": "PA793094",
-        "mandatRef": "PM842327"
+        "acteurRef": "PA719404",
+        "mandatRef": "PM842648"
       },
       "groupe": {
-        "organeRef": "PO845425",
-        "abrege": "DR",
-        "developpe": "Droite Républicaine"
+        "organeRef": "PO845407",
+        "abrege": "EPR",
+        "developpe": "Ensemble pour la République"
       }
     },
     "minInt": {
-      "organeRef": "PO855094",
-      "abrege": "Transition écologique, biodiversité, forêt, mer et pêche",
-      "developpe": "Ministère de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche"
+      "organeRef": "PO855064",
+      "abrege": "Santé et accès aux soins",
+      "developpe": "Ministère auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l’accès aux soins"
     },
     "minAttribs": {
       "minAttrib": [
         {
           "infoJO": {
             "typeJO": "JO_QUESTION",
-            "dateJO": "2025-01-14",
+            "dateJO": "2025-05-06",
             "pageJO": null,
             "numJO": null,
             "urlLegifrance": null,
             "referenceNOR": null
           },
           "denomination": {
-            "organeRef": "PO855094",
-            "abrege": "Transition écologique, biodiversité, forêt, mer et pêche",
-            "developpe": "Ministère de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche"
+            "organeRef": "PO855064",
+            "abrege": "Santé et accès aux soins",
+            "developpe": "Ministère auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l’accès aux soins"
           }
         },
         {
@@ -190,9 +201,9 @@ comme facultatives.
             "referenceNOR": null
           },
           "denomination": {
-            "organeRef": "PO873450",
-            "abrege": "Transition écologique, biodiversité, forêt, mer et pêche",
-            "developpe": "Ministère de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche"
+            "organeRef": "PO873446",
+            "abrege": "Travail, santé, solidarités, familles, autonomie et personnes handicapées",
+            "developpe": "Ministère du travail, de la santé, des solidarités, des familles, de l’autonomie et des personnes handicapées"
           }
         },
         {
@@ -205,9 +216,9 @@ comme facultatives.
             "referenceNOR": null
           },
           "denomination": {
-            "organeRef": "PO873679",
-            "abrege": "Transition écologique, biodiversité et négociations internationales",
-            "developpe": "Ministère de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature"
+            "organeRef": "PO873673",
+            "abrege": "Santé, familles, autonomie et personnes handicapées",
+            "developpe": "Ministère de la santé, des familles, de l’autonomie et des personnes handicapées"
           }
         }
       ]
@@ -216,48 +227,48 @@ comme facultatives.
       "texteQuestion": {
         "infoJO": {
           "typeJO": "JO_QUESTION",
-          "dateJO": "2025-01-14",
-          "pageJO": "107",
-          "numJO": "20250002",
+          "dateJO": "2025-05-06",
+          "pageJO": "3219",
+          "numJO": "20250018",
           "urlLegifrance": null,
           "referenceNOR": null
         },
-        "texte": "M. Nicolas Ray alerte Mme la ministre de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche sur les difficultés que pose l'application de la responsabilité élargie du producteur (REP) aux emballages horticoles. La filière horticole et pépinière a en effet recours de longue date à des pots et conteneurs pour la production, le transport et la commercialisation des plantes. Ces contenants sont des supports de culture indispensables qui font partie intégrante du processus de production. Sans cette protection rigide qui garantit une bonne circulation de l'eau, une filtration des UV et la protection des racines contre la lumière, les plantes ne pourraient vivre au-delà de quelques jours. Ces pots et conteneurs sont par ailleurs parfaitement adaptés à la mécanisation de certains travaux horticoles, réduisent les coûts de transport et peuvent servir de support pour le <em>marketing</em> et l'affichage réglementaire. Ils sont ainsi indispensables à l'ensemble de la filière et ne devraient donc pas être considérés comme un emballage entrant dans le champ de la filière de responsabilité élargie du producteur (REP) soumis aux obligations de la loi « AGEC » et de ses extensions. L'impact environnemental de ces pots fait d'ailleurs l'objet d'une attention toute particulière d'un secteur qui, par nature, est sensible aux enjeux écologiques. Ainsi, depuis près de 20 ans, la Fédération nationale des producteurs de l'horticulture et des pépinières (FNPHP), par le biais de l'Association des artisans du végétal, récupère ces pots grâce à la mise en place d'une consigne dans le but de les réemployer. Actuellement, 40 % de leurs pots reviennent dans leurs serres et pépinières et les contenants qui arrivent en fin de vie sont recyclés <em>via</em> un partenaire industriel pour les transformer en tuteurs ou mobiliers de jardin. Or, dans le cadre de l'application de la REP, la prise en compte de cette consigne n'est pas assurée par les différents organismes agréés par l'État et une éco-contribution est appliquée sur chaque pot ou conteneur vendu aux clients particuliers. Pourtant, le règlement européen relatif aux emballages et aux déchets d'emballage avait bien prévu de ne pas taxer les emballages réutilisables lors de leur première utilisation mais uniquement lorsque ceux-ci deviennent des déchets. C'est pourquoi il est urgent d'améliorer le fonctionnement de la REP pour les emballages horticoles afin de permettre au système de consigne et à la filière de recyclage des pots usagés d'être considérés comme aussi étant vertueux que la filière traditionnelle de transformation et de valorisation des déchets. Par ailleurs, dans un souci de simplification, l'obligation de déclaration auprès d'un organisme agréé mérite également d'être réformée. En effet, actuellement, un producteur détaillant est tenu de faire deux déclarations différentes pour une même plante selon son circuit de commercialisation. Pour la mise sur le marché des pots de culture lorsqu'ils sont directement vendus au détail, la déclaration doit se faire auprès des organismes Citéo, Adeplhe, ou Leko, agréés par l'État, tandis que pour la vente aux professionnels, la déclaration doit être faite auprès d'ADIVALOR. Cette lourdeur administrative est pénalisante et une harmonisation serait bénéfique. Afin de soutenir la filière horticole et pépinière française, qui génère près de 170 000 emplois et d'importantes retombées économiques, et afin de limiter l'impact environnemental des pots et conteneurs horticoles, il lui demande si une simplification du dispositif de la responsabilité élargie du producteur (REP) sur les emballages horticoles est envisagée pour permettre de valoriser les systèmes de consigne et les filières de recyclage internes à la filière et ainsi éviter aux producteurs détaillants y ayant recours de facturer une éco-contribution à leurs clients."
+        "texte": "M. Didier Le Gac attire l'attention de M. le ministre auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l'accès aux soins, sur la formation des thanatopracteurs. En effet, depuis la loi « bioéthique » du 2 août 2021 et son décret d'application du 27 avril 2022 relative aux dons du corps à la science, l'accès aux laboratoires d'anatomie pour l'apprentissage des thanatopracteurs a été supprimé, que ce soit dans le cadre de la formation initiale mais également pour les formations complémentaires telles, par exemple, que les formations en matière de reconstruction après traumatisme. Pour les thanatopracteurs français qui souhaiteraient enrichir leurs compétences, la seule possibilité semble être désormais de se former à l'étranger, notamment en Belgique où est dispensée une formation relative aux corps donnés à la science. Plus généralement, il semblerait que la qualité des services proposés en thanatopraxie régresserait en raison du manque flagrant de formation. C'est pourquoi, interpellé à ce sujet par un thanatopracteur du Finistère, il lui demande ce que le Gouvernement entend faire pour revenir sur le décret du 27 avril 2022 précité et permettre aux facultés de médecine de proposer la délivrance d'un diplôme universitaire de réhabilitation post-traumatique sur défunts."
       }
     },
     "textesReponse": {
       "texteReponse": {
         "infoJO": {
           "typeJO": "JO_QUESTION",
-          "dateJO": "2026-05-26",
-          "pageJO": "4679",
-          "numJO": "20260021",
+          "dateJO": "2026-07-14",
+          "pageJO": "6665",
+          "numJO": "20260028",
           "urlLegifrance": null,
           "referenceNOR": null
         },
-        "texte": "L'obligation de mise en place d'une filière à responsabilité élargie des producteurs pour les emballages, que ceux-ci soient destinés aux ménages ou aux professionnels, est une obligation européenne. À ce titre, la définition d'un emballage relève du droit européen, et notamment la directive européenne 94/62/CE qui sera remplacée prochainement par le règlement européen (UE) 2025/40 relatif aux emballages et aux déchets d'emballages. Selon le règlement emballages et déchets d'emballages, entré en vigueur le 22 janvier 2025 et applicable à partir du 12 août 2026, seul le pot destiné à accompagner la plante uniquement lors de la phase \"vente et transport\" est considéré comme un emballage. Cette définition est en phase avec le périmètre de la directive antérieure.  Pour répondre à leur obligation de responsabilité élargie des producteurs, les metteurs sur le marché de pots horticoles à destination des ménages doivent donc, soit adhérer à un éco-organisme agréé, soit mettre en place un système individuel qui devra également être agréé par l'Etat. Dans le premier cas, afin de simplifier les démarches pour les metteurs sur le marché de petite taille, des déclarations simplifiées de mise sur le marché, avec un barème simplifié, ont été mises en place par les éco-organismes. Dans le second cas, les producteurs qui décideraient de mettre en place un système individuel peuvent, s'ils le souhaitent, déployer un système de consigne afin de s'assurer de la reprise de leurs déchets d'emballages.  Par ailleurs, la filière des emballages ménagers ne disposant pas d'obligation d'affichage de la contribution à la filière REP, contrairement à la filière REP des équipements électriques et électroniques par exemple, les metteurs sur le marché de pots horticoles n'ont pas d'obligation de refacturer la contribution à la filière REP à leur client, mais peuvent intégrer cette dépense à leur charges internes."
+        "texte": "Fin 2019 ont été révélés d'importants dysfonctionnements au sein du centre de don des corps de l'université Paris-Descartes, et notamment un manque de respect des corps ayant fait l'objet d'un don à la science dans leur utilisation, respect qui, aux termes du code civil, ne cesse pourtant pas avec la mort. En réponse à cette affaire, le législateur a consacré, dans la loi de bioéthique de 2021, des principes éthiques afférents au don du corps et créé un régime d'autorisation des structures bénéficiaires des dons (établissement de santé, de formation ou de recherche). L'objectif était d'entourer le dispositif de toutes les garanties juridiques et éthiques. Un groupe de travail pluridisciplinaire présidé par la conseillère d'État Emmanuelle Prada-Bordenave et réunissant notamment des professeurs d'anatomie et de médecine légale a été constitué à la demande des ministres chargés de la santé et de l'enseignement supérieur et de la recherche, pour préfigurer le décret d'application de la loi. Ce groupe de travail a conclu à la nécessité de restreindre l'accès aux corps ayant fait l'objet d'un don à la science et de réserver leur utilisation à la formation des professions médicales. Cette restriction a été retranscrite dans le décret du 27 avril 2022 relatif au don de corps à des fins d'enseignement médical et de recherche, qui prévoit : « Les programmes de formation faisant appel à une utilisation de corps donnés à des fins d'enseignement médical et de recherche concernent exclusivement la formation des membres des professions médicales, des personnels qui interviennent dans les blocs opératoires sous la supervision des premiers, et des personnes qui se destinent à l'exercice de ces professions ». Le Gouvernement est conscient que certaines professions paramédicales ainsi que la profession des thanatopracteurs avaient auparavant l'habitude de se former sur des corps ayant fait l'objet d'un don à la science, et de l'importance de cette modalité pratique de formation. Ainsi, les thanatopracteurs ont en effet toujours accès à une formation pratique à la réalisation de soins de conservation sur les corps de défunts dans le cadre de l'organisation des funérailles (incinération/inhumation) lors de stages auprès d'opérateurs funéraires. Cette formation pratique, qui donne lieu à évaluation, est obligatoire pour valider le diplôme national de thanatopracteur. L'encadrement de l'accès aux corps ayant fait l'objet d'un don à la science pourra être réinterrogé, le cas échéant dans le cadre des travaux préparatoires de la prochaine révision des lois de bioéthique, en lien avec le comité consultatif national d'éthique et pour répondre aux besoins de la profession."
       }
     },
     "cloture": {
       "codeCloture": "REP_PUB",
       "libelleCloture": "Réponse publiée",
-      "dateCloture": "2026-05-26",
+      "dateCloture": "2026-07-14",
       "infoJO": {
         "typeJO": "JO_QUESTION",
-        "dateJO": "2026-05-26",
-        "pageJO": "4679",
-        "numJO": "20260021",
+        "dateJO": "2026-07-14",
+        "pageJO": "6665",
+        "numJO": "20260028",
         "urlLegifrance": null,
         "referenceNOR": null
       }
     },
     "signalement": {
-      "dateDepotSignal": "2026-01-26",
+      "dateDepotSignal": "2026-06-08",
       "infoJO": {
         "typeJO": "JO_QUESTION",
-        "dateJO": "2026-01-27",
+        "dateJO": "2026-06-09",
         "pageJO": null,
-        "numJO": "20260004",
+        "numJO": "20260023",
         "urlLegifrance": null,
         "referenceNOR": null
       }
@@ -267,9 +278,9 @@ comme facultatives.
         {
           "infoJO": {
             "typeJO": "JO_QUESTION",
-            "dateJO": "2025-04-22",
+            "dateJO": "2025-12-02",
             "pageJO": null,
-            "numJO": "20250016",
+            "numJO": "20250048",
             "urlLegifrance": null,
             "referenceNOR": null
           }
@@ -277,9 +288,9 @@ comme facultatives.
         {
           "infoJO": {
             "typeJO": "JO_QUESTION",
-            "dateJO": "2025-12-16",
+            "dateJO": "2026-05-12",
             "pageJO": null,
-            "numJO": "20250050",
+            "numJO": "20260019",
             "urlLegifrance": null,
             "referenceNOR": null
           }
