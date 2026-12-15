@@ -20,6 +20,7 @@ Un habitant de Melun cherche « école ». Repère doit lui rendre trois choses 
 | Amendements sur l'école | **0**. Repère ne publie aucun amendement. | La collecte est dans #132, qui n'est pas en production. |
 | Recherche « école Melun » dans l'app | « Aucun résultat pour « école Melun ». » | La recherche cherche tous les mots dans un même élément ; aucun élément ne contient les deux. |
 | Recherche « école » (Melun choisie) | 8 communes au nom en « École », 13 scrutins nationaux | Rien de local à Melun. |
+| Projets aidés par l'État sur l'école à Melun | **5 projets publiés** (2024-2025, 500 518 € de subventions) | **Présents dans Repère, absents de la recherche** (voir § 4 bis). |
 
 ## 1. La recherche, telle qu'un citoyen la vit
 
@@ -61,11 +62,28 @@ Mesuré dans l'app en production, commune choisie : Melun (77288).
 - Rien en production. #132 collecte l'archive de la 17e législature : 373 Mo, 159 838 fichiers, adresse vérifiée par un job réel le 15/12. Elle publie, par département, les 20 amendements les plus récents de chaque député.
 - **Limite de conception à noter** : #132 range les amendements **par député**, pas **par sujet**. « Amendements sur l'école » demandera une recherche dans leur objet. Elle n'existe pas dans #132, et la publication ne garde que les 20 plus récents par député.
 
+## 4 bis. Ce que Repère a déjà et que la recherche ne montre pas : les projets aidés par l'État
+
+Les projets d'investissement de Melun financés par l'État (`/data/projets/77.json`) portent cinq lignes sur l'école. Source : DGCL sur data.gouv.fr, Licence Ouverte 2.0, mise à jour du 24/07/2026, relevée le 15/12/2026.
+
+| Année | Dispositif | Intitulé (tel que publié) | Subvention | Coût |
+|---|---|---|---|---|
+| 2025 | DPV | Travaux et acquisition sur les écoles et crèches situés dans les QPV | 182 184 € | 227 730 € |
+| 2025 | DPV | Équipement numérique des écoles QPV | 117 450 € | 146 813 € |
+| 2024 | DPV | Transfert des modulaires du groupe scolaire Decourbe vers le groupe scolaire Beauregard | 100 517 € | 125 646 € |
+| 2024 | DPV | Mise en accessibilité de l'école maternelle Capucin | 73 336 € | 91 670 € |
+| 2024 | DPV | Accompagnement des familles et des jeunes (…) et mise en place du coaching scolaire | 27 031 € | 27 031 € |
+
+**La recherche ne les trouve pas** : elle ne cherche pas dans les projets aidés. C'est le résultat le plus important de cette vérification. Pour Melun, la réponse à « qu'est-ce qui a été décidé pour les écoles ? » **existe déjà dans Repère**, mais n'est pas accessible par la question.
+
+Un clic plus loin, ces projets sont visibles sur la page de la commune. Mais il faut savoir qu'ils y sont, et la recherche ne mène pas à eux.
+
 ## 5. Ce que ça dit du test central
 
 - **Les données n'existent pas pour Melun (délibérations).** Aucun écran ne compensera. La couverture de 10 communes sur 1 266 est le premier verrou.
 - **Quand les données existent, elles ne sont pas reliées.** Questions écrites, scrutins et amendements sont nationaux. Rien ne dit « ceci concerne votre commune », sauf le lien député ↔ circonscription.
 - **La recherche cherche des mots, pas des sujets.** « école » trouve des communes qui s'appellent « …-sur-École ».
+- **Le gain le plus rapide ne demande aucune donnée nouvelle** : faire chercher la recherche dans les projets aidés de la commune choisie. Pour Melun, « école » rendrait alors 5 décisions datées et chiffrées, avec leur source.
 - Les trois PR qui rapprochent le test du vert, sans le faire passer pour Melun : #127 (recherche dans les délibérations et les questions écrites), #131 (questions sur la fiche du député), #137 (couverture des délibérations).
 
 ## 6. Ce qui n'a pas été vérifié
