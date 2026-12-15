@@ -14,7 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { lireAmendement } from "../scripts/amendements-an.mjs";
+import { lireAmendement, lireAmendements } from "../scripts/amendements-an.mjs";
 
 const FIX = path.resolve("tests/fixtures/amendements");
 const ACTEURS = path.resolve("tests/fixtures/questions-ecrites/acteur");
@@ -97,4 +97,17 @@ test("sous le minimum demandé, rien n'est écrit et le script échoue (la veill
   assert.match(err, /6 amendements.*500/);
   assert.equal(fs.existsSync(path.join(sortie, "amendements-index.json")), false);
   assert.equal(fs.existsSync(path.join(sortie, "amendements")), false);
+});
+
+test("volume réel : 160 000 fichiers dans un sous-dossier se listent sans dépasser la pile (mesure du 15/12/2026 : 159 838)", () => {
+  /* Le job de mesure est tombé sur « Maximum call stack size exceeded » : push(...tableau) de 159 838 chemins.
+     Fichiers vides : comptés illisibles, jamais lus comme des amendements. */
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), "am-gros-"));
+  for (let i = 0; i < 160; i++) {
+    const d = path.join(racine, "json", "t" + i); fs.mkdirSync(d, { recursive: true });
+    for (let j = 0; j < 1000; j++) fs.writeFileSync(path.join(d, j + ".json"), "");
+  }
+  const r = lireAmendements(racine, new Map());
+  assert.equal(r.amendements.length, 0);
+  assert.equal(r.illisibles, 160000);
 });
