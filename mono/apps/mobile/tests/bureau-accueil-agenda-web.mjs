@@ -54,6 +54,9 @@ for (const [mode, chargee] of [["sombre", false], ["clair", false], ["sombre", t
      donc une MARGE d'au moins MARGE_MIN px sous la dernière rangée : une ligne repliée de plus doit encore tenir. */
   if (!chargee) {
     const marge = await page.evaluate(() => { const s = document.querySelector('[data-testid="semaine-parlement"]'); return s ? Math.round(innerHeight - s.parentElement.getBoundingClientRect().bottom) : -1; });
+    /* Diagnostic (15/12/2026) : la CI mesure 20 px de moins qu'en local ; chaque bloc est journalisé pour comparer. */
+    console.log("blocs : " + await page.evaluate(() => [...document.querySelectorAll("[data-testid]")].map(e => [e.getAttribute("data-testid"), e.getBoundingClientRect()])
+      .filter(([, r]) => r.height > 0 && r.top < innerHeight).map(([t, r]) => `${t}@${Math.round(r.top)}+${Math.round(r.height)}`).join(" ")));
     verifier(marge >= MARGE_MIN, `${mode}, ${nomSemaine} : ${marge} px libres sous la dernière rangée (au moins ${MARGE_MIN})`);
   }
   verifier(dep <= plafond, `${mode}, ${nomSemaine}, 1440 x 900, / : dépasse de ${dep} px (plafond ${plafond})`);
