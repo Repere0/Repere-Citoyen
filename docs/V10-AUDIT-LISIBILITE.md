@@ -58,6 +58,23 @@ Aucune erreur JavaScript sur les 20 ouvertures.
 
 ## 4. Problèmes de compréhension identifiés
 
+### 4.0 Votes : le résultat n'est jamais écrit (P0, trompeur en production)
+
+Lu en production le 15/12/2026 vers 19 h 30, scrutin n° 10424 (motion de censure du 14/12/2026) :
+
+- la **liste** des scrutins donne date, numéro et titre, **jamais le résultat** ;
+- la **fiche** montre « En bref : 166 pour · 0 contre · 0 abstention », et nulle part que la motion **n'est pas
+  adoptée**. Un lecteur conclut qu'elle est passée ;
+- pour une motion de censure, seuls les votes « pour » sont recensés, et l'adoption exige la majorité absolue des membres
+  de l'Assemblée (Constitution, art. 49). « 0 contre » n'est donc pas un fait, c'est l'absence de décompte : la
+  confusion « donnée absente / valeur nulle » interdite par V10 § 3.4 ;
+- **la donnée existe** : l'index publié porte `"s": "L'Assemblée nationale n'a pas adopté"` et `"ty": "motion de
+  censure"`. Le correctif n'ajoute aucune donnée. Le seuil de majorité n'est pas écrit en dur : les sièges vacants le
+  font varier (573 ou 574 députés selon le décompte affiché) ;
+- sur la même page, les groupes n'ont pas les mêmes sigles : « DR » et « LR », « EcoS » et « LÉ ». Deux effectifs
+  coexistent (« EPR 89, 574 députés » en haut ; « EPR 88, 573 » plus bas). Un groupe absent du vote s'affiche
+  « 0 pour, 0 contre, 0 abst. ».
+
 ### 4.1 Le test central échoue pour la majorité des communes (P0)
 
 Mesuré sur Melun (`docs/VERIF-TEST-CENTRAL.md`) :
@@ -89,6 +106,21 @@ Mesuré sur Melun (`docs/VERIF-TEST-CENTRAL.md`) :
   s'étire.
 - Pour Vote, une structure « l'essentiel, puis Voir plus » existe déjà en partie. À mesurer section par section avant
   toute réduction.
+
+### 4.4 bis Finances (ordinateur) : deux « investissement », un stock parmi des flux (P0)
+
+- La même carte affiche « Investissements 31 € » (sur 100 € dépensés) et « Investissement 777 € » (par habitant). Rien
+  ne dit que ce sont deux grandeurs différentes.
+- « Recettes 2 431 € » (une année) et « Dette (encours) 2 336 € » (un stock) sont deux lignes identiques du même tableau
+  « Par habitant, en 2025 ». Le lecteur les compare comme des grandeurs de même nature.
+
+### 4.4 ter Projets aidés : la décision la plus concrète est enfouie (P1)
+
+- Sur le téléphone, une seule ligne en bas de Finances : « 22 projets aidés par l'État → ». Aucun intitulé n'est visible
+  avant le clic.
+- Sur l'ordinateur, il faut ouvrir « Le budget en détail ».
+- C'est pourtant la seule donnée datée, chiffrée et locale qui couvre toute l'Île-de-France, et la meilleure réponse au
+  test central.
 
 ### 4.5 Jargon non expliqué au point d'apparition (P1)
 
@@ -131,9 +163,12 @@ Mesuré sur Melun (`docs/VERIF-TEST-CENTRAL.md`) :
 | Rang | Chantier | Pourquoi maintenant | Coût | Décision nécessaire |
 |---|---|---|---|---|
 | **P0-1** | Fusionner #138 | Tout le reste en dépend | CI en cours | Non (accord du porteur) |
+| **P0-1 bis** | **Votes : écrire le résultat** (liste, fiche) ; motion de censure : « seuls les votes pour sont comptés » au lieu de « 0 contre » ; sigles et effectif uniques | Affichage trompeur en production (§ 4.0) | 1 PR | Non (correction factuelle, donnée déjà publiée) |
 | **P0-2** | La recherche trouve les projets aidés (« école Melun ») | Test central ; aucune donnée nouvelle | 1 PR | Non |
+| **P0-2 bis** | Finances : distinguer stock et flux, et les deux « investissement » | Confusion de notions (§ 4.4 bis) | Petite PR | Non |
 | **P0-3** | Comparaison financière par strate de population | Neutralité et justesse (§ 4.2) | 1 PR + maquette | **Oui** : choix éditorial de la référence |
 | P1-1 | Pourcentages de vote sans arrondi trompeur | Précision (§ 4.3) | Petite PR | Non |
+| P1-1 bis | Projets aidés visibles (intitulés) sur Finances et Ma commune | Information enfouie (§ 4.4 ter) | 1 PR | Non |
 | P1-2 | Bulles de jargon au point d'apparition (dette, recettes…) | Compréhension sans prérequis | 1 PR | Non : définitions du dictionnaire existant |
 | P1-3 | Ma commune au téléphone sous 2 écrans | Règle déjà fixée par le porteur | 1 PR | Non |
 | P1-4 | Vote au téléphone : niveau « comprendre » puis « Voir plus » | 4,7 écrans | 1 PR | Non |
