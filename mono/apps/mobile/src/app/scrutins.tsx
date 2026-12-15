@@ -40,7 +40,7 @@ import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN } from "@repere/core";
+import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
@@ -120,10 +120,12 @@ function CompteurQuestions({ questions, releve }: { questions: { d: string }[]; 
 function StatutVote({ detail }: { detail: Detail }) {
   const COULEUR = useCouleurVote();
   return (
-    <View style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={resultatDecompteCourt(detail.dec)}>
-      <StatCard valeur={nombreDecompte(detail.dec.pour)} libelle="Pour" couleur={COULEUR.p} />
-      <StatCard valeur={nombreDecompte(detail.dec.contre)} libelle="Contre" couleur={COULEUR.c} />
-      <StatCard valeur={nombreDecompte(detail.dec.abstentions)} libelle="Abstention" couleur={COULEUR.a} />
+    /* V10 (15/12/2026) : seules les parts réellement décomptées. Motion de censure : « pour » seulement (decompteLisible). */
+    <View style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={decompteLisible(detail).phrase}>
+      {decompteLisible(detail).parts.map(p => (
+        <StatCard key={p.cle} valeur={p.valeur} libelle={p.cle === "pour" ? "Pour" : p.cle === "contre" ? "Contre" : "Abstention"}
+          couleur={p.cle === "pour" ? COULEUR.p : p.cle === "contre" ? COULEUR.c : COULEUR.a} />
+      ))}
     </View>
   );
 }
@@ -377,7 +379,7 @@ export default function Scrutins() {
                   accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
                   style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
-                  <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}</Text>
+                  <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}{issueDuScrutin(x) ? ` · ${issueDuScrutin(x)!.libelle}` : ""}</Text>
                   <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
                 </Pressable>
               ))}
@@ -393,8 +395,11 @@ export default function Scrutins() {
 
                 <View style={s.blocLecture}>
                   <Text style={TYPO.etiquette}>En bref</Text>
-                  <Text style={s.phraseResultat}>{resultatDecompteCourt(detail.dec)}</Text>
+                  {/* V10 (15/12/2026) : le RÉSULTAT d'abord, lu dans le champ publié (jamais déduit des nombres). */}
+                  {issueDuScrutin(detail) ? <Text testID="issue-scrutin" style={s.phraseResultat}>{issueDuScrutin(detail)!.libelle}</Text> : null}
+                  <Text testID="decompte-scrutin" style={TYPO.corps}>{decompteLisible(detail).phrase}</Text>
                   <StatutVote detail={detail} />
+                  {decompteLisible(detail).note ? <Text testID="note-censure" style={TYPO.note}>{decompteLisible(detail).note}</Text> : null}
                 </View>
 
                 {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour CE scrutin,
