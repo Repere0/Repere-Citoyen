@@ -50,7 +50,8 @@ export function ContexteCommune({ code, france = false, court = false }: { code:
       <Pressable testID="mention-odbl" onPress={() => ouvrirLien(LICENCE_ODBL)} accessibilityRole="link"
         accessibilityLabel="Source : Insee, données sous licence ODbL. Lire la licence, site externe"
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", marginVertical: -(CIBLE - 20) / 2, ...enfonce(pressed) })}>
-        <Text style={[TYPO.micro, { textDecorationLine: "underline" }]}>Source : Insee, données sous licence ODbL ↗</Text>
+        {/* Le mot « ODbL » porte le style des liens (TYPO.lien, seul à souligner), à la taille de la mention. */}
+        <Text style={TYPO.micro}>Source : Insee, données sous licence <Text style={[TYPO.lien, { fontSize: TYPO.micro.fontSize, lineHeight: TYPO.micro.lineHeight }]}>ODbL ↗</Text></Text>
       </Pressable>
     ) : null}
     </View>
