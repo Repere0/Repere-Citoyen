@@ -11,7 +11,7 @@ import { PastilleSource } from "./source";
 
 type Insee = { maj: string; annee: string; source: { producteur: string; url: string; licence: string }; france: { taux: number }; communes: Record<string, number> };
 
-export function ContexteCommune({ code, france = false, court = false }: { code: string; france?: boolean; court?: boolean }) {
+export function ContexteCommune({ code, france = false, court = false, populationComptes = null }: { code: string; france?: boolean; court?: boolean; populationComptes?: number | null }) {
   const decoupage = useDecoupage(code);
   const [insee, setInsee] = useState<Insee | null>(null);
   const [publieLe, setPublieLe] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function ContexteCommune({ code, france = false, court = false }: { code:
     lireDecoupage().then(d => { if (vivant) setPublieLe(d?.source?.publie_le ?? null); }, () => {});
     return () => { vivant = false; };
   }, []);
-  const ligne = ligneContexte({ population: decoupage?.population ?? null, insee, code, france, court });
+  const ligne = ligneContexte({ population: decoupage?.population ?? null, insee, code, france, court, populationComptes });
   if (!ligne) return null;
   return (
     <View testID="contexte-commune" style={{ flexDirection: "row", flexWrap: court ? "nowrap" : "wrap", alignItems: "center", columnGap: PAS * 2,

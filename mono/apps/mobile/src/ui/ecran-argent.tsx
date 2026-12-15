@@ -45,7 +45,7 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de, que } from "@repere/core";
+import { de, que, mentionPopulationComptes } from "@repere/core";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
 import { LienFleche } from "./liens-premium";
@@ -247,9 +247,11 @@ export default function Argent() {
       const rec = ch && ch.recettes !== null ? montantCourt(ch.recettes) : null;
       /* LE GRAND CHIFFRE DE CHAQUE VUE. Tout vient des comptes publiés ; l'évolution est un calcul, et
          le dit. Un chiffre absent reste `null` : la carte n'affiche alors pas de nombre (invariant 5). */
+      /* Audit V4 (R3, 15/12/2026) : la population avec laquelle l'OFGL a calculé le montant par habitant. */
+      const popComptes = ex ? mentionPopulationComptes(ex.ex) : null;
       const eur = (v: number | null | undefined) => (typeof v === "number" ? `${v.toLocaleString("fr-FR")} €` : null);
       const hero = vue === "recettes"
-        ? { titre: `Ce ${que(nom)} a encaissé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.recettes), legende: "par habitant et par an", phrase: rec ? `${rec.texte} au total sur l'année.` : "" }
+        ? { titre: `Ce ${que(nom)} a encaissé en ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.recettes), legende: "par habitant et par an", phrase: rec ? `${rec.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" }
         : vue === "evolution"
           ? { titre: `L'évolution des dépenses ${de(nom)}`,
               chiffre: tendancePct !== null ? `${tendancePct > 0 ? "+" : ""}${tendancePct.toLocaleString("fr-FR")} %` : null,
@@ -257,7 +259,7 @@ export default function Argent() {
               phrase: precedent ? "" : "Une seule année de comptes publiée : il n'y a rien à comparer." }
           : /* 01/12/2026 (C11) : « Dépenses 2025 », comme sur l'accueil ; la question de l'écran nomme déjà la commune, et le
              titre long passait sur deux lignes à côté de la pastille « Commune ». */
-          { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année.` : "" };
+          { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */

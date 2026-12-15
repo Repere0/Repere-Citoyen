@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt } from "@repere/core";
+import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt, population as populationExercice } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
@@ -135,7 +135,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
             <DateDonnee quoi="Publication Repère" date={datePublication(r.index)} testID="date-donnee" />
             {/* 09/12/2026 (porteur, lot 2 de la V2) : population et chômage au sens du recensement, la France entière à côté. */}
-            {choix ? <ContexteCommune code={choix.insee} france /> : null}
+            {choix ? <ContexteCommune code={choix.insee} france populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} /> : null}
           </View>
           <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
