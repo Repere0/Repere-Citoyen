@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#139](https://github.com/Repere0/Repere-Citoyen/pull/139) fix(votes): écrire le résultat du scrutin (V10 P0-1 bis)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
@@ -28,7 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`78fea50`](https://github.com/Repere0/Repere-Citoyen/commit/78fea50b2e45db200214bf87040988a50b051ceb) 2026-12-15 — Merge pull request #139 from Repere0/fix/resultat-des-votes
+- [`521e012`](https://github.com/Repere0/Repere-Citoyen/commit/521e012b4311b2a3d06658a7d9769a7d0a7a03bc) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`7d6cfba`](https://github.com/Repere0/Repere-Citoyen/commit/7d6cfba67f3618497d7d754e7d9ac549d1eb5b2c) 2026-12-15 — Collecte du 15/12/2026
+- [`f23c58e`](https://github.com/Repere0/Repere-Citoyen/commit/f23c58e76301bc4b89fcc94b16b96a8ddb699368) 2026-12-15 — fix(votes): écrire le résultat du scrutin, jamais « 0 contre » pour une censure
 - [`189c0cc`](https://github.com/Repere0/Repere-Citoyen/commit/189c0cc83e0a27efc0592de260f390e0a0cb6969) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`361f6e5`](https://github.com/Repere0/Repere-Citoyen/commit/361f6e544a56700eb7b4373d5c2c4fd95a079c9d) 2026-12-15 — Merge pull request #138 from Repere0/feat/v8-batch
 - [`aa79d15`](https://github.com/Repere0/Repere-Citoyen/commit/aa79d15d5e75c70a7832b141d2a79f5082b42885) 2026-12-15 — feat(deliberations): une réponse pour chaque commune ; essai au minimum mesuré de 14 communes
@@ -40,7 +42,4 @@ genere: true
 - [`03d21dc`](https://github.com/Repere0/Repere-Citoyen/commit/03d21dc8d3a8d0aeafab3a8465bb8a06d55254c6) 2026-12-15 — fix(batch): liste des tests de pnpm test réparée après la fusion en lot (six tests étaient hors des guillemets)
 - [`f9c80f1`](https://github.com/Repere0/Repere-Citoyen/commit/f9c80f15ea50f927b0153433a5833ee740119271) 2026-12-15 — Merge branch 'feat/deliberations-30-communes' into feat/v8-batch
 - [`fabf3bd`](https://github.com/Repere0/Repere-Citoyen/commit/fabf3bde0b42a8ae61a7ab25c647029bc27b5467) 2026-12-15 — Merge branch 'fix/mention-odbl' into feat/v8-batch
-- [`e55e9ab`](https://github.com/Repere0/Repere-Citoyen/commit/e55e9ab327043ddbf175df8b80691f7d2220b248) 2026-12-15 — Merge branch 'docs/sources' into feat/v8-batch
-- [`385b600`](https://github.com/Repere0/Repere-Citoyen/commit/385b600c47726048baf011b27d59d1d5911bee35) 2026-12-15 — Merge branch 'feat/monitoring-collectes' into feat/v8-batch
-- [`2f46544`](https://github.com/Repere0/Repere-Citoyen/commit/2f465444b04c3d2c59c918523b7a4cb2ebbea8bc) 2026-12-15 — Merge branch 'feat/amendements' into feat/v8-batch
 
