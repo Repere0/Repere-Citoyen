@@ -169,3 +169,35 @@ export function metaScrutin(sc) {
 /* Le statut du scrutin pour le badge : « p » si adopte (le pour l'a emporte), « c » si rejete,
    null sinon (aucun badge : on n'interprete pas un autre resultat). */
 export const resultatScrutin = sc => (sc && sc.s === "adopté" ? "p" : sc && sc.s === "rejeté" ? "c" : null);
+
+/* LE RÉSULTAT D'UN SCRUTIN (V10, 15/12/2026). Lu dans le champ publié par l'Assemblée (`s`), jamais déduit des nombres :
+   une motion de censure à 166 « pour » et « 0 contre » n'est PAS adoptée (il faut la majorité absolue des membres).
+   Valeurs mesurées sur les 10 427 scrutins publiés : « L'Assemblée nationale n'a pas adopté » et « l'Assemblée nationale
+   a adopté ». Toute autre valeur : null, rien n'est écrit (jamais deviné). */
+export function issueDuScrutin(sc) {
+  const s = String((sc && sc.s) || "").trim().toLowerCase();
+  if (/^l'assembl[ée]e nationale n'a pas adopt[ée]/.test(s)) return { adopte: false, libelle: "Non adopté" };
+  if (/^l'assembl[ée]e nationale a adopt[ée]/.test(s)) return { adopte: true, libelle: "Adopté" };
+  return null;
+}
+
+/* LE DÉCOMPTE, LISIBLE (V10, 15/12/2026). Motion de censure : seuls les votes « pour » sont recensés (Constitution,
+   art. 49) ; « 0 contre » n'est pas un fait mais l'absence de décompte : il n'est jamais écrit, la note dit pourquoi.
+   Le seuil n'est pas écrit en chiffres : les sièges vacants le font varier. */
+export function decompteLisible(sc) {
+  const dec = (sc && sc.dec) || {};
+  const censure = /motion de censure/i.test(String((sc && sc.ty) || ""));
+  if (censure) {
+    const pour = decompteAbsent(dec.pour) ? null : nombreDecompte(dec.pour);
+    return {
+      phrase: pour === null ? "" : `${pour} vote${Number(dec.pour) > 1 ? "s" : ""} pour`,
+      note: "Pour une motion de censure, seuls les votes « pour » sont comptés : elle n'est adoptée qu'avec la majorité absolue des membres de l'Assemblée (Constitution, article 49).",
+      parts: pour === null ? [] : [{ cle: "pour", valeur: pour }],
+    };
+  }
+  return {
+    phrase: resultatDecompteCourt(dec),
+    note: null,
+    parts: ["pour", "contre", "abstentions"].filter(k => !decompteAbsent(dec[k])).map(k => ({ cle: k, valeur: nombreDecompte(dec[k]) })),
+  };
+}
