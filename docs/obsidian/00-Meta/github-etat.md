@@ -11,7 +11,6 @@ genere: true
 
 - [#137](https://github.com/Repere0/Repere-Citoyen/pull/137) feat(deliberations) : rattachement par SIREN, découverte élargie, objectif 30 communes (V8 1.5)
 - [#136](https://github.com/Repere0/Repere-Citoyen/pull/136) feat(insee) : mention visible de la licence ODbL sous le chômage
-- [#135](https://github.com/Repere0/Repere-Citoyen/pull/135) fix(accueil-pc) : main rouge, l'accueil PC débordait de 27 px sur la CI
 - [#134](https://github.com/Repere0/Repere-Citoyen/pull/134) docs(sources) : SOURCES.md généré, décisions de non-collecte, licence ODbL (V8 1.4)
 - [#133](https://github.com/Repere0/Repere-Citoyen/pull/133) feat(collecte) : surveillance source par source, note de veille jamais datée du futur (V8 1.3)
 - [#132](https://github.com/Repere0/Repere-Citoyen/pull/132) feat(amendements) : lecture, publication par département, mesure du volume réel (V8 1.2)
@@ -35,11 +34,17 @@ genere: true
 
 ### Issues ouvertes
 
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`f9b263d`](https://github.com/Repere0/Repere-Citoyen/commit/f9b263d0748ef06181fa564d729fd6a0d67ab119) 2026-12-15 — Merge pull request #135 from Repere0/fix/accueil-pc-marge
+- [`5b07887`](https://github.com/Repere0/Repere-Citoyen/commit/5b0788785531b8374ecd6eb4169b0079fc7154dc) 2026-12-15 — fix(accueil-pc): hors du fuseau de Paris, la note « heures de Paris » repliait la ligne (cause réelle des 17 px de la CI)
+- [`d0e637e`](https://github.com/Repere0/Repere-Citoyen/commit/d0e637ef1732bac099a6e6ec954790f33662dec9) 2026-12-15 — test(bureau): journaliser la position de chaque bloc de l'accueil PC (diagnostic : la CI mesure 20 px de moins qu'en local)
+- [`e81016b`](https://github.com/Repere0/Repere-Citoyen/commit/e81016b63023834335336f8f595f3c6dc0bad801) 2026-12-15 — fix(accueil-pc): la note de la semaine ne se replie plus sur la CI (17 px libres mesurés, 30 exigés)
+- [`3362ada`](https://github.com/Repere0/Repere-Citoyen/commit/3362adaf3e9352f4e9c1d04c9049d1ff0a0f2bea) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`5e9bc88`](https://github.com/Repere0/Repere-Citoyen/commit/5e9bc8801e605eb3dd50d6e7a18750a17bfca2a5) 2026-12-15 — Collecte du 15/12/2026
+- [`f0ec85b`](https://github.com/Repere0/Repere-Citoyen/commit/f0ec85b86bcf3db7eee9045a9defdeeb40c73de3) 2026-12-15 — fix(accueil-pc): main rouge — l'accueil de l'ordinateur débordait de 27 px sur la CI (semaine normale)
 - [`010b29c`](https://github.com/Repere0/Repere-Citoyen/commit/010b29ccb759f232cef331e168c167c8b99827fe) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`efb87ff`](https://github.com/Repere0/Repere-Citoyen/commit/efb87ff5d6dfab8c7783c37d787f93034a5f7130) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`744c9c3`](https://github.com/Repere0/Repere-Citoyen/commit/744c9c3b29a09d56ca0e450e22dbb6ce78eef466) 2026-12-15 — Merge pull request #130 from Repere0/fix/bureau-debordement-20px
@@ -48,10 +53,4 @@ genere: true
 - [`0deab91`](https://github.com/Repere0/Repere-Citoyen/commit/0deab910c561d7a8faa1e245c8b996d7a4a8c29c) 2026-12-15 — fix(bureau) : la pastille DÉMO suit l'échelle du design system (TYPO.micro, sans 11 px en dur)
 - [`352202b`](https://github.com/Repere0/Repere-Citoyen/commit/352202ba6e491bfe809ab81ce7c4f9d340394b5e) 2026-12-15 — fix(bureau) : l'accueil de l'ordinateur tient à 1 440 x 900 (leviers a, b, c du porteur)
 - [`b36b385`](https://github.com/Repere0/Repere-Citoyen/commit/b36b3850338c5ad87812f7773ac850478df949b9) 2026-12-15 — wip(bureau) : agenda compact sur l'accueil de l'ordinateur ; garde d'une semaine chargée (encore rouge)
-- [`345665d`](https://github.com/Repere0/Repere-Citoyen/commit/345665d655927373b8d3e3639366c0d2db148099) 2026-12-15 — fix(banc) : la garde des dates des votes lit les mois accentués (décembre, février, août) et « 1er »
-- [`3f2407d`](https://github.com/Repere0/Repere-Citoyen/commit/3f2407d6a47871aa5833df920b2669fbec17ee8f) 2026-12-14 — Coffre Obsidian : synchro du 14/12/2026
-- [`0f46e19`](https://github.com/Repere0/Repere-Citoyen/commit/0f46e19c81e3b8354a4f68aca80431db2e379543) 2026-12-14 — Coffre Obsidian : synchro du 14/12/2026
-- [`870f6f9`](https://github.com/Repere0/Repere-Citoyen/commit/870f6f9eb4b2cb787ce5cef56140642e787731ca) 2026-12-14 — Collecte du 14/12/2026
-- [`b2e186d`](https://github.com/Repere0/Repere-Citoyen/commit/b2e186d9c314b4143b74840741aef60d51fa2cae) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
-- [`f8823a8`](https://github.com/Repere0/Repere-Citoyen/commit/f8823a833e764556d779623d9576040970a3906a) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
 
