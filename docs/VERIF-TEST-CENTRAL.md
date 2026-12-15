@@ -76,7 +76,7 @@ Les projets d'investissement de Melun financés par l'État (`/data/projets/77.j
 
 **La recherche ne les trouve pas** : elle ne cherche pas dans les projets aidés. C'est le résultat le plus important de cette vérification. Pour Melun, la réponse à « qu'est-ce qui a été décidé pour les écoles ? » **existe déjà dans Repère**, mais n'est pas accessible par la question.
 
-Un clic plus loin, ces projets sont visibles sur la page de la commune. Mais il faut savoir qu'ils y sont, et la recherche ne mène pas à eux.
+Ces projets sont publiés pour être affichés côté « Où va mon argent » ; leur affichage à l'écran pour Melun **n'a pas été vérifié** le 15/12. Ce qui est mesuré : la recherche ne mène pas à eux.
 
 ## 5. Ce que ça dit du test central
 
