@@ -45,7 +45,8 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de, que, mentionPopulationComptes } from "@repere/core";
+import { de, que, mentionPopulationComptes, cascadeBudget } from "@repere/core";
+import { CascadeBudget, Infographie } from "./infographie";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
 import { LienFleche } from "./liens-premium";
@@ -365,6 +366,28 @@ export default function Argent() {
 
               {/* 12/11/2026 (audit des doublons) : le « Zoom : un projet cofinancé » est retiré. Il répétait, chiffre pour
                   chiffre, la première carte de « Les projets aidés par l'État », plus bas sur la même page. */}
+
+              {/* V10.1, INFOGRAPHIE 1 (15/12/2026) : LA CASCADE DU BUDGET. En 3 secondes : ce que la commune encaisse, ce
+                  qu'elle dépense (salaires, investissement, autres), l'écart de l'année. Dans la vue « Recettes » : la vue
+                  par défaut est déjà à la limite des 2 écrans (ux-p0-web). Comptes incomplets : rien, la carte ne s'invente pas. */}
+              {vue === "recettes" && ex ? (() => {
+                const c = cascadeBudget(ex.ex);
+                if (!c) return null;
+                const signe = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("fr-FR")} €`;
+                const [r, sa, iv, au] = c.etapes;
+                return (
+                  <Carte echelon="ville" titre={`Encaissé et dépensé, comptes ${ex.an}`}>
+                    <Infographie testID="cascade-budget" titre="Par habitant, de la recette à la dépense"
+                      phrase={`${nom} a encaissé ${c.recettes.toLocaleString("fr-FR")} € et dépensé ${c.depenses.toLocaleString("fr-FR")} € par habitant en ${ex.an} : écart de l'année ${signe(c.ecart)} (calcul Repère).`}
+                      alt={`Cascade du budget ${de(nom)} en ${ex.an}, par habitant : encaissé ${r.valeur} € ; salaires ${sa.valeur} € ; investissement ${iv.valeur} € ; autres dépenses ${au.valeur} € ; écart de l'année ${signe(c.ecart)}.`}
+                      methode="montants par habitant publiés par l'OFGL ; « autres dépenses » (dépenses moins salaires et investissement) et l'écart (recettes moins dépenses) sont des calculs de Repère."
+                      limites="l'écart d'une année n'est ni un bénéfice ni une perte ; ces totaux ne disent pas d'où vient la différence (emprunt, réserves ou reports d'une année sur l'autre)."
+                      source={srcComptes(d)}>
+                      <CascadeBudget etapes={c.etapes} ecart={c.ecart} />
+                    </Infographie>
+                  </Carte>
+                );
+              })() : null}
 
               {/* D'OU VIENT L'ARGENT */}
               {vue === "recettes" && ch.partImpots !== null ? (
