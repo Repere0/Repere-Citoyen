@@ -1,0 +1,70 @@
+# MESURE DES AMENDEMENTS (porteur, 15/12/2026, phase 1.2 du V8 : « mesurer le volume d'abord »).
+# Le conteneur de développement ne joint pas l'Assemblée nationale ; ce job, sur un runner GitHub, télécharge
+# l'archive réelle de la 17e législature, la lit avec scripts/collecte-amendements.mjs et écrit dans le résumé :
+# poids de l'archive, nombre de fichiers, amendements lus, poids publié, durée. Il échoue sous 500 amendements.
+# Il ne publie RIEN : le branchement dans la collecte quotidienne attend cette mesure.
+name: mesure-amendements
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/amendements-an.mjs"
+      - "mono/scripts/collecte-amendements.mjs"
+      - ".github/workflows/mesure-amendements.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mesure-amendements-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mesure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: mono
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Députés (depuis le fichier autonome)
+        run: node scripts/extract-html.js ../app_repere_v18_20.html ./data
+
+      - name: Télécharger l'archive des amendements (17e législature)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/am
+          # Deux adresses candidates : le portail ne liste pas celle de la 17e ; le journal dit laquelle a répondu.
+          for u in \
+            "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/amendements_div_legis/Amendements.json.zip" \
+            "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/amendements_legis/Amendements.json.zip"; do
+            echo "essai : $u"
+            if curl -sSfL --retry 2 --max-time 1500 -o /tmp/am/Amendements.json.zip "$u"; then echo "URL=$u" >> "$GITHUB_ENV"; break; fi
+          done
+          test -s /tmp/am/Amendements.json.zip
+          echo "POIDS_ZIP=$(du -h /tmp/am/Amendements.json.zip | cut -f1)" >> "$GITHUB_ENV"
+          unzip -q /tmp/am/Amendements.json.zip -d /tmp/am/brut
+          echo "FICHIERS=$(find /tmp/am/brut -name '*.json' | wc -l)" >> "$GITHUB_ENV"
+          echo "POIDS_BRUT=$(du -sh /tmp/am/brut | cut -f1)" >> "$GITHUB_ENV"
+
+      - name: Lire et compter (au moins 500 amendements)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/am/acteurs /tmp/am/sortie
+          node scripts/collecte-amendements.mjs /tmp/am/sortie /tmp/am/brut /tmp/am/acteurs data/deputes.json --minimum 500 | tee /tmp/am/journal.txt
+          {
+            echo "## Mesure des amendements"
+            echo "- adresse : ${URL}"
+            echo "- archive : ${POIDS_ZIP} ; dépilée : ${POIDS_BRUT}, ${FICHIERS} fichiers JSON"
+            echo "- lecture : $(cat /tmp/am/journal.txt)"
+            echo "- publié : $(du -sh /tmp/am/sortie | cut -f1), $(ls /tmp/am/sortie/amendements | wc -l) fichiers de département"
+          } >> "$GITHUB_STEP_SUMMARY"

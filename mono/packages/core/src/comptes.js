@@ -158,3 +158,18 @@ export function medianeParHabitant(paquets, agregat, an) {
   const somme = vals.reduce((a, b) => a + b, 0);
   return { mediane: Math.round(mediane(vals)), moyenne: Math.round(somme / vals.length), n: vals.length, total, an, couverture: vals.length / total };
 }
+
+/* LA POPULATION DU CALCUL, ÉCRITE À CÔTÉ DU MONTANT PAR HABITANT (audit V4, R3, 15/12/2026).
+ * L'OFGL publie le montant par habitant avec SA population (premier nombre de l'exercice). La page Commune affiche
+ * aussi la population du découpage Etalab (Insee) : pour Melun 2025, 43 919 contre 45 995. Sans la population du
+ * calcul, le lecteur ne retrouve pas le montant. Une seule règle, ici ; aucune population n'est inventée. */
+const nombreFr = n => n.toLocaleString("fr-FR").replace(/[  ]/g, " ");
+export function mentionPopulationComptes(ex) {
+  const p = population(ex);
+  return p === null ? null : `population retenue par l'OFGL : ${nombreFr(p)} habitants`;
+}
+export function phraseDepensesParHabitant(nom, an, depenses, ex) {
+  const base = `En ${an}, ${nom} a dépensé ${nombreFr(depenses)} € par habitant`;
+  const m = mentionPopulationComptes(ex);
+  return m ? `${base} (${m}).` : `${base}.`;
+}

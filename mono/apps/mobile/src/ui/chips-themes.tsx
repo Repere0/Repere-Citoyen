@@ -14,11 +14,8 @@ export const ICONE_THEME: Record<string, keyof typeof Ionicons.glyphMap> = {
   "Budget": "wallet-outline", "Éducation": "school-outline", "Social": "people-outline", "Écologie": "leaf-outline", "Institutions": "business-outline", "Sécurité": "shield-checkmark-outline", "Économie": "briefcase-outline",
 };
 
-export function ChipsThemes({ actif, choisir, themes }: { actif?: string | null; choisir?: (t: string | null) => void; themes?: string[] }) {
-  return (
-    /* Bench du 08/12/2026 (Léa) : la rangée défilante coupait la dernière puce au bord droit ; elles passent à la ligne. */
-    <View accessibilityLabel="Thèmes : filtrer la recherche par sujet" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, paddingVertical: PAS }}>
-      {(themes ?? (THEMES as string[])).map(t => {
+export function ChipsThemes({ actif, choisir, themes, ligne = false }: { actif?: string | null; choisir?: (t: string | null) => void; themes?: string[]; ligne?: boolean }) {
+  const puces = (themes ?? (THEMES as string[])).map(t => {
         const on = actif === t;
         return (
           <Pressable key={t} onPress={() => (choisir ? choisir(on ? null : t) : router.push({ pathname: "/recherche", params: { theme: t } }))}
@@ -34,7 +31,20 @@ export function ChipsThemes({ actif, choisir, themes }: { actif?: string | null;
             <Text style={{ fontSize: 16, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{t}</Text>
           </Pressable>
         );
-      })}
+      });
+  /* « ligne » (porteur, 10/12/2026, accueil du téléphone en deux écrans) : une seule rangée qui glisse. Mesuré : les
+     puces passées à la ligne le 08/12 (bench, Léa) ajoutaient 112 px à l'accueil. La marge de droite laisse la dernière
+     puce entière en fin de défilement ; la puce coupée au bord dit qu'il y en a d'autres. */
+  if (ligne) return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Thèmes : filtrer la recherche par sujet"
+      testID="themes-ligne" contentContainerStyle={{ gap: PAS * 2, paddingVertical: PAS, paddingRight: PAS * 4 }}>
+      {puces}
+    </ScrollView>
+  );
+  return (
+    /* Bench du 08/12/2026 (Léa) : la rangée défilante coupait la dernière puce au bord droit ; elles passent à la ligne. */
+    <View accessibilityLabel="Thèmes : filtrer la recherche par sujet" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, paddingVertical: PAS }}>
+      {puces}
     </View>
   );
 }

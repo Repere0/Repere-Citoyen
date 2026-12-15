@@ -79,6 +79,23 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(await page.getByTestId("deliberations").count() === 0, "Melun, sans délibérations publiées : aucune section, ni liste vide");
   await ctx.close();
 }
+/* 5. (porteur, 15/12/2026 : « une réponse pour chaque commune ») Melun ne publie pas ses délibérations en données
+   ouvertes : la page de la commune à l'ordinateur et l'écran « Délibérations » le DISENT, au lieu de se taire. L'accueil
+   du téléphone garde sa règle des 2 écrans (contrôle 4 : pas de carte). */
+for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, height: 900 }, "/chez-vous"], ["mobile, écran Délibérations", { width: 390, height: 844 }, "/deliberations"]]) {
+  const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route(/\/data\/deliberations\/\d+\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: PAQUET }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const absent = page.getByTestId("deliberations-absentes");
+  const texte = await absent.innerText().catch(() => "");
+  verifier(/Melun ne publie pas ses délibérations en données ouvertes/.test(texte) && /site de la mairie/.test(texte),
+    `${nom} : Melun, sans délibérations publiées, une phrase vraie le dit (« ${texte.replace(/\n/g, " ").slice(0, 90)} »)`);
+  verifier(await page.getByTestId("deliberation").count() === 0, `${nom} : aucune liste vide`);
+  if (CAP) await page.screenshot({ path: `${CAP}/deliberations-absentes-${vue.width}.png` });
+  await ctx.close();
+}
 await nav.close();
 console.log(echecs ? `délibérations : ${echecs} échec(s)` : "délibérations : zéro échec");
 process.exit(echecs ? 1 : 0);

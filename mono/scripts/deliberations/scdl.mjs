@@ -81,8 +81,9 @@ const cleNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
   .replace(/^(ville|commune|mairie|conseil municipal) (de la |de l |du |des |d |de )?/, "");
 /* Les communes d'Île-de-France (data/decoupage-idf.json) : par nom sans accent (homonymes écartés), et les SIREN
    d'intercommunalité avec leur département le plus représenté. */
-export function communesIdf(decoupage) {
-  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map();
+/* `sirens` (15/12/2026) : { communes: { SIREN: code Insee } } (deliberations/siren-idf.json, paquet officiel). */
+export function communesIdf(decoupage, sirens = null) {
+  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map(), parSiren = new Map();
   for (const c of decoupage.communes || []) {
     parInsee.set(c.codeInsee, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
     const k = cleNom(c.nom);
@@ -91,15 +92,27 @@ export function communesIdf(decoupage) {
   }
   for (const k of doublons) parNom.delete(k);
   const epciDep = new Map([...epci].map(([code, deps]) => [code, Object.entries(deps).sort((a, b) => b[1] - a[1])[0][0]]));
-  return { parNom, epciDep, parInsee };
+  for (const [siren, insee] of Object.entries(sirens?.communes || {})) if (parInsee.has(insee)) parSiren.set(siren, parInsee.get(insee));
+  return { parNom, epciDep, parInsee, parSiren };
 }
 
 /* `insee` : la commune de la source quand la source n'en couvre qu'une (registre, ou zone du jeu sur data.gouv.fr),
    en dernier recours seulement : le nom écrit dans la ligne, puis l'intercommunalité, passent d'abord. */
-export function rattacher(l, { parNom, epciDep, parInsee }, insee = null) {
+/* 15/12/2026 (V8 1.5) : le SIREN de la commune (coll_siret) passe d'abord : exact, sans homonyme. `sirenSeul` (sources
+   découvertes hors du registre et hors zone francilienne) : le nom ne rattache JAMAIS (Saint-Denis de La Réunion). */
+export function rattacher(l, { parNom, epciDep, parInsee, parSiren }, insee = null, { sirenSeul = false } = {}) {
+  const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
+  if (parSiren?.has(siren)) {
+    const c = parSiren.get(siren);
+    /* Découverte hors registre (15/12/2026) : le SIREN ET le nom doivent désigner la même commune. Le jeu du GIP RECIA
+       (Centre-Val de Loire) rattachait 7 décisions à Paris par un SIRET faux. Le nom écrit commence par celui de la
+       commune (« Rosny sous Bois », « Paris »), après les mots « Ville de », « Mairie de »… retirés par cleNom. */
+    if (sirenSeul && !cleNom(l.coll_nom).startsWith(cleNom(c.nom))) return null;
+    return { ...c };
+  }
+  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
+  if (sirenSeul) return null;
   const commune = parNom.get(cleNom(l.coll_nom));
   if (commune) return { ...commune };
-  const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
-  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
   return insee && parInsee?.has(insee) ? { ...parInsee.get(insee) } : null;
 }

@@ -49,14 +49,18 @@ export function lireQuestion(d, noms) {
   };
 }
 
+/* Itératif (15/12/2026) : l'archive des amendements compte 159 838 fichiers ; push(...sous-liste) dépassait la pile. */
 export function fichiersJson(dossier) {
   if (!fs.existsSync(dossier)) return [];
-  const res = [];
-  for (const e of fs.readdirSync(dossier, { withFileTypes: true })) {
-    const p = path.join(dossier, e.name);
-    if (e.isDirectory()) res.push(...fichiersJson(p)); else if (e.name.endsWith(".json")) res.push(p);
+  const res = [], aVoir = [dossier];
+  while (aVoir.length) {
+    const d = aVoir.pop();
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) aVoir.push(p); else if (e.name.endsWith(".json")) res.push(p);
+    }
   }
-  return res;
+  return res.sort();
 }
 
 export function lireActeursAN(dossier) {

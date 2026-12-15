@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 
 const PERMIS = [
-  /^data\/(journal_collecte|etat_collecte|empreintes-publication)\.json$/,
+  /^data\/(journal_collecte|etat_collecte|etat_collectes|empreintes-publication)\.json$/,
   /^data\/circos_ministere\.xlsx$/,
   /^data\/auto\/[^/]+\.md$/,
   /^data\/presidentielle-2027\/[^/]+\.json$/,

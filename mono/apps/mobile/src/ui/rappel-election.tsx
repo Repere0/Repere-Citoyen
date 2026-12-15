@@ -33,7 +33,7 @@ function useCompte(cible: number): number {
   return n;
 }
 
-export function RappelElection({ aujourdhui = new Date() }: { aujourdhui?: Date }) {
+export function RappelElection({ aujourdhui = new Date(), compact = false }: { aujourdhui?: Date; compact?: boolean }) {
   const trouve = prochaineElection(aujourdhui);
   const compte = useCompte(trouve ? trouve.jours : 0);
   if (!trouve) return null;
@@ -41,6 +41,23 @@ export function RappelElection({ aujourdhui = new Date() }: { aujourdhui?: Date 
   const titre = election.type === "presidentielle" ? "Élection présidentielle" : "Élections législatives";
   const quand = jours === 0 ? "aujourd'hui" : jours === 1 ? "dans 1 jour" : `dans ${jours} jours`;
   const date = dateFr(election.date);
+  /* « compact » (porteur, 10/12/2026, accueil du téléphone en deux écrans) : une ligne qui mène à la page de l'élection
+     (« Comment voter »), la source dessous ; 202 px mesurés avant. Mêmes faits, même source. */
+  if (compact) return (
+    <View style={{ gap: PAS, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: D.carte }}>
+      <Pressable onPress={() => router.push("/presidentielle-2027")} accessibilityRole="link" testID="rappel-election"
+        accessibilityLabel={`${titre}, ${quand}, ${date}. Comment voter`}
+        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, ...enfonce(pressed) })}>
+        <Ionicons name="calendar-outline" size={22} color={D.encre} accessible={false} importantForAccessibility="no" />
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontFamily: POLICE.titre, fontSize: 16, lineHeight: 22, color: D.encre }}>{election.type === "presidentielle" ? "Présidentielle" : "Législatives"} {quand}</Text>
+          <Text style={{ fontSize: 14, lineHeight: 20, color: D.sourd }}>{date} · Comment voter ?</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={D.sourd} accessible={false} importantForAccessibility="no" />
+      </Pressable>
+      <Text style={{ fontSize: 14, lineHeight: 20, color: D.sourd }}>Source : {ELECTIONS_SOURCE.producteur}, vérifié le {dateFr(ELECTIONS_VERIFIEES_LE)}.</Text>
+    </View>
+  );
   return (
     <View accessibilityLabel={`${titre}, ${quand}, ${date}`}
       style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: D.carte }}>

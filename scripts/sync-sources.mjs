@@ -54,8 +54,40 @@ export function ecrireSources(sources, journal, dossier = DOSSIER) {
   return notes.length;
 }
 
+/* docs/SOURCES.md (porteur, 15/12/2026, V8 1.4) : la vue d'ensemble, à la racine de la documentation. Mêmes lignes
+   que les fiches de 09-Sources, SANS les champs du jour (dernière collecte, « En erreur ») : le fichier ne change que si
+   le catalogue ou les décisions changent, et tests/sources-md.test.mjs vérifie qu'il est à jour. Les décisions de
+   non-collecte (docs/SOURCES-DECISIONS.md, tenu à la main) sont reprises telles quelles. */
+export const SOURCES_MD = "docs/SOURCES.md";
+export const DECISIONS = "docs/SOURCES-DECISIONS.md";
+const cellule = t => String(t ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+export function sourcesMd(sources, decisions) {
+  const parStatut = s => ({ "Intégrée": 0, "À intégrer": 1, "Indisponible": 2, "Refusée": 3 }[s] ?? 4);
+  const lignes = [...sources].sort((a, b) => parStatut(a.statut) - parStatut(b.statut) || a.producteur.localeCompare(b.producteur, "fr") || a.source.localeCompare(b.source, "fr"));
+  const compte = st => sources.filter(s => s.statut === st).length;
+  return [
+    "<!-- Fichier GÉNÉRÉ par scripts/sync-sources.mjs depuis docs/DATA-CATALOG.md (les mêmes lignes que les fiches de",
+    "     docs/obsidian/09-Sources) et docs/SOURCES-DECISIONS.md. Ne pas le modifier à la main : modifier ces deux fichiers,",
+    "     puis lancer node scripts/sync-sources.mjs. -->",
+    "# Les sources de données de Repère",
+    "",
+    `${sources.length} sources : ${compte("Intégrée")} intégrées, ${compte("À intégrer")} à intégrer, ${compte("Indisponible")} indisponibles, ${compte("Refusée")} refusées.`,
+    "La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.",
+    "",
+    "| Source | Producteur | Licence | Fréquence | Statut | Adresse |",
+    "|---|---|---|---|---|---|",
+    ...lignes.map(s => `| ${cellule(s.source)} | ${cellule(s.producteur)} | ${cellule(s.licence)} | ${cellule(s.frequence)} | ${cellule(s.statut)} | ${cellule(s.url)} |`),
+    "",
+    String(decisions || "").replace(/^<!--[\s\S]*?-->\s*/, "").trim(),
+    "",
+  ].join("\n");
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const [cat = CATALOGUE, jour = JOURNAL, dossier = DOSSIER] = process.argv.slice(2);
   const journal = fs.existsSync(jour) ? JSON.parse(fs.readFileSync(jour, "utf8")) : null;
-  console.log(`sources : ${ecrireSources(lireCatalogue(fs.readFileSync(cat, "utf8")), journal, dossier)} note(s)`);
+  const sources = lireCatalogue(fs.readFileSync(cat, "utf8"));
+  console.log(`sources : ${ecrireSources(sources, journal, dossier)} note(s)`);
+  /* Seulement avec le catalogue par défaut : une exécution d'essai sur un autre catalogue ne réécrit pas docs/SOURCES.md. */
+  if (cat === CATALOGUE && fs.existsSync(DECISIONS)) { fs.writeFileSync(SOURCES_MD, sourcesMd(sources, fs.readFileSync(DECISIONS, "utf8"))); console.log(`${SOURCES_MD} écrit`); }
 }

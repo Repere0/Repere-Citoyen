@@ -2,7 +2,8 @@
  * Le téléchargement est celui de toutes les archives de l'Assemblée (outils/collecte.py, source « questions_ecrites ») :
  * une seule règle de téléchargement, de vérification de l'archive et de journal. Ce script lit l'archive dépilée et
  * publie, comme les Questions au Gouvernement :
- *   questions-ecrites-index.json  la liste (numéro, date, député, ministère, rubrique, analyse, réponse oui ou non) ;
+ *   questions-ecrites-index.json  la liste (numéro, date, député et son identifiant AN, ministère, rubrique, analyse,
+ *                                 réponse oui ou non) ; l'identifiant relie la question à la fiche du député (15/12/2026) ;
  *   questions-ecrites/NNNN.json   les textes, par lots de 64.
  * Usage : node scripts/collecte-questions-ecrites.mjs <sortie> <archive dépilée> <acteurs AMO30>
  * Sans question exploitable, il échoue SANS rien écrire : la publication garde le relevé de la veille. */
@@ -27,7 +28,7 @@ const source = {
   releve_le: new Date().toISOString().slice(0, 10),
 };
 const index = { v: 1, source, total: questions.length, taille_lot: LOT,
-  questions: questions.map((q, i) => ({ uid: q.uid, n: q.n, d: q.d, auteur: { nom: q.auteur.nom }, ministere: q.ministereCourt,
+  questions: questions.map((q, i) => ({ uid: q.uid, n: q.n, d: q.d, auteur: { nom: q.auteur.nom, ref: q.auteur.ref }, ministere: q.ministereCourt,
     rubrique: q.rubrique, analyse: q.analyse, rep: !!q.reponse, lot: Math.floor(i / LOT) })) };
 const dir = path.join(SORTIE, "questions-ecrites");
 fs.mkdirSync(SORTIE, { recursive: true });

@@ -55,12 +55,22 @@ export function analyserFlux(xml) {
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
 const yaml = s => JSON.stringify(String(s ?? "").replace(/[\r\n]+/g, " "));
 
-export function noteDeVeille(item, source) {
-  const date = item.date || jourParis(Date.now());
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const enLettres = j => { const [a, m, d] = j.split("-").map(Number); return `${d === 1 ? "1er" : d} ${MOIS[m - 1]} ${a}`; };
+
+/* 15/12/2026 (V8 1.3) : le flux de l'Assemblée annonce parfois une date POSTÉRIEURE au relevé (note du 16/12 écrite le
+   09/12). Une note n'est jamais datée du futur : elle est classée au jour du relevé, et la date annoncée est gardée,
+   écrite comme telle. `releve` : le jour du relevé à Paris (argument pour figer l'horloge dans les tests). */
+export function noteDeVeille(item, source, releve = jourParis(Date.now())) {
+  const future = item.date && item.date > releve;
+  const date = future ? releve : (item.date || releve);
+  const publie = future
+    ? `- Date annoncée par le flux : ${enLettres(item.date)}, postérieure au relevé du ${enLettres(releve)} ; la note est classée au jour du relevé`
+    : `- Publié le ${date}`;
   return {
     fichier: `${date}-${slug(item.titre) || "texte"}.md`,
-    contenu: ["---", "type: veille", "statut: à traiter", `date: ${date}`, `titre: ${yaml(item.titre)}`, `lien: ${yaml(item.lien)}`,
-      `source: ${yaml(source)}`, "tags: [veille]", "---", "", `# ${item.titre}`, "", `- Publié le ${date}`, `- Texte officiel : ${item.lien}`,
+    contenu: ["---", "type: veille", "statut: à traiter", `date: ${date}`, ...(future ? [`date_flux: ${item.date}`] : []), `titre: ${yaml(item.titre)}`, `lien: ${yaml(item.lien)}`,
+      `source: ${yaml(source)}`, "tags: [veille]", "---", "", `# ${item.titre}`, "", publie, `- Texte officiel : ${item.lien}`,
       `- Source : ${source}`, "", "> [!todo] À traiter : le lire, décider s'il concerne Repère, puis passer le statut à « traité » ou « écarté ».", ""].join("\n"),
   };
 }

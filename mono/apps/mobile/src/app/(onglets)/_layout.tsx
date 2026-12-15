@@ -30,9 +30,11 @@ import { useState } from "react";
  * est actif, contour sinon. L'icone est decorative : le nom de l'onglet la porte. Ionicons n'a pas
  * « landmark » ni « users » en contour : « business » (un batiment) et « calendar » font l'affaire. */
 type NomIcone = "newspaper" | "business" | "calendar" | "person-circle" | "wallet" | "apps";
+/* Audit V4 (R9, 15/12/2026) : `aria-hidden` sur le web, où `accessible={false}` ne retire pas le glyphe de la police
+   d'icônes du nom de l'onglet (U+F473 avant « Aujourd'hui », mesuré). Gardé par tests/onglets-noms-web.mjs. */
 const icone = (nom: NomIcone) => ({ color, focused }: { color: ColorValue; focused: boolean }) => (
   /* Refonte « légère » (09/11/2026) : toujours le contour, fin ; l'onglet actif se lit à sa couleur et à son libellé. */
-  <Ionicons name={`${nom}-outline` as const} size={22} color={typeof color === "string" ? color : undefined} allowFontScaling={false} accessible={false} importantForAccessibility="no" style={{ opacity: focused ? 1 : 0.9 }} />
+  <Ionicons name={`${nom}-outline` as const} size={22} color={typeof color === "string" ? color : undefined} allowFontScaling={false} accessible={false} importantForAccessibility="no" aria-hidden style={{ opacity: focused ? 1 : 0.9 }} />
 );
 
 /* L'intitule de l'onglet, sur deux lignes au plus (D22, 200 %). Le libelle par

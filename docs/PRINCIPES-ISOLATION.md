@@ -42,3 +42,5 @@ chargée. Au-delà de 200px, la garde bloque — la cause est à investiguer.
 - `tests/bureau-web.mjs` lit l'agenda réel du jour : sur « / », il tolère 200 px ; les autres écrans restent à 0.
 - La hauteur de « Cette semaine au Parlement » suit la donnée du jour. Sur l'accueil de l'ordinateur, la carte est
   compacte (`SemaineParlement compact`) : le détail des votes solennels reste au calendrier, à un clic.
+- **Marge faible en semaine normale (~20 px, porteur, 15/12/2026)** : une phrase d'agenda sur deux lignes ou une note
+  de fraîcheur peut la consommer. À surveiller si l'agenda s'allonge ; pas d'optimisation sans donnée.

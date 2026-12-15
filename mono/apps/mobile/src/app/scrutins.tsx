@@ -235,7 +235,7 @@ function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) 
 export default function Scrutins() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
-  const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string; q?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === "qag" ? "qag" : params.mode === "qe" ? "qe" : "votes");
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */
   const [chambre, setChambre] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
@@ -520,7 +520,7 @@ export default function Scrutins() {
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
         <Panneau testID="panneau-votes">
-          {mode === "qe" ? <QuestionsEcrites /> : mode === "qag" ? questionsBureau : !index ? (
+          {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
@@ -572,7 +572,7 @@ export default function Scrutins() {
       <Onglets mode={mode} setMode={setMode} />
 
       {mode === "votes" ? <Hemicycle /> : null}
-      {mode === "qe" ? <QuestionsEcrites /> : null}
+      {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : null}
 
       {mode === "qag" ? (
         !qagIndex ? (
