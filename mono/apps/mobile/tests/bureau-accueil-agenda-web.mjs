@@ -30,6 +30,7 @@ const semaine = chargee => {
   if (chargee) for (const k of [1, 2, 3]) evenements.push({ debut: `${J(k)}T16:30`, titre: `Vote solennel sur l'ensemble du projet de loi relatif à l'essai numéro ${k}, adopté par le Sénat après engagement de la procédure accélérée`, categorie: "Séance publique" });
   return { source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) }, evenements };
 };
+const MARGE_MIN = 30;
 const depassement = page => page.evaluate(() => { let pire = 0; for (const e of document.querySelectorAll("*")) { const r = e.getBoundingClientRect(); if (r.width > window.innerWidth * 0.6 && e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) pire = Math.max(pire, e.scrollHeight - e.clientHeight); } return pire; });
 const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const [mode, chargee] of [["sombre", false], ["clair", false], ["sombre", true]]) {
@@ -48,6 +49,13 @@ for (const [mode, chargee] of [["sombre", false], ["clair", false], ["sombre", t
   const semaineVue = await page.getByTestId("semaine-parlement").isVisible().catch(() => false);
   verifier(semaineVue, `${mode}, ${nomSemaine} : la semaine au Parlement est affichée (l'essai porte sur elle)`);
   const dep = await depassement(page);
+  /* 15/12/2026 (porteur) : 0 px de dépassement ne suffit pas. En local il restait 1 px de marge ; sur la CI (autre
+     version de Chromium), une ligne se repliait de plus et l'accueil débordait de 27 px. En semaine normale, on exige
+     donc une MARGE d'au moins MARGE_MIN px sous la dernière rangée : une ligne repliée de plus doit encore tenir. */
+  if (!chargee) {
+    const marge = await page.evaluate(() => { const s = document.querySelector('[data-testid="semaine-parlement"]'); return s ? Math.round(innerHeight - s.parentElement.getBoundingClientRect().bottom) : -1; });
+    verifier(marge >= MARGE_MIN, `${mode}, ${nomSemaine} : ${marge} px libres sous la dernière rangée (au moins ${MARGE_MIN})`);
+  }
   verifier(dep <= plafond, `${mode}, ${nomSemaine}, 1440 x 900, / : dépasse de ${dep} px (plafond ${plafond})`);
   if (CAP) await page.screenshot({ path: `${CAP}/bureau-accueil-agenda-${mode}-${chargee ? "chargee" : "normale"}.png` });
   await ctx.close();

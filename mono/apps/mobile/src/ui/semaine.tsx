@@ -99,9 +99,10 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
     /* État vide engageant (porteur, 26/11/2026) mais vrai : on ne dit pas « en pause » ni « revenez lundi », ce que
        l'agenda ne dit pas ; on dit où le travail continue. */
     !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null,
-    `Cela concerne tout le pays, pas seulement ${nom}.`,
+    compact ? `Concerne tout le pays, pas seulement ${nom}.` : `Cela concerne tout le pays, pas seulement ${nom}.`,
     votes.length && !compact ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
-    manquantes.length ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
+    manquantes.length && compact ? `${manquantes[0] === "Sénat" ? "Sénat" : "Assemblée"} : calendrier pas encore arrivé, seul${lues[0] === "Sénat" ? " le Sénat est compté" : "e l'Assemblée est comptée"}.` : null,
+    manquantes.length && !compact ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
     horsParis() ? "Jours et heures à l'heure de Paris, comme l'agenda publié." : null,
     /* 08/10/2026 : l'age du releve, comme le site et le calendrier (invariant 9) */
     ...sp.institutions.map(x => ({ x, age: ageReleve(x.source && x.source.releve_le) }))
@@ -146,7 +147,11 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
         <Text style={TYPO.note}>{typo(`Et ${pluriel(votes.length - VOTES_MAX, "autre vote solennel", "autres votes solennels")} dans le calendrier.`)}</Text>
       ) : null}
 
-      {notes.map(n => <Text key={n} style={TYPO.note}>{typo(n)}</Text>)}
+      {/* 15/12/2026 (porteur) : sur l'accueil de l'ordinateur, les notes tiennent sur une ligne (formulation courte, mêmes
+          faits) : l'accueil débordait de 27 px sur la CI. Rien n'est retiré. */}
+      {compact
+        ? (notes.length ? <Text testID="semaine-notes" style={TYPO.note}>{typo(notes.map(n => n.replace(/\.$/, "")).join(" · ") + ".")}</Text> : null)
+        : notes.map(n => <Text key={n} style={TYPO.note}>{typo(n)}</Text>)}
 
       <View style={s.pied}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", flexShrink: 1 }}>
