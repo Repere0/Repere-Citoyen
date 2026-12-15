@@ -472,9 +472,12 @@ export function CarteElu({ nom, role, echelon, groupe, dep, cle, surPress, libel
   );
 }
 
-export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
+export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt }: {
   niveaux: Niveau[]; compact?: boolean; surNom?: (n: Niveau) => void;
   ouverts?: ReadonlySet<Echelon>; basculer?: (e: Echelon) => void;
+  /* V10.1 P1-3 (porteur, 15/12/2026, téléphone seulement) : un niveau replié ne montre que son titre et le nom de son
+     élu (ni carte, ni pastilles, ni note) ; la note revient quand il est déplié. L'ordinateur ne passe pas ce drapeau. */
+  repliCourt?: boolean;
 }) {
   return (
     <View>
@@ -498,7 +501,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
             )}
             {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: Math.max(1, 5 - i) }]} /> : null}
           </View>
-          <View style={{ flex: 1, paddingBottom: compact ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
+          <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
             {/* La couleur d'echelon est portee par le maillon, pas par le texte :
                 en 13 px, l'intercommunalite (ancien cyan) faisait 3,21:1 sur le fond
                 et le departement 4,38:1 — sous le seuil AA de 4,5:1 (mesure du
@@ -513,7 +516,9 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
             ) : (
               <Text style={TYPO.etiquette}>{n.niveau}{n.lieu && !compact ? " · " + n.lieu : ""}</Text>
             )}
-            {n.personne && surNom && !compact ? (
+            {repliCourt && !deplie ? (
+              <Text testID="niveau-replie" style={TYPO.corps} numberOfLines={1}>{n.personne ? `${nomPropre(n.personne.nom)}, ${n.personne.role}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
+            ) : n.personne && surNom && !compact ? (
               /* 07/11/2026 : l'avatar (initiales sur la couleur de l'ÉCHELON, jamais d'un parti) à côté du nom. */
               /* Refonte (porteur, 09/11/2026) : une carte cliquable, sans soulignement ; le rôle dedans. */
               <CarteElu nom={n.personne.nom} role={n.personne.role} echelon={n.echelon} groupe={n.groupe} dep={n.photo?.dep} cle={n.photo?.cle}
@@ -523,14 +528,14 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer }: {
             ) : (
               <Text style={compact ? TYPO.corps : TYPO.reponse}>{n.echelon === "agglo" ? nomInterco(n.institution) : n.institution}</Text>
             )}
-            {!compact && n.personne && surNom ? <CreditPhotoElu nom={n.personne.nom} dep={n.photo?.dep} cle={n.photo?.cle} /> : null}
+            {!compact && n.personne && surNom && !(repliCourt && !deplie) ? <CreditPhotoElu nom={n.personne.nom} dep={n.photo?.dep} cle={n.photo?.cle} /> : null}
             {!compact && n.personne && !surNom ? <Text style={TYPO.note}>{n.personne.role}</Text> : null}
             {!compact && deplie && n.decide ? <GrilleDecide decide={n.decide} /> : null}
             {/* 02/12/2026 (D-3) : replié, le niveau montre ses trois pastilles ; déplié, la grille complète les remplace. */}
-            {!compact && !deplie && n.decide ? <Pastilles decide={n.decide} /> : null}
+            {!compact && !deplie && !repliCourt && n.decide ? <Pastilles decide={n.decide} /> : null}
             {/* La note reste visible, repliée ou non : elle porte les précisions qui empêchent une
                 lecture fausse (en Île-de-France, les transports relèvent d'Île-de-France Mobilités). */}
-            {!compact && n.note ? <Repliable texte={n.note} style={TYPO.note} /> : null}
+            {!compact && n.note && !(repliCourt && !deplie) ? <Repliable texte={n.note} style={TYPO.note} /> : null}
             {!compact && deplie && n.pied ? n.pied : null}
           </View>
         </View>

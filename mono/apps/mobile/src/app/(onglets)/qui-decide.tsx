@@ -79,7 +79,8 @@ export default function QuiDecide() {
   const { bureau } = useBureau();
   const ancre = useRef<ComponentRef<typeof View>>(null);
   const reduit = useMouvementReduit();
-  const basculer = (e: Echelon) => setOuverts(o => { const n = new Set(o); if (n.has(e)) n.delete(e); else n.add(e); return n; });
+  /* V10.1 P1-3 (porteur, 15/12/2026) : sur téléphone, un accordéon : ouvrir un niveau replie les autres. */
+  const basculer = (e: Echelon) => setOuverts(o => (o.has(e) ? new Set<Echelon>() : new Set<Echelon>([e])));
   /* V59 (bloc 1.1) : le nom de l'intercommunalité vient du découpage officiel quand la fiche ne le porte pas. */
   const decoupage = useDecoupage(choix ? choix.insee : null);
   return (
@@ -262,7 +263,7 @@ export default function QuiDecide() {
             sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
           {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
           <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
-            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(o => new Set(o).add(e)); defilerVers(ancre, reduit); } }} />
+            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(new Set<Echelon>([e])); defilerVers(ancre, reduit); } }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
@@ -273,7 +274,7 @@ export default function QuiDecide() {
             {SUJETS.map(x => {
               const on = sujet === x.cle;
               return (
-                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(o => new Set(o).add(x.echelon)); defilerVers(ancre, reduit); } }}
+                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(new Set<Echelon>([x.echelon])); defilerVers(ancre, reduit); } }}
                   accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
@@ -307,7 +308,8 @@ export default function QuiDecide() {
               <Text style={[TYPO.note, { color: couleurs.encre }]}>Montrer tous les niveaux</Text>
             </Pressable>
           ) : null}
-          <Chaine niveaux={niveauVu ? visibles.filter(n => n.echelon === niveauVu) : sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} surNom={n => router.push({ pathname: "/elu", params: {
+          {/* V10.1 P1-3 : un cercle choisi déplie son niveau et replie les autres, qui restent dans la liste (accordéon). */}
+          <Chaine niveaux={sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} repliCourt surNom={n => router.push({ pathname: "/elu", params: {
             nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
             niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
           </View>

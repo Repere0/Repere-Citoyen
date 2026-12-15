@@ -166,6 +166,7 @@ jobs:
           node apps/mobile/tests/contexte-commune-web.mjs http://localhost:8811
           node apps/mobile/tests/pastilles-bureau-web.mjs http://localhost:8811
           node apps/mobile/tests/interactions-web.mjs http://localhost:8811
+          node apps/mobile/tests/qui-decide-court-web.mjs http://localhost:8811
           node apps/mobile/tests/hemicycle-web.mjs http://localhost:8811
           node apps/mobile/tests/fondu-web.mjs http://localhost:8811
           node apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811
