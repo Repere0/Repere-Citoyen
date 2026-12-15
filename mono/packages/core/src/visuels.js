@@ -14,7 +14,7 @@ import { memeNom } from "./noms.js";
  *   - une part au-dela de 100 % n'est jamais dessinee (donnee incoherente) ;
  *   - rien ne compare deux territoires (invariant 3) ;
  *   - aucune valeur n'est qualifiee de bonne ou de mauvaise. */
-import { valeur, pourCent } from "./comptes.js";
+import { valeur, pourCent, medianeDeStrate, population } from "./comptes.js";
 import { MOTS } from "./votes.js";
 
 /* --- ce que decide chaque echelon (deplace de apps/web/src/lib/competences.js) --- */
@@ -492,4 +492,30 @@ export function cascadeBudget(ex) {
   let pos = r;
   for (const [cle, v] of /** @type {[string, number][]} */ ([["salaires", sal], ["investissement", inv], ["autres", aut]])) { etapes.push({ cle, valeur: v, de: pos, a: pos - v }); pos -= v; }
   return { etapes, recettes: r, depenses: d, ecart: r - d };
+}
+
+/* L'ÉVOLUTION DU BUDGET (V10.1, infographie 2, 15/12/2026). Pour chaque exercice publié et complet : les dépenses par
+ * habitant (OFGL) empilées en salaires, investissement et autres (calcul Repère : le reste), et la médiane de la strate
+ * de la commune pour cet exercice (medianeDeStrate ; jamais la médiane brute). `absentes` : les années sans comptes
+ * publiés entre le premier et le dernier exercice, que l'écran nomme (aucune continuité inventée). Moins de deux
+ * barres : null. */
+/* `incomplets` : les exercices publiés sans l'une des trois lignes (ex. Melun 2021 : frais de personnel non publiés) ;
+ * l'écran les nomme aussi : une colonne qui manque ne se tait pas. */
+/** @returns {{ barres: { an: string, salaires: number, investissement: number, autres: number, total: number, mediane: number | null }[], absentes: string[], incomplets: string[] } | null} */
+export function evolutionEmpilee(fiche, region, insee) {
+  if (!fiche || !fiche.comptes) return null;
+  const barres = [], incomplets = [];
+  for (const an of Object.keys(fiche.comptes).filter(a => /^\d{4}$/.test(a)).sort()) {
+    const ex = fiche.comptes[an];
+    const hab = i => { const v = valeur(ex, i); return v && typeof v.hab === "number" ? v.hab : null; };
+    const [dep, inv, sal] = [hab(1), hab(3), hab(4)];
+    if (dep === null || inv === null || sal === null || sal + inv > dep) { incomplets.push(an); continue; }
+    const e = region && region.exercices ? region.exercices[an] : null;
+    const m = medianeDeStrate(e, population(ex), insee);
+    barres.push({ an, salaires: sal, investissement: inv, autres: dep - sal - inv, total: dep, mediane: m ? m.mediane : null });
+  }
+  if (barres.length < 2) return null;
+  const absentes = [];
+  for (let a = Number(barres[0].an) + 1; a < Number(barres[barres.length - 1].an); a++) if (!barres.some(b => b.an === String(a))) absentes.push(String(a));
+  return { barres, absentes, incomplets };
 }

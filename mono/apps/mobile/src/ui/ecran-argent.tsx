@@ -12,7 +12,7 @@
  * disent la meme chose. */
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien, lienBloc } from "../lib/adresse-web";
 import { Stack, useLocalSearchParams } from "expo-router";
@@ -45,8 +45,9 @@ import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de, que, mentionPopulationComptes, cascadeBudget } from "@repere/core";
-import { CascadeBudget, Infographie } from "./infographie";
+import { de, que, mentionPopulationComptes, cascadeBudget, evolutionEmpilee } from "@repere/core";
+import { CascadeBudget, EvolutionEmpilee, Infographie } from "./infographie";
+import { chargerAgregatsRegionaux } from "../lib/donnees";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
 import { LienFleche } from "./liens-premium";
@@ -154,6 +155,39 @@ type Projet = { annee: number; dispositif: string; intitule: string; subvention:
 function PasCeQueCaDit({ r, sujet }: { r?: Rapport; sujet: string }) {
   if (!r) return null;
   return <Depli titre={`Ce que ça ne veut pas dire (${sujet})`}><Text style={TYPO.corps}>{r.d}</Text></Depli>;
+}
+
+/* V10.1, INFOGRAPHIE 2 : les dépenses par habitant de chaque exercice publié, empilées, et la médiane de la strate de
+   la commune pour chacun (agregats-regionaux.json, lu une fois). Moins de deux exercices complets : rien (la vue
+   « Évolution » dit déjà qu'il n'y a pas d'évolution calculable). */
+function EvolutionBudget({ fiche, index, dep, insee, nom, source }: { fiche: unknown; index: { departements?: { code: string; region_code?: string | null }[] } | null; dep: string; insee: string | null; nom: string; source: ReturnType<typeof srcComptes> }) {
+  const [region, setRegion] = useState<unknown>(null);
+  const code = index && index.departements ? index.departements.find(x => x.code === dep)?.region_code ?? null : null;
+  useEffect(() => {
+    let vivant = true;
+    chargerAgregatsRegionaux().then(r => {
+      const regions = r.donnees ? (r.donnees as { regions?: Record<string, unknown> }).regions : undefined;
+      if (vivant && code && regions) setRegion(regions[code] || null);
+    }, () => {});
+    return () => { vivant = false; };
+  }, [code]);
+  const e = evolutionEmpilee(fiche as never, region as never, insee);
+  if (!e) return null;
+  const [premier, dernier] = [e.barres[0], e.barres[e.barres.length - 1]];
+  const pct = Math.round(((dernier.total - premier.total) / premier.total) * 100);
+  const sens = pct > 0 ? `+${pct} %` : pct < 0 ? `−${Math.abs(pct)} %` : "0 %";
+  return (
+    <Carte echelon="ville" titre="Exercice par exercice">
+      <Infographie testID="evolution-budget" titre="Dépenses par habitant, par exercice publié"
+        phrase={`De ${premier.an} à ${dernier.an}, les dépenses ${de(nom)} passent de ${premier.total.toLocaleString("fr-FR")} € à ${dernier.total.toLocaleString("fr-FR")} € par habitant (${sens}, calcul Repère).`}
+        alt={`Dépenses par habitant ${de(nom)}, par exercice : ${e.barres.map(b => `${b.an} : ${b.total} € (salaires ${b.salaires} €, investissement ${b.investissement} €, autres ${b.autres} €${b.mediane !== null ? `, médiane des communes de sa taille ${b.mediane} €` : ""})`).join(" ; ")}.`}
+        methode="montants par habitant publiés par l'OFGL ; « autres dépenses », la variation et la médiane des communes d'Île-de-France de la même strate de population (DGCL) sont des calculs de Repère, aucune commune n'est rangée."
+        limites={`seuls les exercices publiés et complets sont dessinés${e.absentes.length ? ` (${e.absentes.join(" et ")} : comptes non publiés dans Repère, la ligne n'est pas continue)` : ""}${e.incomplets.length ? ` ; ${e.incomplets.join(" et ")} : publié sans toutes les lignes (salaires, investissement), pas de colonne` : ""} ; les montants ne sont pas corrigés de l'inflation.`}
+        source={source}>
+        <EvolutionEmpilee barres={e.barres} />
+      </Infographie>
+    </Carte>
+  );
 }
 
 /* La note de méthode de la médiane, dans « Détails du calcul » (01/12/2026, C11). */
@@ -484,6 +518,9 @@ export default function Argent() {
               </Depli>
             </>
           )}
+
+          {/* V10.1, INFOGRAPHIE 2 (15/12/2026) : L'ÉVOLUTION DU BUDGET, exercice par exercice. */}
+          {ex && vue === "evolution" ? <EvolutionBudget fiche={d.fiche} index={r.index} dep={d.dep} insee={choixInsee} nom={nom} source={srcComptes(d)} /> : null}
 
           {/* CE QUI A CHANGE EN UN AN : jamais deux territoires, jamais un jugement */}
           {ex && vue === "evolution" && !evo ? (
