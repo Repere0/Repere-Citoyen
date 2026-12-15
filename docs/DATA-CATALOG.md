@@ -31,7 +31,7 @@ Règles de tenue :
 | Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
 | Annuaire de l'administration | DILA (Service-Public) | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration | JSON (API Opendatasoft) | Licence ouverte | quotidienne | Intégrée | |
 | Photos d'élus et de candidats | Wikimedia Commons | https://commons.wikimedia.org | Images sous licence libre | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | |
-| Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement | CSV | ODbL | annuelle (2012, 2017, 2023) | À intégrer | |
+| Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement | CSV | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | |
 | Population des communes | Insee (via l'API Découpage administratif) | https://geo.api.gouv.fr/communes | JSON | Licence ouverte | annuelle | À intégrer | |
 | Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | https://evrycourcouronnes-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
 | Délibérations de Lisses | Ville de Lisses (Opendatasoft) | https://lisses-grandparissud.opendatasoft.com | CSV ou JSON (schéma SCDL) | celle du jeu, à vérifier | à chaque conseil | Intégrée | |
