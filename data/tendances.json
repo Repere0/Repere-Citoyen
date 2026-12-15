@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "status": "source_absente",
+  "methode": "Régression linéaire simple (moindres carrés) sur les exercices disponibles dans les cinq dernières années observées.",
+  "avertissement": "Projection indicative, calculée à partir des comptes publiés; ce n'est ni un budget voté ni une prévision officielle.",
+  "source": {
+    "repertoire": "mono/data/departments",
+    "fichiers_json": 0,
+    "fichiers_lus": 0,
+    "fichiers_illisibles_ou_incomplets": [],
+    "communes_lues": 0,
+    "communes_sans_projection": 0,
+    "communes_avec_projection": 0,
+    "index_agregat_depenses": 1
+  },
+  "communes": []
+}
