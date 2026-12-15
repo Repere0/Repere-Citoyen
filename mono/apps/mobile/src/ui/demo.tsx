@@ -58,7 +58,7 @@ export function PastilleDemo() {
   return (
     <View testID="pastille-demo" accessible accessibilityRole="text" accessibilityLabel="Version de démonstration : vos retours nous aident."
       style={{ paddingHorizontal: PAS + 2, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.voile }}>
-      <Text style={[TYPO.micro, { fontSize: 11, lineHeight: 14, letterSpacing: 0.5, color: couleurs.encre }]}>DÉMO</Text>
+      <Text style={[TYPO.micro, { color: couleurs.encre }]}>DÉMO</Text>
     </View>
   );
 }
