@@ -171,5 +171,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     + (s.catalogue && !s.jeux ? ` | catalogue ${JSON.stringify(s.catalogue)}` : ""));
   console.log(`délibérations : ${b.communes.length} commune(s) d'Île-de-France couverte(s) : ${b.communes.join(", ")}`);
   const min = Number(process.env.COMMUNES_MIN || 0);
-  if (b.communes.length < min) { console.error(`moins de ${min} communes couvertes`); process.exit(1); }
+  /* 15/12/2026 : le nombre est écrit sur la sortie d'erreur AVANT la sortie en échec (la dernière ligne de console.log
+     était perdue quand le processus s'arrêtait : l'essai réel n'a pas pu dire combien de communes il couvrait). */
+  if (b.communes.length < min) { console.error(`${b.communes.length} communes couvertes (${b.communes.join(", ")}), moins que le minimum de ${min}`); process.exitCode = 1; }
 }

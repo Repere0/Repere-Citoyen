@@ -60,7 +60,7 @@ export function ecrireSources(sources, journal, dossier = DOSSIER) {
    non-collecte (docs/SOURCES-DECISIONS.md, tenu à la main) sont reprises telles quelles. */
 export const SOURCES_MD = "docs/SOURCES.md";
 export const DECISIONS = "docs/SOURCES-DECISIONS.md";
-const cellule = t => String(t ?? "").replace(/\|/g, "\\|");
+const cellule = t => String(t ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 export function sourcesMd(sources, decisions) {
   const parStatut = s => ({ "Intégrée": 0, "À intégrer": 1, "Indisponible": 2, "Refusée": 3 }[s] ?? 4);
   const lignes = [...sources].sort((a, b) => parStatut(a.statut) - parStatut(b.statut) || a.producteur.localeCompare(b.producteur, "fr") || a.source.localeCompare(b.source, "fr"));

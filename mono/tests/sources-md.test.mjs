@@ -29,3 +29,11 @@ test("aucun champ du jour : ni date de dernière collecte, ni « En erreur »", 
   const md = sourcesMd(lireCatalogue(lire("docs/DATA-CATALOG.md")), "");
   assert.doesNotMatch(md, /En erreur|derniere_collecte|\d{4}-\d{2}-\d{2}T/);
 });
+
+test("une cellule échappe la barre oblique inverse AVANT la barre verticale (alerte CodeQL du 15/12/2026)", () => {
+  /* « a\|b » non échappé correctement fermait la cellule : la barre oblique de la donnée échappait la barre ajoutée. */
+  const md = sourcesMd([{ source: "a\\|b", producteur: "P", url: "u", format: "f", licence: "l", frequence: "q", statut: "Intégrée", cle: "" }], "");
+  const ligne = md.split("\n").find(l => l.startsWith("| a"));
+  const cellules = ligne.replace(/\\\\/g, "").replace(/\\\|/g, "").split("|").length - 2;
+  assert.equal(cellules, 6, `la ligne a ${cellules} cellules au lieu de 6 : ${ligne}`);
+});
