@@ -64,6 +64,22 @@ for (const [vue, taille] of [["mobile", { width: 390, height: 844 }], ["ordinate
   verifier(erreurs.length === 0, `${vue} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }
+/* Un index publié AVANT ce changement (sans identifiant d'auteur) : on ne peut pas savoir qui a posé quoi.
+ * Dire « aucune question » serait faux : une phrase vraie, et aucune ligne. */
+{
+  const ancien = JSON.parse(texte); for (const q of ancien.questions) delete q.auteur.ref;
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true })); });
+  await ctx.route(/\/data\/empreintes\.json/, r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route(/\/data\/questions-ecrites-index\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ancien) }));
+  const page = await ctx.newPage();
+  await page.goto(fiche("Arnaud Saint-Martin"), { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.getByRole("button", { name: /^Questions écrites posées/ }).click(); await page.waitForTimeout(1200);
+  const corps = await page.locator("body").innerText();
+  verifier(!/Aucune question écrite/.test(corps) && await page.getByTestId("questions-depute-non-reliees").count() === 1,
+    "index sans identifiant d'auteur : pas de « aucune question » (faux), une phrase qui dit pourquoi");
+  await ctx.close();
+}
 await nav.close();
 console.log(echecs ? `questions du député : ${echecs} échec(s)` : "questions du député : zéro échec");
 process.exit(echecs ? 1 : 0);

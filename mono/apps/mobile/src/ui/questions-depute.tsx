@@ -35,6 +35,15 @@ export function QuestionsDepute({ refDepute, nom }: { refDepute: string; nom: st
   if (etat === "absent" || !index) {
     return <Text style={TYPO.note}>Les questions écrites ne sont pas encore sur cet appareil. Elles restent consultables sur le site de l'Assemblée nationale.</Text>;
   }
+  /* Un index relevé avant le 15/12/2026 n'a pas l'identifiant de l'auteur : on ne sait pas qui a posé quoi.
+     Dire « aucune question » serait faux (doctrine du vide). */
+  if (!index.questions.some(q => q && q.auteur && "ref" in q.auteur)) {
+    return (
+      <Text testID="questions-depute-non-reliees" style={TYPO.note}>
+        Le relevé présent sur cet appareil ne relie pas encore les questions écrites à leur auteur. Elles restent consultables sur le site de l'Assemblée nationale.
+      </Text>
+    );
+  }
   const { total, questions } = questionsDuDepute(index, refDepute, MAX) as { total: number; questions: Question[] };
   const releve = index.source?.releve_le;
   if (!total) {
