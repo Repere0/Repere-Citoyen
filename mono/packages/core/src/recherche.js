@@ -127,3 +127,35 @@ export function chercherCommunes(liste, texte, { codesPostaux = null, max = 30 }
     .slice(0, 3).map(x => x[1]);
   return { resultats, suggestions, codePostal: null };
 }
+
+/* LA RECHERCHE « CHEZ MOI » (V10 P0-2, 15/12/2026). « école Melun » : « Melun » désigne le lieu, pas le sujet.
+ * Les sources propres à la commune choisie (projets aidés, délibérations) se cherchent donc sur les mots du
+ * SUJET seulement : la saisie, moins les mots du nom de la commune choisie. Sans commune choisie, rien n'est retiré. */
+export function motsDuSujet(saisie, nomCommune) {
+  const cherches = motsRecherche(saisie);
+  /* Le nom n'est retiré que s'il est tapé EN ENTIER : à Saint-Cyr-l'École, « école » reste le sujet. */
+  const lieu = mots(nomCommune || "");
+  const sans = mots(String(nomCommune || "").replace(/['\u2019]/g, ""));
+  const tape = [lieu, sans].find(l => l.length && l.every(m => cherches.includes(m)));
+  return tape ? cherches.filter(m => !tape.includes(m)) : cherches;
+}
+/* Le sujet tel que le lecteur l'a tapé, accents compris (« école », jamais « ecole »), sans le nom de la commune :
+ * c'est ce qu'on recopie dans le champ de l'écran suivant. */
+export function saisieDuSujet(saisie, nomCommune) {
+  const garde = motsDuSujet(saisie, nomCommune);
+  const retires = motsRecherche(saisie).filter(m => !garde.includes(m));
+  return String(saisie || "").trim().split(/\s+/).filter(t => { const m = mots(t); return m.length && !m.every(x => retires.includes(x)); }).join(" ");
+}
+/* Les projets aidés par l'État de la commune choisie dont l'intitulé répond au sujet. Aucun mot de sujet : aucun
+ * projet (taper le nom de sa commune ne déverse pas toute la liste). Les plus récents d'abord, l'ordre de la
+ * source ensuite : jamais un ordre de montant. */
+export function projetsCommune(paquet, insee, { saisie = "", nomCommune = "" } = {}) {
+  const sujet = motsDuSujet(saisie, nomCommune);
+  const liste = paquet && paquet.communes && Array.isArray(paquet.communes[insee]) ? paquet.communes[insee] : [];
+  if (!sujet.length) return [];
+  return liste
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => p && correspond(sujet, motsCible(p.intitule)))
+    .sort((a, b) => (Number(b.p.annee) || 0) - (Number(a.p.annee) || 0) || a.i - b.i)
+    .map(({ p }) => p);
+}

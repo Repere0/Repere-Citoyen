@@ -15,12 +15,12 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useState } from "react";
 import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien, lienBloc } from "../lib/adresse-web";
-import { Stack } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import {
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
   evolution, exercicesEcartes, financementProjet, INTRO_EVOLUTION, introRapports, montantCourt, noteRattachement,
   NOTE_EVOLUTION, NOTE_FINANCEMENT, nomDispositif, parHabitant, partReperee, perimetreChange, phraseEcartes,
-  phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent, exerciceDe,
+  phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent, exerciceDe, correspond, motsCible, motsRecherche,
 } from "@repere/core";
 import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants";
 import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
@@ -58,17 +58,19 @@ export const PROJETS_EN_TETE = 3;
  * Vingt-deux projets à la suite faisaient défiler l'écran sans fin. Ici : un champ de recherche sur
  * l'intitulé, et un filtre par dispositif (DETR, DSIL…) construit à partir des SEULS dispositifs
  * présents dans la liste — jamais une catégorie inventée. L'ordre reste celui de la source. */
-function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe }: {
-  ouvert: boolean; fermer: () => void; liste: Projet[]; nom: string; nomDe: (code: string) => string;
+function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "" }: {
+  ouvert: boolean; fermer: () => void; liste: Projet[]; nom: string; nomDe: (code: string) => string; depart?: string;
 }) {
-  const [q, setQ] = useState("");
+  /* V10 P0-2 : venue de la recherche (« école Melun »), la feuille s'ouvre déjà filtrée sur le sujet cherché. */
+  const [q, setQ] = useState(depart);
   const [dispositif, setDispositif] = useState<string | null>(null);
   const marges = useSafeAreaInsets();
   const sansAccents = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const dispositifs = [...new Set(liste.map(p => p.dispositif).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), "fr"));
   const filtres = liste.filter(p =>
     (!dispositif || p.dispositif === dispositif)
-    && (!q.trim() || sansAccents(String(p.intitule || "")).includes(sansAccents(q.trim()))));
+    /* Le texte tapé tel quel, ou chaque mot au début d'un mot de l'intitulé (« école numérique », comme la recherche). */
+    && (!q.trim() || sansAccents(String(p.intitule || "")).includes(sansAccents(q.trim())) || correspond(motsRecherche(q), motsCible(String(p.intitule || "")))));
   return (
     <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false}>
       <View style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
@@ -206,7 +208,8 @@ export default function Argent() {
   useMeta(nomMeta && `Où va l'argent ${de(nomMeta)} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
   const { reessayer } = useCommuneChoisie();
   const [vue, setVue] = useState<Vue>("cent");
-  const [tousProjets, setTousProjets] = useState(false);
+  const { projets: projetsCherches } = useLocalSearchParams<{ projets?: string }>();
+  const [tousProjets, setTousProjets] = useState(Boolean(projetsCherches));
   return (
     <AvecDonnees rendu={r => {
       const { d } = r;
@@ -524,7 +527,7 @@ export default function Argent() {
               </>
             )}
           </View>
-          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} liste={listeProjets} nom={nom}
+          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
             nomDe={code => aideNommee(r.projets, code)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
