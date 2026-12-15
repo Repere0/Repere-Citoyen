@@ -474,3 +474,22 @@ const COLLECTIVITES_SANS_DEPARTEMENT = {
 export function sansConseilDepartemental(dep) {
   return COLLECTIVITES_SANS_DEPARTEMENT[String(dep || "").toUpperCase()] || null;
 }
+
+/* LA CASCADE DU BUDGET (V10.1, infographie 1, 15/12/2026). En euros par habitant, tels que publiés par l'OFGL :
+ * recettes (agrégat 0), dépenses (1), investissement (3), salaires (4). « Autres » = dépenses − salaires −
+ * investissement ; l'écart = recettes − dépenses : deux calculs de Repère, annoncés comme tels à l'écran. Chaque marche
+ * de dépense part d'où la précédente s'arrête (`de` → `a`). Un agrégat absent, ou des parts qui dépassent la dépense
+ * publiée : null, jamais une marche inventée. */
+/** @returns {{ etapes: { cle: string, valeur: number, de: number, a: number }[], recettes: number, depenses: number, ecart: number } | null} */
+export function cascadeBudget(ex) {
+  if (!Array.isArray(ex)) return null;
+  const hab = i => { const v = valeur(ex, i); return v && typeof v.hab === "number" ? v.hab : null; };
+  const [rec, dep, inv, sal] = [hab(0), hab(1), hab(3), hab(4)];
+  if ([rec, dep, inv, sal].some(x => x === null) || sal + inv > dep) return null;
+  const aut = dep - sal - inv;
+  const r = /** @type {number} */ (rec), d = /** @type {number} */ (dep);
+  const etapes = [{ cle: "recettes", valeur: r, de: 0, a: r }];
+  let pos = r;
+  for (const [cle, v] of /** @type {[string, number][]} */ ([["salaires", sal], ["investissement", inv], ["autres", aut]])) { etapes.push({ cle, valeur: v, de: pos, a: pos - v }); pos -= v; }
+  return { etapes, recettes: r, depenses: d, ecart: r - d };
+}
