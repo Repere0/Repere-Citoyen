@@ -9,7 +9,7 @@
  * RECHERCHE DOCUMENTAIRE : des mots-clés, sans casse ni accents ; chaque mot tapé doit commencer un mot du texte, ou en
  * être à une faute de frappe près pour 5 lettres et plus (correspondFlou, la règle de la recherche des communes), dans les objets des délibérations de la commune et les titres des scrutins publics de l'Assemblée.
  * Aucune IA, aucun résumé : un extrait du texte publié, sa date, sa sorte. Ordre : la date, la plus récente d'abord. */
-import { valeur } from "./comptes.js";
+import { medianeDeStrate, population, valeur } from "./comptes.js";
 import { THEMES_DELIBERATION, themesDeliberation } from "./deliberations.js";
 import { correspondFlou, motsCible, motsRecherche, mots } from "./recherche.js";
 
@@ -17,14 +17,18 @@ export const AGREGAT_MEDIANE = 1; /* « Dépenses totales » : le seul agrégat 
 
 /** @param {{ comptes?: Record<string, unknown[]> } | null} fiche @param {number} agregat
  *  @param {{ exercices?: Record<string, { mediane: number, n: number }> } | null} [regionIdf]
- *  @returns {{ an: string, commune: number, mediane: number | null, n: number | null }[]} */
-export function serieBudget(fiche, agregat, regionIdf = null) {
+ *  @param {string | null} [insee]
+ *  @returns {{ an: string, commune: number, mediane: number | null, n: number | null, strate: { cle: string, libelle: string } | null }[]} */
+/* V10.1 P1-4 (15/12/2026) : la médiane est celle de la STRATE de la commune pour l'exercice (sa population de cet
+ * exercice), plus la médiane brute de la région. Sans médiane de strate : null, jamais un repli. */
+export function serieBudget(fiche, agregat, regionIdf = null, insee = null) {
   if (!fiche || !fiche.comptes) return [];
   return Object.keys(fiche.comptes).filter(a => /^\d{4}$/.test(a)).sort().flatMap(an => {
     const v = valeur(fiche.comptes[an], agregat);
     if (!v || typeof v.hab !== "number") return [];
     const e = agregat === AGREGAT_MEDIANE && regionIdf && regionIdf.exercices ? regionIdf.exercices[an] : null;
-    return [{ an, commune: v.hab, mediane: e && typeof e.mediane === "number" ? e.mediane : null, n: e && typeof e.n === "number" ? e.n : null }];
+    const m = medianeDeStrate(e, population(fiche.comptes[an]), insee);
+    return [{ an, commune: v.hab, mediane: m ? m.mediane : null, n: m ? m.n : null, strate: m ? m.strate : null }];
   });
 }
 
