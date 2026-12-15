@@ -50,15 +50,15 @@ test("collecter : un jeu data.gouv.fr sans zone et un jeu du catalogue fédéré
       { slug: "delib-loire", spatial: { zones: ["fr:commune:44162"] } },
     ] },
     "https://www.data.gouv.fr/api/1/datasets/delib-sans-zone/": { resources: [{ format: "csv", url: "https://static/sans-zone.csv" }], page: "https://www.data.gouv.fr/datasets/delib-sans-zone/" },
-    "https://static/sans-zone.csv": `COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\nVanves;${sVanves}00012;V1;2026-03-01;Budget primitif\nSaint-Denis;21974411600019;R1;2026-03-02;Homonyme de La Réunion\n`,
+    /* 20 décisions de Vanves : le seuil des sources découvertes (MIN_DECOUVERTE) est atteint. */
+    "https://static/sans-zone.csv": "COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\n" + Array.from({ length: 20 }, (_, i) => `Vanves;${sVanves}00012;V${i};2026-03-01;Budget ${i}\n`).join("") + "Saint-Denis;21974411600019;R1;2026-03-02;Homonyme de La Réunion\n",
     /* Opendatasoft, catalogue fédéré : un jeu SCDL de Cachan, un jeu sans colonnes SCDL (jamais exporté) */
     "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets?where=%22d%C3%A9lib%C3%A9rations%22&limit=100&offset=0": { total_count: 2, results: [
       { dataset_id: "delib-cachan@cachan", fields: [{ name: "coll_nom" }, { name: "coll_siret" }, { name: "delib_id" }, { name: "delib_date" }, { name: "delib_objet" }] },
       { dataset_id: "autre@ailleurs", fields: [{ name: "titre" }] },
     ] },
-    "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/delib-cachan@cachan/exports/json": [
-      { coll_nom: "Ville de Cachan", coll_siret: sCachan + "00017", delib_id: "C1", delib_date: "2026-02-10", delib_objet: "Tarifs" },
-    ],
+    "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/delib-cachan@cachan/exports/json":
+      Array.from({ length: 20 }, (_, i) => ({ coll_nom: "Ville de Cachan", coll_siret: sCachan + "00017", delib_id: "C" + i, delib_date: "2026-02-10", delib_objet: "Tarifs " + i })),
   };
   const lus = [];
   const lire = async url => { lus.push(url); if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };
@@ -71,7 +71,7 @@ test("collecter : un jeu data.gouv.fr sans zone et un jeu du catalogue fédéré
   assert.equal(d93.decisions.length, 0, "l'homonyme de La Réunion n'est pas rattaché à Saint-Denis (93)");
   const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
   assert.ok(meta.par_source.some(s => s.source === "delib-sans-zone" && s.decouvert === "sans-zone" && s.rejets.non_rattachee === 1));
-  assert.ok(meta.par_source.some(s => s.source === "data.opendatasoft.com/delib-cachan@cachan" && s.decouvert === "hub" && s.decisions === 1));
+  assert.ok(meta.par_source.some(s => s.source === "data.opendatasoft.com/delib-cachan@cachan" && s.decouvert === "hub" && s.decisions === 20));
 });
 
 test("les découvertes sont bornées : au plus MAX_DECOUVERTES jeux lus par voie", async () => {
@@ -90,7 +90,7 @@ test("recherche plein texte data.gouv.fr : jeux sans schéma lus seulement avec 
      (Les Lilas), d'autres sans licence (Chelles, Méry-sur-Marne : « License Not Specified »). Règle du porteur :
      aucune source sans licence vérifiée. */
   const sLilas = sirenDe("93045");
-  const ligne = s => `COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\nLes Lilas;${s}00010;L1;2021-03-01;Budget\n`;
+  const ligne = s => "COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\n" + Array.from({ length: 20 }, (_, i) => `Les Lilas;${s}00010;L${i};2021-03-01;Budget ${i}\n`).join("");
   const reponses = {
     "https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=1": { data: [] },
     "https://www.data.gouv.fr/api/1/datasets/?q=d%C3%A9lib%C3%A9rations&page_size=100&page=1": { data: [
@@ -123,4 +123,26 @@ test("source découverte : le SIREN ET le nom doivent désigner la même commune
   assert.equal(rattacher({ coll_nom: "MAIRIE DE ROSNY SOUS BOIS", coll_siret: sirenDe("93064") + "00011" }, COMMUNES, null, { sirenSeul: true }).insee, "93064");
   /* Hors découverte, le SIREN seul suffit toujours (registre vérifié à la main). */
   assert.equal(rattacher({ coll_nom: "Commune de Vierzon", coll_siret: sParis + "00017" }, COMMUNES).insee, "75056");
+});
+
+test("source découverte : une commune n'est retenue qu'avec au moins 20 décisions dans la source (lignes de test d'un agrégateur)", async () => {
+  /* Mesuré le 15/12/2026, lu dans la source : le jeu du GIP RECIA porte 7 lignes « VILLE DE PARIS » au SIRET de Paris,
+     dont « TEST ME », « TESTME », « 2026_06_TEST » et deux décisions d'autres communes (« Lotissement Les Prairies du Val »).
+     Nom et SIREN concordent : seul le volume les distingue d'une vraie publication. */
+  const sParis = sirenDe("75056"), sRosny = sirenDe("93064");
+  const lignes = ["COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET"];
+  for (let i = 0; i < 7; i++) lignes.push(`VILLE DE PARIS;${sParis}00019;T${i};2026-03-0${i + 1};TEST ME`);
+  for (let i = 0; i < 25; i++) lignes.push(`Rosny-sous-Bois;${sRosny}00011;R${i};2025-01-${String(i + 1).padStart(2, "0")};Délibération ${i}`);
+  const reponses = {
+    "https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=1": { data: [{ slug: "agregateur", spatial: null }] },
+    "https://www.data.gouv.fr/api/1/datasets/agregateur/": { resources: [{ format: "csv", url: "https://static/agregateur.csv" }], page: "https://www.data.gouv.fr/datasets/agregateur/" },
+    "https://static/agregateur.csv": lignes.join("\n") + "\n",
+  };
+  const lire = async url => { if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-seuil-"));
+  const bilan = await collecter({ registre: { sources: [] }, communes: COMMUNES, lire, sortie, jour: "2026-12-15", decouvrirDatagouv: true });
+  assert.deepEqual(bilan.communes, ["93064"], "Rosny (25 décisions) gardée, Paris (7 lignes) écartée");
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "75.json"), "utf8")).decisions.length, 0);
+  const s = bilan.parSource.find(x => x.source === "agregateur");
+  assert.equal(s.rejets.trop_peu, 7, "les 7 lignes écartées sont comptées, avec leur raison");
 });

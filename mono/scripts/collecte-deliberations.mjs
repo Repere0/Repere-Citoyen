@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { colonnesScdl, communesIdf, lireCsv, normaliserLigne, rattacher, versDecision } from "./deliberations/scdl.mjs";
 
 const DEPS_IDF = ["75", "77", "78", "91", "92", "93", "94", "95"];
+export const MIN_DECOUVERTE = 20;
 
 async function lireReseau(url) {
   const r = await fetch(url, { headers: { "User-Agent": "Repere (collecte des deliberations ; repere0@protonmail.com)" }, signal: AbortSignal.timeout(60000) });
@@ -151,7 +152,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         : s.type === "hub" ? await lignesHub(s.id, lire)
         : await lignesDatagouv(s.jeu, lire);
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
-      let gardees = 0; const communesSource = new Set();
+      let gardees = 0; const communesSource = new Set(); const attente = new Map();
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       for (const { lignes, page } of paquets) for (const brute of lignes) {
         const l = normaliserLigne(brute);
@@ -161,7 +162,19 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         const d = versDecision(l, { insee: lieu.insee, epci: lieu.epci, source: page });
         if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
         if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
+        /* Source découverte : mise en attente par commune, retenue seulement au-dessus du seuil (voir plus bas). */
+        if (sirenSeul) { const k = lieu.insee || "epci:" + lieu.epci; (attente.get(k) || attente.set(k, []).get(k)).push([lieu, d]); continue; }
         parDep.get(lieu.dep).set(d.id, d); gardees++; if (lieu.insee) communesSource.add(lieu.insee);
+      }
+      /* 15/12/2026 : une source découverte (hors registre vérifié à la main) ne fait entrer une commune qu'avec au moins
+         MIN_DECOUVERTE décisions. Mesuré dans la source : le jeu du GIP RECIA porte 7 lignes « VILLE DE PARIS » au SIRET de
+         Paris, lignes de test et décisions d'autres communes ; nom et SIREN concordent, seul le volume les distingue. */
+      for (const [, liste] of attente) {
+        if (liste.length < MIN_DECOUVERTE) { rejets.trop_peu = (rejets.trop_peu || 0) + liste.length; continue; }
+        for (const [lieu, d] of liste) {
+          if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
+          parDep.get(lieu.dep).set(d.id, d); gardees++; if (lieu.insee) communesSource.add(lieu.insee);
+        }
       }
       parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, communes: [...communesSource].sort(), rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(s.decouvert ? { decouvert: s.decouvert } : {}), ...(s.licence ? { licence: s.licence } : {}) });
     } catch (e) {
