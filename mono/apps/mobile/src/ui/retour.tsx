@@ -22,6 +22,11 @@ const NOMS: Record<string, string> = {
   faq: "Questions", "a-propos": "À propos", recherche: "Recherche", "repere-du-jour": "Repère du jour",
   quiz: "Quiz", partager: "Partager", soutenir: "Soutenir", confidentialite: "Confidentialité",
   "confort-lecture": "Confort de lecture",
+  /* Audit V4 (4.2, 15/12/2026) : neuf écrans manquaient ; on entendait « Revenir à l'écran Retour ». Gardé par
+     tests/retour-noms.test.mjs, qui relit le dossier des écrans. Chaque nom est le titre de l'écran. */
+  argent: LIBELLES.argent, avis: "Donner mon avis", deliberations: "Délibérations", explorer: "Explorer",
+  installer: "Installer Repère", "mentions-legales": "Mentions légales", reglages: "Réglages", semaine: "Cette semaine",
+  outils: LIBELLES.outils,
 };
 type Etat = { type?: string; index?: number; routes?: { name: string; state?: Etat }[] } | undefined;
 /* Le nom de l'écran visible dans une route (un groupe d'onglets donne son onglet actif). */
@@ -50,7 +55,8 @@ export function Retour({ texte, etiquette }: { texte?: string; etiquette?: strin
   const etat = useRootNavigationState() as Etat;
   const precedent = texte ? null : libelleRetour(etat);
   const mot = texte ?? precedent ?? "Accueil";
-  const nom = etiquette ?? (precedent ? `Revenir à l'écran ${mot}` : "Revenir à l'accueil");
+  /* Un écran inconnu (ajouté sans nom) : « l'écran précédent », jamais « l'écran Retour ». */
+  const nom = etiquette ?? (precedent === "Retour" ? "Revenir à l'écran précédent" : precedent ? `Revenir à l'écran ${mot}` : "Revenir à l'accueil");
   return (
     <Pressable
       onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
