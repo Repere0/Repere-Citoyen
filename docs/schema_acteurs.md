@@ -6,7 +6,7 @@ par la collecte quotidienne. **Ce document est engendre : ne le modifie pas a la
 - Fichiers dans l'archive : **3178**
 - Fichiers ouverts pour le tirage : **3000** (pas de 1)
 - Fichiers decrits : **3000** — tous ceux qui ont ete ouverts
-- Cles distinctes trouvees : **152**
+- Cles distinctes trouvees : **151**
 - Fichier montre en entier plus bas : `PA793146.json` (le plus riche de l'echantillon)
 
 ## Arborescence des cles
@@ -41,19 +41,19 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.uri_hatvp.@xmlns:xsi` | texte | 2477 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.uri_hatvp.@xsi:nil` | texte | 2477 | true |
 | `acteur.adresses.adresse[]` | liste | 2084 | de 2 a 11 entrees |
-| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9003 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.adresses.adresse[].@xsi:type` | texte | 9003 | AdressePostale_Type · AdresseTelephonique_Type |
-| `acteur.adresses.adresse[].uid` | texte | 9003 | AD386857 · AD395657 |
-| `acteur.adresses.adresse[].type` | texte | 9003 | 0 · 11 |
-| `acteur.adresses.adresse[].typeLibelle` | texte | 9003 | Adresse officielle · Téléphone |
-| `acteur.adresses.adresse[].poids` | texte/vide | 9003 | 1 · 22 |
-| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9003 | AD386857 · AD726542 |
-| `acteur.adresses.adresse[].intitule` | texte/vide | 2804 | Assemblée nationale, · Casier de la Poste, |
-| `acteur.adresses.adresse[].numeroRue` | texte/vide | 2804 | 126 · 7 |
-| `acteur.adresses.adresse[].nomRue` | texte/vide | 2804 | Rue de l'Université, · Avenue Roger Schwob |
-| `acteur.adresses.adresse[].complementAdresse` | texte/vide | 2804 | Palais Bourbon, · BP 49 |
-| `acteur.adresses.adresse[].codePostal` | texte/vide | 2804 | 75355 · 33150 |
-| `acteur.adresses.adresse[].ville` | texte/vide | 2804 | Paris 07 SP · Cenon |
+| `acteur.adresses.adresse[].@xmlns:xsi` | texte | 9002 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.adresses.adresse[].@xsi:type` | texte | 9002 | AdressePostale_Type · AdresseTelephonique_Type |
+| `acteur.adresses.adresse[].uid` | texte | 9002 | AD386857 · AD395657 |
+| `acteur.adresses.adresse[].type` | texte | 9002 | 0 · 11 |
+| `acteur.adresses.adresse[].typeLibelle` | texte | 9002 | Adresse officielle · Téléphone |
+| `acteur.adresses.adresse[].poids` | texte/vide | 9002 | 1 · 22 |
+| `acteur.adresses.adresse[].adresseDeRattachement` | texte/vide | 9002 | AD386857 · AD726542 |
+| `acteur.adresses.adresse[].intitule` | texte/vide | 2803 | Assemblée nationale, · Casier de la Poste, |
+| `acteur.adresses.adresse[].numeroRue` | texte/vide | 2803 | 126 · 7 |
+| `acteur.adresses.adresse[].nomRue` | texte/vide | 2803 | Rue de l'Université, · Avenue Roger Schwob |
+| `acteur.adresses.adresse[].complementAdresse` | texte/vide | 2803 | Palais Bourbon, · BP 49 |
+| `acteur.adresses.adresse[].codePostal` | texte/vide | 2803 | 75355 · 33150 |
+| `acteur.adresses.adresse[].ville` | texte/vide | 2803 | Paris 07 SP · Cenon |
 | `acteur.adresses.adresse[].valElec` | texte/vide | 6199 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
 | `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98586 | http://www.w3.org/2001/XMLSchema-instance |
@@ -123,11 +123,11 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse.ville` | texte | 31 | Paris 07 SP |
 | `acteur.mandats.mandat[].organes.organeRef[]` | liste/texte | 410 | de 2 a 7 entrees · PO702890 · PO702892 |
 | `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 128 | de 2 a 6 entrees |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 462 | M. · Mme |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 462 | Thomas · Bernard |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 462 | Jacquelin · Combes |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 462 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 462 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 463 | M. · Mme |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 463 | Thomas · Bernard |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 463 | Jacquelin · Combes |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 463 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 463 |  |
 | `acteur.adresses.@xmlns:xsi` | texte | 77 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.adresses.@xsi:nil` | texte | 77 | true |
 | `acteur.mandats.mandat.@xmlns:xsi` | texte | 5 | http://www.w3.org/2001/XMLSchema-instance |
@@ -163,14 +163,13 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.mandats.mandat.mandature.placeHemicycle` | vide | 4 |  |
 | `acteur.mandats.mandat.mandature.mandatRemplaceRef` | vide | 4 |  |
 | `acteur.mandats.mandat.collaborateurs` | vide | 4 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite` | texte | 1 | M. |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom` | texte | 1 | Arthur |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.nom` | texte | 1 | Delattre |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut` | vide | 1 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin` | vide | 1 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite` | texte | 2 | M. · Mme |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom` | texte | 2 | Arthur · Julie |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.nom` | texte | 2 | Delattre · San Nicolas |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut` | vide | 2 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin` | vide | 2 |  |
 | `acteur.etatCivil.infoNaissance.dateNais.@xmlns:xsi` | texte | 17 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.etatCivil.infoNaissance.dateNais.@xsi:nil` | texte | 17 | true |
-| `acteur.mandats.mandat[].collaborateurs[]` | liste/vide | 3 | 2 entree(s) |
 
 ## Cles vues UNE SEULE FOIS
 
@@ -182,11 +181,6 @@ comme facultatives.
 - `acteur.mandats.mandat.libelle`
 - `acteur.mandats.mandat.missionSuivanteRef`
 - `acteur.mandats.mandat.missionPrecedenteRef`
-- `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite`
-- `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom`
-- `acteur.mandats.mandat[].collaborateurs.collaborateur.nom`
-- `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut`
-- `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin`
 
 ## Un fichier entier, listes tronquees a trois entrees
 
