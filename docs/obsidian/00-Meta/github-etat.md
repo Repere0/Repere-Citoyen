@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9596a96`](https://github.com/Repere0/Repere-Citoyen/commit/9596a96670be46aa5d44d9184ccf71eedfd38159) 2026-12-15 — Merge pull request #142 from Repere0/fix/groupes-sigles-effectifs
+- [`0a04ba3`](https://github.com/Repere0/Repere-Citoyen/commit/0a04ba38a531b82d77a11b819b03010f403a142f) 2026-12-15 — fix(votes): un groupe, un sigle, un effectif (V10.1 P0-1)
+- [`2c2f7c3`](https://github.com/Repere0/Repere-Citoyen/commit/2c2f7c346e86b38713a786da1bce468af8169d4c) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`7e83d37`](https://github.com/Repere0/Repere-Citoyen/commit/7e83d37f2af1f5b0ef1e75b51d51345afcf9b92a) 2026-12-15 — Merge pull request #141 from Repere0/fix/finances-stock-flux
 - [`f7a9bac`](https://github.com/Repere0/Repere-Citoyen/commit/f7a9bacb41f6411c86756aaa619f8714e54dcc1f) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`e65d960`](https://github.com/Repere0/Repere-Citoyen/commit/e65d960910b4c4f3672f5f10a9284a29a44ae95a) 2026-12-15 — Merge pull request #140 from Repere0/fix/recherche-projets
@@ -39,7 +42,4 @@ genere: true
 - [`f23c58e`](https://github.com/Repere0/Repere-Citoyen/commit/f23c58e76301bc4b89fcc94b16b96a8ddb699368) 2026-12-15 — fix(votes): écrire le résultat du scrutin, jamais « 0 contre » pour une censure
 - [`189c0cc`](https://github.com/Repere0/Repere-Citoyen/commit/189c0cc83e0a27efc0592de260f390e0a0cb6969) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`361f6e5`](https://github.com/Repere0/Repere-Citoyen/commit/361f6e544a56700eb7b4373d5c2c4fd95a079c9d) 2026-12-15 — Merge pull request #138 from Repere0/feat/v8-batch
-- [`aa79d15`](https://github.com/Repere0/Repere-Citoyen/commit/aa79d15d5e75c70a7832b141d2a79f5082b42885) 2026-12-15 — feat(deliberations): une réponse pour chaque commune ; essai au minimum mesuré de 14 communes
-- [`0ae8b6a`](https://github.com/Repere0/Repere-Citoyen/commit/0ae8b6abc6857142fd759971a79433eeb336afeb) 2026-12-15 — fix(deliberations): une source découverte ne fait entrer une commune qu'avec au moins 20 décisions
-- [`ddcec3b`](https://github.com/Repere0/Repere-Citoyen/commit/ddcec3b86bbdbb0276a5037499fad083708aed6d) 2026-12-15 — chore(deliberations): le bilan par source dit quelles communes chaque source couvre (diagnostic de l'essai réel)
 
