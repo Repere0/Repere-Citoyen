@@ -84,3 +84,32 @@ test("les découvertes sont bornées : au plus MAX_DECOUVERTES jeux lus par voie
   const bilan = await collecter({ registre: { sources: [] }, communes: COMMUNES, lire, sortie, jour: "2026-12-15", decouvrirDatagouv: true, decouvrirHub: false, maxDecouvertes: 30 });
   assert.equal(bilan.parSource.filter(s => s.decouvert === "sans-zone").length, 30);
 });
+
+test("recherche plein texte data.gouv.fr : jeux sans schéma lus seulement avec une licence déclarée, rattachés par SIREN", async () => {
+  /* Mesuré le 15/12/2026 : des communes d'Île-de-France publient des délibérations sans étiquette de schéma SCDL
+     (Les Lilas), d'autres sans licence (Chelles, Méry-sur-Marne : « License Not Specified »). Règle du porteur :
+     aucune source sans licence vérifiée. */
+  const sLilas = sirenDe("93045");
+  const ligne = s => `COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\nLes Lilas;${s}00010;L1;2021-03-01;Budget\n`;
+  const reponses = {
+    "https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=1": { data: [] },
+    "https://www.data.gouv.fr/api/1/datasets/?q=d%C3%A9lib%C3%A9rations&page_size=100&page=1": { data: [
+      { slug: "delib-lilas", license: "lov2", spatial: null },
+      { slug: "delib-chelles", license: "notspecified", spatial: { zones: ["fr:commune:77108"] } },
+      { slug: "delib-ailleurs", license: "lov2", spatial: { zones: ["fr:commune:31555"] } },
+    ] },
+    "https://www.data.gouv.fr/api/1/datasets/delib-lilas/": { resources: [{ format: "csv", url: "https://static/lilas.csv" }], page: "https://www.data.gouv.fr/datasets/delib-lilas/" },
+    "https://static/lilas.csv": ligne(sLilas),
+    "https://www.data.gouv.fr/api/1/datasets/delib-chelles/": { resources: [{ format: "csv", url: "https://static/chelles.csv" }] },
+    "https://static/chelles.csv": ligne(sirenDe("77108")),
+  };
+  const lus = [];
+  const lire = async url => { lus.push(url); if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-texte-"));
+  const bilan = await collecter({ registre: { sources: [] }, communes: COMMUNES, lire, sortie, jour: "2026-12-15", decouvrirDatagouv: true, decouvrirHub: false, decouvrirTexte: true });
+  assert.deepEqual(bilan.communes, ["93045"], "Les Lilas seulement");
+  assert.ok(!lus.some(u => u.includes("delib-chelles")), "un jeu sans licence déclarée n'est jamais lu");
+  assert.ok(!lus.some(u => u.includes("delib-ailleurs")), "un jeu dont la zone est hors d'Île-de-France n'est jamais lu");
+  const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
+  assert.ok(meta.par_source.some(s => s.source === "delib-lilas" && s.decouvert === "texte" && s.licence === "lov2"));
+});
