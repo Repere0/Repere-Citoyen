@@ -68,7 +68,10 @@ function horsParis() {
 
 /* 01/12/2026 (porteur, décision C8) : la carte vit dans l'onglet « Le calendrier » ; là, `ici` retire son lien vers lui-même. */
 /* `choisirJour` (02/12/2026, Calendrier V2) : donné, chaque jour de la bande devient un bouton qui affiche ce jour-là. */
-export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour, jourChoisi }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean; choisirJour?: (iso: string) => void; jourChoisi?: string | null }) {
+/* `compact` (accueil de l'ordinateur seulement, 15/12/2026) : la phrase, les sept jours, les notes de fraîcheur et la
+   source ; le détail des votes solennels reste au calendrier, à un geste. Avec le détail, la hauteur de la carte suivait
+   la donnée du jour et l'accueil dépassait 1 440 x 900 (20 px dans la CI, 179 px en production le 15/12). */
+export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour, jourChoisi, compact = false }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean; compact?: boolean; choisirJour?: (iso: string) => void; jourChoisi?: string | null }) {
   const aller = () => router.push("/a-venir");
   if (!lu || !sp || !sp.institutions.length) {
     return (
@@ -97,7 +100,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
        l'agenda ne dit pas ; on dit où le travail continue. */
     !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null,
     `Cela concerne tout le pays, pas seulement ${nom}.`,
-    votes.length ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
+    votes.length && !compact ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
     manquantes.length ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
     horsParis() ? "Jours et heures à l'heure de Paris, comme l'agenda publié." : null,
     /* 08/10/2026 : l'age du releve, comme le site et le calendrier (invariant 9) */
@@ -119,7 +122,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
             accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
             aria-pressed={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
             accessibilityLabel={choisirJour ? `${libelleJour(j)} Afficher ce jour.` : libelleJour(j)}
-            style={({ pressed }) => [s.jour, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
+            style={({ pressed }) => [s.jour, compact && { paddingVertical: PAS }, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
             <Text style={[s.jourNom, i === 0 && s.encre]}>{i === 0 ? "Auj." : jourCourt(j.date)}</Text>
             <Text style={s.jourNum}>{Number(j.date.slice(8, 10))}</Text>
             <View style={s.points}>
@@ -133,13 +136,13 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
 
       {/* Deux votes a la meme seance : la date et l'institution une seule fois
           (vu sur capture : « mardi 13 octobre 2026, 15 h » ecrit deux fois). */}
-      {grouper(votes.slice(0, VOTES_MAX)).map(g => (
+      {(compact ? [] : grouper(votes.slice(0, VOTES_MAX))).map(g => (
         <View key={g.cle} style={{ gap: PAS * 2 }}>
           <Text style={[TYPO.corps, { fontWeight: "600" }]}>{typo(g.quand)}</Text>
           {g.textes.map((t, i) => <Text key={i} testID="semaine-vote" style={TYPO.corps}>{typo(t)}</Text>)}
         </View>
       ))}
-      {votes.length > VOTES_MAX ? (
+      {!compact && votes.length > VOTES_MAX ? (
         <Text style={TYPO.note}>{typo(`Et ${pluriel(votes.length - VOTES_MAX, "autre vote solennel", "autres votes solennels")} dans le calendrier.`)}</Text>
       ) : null}
 

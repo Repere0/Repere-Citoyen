@@ -199,7 +199,7 @@ function Agenda() {
   /* Le calendrier a déjà sa carte (ui/semaine.tsx) : on lui donne l'habit des autres cartes, sans l'emboîter. */
   return (
     <View testID="widget-agenda" style={{ flex: 1 }}>
-      <SemaineParlement sp={r.d.semaineParlement} lu={r.agendaLu} nom={r.d.nomCommune}
+      <SemaineParlement compact sp={r.d.semaineParlement} lu={r.agendaLu} nom={r.d.nomCommune}
         style={{ flex: 1, padding: PAS * 6, gap: PAS * 3, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
     </View>
   );

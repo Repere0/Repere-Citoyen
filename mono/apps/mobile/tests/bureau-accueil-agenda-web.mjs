@@ -1,0 +1,44 @@
+/* L'ACCUEIL DE L'ORDINATEUR TIENT À 1 440 x 900 AVEC UNE SEMAINE PARLEMENTAIRE CHARGÉE (15/12/2026).
+ * Mesuré : bureau-web.mjs tombe dans la CI sur « 1440 x 900, / : la page ne défile pas (dépasse de 20 px) », sur
+ * toutes les PR, y compris celle qui ne change qu'une ligne d'un test : c'est la donnée du jour. En production
+ * (Meaux, sombre, bandeau de démonstration), l'accueil dépassait de 179 px ; le bloc qui pousse est « Cette semaine
+ * au Parlement » (de 780 à 1 071 px). Dans le conteneur, l'agenda est absent : le bloc se réduit à une phrase, et le
+ * défaut ne se voit pas. Ici, l'agenda est servi par le test : une séance ou plus CHAQUE jour de la semaine, comme le
+ * 15/12 (27 séances). Les dates sont calculées depuis l'horloge, à l'heure de Paris (aucune date en dur).
+ * Propriété gardée : aucun conteneur large ne défile sur l'accueil, à 1 440 x 900 (décision 2 du 03/12).
+ * Usage : node apps/mobile/tests/bureau-accueil-agenda-web.mjs http://localhost:8811 [dossier de captures] */
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.cwd() + "/")("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+const CAP = process.argv[3];
+let echecs = 0;
+const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
+const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const J = k => jourParis(new Date(Date.now() + k * 864e5));
+const evenements = [];
+for (let k = -7; k <= 7; k++) for (const h of ["09:30", "15:00", "21:30", "10:00"]) evenements.push({ debut: `${J(k)}T${h}`, titre: `ESSAI Séance du ${J(k)} à ${h} : examen d'un projet de loi relatif à l'essai`, categorie: "Séance publique" });
+/* Et trois votes solennels annoncés plus tard dans la semaine : leur détail allongeait la carte. */
+for (const k of [1, 2, 3]) evenements.push({ debut: `${J(k)}T16:30`, titre: `Vote solennel sur l'ensemble du projet de loi relatif à l'essai numéro ${k}, adopté par le Sénat après engagement de la procédure accélérée`, categorie: "Séance publique" });
+const AGENDA = { source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) }, evenements };
+const depassement = page => page.evaluate(() => { let pire = 0; for (const e of document.querySelectorAll("*")) { const r = e.getBoundingClientRect(); if (r.width > window.innerWidth * 0.6 && e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) pire = Math.max(pire, e.scrollHeight - e.clientHeight); } return pire; });
+const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+for (const mode of ["sombre", "clair"]) {
+  const ctx = await nav.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(AGENDA) }));
+  await ctx.addInitScript(m => {
+    localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, mode: m, alertes: [] }));
+    localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77284" }));
+  }, mode);
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const semaine = await page.getByTestId("semaine-parlement").isVisible().catch(() => false);
+  verifier(semaine, `${mode} : la semaine au Parlement est affichée, avec ses séances (l'essai porte sur elle)`);
+  const dep = await depassement(page);
+  verifier(dep === 0, `${mode}, 1440 x 900, / : la page ne défile pas (dépasse de ${dep} px)`);
+  if (CAP) await page.screenshot({ path: `${CAP}/bureau-accueil-agenda-${mode}.png` });
+  await ctx.close();
+}
+await nav.close();
+if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
+console.log("accueil de l'ordinateur avec une semaine chargée : zéro échec");
