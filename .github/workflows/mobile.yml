@@ -190,6 +190,8 @@ jobs:
           node apps/mobile/tests/theme-bascule-web.mjs http://localhost:8811
           # 15/12/2026 (audit V4, R3) : la population du calcul de l'OFGL écrite là où le montant par habitant l'est, téléphone et ordinateur.
           node apps/mobile/tests/populations-web.mjs http://localhost:8811
+          # 15/12/2026 (audit V4, R2) : la recherche cherche dans les délibérations de la commune et les questions écrites.
+          node apps/mobile/tests/recherche-decisions-web.mjs http://localhost:8811 apps/mobile/captures
           node apps/mobile/tests/v1-1-recovery-web.mjs http://localhost:8811
           node apps/mobile/tests/installation-web.mjs http://localhost:8811
           node apps/mobile/tests/outils-web.mjs http://localhost:8811
