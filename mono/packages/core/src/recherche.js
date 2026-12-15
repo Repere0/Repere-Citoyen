@@ -159,3 +159,15 @@ export function projetsCommune(paquet, insee, { saisie = "", nomCommune = "" } =
     .sort((a, b) => (Number(b.p.annee) || 0) - (Number(a.p.annee) || 0) || a.i - b.i)
     .map(({ p }) => p);
 }
+
+/* UN INTITULÉ ABRÉGÉ SE COUPE ENTRE DEUX MOTS (V10.1 P1-2, 15/12/2026). Sur la carte budget de l'ordinateur, le navigateur
+ * coupait l'intitulé à deux lignes au milieu d'un mot. Ici : au plus `max` caractères, « … » compris, coupé à la fin du
+ * dernier mot entier ; ponctuation finale retirée. L'intitulé entier reste lu par le lecteur d'écran et dans la liste. */
+export function extraitIntitule(texte, max = 90) {
+  const t = String(texte || "").replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const coupe = t.slice(0, max - 1);
+  const fin = coupe.lastIndexOf(" ");
+  const base = (fin > 0 ? coupe.slice(0, fin) : coupe).replace(/[\s,;:.\-–—(]+$/, "");
+  return base + "…";
+}
