@@ -182,8 +182,10 @@ function Comparaison({ nom, valeur, index, dep, an, insee, pop }: { nom: string;
     <View testID="comparaison-strate" style={{ gap: 2 }}>
       {/* 01/12/2026 (C11) : le montant de la commune est le grand chiffre juste au-dessus ; il n'est pas répété ici.
           V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}. ${p.position}`}</Text>
-      <Text style={TYPO.note}>Calcul Repère, comparaison factuelle : aucune commune n'est rangée.</Text>
+      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
+        {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
+            (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
+        <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>
       {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. 01/12/2026 (C11) : dans « Détails du calcul »,
           avec les autres calculs de la page (NoteMediane). */}
     </View>
