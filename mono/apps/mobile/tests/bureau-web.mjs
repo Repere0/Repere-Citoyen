@@ -193,6 +193,11 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
       /* 09/12/2026 (porteur, mega-patch v3 : le budget plus large) : 3 / 5 / 3, soit 27 / 45 / 27 (au lieu de 30 / 40 / 30). */
       verifier(w.length === 3 && Math.abs(w[0] / t - 3 / 11) < 0.02 && Math.abs(w[1] / t - 5 / 11) < 0.02, `Ma commune : trois colonnes 27 / 45 / 27 (${w.map(x => Math.round(x / t * 100)).join(" / ")})`);
       verifier(await page.getByTestId("tuile-dette").isVisible() && await page.getByTestId("chiffre-heros").isVisible(), "Ma commune : le chiffre héros et la dette par habitant, sans défiler");
+      /* V10 P0-2 bis (audit § 4.4 bis) : la dette est un STOCK, les recettes et l'investissement des FLUX d'une année ;
+         trois lignes identiques les faisaient comparer comme des grandeurs de même nature. */
+      const tuiles = (await page.getByTestId("panneau-budget").innerText()).replace(/\s+/g, " ");
+      verifier(/Recettes de l'année/.test(tuiles) && /Investissement de l'année/.test(tuiles), "Ma commune : recettes et investissement disent qu'ils portent sur une année");
+      verifier(/Dette restant à rembourser/.test(tuiles) && !/Dette \(encours\)/.test(tuiles), "Ma commune : la dette dit qu'elle reste à rembourser (un stock, pas une dépense de l'année)");
     }
     if (chemin === "/qui-decide") {
       await page.getByTestId("legende-niveau").nth(2).click(); await page.waitForTimeout(300);

@@ -164,11 +164,14 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                 <Text style={[TYPO.corps, { color: couleurs.sourd }]}>dépensés par habitant en {d.exercice.an}</Text>
               </View>
               {parts ? <BarreBudget parts={parts} /> : null}
-              <Text style={TYPO.note}>Par habitant, en {d.exercice.an} :</Text>
+              {/* V10 P0-2 bis (15/12/2026, audit § 4.4 bis) : recettes et investissement sont des FLUX d'une année, la dette un
+                  STOCK. Trois lignes identiques « Par habitant, en 2025 » les faisaient comparer ; les libellés le disent
+                  désormais, sans ligne de plus (la carte tient à 1 440 x 900). Les deux flux d'abord, la dette ensuite. */}
+              <Text style={TYPO.note}>Par habitant, d'après les comptes {d.exercice.an} :</Text>
               <View style={{ marginTop: -PAS * 3 }}>
-                <Tuile testID="tuile-recettes" cle="Recettes" valeur={hab.recettes} />
-                <Tuile testID="tuile-dette" cle="Dette (encours)" valeur={hab.dette} />
-                <Tuile cle="Investissement" mot="investissement" valeur={hab.investissement} />
+                <Tuile testID="tuile-recettes" cle="Recettes de l'année" valeur={hab.recettes} />
+                <Tuile cle="Investissement de l'année" mot="investissement" valeur={hab.investissement} />
+                <Tuile testID="tuile-dette" cle="Dette restant à rembourser" mot="encours de dette" valeur={hab.dette} />
               </View>
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
               <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
