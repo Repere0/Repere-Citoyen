@@ -1,7 +1,8 @@
 /* LIGNE DE CONTEXTE DE LA COMMUNE (porteur, 09/12/2026, lot 2 de la V2). Écrit AVANT le composant.
  * Fichier Insee de test servi à la place de /data/insee-idf.json. Melun, mobile 390 x 844 et ordinateur 1440 x 900 :
  * la population (table des communes) et le chômage AU SENS DU RECENSEMENT, avec sa source ; au bureau, la France entière ;
- * sans fichier, la population seule ; l'accueil du téléphone tient en 2 écrans.
+ * sans fichier, la population seule ; l'accueil du téléphone tient en 2 écrans. 15/12/2026 (audit V4, R3) : la
+ * population du calcul de l'OFGL peut suivre celle de l'Insee, quand elles diffèrent.
  * Usage : node apps/mobile/tests/contexte-commune-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -20,11 +21,11 @@ for (const [nom, vue, avec] of [["mobile", { width: 390, height: 844 }, true], [
   const l = page.getByTestId("contexte-commune");
   const t = await l.innerText().catch(() => "");
   if (avec) {
-    verifier(nom === "ordinateur" ? /^[\d  ]+ habitants · 14,6 % de chômage \(recensement 2023/.test(t) : /^[\d  ]+ hab\. · chômage 14,6 % \(recensement 2023\)/.test(t), `${nom} : population et chômage au sens du recensement (${t.replace(/\n/g, " | ")})`);
+    verifier(nom === "ordinateur" ? /^[\d  ]+ habitants( \(Insee\) · [\d  ]+ habitants retenus par l'OFGL pour les comptes)? · 14,6 % de chômage \(recensement 2023/.test(t) : /^[\d  ]+ hab\.( \(Insee\) · [\d  ]+ hab\. pour les comptes \(OFGL\))? · chômage 14,6 % \(recensement 2023\)/.test(t), `${nom} : population et chômage au sens du recensement (${t.replace(/\n/g, " | ")})`);
     verifier(nom === "ordinateur" ? /France entière : 11,4 %/.test(t) : !/France/.test(t), `${nom} : la France entière ${nom === "ordinateur" ? "comparée" : "pas sur le téléphone (une ligne)"}`);
     verifier(await l.getByRole("button", { name: /Source|Insee/ }).count() >= 1 || /Insee/.test(t), `${nom} : la source est donnée`);
   } else {
-    verifier(/^[\d  ]+ hab\.$/.test(t.split("\n")[0]) && !/chômage/.test(t), `${nom} : la population seule, jamais un chômage inventé (${t.replace(/\n/g, " | ")})`);
+    verifier(/^[\d  ]+ hab\.( \(Insee\) · [\d  ]+ hab\. pour les comptes \(OFGL\))?$/.test(t.split("\n")[0]) && !/chômage/.test(t), `${nom} : la population seule, jamais un chômage inventé (${t.replace(/\n/g, " | ")})`);
   }
   if (nom === "mobile") {
     const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });

@@ -188,6 +188,8 @@ jobs:
           node apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
           node apps/mobile/tests/v1-2-web.mjs http://localhost:8811
           node apps/mobile/tests/theme-bascule-web.mjs http://localhost:8811
+          # 15/12/2026 (audit V4, R3) : la population du calcul de l'OFGL écrite là où le montant par habitant l'est, téléphone et ordinateur.
+          node apps/mobile/tests/populations-web.mjs http://localhost:8811
           node apps/mobile/tests/v1-1-recovery-web.mjs http://localhost:8811
           node apps/mobile/tests/installation-web.mjs http://localhost:8811
           node apps/mobile/tests/outils-web.mjs http://localhost:8811

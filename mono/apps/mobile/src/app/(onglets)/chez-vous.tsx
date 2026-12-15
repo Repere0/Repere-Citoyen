@@ -37,7 +37,7 @@ import { router, Stack } from "expo-router";
 import {
   dateFr, datePublication, decompte, euros, financementProjet, montantCourt, ordinal, parHabitant, phrasePosition,
   repartitionVote, texteDe,
-  titreLisible, nomPropre, LIBELLES, copieVoteVide, ETAT_VOTE, estParis, departementDeIndex, repartitionDepenses } from "@repere/core";
+  titreLisible, nomPropre, LIBELLES, copieVoteVide, ETAT_VOTE, estParis, departementDeIndex, repartitionDepenses, phraseDepensesParHabitant, population as populationExercice } from "@repere/core";
 import { Vide } from "../../lib/composants";
 import { QuestionRetenir } from "../../cartes/CarteMemoire";
 import { useSelection } from "../../lib/selection";
@@ -177,7 +177,7 @@ export default function ChezVous() {
                   suffixe={<Text style={{ fontSize: TYPO.chiffre.fontSize, color: couleurs.sourd }}>{"\u00a0"}€</Text>} />
                 {parts ? <BarreBudget parts={parts} /> : null}
               </View>}
-              phrase={`En ${d.exercice.an}, ${nom} a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant.`}
+              phrase={phraseDepensesParHabitant(nom, d.exercice.an, hab.depenses, d.exercice.ex)}
               /* 01/12/2026 : les deux étapes du budget sont dans Finances (ui/etape-budget.tsx), sous le total. */
               sources={<>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
@@ -208,7 +208,7 @@ export default function ChezVous() {
           {choix ? (
             <View style={{ gap: PAS }}>
               <QuestionRetenir choix={choix} />
-              <ContexteCommune court code={choix.insee} />
+              <ContexteCommune court code={choix.insee} populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} />
             </View>
           ) : null}
 
