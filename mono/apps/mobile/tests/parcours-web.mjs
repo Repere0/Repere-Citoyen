@@ -297,7 +297,14 @@ for (const largeur of [360, 390, 430]) {
       verifier(CAL.vieux.every(x => new RegExp("Agenda " + x.de + " relevé le .+, il y a " + x.age + " jours").test(m.brut)),
         `${largeur}px · Le calendrier : un relevé ancien le dit, avec sa date ${JSON.stringify(CAL.vieux)}`);
     }
-    if (action === "Qui décide") verifier(/Île-de-France Mobilités/.test(m.brut) && !/Décide : les transports/.test(m.brut), `${largeur}px · Qui décide : en Île-de-France, l'intercommunalité ne « décide » pas des transports`);
+    if (action === "Qui décide") {
+      /* 15/12/2026 (V10.1 P1-3, accordéon) : sur téléphone, l'intercommunalité est repliée par défaut ; sa phrase sur les
+         transports est dans le niveau déplié. Le lecteur l'ouvre d'un geste : le test fait ce geste, puis relit l'écran. */
+      const interco = page.locator('[aria-label*="Intercommunalité"][aria-expanded="false"]').first();
+      if (await interco.count()) { await interco.click(); await page.waitForTimeout(600); }
+      const brut = (await mesurer()).brut;
+      verifier(/Île-de-France Mobilités/.test(brut) && !/Décide : les transports/.test(brut), `${largeur}px · Qui décide : en Île-de-France, l'intercommunalité ne « décide » pas des transports`);
+    }
     verifier(preuve.test(m.brut), `${largeur}px · ${action} : l'écran répond à sa question`);
     if (action === "Sources") verifier(/Licence : /.test(m.brut) && /Les noms des députés/.test(m.brut), `${largeur}px · Sources : chaque source dit sa licence, et la source des noms des députés est citée`);
     if (action === "Qui décide") verifier(ELUS_CANTON.length >= 2 && ELUS_CANTON.every(n => m.brut.includes(n)), `${largeur}px · Qui décide : tous les élus du canton sont nommés ${JSON.stringify(ELUS_CANTON)}`);
