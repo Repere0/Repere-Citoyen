@@ -102,7 +102,14 @@ export function communesIdf(decoupage, sirens = null) {
    découvertes hors du registre et hors zone francilienne) : le nom ne rattache JAMAIS (Saint-Denis de La Réunion). */
 export function rattacher(l, { parNom, epciDep, parInsee, parSiren }, insee = null, { sirenSeul = false } = {}) {
   const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
-  if (parSiren?.has(siren)) return { ...parSiren.get(siren) };
+  if (parSiren?.has(siren)) {
+    const c = parSiren.get(siren);
+    /* Découverte hors registre (15/12/2026) : le SIREN ET le nom doivent désigner la même commune. Le jeu du GIP RECIA
+       (Centre-Val de Loire) rattachait 7 décisions à Paris par un SIRET faux. Le nom écrit commence par celui de la
+       commune (« Rosny sous Bois », « Paris »), après les mots « Ville de », « Mairie de »… retirés par cleNom. */
+    if (sirenSeul && !cleNom(l.coll_nom).startsWith(cleNom(c.nom))) return null;
+    return { ...c };
+  }
   if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
   if (sirenSeul) return null;
   const commune = parNom.get(cleNom(l.coll_nom));

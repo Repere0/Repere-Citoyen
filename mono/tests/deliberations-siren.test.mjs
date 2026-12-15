@@ -113,3 +113,14 @@ test("recherche plein texte data.gouv.fr : jeux sans schéma lus seulement avec 
   const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
   assert.ok(meta.par_source.some(s => s.source === "delib-lilas" && s.decouvert === "texte" && s.licence === "lov2"));
 });
+
+test("source découverte : le SIREN ET le nom doivent désigner la même commune (SIRET erroné d'un agrégateur hors Île-de-France)", () => {
+  /* Mesuré le 15/12/2026 : le jeu du GIP RECIA (collectivités du Centre-Val de Loire) rattachait 7 décisions à Paris par
+     SIREN. Une commune du Centre ne publie pas les délibérations de Paris : le SIRET de la source est faux. */
+  const sParis = sirenDe("75056");
+  assert.equal(rattacher({ coll_nom: "Commune de Vierzon", coll_siret: sParis + "00017" }, COMMUNES, null, { sirenSeul: true }), null);
+  assert.equal(rattacher({ coll_nom: "Ville de Paris", coll_siret: sParis + "00017" }, COMMUNES, null, { sirenSeul: true }).insee, "75056");
+  assert.equal(rattacher({ coll_nom: "MAIRIE DE ROSNY SOUS BOIS", coll_siret: sirenDe("93064") + "00011" }, COMMUNES, null, { sirenSeul: true }).insee, "93064");
+  /* Hors découverte, le SIREN seul suffit toujours (registre vérifié à la main). */
+  assert.equal(rattacher({ coll_nom: "Commune de Vierzon", coll_siret: sParis + "00017" }, COMMUNES).insee, "75056");
+});
