@@ -197,6 +197,31 @@ export default function QuiDecide() {
               </Details>
             </View>
           ) : null;
+      /* Sur téléphone (porteur, 15/12/2026, 23 h 48) : le préfet sur une ligne, nom et titre, qui ouvre sa fiche ; la
+         précision et la source restent, la carte d'élu (photo, initiales) disparaît. Ordinateur inchangé (blocPrefet). */
+      const blocPrefetCourt = prefet ? (
+            <View style={{ gap: PAS }}>
+              <Pressable onPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })}
+                accessibilityRole="button" accessibilityLabel={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
+                style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                <Text style={[TYPO.corps, { flex: 1 }]}>
+                  <Text style={{ fontFamily: POLICE.texteGras }}>{prefet.nom}</Text>{" · Préfet de région"}
+                </Text>
+                <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+              </Pressable>
+              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>
+              <Details titre="Source et contrôle">
+                <View style={{ gap: PAS }}>
+                  <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
+                  <Pressable onPress={() => ouvrirLien(prefet.url)} accessibilityRole="link"
+                    accessibilityLabel="Voir la page de la préfecture de région (site officiel)"
+                    style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+                    <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Page de la préfecture de région ↗</Text>
+                  </Pressable>
+                </View>
+              </Details>
+            </View>
+          ) : null;
       /* QUI DÉCIDE SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 9 et 10) : les cercles et les sujets à
          gauche ; à droite, le détail d'UN niveau (la commune par défaut), ouvert, sans défilement de la page. */
       if (bureau) {
@@ -317,7 +342,7 @@ export default function QuiDecide() {
           {/* 12/11/2026 (porteur) : le préfet est une carte comme les autres élus ; la source et le contrôle
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}
-          {blocPrefet}
+          {blocPrefetCourt}
           <SignalerErreur contexte={`qui décide pour ${d.nomCommune}`} donnee={`Qui décide : ${d.nomCommune}`} />
         </Page>
       );
