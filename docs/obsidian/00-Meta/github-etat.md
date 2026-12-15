@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#141](https://github.com/Repere0/Repere-Citoyen/pull/141) fix(finances): distinguer la dette (stock) des flux de l'année (V10 P0-2 bis)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
@@ -27,6 +28,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`e65d960`](https://github.com/Repere0/Repere-Citoyen/commit/e65d960910b4c4f3672f5f10a9284a29a44ae95a) 2026-12-15 — Merge pull request #140 from Repere0/fix/recherche-projets
+- [`9340745`](https://github.com/Repere0/Repere-Citoyen/commit/9340745b3700317bb0ad641e5ee02890ae9f20f7) 2026-12-15 — fix(recherche): « école Melun » trouve les projets aidés de Melun (V10 P0-2)
+- [`eb00aa5`](https://github.com/Repere0/Repere-Citoyen/commit/eb00aa547250592fd9a014b2621233d07390f6c1) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`78fea50`](https://github.com/Repere0/Repere-Citoyen/commit/78fea50b2e45db200214bf87040988a50b051ceb) 2026-12-15 — Merge pull request #139 from Repere0/fix/resultat-des-votes
 - [`521e012`](https://github.com/Repere0/Repere-Citoyen/commit/521e012b4311b2a3d06658a7d9769a7d0a7a03bc) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`7d6cfba`](https://github.com/Repere0/Repere-Citoyen/commit/7d6cfba67f3618497d7d754e7d9ac549d1eb5b2c) 2026-12-15 — Collecte du 15/12/2026
@@ -39,7 +43,4 @@ genere: true
 - [`37d743a`](https://github.com/Repere0/Repere-Citoyen/commit/37d743a23c67f91c99a601d2b3678b6ec8c503ad) 2026-12-15 — fix(deliberations): source découverte, le SIREN ET le nom doivent désigner la même commune
 - [`ddf56db`](https://github.com/Repere0/Repere-Citoyen/commit/ddf56db80a420e9ab8a63de0ac14f1a8b6b5e8ef) 2026-12-15 — feat(deliberations): recherche plein texte sur data.gouv.fr, licence déclarée obligatoire (porteur : « chercher d'autres sources »)
 - [`864e9b6`](https://github.com/Repere0/Repere-Citoyen/commit/864e9b65efc3151dd322532a2cf100b2efef8539) 2026-12-15 — fix(batch): échappement des cellules de SOURCES.md (alerte CodeQL élevée) ; l'essai des délibérations écrit son nombre de communes avant d'échouer
-- [`03d21dc`](https://github.com/Repere0/Repere-Citoyen/commit/03d21dc8d3a8d0aeafab3a8465bb8a06d55254c6) 2026-12-15 — fix(batch): liste des tests de pnpm test réparée après la fusion en lot (six tests étaient hors des guillemets)
-- [`f9c80f1`](https://github.com/Repere0/Repere-Citoyen/commit/f9c80f15ea50f927b0153433a5833ee740119271) 2026-12-15 — Merge branch 'feat/deliberations-30-communes' into feat/v8-batch
-- [`fabf3bd`](https://github.com/Repere0/Repere-Citoyen/commit/fabf3bde0b42a8ae61a7ab25c647029bc27b5467) 2026-12-15 — Merge branch 'fix/mention-odbl' into feat/v8-batch
 
