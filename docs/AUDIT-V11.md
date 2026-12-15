@@ -159,3 +159,16 @@ dans le code.
 - `modifier-repere` : non invoqué — Phase 0 ne modifie ni code ni données (seul ce document est ajouté).
 - `prouver-une-garde` : sans objet (aucune garde écrite).
 - Lecture faite par le modèle de la session ; pas de délégation.
+
+## Décisions du porteur (15/12/2026, 23 h 46)
+
+| # | Décision |
+|---|---|
+| D1 | Résumés « En clair » déjà validés : gardés. Nouveaux documents V11 : titres simplifiés par règle, résumés écrits à la main ou extraits structurés. Aucun contenu IA affiché sans validation humaine. |
+| D2 | Deux niveaux de relation : `official` et `thematic` ; `verified` abandonné. Toute relation `thematic` porte une justification (ex. « correspondance de mots-clés », « source secondaire »). |
+| D3 | Barre et décompte pour/contre/abstention retirés de la fiche élu ; la liste des votes, position écrite par vote, reste. |
+| D4 | Fusion permise pour ce sprint si CI verte + captures web et mobile dans la PR. Validation explicite du porteur si la PR touche un invariant, un choix éditorial ou un ADR. Silence de 24 h + CI verte + captures = acceptation tacite. |
+| D5 | Version PC dégelée pour les seules pages documentaires V11 : question, scrutin, fiche élu, rapport, réunion. |
+| D6 | Phase par phase, validation entre chaque. Cible : semaine 1 Phase 1, semaine 2 Phases 2-3, semaine 3 Phases 4-5. Tâches planifiées : doc et audit seulement. |
+
+Ajouts à la Phase 2 (P0) : fiche élu unique (`elu` / `annuaire-fiche`), lien scrutin → député, tous les votes publics sur la fiche député.
