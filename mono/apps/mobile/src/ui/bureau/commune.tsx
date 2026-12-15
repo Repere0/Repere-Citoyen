@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt, population as populationExercice } from "@repere/core";
+import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
@@ -191,7 +191,11 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <Titre texte="Projets aidés par l'État" />
               {projets.map((x, i) => {
                 const f = financementProjet(x.p);
-                return <Text key={i} style={TYPO.corps} numberOfLines={2}>{String(x.p?.intitule || "")}{x.p?.annee ? ` (${x.p.annee})` : ""}{(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}</Text>;
+                /* V10.1 P1-2 (15/12/2026) : le navigateur coupait l'intitulé à deux lignes au milieu d'un mot (mesuré). Il est
+                   abrégé à la fin d'un mot (extraitIntitule) ; le lecteur d'écran entend l'intitulé entier. */
+                const entier = String(x.p?.intitule || "");
+                const suite = `${x.p?.annee ? ` (${x.p.annee})` : ""}${(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}`;
+                return <Text key={i} testID="projet-bureau" style={TYPO.corps} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
               })}
             </View>
           ) : null}
