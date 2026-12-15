@@ -19,8 +19,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, filtrerQuestions, de } from "@repere/core";
-import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
+import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
+import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
 import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Vide } from "../lib/composants";
@@ -41,6 +41,8 @@ type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
 type Charge<T> = { etat: string; liste: T[] };
 type Decision = { id: string; insee: string; date: string; sujet: string; matiere?: string | null; numero?: string | null };
+type Projet = { annee: number; dispositif?: string; intitule: string; subvention?: number };
+type SourceProjets = { producteur?: string; licence?: string; mis_a_jour_le?: string };
 type QuestionEcrite = { uid: string; n: string; d?: string; ministere?: string | null; analyse?: string | null; auteur?: { nom?: string | null } };
 /* Questions écrites : au plus tant de correspondances comptées (filtrerQuestions part des plus récentes). */
 const MAX_QE = 500;
@@ -94,6 +96,10 @@ export default function Recherche() {
      l'index des questions écrites davantage). */
   const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null }>({ etat: EN_COURS, liste: [], pour: null });
   const [ecrites, setEcrites] = useState<Charge<QuestionEcrite>>({ etat: EN_COURS, liste: [] });
+  /* V10 P0-2 (15/12/2026) : les projets aidés par l'État de la commune choisie. Le paquet est départemental
+     (adresseProjets) : aucune adresse ne dit au serveur quelle commune est cherchée. */
+  const [projets, setProjets] = useState<{ etat: string; paquet: { communes?: Record<string, Projet[]> } | null }>({ etat: EN_COURS, paquet: null });
+  const [srcProjets, setSrcProjets] = useState<SourceProjets | null>(null);
   const [decisionsDemandees, setDecisionsDemandees] = useState(false);
   useEffect(() => { if (filtre.trim().length >= 2) setDecisionsDemandees(true); }, [filtre]);
   useEffect(() => {
@@ -118,6 +124,17 @@ export default function Recherche() {
     return () => { vivant = false; };
   }, [decisionsDemandees, choix]);
   useEffect(() => {
+    if (!decisionsDemandees || !choix) return undefined;
+    let vivant = true;
+    setProjets({ etat: EN_COURS, paquet: null });
+    chargerProjets(choix.dep).then(r => {
+      if (!vivant) return;
+      const p = r.donnees as { communes?: Record<string, Projet[]> } | null;
+      setProjets({ etat: p && p.communes ? ETATS.SERVI : r.etat, paquet: p && p.communes ? p : null });
+    }, () => { if (vivant) setProjets({ etat: ETATS.ECHEC, paquet: null }); });
+    return () => { vivant = false; };
+  }, [decisionsDemandees, choix]);
+  useEffect(() => {
     if (!cpTape || codesPostaux) return undefined;
     let vivant = true;
     chargerCodesPostaux().then(r => {
@@ -139,7 +156,10 @@ export default function Recherche() {
     });
     chargerIndex().then(r => {
       /* Index malformé (27/11/2026) : une liste vide, jamais undefined (sinon .find plus bas laisse une page blanche). */
-      if (vivant && r.donnees) { const l = (r.donnees as { departements?: unknown }).departements; setDepartements(Array.isArray(l) ? (l as Departement[]) : []); }
+      if (vivant && r.donnees) {
+        const l = (r.donnees as { departements?: unknown }).departements; setDepartements(Array.isArray(l) ? (l as Departement[]) : []);
+        const sp = (r.donnees as { sources?: { projets?: SourceProjets } }).sources?.projets; setSrcProjets(sp ?? null);
+      }
     });
     chargerFiches().then(({ etat, fiches }) => {
       if (vivant) setElus({ etat, liste: fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`) })) });
@@ -178,12 +198,15 @@ export default function Recherche() {
       .filter(x => duTheme(x.ministere ?? "") && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? "")) : [];
     /* Délibérations de la commune choisie, questions écrites : les règles de leurs écrans, sans thème (rangement propre). */
-    const dl = !theme && cherches.length && choix ? deliberationsCommune({ decisions: paquet.liste }, choix.insee, { saisie: filtre }) as Decision[] : [];
+    /* « école Melun » : le nom de la commune choisie désigne le lieu, pas le sujet (motsDuSujet). */
+    const sujet = choix ? motsDuSujet(filtre, choix.nom).join(" ") : filtre;
+    const dl = !theme && cherches.length && choix && sujet ? deliberationsCommune({ decisions: paquet.liste }, choix.insee, { saisie: sujet }) as Decision[] : [];
+    const pj = !theme && cherches.length && choix ? projetsCommune(projets.paquet, choix.insee, { saisie: filtre, nomCommune: choix.nom }) as Projet[] : [];
     const delibCommune = !theme && choix ? paquet.liste.some(d => d && d.insee === choix.insee) : false;
     const qe = !theme && cherches.length ? filtrerQuestions(ecrites.liste, filtre, MAX_QE) as QuestionEcrite[] : [];
     return { communes: c, suggestions: rc.suggestions as Ligne[], codePostal: rc.codePostal as { saisi: string; disponible: boolean } | null, elus: e, scrutins: s, questions: q,
-      deliberations: dl, delibCommune, ecrites: qe };
-  }, [filtre, theme, communes, elus, scrutins, questions, codesPostaux, paquet, ecrites, choix]);
+      deliberations: dl, delibCommune, ecrites: qe, projets: pj, sujet: choix ? saisieDuSujet(filtre, choix.nom) : filtre.trim() };
+  }, [filtre, theme, communes, elus, scrutins, questions, codesPostaux, paquet, ecrites, choix, projets]);
 
   const nomDep = (insee: string) => {
     const code = departementDe(insee);
@@ -204,12 +227,12 @@ export default function Recherche() {
   /* L'accueil lit le paramètre « toutes » : il ouvre la liste complète des communes. */
   const voirToutes = () => router.navigate({ pathname: "/", params: { toutes: String(Date.now()) } });
 
-  const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites] : [ecrites]) : [];
+  const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites, { etat: projets.etat }] : [ecrites]) : [];
   const tousCharges = [communes, elus, scrutins, questions, ...sourcesDecisions].every(x => x.etat !== EN_COURS);
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
-    + resultats.deliberations.length + resultats.ecrites.length === 0;
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length === 0;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -307,6 +330,26 @@ export default function Recherche() {
         </Section>
       ) : null}
 
+      {/* V10 P0-2 (15/12/2026) : les projets aidés par l'État de la commune choisie, trouvés par leur intitulé. Le test
+          central (« école Melun ») : ils étaient dans Repère, la recherche n'y menait pas. */}
+      {resultats !== null && resultats.projets.length > 0 && choix ? (
+        <Section titre={`Projets aidés par l'État ${de(choix.nom)}`} source={ETATS.SERVI} total={resultats.projets.length}>
+          {resultats.projets.slice(0, PAR_SECTION).map((p, i) => {
+            const aide = typeof p.subvention === "number" ? `${montantEngage(p)} en ${p.annee}` : `Aide de l'État en ${p.annee}, montant non publié`;
+            return (
+              <Resultat key={`${p.annee}-${i}-${p.intitule}`} icone="construct-outline" etiquette={`Projet aidé : ${p.intitule}. ${aide}. Voir les projets aidés.`}
+                titre={p.intitule} detail={`${aide}${p.dispositif ? ` · ${p.dispositif}` : ""}`}
+                onPress={() => router.push({ pathname: "/finances", params: { detail: "1", projets: resultats.sujet } })} />
+            );
+          })}
+          {srcProjets ? (
+            <Text testID="source-projets-recherche" style={TYPO.note}>
+              Source : {srcProjets.producteur ?? "producteur non précisé"}{srcProjets.licence ? `, ${srcProjets.licence}` : ""}{srcProjets.mis_a_jour_le ? `, mise à jour du ${dateFr(srcProjets.mis_a_jour_le)}` : ""}.
+            </Text>
+          ) : null}
+        </Section>
+      ) : null}
+
       {/* Audit V4 (R2, 15/12/2026) : les décisions. Une commune qui ne publie pas ses délibérations le dit (invariant 5). */}
       {resultats !== null && !theme && cherches.length > 0 && choix && decisionsDemandees ? (
         resultats.deliberations.length > 0 || paquet.etat !== ETATS.SERVI ? (
@@ -314,7 +357,7 @@ export default function Recherche() {
             {resultats.deliberations.slice(0, PAR_SECTION).map(x => (
               <Resultat key={x.id} icone="document-text-outline" etiquette={`Délibération du ${dateFr(x.date)} : ${x.sujet}. Ouvrir les délibérations.`}
                 titre={x.sujet} detail={`${dateFr(x.date)}${x.numero ? ` · n° ${x.numero}` : ""} · conseil municipal`}
-                onPress={() => router.push({ pathname: "/deliberations", params: { q: filtre.trim() } })} />
+                onPress={() => router.push({ pathname: "/deliberations", params: { q: resultats.sujet } })} />
             ))}
           </Section>
         ) : !resultats.delibCommune ? (
