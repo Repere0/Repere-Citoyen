@@ -228,7 +228,8 @@ def telecharger_une_fois(src, ouvrir=None):
     ouvrir = ouvrir or urllib.request.urlopen
     debut = time.time()
     dest = os.path.join(DEST, src["fichier"])
-    rec = {"cle": src["cle"], "titre": src["titre"], "url": src["url"],
+    # 15/12/2026 : la cadence voyage dans le journal ; mono/scripts/verifier-collectes.mjs en tire le seuil de retard.
+    rec = {"cle": src["cle"], "titre": src["titre"], "url": src["url"], "cadence": src.get("cadence"),
            "tentee_le": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     try:
         req = urllib.request.Request(src["url"], headers={

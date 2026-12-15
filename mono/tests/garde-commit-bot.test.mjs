@@ -13,7 +13,7 @@ const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "..", "scripts", "g
 
 test("les sorties habituelles de la collecte passent (mesure : les commits du bot du 25 au 30/11/2026)", () => {
   assert.deepEqual(horsListe([
-    "data/auto/actus-brouillon.md", "data/etat_collecte.json", "data/journal_collecte.json", "data/empreintes-publication.json",
+    "data/auto/actus-brouillon.md", "data/etat_collecte.json", "data/etat_collectes.json", "data/journal_collecte.json", "data/empreintes-publication.json",
     "data/presidentielle-2027/candidats.json", "docs/schema_acteurs.md", "docs/schema_dossiers.md",
     "mono/scripts/deputes.json", "mono/scripts/noms-communes.json", "mono/scripts/projets.json", "mono/data/index.json",
   ]), []);
