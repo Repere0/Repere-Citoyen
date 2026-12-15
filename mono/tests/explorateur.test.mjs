@@ -5,13 +5,19 @@ import { serieBudget, rechercheDocumentaire, extrait, AGREGAT_MEDIANE } from "..
 
 /* [population, m0, hab0, m1, hab1, ...] : recettes (0), dépenses totales (1), dette (2). */
 const fiche = { comptes: { "2021": [100, 1, 10, 2, 20, 3, 30], "2024": [100, 1, 11, 2, 22, null, null], "2025": [100, 1, 12, null, null, 4, 40] } };
-const idf = { exercices: { "2021": { mediane: 19, n: 1200 }, "2024": { mediane: 25, n: 1210 } } };
+/* V10.1 P1-4 (15/12/2026, décision du porteur) : la médiane est celle de la strate (100 habitants : moins de 500). */
+const strate = { cle: "0-499", libelle: "de moins de 500 habitants" };
+const idf = { exercices: { "2021": { mediane: 999, n: 1250, strates: { "0-499": { mediane: 19, n: 270, total: 270 } } },
+  "2024": { mediane: 999, n: 1250, strates: { "0-499": { mediane: 25, n: 271, total: 271 } } } } };
 
-test("série : les exercices publiés seulement, jamais une année inventée ; la médiane pour les dépenses totales seulement", () => {
-  assert.deepEqual(serieBudget(fiche, AGREGAT_MEDIANE, idf), [
-    { an: "2021", commune: 20, mediane: 19, n: 1200 },
-    { an: "2024", commune: 22, mediane: 25, n: 1210 },
+test("série : les exercices publiés seulement, jamais une année inventée ; la médiane DE LA STRATE, pour les dépenses totales seulement", () => {
+  assert.deepEqual(serieBudget(fiche, AGREGAT_MEDIANE, idf, "77001"), [
+    { an: "2021", commune: 20, mediane: 19, n: 270, strate: { ...strate } },
+    { an: "2024", commune: 22, mediane: 25, n: 271, strate: { ...strate } },
   ]);
+  /* Sans médiane de strate publiée : null, jamais un repli sur la médiane brute de la région (999). */
+  const sansStrates = { exercices: { "2021": { mediane: 999, n: 1250 } } };
+  assert.equal(serieBudget(fiche, AGREGAT_MEDIANE, sansStrates, "77001")[0].mediane, null);
   /* La dette : pas de médiane pré-calculée, et 2024 n'est pas publiée. */
   assert.deepEqual(serieBudget(fiche, 2, idf).map(p => [p.an, p.commune, p.mediane]), [["2021", 30, null], ["2025", 40, null]]);
   assert.deepEqual(serieBudget(null, 1, idf), []);

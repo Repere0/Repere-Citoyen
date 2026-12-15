@@ -58,7 +58,7 @@ import { HeroBureau } from "../ui/bureau/hero";
 import { LARGEUR_TABLETTE, useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de, que } from "@repere/core";
+import { de, population, que } from "@repere/core";
 import { BoutonContour } from "../ui/liens-premium";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
@@ -76,7 +76,7 @@ type Index = { departements: { code: string; nom?: string }[]; agregats?: unknow
    evolution) et la commune mediane de la region (D23, A1) ; la consequence,
    lue dans les memes comptes (salaires, investissement par habitant, publies par
    l'OFGL) ; la source. Une couche sans donnee n'est pas affichee. */
-type Argent = { nom: string; an: string; depenses: number; avant: { an: string; depenses: number } | null; repartition: { sal: number; inv: number; aut: number } | null };
+type Argent = { nom: string; an: string; depenses: number; pop: number | null; avant: { an: string; depenses: number } | null; repartition: { sal: number; inv: number; aut: number } | null };
 /* D21 : le dernier vote publie du depute de la commune retenue. « partagee » : la commune
    est sur plusieurs circonscriptions, le depute depend de l'adresse (aucun n'est choisi). */
 type VoteVu = { depute: string; acteur: string; circo: number; position: string; d: string; t: string; dec?: Record<string, string>; lien?: string } | { partagee: number };
@@ -389,7 +389,7 @@ export default function Accueil() {
       const evo = fiche ? evolution(fiche, index.agregats) : null;
       const habAvant = evo && ex && !evo.perimetreChange && evo.an2 === ex.an ? parHabitant(fiche.comptes[evo.an1]) : null;
       setArgent(ex && hab && typeof hab.depenses === "number" ? {
-        nom: cible.nom, an: ex.an, depenses: hab.depenses,
+        nom: cible.nom, an: ex.an, depenses: hab.depenses, pop: population(ex.ex),
         avant: habAvant && typeof habAvant.depenses === "number" && evo ? { an: evo.an1, depenses: habAvant.depenses } : null,
         /* 27/11/2026 : sur les montants totaux, comme Finances (avant : par habitant, 1 € d'écart dans 46 communes). */
         repartition: repartitionDepenses(ex.ex),
@@ -400,7 +400,8 @@ export default function Accueil() {
   const exemple = cible === EXEMPLE;
   /* D23, A1 : la commune mediane de la region, pour le meme exercice que le chiffre. */
   const moyenne = useMoyenneDepenses(index, departementDe(cible.insee), argent ? argent.an : null);
-  const comparaison = argent && moyenne ? phrasesMoyenne(argent.nom, argent.depenses, moyenne) : null;
+  /* V10.1 P1-4 : la médiane des communes de sa strate de population (DGCL), plus la médiane brute de la région. */
+  const comparaison = argent && moyenne ? phrasesMoyenne(argent.nom, argent.depenses, moyenne, { insee: cible.insee, pop: argent.pop }) : null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const urlComptes: string | null = (index as any)?.sources?.comptes?.url ?? null;
   /* La répartition de 100 € (salaires, investissement, autres) : la règle unique de core (repartitionDepenses). */
@@ -477,7 +478,7 @@ export default function Accueil() {
                       </View>
                     ) : null}
                     {comparaison || argent.avant || repartition ? (
-                      <Details titre={moyenne ? titreEcart(argent.depenses, moyenne) : "Le détail des dépenses"} couleur={D.encre} lien={D.encre}>
+                      <Details titre={moyenne ? titreEcart(argent.depenses, moyenne, { insee: cible.insee, pop: argent.pop }) : "Le détail des dépenses"} couleur={D.encre} lien={D.encre}>
                         {moyenne ? (
                           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                             <Text style={s.contexte}>{comparaison ? comparaison.rapport : ""}</Text>

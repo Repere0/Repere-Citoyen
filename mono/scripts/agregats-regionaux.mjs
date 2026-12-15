@@ -17,7 +17,7 @@
  * (843 Ko bruts, 238 Ko compresses) pour calculer une seule valeur. */
 import fs from "node:fs";
 import path from "node:path";
-import { medianeParHabitant } from "../packages/core/src/index.js";
+import { medianeParHabitant, medianeParStrate } from "../packages/core/src/index.js";
 
 const SORTIE = process.argv[2] || "./data";
 const lire = f => JSON.parse(fs.readFileSync(path.join(SORTIE, f), "utf8"));
@@ -33,6 +33,7 @@ const sortie = {
   genere_le: index.genere_le || null,
   agregat: "Dépenses totales par habitant",
   methode: "médiane des communes qui publient le montant pour l'exercice ; rien sous 80 % de couverture",
+  methode_strates: "même médiane, commune par strate de population de la DGCL (coupures à 500, 2 000, 3 500, 5 000, 10 000, 20 000, 50 000, 100 000 habitants ; population publiée par l'OFGL avec l'exercice) ; Paris à part ; au moins 5 communes",
   source: index.sources && index.sources.comptes ? index.sources.comptes : null,
   regions: {},
 };
@@ -49,7 +50,9 @@ for (const [code, r] of regions) {
   const exercices = {};
   for (const an of [...ans].sort()) {
     const m = medianeParHabitant(paquets, 1, an);
-    if (m) exercices[an] = { mediane: m.mediane, moyenne: m.moyenne, n: m.n, total: m.total };
+    /* V10.1 P1-4 (15/12/2026) : la médiane de chaque strate de population (DGCL), pour comparer une commune à celles
+       de sa taille ; au moins 5 communes par strate (@repere/core, medianeParStrate). */
+    if (m) exercices[an] = { mediane: m.mediane, moyenne: m.moyenne, n: m.n, total: m.total, strates: medianeParStrate(paquets, 1, an) };
   }
   if (Object.keys(exercices).length) sortie.regions[code] = { nom: r.nom, exercices };
 }

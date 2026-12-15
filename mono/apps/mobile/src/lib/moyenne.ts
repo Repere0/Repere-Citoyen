@@ -9,23 +9,26 @@
  * Les phrases disent « plus que », « moins que », « comme » : jamais un rang, jamais un
  * jugement (invariant 3 amende). */
 import { useEffect, useState } from "react";
-import { medianeParHabitant } from "@repere/core";
+import { medianeDeStrate, medianeParHabitant, medianeParStrate, phrasesStrate } from "@repere/core";
 import { chargerAgregatsRegionaux, chargerDepartement } from "./donnees";
 
-export type Moyenne = { mediane: number; n: number; total: number; an: string; region: string };
+/* `strates` (V10.1 P1-4, 15/12/2026) : la médiane de chaque strate de population (DGCL). La comparaison affichée est
+   désormais celle de la strate de la commune ; la médiane brute de la région ne sert plus de point de comparaison. */
+type Strates = Record<string, { mediane: number; n: number; total: number }>;
+export type Moyenne = { mediane: number; n: number; total: number; an: string; region: string; strates?: Strates };
 type Dep = { code: string; region?: string; region_code?: string | null };
 const enCours = new Map<string, Promise<Moyenne | null>>();
 
 /* V15 bloc 4 : d'abord le fichier pre-calcule par la chaine de publication
    (agregats-regionaux.json, environ 1 Ko compresse). S'il manque (publication anterieure
    a ce fichier), repli : le calcul sur les departements de la region, comme avant. */
-type Agregats = { regions?: Record<string, { nom?: string; exercices?: Record<string, { mediane: number; n: number; total: number }> }> };
+type Agregats = { regions?: Record<string, { nom?: string; exercices?: Record<string, { mediane: number; n: number; total: number; strates?: Strates }> }> };
 function calculer(deps: Dep[], region: string, an: string, code: string, recalcul: boolean): Promise<Moyenne | null> {
   if (__DEV__) console.time(`comparaison ${code} ${an}`);
   const fin = <T,>(v: T) => { if (__DEV__) console.timeEnd(`comparaison ${code} ${an}`); return v; };
   return chargerAgregatsRegionaux().then(r => {
     const e = r.donnees ? (r.donnees as Agregats).regions?.[code]?.exercices?.[an] : undefined;
-    if (e && typeof e.mediane === "number") return fin({ mediane: e.mediane, n: e.n, total: e.total, an, region });
+    if (e && typeof e.mediane === "number") return fin({ mediane: e.mediane, n: e.n, total: e.total, an, region, strates: e.strates });
     /* V20 : sans fichier pre-calcule, le recalcul (tous les departements de la region, ~250 Ko
        compresses en IDF) n'est fait que si l'ecran le demande expressement (budget). */
     return recalcul ? recalculer(deps, region, an).then(fin) : fin(null);
@@ -37,7 +40,7 @@ function recalculer(deps: Dep[], region: string, an: string): Promise<Moyenne | 
     if (rs.some(r => !r.donnees)) return null;
     /* A1 : la mediane, pas la moyenne (tiree par les petits villages). */
     const m = medianeParHabitant(rs.map(r => r.donnees), 1, an);
-    return m ? { mediane: m.mediane, n: m.n, total: m.total, an, region } : null;
+    return m ? { mediane: m.mediane, n: m.n, total: m.total, an, region, strates: medianeParStrate(rs.map(r => r.donnees), 1, an) as Strates } : null;
   }).catch(() => null);
 }
 
@@ -60,31 +63,28 @@ export function useMoyenneDepenses(index: { departements?: Dep[] } | null | unde
   return m;
 }
 
-/* « d'Île-de-France », « de la région Normandie » */
-const deRegion = (r: string) => (r === "Île-de-France" ? "d'Île-de-France" : `de la région ${r}`);
 export const fr1 = (x: number) => x.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: x % 1 ? 1 : 0 });
 
-/* A1 / A3 : la comparaison a la commune mediane. « fois » arrondi au dixieme ; entre 0,95 et
-   1,05 on dit « comme ». Aucun mot de jugement (invariant 3 amende). */
-/* TITRE-CONCLUSION (V29 bloc 4) : l'écart à la commune médiane, en euros par habitant, calculé
-   sur les montants lus. Pas de « de plus » ni « de moins » écrits à la main : le signe décide. */
-export function titreEcart(valeur: number, m: Moyenne): string {
-  const ecart = Math.round(valeur - m.mediane);
-  const dr = deRegion(m.region);
-  if (Math.abs(ecart) < 1) return `Comme la commune médiane ${dr}`;
+/* TITRE-CONCLUSION : l'écart à la médiane des communes de sa taille, en euros par habitant. Le signe décide. */
+export function titreEcart(valeur: number, m: Moyenne, { insee, pop }: { insee: string | null; pop: number | null }): string {
+  const s = medianeDeStrate({ strates: m.strates }, pop, insee) as { mediane: number } | null;
+  if (!s) return "Le détail des dépenses";
+  const ecart = Math.round(valeur - s.mediane);
+  if (Math.abs(ecart) < 1) return "Comme la médiane des communes de sa taille";
   const somme = `${Math.abs(ecart).toLocaleString("fr-FR")} €`;
-  return ecart > 0
-    ? `${somme} de plus par habitant que la commune médiane ${dr}`
-    : `${somme} de moins par habitant que la commune médiane ${dr}`;
+  return ecart > 0 ? `${somme} de plus par habitant que la médiane des communes de sa taille`
+    : `${somme} de moins par habitant que la médiane des communes de sa taille`;
 }
 
-export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne) {
-  const r = Math.round((valeur / m.mediane) * 10) / 10;
-  const dr = deRegion(m.region);
-  return {
-    court: `Médiane ${m.region} : ${m.mediane.toLocaleString("fr-FR")} €`,
-    position: r >= 1.05 ? `${nom} est au-dessus de la commune médiane ${dr}.` : r <= 0.95 ? `${nom} est en dessous de la commune médiane ${dr}.` : `${nom} est au niveau de la commune médiane ${dr}.`,
-    rapport: r >= 0.95 && r <= 1.05 ? `Comme la commune médiane ${dr}` : `${fr1(r)} fois la commune médiane ${dr}`,
-    note: `Calcul Repère : sur ${m.n.toLocaleString("fr-FR")} communes en ${m.an}, la moitié dépense moins de ${m.mediane.toLocaleString("fr-FR")} € par habitant, l'autre moitié plus.`,
-  };
+/* V10.1 P1-4 (décision du porteur du 15/12/2026) : la comparaison se fait à la médiane des communes de la MÊME strate
+   de population (DGCL), plus à la médiane brute de la région. Sans médiane de strate (moins de 5 communes, Paris) :
+   `absente` porte la phrase vraie, et aucun chiffre n'est comparé (invariant 5). Une seule règle : @repere/core. */
+export type PhrasesComparaison = { court: string; ecart: string; position: string; rapport: string; note: string; absente?: string };
+export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee, pop }: { insee: string | null; pop: number | null }): PhrasesComparaison | null {
+  /* Fichier publié avant les strates (la collecte ne l'a pas encore refait) : rien plutôt qu'une phrase fausse
+     (« moins de 5 communes ») ou un repli sur la médiane brute. */
+  if (!m.strates) return null;
+  const s = medianeDeStrate({ strates: m.strates }, pop, insee) as { mediane: number; n: number; strate: { libelle: string } } | null;
+  const p = phrasesStrate(nom, valeur, s ? { ...s, an: m.an, region: m.region } : null, { insee, pop, region: m.region }) as Partial<PhrasesComparaison> & { absente?: string };
+  return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : (p as PhrasesComparaison);
 }

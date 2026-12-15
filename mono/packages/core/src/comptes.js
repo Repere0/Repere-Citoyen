@@ -173,3 +173,81 @@ export function phraseDepensesParHabitant(nom, an, depenses, ex) {
   const m = mentionPopulationComptes(ex);
   return m ? `${base} (${m}).` : `${base}.`;
 }
+
+/* LES STRATES DE POPULATION (V10.1 P1-4, décision du porteur du 15/12/2026). Celles de la DGCL pour les finances des
+ * communes (« Les finances des communes », comptes de gestion) : coupures à 500, 2 000, 3 500, 5 000, 10 000, 20 000,
+ * 50 000 et 100 000 habitants. La population est celle que l'OFGL publie avec l'exercice, la même que celle du montant
+ * par habitant. Paris (75056) n'entre dans aucune strate : commune et département à la fois, sans équivalent. */
+export const STRATES_DGCL = [[0, 499], [500, 1999], [2000, 3499], [3500, 4999], [5000, 9999], [10000, 19999], [20000, 49999], [50000, 99999], [100000, Infinity]];
+export const STRATE_MIN = 5;
+const milliers = n => n.toLocaleString("fr-FR").replace(/[  ]/g, " ");
+/** @param {number | null | undefined} pop @param {string | null} [insee] */
+export function strateDe(pop, insee = null) {
+  if (insee === "75056" || !(pop > 0)) return null;
+  const s = STRATES_DGCL.find(([a, b]) => pop >= a && pop <= b);
+  if (!s) return null;
+  const [a, b] = s;
+  return b === Infinity
+    ? { cle: `${a}+`, libelle: `de ${milliers(a)} habitants ou plus` }
+    : { cle: `${a}-${b}`, libelle: a === 0 ? `de moins de ${milliers(b + 1)} habitants` : `de ${milliers(a)} à ${milliers(b)} habitants` };
+}
+/* La médiane d'un montant par habitant, strate par strate. Même règle que medianeParHabitant (couverture d'au moins
+ * COUVERTURE_MIN), et au moins STRATE_MIN communes : en dessous, pas de médiane (la strate est absente du résultat). */
+export function medianeParStrate(paquets, agregat, an) {
+  const par = new Map();
+  for (const p of paquets || []) {
+    if (!p || !p.communes) continue;
+    for (const [insee, c] of Object.entries(p.communes)) {
+      const ex = c && c.comptes ? c.comptes[an] : null;
+      const s = ex ? strateDe(population(ex), insee) : null;
+      if (!s) continue;
+      const e = par.get(s.cle) || { vals: [], total: 0 };
+      e.total++;
+      const v = valeur(ex, agregat);
+      if (v && typeof v.hab === "number") e.vals.push(v.hab);
+      par.set(s.cle, e);
+    }
+  }
+  const r = {};
+  for (const [cle, e] of par) {
+    if (e.vals.length < STRATE_MIN || e.vals.length / e.total < COUVERTURE_MIN) continue;
+    r[cle] = { mediane: Math.round(mediane(e.vals)), n: e.vals.length, total: e.total };
+  }
+  return r;
+}
+/* La médiane de la strate d'une commune, lue dans l'exercice d'agregats-regionaux.json. Aucune médiane pour sa strate
+ * (moins de STRATE_MIN communes), ou Paris : null. Jamais de repli sur la médiane brute de la région : c'est elle que la
+ * décision du 15/12/2026 remplace. */
+export function medianeDeStrate(exercice, pop, insee) {
+  const s = strateDe(pop, insee);
+  const e = s && exercice && exercice.strates ? exercice.strates[s.cle] : null;
+  return e && typeof e.mediane === "number" ? { mediane: e.mediane, n: e.n, total: e.total, strate: s } : null;
+}
+const unDecimal = x => x.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: x % 1 ? 1 : 0 });
+const deRegionStrate = r => (r === "Île-de-France" ? "d'Île-de-France" : `de la région ${r}`);
+/* Les phrases de la comparaison par strate. « comme », « au-dessus », « en dessous », « fois » : des faits, aucun mot
+ * de rang (invariant 3, ADR 0002). `m` : { mediane, n, strate: { libelle }, an, region } ; null : la phrase d'absence. */
+/** @param {string} nom @param {number} valeur @param {any} m
+ *  @param {{ insee?: string | null, pop?: number | null, region?: string }} [opts] */
+export function phrasesStrate(nom, valeur, m, { insee = null, pop = null, region = "Île-de-France" } = {}) {
+  if (!m) {
+    const s = strateDe(pop, insee);
+    const dr = deRegionStrate(region);
+    return { absente: insee === "75056"
+      ? "Paris est à la fois une commune et un département : aucune commune d'Île-de-France n'a sa taille ni ses compétences. Repère ne la compare pas."
+      : s ? `Moins de ${STRATE_MIN} communes ${dr} ${s.libelle} publient ce montant : Repère ne calcule pas de médiane sur si peu de communes.`
+        : "La population de la commune n'est pas publiée avec ses comptes : Repère ne peut pas la comparer aux communes de sa taille." };
+  }
+  const dr = deRegionStrate(m.region);
+  const r = Math.round((valeur / m.mediane) * 10) / 10;
+  const pct = Math.round(((valeur - m.mediane) / m.mediane) * 100);
+  const egal = r >= 0.95 && r <= 1.05;
+  return {
+    court: `Communes ${m.strate.libelle} ${dr} : médiane ${milliers(m.mediane)} €`,
+    ecart: `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct)} %`,
+    position: egal ? `${nom} est au niveau de la médiane des communes de sa taille.`
+      : r > 1 ? `${nom} est au-dessus de la médiane des communes de sa taille.` : `${nom} est en dessous de la médiane des communes de sa taille.`,
+    rapport: egal ? "Comme la médiane des communes de sa taille" : `${unDecimal(r)} fois la médiane des communes de sa taille`,
+    note: `Calcul Repère, comparaison factuelle, aucune commune n'est rangée : sur ${milliers(m.n)} communes ${dr} ${m.strate.libelle} en ${m.an}, la moitié dépense moins de ${milliers(m.mediane)} € par habitant, l'autre moitié plus. Strates de population de la DGCL ; population publiée par l'OFGL avec les comptes.`,
+  };
+}

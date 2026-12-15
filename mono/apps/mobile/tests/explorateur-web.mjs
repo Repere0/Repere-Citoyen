@@ -7,7 +7,10 @@ const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
-const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2021": { mediane: 1500, n: 1200, total: 1265 }, "2024": { mediane: 1600, n: 1210, total: 1265 }, "2025": { mediane: 1650, n: 1215, total: 1265 } } } } };
+/* V10.1 P1-4 (15/12/2026) : la médiane de la strate de Melun (20 000 à 49 999 habitants) ; la médiane brute de la région
+   (1 500, 1 600, 1 650) n'est plus un point de comparaison et ne doit pas s'afficher. */
+const strate = m => ({ "20000-49999": { mediane: m, n: 131, total: 131 } });
+const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2021": { mediane: 1500, n: 1200, total: 1265, strates: strate(1595) }, "2024": { mediane: 1600, n: 1210, total: 1265, strates: strate(1855) }, "2025": { mediane: 1650, n: 1215, total: 1265, strates: strate(1891) } } } } };
 const DELIB = { v: 1, maj: "2026-12-09", source: { producteur: "Test", schema: "scdl" }, decisions: [
   { id: "d1", insee: "77288", date: "2025-03-10", numero: "2025-01", sujet: "Vote du budget primitif de la commune pour 2025", matiere: null, lien_source: "https://exemple.fr/acte.pdf", jeu: null },
   { id: "d2", insee: "77288", date: "2024-06-02", numero: "2024-40", sujet: "Modification du plan local d'urbanisme", matiere: null, lien_source: null, jeu: null },
@@ -39,11 +42,12 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(/\/explorer$/.test(page.url()), `${nom} : le menu ouvre l'Explorateur (${page.url()})`);
   const ans = await page.getByTestId("explorer-annee").allInnerTexts();
   verifier(ans.length >= 2 && ans.every(t => /^20\d\d/.test(t)), `${nom} : un exercice publié par ligne (${ans.map(t => t.split("\n")[0]).join(", ")})`);
-  verifier(ans.every(t => /médiane/.test(t)), `${nom} : la médiane d'Île-de-France en regard, pour les dépenses totales`);
-  verifier(/commune médiane d'Île-de-France/.test(await page.getByTestId("explorer-phrase").innerText().catch(() => "")) , `${nom} : la phrase de comparaison, celle de Finances`);
+  verifier(ans.every(t => /médiane de sa strate/.test(t)) && ans.some(t => /1\s?891/.test(t)) && !ans.some(t => /1\s?650/.test(t)), `${nom} : la médiane de SA strate en regard (1 891 en 2025), jamais la médiane brute (1 650)`);
+  const phraseExp = await page.getByTestId("explorer-phrase").innerText().catch(() => "");
+  verifier(/médiane des communes de sa taille/.test(phraseExp) && /comparaison factuelle/.test(phraseExp), `${nom} : la phrase de comparaison, celle de Finances (strate, calcul annoncé)`);
   await page.getByRole("button", { name: "Encours de dette" }).click(); await page.waitForTimeout(300);
   const dette = await page.getByTestId("explorer-budget").innerText();
-  verifier(!/médiane \d/.test(dette) && /n'est calculée que pour les dépenses totales/.test(dette), `${nom} : pas de médiane inventée pour la dette`);
+  verifier(!/strate \d/.test(dette) && /n'est calculée que pour les dépenses totales/.test(dette), `${nom} : pas de médiane inventée pour la dette`);
   await page.getByTestId("explorer-saisie").fill("budget"); await page.waitForTimeout(1500);
   let res = await page.getByTestId("explorer-resultat").allInnerTexts();
   verifier(res.length === 2 && /^Délibération · 10 mars 2025/.test(res[0]) && /^Scrutin public/.test(res[1]), `${nom} : délibération de la commune et vote, du plus récent au plus ancien (${res.map(t => t.split("\n")[0]).join(" | ")})`);

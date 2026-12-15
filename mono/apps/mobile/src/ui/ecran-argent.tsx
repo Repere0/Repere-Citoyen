@@ -20,7 +20,7 @@ import {
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
   evolution, exercicesEcartes, financementProjet, INTRO_EVOLUTION, introRapports, montantCourt, noteRattachement,
   NOTE_EVOLUTION, NOTE_FINANCEMENT, nomDispositif, parHabitant, partReperee, perimetreChange, phraseEcartes,
-  phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent, exerciceDe, correspond, motsCible, motsRecherche,
+  phraseProjetLocal, rapports, sousTitreRapports, euros, CALCUL_REPERE, LIBELLES, exercicePrecedent, exerciceDe, correspond, motsCible, motsRecherche, population,
 } from "@repere/core";
 import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants";
 import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
@@ -156,10 +156,11 @@ function PasCeQueCaDit({ r, sujet }: { r?: Rapport; sujet: string }) {
 }
 
 /* La note de méthode de la médiane, dans « Détails du calcul » (01/12/2026, C11). */
-function NoteMediane({ nom, valeur, index, dep, an }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string }) {
+function NoteMediane({ nom, valeur, index, dep, an, insee, pop }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string; insee: string | null; pop: number | null }) {
   const m = useMoyenneDepenses(index, dep, an, true);
   if (!m) return null;
-  const p = phrasesMoyenne(nom, valeur, m);
+  const p = phrasesMoyenne(nom, valeur, m, { insee, pop });
+  if (!p) return null;
   return (
     <View style={{ gap: 2 }}>
       <Text style={[TYPO.note, { color: couleurs.encre, fontWeight: "600" }]}>Comment est calculée la médiane ?</Text>
@@ -170,14 +171,19 @@ function NoteMediane({ nom, valeur, index, dep, an }: { nom: string; valeur: num
 
 /* La comparaison regionale (crochet : les fichiers des departements de la region sont lus
    une fois par session). Rien tant qu'elle n'est pas calculable : pas de place reservee. */
-function Comparaison({ nom, valeur, index, dep, an }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string }) {
+function Comparaison({ nom, valeur, index, dep, an, insee, pop }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string; insee: string | null; pop: number | null }) {
   const m = useMoyenneDepenses(index, dep, an, true);
   if (!m) return null;
-  const p = phrasesMoyenne(nom, valeur, m);
+  const p = phrasesMoyenne(nom, valeur, m, { insee, pop });
+  if (!p) return null;
+  /* V10.1 P1-4 : sans médiane de sa strate (Paris, strate de moins de 5 communes), la phrase vraie, aucun chiffre. */
+  if (p.absente) return <Text testID="comparaison-strate" style={TYPO.note}>{p.absente}</Text>;
   return (
-    <View style={{ gap: 2 }}>
-      {/* 01/12/2026 (C11) : le montant de la commune est le grand chiffre juste au-dessus ; il n'est pas répété ici. */}
-      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court)}</Text>{` · ${p.position}`}</Text>
+    <View testID="comparaison-strate" style={{ gap: 2 }}>
+      {/* 01/12/2026 (C11) : le montant de la commune est le grand chiffre juste au-dessus ; il n'est pas répété ici.
+          V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
+      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}. ${p.position}`}</Text>
+      <Text style={TYPO.note}>Calcul Repère, comparaison factuelle : aucune commune n'est rangée.</Text>
       {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. 01/12/2026 (C11) : dans « Détails du calcul »,
           avec les autres calculs de la page (NoteMediane). */}
     </View>
@@ -305,7 +311,7 @@ export default function Argent() {
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}
                 {/* D23 (ADR 0002), A1 : la commune mediane de la region, un calcul annonce comme tel. */}
-                {vue === "cent" && hab && hab.depenses !== null ? <Comparaison nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} /> : null}
+                {vue === "cent" && hab && hab.depenses !== null ? <Comparaison nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null}
                 {/* 01/12/2026 (C11) : « Ce que finance cet argent » retiré ici : la répartition sur 100 €, juste dessous, le dit
                     avec les mêmes comptes. */}
                 {/* Deux chiffres PUBLIES, donc une source sans « calcul ». La moyenne
@@ -434,7 +440,7 @@ export default function Argent() {
                 <Text style={TYPO.note}>{introRapports({ detailPlusBas: false })}</Text>
                 <Text style={[TYPO.note, { fontWeight: "500" }]}>{CALCUL_REPERE}</Text>
                 {phraseEc ? <Text style={TYPO.note}>{phraseEc}</Text> : null}
-                {vue === "cent" && hab && hab.depenses !== null ? <NoteMediane nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} /> : null}
+                {vue === "cent" && hab && hab.depenses !== null ? <NoteMediane nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null}
                 {/* LE DOCUMENT OFFICIEL : 01/12/2026 (C11), dans le détail du calcul, avec les montants dont il est la source. */}
               {r.index?.sources?.comptes?.url ? (
                 <Pressable onPress={() => ouvrirLien(r.index.sources.comptes.url)} accessibilityRole="link"

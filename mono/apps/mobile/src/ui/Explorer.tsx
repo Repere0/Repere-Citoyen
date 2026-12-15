@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
-import { AGREGAT_MEDIANE, THEMES_EXPLORATEUR, dateFr, de, deliberationsCommune, rechercheDocumentaire, serieBudget, titreLisible } from "@repere/core";
+import { AGREGAT_MEDIANE, THEMES_EXPLORATEUR, dateFr, de, deliberationsCommune, rechercheDocumentaire, population, serieBudget, titreLisible } from "@repere/core";
 import { chargerAgregatsRegionaux, chargerCatalogueScrutins, chargerDeliberations, chargerScrutinsIndex } from "../lib/donnees";
 import { phrasesMoyenne, type Moyenne } from "../lib/moyenne";
 import { ouvrirLien } from "../lib/ouvrir-lien";
@@ -50,11 +50,15 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
     return () => { vivant = false; };
   }, [moi && moi.region_code]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const serie = useMemo(() => serieBudget(fiche as never, agregat, region as never), [fiche, agregat, region]);
+  const popDe = (an: string) => population((fiche && fiche.comptes ? fiche.comptes[an] : null) as never) as number | null;
+  const serie = useMemo(() => serieBudget(fiche as never, agregat, region as never, insee), [fiche, agregat, region, insee]);
   const max = Math.max(1, ...serie.flatMap(p => [p.commune, p.mediane ?? 0]));
   const point = serie.find(p => p.an === annee) || serie[serie.length - 1];
-  const phrase = point && point.mediane !== null && moi && moi.region
-    ? phrasesMoyenne(nom, point.commune, { mediane: point.mediane, n: point.n ?? 0, total: 0, an: point.an, region: moi.region } as Moyenne) : null;
+  /* V10.1 P1-4 : la médiane de la strate de la commune pour l'exercice (serieBudget), avec les mêmes phrases que Finances. */
+  const phrase = point && point.mediane !== null && point.strate && moi && moi.region
+    ? phrasesMoyenne(nom, point.commune, { mediane: point.mediane, n: point.n ?? 0, total: 0, an: point.an, region: moi.region,
+      strates: { [point.strate.cle]: { mediane: point.mediane, n: point.n ?? 0, total: 0 } } } as Moyenne,
+      { insee, pop: popDe(point.an) }) : null;
 
   /* LA RECHERCHE : les fichiers à la première saisie seulement. */
   const [saisie, setSaisie] = useState("");
@@ -102,7 +106,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         {serie.length === 0 ? (
           <Text testID="explorer-budget-vide" style={TYPO.corps}>Les comptes publiés {de(nom)} ne donnent pas ce montant par habitant.</Text>
         ) : (
-          <View style={{ gap: PAS * 3 }} accessible accessibilityLabel={serie.map(p => `${p.an} : ${p.commune} € par habitant${p.mediane !== null ? `, médiane ${p.mediane} €` : ""}`).join(" ; ")}>
+          <View style={{ gap: PAS * 3 }} accessible accessibilityLabel={serie.map(p => `${p.an} : ${p.commune} € par habitant${p.mediane !== null ? `, médiane des communes de sa taille ${p.mediane} €` : ""}`).join(" ; ")}>
             {serie.map(p => (
               <View key={p.an} testID="explorer-annee" style={{ gap: 2, opacity: annee && annee !== p.an ? 0.45 : 1 }}>
                 <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen }]}>{p.an}</Text>
@@ -113,7 +117,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
                 {p.mediane !== null ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
                     <View style={{ height: 14, width: `${Math.max(2, (p.mediane / max) * 70)}%`, backgroundColor: couleurs.trait, borderRadius: 3 }} />
-                    <Text style={[TYPO.note, { color: couleurs.sourd }]}>médiane {p.mediane.toLocaleString("fr-FR")} €</Text>
+                    <Text style={[TYPO.note, { color: couleurs.sourd }]}>médiane de sa strate {p.mediane.toLocaleString("fr-FR")} €</Text>
                   </View>
                 ) : null}
               </View>
@@ -121,7 +125,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
             <Text style={TYPO.micro}>
               Seuls les exercices publiés sont montrés{serie.length > 1 ? " : une année absente n'a pas de comptes publiés" : ""}.
               {agregat === AGREGAT_MEDIANE
-                ? region ? " En gris, la commune du milieu d'Île-de-France pour le même exercice (calcul de Repère)." : " La médiane d'Île-de-France n'a pas pu être lue."
+                ? region ? " En gris, la médiane des communes d'Île-de-France de la même taille (strates de la DGCL) pour le même exercice (calcul de Repère)." : " La médiane d'Île-de-France n'a pas pu être lue."
                 : " La médiane d'Île-de-France n'est calculée que pour les dépenses totales."}
             </Text>
             {phrase ? <Text testID="explorer-phrase" style={TYPO.corps}>{point.an} · {phrase.position} {phrase.note}</Text> : null}
