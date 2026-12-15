@@ -181,7 +181,11 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
   for (const chemin of ["/", "/chez-vous", "/qui-decide", "/quiz"]) {
     await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
     const dep = await depassement(page);
-    verifier(dep === 0, `1440 x 900, ${chemin} : la page ne défile pas (dépasse de ${dep} px)`);
+    /* 15/12/2026 (porteur) : l'accueil tient en semaine normale et tolère 200 px en semaine exceptionnellement chargée ;
+       ce banc lit l'agenda réel du jour, d'où la tolérance sur « / » seulement. La semaine normale à zéro est gardée
+       par bureau-accueil-agenda-web.mjs, qui sert ses deux semaines. Les autres écrans restent à zéro. */
+    const plafond = chemin === "/" ? 200 : 0;
+    verifier(dep <= plafond, `1440 x 900, ${chemin} : la page ne défile pas au-delà de ${plafond} px (dépasse de ${dep} px)`);
     if (CAP) await page.screenshot({ path: `${CAP}/bureau-${chemin === "/" ? "cockpit" : chemin.slice(1)}.png` });
     if (chemin === "/chez-vous") {
       const w = await page.getByTestId("colonnes-commune").locator(':scope > [data-testid^="colonne-"]').evaluateAll(es => es.map(e => e.getBoundingClientRect().width));
