@@ -85,21 +85,26 @@ export function bordureGroupe(fond: string): string {
   return "#" + canaux.map(v => v.toString(16).padStart(2, "0")).join("");
 }
 
-/* Le libellé long d'un groupe (fichiers de scrutins, organes AMO) vers son sigle de palette.ts
-   (07/11/2026). Les fichiers de scrutins portent encore des gris d'avant D99 : l'application
+/* Le libellé long d'un groupe (fichiers de scrutins, organes AMO) vers le sigle PUBLIÉ PAR L'ASSEMBLÉE
+   (V10.1 P0-1, 15/12/2026 : c'était le sigle interne de palette.ts, « LR », « LÉ », « DEM », quand l'hémicycle de la même
+   page affiche « DR », « EcoS », « Dem », lus dans le fichier des groupes ; la couleur suit, palette.ts connaît les
+   deux, SIGLES_EQUIVALENTS) (07/11/2026). Les fichiers de scrutins portent encore des gris d'avant D99 : l'application
    prend la couleur d'identification de palette.ts. Groupe absent de la table : gris « Inconnu ». */
 const SIGLE_DU_NOM: Record<string, string> = {
   "Rassemblement National": "RN",
   "Ensemble pour la République": "EPR",
   "La France insoumise - Nouveau Front Populaire": "LFI",
   "Socialistes et apparentés": "SOC",
-  "Droite Républicaine": "LR",
-  "Écologiste et Social": "LÉ",
-  "Les Démocrates": "DEM",
+  "Droite Républicaine": "DR",
+  "Écologiste et Social": "EcoS",
+  "Les Démocrates": "Dem",
   "Horizons & Indépendants": "HOR",
   "Libertés, Indépendants, Outre-mer et Territoires": "LIOT",
   "Gauche Démocrate et Républicaine": "GDR",
   "Députés non inscrits": "NI",
+  /* Libellé des fichiers de scrutins (15/12/2026) : sans lui, la cellule montrait « Non inscrit » au lieu du sigle. */
+  "Non inscrit": "NI",
+  "Non inscrits": "NI",
   /* 26/11/2026 : « Union des droi… » était tronqué faute de sigle ; le sigle officiel du groupe est UDR. */
   "Union des droites pour la République": "UDR",
 };

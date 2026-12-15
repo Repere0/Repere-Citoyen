@@ -144,13 +144,17 @@ function StatutVote({ detail }: { detail: Detail }) {
 /* Le decompte d'un groupe. Distinct de `decompte` de @repere/core, qui blanchit TOUT le decompte des
    qu'une part manque : ici, une position absente n'est simplement pas comptee, et ce qui est publie reste
    affiche. `court` n'abrege QUE pour l'oeil ; un lecteur d'ecran entend toujours « abstentions ». */
-function decompteDuGroupe(groupe: Groupe, court: boolean) {
+function decompteDuGroupe(groupe: Groupe, court: boolean, censure = false) {
   const mot = court ? "abst." : "abstentions";
+  /* V10.1 P0-1 : pour une motion de censure, seuls les « pour » sont comptés ; « 0 contre » n'est pas un fait. */
+  if (censure) return groupe.pour != null ? `${groupe.pour} pour` : "décompte non publié";
   return [groupe.pour != null ? `${groupe.pour} pour` : null, groupe.contre != null ? `${groupe.contre} contre` : null,
     groupe.abstentions != null ? `${groupe.abstentions} ${mot}` : null].filter(Boolean).join(" · ") || "décompte non publié";
 }
 
-function GroupeCellule({ groupe, ouvert, onPress }: { groupe: Groupe; ouvert: boolean; onPress: () => void }) {
+const censureDe = (sc: { ty?: string } | null | undefined) => /motion de censure/i.test(String((sc && sc.ty) || ""));
+
+function GroupeCellule({ groupe, ouvert, onPress, censure = false }: { groupe: Groupe; ouvert: boolean; onPress: () => void; censure?: boolean }) {
   /* Dans une demi-largeur, « Rassemblement National » devient « Rassemblemen… », qui en dit MOINS que
      « RN ». On affiche donc le sigle quand il est connu (meme table que l'hemicycle, lib/groupes.ts), et
      le nom tronque sinon : un sigle n'est jamais devine, et « Inconnu » n'est jamais montre comme un nom.
@@ -163,7 +167,7 @@ function GroupeCellule({ groupe, ouvert, onPress }: { groupe: Groupe; ouvert: bo
       accessibilityRole="button"
       accessibilityState={{ expanded: ouvert }}
       aria-expanded={ouvert}
-      accessibilityLabel={`${groupe.nom}, ${decompteDuGroupe(groupe, false)}`}
+      accessibilityLabel={`${groupe.nom}, ${decompteDuGroupe(groupe, false, censure)}`}
       testID="groupe-cellule"
       style={({ pressed }) => [s.cellule, ouvert && s.celluleOuverte, pressed && enfonce(true)]}
     >
@@ -178,7 +182,7 @@ function GroupeCellule({ groupe, ouvert, onPress }: { groupe: Groupe; ouvert: bo
         ? <Text style={s.celluleStats}>décompte non publié</Text>
         : (
           <View style={{ flexDirection: "row" }} accessible={false}>
-            {([["pour", groupe.pour], ["contre", groupe.contre], ["abst.", groupe.abstentions]] as const).map(([mot, n]) => (
+            {(censure ? [["pour", groupe.pour] as const] : ([["pour", groupe.pour], ["contre", groupe.contre], ["abst.", groupe.abstentions]] as const)).map(([mot, n]) => (
               <View key={mot} style={{ flex: 1 }}>
                 <Text style={[s.celluleStats, { color: couleurs.encre, fontFamily: POLICE.donneeForte }]}>{n == null ? "–" : n}</Text>
                 <Text style={[s.celluleStats, { fontSize: 12, lineHeight: 16 }]}>{mot}</Text>
@@ -191,7 +195,7 @@ function GroupeCellule({ groupe, ouvert, onPress }: { groupe: Groupe; ouvert: bo
 }
 
 /* Les positions individuelles du groupe ouvert, sous la grille, en pleine largeur. */
-function PositionsDuGroupe({ groupe, onFermer }: { groupe: Groupe; onFermer: () => void }) {
+function PositionsDuGroupe({ groupe, onFermer, censure = false }: { groupe: Groupe; onFermer: () => void; censure?: boolean }) {
   return (
     <View style={s.positions}>
       <Pressable onPress={onFermer} accessibilityRole="button" accessibilityLabel={`Fermer les positions du groupe ${groupe.nom}`}
@@ -200,7 +204,7 @@ function PositionsDuGroupe({ groupe, onFermer }: { groupe: Groupe; onFermer: () 
         <Text style={[s.groupeNom, { flex: 1 }]} numberOfLines={2}>{groupe.nom}</Text>
         <Text style={s.chevron}>−</Text>
       </Pressable>
-      <Text style={[s.groupeStats, { paddingHorizontal: PAS * 4 }]}>{decompteDuGroupe(groupe, false)}</Text>
+      <Text style={[s.groupeStats, { paddingHorizontal: PAS * 4 }]}>{decompteDuGroupe(groupe, false, censure)}</Text>
       {groupe.positions.map((p, i) => (
         <View key={p.a + i} style={s.positionLigne}>
           <Text style={s.positionNom}>{p.n || p.a}</Text>
@@ -329,7 +333,10 @@ export default function Scrutins() {
   }, [qagIndex, qagRecherche]);
 
   const [ficheOuverte, setFicheOuverte] = useState(false);
-  const choisir = (n: string) => { setSelection(n); setDetail(null); setOuvert(null); setFicheOuverte(true); };
+  /* 15/12/2026 (V10.1) : choisir le scrutin DÉJÀ sélectionné (le dernier, ouvert d'office) vidait la fiche sur ordinateur :
+     setDetail(null) sans changement de sélection, donc sans rechargement. Panneau vide, mesuré. La fiche ne se vide
+     plus que pour un autre scrutin. */
+  const choisir = (n: string) => { if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
   /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
      gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
   /* LE PARLEMENT SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décision 8) : dès 1 024 px, l'hémicycle en
@@ -419,11 +426,11 @@ export default function Scrutins() {
                 <Text style={TYPO.note}>Touchez un groupe pour voir les députés dont la position est publiée.</Text>
                 <View style={s.grille}>
                   {detail.groupes.map(g => (
-                    <GroupeCellule key={g.ref} groupe={g} ouvert={ouvert === g.ref}
+                    <GroupeCellule key={g.ref} groupe={g} ouvert={ouvert === g.ref} censure={censureDe(detail)}
                       onPress={() => setOuvert(o => (o === g.ref ? null : g.ref))} />
                   ))}
                 </View>
-                {(() => { const g = detail.groupes.find(x => x.ref === ouvert); return g ? <PositionsDuGroupe groupe={g} onFermer={() => setOuvert(null)} /> : null; })()}
+                {(() => { const g = detail.groupes.find(x => x.ref === ouvert); return g ? <PositionsDuGroupe groupe={g} censure={censureDe(detail)} onFermer={() => setOuvert(null)} /> : null; })()}
 
                 <PastilleSource court source={{
                   producteur: index?.source.producteur_affiche,

@@ -19,7 +19,7 @@ import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
-import { compositionGroupes, groupesACerner, groupesDansLaSalle, siegesDuPlan, siegesHemicycle } from "@repere/core";
+import { compositionGroupes, effectifsDansLaSalle, groupesACerner, siegesDuPlan, siegesHemicycle } from "@repere/core";
 import { bordureGroupe, couleurGroupe, groupeDe, GROUPE_INCONNU, useFichierGroupes, usePlanHemicycle } from "../lib/groupes";
 import { enfonce, useApparition } from "./mouvement";
 import { CIBLE, feuille, couleurs, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -45,13 +45,17 @@ export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactN
   const reels = useMemo(() => (fichier && plan ? siegesDuPlan(plan, (ref: string) => groupeDe(ref, fichier.groupes), GROUPE_INCONNU) : []),
     [fichier, plan]);
   const vraiPlan = reels.length > 0;
-  const parts: Part[] = useMemo(() => {
-    if (!fichier) return [];
-    if (vraiPlan) return groupesDansLaSalle(reels, GROUPE_INCONNU);
+  /* V10.1 P0-1 (15/12/2026) : l'effectif vient TOUJOURS du fichier officiel des groupes ; le plan ne fait que placer
+     les points et donner l'ordre de la salle. Avant : la légende comptait les sièges du plan (573, EPR 88) quand le
+     fichier en compte 574 (EPR 89), et la page montrait deux effectifs pour le même groupe. */
+  const salle = useMemo(() => {
+    if (!fichier) return { parts: [] as Part[], total: 0, places: 0, horsPlan: 0 };
     const t = fichier.groupes;
-    return compositionGroupes(Object.keys(t).map(ref => groupeDe(ref, t)), GROUPE_INCONNU);
+    const officiel = compositionGroupes(Object.keys(t).map(ref => groupeDe(ref, t)), GROUPE_INCONNU) as Part[];
+    return effectifsDansLaSalle(vraiPlan ? reels : [], officiel, GROUPE_INCONNU) as { parts: Part[]; total: number; places: number; horsPlan: number };
   }, [fichier, vraiPlan, reels]);
-  const total = parts.reduce((a, p) => a + p.sieges, 0);
+  const parts = salle.parts;
+  const total = salle.total;
   const arc = useMemo(() => (vraiPlan ? [] : siegesHemicycle(total, 12, 0.35)), [total, vraiPlan]);
   if (!fichier || !total) return <>{siVide}</>;
 
@@ -124,7 +128,9 @@ export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactN
       {/* D'où vient la place de chaque point : le lecteur ne doit jamais avoir a le deviner (invariant 4). */}
       <Text style={TYPO.micro} testID="hemicycle-ordre">
         {vraiPlan
-          ? `${total} députés à leur place réelle dans la salle, d'après le plan publié par l'Assemblée nationale.`
+          ? (salle.horsPlan > 0
+            ? `${total} députés. ${salle.places} sont dessinés à leur place réelle dans la salle, d'après le plan publié par l'Assemblée nationale ; ${salle.horsPlan} n'${salle.horsPlan > 1 ? "y figurent" : "y figure"} pas encore.`
+            : `${total} députés à leur place réelle dans la salle, d'après le plan publié par l'Assemblée nationale.`)
           : `${total} députés. Disposition indicative, groupes par ordre alphabétique : ce n'est pas le plan de la salle.`}
       </Text>
       {/* Deux faits, deux sources : le groupe de chaque député, et sa place dans la salle. Chacune se lit. */}
