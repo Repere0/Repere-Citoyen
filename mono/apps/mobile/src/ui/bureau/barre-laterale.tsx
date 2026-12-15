@@ -16,6 +16,8 @@ import { TRANSITION } from "../../lib/bureau";
 import { useTheme } from "../../lib/themeChoix";
 import { Logo } from "../logo";
 import { enfonce, useMouvementReduit } from "../mouvement";
+import { PastilleDemo } from "../demo";
+import { COURRIEL_AVIS, MODE_DEMO } from "../../lib/avis";
 
 type Icone = keyof typeof Ionicons.glyphMap;
 /* `texte` : le nom accessible (et celui des tests) ; `court` : le mot affiché dans la pastille. */
@@ -76,6 +78,8 @@ function MenuOptions() {
   const items: { texte: string; icone: Icone; testID?: string; lien?: boolean; faire: () => void }[] = [
     ...BAS.map(e => ({ texte: e.texte, icone: e.icone, testID: `barre-${e.chemin.replace(/\W/g, "")}`, lien: true, faire: () => router.navigate(e.chemin as never) })),
     { texte: sombre ? "Passer en mode clair" : "Passer en mode sombre", icone: sombre ? "sunny-outline" : "moon-outline", faire: () => setChoix(sombre ? "clair" : "sombre") },
+    /* 15/12/2026 (porteur, levier c) : en mode démo, l'avis quitte l'accueil pour ce menu. */
+    ...(MODE_DEMO && COURRIEL_AVIS ? [{ texte: "Laisser un avis", icone: "chatbubble-ellipses-outline" as Icone, testID: "options-avis", lien: true, faire: () => router.push("/avis") }] : []),
   ];
   return (
     <View style={{ position: "relative" }}>
@@ -205,12 +209,16 @@ export function BarreNavigation() {
            lancement dès que la tablette prenait cette barre (#90). Le rôle n'existe que sur le web. */
         style={{ height: HAUTEUR_BARRE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 6,
           borderBottomWidth: 1, borderBottomColor: couleurs.trait, backgroundColor: couleurs.carte, zIndex: 10, ...OMBRE }}>
-        <Pressable onPress={() => setHub(true)} accessibilityRole="button" accessibilityLabel="Repère : ouvrir les échelons, du plus proche au plus lointain" testID="barre-logo"
+        <Pressable onPress={() => setHub(true)} accessibilityRole="button" accessibilityLabel={`Repère${MODE_DEMO ? ", version de démonstration" : ""} : ouvrir les échelons, du plus proche au plus lointain`} testID="barre-logo"
           style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE, paddingRight: PAS * 2 }, pressed && enfonce(true)]}>
           {(etat) => { const hovered = !reduit && (etat as { hovered?: boolean }).hovered; return (<>
           {/* Micro-interaction : au survol, les cercles du logo grossissent un peu (rien si mouvement réduit). */}
           <View style={[{ transform: hovered ? [{ scale: 1.08 }] : undefined }, TRANSITION]}><Logo size={36} /></View>
-          {large ? <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 20 /* marque du bureau */, lineHeight: 24, letterSpacing: -0.5, color: couleurs.encre }}>Repère</Text> : null}
+          {/* 15/12/2026 : la pastille « Démo » sous la marque (à côté, elle poussait « Accueil » sous le logo à 1 440 px). */}
+          {large ? <View style={{ alignItems: "flex-start", gap: 2 }}>
+            <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 20 /* marque du bureau */, lineHeight: 24, letterSpacing: -0.5, color: couleurs.encre }}>Repère</Text>
+            <PastilleDemo />
+          </View> : <PastilleDemo />}
           </>); }}
         </Pressable>
         {/* Sous 1 440 px, rangées serrées et alignées à gauche : centrées, elles débordaient sur le logo (1 024 px, mesuré). */}
