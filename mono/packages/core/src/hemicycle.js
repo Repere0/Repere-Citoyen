@@ -82,3 +82,19 @@ export function groupesDansLaSalle(sieges, inconnu = "Inconnu") {
     .sort((a, b) => (a.groupe === inconnu) - (b.groupe === inconnu) || a.place - b.place || a.groupe.localeCompare(b.groupe, "fr"))
     .map(({ groupe, sieges }) => ({ groupe, sieges }));
 }
+
+/* UN SEUL EFFECTIF PAR GROUPE (V10.1 P0-1, 15/12/2026). Le plan de la salle PLACE les députés, le fichier officiel des
+ * groupes (AMO) les COMPTE. Mesuré le 15/12 : 573 sièges occupés sur le plan, 574 députés au fichier ; la légende
+ * disait « EPR 88 » quand le fichier dit 89. Ici : l'ordre de la salle (gauche vers droite) pour les groupes placés,
+ * puis les groupes absents du plan dans l'ordre officiel ; l'effectif est toujours celui du fichier. `horsPlan` dit
+ * combien de députés ne sont pas (encore) sur le plan : l'écran l'écrit, rien n'est caché ni inventé. */
+export function effectifsDansLaSalle(sieges, officiel, inconnu = "Inconnu") {
+  const compte = new Map((officiel || []).map(p => [p.groupe, p.sieges]));
+  const salle = groupesDansLaSalle((sieges || []).filter(s => compte.has(s.groupe)), inconnu);
+  const vus = new Set(salle.map(p => p.groupe));
+  const parts = [...salle.map(p => ({ groupe: p.groupe, sieges: compte.get(p.groupe) })),
+    ...(officiel || []).filter(p => !vus.has(p.groupe)).map(p => ({ groupe: p.groupe, sieges: p.sieges }))];
+  const total = parts.reduce((a, p) => a + p.sieges, 0);
+  const places = salle.reduce((a, p) => a + Math.min(p.sieges, compte.get(p.groupe)), 0);
+  return { parts, total, places, horsPlan: total - places };
+}

@@ -41,7 +41,7 @@ test("absences — le libellé d'accessibilité d'un groupe écrit « abstention
   const corps = src.slice(debut, src.indexOf("\n}\n", debut));
   const ligne = (corps.match(/accessibilityLabel=\{[^\n]*\}/) || [""])[0];
   /* La forme longue, c'est `court: false` : « abstentions », jamais « abst. ». */
-  assert.match(ligne, /decompteDuGroupe\(groupe, false\)/, "le libellé d'accessibilité doit venir de la forme longue du décompte");
+  assert.match(ligne, /decompteDuGroupe\(groupe, false(, censure)?\)/, "le libellé d'accessibilité doit venir de la forme longue du décompte");
   const court = src.slice(src.indexOf("function decompteDuGroupe"), src.indexOf("\n}\n", src.indexOf("function decompteDuGroupe")));
   assert.match(court, /court \? "abst\." : "abstentions"/, "l'abréviation ne doit servir qu'à l'œil, jamais au lecteur d'écran");
 });
