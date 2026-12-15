@@ -1,7 +1,7 @@
 # ESSAI DU COLLECTEUR DE DÉLIBÉRATIONS EN RÉSEAU RÉEL (porteur, 09/12/2026).
 # Le conteneur de développement ne joint ni data.gouv.fr ni les portails Opendatasoft : seul le runner le peut.
 # À chaque modification du collecteur ou de son registre, il interroge les vraies sources et exige au moins
-# 30 communes d'Île-de-France couvertes (porteur, 15/12/2026, V8 1.5 ; 10 avant la découverte élargie). Lecture seule : rien n'est publié ni enregistré, les sorties sont un artefact.
+# 14 communes d'Île-de-France couvertes : le nombre mesuré en réseau réel le 15/12/2026 après exploration de toutes les sources ouvertes (10 avant) ; garde contre un recul. Objectif initial de 30 non atteignable par les portails ouverts (décision du porteur, 15/12/2026). Lecture seule : rien n'est publié ni enregistré, les sorties sont un artefact.
 name: Essai des délibérations (réseau réel)
 
 on:
@@ -27,10 +27,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
-      - name: Collecter (au moins 30 communes)
+      - name: Collecter (au moins 14 communes)
         working-directory: mono
         env:
-          COMMUNES_MIN: "30"
+          COMMUNES_MIN: "14"
         run: node scripts/collecte-deliberations.mjs "$RUNNER_TEMP/deliberations"
       - name: Mesurer le poids des fichiers publiés
         if: always()

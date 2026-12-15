@@ -79,7 +79,18 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: 
      phrase d'absence ajoutait 80 px et faisait passer l'accueil du téléphone à 2,1 écrans (règle « 2 écrans au plus »,
      méga-bench UX). Ce n'est pas une forme vide (invariant 5) : la section n'existe pas, comme l'actualité locale hors
      des communes pilotes. Le catalogue des sources (docs/DATA-CATALOG.md) dit quelles communes sont couvertes. */
-  if (etat === "absent" || !toutes.length) return null;
+  /* 15/12/2026 (porteur : « une réponse pour chaque commune ») : sur la page de la commune à l'ordinateur et sur l'écran
+     « Délibérations », la section DIT qu'elle n'a rien, plutôt que de disparaître (les 1 252 communes non couvertes sur
+     1 266, mesuré le 15/12). La carte de l'accueil du téléphone garde sa règle des 2 écrans (CarteDeliberations). Même
+     phrase que la recherche ; aucune page de mairie n'est lue (ADR 0005). */
+  if (etat === "absent" || !toutes.length) {
+    return (
+      <View testID="deliberations-absentes" style={{ gap: PAS * 2 }}>
+        {titre}
+        <Text style={TYPO.note}>{nom} ne publie pas ses délibérations en données ouvertes : Repère ne peut pas les afficher. Le site de la mairie les publie peut-être.</Text>
+      </View>
+    );
+  }
   const visibles = filtrees.slice(0, nombre);
   return (
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
