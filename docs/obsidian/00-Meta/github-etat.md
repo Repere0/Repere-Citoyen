@@ -9,20 +9,9 @@ genere: true
 
 ### PR ouvertes
 
-- [#137](https://github.com/Repere0/Repere-Citoyen/pull/137) feat(deliberations) : rattachement par SIREN, découverte élargie, objectif 30 communes (V8 1.5)
-- [#136](https://github.com/Repere0/Repere-Citoyen/pull/136) feat(insee) : mention visible de la licence ODbL sous le chômage
-- [#134](https://github.com/Repere0/Repere-Citoyen/pull/134) docs(sources) : SOURCES.md généré, décisions de non-collecte, licence ODbL (V8 1.4)
-- [#133](https://github.com/Repere0/Repere-Citoyen/pull/133) feat(collecte) : surveillance source par source, note de veille jamais datée du futur (V8 1.3)
-- [#132](https://github.com/Repere0/Repere-Citoyen/pull/132) feat(amendements) : lecture, publication par département, mesure du volume réel (V8 1.2)
-- [#131](https://github.com/Repere0/Repere-Citoyen/pull/131) feat(questions-ecrites) : les questions écrites d'un député sur sa fiche (V8 1.1)
-- [#129](https://github.com/Repere0/Repere-Citoyen/pull/129) fix(a11y) : onglets lus sans glyphe d'icône ; bouton retour qui nomme toujours l'écran (audit V4, R9 et 4.2)
-- [#127](https://github.com/Repere0/Repere-Citoyen/pull/127) feat(recherche) : chercher aussi dans les délibérations de la commune et les questions écrites (audit V4, R2)
-- [#126](https://github.com/Repere0/Repere-Citoyen/pull/126) fix(confiance) : la population du calcul OFGL écrite à côté de celle de l'Insee (audit V4, R3)
-- [#125](https://github.com/Repere0/Repere-Citoyen/pull/125) fix(mobile) P0 : l'accueil du téléphone en deux écrans, PC inchangé (remplace #120)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
-- [#120](https://github.com/Repere0/Repere-Citoyen/pull/120) Téléphone : l'accueil en deux écrans (2 585 → 1 629 px)
 - [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
@@ -38,19 +27,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`f9b263d`](https://github.com/Repere0/Repere-Citoyen/commit/f9b263d0748ef06181fa564d729fd6a0d67ab119) 2026-12-15 — Merge pull request #135 from Repere0/fix/accueil-pc-marge
-- [`5b07887`](https://github.com/Repere0/Repere-Citoyen/commit/5b0788785531b8374ecd6eb4169b0079fc7154dc) 2026-12-15 — fix(accueil-pc): hors du fuseau de Paris, la note « heures de Paris » repliait la ligne (cause réelle des 17 px de la CI)
-- [`d0e637e`](https://github.com/Repere0/Repere-Citoyen/commit/d0e637ef1732bac099a6e6ec954790f33662dec9) 2026-12-15 — test(bureau): journaliser la position de chaque bloc de l'accueil PC (diagnostic : la CI mesure 20 px de moins qu'en local)
-- [`e81016b`](https://github.com/Repere0/Repere-Citoyen/commit/e81016b63023834335336f8f595f3c6dc0bad801) 2026-12-15 — fix(accueil-pc): la note de la semaine ne se replie plus sur la CI (17 px libres mesurés, 30 exigés)
-- [`3362ada`](https://github.com/Repere0/Repere-Citoyen/commit/3362adaf3e9352f4e9c1d04c9049d1ff0a0f2bea) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
-- [`5e9bc88`](https://github.com/Repere0/Repere-Citoyen/commit/5e9bc8801e605eb3dd50d6e7a18750a17bfca2a5) 2026-12-15 — Collecte du 15/12/2026
-- [`f0ec85b`](https://github.com/Repere0/Repere-Citoyen/commit/f0ec85b86bcf3db7eee9045a9defdeeb40c73de3) 2026-12-15 — fix(accueil-pc): main rouge — l'accueil de l'ordinateur débordait de 27 px sur la CI (semaine normale)
-- [`010b29c`](https://github.com/Repere0/Repere-Citoyen/commit/010b29ccb759f232cef331e168c167c8b99827fe) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
-- [`efb87ff`](https://github.com/Repere0/Repere-Citoyen/commit/efb87ff5d6dfab8c7783c37d787f93034a5f7130) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
-- [`744c9c3`](https://github.com/Repere0/Repere-Citoyen/commit/744c9c3b29a09d56ca0e450e22dbb6ce78eef466) 2026-12-15 — Merge pull request #130 from Repere0/fix/bureau-debordement-20px
-- [`be5e19b`](https://github.com/Repere0/Repere-Citoyen/commit/be5e19b035a1e8f05d0df50ddacb3a14d85d247b) 2026-12-15 — Merge branch 'fix/garde-dates-accents' of https://github.com/Repere0/repere-citoyen into fix/bureau-debordement-20px
-- [`ce3c973`](https://github.com/Repere0/Repere-Citoyen/commit/ce3c973b12495c94a7a8766274c5cce03077f546) 2026-12-15 — test(mega-patch-v3) : les anneaux de l'accueil à 296 px, décision du porteur du 15/12 (levier a)
-- [`0deab91`](https://github.com/Repere0/Repere-Citoyen/commit/0deab910c561d7a8faa1e245c8b996d7a4a8c29c) 2026-12-15 — fix(bureau) : la pastille DÉMO suit l'échelle du design system (TYPO.micro, sans 11 px en dur)
-- [`352202b`](https://github.com/Repere0/Repere-Citoyen/commit/352202ba6e491bfe809ab81ce7c4f9d340394b5e) 2026-12-15 — fix(bureau) : l'accueil de l'ordinateur tient à 1 440 x 900 (leviers a, b, c du porteur)
-- [`b36b385`](https://github.com/Repere0/Repere-Citoyen/commit/b36b3850338c5ad87812f7773ac850478df949b9) 2026-12-15 — wip(bureau) : agenda compact sur l'accueil de l'ordinateur ; garde d'une semaine chargée (encore rouge)
+- [`361f6e5`](https://github.com/Repere0/Repere-Citoyen/commit/361f6e544a56700eb7b4373d5c2c4fd95a079c9d) 2026-12-15 — Merge pull request #138 from Repere0/feat/v8-batch
+- [`aa79d15`](https://github.com/Repere0/Repere-Citoyen/commit/aa79d15d5e75c70a7832b141d2a79f5082b42885) 2026-12-15 — feat(deliberations): une réponse pour chaque commune ; essai au minimum mesuré de 14 communes
+- [`0ae8b6a`](https://github.com/Repere0/Repere-Citoyen/commit/0ae8b6abc6857142fd759971a79433eeb336afeb) 2026-12-15 — fix(deliberations): une source découverte ne fait entrer une commune qu'avec au moins 20 décisions
+- [`ddcec3b`](https://github.com/Repere0/Repere-Citoyen/commit/ddcec3b86bbdbb0276a5037499fad083708aed6d) 2026-12-15 — chore(deliberations): le bilan par source dit quelles communes chaque source couvre (diagnostic de l'essai réel)
+- [`37d743a`](https://github.com/Repere0/Repere-Citoyen/commit/37d743a23c67f91c99a601d2b3678b6ec8c503ad) 2026-12-15 — fix(deliberations): source découverte, le SIREN ET le nom doivent désigner la même commune
+- [`ddf56db`](https://github.com/Repere0/Repere-Citoyen/commit/ddf56db80a420e9ab8a63de0ac14f1a8b6b5e8ef) 2026-12-15 — feat(deliberations): recherche plein texte sur data.gouv.fr, licence déclarée obligatoire (porteur : « chercher d'autres sources »)
+- [`864e9b6`](https://github.com/Repere0/Repere-Citoyen/commit/864e9b65efc3151dd322532a2cf100b2efef8539) 2026-12-15 — fix(batch): échappement des cellules de SOURCES.md (alerte CodeQL élevée) ; l'essai des délibérations écrit son nombre de communes avant d'échouer
+- [`03d21dc`](https://github.com/Repere0/Repere-Citoyen/commit/03d21dc8d3a8d0aeafab3a8465bb8a06d55254c6) 2026-12-15 — fix(batch): liste des tests de pnpm test réparée après la fusion en lot (six tests étaient hors des guillemets)
+- [`f9c80f1`](https://github.com/Repere0/Repere-Citoyen/commit/f9c80f15ea50f927b0153433a5833ee740119271) 2026-12-15 — Merge branch 'feat/deliberations-30-communes' into feat/v8-batch
+- [`fabf3bd`](https://github.com/Repere0/Repere-Citoyen/commit/fabf3bde0b42a8ae61a7ab25c647029bc27b5467) 2026-12-15 — Merge branch 'fix/mention-odbl' into feat/v8-batch
+- [`e55e9ab`](https://github.com/Repere0/Repere-Citoyen/commit/e55e9ab327043ddbf175df8b80691f7d2220b248) 2026-12-15 — Merge branch 'docs/sources' into feat/v8-batch
+- [`385b600`](https://github.com/Repere0/Repere-Citoyen/commit/385b600c47726048baf011b27d59d1d5911bee35) 2026-12-15 — Merge branch 'feat/monitoring-collectes' into feat/v8-batch
+- [`2f46544`](https://github.com/Repere0/Repere-Citoyen/commit/2f465444b04c3d2c59c918523b7a4cb2ebbea8bc) 2026-12-15 — Merge branch 'feat/amendements' into feat/v8-batch
+- [`08bd9bd`](https://github.com/Repere0/Repere-Citoyen/commit/08bd9bde630622d99aa18433f5355356002fede6) 2026-12-15 — Merge branch 'feat/questions-ecrites-liees' into feat/v8-batch
+- [`3132eb7`](https://github.com/Repere0/Repere-Citoyen/commit/3132eb7a87799616005e9925c3a4962a77e8b514) 2026-12-15 — Merge branch 'fix/ux-audit-1' into feat/v8-batch
 
