@@ -9,6 +9,10 @@ genere: true
 
 ### PR ouvertes
 
+- [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
+- [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
+- [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
+- [#120](https://github.com/Repere0/Repere-Citoyen/pull/120) Téléphone : l'accueil en deux écrans (2 585 → 1 629 px)
 - [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 - [#84](https://github.com/Repere0/Repere-Citoyen/pull/84) ci: bump the actions group across 1 directory with 3 updates
@@ -24,19 +28,19 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0f46e19`](https://github.com/Repere0/Repere-Citoyen/commit/0f46e19c81e3b8354a4f68aca80431db2e379543) 2026-12-14 — Coffre Obsidian : synchro du 14/12/2026
+- [`870f6f9`](https://github.com/Repere0/Repere-Citoyen/commit/870f6f9eb4b2cb787ce5cef56140642e787731ca) 2026-12-14 — Collecte du 14/12/2026
+- [`b2e186d`](https://github.com/Repere0/Repere-Citoyen/commit/b2e186d9c314b4143b74840741aef60d51fa2cae) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
+- [`f8823a8`](https://github.com/Repere0/Repere-Citoyen/commit/f8823a833e764556d779623d9576040970a3906a) 2026-12-13 — Coffre Obsidian : synchro du 13/12/2026
+- [`52df5c5`](https://github.com/Repere0/Repere-Citoyen/commit/52df5c5f7980d49c4a3292304bbc530555a593c0) 2026-12-13 — Collecte du 13/12/2026
+- [`17f5031`](https://github.com/Repere0/Repere-Citoyen/commit/17f50317747e97393f204fcb825a768ec46ffab7) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
+- [`1e7b376`](https://github.com/Repere0/Repere-Citoyen/commit/1e7b3762a8f1004cc4d78d5cdd5b49a5802c4bff) 2026-12-12 — Coffre Obsidian : synchro du 12/12/2026
+- [`fa90f28`](https://github.com/Repere0/Repere-Citoyen/commit/fa90f28efaf9d8abb641a75a8be54bb49736829e) 2026-12-12 — Collecte du 12/12/2026
+- [`ca80ab5`](https://github.com/Repere0/Repere-Citoyen/commit/ca80ab549aa33a00600ba4f012e82acdc9ddf7f7) 2026-12-11 — Coffre Obsidian : synchro du 11/12/2026
+- [`9e45fb5`](https://github.com/Repere0/Repere-Citoyen/commit/9e45fb524211eb0b9f09c0e921f37dd895c9a522) 2026-12-11 — Collecte du 11/12/2026
+- [`d3c7dd7`](https://github.com/Repere0/Repere-Citoyen/commit/d3c7dd7403fe679d76736e587291bf160df7c03b) 2026-12-11 — Coffre Obsidian : synchro du 11/12/2026
+- [`13b08be`](https://github.com/Repere0/Repere-Citoyen/commit/13b08be306a8ce4c3bc5f080a049ac00af51df32) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 - [`cb39073`](https://github.com/Repere0/Repere-Citoyen/commit/cb3907326f97637c1e77207e3b3e5b1858f6c25c) 2026-12-10 — Jauge : un bronze plus foncé pour les salaires en clair, 4:1 (#119)
 - [`b9524c5`](https://github.com/Repere0/Repere-Citoyen/commit/b9524c5eca2b2b5bb9bed56621a390941c63caa0) 2026-12-10 — fix(jauge) : un bronze plus foncé pour les salaires en clair, 4:1 sur les cartes claires
 - [`e879866`](https://github.com/Repere0/Repere-Citoyen/commit/e87986621e3275481d35b04f394c645084fc5620) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`d36ad5b`](https://github.com/Repere0/Repere-Citoyen/commit/d36ad5bce8bf20bfcf1f85557e28756962f43d9d) 2026-12-10 — Design system v3 : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC, couleurs loin des groupes (#117)
-- [`077afa9`](https://github.com/Repere0/Repere-Citoyen/commit/077afa92e603a2f22ac54e00e2fe5dbf479627e2) 2026-12-10 — Merge remote-tracking branch 'origin/main' into feat/design-system-v3
-- [`e64374e`](https://github.com/Repere0/Repere-Citoyen/commit/e64374efba6a3dba42d428c8da656840624652bc) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`00f4b4f`](https://github.com/Repere0/Repere-Citoyen/commit/00f4b4f2a960f7b75fd6d29c35b813e93cce549d) 2026-12-10 — Vote : la légende affiche toujours Pour, Contre et Abstention, même à 0 (#118)
-- [`dd1f41a`](https://github.com/Repere0/Repere-Citoyen/commit/dd1f41a38bf39b9cab4561b5382ee7ca0c5c564c) 2026-12-10 — fix(jauge) : les salaires en clair passent du bleu lavande au bronze (« zéro bleu »)
-- [`99dc84f`](https://github.com/Repere0/Repere-Citoyen/commit/99dc84f1ade65f391d331f78a64126979c50ae86) 2026-12-10 — fix(vote) : la légende de la barre de vote affiche toujours Pour, Contre et Abstention, même à 0
-- [`34c6c50`](https://github.com/Repere0/Repere-Citoyen/commit/34c6c50334888ad1902063edab24c21efb2d5894) 2026-12-10 — feat(design-system-v3) : badge et salaires loin des couleurs de groupes, barre au lieu de l'anneau, carte IDF en 3 x 3
-- [`fb0b95a`](https://github.com/Repere0/Repere-Citoyen/commit/fb0b95ad71166ddd1fc6ae4ffb905eee718410a5) 2026-12-10 — feat(design-system-v3) : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC
-- [`c1268ac`](https://github.com/Repere0/Repere-Citoyen/commit/c1268aca21e09f0555beded0706523a217f34be1) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
-- [`6f4c546`](https://github.com/Repere0/Repere-Citoyen/commit/6f4c546e3c188ee2c83eabda83d637eeb2ef4e91) 2026-12-10 — Collecte du 10/12/2026
-- [`5df28fd`](https://github.com/Repere0/Repere-Citoyen/commit/5df28fdf08812c6f66be1b5d827b3f1e234404f1) 2026-12-10 — docs(design) : DESIGN.md v3, le système de design réel (Zinc, Inter, couleurs de sens, règles des anneaux)
-- [`56f4596`](https://github.com/Repere0/Repere-Citoyen/commit/56f45965f6cfa8bf501feab333ad27cf95468f64) 2026-12-10 — Coffre Obsidian : synchro du 10/12/2026
 
