@@ -222,3 +222,18 @@ export function pourcentagesVote(nombres) {
     return `${p} %`;
   });
 }
+
+/* « X DÉPUTÉS ONT VOTÉ » (V10.1 P0-2, décision du porteur du 15/12/2026). `nv` publié = nombre de VOTANTS. On l'écrit,
+ * et l'effectif en exercice avec SA date (celle du fichier des groupes, pas forcément celle du vote) : deux faits.
+ * Aucune soustraction : calculer des absents toucherait l'invariant 8 (ADR 0024 rédigée, non appliquée). Motion de
+ * censure : seuls les « pour » sont recensés, decompteLisible le dit ; ici, rien. */
+/** @param {{ nv?: string | number, ty?: string } | null} sc @param {{ membres: number, date: string } | null} [effectif] */
+export function phraseVotants(sc, effectif = null) {
+  if (!sc || /motion de censure/i.test(String(sc.ty || ""))) return null;
+  const n = Number(sc.nv);
+  if (!Number.isFinite(n) || n <= 0 || String(sc.nv ?? "").trim() === "") return null;
+  const votants = n === 1 ? "1 député a voté." : `${n.toLocaleString("fr-FR").replace(/[  ]/g, " ")} députés ont voté.`;
+  return effectif && effectif.membres > 0 && effectif.date
+    ? `${votants} L'Assemblée compte ${effectif.membres.toLocaleString("fr-FR").replace(/[  ]/g, " ")} députés en exercice au ${dateFr(effectif.date)}.`
+    : votants;
+}
