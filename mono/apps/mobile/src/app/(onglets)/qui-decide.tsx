@@ -202,10 +202,10 @@ export default function QuiDecide() {
       const blocPrefetCourt = prefet ? (
             <View style={{ gap: PAS }}>
               <Pressable onPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })}
-                accessibilityRole="button" accessibilityLabel={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
+                accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
                 style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                 <Text style={[TYPO.corps, { flex: 1 }]}>
-                  <Text style={{ fontFamily: POLICE.texteGras }}>{prefet.nom}</Text>{" · Préfet de région"}
+                  <Text style={{ fontFamily: POLICE.texteGras }}>{prefet.nom}</Text>{" · "}<Text>Préfet de région</Text>
                 </Text>
                 <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               </Pressable>
