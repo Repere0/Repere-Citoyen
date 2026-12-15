@@ -30,3 +30,17 @@ porteur, citée dans le test.
 
 Limite connue : ce workflow ne tourne que sur les PR, pas sur `main`. Une PR fusionnée sans attendre son vert
 échappe aux gardes.
+
+## L'accueil de l'ordinateur et la semaine parlementaire (porteur, 15/12/2026)
+
+L'accueil PC vise zéro scroll en semaine normale. Il tolère jusqu'à 200px de débordement en semaine exceptionnellement
+chargée. Au-delà de 200px, la garde bloque — la cause est à investiguer.
+
+- `tests/bureau-accueil-agenda-web.mjs` sert lui-même ses deux semaines, à 1440 × 900 :
+  - **semaine normale** (deux séances par jour ouvré, aucun vote solennel) : 0 px ;
+  - **semaine chargée** (quatre séances chaque jour, trois votes solennels annoncés) : 200 px au plus.
+- `tests/bureau-web.mjs` lit l'agenda réel du jour : sur « / », il tolère 200 px ; les autres écrans restent à 0.
+- La hauteur de « Cette semaine au Parlement » suit la donnée du jour. Sur l'accueil de l'ordinateur, la carte est
+  compacte (`SemaineParlement compact`) : le détail des votes solennels reste au calendrier, à un clic.
+- **Marge faible en semaine normale (~20 px, porteur, 15/12/2026)** : une phrase d'agenda sur deux lignes ou une note
+  de fraîcheur peut la consommer. À surveiller si l'agenda s'allonge ; pas d'optimisation sans donnée.

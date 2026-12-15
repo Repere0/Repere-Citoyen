@@ -594,8 +594,10 @@ if (aUnDepliant === 1) {
     return b ? b.innerText : "";
   });
 
+  /* 15/12/2026 : \w ne lit pas « é » ni « û » ; « 14 décembre 2026 », « 3 février », « 15 août » et « 1er » échouaient,
+     et l'épreuve de la PR #125 est tombée sur des votes de décembre. Les mois s'écrivent en lettres Unicode. */
   verif("produit — les votes s'affichent, dates et positions",
-    /\d{1,2} \w+ 202\d/.test(votes)
+    /\d{1,2}(er)? \p{L}+ 202\d/u.test(votes)
     && /a voté (pour|contre|l'abstention)|ne porte pas de position sur ce scrutin/.test(votes),
     votes.slice(0, 300).replace(/\n+/g, " / "));
 
