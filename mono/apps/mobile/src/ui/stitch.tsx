@@ -18,6 +18,7 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreSegments } from "./visuels";
+import { pourcentagesVote } from "@repere/core";
 import { ACCENTS, CIBLE, couleurs, feuille, JAUGE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { espacesFines } from "./donnees";
@@ -48,9 +49,9 @@ export function VoteBarTricolor({ pour, contre, abstention, position, qui }: {
   const C = useCouleurVote();
   const p = nb(pour), c = nb(contre), a = nb(abstention);
   if (p === null || c === null || a === null || p + c + a === 0) return null;
-  const total = p + c + a;
-  /* Arrondis : la somme des trois pourcentages est ramenée à 100 sur l'abstention, comme la maquette. */
-  const pp = Math.round(p / total * 100), pc = Math.round(c / total * 100), pa = 100 - pp - pc;
+  /* V10.1 P1-1 (15/12/2026) : la règle de @repere/core (plus forts restes ; jamais « 0 % » pour une part non nulle,
+     jamais « 100 % » face à une autre part). Avant : le reste allait à l'abstention, qui pouvait passer sous zéro. */
+  const [pp, pc, pa] = pourcentagesVote([p, c, a]) as string[];
   const parts = [
     { cle: "p", n: p, pct: pp, mot: "Pour" },
     { cle: "c", n: c, pct: pc, mot: "Contre" },
@@ -72,7 +73,7 @@ export function VoteBarTricolor({ pour, contre, abstention, position, qui }: {
               <Text style={TYPO.note}>{x.mot}</Text>
             </View>
             <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{x.n.toLocaleString("fr-FR")}</Text>
-            <Text style={TYPO.micro}>{x.pct}{"\u00a0"}%</Text>
+            <Text style={TYPO.micro}>{x.pct.replace(" %", "\u00a0%")}</Text>
           </View>
         ))}
       </View>

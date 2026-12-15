@@ -22,7 +22,7 @@ import { pointEchelon } from "../lib/niveaux";
 import { enfonce } from "./mouvement";
 import { Repliable } from "./repliable";
 import { nomInterco, nomPropre } from "@repere/core";
-import { de } from "@repere/core";
+import { de, pourcentagesVote } from "@repere/core";
 
 const largeur = (v: Animated.Value, pct: number) =>
   v.interpolate({ inputRange: [0, 1], outputRange: ["0%", `${Math.max(0, Math.min(100, pct))}%`] });
@@ -256,15 +256,15 @@ export function Repartition({ segments, total, position, qui, compact }: {
   /* Les pourcentages de l'écran du vote : les premiers arrondis, le dernier complète à 100 (68 + 22 + 10, et non
      68 + 22 + 9 : deux écrans ne disent jamais deux chiffres pour le même vote). Un seul calcul pour la barre et la
      légende : le 08/12/2026, la barre arrondissait seule son dernier segment et l'accueil affichait 101 %. */
-  const vus = segments.filter(x => x.nombre > 0);
-  const pcts = vus.map(x => Math.round(x.part * 100));
-  if (pcts.length > 1) pcts[pcts.length - 1] = 100 - pcts.slice(0, -1).reduce((n, v) => n + v, 0);
-  const pctDe = (cle: string) => pcts[vus.findIndex(x => x.cle === cle)] ?? 0;
+  /* V10.1 P1-1 (15/12/2026) : une seule règle, @repere/core pourcentagesVote. Une abstention sur 421 n'est plus
+     « 0 % » face à « 100 % » : « moins de 1 % » et « plus de 99 % ». */
+  const textes = pourcentagesVote(segments.map(x => x.nombre)) as (string | null)[];
+  const pctDe = (cle: string) => (textes[segments.findIndex(x => x.cle === cle)] ?? "0 %").replace(" %", "\u00a0%");
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={phrase} style={{ gap: PAS * 3 }}>
       {/* En 3 secondes : quelle couleur occupe la barre, donc quel camp l'a emporté ; le pourcentage est dedans. */}
       <BarreSegments hauteur={compact ? 28 : 32} etiquette={phrase}
-        segments={segments.map(x => ({ cle: x.cle, valeur: x.nombre, couleur: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE], dedans: `${pctDe(x.cle)}\u00a0%` }))} />
+        segments={segments.map(x => ({ cle: x.cle, valeur: x.nombre, couleur: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE], dedans: `${pctDe(x.cle)}` }))} />
       {/* 01/12/2026 (méga-bench UX v2, UX-18) : sur l'accueil, la barre disait « 68 % · 22 % » sans dire quoi ; une ligne de
           légende nomme chaque segment (la couleur seule ne porte pas l'information, WCAG 1.4.1). */}
       {compact ? (
@@ -276,7 +276,7 @@ export function Repartition({ segments, total, position, qui, compact }: {
                 <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: COULEUR_VOTE[x.cle as keyof typeof COULEUR_VOTE] }} />
                 {/* Le pourcentage est dans la barre quand le segment est assez large (BarreSegments, 14 % et plus) ;
                     sinon, ici, pour qu'aucun chiffre ne manque. Une seule ligne à 390 px. */}
-                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pctDe(x.cle)}\u00a0%`}</Text>
+                <Text style={TYPO.micro}>{x.part >= 0.14 ? x.libelle : `${x.libelle}\u00a0${pctDe(x.cle)}`}</Text>
               </View>
           ))}
         </View>
