@@ -2,8 +2,9 @@
  *   1. « Être prévenu » : en clair, fond doux (carte #F4F4F5), texte foncé, bordure fine (#E4E4E7) ; après une bascule
  *      sombre -> clair dans la même session aussi (le style était figé au chargement du module).
  *   2. Ma commune : la colonne du budget est la plus large ; l'évolution se lit en barres de couleur (commune), pas en noir.
- *   3. Accueil : les anneaux de « Qui décide » mesurent au moins 340 px (colonne élargie, 4 + 5 + 4, porteur le
- *      09/12/2026 à 11 h 12), sans sortir de leur carte, et portent les teintes bijou.
+ *   3. Accueil : les anneaux de « Qui décide » mesurent 296 px (porteur, 15/12/2026, levier a : à 346 px, la carte fixait
+ *      la hauteur de la rangée et l'accueil de 1 440 x 900 défilait ; avant : « au moins 340 px », 09/12/2026 à 11 h 12),
+ *      sans sortir de leur carte, et portent les teintes bijou.
  *   4. Île-de-France : les départements en blocs teintés (teinte du département), pas des carrés gris.
  * Usage : node apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -62,7 +63,7 @@ const fond = (page, id) => page.getByTestId(id).first().evaluate(e => { const s 
   const { ctx, page } = await ouvrir("sombre", { alertes: [] });
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
   const d = await page.locator('[data-testid="anneau"]').evaluateAll(es => Math.max(...es.map(e => Math.round(e.getBoundingClientRect().width))));
-  verifier(d >= 340, `accueil : les anneaux de « Qui décide » mesurent au moins 340 px (${d})`);
+  verifier(d >= 290 && d <= 296, `accueil : les anneaux de « Qui décide » mesurent 296 px au plus et 290 au moins (${d})`);
   /* Plus grands, mais jamais hors de leur carte (padding compris), ici et sur un écran de 1280 px. */
   const dedans = async () => page.evaluate(() => { const w = document.querySelector('[data-testid="widget-qui-decide"]').getBoundingClientRect();
     const a = [...document.querySelectorAll('[data-testid="anneau"]')].map(e => e.getBoundingClientRect()); return a.every(r => r.left >= w.left + 16 && r.right <= w.right - 16); });
