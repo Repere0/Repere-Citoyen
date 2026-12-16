@@ -80,7 +80,7 @@ async function clavier(navigateur) {
     const feuilles = [];
     for (const etiquette of declencheurs) {
       await page.goto(base + route, { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
-      const cible = page.locator(`[aria-label="${etiquette.replace(/"/g, '\\"')}"]`).first();
+      const cible = page.getByLabel(etiquette, { exact: true }).first();
       await cible.click({ timeout: 3000 }).catch(() => {});
       await page.waitForTimeout(500);
       const ouverte = await page.evaluate(FEUILLE_OUVERTE);
