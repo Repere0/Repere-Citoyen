@@ -2,12 +2,13 @@
  * La liste est embarquée (src/lib/outils-citoyens.json) : rien n'est demandé au réseau pour l'afficher. Repère
  * n'envoie rien à ces services ; un lien n'ouvre le service que si le lecteur le touche. Pas de logo (marques de
  * l'État et des caisses, Repère ne leur est pas affilié) : un pictogramme décoratif par catégorie, et le nom écrit. */
-import { useMemo, useState } from "react";
-import { Platform, Pressable, Text, TextInput, View } from "react-native";
+import { useMemo, useState, type ReactNode } from "react";
+import { Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import LISTE from "../../lib/outils-citoyens.json";
-import { aUneApp, filtrerOutils, lienApp, parCategorie, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { aUneApp, besoinsPour, filtrerOutils, lienApp, parSection, selectionner, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
 import { useBureau, CARTE_SURVOL } from "../../lib/bureau";
@@ -20,9 +21,15 @@ import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { useTheme } from "../../lib/themeChoix";
 
 const OUTILS = LISTE.outils as Outil[];
+const PROFILS = LISTE.profils as [string, string][];
+const BESOINS = LISTE.besoins as [string, string][];
+const ORDRE_BESOINS = BESOINS.map(([k]) => k);
+const libelle = (liste: [string, string][], k: string | null) => (liste.find(([c]) => c === k) || [null, ""])[1];
+const PRO = "Professionnels / par métier";
 const ICONE: Record<string, keyof typeof Ionicons.glyphMap> = {
   "Identité et connexion": "id-card-outline", "Démarches et droits": "document-text-outline", "Impôts": "calculator-outline",
   "Santé": "medkit-outline", "Aides et famille": "people-outline", "Emploi et formation": "briefcase-outline",
+  [PRO]: "construct-outline",
 };
 
 function systemeDeLAppareil(): Systeme {
@@ -37,8 +44,19 @@ function systemeDeLAppareil(): Systeme {
    a disparu. « Télécharger l'app » reste, À PART, sous le lien : un bouton dans un lien serait deux commandes
    imbriquées (lecteur d'écran et clavier s'y perdent, et un toucher ouvrirait les deux). La teinte de la
    catégorie (ADR 0014) habille la pastille et le filet du haut ; le nom de la catégorie reste écrit. */
-function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme; bureau: boolean; teinte: string | null }) {
+function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil; systeme: Systeme; bureau: boolean; teinte: string | null; choisir?: (o: Outil) => void; choisi?: boolean }) {
   const app = aUneApp(o) ? lienApp(o, systeme) : null;
+  /* 16/12/2026 (porteur) : sur ordinateur, trois colonnes ; toucher une carte l'affiche dans la fiche de droite, et la
+     fiche porte le lien. Sur téléphone, la carte reste le lien vers le site officiel. */
+  if (bureau && choisir) return (
+    <Pressable testID={`choix-${o.id}`} onPress={() => choisir(o)} accessibilityRole="button" accessibilityState={{ selected: !!choisi }} aria-pressed={!!choisi}
+      accessibilityLabel={`${o.nom} : afficher la fiche`}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ minHeight: CIBLE, gap: PAS, padding: PAS * 3, borderRadius: RAYON.bloc,
+        backgroundColor: choisi ? couleurs.voile : hovered ? couleurs.voile : couleurs.carte, borderWidth: 1, borderColor: choisi ? couleurs.encre : couleurs.trait, ...enfonce(pressed) })}>
+      <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{o.nom}</Text>
+      <Text style={TYPO.micro}>{o.public === "pro" ? o.metier : o.categorie}</Text>
+    </Pressable>
+  );
   return (
     /* Sur bureau, quatre cartes par rangée (refonte desktop, 03/12/2026 ; 300 px au moins avant) ; sur téléphone, en colonne, à la hauteur de leur contenu
      (un flexBasis en colonne fixe une HAUTEUR : 300 px de vide mesurés à 390 px). */
@@ -49,11 +67,11 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
         style={({ pressed }) => ({ ...(bureau ? { flexGrow: 1 } : null), minHeight: CIBLE, gap: PAS * 2, padding: PAS * 4, ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
           <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: teinte || couleurs.sol }}>
-            <Ionicons name={ICONE[o.categorie] || "apps-outline"} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            <Ionicons name={ICONE[o.public === "pro" ? PRO : o.categorie] || "apps-outline"} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]} {...niveauTitre(3)}>{o.nom}</Text>
-            <Text style={TYPO.micro}>{o.categorie}</Text>
+            <Text style={TYPO.micro}>{o.public === "pro" ? `Professionnels · ${o.metier}` : o.categorie}</Text>
           </View>
           <Ionicons name="open-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
         </View>
@@ -72,48 +90,171 @@ function CarteOutil({ o, systeme, bureau, teinte }: { o: Outil; systeme: Systeme
   );
 }
 
+/* Une pastille de choix (« Je suis… », « Je veux… ») : un bouton à deux états, annoncé par aria-pressed. */
+function Puce({ texte, on, onPress, testID }: { texte: string; on: boolean; onPress: () => void; testID: string }) {
+  return (
+    <Pressable onPress={onPress} testID={testID} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on}
+      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille,
+        borderWidth: on ? 0 : 1, borderColor: couleurs.trait, backgroundColor: on ? couleurs.encre : couleurs.carte, ...enfonce(pressed) })}>
+      <Text style={{ fontSize: 14, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{texte}</Text>
+    </Pressable>
+  );
+}
+
+function Rangee({ bureau, children }: { bureau: boolean; children: ReactNode }) {
+  /* Téléphone : une rangée qui glisse ; ordinateur : les pastilles passent à la ligne dans leur colonne. */
+  return bureau ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{children}</View>
+    : <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }}>{children}</ScrollView>;
+}
+
 export default function Outils() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const [recherche, setRecherche] = useState("");
+  const [profil, setProfil] = useState<string | null>(null);
+  const [besoin, setBesoin] = useState<string | null>(null);
+  const [theme, setTheme] = useState<string | null>(null);
+  const [choisi, setChoisi] = useState<Outil | null>(null);
   const { bureau } = useBureau();
   const systeme = useMemo(systemeDeLAppareil, []);
   const teinteDe = useTeinteOutil();
-  const groupes = parCategorie(filtrerOutils(OUTILS, recherche), LISTE.categories);
-  return (
-    <Page sansDate>
+  /* Le thème « Professionnels / par métier » montre la seule section des pros ; un thème citoyen, sa catégorie. */
+  const base = theme === PRO ? OUTILS.filter(o => o.public === "pro") : OUTILS;
+  const retenus = filtrerOutils(selectionner(base, { profil, besoin, categorie: theme === PRO ? null : theme }), recherche);
+  const sections = parSection(retenus, LISTE.categories, LISTE.metiers);
+  const besoins = profil ? besoinsPour(OUTILS, profil, ORDRE_BESOINS) : [];
+  const actif = Boolean(profil || besoin || theme || recherche.trim());
+  const fiche = bureau ? (choisi && retenus.some(o => o.id === choisi.id) ? choisi : retenus[0] || null) : null;
+  const toutEffacer = () => { setProfil(null); setBesoin(null); setTheme(null); setRecherche(""); };
+  const THEMES = [...LISTE.categories, PRO];
+
+  const tete = (
+    <View style={{ gap: PAS * 3 }}>
       <Question etiquette="Services publics" question="Les outils citoyens"
-        sous="Les sites et applications officiels de l'administration, au même endroit. Repère ne vous connecte à rien : chaque lien ouvre le service lui-même." />
-      <View style={{ justifyContent: "center" }}>
-        <TextInput value={recherche} onChangeText={setRecherche} placeholder="Impôts, santé, emploi..."
-          placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher un outil citoyen" autoCorrect={false}
-          style={{ minHeight: 48, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
-            color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
-        {recherche.length > 0 ? (
-          <Pressable onPress={() => setRecherche("")} accessibilityRole="button" accessibilityLabel="Effacer la recherche"
-            style={({ pressed }) => ({ position: "absolute", right: 4, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, justifyContent: "center", ...enfonce(pressed) })}>
-            <Text style={[TYPO.note, { color: couleurs.encre }]}>Effacer</Text>
-          </Pressable>
-        ) : null}
+        sous="Les sites officiels de l'administration, au même endroit. Repère ne vous connecte à rien : chaque lien ouvre le service lui-même." />
+      {/* 16/12/2026 (porteur) : la couverture, visible en haut, jamais en bas de page ; aucune promesse d'exhaustivité. */}
+      <View testID="couverture-outils" style={{ flexDirection: "row", gap: PAS * 2, padding: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}>
+        <Ionicons name="information-circle-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <Text style={[TYPO.note, { flex: 1, color: couleurs.encre }]}>{LISTE.couverture}</Text>
       </View>
-      {groupes.length === 0 ? (
-        <Vide icone="search-outline" titre={`Aucun service ne correspond à « ${recherche.trim()} ».`}
-          corps="Essayez un autre mot, ou cherchez votre démarche sur le site officiel de l'administration."
-          lien={{ texte: "Ouvrir Service Public", url: "https://www.service-public.gouv.fr" }} />
-      ) : groupes.map(g => (
-        <View key={g.categorie} style={{ gap: PAS * 3 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-            <Ionicons name={ICONE[g.categorie] || "apps-outline"} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-            <Text style={TYPO.etiquette} {...niveauTitre(2)}>{g.categorie}</Text>
+    </View>
+  );
+  const champ = (
+    <View style={{ justifyContent: "center", alignSelf: "stretch", width: "100%" }}>
+      <TextInput value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
+        placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher un service public" autoCorrect={false}
+        style={{ width: "100%", minHeight: 48, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
+          color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
+      {recherche.length > 0 ? (
+        <Pressable onPress={() => setRecherche("")} accessibilityRole="button" accessibilityLabel="Effacer la recherche"
+          style={({ pressed }) => ({ position: "absolute", right: 4, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, justifyContent: "center", ...enfonce(pressed) })}>
+          <Text style={[TYPO.note, { color: couleurs.encre }]}>Effacer</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+  const parcours = (
+    <View style={{ gap: PAS * 3 }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Je suis…</Text>
+      <Rangee bureau={bureau}>
+        {PROFILS.map(([k, t]) => <Puce key={k} texte={t} on={profil === k} testID={`profil-${k}`}
+          onPress={() => { setProfil(profil === k ? null : k); setBesoin(null); }} />)}
+      </Rangee>
+      {profil ? (
+        <>
+          <Text style={TYPO.etiquette} {...niveauTitre(2)}>Je veux…</Text>
+          <Rangee bureau={bureau}>
+            {besoins.map(k => <Puce key={k} texte={libelle(BESOINS, k)} on={besoin === k} testID={`besoin-${k}`} onPress={() => setBesoin(besoin === k ? null : k)} />)}
+          </Rangee>
+        </>
+      ) : null}
+      {/* La grille des thèmes : un toucher pour voir un domaine entier ; le nombre de services est un compte, pas un rang. */}
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Par thème</Text>
+      <View testID="grille-themes" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+        {THEMES.map(t => {
+          const n = t === PRO ? OUTILS.filter(o => o.public === "pro").length : OUTILS.filter(o => o.public !== "pro" && o.categorie === t).length;
+          const on = theme === t;
+          return (
+            <Pressable key={t} onPress={() => setTheme(on ? null : t)} testID={`theme-${t}`} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on}
+              accessibilityLabel={`${t}, ${n} services`}
+              style={({ pressed }) => ({ width: bureau ? "100%" : "48%", flexGrow: 1, minHeight: 56, flexDirection: "row", alignItems: "center", gap: PAS * 2,
+                paddingHorizontal: PAS * 3, paddingVertical: PAS * 2, borderRadius: RAYON.bloc, borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait,
+                backgroundColor: (t === PRO ? null : teinteDe(t)) || couleurs.carte, ...enfonce(pressed) })}>
+              <Ionicons name={ICONE[t] || "apps-outline"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.note, { flex: 1, color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{t}</Text>
+              <Text style={[TYPO.micro, { color: couleurs.encre }]}>{n}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      {actif ? (
+        <Pressable onPress={toutEffacer} accessibilityRole="button" testID="effacer-choix"
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+          <Text style={TYPO.lien}>Tout effacer</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+  const resultats = sections.length === 0 ? (
+    <Vide icone="search-outline" titre={recherche.trim() ? `Aucun service ne correspond à « ${recherche.trim()} ».` : "Aucun service pour ce choix."}
+      corps="Essayez un autre mot ou un autre choix, ou cherchez votre démarche sur le site officiel de l'administration."
+      lien={{ texte: "Ouvrir Service Public", url: "https://www.service-public.gouv.fr" }} />
+  ) : (
+    <View style={{ gap: PAS * 6 }}>
+      {sections.map(sec => (
+        <View key={sec.section} testID={`section-${sec.section}`} style={{ gap: PAS * 4 }}>
+          <View style={{ gap: PAS }}>
+            <Text style={TYPO.section} {...niveauTitre(2)}>{sec.section === "pro" ? PRO : "Pour tous"}</Text>
+            {sec.section === "pro" ? <Text style={TYPO.note}>Les sites de l'État et des organismes publics pour exercer un métier : formalités, déclarations, aides.</Text> : null}
           </View>
-          <View style={{ flexDirection: bureau ? "row" : "column", flexWrap: "wrap", gap: PAS * 3 }}>
-            {g.outils.map(o => <CarteOutil key={o.id} o={o} systeme={systeme} bureau={bureau} teinte={teinteDe(o.categorie)} />)}
-          </View>
+          {sec.groupes.map(g => (
+            <View key={g.categorie} style={{ gap: PAS * 3 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
+                <Ionicons name={ICONE[sec.section === "pro" ? PRO : g.categorie] || "apps-outline"} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                <Text style={TYPO.etiquette} {...niveauTitre(3)}>{g.categorie}</Text>
+              </View>
+              <View style={{ flexDirection: bureau ? "row" : "column", flexWrap: "wrap", gap: PAS * 3 }}>
+                {g.outils.map(o => (
+                  <View key={o.id} style={bureau ? { width: "48%", flexGrow: 1 } : undefined}>
+                    <CarteOutil o={o} systeme={systeme} bureau={bureau} teinte={o.public === "pro" ? null : teinteDe(o.categorie)}
+                      choisir={bureau ? setChoisi : undefined} choisi={fiche?.id === o.id} />
+                  </View>
+                ))}
+              </View>
+            </View>
+          ))}
         </View>
       ))}
-      <Text style={TYPO.micro}>
-        Liste établie par Repère, qui n'est affilié à aucun de ces services. Catégories dans un ordre fixe, services par ordre alphabétique. Adresses vérifiées le {dateFr(LISTE.verifie_le)}.
-      </Text>
+    </View>
+  );
+  const pied = (
+    <Text style={TYPO.micro}>
+      Liste établie par Repère, qui n'est affilié à aucun de ces services. Profils, besoins, thèmes et métiers : regroupement fait par Repère. Catégories dans un ordre fixe, services par ordre alphabétique. Adresses vérifiées le {dateFr(LISTE.verifie_le)}.
+    </Text>
+  );
+
+  /* Ordinateur : la page défile en entier ; panneaux sans défilement interne (porteur, 10/12/2026). */
+  if (bureau) return (
+    <EcranBureau testID="page-outils" defile>
+      {tete}
+      <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
+        <Panneau statique testID="panneau-parcours">{champ}{parcours}</Panneau>
+        <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
+        <Panneau statique testID="panneau-fiche">
+          {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
+          {fiche?.verification ? <Text style={TYPO.micro}>{`Adresse citée par : ${fiche.verification.page} (vérifié le ${dateFr(fiche.verification.le)}).`}</Text> : null}
+          {pied}
+        </Panneau>
+      </Colonnes>
+    </EcranBureau>
+  );
+  return (
+    <Page sansDate>
+      {tete}
+      {champ}
+      {parcours}
+      {resultats}
+      {pied}
     </Page>
   );
 }

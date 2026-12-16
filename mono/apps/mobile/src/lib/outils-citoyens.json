@@ -1,48 +1,809 @@
 {
   "v": 1,
-  "verifie_le": "2026-11-27",
-  "note": "Sélection établie par Repère (décision du porteur, 27/11/2026), à valider par le porteur. Ordre des catégories fixe, services par ordre alphabétique dans chaque catégorie : aucune valeur n'est attachée à cet ordre. Adresses des magasins d'applications relevées par recherche le 27/11/2026, non ouvertes depuis le conteneur. null : aucune application trouvée.",
-  "categories": ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"],
+  "verifie_le": "2026-12-16",
+  "note": "Sélection établie par Repère (décisions du porteur, 27/11 et 16/12/2026). Chaque adresse est citée par une page officielle (champ verification, consultée par recherche web le 16/12/2026) ; aucune n'a été ouverte depuis le conteneur. Ordre des catégories fixe, services par ordre alphabétique : aucune valeur n'est attachée à cet ordre. Profils, besoins et métiers : regroupement fait par Repère. null : aucune application trouvée.",
+  "categories": [
+    "Identité et connexion",
+    "Démarches et droits",
+    "Impôts",
+    "Santé",
+    "Aides et famille",
+    "Emploi et formation"
+  ],
   "outils": [
-    { "id": "franceconnect", "nom": "FranceConnect", "categorie": "Identité et connexion",
+    {
+      "id": "franceconnect",
+      "nom": "FranceConnect",
+      "categorie": "Identité et connexion",
       "description_simple": "Se connecter à plus d'un millier de services publics en ligne avec un compte que vous avez déjà.",
-      "url_web": "https://franceconnect.gouv.fr", "app_store_url": null, "play_store_url": null },
-    { "id": "ants", "nom": "ANTS", "categorie": "Identité et connexion",
+      "url_web": "https://franceconnect.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "jeune",
+        "salarie"
+      ],
+      "besoins": [
+        "connexion"
+      ]
+    },
+    {
+      "id": "ants",
+      "nom": "ANTS",
+      "categorie": "Identité et connexion",
       "description_simple": "Demander ou suivre une carte d'identité, un passeport, un permis de conduire ou une carte grise.",
-      "url_web": "https://ants.gouv.fr", "app_store_url": null, "play_store_url": null },
-    { "id": "legifrance", "nom": "Légifrance", "categorie": "Démarches et droits",
+      "url_web": "https://ants.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "jeune"
+      ],
+      "besoins": [
+        "papiers"
+      ]
+    },
+    {
+      "id": "legifrance",
+      "nom": "Légifrance",
+      "categorie": "Démarches et droits",
       "description_simple": "Lire le texte officiel des lois, des codes et des décrets.",
-      "url_web": "https://www.legifrance.gouv.fr", "app_store_url": null, "play_store_url": null },
-    { "id": "service-public", "nom": "Service Public", "categorie": "Démarches et droits",
+      "url_web": "https://www.legifrance.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "salarie",
+        "independant",
+        "employeur",
+        "association",
+        "elu"
+      ],
+      "besoins": [
+        "droits"
+      ]
+    },
+    {
+      "id": "service-public",
+      "nom": "Service Public",
+      "categorie": "Démarches et droits",
       "description_simple": "Le site officiel de l'administration française : vos droits, les démarches et les formulaires.",
-      "url_web": "https://www.service-public.gouv.fr", "app_store_url": null, "play_store_url": null },
-    { "id": "impots", "nom": "impots.gouv", "categorie": "Impôts",
+      "url_web": "https://www.service-public.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "jeune",
+        "salarie",
+        "association"
+      ],
+      "besoins": [
+        "papiers",
+        "droits"
+      ]
+    },
+    {
+      "id": "impots",
+      "nom": "impots.gouv",
+      "categorie": "Impôts",
       "description_simple": "Déclarer vos revenus, payer vos impôts et retrouver vos avis d'imposition.",
-      "url_web": "https://www.impots.gouv.fr", "nom_app": "impots.gouv",
+      "url_web": "https://www.impots.gouv.fr",
+      "nom_app": "impots.gouv",
       "app_store_url": "https://apps.apple.com/fr/app/id505488770",
-      "play_store_url": "https://play.google.com/store/apps/details?id=fr.gouv.finances.smartphone.android" },
-    { "id": "ameli", "nom": "ameli", "categorie": "Santé",
+      "play_store_url": "https://play.google.com/store/apps/details?id=fr.gouv.finances.smartphone.android",
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "salarie",
+        "independant"
+      ],
+      "besoins": [
+        "declarer"
+      ]
+    },
+    {
+      "id": "ameli",
+      "nom": "ameli",
+      "categorie": "Santé",
       "description_simple": "Votre compte de l'Assurance Maladie : remboursements, attestations, carte européenne d'assurance maladie.",
-      "url_web": "https://www.ameli.fr", "nom_app": "Compte ameli",
+      "url_web": "https://www.ameli.fr",
+      "nom_app": "Compte ameli",
       "app_store_url": "https://apps.apple.com/fr/app/id620447173",
-      "play_store_url": "https://play.google.com/store/apps/details?id=fr.cnamts.it.activity" },
-    { "id": "caf", "nom": "Caf", "categorie": "Aides et famille",
+      "play_store_url": "https://play.google.com/store/apps/details?id=fr.cnamts.it.activity",
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "salarie",
+        "jeune"
+      ],
+      "besoins": [
+        "sante"
+      ]
+    },
+    {
+      "id": "caf",
+      "nom": "Caf",
+      "categorie": "Aides et famille",
       "description_simple": "Votre dossier d'allocataire : aides versées, déclarations de ressources, attestations.",
-      "url_web": "https://www.caf.fr", "nom_app": "Caf - Mon Compte",
+      "url_web": "https://www.caf.fr",
+      "nom_app": "Caf - Mon Compte",
       "app_store_url": "https://apps.apple.com/fr/app/id797511732",
-      "play_store_url": "https://play.google.com/store/apps/details?id=fr.cnaf.mobile.moncompte" },
-    { "id": "mes-droits-sociaux", "nom": "Mes droits sociaux", "categorie": "Aides et famille",
+      "play_store_url": "https://play.google.com/store/apps/details?id=fr.cnaf.mobile.moncompte",
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "jeune"
+      ],
+      "besoins": [
+        "aide"
+      ]
+    },
+    {
+      "id": "mes-droits-sociaux",
+      "nom": "Mes droits sociaux",
+      "categorie": "Aides et famille",
       "description_simple": "Voir vos droits sociaux sur un seul écran et simuler les aides auxquelles vous pourriez avoir droit.",
-      "url_web": "https://www.mesdroitssociaux.gouv.fr", "app_store_url": null, "play_store_url": null },
-    { "id": "france-travail", "nom": "France Travail", "categorie": "Emploi et formation",
+      "url_web": "https://www.mesdroitssociaux.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "salarie",
+        "jeune"
+      ],
+      "besoins": [
+        "aide",
+        "droits"
+      ]
+    },
+    {
+      "id": "france-travail",
+      "nom": "France Travail",
+      "categorie": "Emploi et formation",
       "description_simple": "S'inscrire comme demandeur d'emploi, s'actualiser chaque mois et chercher des offres.",
-      "url_web": "https://www.francetravail.fr", "nom_app": "Mon Espace France Travail",
+      "url_web": "https://www.francetravail.fr",
+      "nom_app": "Mon Espace France Travail",
       "app_store_url": "https://apps.apple.com/fr/app/id1005030039",
-      "play_store_url": "https://play.google.com/store/apps/details?id=com.poleemploi.poleemploietmoi" },
-    { "id": "mon-compte-formation", "nom": "Mon Compte Formation", "categorie": "Emploi et formation",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.poleemploi.poleemploietmoi",
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "jeune",
+        "salarie"
+      ],
+      "besoins": [
+        "emploi"
+      ]
+    },
+    {
+      "id": "mon-compte-formation",
+      "nom": "Mon Compte Formation",
+      "categorie": "Emploi et formation",
       "description_simple": "Consulter vos droits à la formation (CPF) et vous inscrire à une formation.",
-      "url_web": "https://www.moncompteformation.gouv.fr", "nom_app": "Mon compte formation",
+      "url_web": "https://www.moncompteformation.gouv.fr",
+      "nom_app": "Mon compte formation",
       "app_store_url": "https://apps.apple.com/fr/app/id1473279681",
-      "play_store_url": "https://play.google.com/store/apps/details?id=fr.icdc.sl6.app" }
+      "play_store_url": "https://play.google.com/store/apps/details?id=fr.icdc.sl6.app",
+      "public": "citoyen",
+      "profils": [
+        "salarie",
+        "particulier"
+      ],
+      "besoins": [
+        "emploi"
+      ]
+    },
+    {
+      "id": "code-travail",
+      "nom": "Code du travail numérique",
+      "categorie": "Emploi et formation",
+      "description_simple": "Trouver une réponse en droit du travail, avec des simulateurs et des modèles de lettres.",
+      "url_web": "https://code.travail.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "salarie",
+        "employeur",
+        "particulier"
+      ],
+      "besoins": [
+        "droits",
+        "emploi"
+      ],
+      "verification": {
+        "page": "DREETS, vie-publique.fr",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "france-renov",
+      "nom": "France Rénov'",
+      "categorie": "Aides et famille",
+      "description_simple": "Estimer ses aides à la rénovation du logement et vérifier qu'une entreprise est reconnue RGE.",
+      "url_web": "https://france-renov.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier"
+      ],
+      "besoins": [
+        "aide",
+        "logement"
+      ],
+      "verification": {
+        "page": "economie.gouv.fr, ADEME",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "annuaire-sante",
+      "nom": "Annuaire Santé",
+      "categorie": "Santé",
+      "description_simple": "Vérifier qu'un professionnel de santé est bien inscrit au répertoire national.",
+      "url_web": "https://annuaire.sante.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "particulier",
+        "sante"
+      ],
+      "besoins": [
+        "sante",
+        "verifier"
+      ],
+      "verification": {
+        "page": "esante.gouv.fr",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "1jeune1solution",
+      "nom": "1 jeune 1 solution",
+      "categorie": "Emploi et formation",
+      "description_simple": "Trouver un emploi, une alternance, un stage ou une aide quand on est jeune.",
+      "url_web": "https://www.1jeune1solution.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "jeune"
+      ],
+      "besoins": [
+        "emploi",
+        "aide"
+      ],
+      "verification": {
+        "page": "info.gouv.fr, ministère du Travail",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "parcoursup",
+      "nom": "Parcoursup",
+      "categorie": "Emploi et formation",
+      "description_simple": "S'inscrire en première année d'études supérieures et suivre ses vœux.",
+      "url_web": "https://www.parcoursup.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "jeune"
+      ],
+      "besoins": [
+        "etudes"
+      ],
+      "verification": {
+        "page": "enseignementsup-recherche.gouv.fr, service-public.gouv.fr",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "messervices-etudiant",
+      "nom": "Mes services étudiant",
+      "categorie": "Aides et famille",
+      "description_simple": "Suivre son dossier social étudiant : bourse et logement.",
+      "url_web": "https://www.messervices.etudiant.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "jeune"
+      ],
+      "besoins": [
+        "aide",
+        "etudes",
+        "logement"
+      ],
+      "verification": {
+        "page": "info.gouv.fr, etudiant.gouv.fr",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "compte-asso",
+      "nom": "Le Compte Asso",
+      "categorie": "Démarches et droits",
+      "description_simple": "Gérer son association : informations, demandes de subvention et comptes rendus.",
+      "url_web": "https://lecompteasso.associations.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "citoyen",
+      "profils": [
+        "association"
+      ],
+      "besoins": [
+        "gerer",
+        "aide"
+      ],
+      "verification": {
+        "page": "préfectures, data.gouv.fr",
+        "le": "2026-12-16"
+      }
+    },
+    {
+      "id": "formalites-entreprises",
+      "nom": "Guichet unique des formalités d'entreprises",
+      "categorie": "Professionnels",
+      "description_simple": "Créer, modifier ou fermer une entreprise, et déposer ses comptes annuels.",
+      "url_web": "https://formalites.entreprises.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "independant",
+        "employeur",
+        "artisan",
+        "agriculteur"
+      ],
+      "besoins": [
+        "creer",
+        "gerer"
+      ],
+      "verification": {
+        "page": "entreprises.gouv.fr, INPI",
+        "le": "2026-12-16"
+      },
+      "metier": "Tous métiers"
+    },
+    {
+      "id": "entreprendre-service-public",
+      "nom": "Entreprendre.Service-Public",
+      "categorie": "Professionnels",
+      "description_simple": "S'informer sur les règles et les démarches des professionnels.",
+      "url_web": "https://entreprendre.service-public.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "independant",
+        "employeur",
+        "artisan",
+        "agriculteur",
+        "association"
+      ],
+      "besoins": [
+        "droits",
+        "creer"
+      ],
+      "verification": {
+        "page": "DILA, economie.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Tous métiers"
+    },
+    {
+      "id": "portailpro",
+      "nom": "Portailpro",
+      "categorie": "Professionnels",
+      "description_simple": "Déclarer et payer impôts professionnels, cotisations et droits de douane depuis un seul compte.",
+      "url_web": "https://www.portailpro.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "independant",
+        "employeur",
+        "artisan",
+        "agriculteur"
+      ],
+      "besoins": [
+        "declarer"
+      ],
+      "verification": {
+        "page": "economie.gouv.fr, douane.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Tous métiers"
+    },
+    {
+      "id": "urssaf",
+      "nom": "Urssaf",
+      "categorie": "Professionnels",
+      "description_simple": "Déclarer et payer ses cotisations sociales.",
+      "url_web": "https://www.urssaf.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "independant",
+        "employeur",
+        "artisan"
+      ],
+      "besoins": [
+        "declarer"
+      ],
+      "verification": {
+        "page": "economie.gouv.fr (Portailpro)",
+        "le": "2026-12-16"
+      },
+      "metier": "Indépendants et employeurs"
+    },
+    {
+      "id": "autoentrepreneur",
+      "nom": "Autoentrepreneur Urssaf",
+      "categorie": "Professionnels",
+      "description_simple": "Déclarer son chiffre d'affaires de micro-entrepreneur et payer ses cotisations.",
+      "url_web": "https://www.autoentrepreneur.urssaf.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "independant"
+      ],
+      "besoins": [
+        "declarer"
+      ],
+      "verification": {
+        "page": "net-entreprises.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Micro-entrepreneurs"
+    },
+    {
+      "id": "net-entreprises",
+      "nom": "net-entreprises",
+      "categorie": "Professionnels",
+      "description_simple": "Faire les déclarations sociales de ses salariés.",
+      "url_web": "https://www.net-entreprises.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "employeur"
+      ],
+      "besoins": [
+        "declarer"
+      ],
+      "verification": {
+        "page": "entreprendre.service-public.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Employeurs"
+    },
+    {
+      "id": "douane",
+      "nom": "Douane",
+      "categorie": "Professionnels",
+      "description_simple": "Faire les démarches douanières pour importer ou exporter.",
+      "url_web": "https://www.douane.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "employeur",
+        "independant"
+      ],
+      "besoins": [
+        "declarer"
+      ],
+      "verification": {
+        "page": "economie.gouv.fr (Portailpro)",
+        "le": "2026-12-16"
+      },
+      "metier": "Import, export, transport"
+    },
+    {
+      "id": "bpifrance",
+      "nom": "Bpifrance",
+      "categorie": "Professionnels",
+      "description_simple": "Chercher un financement ou une garantie de la banque publique d'investissement.",
+      "url_web": "https://www.bpifrance.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "employeur",
+        "independant",
+        "artisan"
+      ],
+      "besoins": [
+        "aide",
+        "creer"
+      ],
+      "verification": {
+        "page": "Banque de France",
+        "le": "2026-12-16"
+      },
+      "metier": "Entreprises"
+    },
+    {
+      "id": "place",
+      "nom": "PLACE, marchés de l'État",
+      "categorie": "Professionnels",
+      "description_simple": "Consulter les marchés publics de l'État et y répondre.",
+      "url_web": "https://www.marches-publics.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "employeur",
+        "independant",
+        "artisan"
+      ],
+      "besoins": [
+        "marches"
+      ],
+      "verification": {
+        "page": "economie.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Marchés publics"
+    },
+    {
+      "id": "boamp",
+      "nom": "BOAMP",
+      "categorie": "Professionnels",
+      "description_simple": "Lire les avis officiels de marchés publics.",
+      "url_web": "https://www.boamp.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "employeur",
+        "independant",
+        "artisan",
+        "elu"
+      ],
+      "besoins": [
+        "marches"
+      ],
+      "verification": {
+        "page": "DILA, entreprendre.service-public.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Marchés publics"
+    },
+    {
+      "id": "telepac",
+      "nom": "Telepac",
+      "categorie": "Professionnels",
+      "description_simple": "Déclarer ses parcelles et demander les aides de la politique agricole commune.",
+      "url_web": "https://www.telepac.agriculture.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agriculteur"
+      ],
+      "besoins": [
+        "declarer",
+        "aide"
+      ],
+      "verification": {
+        "page": "agriculture.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Agriculture"
+    },
+    {
+      "id": "msa",
+      "nom": "MSA",
+      "categorie": "Professionnels",
+      "description_simple": "Gérer sa protection sociale agricole : cotisations, santé, famille et retraite.",
+      "url_web": "https://www.msa.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agriculteur"
+      ],
+      "besoins": [
+        "declarer",
+        "sante"
+      ],
+      "verification": {
+        "page": "entreprendre.service-public.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Agriculture"
+    },
+    {
+      "id": "chambres-agriculture",
+      "nom": "Chambres d'agriculture",
+      "categorie": "Professionnels",
+      "description_simple": "Trouver sa chambre d'agriculture et ses services publics d'installation et de formalités.",
+      "url_web": "https://chambres-agriculture.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agriculteur"
+      ],
+      "besoins": [
+        "creer",
+        "gerer"
+      ],
+      "verification": {
+        "page": "vie-publique.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Agriculture"
+    },
+    {
+      "id": "artisanat",
+      "nom": "Chambres de métiers et de l'artisanat",
+      "categorie": "Professionnels",
+      "description_simple": "Trouver sa chambre de métiers et ses services de formalités et d'accompagnement.",
+      "url_web": "https://www.artisanat.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "artisan"
+      ],
+      "besoins": [
+        "creer",
+        "gerer"
+      ],
+      "verification": {
+        "page": "entreprises.gouv.fr",
+        "le": "2026-12-16"
+      },
+      "metier": "Artisanat"
+    },
+    {
+      "id": "collectivites-locales",
+      "nom": "Collectivités locales",
+      "categorie": "Professionnels",
+      "description_simple": "Le portail de l'État pour les élus et les agents locaux : finances, droit et dotations.",
+      "url_web": "https://www.collectivites-locales.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "elu"
+      ],
+      "besoins": [
+        "gerer",
+        "droits"
+      ],
+      "verification": {
+        "page": "DGCL, DGFiP",
+        "le": "2026-12-16"
+      },
+      "metier": "Collectivités"
+    }
+  ],
+  "sections": [
+    "citoyen",
+    "pro"
+  ],
+  "profils": [
+    [
+      "particulier",
+      "Particulier"
+    ],
+    [
+      "jeune",
+      "Jeune ou étudiant"
+    ],
+    [
+      "salarie",
+      "Salarié"
+    ],
+    [
+      "independant",
+      "Indépendant"
+    ],
+    [
+      "employeur",
+      "Employeur"
+    ],
+    [
+      "artisan",
+      "Artisan"
+    ],
+    [
+      "agriculteur",
+      "Agriculteur"
+    ],
+    [
+      "sante",
+      "Patient ou soignant"
+    ],
+    [
+      "association",
+      "Association"
+    ],
+    [
+      "elu",
+      "Élu ou agent local"
+    ]
+  ],
+  "besoins": [
+    [
+      "connexion",
+      "Me connecter"
+    ],
+    [
+      "papiers",
+      "Faire mes papiers"
+    ],
+    [
+      "declarer",
+      "Déclarer et payer"
+    ],
+    [
+      "aide",
+      "Demander une aide"
+    ],
+    [
+      "emploi",
+      "Trouver un emploi ou une formation"
+    ],
+    [
+      "etudes",
+      "Étudier"
+    ],
+    [
+      "sante",
+      "Me soigner"
+    ],
+    [
+      "verifier",
+      "Vérifier un professionnel"
+    ],
+    [
+      "logement",
+      "Me loger ou rénover"
+    ],
+    [
+      "droits",
+      "Connaître mes droits"
+    ],
+    [
+      "creer",
+      "Créer une activité"
+    ],
+    [
+      "gerer",
+      "Gérer ma structure"
+    ],
+    [
+      "marches",
+      "Répondre à un marché public"
+    ]
+  ],
+  "couverture": "Repère réunit ici 32 services publics : 17 pour tous, 15 pour les professionnels. Ce n'est pas la liste de tous les sites publics : les sites des collectivités et des ordres professionnels n'y sont pas encore.",
+  "metiers": [
+    "Tous métiers",
+    "Indépendants et employeurs",
+    "Micro-entrepreneurs",
+    "Employeurs",
+    "Entreprises",
+    "Import, export, transport",
+    "Marchés publics",
+    "Agriculture",
+    "Artisanat",
+    "Collectivités"
   ]
 }

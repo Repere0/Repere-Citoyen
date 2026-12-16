@@ -1,6 +1,16 @@
 // Le Hub des outils citoyens (27/11/2026). Usage : node apps/mobile/tests/outils-web.mjs http://localhost:8811
 import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
+import fs from "node:fs";
+/* Les attentes se lisent dans la liste publiée elle-même : un service ajouté ne casse pas le test, un service perdu, si. */
+const LISTE = JSON.parse(fs.readFileSync(new URL("../src/lib/outils-citoyens.json", import.meta.url), "utf8"));
+const N = LISTE.outils.length, N_PRO = LISTE.outils.filter(o => o.public === "pro").length;
+/* Un texte coupé (ellipse ou débordement) dans la page : la garde nomme le texte fautif. */
+/* Portée : le contenu de la page Outils (couverture, choix, thèmes, sections, fiche), pas le bandeau commun de l'app. */
+const ZONES = '[data-testid="couverture-outils"], [data-testid="grille-themes"], [data-testid^="section-"], [data-testid^="panneau-"], [data-testid^="profil-"], [data-testid^="besoin-"]';
+const coupes = page => page.evaluate(z => [...document.querySelectorAll(z)].flatMap(r => [...r.querySelectorAll("div[dir=auto], span")])
+  .filter(e => e.children.length === 0 && e.innerText.trim() && (getComputedStyle(e).textOverflow === "ellipsis" || getComputedStyle(e).webkitLineClamp !== "none") && e.scrollWidth > e.clientWidth + 1)
+  .map(e => e.innerText.trim().slice(0, 40)), ZONES);
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 let echecs = 0;
@@ -35,7 +45,42 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
   for (const c of ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"])
     ok(t.toLowerCase().includes(c.toLowerCase()), `catégorie « ${c} » affichée`);
-  ok(await page.locator('[data-testid^="outil-"]').count() === 10, "dix cartes de services");
+  ok(await page.locator('[data-testid^="outil-"]').count() === N, `${N} cartes de services (${await page.locator('[data-testid^="outil-"]').count()})`);
+  /* 16/12/2026 (porteur) : la phrase de couverture est visible en haut, avant le premier service, pas cachée en bas. */
+  const couv = await page.getByTestId("couverture-outils").boundingBox();
+  const premiere = await page.locator('[data-testid^="outil-"]').first().boundingBox();
+  ok(couv && couv.y < 900 && couv.y < premiere.y, `390 px : la couverture est dans le premier écran, avant les services (y = ${couv && Math.round(couv.y)})`);
+  const couvTexte = await page.getByTestId("couverture-outils").innerText();
+  ok(couvTexte.includes(`${N} services publics`) && /pas la liste de tous/.test(couvTexte), `la couverture dit le compte réel (${N}) et sa limite`);
+  /* Les pros forment une section distincte, après « Pour tous ». */
+  const cit = await page.getByTestId("section-citoyen").boundingBox(), pro = await page.getByTestId("section-pro").boundingBox();
+  ok(cit && pro && cit.y < pro.y, "deux sections : « Pour tous » puis « Professionnels / par métier »");
+  ok(await page.getByTestId("section-pro").locator('[data-testid^="outil-"]').count() === N_PRO, `${N_PRO} services dans la section des pros`);
+  ok(await page.getByTestId("section-citoyen").locator('[data-testid="outil-portailpro"]').count() === 0, "aucun service pro mêlé aux services de tous");
+  const c1 = await coupes(page);
+  ok(c1.length === 0, "aucun texte coupé" + (c1.length ? " : " + c1.join(" | ") : ""));
+
+  /* « Je suis… » → « Je veux… » → services : agriculteur qui déclare. */
+  ok(await page.getByTestId("besoin-declarer").count() === 0, "« Je veux… » n'apparaît qu'après « Je suis… »");
+  await page.getByTestId("profil-agriculteur").click(); await page.waitForTimeout(400);
+  ok(await page.getByTestId("profil-agriculteur").getAttribute("aria-pressed") === "true", "le profil choisi est annoncé (aria-pressed)");
+  await page.getByTestId("besoin-declarer").click(); await page.waitForTimeout(400);
+  const ids = (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
+  ok(JSON.stringify(ids) === JSON.stringify(["msa", "portailpro", "telepac"]), `agriculteur + déclarer : MSA, Portailpro, Telepac (${ids.join(", ")})`);
+  /* Chaque profil mène à au moins un besoin, chaque besoin à au moins un service : jamais d'impasse. */
+  let impasses = [];
+  for (const [k] of LISTE.profils) {
+    await page.getByTestId(`profil-${k}`).click(); await page.waitForTimeout(150);
+    const bs = await page.locator('[data-testid^="besoin-"]').count();
+    if (!bs) impasses.push(k);
+    if (await page.getByTestId(`profil-${k}`).getAttribute("aria-pressed") === "true") { await page.getByTestId(`profil-${k}`).click(); await page.waitForTimeout(150); }
+  }
+  ok(impasses.length === 0, "chaque « Je suis… » propose au moins un « Je veux… »" + (impasses.length ? " : " + impasses.join(", ") : ""));
+  await page.getByTestId("theme-Santé").click(); await page.waitForTimeout(300);
+  const sante = await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)));
+  ok(sante.length === LISTE.outils.filter(o => o.public !== "pro" && o.categorie === "Santé").length && sante.includes("ameli"), `thème « Santé » : ses seuls services (${sante.join(", ")})`);
+  await page.getByTestId("effacer-choix").click(); await page.waitForTimeout(300);
+  ok(await page.locator('[data-testid^="outil-"]').count() === N, "« Tout effacer » remet tous les services");
   /* 27/11/2026 : en colonne, un flexBasis de 300 étirait chaque carte à 300 px de haut, du vide sous le texte. */
   const hCarte = (await page.getByTestId("outil-legifrance").boundingBox()).height;
   ok(hCarte < 220, `390 px : une carte garde la hauteur de son contenu (${Math.round(hCarte)} px)`);
@@ -43,13 +88,14 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(t.includes("n'est affilié à aucun de ces services"), "la mention de non-affiliation est écrite");
 
   /* La recherche : sans accent ni majuscule. */
-  const champ = page.getByLabel("Rechercher un outil citoyen");
+  const champ = page.getByLabel("Rechercher un service public");
   await champ.fill("IMPOT"); await page.waitForTimeout(300);
-  ok(await page.locator('[data-testid^="outil-"]').count() === 1 && await page.getByTestId("outil-impots").count() === 1, "recherche « IMPOT » : une seule carte, impots.gouv");
+  const imp = (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
+  ok(JSON.stringify(imp) === JSON.stringify(["impots", "portailpro"]), `recherche « IMPOT » : impots.gouv et Portailpro (${imp.join(", ")})`);
   await champ.fill("zzzz"); await page.waitForTimeout(300);
   ok((await page.locator("body").innerText()).includes("Aucun service ne correspond"), "recherche sans résultat : une phrase vraie et un lien (invariant 5)");
   await page.getByRole("button", { name: "Effacer la recherche" }).click(); await page.waitForTimeout(300);
-  ok(await page.locator('[data-testid^="outil-"]').count() === 10, "« Effacer » remet les dix services");
+  ok(await page.locator('[data-testid^="outil-"]').count() === N, "« Effacer » remet tous les services");
 
   /* Le clic sur une carte renvoie vers le bon site ; sur iPhone, l'app vers l'App Store. */
   /* 27/11/2026, soir (porteur) : toute la carte ouvre le site ; plus de bouton « Site web ». */
@@ -93,6 +139,22 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(await entree.count() === 1, "1440 px : une entrée « Outils » dans la barre latérale");
   if (await entree.count()) { await entree.click(); await page.waitForTimeout(1200); }
   ok(new URL(page.url()).pathname === "/outils", "la barre latérale ouvre /outils");
+  /* 16/12/2026 (porteur) : trois colonnes côte à côte — choix, résultats, fiche. */
+  const cols = [];
+  for (const t of ["panneau-parcours", "panneau-resultats", "panneau-fiche"]) cols.push(await page.getByTestId(t).boundingBox());
+  ok(cols.every(Boolean) && cols[0].x + cols[0].width <= cols[1].x + 1 && cols[1].x + cols[1].width <= cols[2].x + 1 && Math.abs(cols[0].y - cols[2].y) < 2,
+    "1440 px : trois colonnes côte à côte (choix, résultats, fiche)");
+  const couvB = await page.getByTestId("couverture-outils").boundingBox();
+  ok(couvB && couvB.y < cols[0].y, "1440 px : la couverture au-dessus des colonnes");
+  /* Toucher un service l'affiche dans la fiche ; c'est la fiche qui porte le lien. */
+  await page.getByTestId("choix-france-travail").click(); await page.waitForTimeout(400);
+  ok(await page.getByTestId("choix-france-travail").getAttribute("aria-pressed") === "true", "le service choisi est annoncé (aria-pressed)");
+  ok(await page.getByTestId("panneau-fiche").getByTestId("lien-france-travail").count() === 1, "la fiche montre le service choisi");
+  /* Un nom de service écrasé lettre par lettre (« Port / ailpr / o ») n'est pas une ellipse : on mesure la largeur de la fiche. */
+  const lf = await page.getByTestId("panneau-fiche").getByTestId("lien-france-travail").boundingBox();
+  ok(lf && lf.width >= 300, `la fiche laisse 300 px au moins à la carte (${lf && Math.round(lf.width)} px)`);
+  const c2 = await coupes(page);
+  ok(c2.length === 0, "1440 px : aucun texte coupé" + (c2.length ? " : " + c2.join(" | ") : ""));
   await page.getByTestId("app-france-travail").click();
   ok(await ouvert(page) === "https://www.francetravail.fr", `ordinateur : « Télécharger l'app » ouvre le site officiel (${await ouvert(page)})`);
   const debord = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
