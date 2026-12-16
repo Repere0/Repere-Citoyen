@@ -89,6 +89,40 @@ const lignes = p => p.getByTestId("ligne-projet");
   if (CAP) await p.screenshot({ path: `${CAP}/projets-liste-1440.png` });
   await ctx.close();
 }
+/* 16/12/2026, 12 h 08 (porteur) : « vérifie que l'UI tient avec 86 projets pour Melun ». La collecte de #156 relève
+   2018 à 2025 : mesure du runner, 86 projets pour Melun. La donnée du dépôt n'en a que 22 ; on sert donc une liste de 86
+   projets, construite sur les intitulés réels de Melun répartis sur les huit exercices (sans inventer de montant : ceux
+   de la source). Gardé : l'aperçu reste compact (deux exemples, pas un mur), la liste s'ouvre vite, les huit années
+   sont des filtres, la recherche et les filtres répondent. */
+{
+  const ANS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018];
+  const long = Array.from({ length: 86 }, (_, i) => ({ ...MELUN[i % MELUN.length], annee: ANS[i % ANS.length] }));
+  const ctx = await contexte(390, 844, true);
+  await ctx.route("**/data/projets/77.json", r => r.fulfill({ json: { ...P77, exercices: ANS.map(String), communes: { ...P77.communes, "77288": long } } }));
+  const p = await ctx.newPage(); const erreurs = []; p.on("pageerror", e => erreurs.push(e.message));
+  await p.goto(BASE + "/finances", { waitUntil: "networkidle" }); await p.waitForTimeout(3000);
+  const apercu = p.getByTestId("apercu-projets");
+  const ta = (await apercu.innerText().catch(() => "")).replace(/\s+/g, " ");
+  const hA = (await apercu.boundingBox().catch(() => null))?.height ?? 9999;
+  verifier(/86 projets financés à Melun/.test(ta) && /de 2018 à 2025/.test(ta), `86 projets : l'aperçu dit le compte et la période (« ${ta.slice(0, 90)} »)`);
+  verifier(await apercu.getByRole("button").count() <= 3 + 1 && hA < 420, `86 projets : l'aperçu reste compact, deux exemples et « Voir » (${Math.round(hA)} px)`);
+  const t0 = Date.now();
+  await p.getByRole("button", { name: /^Voir les 86 projets aidés par l'État/ }).first().click();
+  await p.getByTestId("compte-projets").waitFor({ timeout: 5000 });
+  const ms = Date.now() - t0;
+  verifier(ms < 2500 && await compte(p) === 86, `86 projets : la liste s'ouvre en ${ms} ms (moins de 2,5 s), compte 86`);
+  const annees = await p.getByRole("button", { name: /^Année \d{4}$/ }).count();
+  verifier(annees === 8, `86 projets : huit filtres d'année (${annees})`);
+  await p.getByRole("button", { name: "Année 2019" }).click(); await p.waitForTimeout(400);
+  verifier(await compte(p) === long.filter(x => x.annee === 2019).length && await lignes(p).count() === await compte(p), `86 projets, filtre 2019 : ${await compte(p)} projets`);
+  await p.getByRole("button", { name: "Année 2019" }).click(); await p.waitForTimeout(300);
+  await p.getByTestId("recherche-projets").fill("ecole"); await p.waitForTimeout(600);
+  const nEcole = long.filter(x => /ecole/i.test(x.intitule.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))).length;
+  verifier(await compte(p) === nEcole && nEcole > 0, `86 projets, recherche « ecole » : ${await compte(p)} sur ${nEcole} attendus`);
+  verifier(!erreurs.length, "86 projets : aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
+  if (CAP) await p.screenshot({ path: `${CAP}/projets-86-390.png` });
+  await ctx.close();
+}
 await nav.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
 console.log("projets aidés : zéro échec");

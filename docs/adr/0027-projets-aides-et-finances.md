@@ -1,8 +1,9 @@
 # ADR 0027 — Projets aidés par l'État : titres accentués, thèmes Repère, aperçu en haut de Finances
 
 - Date : 16 décembre 2026
-- Statut : **proposé**. Les décisions de fond sont du porteur (16/12/2026, 10 h 29 et réponses de 10 h 40). L'écart de
-  hauteur (point 4) attend sa validation explicite.
+- Statut : **accepté** (porteur, 16/12/2026, 12 h 08 : plafond de 1 900 px quand la commune a des projets, aperçu
+  complet gardé, « à condition qu'il reste compact et scannable, 2 ou 3 exemples, pas un mur de tuiles »). La condition
+  est gardée par `projets-aides-web.mjs` : avec 86 projets, l'aperçu garde deux exemples et mesure 318 px.
 - N'amende aucun invariant. Remplace, pour les projets, la règle « intitulé recopié mot pour mot, accents manquants
   compris » (outils/projets_etat.py, 14/09/2026) **pour le titre affiché seulement**. L'intitulé officiel reste écrit
   mot pour mot dans la fiche.

@@ -73,6 +73,38 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
   if (CAP) { await page.getByTestId("evolution-budget").scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${CAP}/evolution-trou-${W}.png` }); }
   await ctx.close();
 }
+/* 16/12/2026, 12 h 08 (porteur) : après #156, la collecte publie 2022 et 2023. Mesure du runner pour Melun : 2 231 € et
+   2 405 € de dépenses par habitant. Fixture : ces deux exercices ajoutés (les autres postes recopiés de 2024, mis à
+   l'échelle) ; on attend cinq colonnes pleines et plus aucune colonne « absent ». */
+for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinateur", 1440, 900, false]]) {
+  const ctx = await nav.newContext({ viewport: { width: W, height: H }, isMobile: m, hasTouch: m, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
+  await ctx.route("**/data/departments/77.json", async r => {
+    const rep = await r.fetch(); const d = await rep.json();
+    const c = d.communes["77288"].comptes;
+    c["2021"][9] = 40000000; c["2021"][10] = 994;
+    for (const [an, hab] of [["2022", 2231], ["2023", 2405]]) {
+      const k = hab / c["2024"][4];
+      c[an] = c["2024"].map((v, i) => (typeof v === "number" && i > 0 ? Math.round(v * k) : v));
+      c[an][4] = hab;
+    }
+    await r.fulfill({ response: rep, json: d });
+  });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/finances?detail=1", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
+  await page.getByRole("tab", { name: /Évolution/ }).first().click().catch(async () => page.getByText("Évolution", { exact: true }).first().click());
+  await page.waitForTimeout(1500);
+  const ans = [];
+  for (const an of ["2021", "2022", "2023", "2024", "2025"]) ans.push((await page.getByTestId(`evolution-${an}`).count()) ? "c" : (await page.getByTestId(`evolution-absente-${an}`).count()) ? "a" : "-");
+  verifier(ans.join("") === "ccccc", `${plateforme}, 2022 et 2023 publiés : cinq colonnes pleines (${ans.join("")})`);
+  verifier(await page.getByTestId("evolution-absentes").count() === 0, `${plateforme} : plus de ligne « pas encore repris »`);
+  const debord = await page.getByTestId("evolution-budget-dessin").evaluate(e => e.scrollWidth > e.clientWidth + 1);
+  verifier(!debord, `${plateforme} : les cinq colonnes tiennent dans la carte, sans débordement`);
+  if (CAP) { await page.getByTestId("evolution-budget").scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${CAP}/evolution-5-ans-${W}.png` }); }
+  await ctx.close();
+}
 await nav.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
 console.log("évolution du budget : zéro échec");
