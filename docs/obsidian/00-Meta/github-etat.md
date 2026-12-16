@@ -29,6 +29,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c9ce394`](https://github.com/Repere0/Repere-Citoyen/commit/c9ce3943c248d36836b8620e244d46963c234c1e) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`8420c91`](https://github.com/Repere0/Repere-Citoyen/commit/8420c91bc183198ca73e0ee74afcc0b0ec07fc55) 2026-12-16 — Merge pull request #152 from Repere0/feat/accueil-mobile-compact
 - [`9fa6375`](https://github.com/Repere0/Repere-Citoyen/commit/9fa637503d6a9718f6684730f383e74083a50698) 2026-12-16 — Merge pull request #154 from Repere0/fix/hemicycles-bureau-meme-taille
 - [`6c9db0b`](https://github.com/Repere0/Repere-Citoyen/commit/6c9db0b75cc54559b05a2d32b6409bb0ce3d5104) 2026-12-16 — Merge pull request #153 from Repere0/feat/infographie-evolution-budget
@@ -43,5 +44,4 @@ genere: true
 - [`3208abc`](https://github.com/Repere0/Repere-Citoyen/commit/3208abc1ea5f26e61122ada7ee0ecfe520dd6c34) 2026-12-16 — fix(qui-decide): replié sur téléphone, les pastilles D-3 et le lien direct vers l'élu reviennent
 - [`9d3a0ad`](https://github.com/Repere0/Repere-Citoyen/commit/9d3a0adfb67b4faa297effd22620d4302376bbfb) 2026-12-15 — Coffre Obsidian : synchro du 16/12/2026
 - [`6828068`](https://github.com/Repere0/Repere-Citoyen/commit/682806895f48177fa873fbe00123e9ef1233cdb6) 2026-12-15 — Coffre Obsidian : synchro du 16/12/2026
-- [`689271a`](https://github.com/Repere0/Repere-Citoyen/commit/689271ab0410267e38fc75ef21989006d4bfc901) 2026-12-15 — Merge pull request #147 from Repere0/feat/votants-sur-membres
 
