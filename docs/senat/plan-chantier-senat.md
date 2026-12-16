@@ -76,10 +76,30 @@ législature en cours. Le dump des comptes rendus (321 Mo décompressés) est **
 4. **Écran « Travaux du Sénat »** : les huit catégories, filtres, cartes scannables, titres dépliables, détail.
 5. **Plus tard** : comptes rendus intégraux de la séance publique (dump PostgreSQL), en extraits structurés.
 
-## 6. Points à trancher par le porteur
+## 6. Décisions du porteur (16/12/2026, 16 h 10)
 
-1. Auditions et commissions : titre, date et lien seulement, sans résumé (§ 1) ?
-2. Rattachement par nom pour les textes et les rapports : seulement si le nom est unique parmi les sénateurs en
-   fonction (§ 3) ?
-3. Profondeur : les travaux des sénateurs **en fonction** depuis le début de leur mandat en cours (dates lues dans la
-   base Sénateurs, non supposées ici), ou une profondeur fixe (par exemple les trois dernières sessions) ?
+1. Auditions et travaux en commission : **titre, date, lien** ; aucun résumé, aucune recopie.
+2. Textes et rapports : rattachement **seulement si le nom est porté par un seul sénateur en fonction**.
+3. Profondeur : **le mandat en cours** (date lue dans ODSEN_ELUSEN).
+
+## 7. Premier essai de collecte sur le runner (16/12/2026, `collecte-senat-travaux.mjs`)
+
+- 348 sénateurs en fonction ; fenêtre depuis le **2 octobre 2023** (le plus ancien début de mandat en cours).
+- Entrées : 778 textes, 385 rapports, 33 rapports de commission d'enquête, 5 248 questions, et, dans l'agenda (environ
+  deux semaines), 30 séances publiques, 4 auditions, 20 travaux en commission, 7 autres rendez-vous.
+- Rattachement : 4 915 questions sur 5 248 (nom, prénom, circonscription) ; auteurs de textes 17 185 sur 21 301
+  (cosignataires compris) ; auteurs de rapports 636 sur 803 ; auteurs de rapports d'enquête 56 sur 66. Les autres
+  restent écrits tels que publiés, sans lien.
+- Taille : **4,3 Mo** pour un fichier national unique, trop lourd pour un téléphone. Il faudra découper par catégorie
+  (chargement à l'ouverture) et par sénateur.
+
+Constats :
+- Les **retranscriptions des commissions d'enquête** existent bien en données ouvertes : le Sénat publie leurs
+  « Comptes rendus » comme un tome du rapport (Dosleg, Licence Ouverte 2.0), avec le **résumé publié** du rapport.
+  Elles se listent dans « Commissions d'enquête », avec le lien vers le tome.
+- La **composition** des commissions d'enquête n'apparaît pas dans les appartenances EN COURS (types relevés :
+  commissions permanentes, délégations, commissions spéciales, offices, commissions mixtes paritaires…). Une commission
+  d'enquête close n'a plus de membres « en cours ». La composition historique reste à chercher dans `ODSEN_OFFDEL`
+  (sans le filtre « en cours ») ; elle n'est pas encore branchée.
+- L'agenda ne couvre que quelques semaines : l'historique des séances publiques viendra des comptes rendus intégraux
+  (dump PostgreSQL de 321 Mo), dans une tranche ultérieure.
