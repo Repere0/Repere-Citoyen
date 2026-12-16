@@ -46,7 +46,9 @@ export function regrouperParJour(evenements) {
     let g = index.get(k);
     if (!g) {
       g = { jour, institution: e.institution, cle: e.cle, source: e.source, titre: e.titre, debut: e.debut,
-        categorie: e.categorie || null, lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [] };
+        categorie: e.categorie || null, lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [],
+        /* 16/12/2026 (fiche d'un rendez-vous) : l'adresse publiée par la source pour CE rendez-vous, si elle en donne une. */
+        url: /^https:\/\//.test(String(e.url || "")) ? e.url : null };
       index.set(k, g);
       groupes.push(g);
     }
