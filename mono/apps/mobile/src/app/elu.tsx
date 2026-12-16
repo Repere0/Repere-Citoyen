@@ -30,7 +30,7 @@ import { useEffect, useState } from "react";
 import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, repartitionVote, titreLisible } from "@repere/core";
+import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible } from "@repere/core";
 import { BarreSegments, Repartition } from "../ui/visuels";
 import { Carte, Vide } from "../lib/composants";
 import { chargerEvenements } from "../lib/donnees";
@@ -127,7 +127,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
           {resume && resume.axes ? (
             <View style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte }}>
               <Text style={[TYPO.corps, { fontWeight: "600" }]} {...niveauTitre(2)}>Ce que change ce texte</Text>
-              <Text style={TYPO.corps}>{resume.axes.replace(/\s*\n\s*/g, " ")}</Text>
+              <Text style={TYPO.corps}>{normaliserSautsDeLigne(resume.axes)}</Text>
               <Text style={TYPO.note}>Résumé de la rédaction Repère{resume.srcn ? `, d'après : ${resume.srcn}` : ""}.</Text>
               {resume.src ? <Lien texte="Lire la source officielle" etiquette="Lire la source officielle, ouvre un site externe" onPress={() => ouvrirLien(resume.src as string)} /> : null}
             </View>

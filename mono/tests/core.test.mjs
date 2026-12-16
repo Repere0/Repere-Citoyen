@@ -11,7 +11,7 @@ import path from "node:path";
 import {
   dateFr, jourFr, euros, titreLisible, procedure, decompte, positionsFiables, positionSur,
   calculerFaits, valeur, rapports, dernierExercice, evolution, deriverAujourdhui,
-  mots, motsCible, correspond, trouverCommunes, elusDepartement, chaineDecision, listeFr, departementDe,
+  mots, motsCible, correspond, trouverCommunes, elusDepartement, chaineDecision, listeFr, departementDe, normaliserSautsDeLigne,
 } from "../packages/core/src/index.js";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
@@ -64,6 +64,12 @@ test("core — les suffixes de procédure restent lus sans regex à risque", () 
   const titreLong = `Titre${" ".repeat(12000)}(première lecture${" (lecture définitive".repeat(4000)})`;
   assert.equal(procedure(titreLong), "première lecture");
   assert.equal(titreLisible(titreLong), "Titre");
+});
+
+test("format — les espaces autour des sauts de ligne deviennent un espace", () => {
+  assert.equal(normaliserSautsDeLigne("  texte \t\n \n suivant  "), "  texte suivant  ");
+  assert.equal(normaliserSautsDeLigne("sans saut\tde ligne"), "sans saut\tde ligne");
+  assert.equal(normaliserSautsDeLigne("retour\rseul"), "retour\rseul");
 });
 
 test("core — calendrier vide dans deux semaines : le dernier rendez-vous passe est donne, pas inventé (V34 bloc 6)", () => {
