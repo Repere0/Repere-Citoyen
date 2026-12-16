@@ -228,7 +228,13 @@ for (const largeur of [360, 390, 430]) {
      d'accent), et sur l'accueil seulement dans « Vos décideurs » (les étapes du budget sont dans Finances). */
   const nomFamille = MAIRE.split(" ").pop().toLowerCase();
   verifier(new RegExp(nomFamille, "i").test(mesure.texte) && !new RegExp(MAIRE).test(mesure.texte), `${largeur}px : le maire est nommé, en casse d'usage (${MAIRE})`);
-  verifier(/Publication Repère du \d/.test(mesure.texte), `${largeur}px : la date de la publication affichée est dite`);
+  /* 16/12/2026 (porteur, chantier 4.1) : l'en-tête de la commune porte la date en micro-badge « Éd. 15 déc. 2026 », comme
+     l'accueil (ADR 0026) ; le lecteur d'écran entend « Publication Repère du … » (formule unique, UX-37). La date reste
+     dite : à l'oeil par « Éd. », à l'oreille par la formule entière. */
+  const badgeDate = await page.getByTestId("en-tete-commune").getByTestId("date-publication").first();
+  const dateDite = /Publication Repère du \d/.test(mesure.texte)
+    || (await badgeDate.count() && /^Éd\. \d/.test(await badgeDate.innerText()) && /^Publication Repère du \d/.test(await badgeDate.getAttribute("aria-label") || ""));
+  verifier(!!dateDite, `${largeur}px : la date de la publication affichée est dite`);
   verifier((mesure.etiquettes.match(/D'où vient cette information/g) || []).length >= 3, `${largeur}px : chaque réponse de l'accueil porte sa source`);
   verifier(/a voté (pour|contre|l'abstention)/.test(mesure.texte) && /députés ayant pris part au vote/.test(mesure.etiquettes),
     `${largeur}px : le vote du député s'affiche, et sa répartition se lit aussi en phrase`);
