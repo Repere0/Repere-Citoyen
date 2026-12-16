@@ -193,7 +193,10 @@ test("un seul parcours de l'écran de bienvenue, partagé par tous les bancs", (
  * marqueur posé sur chaque conteneur de défilement. Marquer à la main, c'est en oublier : cette garde
  * refuse qu'un ScrollView ou une FlatList VERTICALE apparaisse sans lui. Les listes horizontales
  * (carrousels, puces de thèmes) n'en veulent pas : un geste horizontal n'a rien à contenir. */
+const BALISE_DEFILEMENT = /<(ScrollView|FlatList)\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(?:\/?>)/g;
+
 test("tout conteneur de défilement vertical porte le marqueur iOS", () => {
+  assert.equal([...`<ScrollView test={{}} />`.matchAll(BALISE_DEFILEMENT)].length, 1);
   const racine = join(ICI, "..", "src");
   const fichiers = [];
   const parcourir = d => { for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -206,7 +209,7 @@ test("tout conteneur de défilement vertical porte le marqueur iOS", () => {
     const src = lire(f);
     if (f.endsWith("defilement-ios.ts")) continue;
     for (const [, balise] of src.matchAll(/<(ScrollView|FlatList)\b([^>]*)>/g)) { void balise; }
-    for (const m of src.matchAll(/<(ScrollView|FlatList)\b((?:[^>"']|"[^"]*"|'[^']*'|\{[^}]*\})*?)(?:\/?>)/g)) {
+    for (const m of src.matchAll(BALISE_DEFILEMENT)) {
       const attrs = m[2] || "";
       if (/\bhorizontal\b/.test(attrs)) continue;          /* un carrousel n'a rien a contenir */
       if (/MARQUE_DEFILEMENT/.test(attrs)) continue;
