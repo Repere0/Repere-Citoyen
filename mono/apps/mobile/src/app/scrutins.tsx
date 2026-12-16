@@ -403,7 +403,7 @@ export default function Scrutins() {
                   key={x.n}
                   onPress={() => choisir(x.n)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
+                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)} : ${titreLisible(x.t)}`}
                   style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
                   <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}{issueDuScrutin(x) ? ` · ${issueDuScrutin(x)!.libelle}` : ""}</Text>

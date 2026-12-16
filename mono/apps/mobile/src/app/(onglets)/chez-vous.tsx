@@ -26,6 +26,7 @@
  * cette information ? » ; celle du traitement par Repere en en-tete.
  *
  * RIEN N'EST CALCULE ICI : @repere/core derive, lib/absences.ts dit les absences. */
+import { TitreDepliable } from "../../ui/titre-depliable";
 import { ContexteCommune } from "../../ui/contexte-commune";
 import { CarteDeliberations } from "../../ui/deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -132,7 +133,8 @@ export default function ChezVous() {
       const contexteVote = vote && d.nbCircos <= 1 ? (
         <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: PAS * 2 }}>
           {MOTS_VOTE[vote.position] ? <DataBadge texte={MOTS_VOTE[vote.position]} couleur={COULEUR[vote.position as keyof typeof COULEUR]} /> : null}
-          <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} numberOfLines={2}>{titreLisible(vote.sc.t)}</Text>
+          {/* 16/12/2026 (brief UI/UX, chantier 1) : deux lignes au plus, et « Lire tout » quand le titre dépasse. */}
+          <View style={{ flex: 1, minWidth: 200 }}><TitreDepliable texte={titreLisible(vote.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} /></View>
         </View>
       ) : null;
       /* La répartition de 100 € : la règle unique de core (27/11/2026 ; avant, sur les montants par habitant arrondis :

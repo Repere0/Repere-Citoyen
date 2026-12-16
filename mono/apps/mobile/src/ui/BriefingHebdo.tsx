@@ -98,7 +98,9 @@ export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: stri
   const premier = elements[0];
   return (
     <Pressable testID="bandeau-semaine" onPress={() => router.push("/semaine")} accessibilityRole="button"
-      accessibilityLabel={`Cette semaine : ${phraseBriefing(elements.length)} Ouvrir la liste`}
+      /* 16/12/2026 (brief UI/UX, chantier 1) : la ligne visible tient sur une ligne et peut être coupée ; le nom du bouton
+         la porte en entier (lecteur d'écran), et le bouton ouvre la liste où elle est écrite en entier. */
+      accessibilityLabel={`Cette semaine : ${phraseBriefing(elements.length)}${premier ? ` La plus récente : ${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}.` : ""} Ouvrir la liste`}
       style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, enfonce(pressed)]}>
       <View style={{ minHeight: 32, paddingVertical: PAS, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
         <View style={{ flex: 1, gap: 2 }}>
