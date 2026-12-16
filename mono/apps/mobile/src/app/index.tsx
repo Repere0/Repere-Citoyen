@@ -58,7 +58,7 @@ import { HeroBureau } from "../ui/bureau/hero";
 import { LARGEUR_TABLETTE, useBureau } from "../lib/bureau";
 import { SuivezRepere } from "../ui/suivez-repere";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de, population, que } from "@repere/core";
+import { de, nomPropre, population, que } from "@repere/core";
 import { BoutonContour } from "../ui/liens-premium";
 
 /* 09/11/2026 (maquettes Stitch) : l'accueil suit le thème choisi (Néo-Civique clair par défaut,
@@ -265,6 +265,9 @@ export default function Accueil() {
   const [argent, setArgent] = useState<Argent | null>(null);
   /* Le maire de la commune affichée, lu dans la même fiche que les comptes (RNE). */
   const [maire, setMaire] = useState<string | null>(null);
+  /* 16/12/2026 (brief UI/UX, chantier 4) : le député de la commune, lu dans la même fiche (circonscription) et dans
+     deputes.json ; une commune partagée entre plusieurs circonscriptions n'a pas « un » député : on le dit. */
+  const [depute, setDepute] = useState<{ nom: string } | { partagee: number } | null>(null);
   const [voteVu, setVoteVu] = useState<VoteVu | null>(null);
   const [decExemple, setDecExemple] = useState<Record<string, string> | null>(null);
   /* V29 bloc 2a : la position de l'exemple, lue du relevé de l'Assemblée (null si non lisible). */
@@ -368,6 +371,12 @@ export default function Accueil() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const fv = r.donnees ? (r.donnees as any).communes?.[cible.insee] : null;
       setMaire(fv && fv.maire && typeof fv.maire.nom === "string" ? fv.maire.nom : null);
+      {
+        const cs = fv ? (Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo]) : [];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const dd: any = de && de.donnees && cs.length === 1 ? (de.donnees as any).deputes?.[dep + "-" + cs[0]] : null;
+        setDepute(cs.length > 1 ? { partagee: cs.length } : dd && dd.nom ? { nom: [dd.prenom, dd.nom].filter(Boolean).join(" ") } : null);
+      }
       let vu: VoteVu | null = null;
       if (fv && de && ca && vo && de.donnees && ca.donnees && vo.donnees) {
         const circos = Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo];
@@ -701,8 +710,10 @@ export default function Accueil() {
                   /* 09/12/2026 (porteur, « la zone est moche ») : plus d'en-tête en capitales sur deux lignes, ni de point ni
                      d'étiquette « Commune » qui redisait la même chose. Une ligne discrète, puis le nom en grand. */
                   <Carte>
-                    <View style={{ gap: PAS }}>
-                      {/* 16/12/2026 (accueil compact) : le nom de la commune en titre de section, la ligne d'aide en petit. */}
+                    {/* 16/12/2026 (accueil compact) : le nom de la commune en titre de section, la ligne d'aide en petit. Puis
+                        (brief UI/UX, chantier 4) : sur la même ligne que le nom quand il tient, pour faire place à « Vos élus »
+                        sous le plafond de 1 280 px (ADR 0026). */}
+                    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: PAS * 2 }}>
                       <Text style={[TYPO.section, { color: D.encre }]} {...niveauTitre(2)}>{nomRetenue}</Text>
                       <Text style={[TYPO.note, { color: D.sourd }]}>Votre commune, sur cet appareil</Text>
                     </View>
@@ -711,18 +722,54 @@ export default function Accueil() {
                         budget de la commune reste à l'accueil (décision du 10/12) sous forme de deux faits : la dépense par habitant
                         publiée par l'OFGL, puis l'écart à la médiane des communes de sa taille (calcul Repère, annoncé). Sans
                         médiane de strate (Paris, moins de 5 communes) : la seconde ligne se tait. Un seul lien : les comptes. */}
+                    {/* 16/12/2026 (brief UI/UX, chantier 4) : « Vos élus à … », une ligne : le maire et le député, leurs
+                        initiales, leur rôle écrit ; un toucher ouvre l'annuaire des élus. Aucune photo ici (la fiche porte la
+                        photo libre, D27), aucun classement. Sans élu publié pour la commune, la ligne ne s'affiche pas. */}
+                    {/* Élus et budget dans un même bloc serré : deux lignes-liens, sans le grand écart de la carte. */}
+                    <View style={{ gap: PAS }}>
+                    {!exemple && (maire || depute) ? (() => {
+                      const parts = [
+                        maire ? { nom: nomPropre(maire) as string, role: "maire" } : null,
+                        depute && "nom" in depute ? { nom: depute.nom, role: "Assemblée nationale" } : null,
+                      ].filter(Boolean) as { nom: string; role: string }[];
+                      const phrase = [...parts.map(x => `${x.nom}, ${x.role}`), depute && "partagee" in depute ? `${depute.partagee} députés (commune partagée)` : null].filter(Boolean).join(" · ");
+                      return (
+                        <Pressable onPress={() => router.push("/elus")} accessibilityRole="link" testID="elus-accueil"
+                          accessibilityLabel={`Vos élus à ${nomRetenue} : ${phrase}. Ouvrir l'annuaire des élus`}
+                          style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                          <View style={{ flexDirection: "row" }} accessible={false} importantForAccessibility="no-hide-descendants">
+                            {parts.map((x, i) => (
+                              <View key={x.nom} style={{ width: 32, height: 32, borderRadius: 16, marginLeft: i ? -8 : 0, alignItems: "center", justifyContent: "center",
+                                backgroundColor: D.voile, borderWidth: 2, borderColor: D.carte }}>
+                                <Text style={{ fontFamily: POLICE.texteGras, fontSize: 12, color: D.encre }}>{x.nom.split(/[\s-]+/).filter(Boolean).map(m => m[0]).slice(0, 1).join("") + (x.nom.split(/\s+/).slice(-1)[0] || " ")[0]}</Text>
+                              </View>
+                            ))}
+                          </View>
+                          <Text style={[TYPO.note, { flex: 1, color: D.encre }]}><Text style={{ color: D.sourd }}>Vos élus : </Text>{phrase}</Text>
+                          <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
+                        </Pressable>
+                      );
+                    })() : null}
+                    {/* 16/12/2026 (porteur, option A puis 3 h 04 : « un budget informatif ») : le budget reste à l'accueil (décision
+                        du 10/12), condensé (brief UI/UX, chantier 4) : une ligne, la dépense par habitant publiée par l'OFGL et
+                        l'écart à la médiane des communes de sa taille (calcul Repère, annoncé), puis la source. Un toucher ouvre
+                        Finances, où sont le détail et les sources ; le lien vers les comptes de l'OFGL y reste. */}
                     {argent && !exemple ? (
-                      <Pressable onPress={() => { if (urlComptes) ouvrirLien(urlComptes); }} accessibilityRole="link" testID="budget-accueil"
-                        accessibilityLabel={`${argent.depenses.toLocaleString("fr-FR")} € dépensés à ${argent.nom} par habitant en ${argent.an}. ${ecartAccueil ? ecartAccueil + ". " : ""}Source : comptes ${argent.an} publiés par l'OFGL${ecartAccueil ? " ; médiane calculée par Repère" : ""}. Ouvre un site externe.`}
-                        style={({ pressed }) => ({ minHeight: CIBLE, gap: PAS, ...enfonce(pressed) })}>
-                        <Text style={[TYPO.note, { color: D.encre }]}>
-                          <Text style={{ fontFamily: POLICE.titre, fontVariant: ["tabular-nums"] }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text>
-                          {` dépensés à ${argent.nom} par habitant en ${argent.an}`}
-                        </Text>
-                        {ecartAccueil ? <Text style={[TYPO.note, { color: D.sourd }]} testID="budget-accueil-ecart">{ecartAccueil}</Text> : null}
-                        <Text style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: D.sourd }]}>{`Source : OFGL, comptes ${argent.an}${ecartAccueil ? " · médiane : calcul Repère" : ""}`}</Text>
+                      <Pressable onPress={() => router.push("/finances")} accessibilityRole="link" testID="budget-accueil"
+                        accessibilityLabel={`${argent.depenses.toLocaleString("fr-FR")} € dépensés à ${argent.nom} par habitant en ${argent.an}. ${ecartAccueil ? ecartAccueil + ". " : ""}Source : comptes ${argent.an} publiés par l'OFGL${ecartAccueil ? " ; médiane calculée par Repère" : ""}. Ouvrir Finances`}
+                        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                        <View style={{ flex: 1, gap: 2 }}>
+                          <Text style={[TYPO.note, { color: D.encre }]}>
+                            <Text style={{ fontFamily: POLICE.titre, fontVariant: ["tabular-nums"] }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text>
+                            {` dépensés à ${argent.nom} par habitant en ${argent.an}`}
+                            {ecartAccueil ? <Text testID="budget-accueil-ecart" style={{ color: D.sourd }}>{` · ${ecartAccueil}`}</Text> : null}
+                          </Text>
+                          <Text style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: D.sourd }]}>{`Source : OFGL, comptes ${argent.an}${ecartAccueil ? " · médiane : calcul Repère" : ""}`}</Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
                       </Pressable>
                     ) : null}
+                    </View>
                     <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
