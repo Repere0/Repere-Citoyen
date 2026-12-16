@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-15T18:13:21.959Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-16T01:47:34.436Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -433,23 +433,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.chanteloupenbrie.fr/actualites/rentree-scolaire-2026/
   - Résumé : La rentrée scolaire 2026 est fixée au mardi 1er septembre, date à laquelle les élèves retrouveront le chemin des classes pour une nouvelle année scolaire.
 
-## La Chapelle-la-Reine (77088)
-
-- **Concert de Noël ASLC Musique**
-  - Date : 2026-12-07
-  - Lien : https://www.lachapellelareine.fr/2026/12/07/concert-de-noel-aslc-musique/
-  - Résumé : 
-
-- **Concert Samedi 12 Décembre Église Ste Geneviève**
-  - Date : 2026-12-04
-  - Lien : https://www.lachapellelareine.fr/2026/12/04/concert-samedi-12-decembre-eglise-ste-genevieve/
-  - Résumé : 
-
-- **Fermeture exceptionnelle des écoles**
-  - Date : 2026-11-13
-  - Lien : https://www.lachapellelareine.fr/2026/11/13/fermeture-exceptionnelle-des-ecoles/
-  - Résumé : IMPORTANT INFORMATION AUX FAMILLES – ÉCOLE MATERNELLE Dans le souci constant d’assurer la sécurité et le bien-être des enfants et des personnels, la commune a décidé de transférer provisoirement les […]
-
 ## Châtenay-sur-Seine (77101)
 
 - **Permanences administratives et numériques**
@@ -554,6 +537,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Conches-sur-Gondoire (77124)
 
+- **Un week-end animé…**
+  - Date : 2026-12-15
+  - Lien : https://www.conches-sur-gondoire.fr/actualites/un-week-end-anime/
+  - Résumé : La Grange rénovée a fait le plein d’animation ce week-end ! Après avoir accueilli les seniors samedi, elle a vu défiler, le dimanche après-midi, de nombreux enfants accompagnés de leurs […] L’article Un week-end animé… est apparu en premier sur Mairie de Conches sur Gondoire.
+
 - **Fermeture exceptionnelle**
   - Date : 2026-12-15
   - Lien : https://www.conches-sur-gondoire.fr/actualites/fermeture-exceptionnelle/
@@ -563,11 +551,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-11
   - Lien : https://www.conches-sur-gondoire.fr/actualites/betterstreet/
   - Résumé : L’article BetterStreet : une nouvelle application à télécharger est apparu en premier sur Mairie de Conches sur Gondoire.
-
-- **Des jouets pour les Restos du Coeur**
-  - Date : 2026-12-08
-  - Lien : https://www.conches-sur-gondoire.fr/actualites/des-jouets-pour-les-restos-du-coeur/
-  - Résumé : L’article Des jouets pour les Restos du Coeur est apparu en premier sur Mairie de Conches sur Gondoire.
 
 ## Coulommes (77130)
 
@@ -877,6 +860,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## La Genevraye (77202)
 
+- **Collecte des sapins par le SMETOM**
+  - Date : 2026-12-15
+  - Lien : https://lagenevraye.fr/collecte-des-sapins-par-le-smetom/?utm_source=rss&utm_medium=rss&utm_campaign=collecte-des-sapins-par-le-smetom
+  - Résumé : Le Smetom collectera les sapins déposés pour la déchetterie entre ce 26 décembre et le 14 janvier 2027 aux points de collecte suivants : – Bourg : Rue de la […] L’article Collecte des sapins par le SMETOM est apparu en premier sur Commune de La Genevraye.
+
 - **12/12 : Expo décoration sur verre à La Genevraye**
   - Date : 2026-12-09
   - Lien : https://lagenevraye.fr/12-12-expo-decoration-sur-verre-a-la-genevraye/?utm_source=rss&utm_medium=rss&utm_campaign=12-12-expo-decoration-sur-verre-a-la-genevraye
@@ -886,11 +874,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-09
   - Lien : https://lagenevraye.fr/12-12-fete-de-noel-a-lecole-avec-collage/?utm_source=rss&utm_medium=rss&utm_campaign=12-12-fete-de-noel-a-lecole-avec-collage
   - Résumé : 🎄🎅 La magie de Noël s’invite à l’école ! 🎅🎄Collage La Genevraye vous inviter à sa fête de Noël !
-
-- **Horaires de la Mairie en fin d’année**
-  - Date : 2026-12-08
-  - Lien : https://lagenevraye.fr/horaires-de-la-mairie-en-fin-dannee/?utm_source=rss&utm_medium=rss&utm_campaign=horaires-de-la-mairie-en-fin-dannee
-  - Résumé : Voici les horaires dès le 21 décembre. L’article Horaires de la Mairie en fin d’année est apparu en premier sur Commune de La Genevraye.
 
 ## Giremoutiers (77206)
 
@@ -1115,13 +1098,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.lemeesurseine.fr/2026/10/05/piles-et-batteries-jamais-dans-vos-poubelles/
   - Résumé : Une batterie jetée dans un bac jaune a récemment provoqué un incident lors d’une collecte. Les piles et batteries ne […] L'article Piles et batteries : jamais dans vos poubelles !
 
-## Melz-sur-Seine (77289)
-
-- **NOUVEAU SITE INTERNET DE MELZ-SUR-SEINE !**
-  - Date : 2024-11-26
-  - Lien : https://www.melzsurseine.fr/nouveau-site-internet/
-  - Résumé : Votre village se dote d’un site Internet fonctionnel, esthétique et dispensant toutes les informations du quotidien. À consulter sans modération !
-
 ## Méry-sur-Marne (77290)
 
 - **Conseil municipale 17.12.2020**
@@ -1190,6 +1166,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.moissy-cramayel.fr/campagne-de-taille-des-arbres-de-la-commune/
   - Résumé : Durant l’hiver 2026-2027, plusieurs opérations de taille des arbres seront réalisées dans […]
 
+## Montry (77315)
+
+- **DON DU SANG**
+  - Date : 2026-12-10
+  - Lien : https://www.mairie-montry.fr/don-du-sang/
+  - Résumé : Lundi 28 décembre, de 15h à 19h L’article DON DU SANG est apparu en premier sur Montry.
+
+- **La Boutique Solidaire**
+  - Date : 2026-12-07
+  - Lien : https://www.mairie-montry.fr/la-boutique-solidaire-6/
+  - Résumé : Samedi 12 décembre 2026 L’article La Boutique Solidaire est apparu en premier sur Montry.
+
+- **Votre avis nous intéresse !**
+  - Date : 2026-11-25
+  - Lien : https://www.mairie-montry.fr/votre-avis-nous-interesse/
+  - Résumé : Sondage : changement d'horaires de la médiathèque L’article Votre avis nous intéresse ! est apparu en premier sur Montry.
+
 ## Moret-Loing-et-Orvanne (77316)
 
 - **Recensement 2027 : une partie des habitants sera recensée**
@@ -1243,20 +1236,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Nanteuil-lès-Meaux (77330)
 
+- **Retour en images sur les animations de Noël**
+  - Date : 2026-12-15
+  - Lien : https://www.nanteuil-les-meaux.fr/actualites/retour-en-images-sur-les-animations-de-noel/
+  - Résumé : Quelle belle journée placée sous le signe de la magie, du partage et de la convivialité ! Vous avez été nombreux à venir profiter des animations de Noël dans les jardins de la mairie.
+
+- **Découvrez les secrets du recyclage en famille pendant les vacances de Noël**
+  - Date : 2026-12-15
+  - Lien : https://www.nanteuil-les-meaux.fr/actualites/decouvrez-les-secrets-du-recyclage-en-famille-pendant-les-vacances-de-noel/
+  - Résumé : Le SMITOM du Nord Seine-et-Marne vous propose des visites spéciales Noël au cœur de son centre de traitement des déchets, à Monthyon ! Au programme : Un Escape Game sur le tri, le recyclage et la réduction des déchets, pour les enfants de 8 à 15 ans.
+
 - **Distribution des colis seniors**
   - Date : 2026-12-15
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/distribution-des-colis-seniors/
   - Résumé : Le samedi 12 décembre, en salle polyvalente, nos seniors ont eu le plaisir de recevoir leur colis de fin d’année, en présence de Monsieur le Maire, des élus et du Centre Communal d’Action Sociale (CCAS).
-
-- **Un nouveau médecin généraliste au Pôle médical de l’Arboretum**
-  - Date : 2026-12-15
-  - Lien : https://www.nanteuil-les-meaux.fr/actualites/un-nouveau-medecin-generaliste-au-pole-medical-de-larboretum/
-  - Résumé : Nous avons le plaisir de vous annoncer l’arrivée prochaine d’un nouveau médecin généraliste au sein de notre pôle médical, prévue pour fin janvier. Elle s’installera dans l’espace dédié aux médecins généralistes et ouvrira une partie de son agenda à de nouveaux patients.
-
-- **Collecte des déchets ménagers – Z.I et Z.A**
-  - Date : 2026-12-10
-  - Lien : https://www.nanteuil-les-meaux.fr/actualites/collecte-des-dechets-menagers-z-i-et-z-a/
-  - Résumé : La collecte des déchets ménagers ne sera pas assurée le vendredi 25 décembre et le vendredi 1er janvier. Elle concerne uniquement la zone industrielle et la zone agricole.
 
 ## Paley (77353)
 
@@ -1315,6 +1308,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-11
   - Lien : https://mairiedelepin.fr/conseil-municipal-jeudi-10-decembre/
   - Résumé : Télécharger le feuillet de clôture The post Conseil Municipal – Jeudi 10 décembre appeared first on Mairie Le Pin.
+
+## Le Plessis-l'Évêque (77366)
+
+- **REOMI, grilles tarifaires de 2025**
+  - Date : 2025-03-18
+  - Lien : https://www.leplessis-leveque.com/2025/03/18/reomi-nouvelles-grilles-tarifaires-de-2025/
+  - Résumé : 
+
+- **Consommons mieux avec nos producteurs locaux**
+  - Date : 2025-03-18
+  - Lien : https://www.leplessis-leveque.com/2025/03/18/consommons-mieux-avec-nos-producteurs-locaux/
+  - Résumé : 
+
+- **Inscription en crèche**
+  - Date : 2025-02-24
+  - Lien : https://www.leplessis-leveque.com/2025/02/24/inscription-en-creche/
+  - Résumé : La clôture des dépôts pour les dossiers de demande d’inscription Read more…
 
 ## Presles-en-Brie (77377)
 
@@ -1425,24 +1435,12 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.saint-germain-laval.fr/ateliers-numeriques/
   - Résumé : Le Centre Communal d’Action Sociale de Saint-Germain-Laval, en partenariat avec Esprit Ouvert du Crédit Agricole, organise des ateliers numériques entièrement gratuits les lundis de 14h00 à 17h00, à partir du […] L’article ATELIERS NUMÉRIQUES est apparu en premier sur Saint-Germain-Laval.
 
-## Saint-Germain-sur-École (77412)
-
-- **Activités enfance et jeunesse**
-  - Date : 2020-06-13
-  - Lien : https://www.saintgermainsurecole.fr/activites-enfance-et-jeunesse/
-  - Résumé : 
-
-- **Compte rendu de conseil municipal**
-  - Date : 2020-06-12
-  - Lien : https://www.saintgermainsurecole.fr/compte-rendu-de-conseil-municipal/
-  - Résumé : 
-
-- **Eau d’arrosage au cimetière**
-  - Date : 2020-06-12
-  - Lien : https://www.saintgermainsurecole.fr/eau-darrosage-au-cimetiere/
-  - Résumé : 
-
 ## Saint-Mammès (77419)
+
+- **Ateliers créatifs Noël**
+  - Date : 2026-12-16
+  - Lien : https://www.saint-mammes.com/ateliers-creatifs-noel/
+  - Résumé : Créez la magie de Noël ! La bibliothèque municipale propose des ateliers créatifs aux enfants, en vue de préparer des décorations de Noël !
 
 - **Sondage : jours & horaires bibliothèque**
   - Date : 2026-12-04
@@ -1453,11 +1451,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-03
   - Lien : https://www.saint-mammes.com/ccas-fermeture-exceptionnelle/
   - Résumé : Le Centre Communal d’Action Sociale sera exceptionnellement fermé du 21 décembre 2026 au 3 janvier 2027. Réouverture le lundi 4 janvier 2027.
-
-- **Don du sang**
-  - Date : 2026-12-01
-  - Lien : https://www.saint-mammes.com/don-du-sang/
-  - Résumé : Dates des prochaines collectes Collectes de décembre 2026 : Moret le 01/12 de 15h00 à 19h30, salle Roland Dagnaud Fontainebleau le 09/12 de 15h00 à 19h30, Hôtel de Ville Montereau le 26/12 de 10h30 à 15h30, salle Nodet-Semisoroff Champagne le 30/12 de 15h00 à 19h30, salle Marcel Pagnol Tous les…
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -1806,23 +1799,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.vaucourtois.fr/actualites/defile-dhalloween/
   - Résumé : L’article Défilé d’Halloween est apparu en premier sur Vaucourtois.
 
-## Le Vaudoué (77485)
-
-- **Agence postale – Fermeture exceptionnelle**
-  - Date : 2026-12-03
-  - Lien : https://www.levaudoue.fr/2026/12/03/agence-postale-fermeture-exceptionnelle/
-  - Résumé : L’agence postale sera exceptionnellement fermée vendredi 4 décembre et samedi 5 décembre. Nous vous remercions de votre compréhension.
-
-- **Après-midi festive et gourmande en attendant Noël**
-  - Date : 2026-11-30
-  - Lien : https://www.levaudoue.fr/2026/11/30/apres-midi-festive-et-gourmande-en-attendant-noel/
-  - Résumé : La municipalité a le plaisir de vous convier à une après-midi festive et gourmande pour célébrer ensemble l’esprit des fêtes de fin d’année.
-
-- **CONSEIL MUNICIPAL – Ordre du jour**
-  - Date : 2026-11-27
-  - Lien : https://www.levaudoue.fr/2026/11/27/conseil-municipal-le-4-decembre/
-  - Résumé : a[data-mtli~="mtli_filesize596,20kB"]:after {content:" (596,20 kB)"} Le prochain conseil municipal aura lieu : 📅 Vendredi 4 décembre à 18h30 📍 Salle polyvalente Vous pouvez retrouver l’ordre du jour ci-dessous.
-
 ## Vaux-le-Pénil (77487)
 
 - **Mobilisons-nous ! Pétition pour le maintient de l’agence CIC**
@@ -1907,6 +1883,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-06-11
   - Lien : https://www.villiers-sur-morin.fr/actualites/circulation-alternee-rue-du-bas-de-villiers/
   - Résumé : L’article circulation ALTERNÉE RUE DU BAS DE VILLIERS est apparu en premier sur Villiers sur Morin.
+
+## Voisenon (77528)
+
+- **Chasse : Battue du 28/01/2027**
+  - Date : 2026-12-14
+  - Lien : https://voisenon.fr/chasse-battue-du-28-01-2027/
+  - Résumé : Madame, Monsieur, Lors de l’envoi des dates de chasse en forêt régionale de Bréviande, nous affichions sur notre site internet une battue prévue au 28 février 2027 sur le lot 2. Nous vous informons qu’il s’agit d’une erreur la battue étant prévue le 28 janvier 2027.
+
+- **Conseil municipal – 16 décembre 2026**
+  - Date : 2026-12-09
+  - Lien : https://voisenon.fr/conseil-municipal-16-decembre-2026/
+  - Résumé : 
+
+- **Fermeture circulation chemin du Moulin**
+  - Date : 2026-12-02
+  - Lien : https://voisenon.fr/fermeture-circulation-chemin-du-moulin/
+  - Résumé : 
 
 ## Yèbles (77534)
 
@@ -2947,11 +2940,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Bondoufle (91086)
 
-- **Voeux du Maire**
-  - Date : 2026-12-15
-  - Lien : https://www.ville-bondoufle.fr/evenement/voeux-du-maire/
-  - Résumé : 
-
 - **Concours de Noël – logement décoré**
   - Date : 2026-12-02
   - Lien : https://www.ville-bondoufle.fr/evenement/concours-de-noel-logement-decore/
@@ -2961,6 +2949,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-23
   - Lien : https://www.ville-bondoufle.fr/evenement/escape-game-traqueurs-dinfox/
   - Résumé : Saurez-vous démêler le vrai du faux ? Animé par le Musée français de la photographie, cet atelier ludique prenant la forme d'un escape game vous donne les clés pour décrypter les fake news et comprendre l'impact des images générées par intelligence artificielle.
+
+- **Éveil artistique : Les contes en lumière**
+  - Date : 2026-11-23
+  - Lien : https://www.ville-bondoufle.fr/evenement/eveil-artistique-les-contes-en-lumiere/
+  - Résumé : Un moment suspendu tout en douceur pour les plus jeunes : Florence Desnouveaux et Anne-Laure Guéry proposent une rencontre poétique mêlant photographie et jeux de lumière, spécialement pensée pour l'éveil des tout-petits. Quand ?
 
 ## Boutervilliers (91098)
 
@@ -3211,23 +3204,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-25
   - Lien : https://igny.fr/actualite/le-premier-concours-de-vitrines-de-noel/
   - Résumé : En décembre, pourquoi ne pas faire un détour sur le chemin des courses ? Boutiques, restaurants et commerces alimentaires ont été invités à habiller leur vitrine aux couleurs de Noël.
-
-## Itteville (91315)
-
-- **TÉLÉTHON : REPORT DU TIRAGE AU SORT DE LA TOMBOLA**
-  - Date : 2026-12-15
-  - Lien : https://www.itteville.fr/telethon-report-du-tirage-au-sort-de-la-tombola/
-  - Résumé : Nous vous informons que le tirage au sort de la tombola du Téléthon est reporté à la semaine prochaine. Rendez-vous le jeudi 17 décembre à 17h15 pour découvrir les heureux … The post TÉLÉTHON : REPORT DU TIRAGE AU SORT DE LA TOMBOLA appeared first on Commune d'Itteville.
-
-- **NOUVEAUTÉ : LA BILLETTERIE EN LIGNE EST OUVERTE !**
-  - Date : 2026-12-15
-  - Lien : https://www.itteville.fr/nouveaute-la-billetterie-en-ligne-est-ouverte/
-  - Résumé : La Ville d’Itteville lance sa nouvelle billetterie en ligne pour faciliter vos réservations et vous permettre de profiter pleinement de sa programmation culturelle ! En quelques clics, retrouvez les événements … The post NOUVEAUTÉ : LA BILLETTERIE EN LIGNE EST OUVERTE !
-
-- **[SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses affluents (hors Juine)**
-  - Date : 2026-12-07
-  - Lien : https://www.itteville.fr/siarce-consultation-du-public-renouvellement-dig-entretien-de-lessonne-et-de-ses-affluents-hors-juine/
-  - Résumé : Dans le cadre de sa compétence GEMAPI et pour assurer l’entretien des cours d’eau de son territoire, le SIARCE dispose d’une Déclaration d’intérêt général (DIG) pour l’entretien de la rivière … The post [SIARCE] – Consultation du public renouvellement DIG entretien de l’Essonne et de ses…
 
 ## Massy (91377)
 
@@ -3547,6 +3523,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://souzylabriche.fr/2026/11/22/extinction-progressive-de-lencaissement-des-cheques-dans-le-secteur-local-dici-lete-2027/
   - Résumé : 
 
+## Le Val-Saint-Germain (91630)
+
+- **🗞️ La communication au Val Saint Germain**
+  - Date : 2025-10-04
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
+  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
+
+- **Affaire du Marais, suite !!!**
+  - Date : 2025-08-05
+  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
+  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
+
+- **🚨 Une partie du hameau du Marais en souffrance !**
+  - Date : 2025-07-06
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
+  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
+
 ## Varennes-Jarcy (91631)
 
 - **Campagne de stérilisation des chats**
@@ -3665,30 +3658,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-02
   - Lien : https://www.ville-villierslebacle.fr/actualites/marais-reouverture-du-chemin-pietonnier/
   - Résumé : Depuis plusieurs mois, l’un des deux chemins de promenade du marais était fermé au public pour des raisons de sécurité. En effet, l’un des ponts en bois reposait sur un appui particulièrement précaire, ne permettant plus de garantir la sécurité des promeneurs et promeneuses.
-
-## Châtenay-Malabry (92019)
-
-- **École Municipale des Sports : il reste des places pour le 2e trimestre !**
-  - Date : 2026-12-15
-  - Lien : https://www.chatenay-malabry.fr/ecole-municipale-des-sports-il-reste-des-places-pour-le-2e-trimestre/
-  - Résumé : Sports collectifs et matinée sportive
-
-- **Grand loto de Noël : dimanche 6 décembre**
-  - Date : 2026-12-04
-  - Lien : https://www.chatenay-malabry.fr/grand-loto-de-noel/
-  - Résumé : Organisé par l’Association Châtenay-Malabry en Fêtes, dimanche 6 décembre à 14h au gymnase Thomas Masaryk (3 rue Lamartine). À gagner : un séjour en pension complète aux Canaries, du 6 au 13 mars 2027, un téléviseur connecté, un bon d’achat de 100 € chez Intermarché, ou de nombreux autres prix.
-
-- **Étrennes : soyez vigilants face aux démarcheurs à domicile**
-  - Date : 2026-12-01
-  - Lien : https://www.chatenay-malabry.fr/etrennes-soyez-vigilants-face-aux-demarcheurs-a-domicile/
-  - Résumé : Rappel et vigilance
-
-## Châtillon (92020)
-
-- **Appel à projet : un foodtruck à Châtillon**
-  - Date : 2023-04-21
-  - Lien : https://www.ville-chatillon.fr/2023/04/21/appel-a-projet-un-foodtruck-a-chatillon/
-  - Résumé : La Ville lance un appel à projet dans le cadre de la mise en place d’un foodtruck au sein du Parc Henri Matisse, à partir du mois de mai jusqu'au mois de juillet.
 
 ## Garches (92033)
 
@@ -4021,23 +3990,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-08
   - Lien : https://maisons-alfort.fr/le-point-sur-les-derniers-travaux-3/
   - Résumé : L’article Le point sur les derniers travaux est apparu en premier sur Maisons-Alfort.
-
-## Mandres-les-Roses (94047)
-
-- **Distribution gratuite de sel de déneigement**
-  - Date : 2026-12-15
-  - Lien : https://www.mandreslesroses.fr/distribution-gratuite-de-sel-de-deneigement
-  - Résumé : Distribution gratuite de sel de déneigement le 19 décembre, de 9h à 16h, à la Grange du Roy. L’article Distribution gratuite de sel de déneigement est apparu en premier sur Ville de Mandres les Roses.
-
-- **Intervention de GRDF – Fuite de gaz rue de Rochopt**
-  - Date : 2026-12-15
-  - Lien : https://www.mandreslesroses.fr/intervention-de-grdf-fuite-de-gaz-rue-de-rochopt
-  - Résumé : Une fuite de gaz rue de Rochopt entraîne une coupure temporaire de l’alimentation en gaz, le temps de l’intervention de GRDF. L’article Intervention de GRDF – Fuite de gaz rue de Rochopt est apparu en premier sur Ville de Mandres les Roses.
-
-- **Retour en Images – Marché de Noël**
-  - Date : 2026-12-14
-  - Lien : https://www.mandreslesroses.fr/retour-en-images-marche-de-noel-3
-  - Résumé : Revivez en images ce week-end de Noël qui a rassemblé près de 3 000 visiteurs à Mandres-les-Roses ! L’article Retour en Images – Marché de Noël est apparu en premier sur Ville de Mandres les Roses.
 
 ## Nogent-sur-Marne (94052)
 
@@ -4969,6 +4921,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-07-20
   - Lien : https://us-en-vexin.fr/actualites/fermeture-du-reseau-cuivre/
   - Résumé : Après 50 ans de service, le réseau cuivre est maintenant vieillissant. Il nécessite des réparations plus fréquentes, et ne permet plus une qualité de connexion internet suffisante pour accompagner les usages du quotidien.
+
+## Vémars (95641)
+
+- **Conseil Municipal 16/12**
+  - Date : 2026-12-15
+  - Lien : https://mairiedevemars.fr/2026/12/15/conseil-municipal-16-12/
+  - Résumé : CONSEIL MUNICIPAL – 16/12 L’article Conseil Municipal 16/12 est apparu en premier sur Mairie de Vémars.
+
+- **BULLETIN D’INFORMATION N°5**
+  - Date : 2026-12-11
+  - Lien : https://mairiedevemars.fr/2026/12/11/le-marche-de-noel-de-vemars-arrive-copy/
+  - Résumé : BULLETIN D’INFORMATION N°5 L’article BULLETIN D’INFORMATION N°5 est apparu en premier sur Mairie de Vémars.
+
+- **LA SOIRÉE DES JEUNES VÉMAROIS APPROCHE !**
+  - Date : 2026-12-10
+  - Lien : https://mairiedevemars.fr/2026/12/10/la-soiree-des-jeunes-vemarois-approche/
+  - Résumé : LA SOIRÉE DES JEUNES VÉMAROIS APPROCHE ! La Ville de Vémars invite tous les jeunes de 13 à 17 ans à venir partager une soirée exceptionnelle placée sous le signe de la musique, de la fête et de la convivialité !
 
 ## Vigny (95658)
 

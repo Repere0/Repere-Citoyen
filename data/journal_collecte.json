@@ -1,16 +1,16 @@
 {
- "execute_le": "2026-12-15T18:01:07Z",
+ "execute_le": "2026-12-16T01:35:50Z",
  "sources": [
   {
    "cle": "agenda_an",
    "titre": "Assemblee nationale — reunions (seance, commissions, enquetes)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:07Z",
+   "tentee_le": "2026-12-16T01:35:50Z",
    "http": 200,
-   "octets": 9207759,
-   "empreinte": "fc0523119a18cd4c",
-   "secondes": 1.0,
+   "octets": 9221222,
+   "empreinte": "a9103b8e51d1373a",
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -21,11 +21,11 @@
    "titre": "Senat — base Senateurs (dernier etat connu, ODSEN_GENERAL)",
    "url": "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:08Z",
+   "tentee_le": "2026-12-16T01:35:51Z",
    "http": 200,
    "octets": 443257,
    "empreinte": "b1cc328cc66361df",
-   "secondes": 1.7,
+   "secondes": 1.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -36,11 +36,11 @@
    "titre": "Assemblee nationale — acteurs, mandats et organes (historique)",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:10Z",
+   "tentee_le": "2026-12-16T01:35:52Z",
    "http": 200,
    "octets": 13790285,
    "empreinte": "85e884f95c9cbf6f",
-   "secondes": 0.6,
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -51,11 +51,11 @@
    "titre": "Assemblée nationale — Questions au Gouvernement",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_gouvernement/Questions_gouvernement.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:11Z",
+   "tentee_le": "2026-12-16T01:35:53Z",
    "http": 200,
    "octets": 5943723,
    "empreinte": "67954d53b2f0819e",
-   "secondes": 0.4,
+   "secondes": 0.6,
    "ok": true,
    "tentatives": [
     "ok"
@@ -66,11 +66,11 @@
    "titre": "Assemblée nationale — Questions écrites",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:11Z",
+   "tentee_le": "2026-12-16T01:35:54Z",
    "http": 200,
    "octets": 53918176,
    "empreinte": "4c7a3c9291706b72",
-   "secondes": 0.8,
+   "secondes": 0.6,
    "ok": true,
    "tentatives": [
     "ok"
@@ -81,11 +81,11 @@
    "titre": "Assemblee nationale — scrutins publics",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:13Z",
+   "tentee_le": "2026-12-16T01:35:55Z",
    "http": 200,
-   "octets": 32095454,
-   "empreinte": "4efb124d3db8fc8f",
-   "secondes": 0.6,
+   "octets": 32106672,
+   "empreinte": "e049071f448510a8",
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -96,11 +96,11 @@
    "titre": "Assemblee nationale — dossiers legislatifs",
    "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
    "cadence": "quotidienne",
-   "tentee_le": "2026-12-15T18:01:14Z",
+   "tentee_le": "2026-12-16T01:35:56Z",
    "http": 200,
    "octets": 11745749,
    "empreinte": "48eba4398936ad18",
-   "secondes": 0.5,
+   "secondes": 0.3,
    "ok": true,
    "tentatives": [
     "ok"
@@ -111,11 +111,11 @@
    "titre": "Communes et cantons par circonscription legislative (ministere de l'Interieur, 2017)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4",
    "cadence": "figee (decoupage de 2010)",
-   "tentee_le": "2026-12-15T18:01:15Z",
+   "tentee_le": "2026-12-16T01:35:57Z",
    "http": 200,
    "octets": 1682216,
    "empreinte": "46ff9b58d8ee4cb6",
-   "secondes": 2.2,
+   "secondes": 1.6,
    "ok": true,
    "tentatives": [
     "ok"
@@ -126,11 +126,11 @@
    "titre": "Bureaux de vote et leur circonscription legislative (derive des resultats 2022)",
    "url": "https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b",
    "cadence": "a chaque scrutin legislatif",
-   "tentee_le": "2026-12-15T18:01:17Z",
+   "tentee_le": "2026-12-16T01:35:59Z",
    "http": 200,
    "octets": 5302597,
    "empreinte": "49cf4eeff6b6f9b6",
-   "secondes": 8.9,
+   "secondes": 2.5,
    "ok": true,
    "tentatives": [
     "ok"
