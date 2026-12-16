@@ -81,5 +81,5 @@ législature en cours. Le dump des comptes rendus (321 Mo décompressés) est **
 1. Auditions et commissions : titre, date et lien seulement, sans résumé (§ 1) ?
 2. Rattachement par nom pour les textes et les rapports : seulement si le nom est unique parmi les sénateurs en
    fonction (§ 3) ?
-3. Profondeur : législature en cours seulement (depuis octobre 2023 pour la série 1, 2020 pour la série 2), ou
-   davantage ?
+3. Profondeur : les travaux des sénateurs **en fonction** depuis le début de leur mandat en cours (dates lues dans la
+   base Sénateurs, non supposées ici), ou une profondeur fixe (par exemple les trois dernières sessions) ?
