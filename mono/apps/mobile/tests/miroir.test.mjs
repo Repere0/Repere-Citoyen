@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { miroir, FICHIERS, verdictMiroir } from "../scripts/miroir-donnees.mjs";
+import { miroir, FICHIERS, verdictMiroir, photosDuSenat } from "../scripts/miroir-donnees.mjs";
 
 const faux = serveur => async url => {
   const chemin = url.split("/data/")[1];
@@ -146,4 +146,24 @@ test("miroir : les travaux du Sénat sont pris d'après leur index, et seulement
   fs.mkdirSync(p.join(d, "senat/travaux"), { recursive: true });
   fs.writeFileSync(p.join(d, "senat/travaux/index.json"), JSON.stringify({ categories: [{ fichiers: ["senat/travaux/textes-2026.json", "../../etc/passwd", "https://ailleurs.example/x.json"] }], senateurs: ["11111A", "../x"] }));
   assert.deepEqual(travauxDuSenat(d), ["senat/travaux/textes-2026.json", "senat/senateurs/11111A.json"]);
+});
+
+/* 16/12/2026 (chantier Sénat, condition 5) : une photo de sénateur par fichier, d'après l'index ; rien d'autre. */
+test("photos du Sénat : seules les adresses senat/photos/<matricule>.json déclarées par l'index", () => {
+  const d = mkdtempSync(join(tmpdir(), "miroir-photos-"));
+  assert.deepEqual(photosDuSenat(d), [], "sans index : aucune photo demandée");
+  mkdirSync(join(d, "senat/photos"), { recursive: true });
+  writeFileSync(join(d, "senat/photos/index.json"), JSON.stringify({ matricules: ["19591F", "../../secret", "77288", "20032A"] }));
+  assert.deepEqual(photosDuSenat(d), ["senat/photos/19591F.json", "senat/photos/20032A.json"]);
+  writeFileSync(join(d, "senat/photos/index.json"), "{illisible");
+  assert.deepEqual(photosDuSenat(d), [], "index illisible : aucune photo demandée");
+  assert.ok(FICHIERS.includes("senat/photos/index.json") && !FICHIERS.includes("senat/photos.json"), "l'index des photos est pris, plus le fichier national");
+});
+
+test("miroir : les photos du Sénat déclarées par l'index sont copiées", async () => {
+  const d = mkdtempSync(join(tmpdir(), "miroir-photos2-"));
+  const servi = { "senat/photos/index.json": JSON.stringify({ matricules: ["19591F"] }), "senat/photos/19591F.json": '{"photo":1}' };
+  const fetchFn = async u => { const c = Object.keys(servi).find(k => u.endsWith("/" + k)); return c ? { ok: true, status: 200, text: async () => servi[c] } : { ok: false, status: 404, text: async () => "" }; };
+  await miroir(d, { base: "https://exemple.invalid", fetchFn });
+  assert.ok(existsSync(join(d, "senat/photos/19591F.json")), "la photo déclarée est copiée");
 });

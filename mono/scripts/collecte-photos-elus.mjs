@@ -141,6 +141,20 @@ export function rapprocherCandidats(candidats, lignes, larges = [], parId = []) 
    Sénat en minuscules à la fin. Double condition, comme pour les députés : le matricule ET le nom de famille publié
    par le Sénat dans le libellé français de l'item. Deux items pour un même matricule : aucune photo. Jamais le
    portrait de senat.fr (droit d'auteur, mentions légales du Sénat). */
+/* Les fichiers des photos des sénateurs : un par matricule, et l'index qui les déclare. Une clé qui n'est pas un
+   matricule du Sénat n'est pas écrite. */
+export function fichiersPhotosSenat(photos, jour, source) {
+  const out = {}, mats = [];
+  for (const [cle, photo] of Object.entries(photos || {})) {
+    const m = /^S:(\d{5}[A-Z])$/.exec(cle);
+    if (!m) continue;
+    mats.push(m[1]);
+    out[m[1] + ".json"] = { v: 1, genere_le: jour, source, photo };
+  }
+  out["index.json"] = { v: 1, genere_le: jour, source, matricules: mats.sort() };
+  return out;
+}
+
 export function rapprocherSenateurs(senateurs, lignes) {
   const parMat = new Map();
   for (const l of lignes) {
@@ -321,14 +335,24 @@ async function main() {
   fs.mkdirSync(dir, { recursive: true });
   const jour = new Date().toISOString().slice(0, 10);
   let total = 0;
+  const SOURCE_PHOTOS = { producteur: "Wikimedia Commons (images) et Wikidata (rapprochement)", licence: "licence propre a chaque image (voir chaque entree)", releve_le: jour, url: "https://commons.wikimedia.org" };
   for (const [dep, photos] of Object.entries(parDep)) {
     total += Object.keys(photos).length;
+    /* LES SÉNATEURS : UN FICHIER PAR SÉNATEUR (16/12/2026, condition 5 du porteur). Un fichier national ferait lire
+       toutes les vignettes (jusqu'à 25 Ko chacune, environ 200 photos) pour ouvrir une seule fiche. Un index léger dit
+       lesquelles existent ; la fiche ne demande que la sienne. */
+    if (dep === "senat") {
+      const rep = path.join(SORTIE, "senat", "photos");
+      fs.mkdirSync(rep, { recursive: true });
+      for (const [nom, contenu] of Object.entries(fichiersPhotosSenat(photos, jour, SOURCE_PHOTOS))) fs.writeFileSync(path.join(rep, nom), JSON.stringify(contenu));
+      continue;
+    }
     const cible = dep === "presidentielle" ? path.join(SORTIE, "presidentielle-2027", "photos.json")
-      : dep === "senat" ? path.join(SORTIE, "senat", "photos.json") : path.join(dir, dep + ".json");
+      : path.join(dir, dep + ".json");
     fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, JSON.stringify({
       v: 1, genere_le: jour,
-      source: { producteur: "Wikimedia Commons (images) et Wikidata (rapprochement)", licence: "licence propre a chaque image (voir chaque entree)", releve_le: jour, url: "https://commons.wikimedia.org" },
+      source: SOURCE_PHOTOS,
       photos,
     }));
   }

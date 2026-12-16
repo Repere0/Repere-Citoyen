@@ -26,8 +26,9 @@ export const FICHIERS = [
   /* 16/12/2026 (chantier Sénat) : l'index des travaux du Sénat ; les fichiers qu'il déclare (une catégorie, une année
      ou un mois, un sénateur) sont pris ensuite, d'après l'index lui-même (travauxDuSenat). */
   "senat/travaux/index.json",
-  /* 16/12/2026 (chantier Sénat, D27) : les photos des sénateurs, Wikimedia Commons sous licence libre, crédit compris. */
-  "senat/photos.json",
+  /* 16/12/2026 (chantier Sénat, D27) : l'index des photos des sénateurs (Wikimedia Commons sous licence libre) ; une
+     photo par fichier, prise ensuite d'après l'index (photosDuSenat). */
+  "senat/photos/index.json",
 ];
 const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
@@ -94,6 +95,7 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
   }
   for (const f of FICHIERS) await prendre(f);
   for (const f of travauxDuSenat(dossier)) await prendre(f);
+  for (const f of photosDuSenat(dossier)) await prendre(f);
   const depts = existsSync(join(dossier, "departments")) ? readdirSync(join(dossier, "departments")).filter(f => f.endsWith(".json")) : [];
   for (const d of depts) await prendre(`photos-elus/${d}`);
   /* 09/12/2026 : les délibérations, produites par la collecte du matin (pas par l'extraction), un fichier par département. */
@@ -120,6 +122,16 @@ export function travauxDuSenat(dossier) {
 
 /* Le manifeste commite par le bot (data/empreintes-publication.json). Absent : null (le build decide). Present mais
    illisible, d'un autre algorithme ou vide : erreur. Un manifeste douteux n'est jamais traite comme une absence. */
+/* Les photos des sénateurs, telles que leur index publié les déclare (un matricule du Sénat : cinq chiffres et une
+   lettre). Index absent ou illisible : aucune, et la fiche garde ses initiales. Un index altéré ne fait pas
+   télécharger autre chose que senat/photos/<matricule>.json. */
+export function photosDuSenat(dossier) {
+  const f = join(dossier, "senat/photos/index.json");
+  if (!existsSync(f)) return [];
+  let ix; try { ix = JSON.parse(readFileSync(f, "utf8")); } catch { return []; }
+  return (Array.isArray(ix.matricules) ? ix.matricules : []).filter(m => typeof m === "string" && /^\d{5}[A-Z]$/.test(m)).map(m => `senat/photos/${m}.json`);
+}
+
 export function chargerManifeste(fichier) {
   if (!existsSync(fichier)) return null;
   let m;
