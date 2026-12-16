@@ -9,7 +9,7 @@ import { BoutonCopierLien } from "./partage/partager-texte";
 
 export function PiedDePage({ signalement }: { signalement: Signalement | null }) {
   return (
-    <View testID="pied-de-page" style={{ marginTop: PAS * 6, paddingTop: PAS * 2, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: couleurs.trait,
+    <View testID="pied-de-page" style={{ marginTop: PAS * 3, paddingTop: PAS * 1, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: couleurs.trait,
       flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 4 }}>
       {signalement ? <LienSignaler {...signalement} /> : <View />}
       <BoutonCopierLien compact />

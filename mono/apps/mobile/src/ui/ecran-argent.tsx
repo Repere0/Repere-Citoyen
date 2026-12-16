@@ -51,104 +51,20 @@ import { chargerAgregatsRegionaux } from "../lib/donnees";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
 import { LienFleche } from "./liens-premium";
+import { ApercuProjets, ToutesLesAides } from "./projets-aides";
+import type { Projet as ProjetLu } from "../lib/projets";
 
 type Rapport = { l: string; v: string; d: string };
 /* Le sigle seul ne dit rien au lecteur : nom complet d'abord, sigle entre parenthèses (nom publié par la source). */
 export const PROJETS_EN_TETE = 3;
 
-/* TOUTES LES AIDES, DANS UNE FEUILLE QUI SE CHERCHE ET SE FILTRE (13/11/2026, porteur).
- * Vingt-deux projets à la suite faisaient défiler l'écran sans fin. Ici : un champ de recherche sur
- * l'intitulé, et un filtre par dispositif (DETR, DSIL…) construit à partir des SEULS dispositifs
- * présents dans la liste — jamais une catégorie inventée. L'ordre reste celui de la source. */
-function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "" }: {
-  ouvert: boolean; fermer: () => void; liste: Projet[]; nom: string; nomDe: (code: string) => string; depart?: string;
-}) {
-  /* V10 P0-2 : venue de la recherche (« école Melun »), la feuille s'ouvre déjà filtrée sur le sujet cherché. */
-  const [q, setQ] = useState(depart);
-  const [dispositif, setDispositif] = useState<string | null>(null);
-  const marges = useSafeAreaInsets();
-  const sansAccents = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const dispositifs = [...new Set(liste.map(p => p.dispositif).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), "fr"));
-  const filtres = liste.filter(p =>
-    (!dispositif || p.dispositif === dispositif)
-    /* Le texte tapé tel quel, ou chaque mot au début d'un mot de l'intitulé (« école numérique », comme la recherche). */
-    && (!q.trim() || sansAccents(String(p.intitule || "")).includes(sansAccents(q.trim())) || correspond(motsRecherche(q), motsCible(String(p.intitule || "")))));
-  return (
-    <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false}>
-      <View style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
-        <View style={{ paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-            <Text style={[TYPO.question, { flex: 1 }]} {...niveauTitre(2)}>Les {liste.length} projets aidés</Text>
-            <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la liste des projets"
-              style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Fermer</Text>
-            </Pressable>
-          </View>
-          <TextInput value={q} onChangeText={setQ} placeholder="Rechercher un projet" placeholderTextColor={couleurs.sourd}
-            accessibilityLabel="Rechercher un projet par son intitulé" testID="recherche-projets"
-            style={{ minHeight: CIBLE, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte,
-              paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
-          {dispositifs.length > 1 ? (
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
-              {[null, ...dispositifs].map(code => {
-                const on = dispositif === code;
-                return (
-                  <Pressable key={String(code)} onPress={() => setDispositif(code as string | null)} accessibilityRole="button"
-                    accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={code ? `Filtrer sur les aides ${nomDe(code as string)}` : "Toutes les aides"}
-                    style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille,
-                      borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-                    <Text style={[TYPO.note, on ? { color: couleurs.encre, fontFamily: POLICE.titre } : null]}>{code ? String(code) : "Toutes"}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          ) : null}
-          <Text style={TYPO.micro} accessibilityLiveRegion="polite" testID="compte-projets">
-            {filtres.length} projet{filtres.length > 1 ? "s" : ""} sur {liste.length}
-          </Text>
-        </View>
-        <FlatList
-        {...MARQUE_DEFILEMENT}
-          data={filtres}
-          keyExtractor={(p, i) => `${p.annee}-${p.dispositif}-${i}`}
-          /* Tout rendre : une commune publie quelques dizaines d'aides au plus, et la MEME VERITE que le
-             site exige que chaque phrase de projet soit lisible ici (tests/meme-verite.mjs). */
-          initialNumToRender={200}
-          windowSize={21}
-          contentContainerStyle={{ padding: PAS * 6, gap: PAS * 3 }}
-          /* Vague 3 (17/11/2026) : l'état vide commun, avec le geste qui en sort. */
-          ListEmptyComponent={<Vide icone="search-outline" titre={`Aucun projet publié pour ${nom} ne correspond à cette recherche.`}
-            corps="La recherche porte sur l'intitulé des projets aidés, dans le dispositif choisi. Effacez-la pour revoir toute la liste."
-            action="Effacer la recherche" onAction={() => { setQ(""); setDispositif(null); }} />}
-          renderItem={({ item: p }) => {
-            const f = financementProjet(p);
-            const cout = f && f.cout ? montantCourt(f.cout) : null;
-            return (
-              <Carte echelon="ville" titre={`${p.annee} · aide ${nomDe(p.dispositif)}`}>
-                {/* 01/12/2026 (méga-bench UX, UX-07) : l'intitulé est celui de la source, recopié sans accents (« Securisation ») :
-                        il est donc CITÉ, entre guillemets, jamais repris comme un titre de Repère. */}
-                      <Text style={TYPO.reponse}>{`«\u00a0${p.intitule}\u00a0»`}</Text>
-                {f && f.partPct !== null && cout ? (
-                  <Text style={TYPO.note}>{`${euros(f.subvention)} de l'État sur ${euros(f.cout as number)}.`}</Text>
-                ) : null}
-                {/* La phrase du site, mot pour mot : l'application ne dit pas autre chose (meme-verite.mjs). */}
-                <Text style={TYPO.note}>{phraseProjetLocal(p, nom)}</Text>
-                {noteRattachement(p) ? <Text style={TYPO.note}>{noteRattachement(p)}</Text> : null}
-              </Carte>
-            );
-          }}
-        />
-      </View>
-    </Modal>
-  );
-}
-
+/* TOUTES LES AIDES : la feuille et l'aperçu vivent dans ui/projets-aides.tsx depuis le 16/12/2026 (chantier 1). */
 const aideNommee = (projets: unknown, code: string) => {
   const nom = nomDispositif(projets, code);
   return nom && nom !== code ? `${nom} (${code})` : code;
 };
 
-type Projet = { annee: number; dispositif: string; intitule: string; subvention: number; cout?: number; ancien_code?: string };
+type Projet = ProjetLu & { ancien_code?: string };
 
 /* Le sujet entre dans le titre : deux replis « Ce que ça ne veut pas dire »
    cote a cote avaient le meme nom accessible (spike du 30/09/2026). */
@@ -184,7 +100,7 @@ function EvolutionBudget({ fiche, index, dep, insee, nom, source }: { fiche: unk
         methode="montants par habitant publiés par l'OFGL ; « autres dépenses », la variation et la médiane des communes d'Île-de-France de la même strate de population (DGCL) sont des calculs de Repère, aucune commune n'est rangée."
         limites={`seuls les exercices publiés et complets sont dessinés${e.absentes.length ? ` (${e.absentes.join(" et ")} : comptes non publiés dans Repère, la ligne n'est pas continue)` : ""}${e.incomplets.length ? ` ; ${e.incomplets.join(" et ")} : publié sans toutes les lignes (salaires, investissement), pas de colonne` : ""} ; les montants ne sont pas corrigés de l'inflation.`}
         source={source}>
-        <EvolutionEmpilee barres={e.barres} />
+        <EvolutionEmpilee barres={e.barres} absentes={e.absentes} />
       </Infographie>
     </Carte>
   );
@@ -251,8 +167,9 @@ export default function Argent() {
   useMeta(nomMeta && `Où va l'argent ${de(nomMeta)} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
   const { reessayer } = useCommuneChoisie();
   const [vue, setVue] = useState<Vue>("cent");
-  const { projets: projetsCherches } = useLocalSearchParams<{ projets?: string }>();
-  const [tousProjets, setTousProjets] = useState(Boolean(projetsCherches));
+  /* `liste=projets` (16/12/2026) : venue de la ligne des projets de Ma commune (ordinateur), la liste s'ouvre d'emblée. */
+  const { projets: projetsCherches, liste: listeDemandee } = useLocalSearchParams<{ projets?: string; liste?: string }>();
+  const [tousProjets, setTousProjets] = useState(Boolean(projetsCherches) || listeDemandee === "projets");
   return (
     <AvecDonnees rendu={r => {
       const { d } = r;
@@ -284,11 +201,10 @@ export default function Argent() {
       const listeProjets: Projet[] = r.projetsLus
         ? ((d.faits || []).filter((x: { type: string }) => x.type === "projet").map((x: { p: Projet }) => x.p) as Projet[])
         : [];
-      /* Les trois aides les plus élevées, d'abord. `subvention` absente : le projet reste dans la liste
-         complète, jamais en tête — on ne met pas devant ce qu'on ne sait pas chiffrer. */
-      const projetsEnTete = [...listeProjets]
-        .sort((x, y) => (financementProjet(y)?.subvention ?? -1) - (financementProjet(x)?.subvention ?? -1))
-        .slice(0, PROJETS_EN_TETE);
+      /* 16/12/2026 (porteur, chantier 1) : l'aperçu des projets remonte sous le chiffre héros quand les comptes sont là ;
+         sinon il reste à sa place, en bas. Les états vides (rien de publié, pas encore arrivé) restent en bas. */
+      const projetsEnHaut = Boolean(ex && rr.length >= 2 && ch && r.projetsLus && listeProjets.length);
+      const apercu = <ApercuProjets liste={listeProjets} nom={nom} ouvrir={() => setTousProjets(true)} source={srcProjets(d, true)} />;
       const dep = ch && ch.depenses !== null ? montantCourt(ch.depenses) : null;
       const rec = ch && ch.recettes !== null ? montantCourt(ch.recettes) : null;
       /* LE GRAND CHIFFRE DE CHAQUE VUE. Tout vient des comptes publiés ; l'évolution est un calcul, et
@@ -386,9 +302,13 @@ export default function Argent() {
                   <PastilleSource source={srcComptes(d)} citation={citationBudget} />
                 </View>
                 ) : null}
-                <PastilleSource source={srcComptesPublies(d)} citation={citationBudget} />
+                {/* 16/12/2026 (porteur, chantier 2) : une seule pastille de source par carte. Dans la vue « 100 € », celle de la
+                    répartition (comptes OFGL et calcul Repère) dit déjà la source du chiffre héros. */}
+                {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? null : <PastilleSource source={srcComptesPublies(d)} citation={citationBudget} />}
                 {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
               </Carte>
+
+              {projetsEnHaut ? apercu : null}
 
               {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
                   Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
@@ -584,19 +504,10 @@ export default function Argent() {
                   </View>
                 );
               })()
-            ) : (
-              <>
-                {/* 01/12/2026 (porteur, décision C11) : une ligne au lieu de trois cartes ; la liste complète, avec sa
-                    recherche et ses filtres, s'ouvre d'un geste (et chaque phrase de projet y est, meme-verite.mjs). */}
-                {/* 09/12/2026 (porteur, hotfix premium) : une ligne compacte avec une flèche, plus un gros bouton. */}
-                <LienFleche texte={`${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`} icone="construct-outline" role="button"
-                  etiquette={`Voir les ${listeProjets.length} ${listeProjets.length > 1 ? "projets aidés" : "projet aidé"} par l'État`} onPress={() => setTousProjets(true)} />
-                <PastilleSource source={srcProjets(d, true)} />
-              </>
-            )}
+            ) : projetsEnHaut ? null : apercu}
           </View>
           <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
-            nomDe={code => aideNommee(r.projets, code)} />
+            nomDe={code => aideNommee(r.projets, code)} source={srcProjets(d)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
