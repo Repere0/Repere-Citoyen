@@ -17,7 +17,7 @@ for (let i = 0; i < ret.length; i += 40) {
   const titres = lot.map(c => "File:" + decodeURIComponent(String(c.image).split("/").pop()).replace(/_/g, " ")).join("|");
   const j = await (await appeler(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=${encodeURIComponent(titres)}`, { headers: { "user-agent": UA } })).json();
   for (const pg of Object.values(j.query?.pages || {})) {
-    const md = pg.imageinfo?.[0]?.extmetadata; const l = (md?.LicenseShortName?.value || "").replace(/<[^>]*>/g, "").replace(/[<>]/g, ""); const a = md?.Artist?.value;
+    const md = pg.imageinfo?.[0]?.extmetadata; const l = String(md?.LicenseShortName?.value || "").split(/[<>]/).filter((_, i) => i % 2 === 0).join("").trim(); const a = md?.Artist?.value;
     if (LICENCE_OK.test(l) && a) libres++; else refus[l || "(aucune)"] = (refus[l || "(aucune)"] || 0) + 1;
   }
 }
