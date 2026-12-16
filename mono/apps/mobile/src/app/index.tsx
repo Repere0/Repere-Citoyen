@@ -750,25 +750,9 @@ export default function Accueil() {
                         </Pressable>
                       );
                     })() : null}
-                    {/* 16/12/2026 (porteur, option A puis 3 h 04 : « un budget informatif ») : le budget reste à l'accueil (décision
-                        du 10/12), condensé (brief UI/UX, chantier 4) : une ligne, la dépense par habitant publiée par l'OFGL et
-                        l'écart à la médiane des communes de sa taille (calcul Repère, annoncé), puis la source. Un toucher ouvre
-                        Finances, où sont le détail et les sources ; le lien vers les comptes de l'OFGL y reste. */}
-                    {argent && !exemple ? (
-                      <Pressable onPress={() => router.push("/finances")} accessibilityRole="link" testID="budget-accueil"
-                        accessibilityLabel={`${argent.depenses.toLocaleString("fr-FR")} € dépensés à ${argent.nom} par habitant en ${argent.an}. ${ecartAccueil ? ecartAccueil + ". " : ""}Source : comptes ${argent.an} publiés par l'OFGL${ecartAccueil ? " ; médiane calculée par Repère" : ""}. Ouvrir Finances`}
-                        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
-                        <View style={{ flex: 1, gap: 2 }}>
-                          <Text style={[TYPO.note, { color: D.encre }]}>
-                            <Text style={{ fontFamily: POLICE.titre, fontVariant: ["tabular-nums"] }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text>
-                            {` dépensés à ${argent.nom} par habitant en ${argent.an}`}
-                            {ecartAccueil ? <Text testID="budget-accueil-ecart" style={{ color: D.sourd }}>{` · ${ecartAccueil}`}</Text> : null}
-                          </Text>
-                          <Text style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: D.sourd }]}>{`Source : OFGL, comptes ${argent.an}${ecartAccueil ? " · médiane : calcul Repère" : ""}`}</Text>
-                        </View>
-                        <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
-                      </Pressable>
-                    ) : null}
+                    {/* 16/12/2026, 20 h 38 (porteur) : « sur la page d'accueil, juste les représentants et pas le budget ». Le
+                        budget de la commune n'est plus sur l'accueil (remplace la décision du 10/12) ; il est dans Finances,
+                        avec sa source, et « Voir ce qui se passe à … » y mène. */}
                     </View>
                     <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}

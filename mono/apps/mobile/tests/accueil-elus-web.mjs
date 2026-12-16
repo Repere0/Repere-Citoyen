@@ -1,10 +1,10 @@
-/* « VOS ÉLUS » ET LE BUDGET CONDENSÉ SUR L'ACCUEIL (porteur, 16/12/2026, brief UI/UX, chantier 4).
+/* « VOS ÉLUS » SUR L'ACCUEIL, SANS LE BUDGET (porteur, 16/12/2026, brief UI/UX, chantier 4).
  * Les attentes sont LUES dans les fichiers servis (fiche de la commune, deputes.json), jamais écrites ici : un maire
  * élu demain ne casse pas le test. À 390 px :
  *   - une ligne « Vos élus » : le maire et le député, leur rôle écrit, des initiales (aucune photo, aucun rang) ;
  *     toucher la ligne ouvre l'annuaire des élus ;
  *   - une commune partagée entre plusieurs circonscriptions ne désigne pas « un » député ;
- *   - le budget tient en une ligne et sa source, et ouvre Finances ;
+ *   - le budget n'est plus sur l'accueil (porteur, 16/12/2026, 20 h 38) : il est dans Finances ;
  *   - l'accueil reste sous 1 280 px (ADR 0026), élus compris.
  * Usage : node apps/mobile/tests/accueil-elus-web.mjs http://localhost:8811 [captures] */
 import { createRequire } from "node:module";
@@ -41,12 +41,8 @@ for (const [d, c] of [["91", "91340"], ["77", "77288"]]) {
   verifier(nom && nom.includes(maire) && /Ouvrir l'annuaire des élus$/.test(nom), "le nom du lien porte les élus en entier et dit où il mène");
   const h = (await ligne.boundingBox()).height;
   verifier(h >= 44 && h <= 72, `${fiche.nom} : la ligne est compacte (${Math.round(h)} px) et touchable`);
-  const budget = page.getByTestId("budget-accueil");
-  if (await budget.count()) {
-    const hb = (await budget.boundingBox()).height;
-    verifier(hb <= 96, `${fiche.nom} : le budget tient en une phrase et sa source (${Math.round(hb)} px)`);
-    verifier(/Source : OFGL, comptes \d{4}/.test(await budget.innerText()), `${fiche.nom} : la source et l'année du budget restent écrites (invariant 4)`);
-  }
+  /* 16/12/2026, 20 h 38 (porteur) : les représentants, et pas le budget. */
+  verifier(await page.getByTestId("budget-accueil").count() === 0, `${fiche.nom} : pas de budget sur l'accueil`);
   /* Même mesure qu'accueil-compact : le plus grand conteneur qui défile. */
   const hPage = await page.evaluate(() => { const sc = [...document.querySelectorAll("*")].filter(e => e.scrollHeight > e.clientHeight + 10 && e.clientHeight > 400).sort((a, b) => b.scrollHeight - a.scrollHeight)[0]; return sc ? sc.scrollHeight : document.documentElement.scrollHeight; });
   verifier(hPage <= 1280, `${fiche.nom} : l'accueil tient en 1 280 px au plus (${hPage} px)`);
