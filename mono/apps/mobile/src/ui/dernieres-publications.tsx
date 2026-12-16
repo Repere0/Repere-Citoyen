@@ -13,9 +13,12 @@
  * - la date affichee est celle du fait (le vote, la decision), dite comme telle, et non
  *   une date de publication par Repere, que les fichiers ne portent pas entree par entree.
  * L'accueil est toujours sombre : la carte lit la palette sombre. */
-import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
+import { enfonce } from "./mouvement";
+import { CIBLE } from "../lib/theme";
 import { ageReleve, dateFr, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins, chargerEvenements } from "../lib/donnees";
 import { PAS, RAYON, couleurs } from "../lib/theme";
@@ -57,13 +60,21 @@ export function DernieresPublications({ n = 3, compact = false }: { n?: number; 
       {liste.map(x => {
         const age = ageReleve(x.d);
         return (
-          <View key={x.cle} style={{ gap: 2 }}>
-            {/* « compact » (porteur, 10/12/2026, accueil en deux écrans) : la date du fait seule, sur une ligne ; « il y a N jours »
-                s'en déduit et poussait la ligne sur deux. */}
-            <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{!compact && age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
-            {/* 16/12/2026 (brief UI/UX, chantier 1) : deux lignes au plus, et « Lire tout » quand le titre dépasse. */}
-            <TitreDepliable texte={x.texte} style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} />
-          </View>
+          /* 16/12/2026 (brief UI/UX, chantier 1) : chaque publication ouvre sa page (le scrutin, ou les actualités), où son
+             titre est écrit en entier ; le nom du lien porte le titre entier (lecteur d'écran). Le titre visible garde deux
+             lignes au plus : l'accueil tient en deux écrans (plafond de 1 280 px à Melun, ADR 0026), et un « Lire tout »
+             par entrée l'aurait dépassé (1 321 px mesurés sur la CI). */
+          <Pressable key={x.cle} testID="publication" accessibilityRole="link"
+            accessibilityLabel={`${x.quoi}, ${dateFr(x.d)} : ${x.texte}. Ouvrir`}
+            onPress={() => x.cle.startsWith("s") ? router.push({ pathname: "/scrutins", params: { n: x.cle.slice(1) } }) : router.push("/actus")}
+            style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+            <View style={{ flex: 1, gap: 2 }}>
+              {/* « compact » (porteur, 10/12/2026, accueil en deux écrans) : la date du fait seule, sur une ligne. */}
+              <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{!compact && age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
+              <Text style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} numberOfLines={2}>{x.texte}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
+          </Pressable>
         );
       })}
     </View>
