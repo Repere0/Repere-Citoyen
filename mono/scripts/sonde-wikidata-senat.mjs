@@ -13,3 +13,10 @@ for (const p of props) {
   const ex = await q(`SELECT ?i ?iLabel ?v WHERE { ?i wdt:${id} ?v . FILTER(LCASE(STR(?v)) = "19591f") SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". } }`);
   console.log(`${id} « ${p.l.value} » : ${n[0]?.n?.value} items ; 19591F -> ${ex.map(x => `${x.iLabel.value} (${x.v.value})`).join(", ") || "aucun"}`);
 }
+/* La forme des valeurs de P1808 (le matricule 19591F n'y est pas tel quel) : cinq exemples, et ceux qui contiennent 19591. */
+const ex = await q(`SELECT ?iLabel ?v WHERE { ?i wdt:P1808 ?v . FILTER(CONTAINS(LCASE(STR(?v)), "19591")) SERVICE wikibase:label { bd:serviceParam wikibase:language "fr". } } LIMIT 10`);
+console.log("P1808 contenant 19591 : " + ex.map(x => `${x.iLabel.value} = ${x.v.value}`).join(" ; "));
+const ech = await q(`SELECT ?v WHERE { ?i wdt:P1808 ?v } LIMIT 5`);
+console.log("P1808, exemples : " + ech.map(x => x.v.value).join(" ; "));
+const p18 = await q(`SELECT (COUNT(DISTINCT ?i) AS ?n) WHERE { ?i wdt:P1808 ?v ; wdt:P18 ?img ; p:P39 ?st . ?st ps:P39 wd:Q14828018 . FILTER NOT EXISTS { ?st pq:P582 ?fin } }`);
+console.log("sénateurs (Q14828018) sans date de fin, avec P1808 et une image P18 : " + p18[0]?.n?.value);
