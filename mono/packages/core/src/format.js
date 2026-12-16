@@ -60,6 +60,30 @@ export function jourCourt(iso) {
   return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()];
 }
 
+export function normaliserSautsDeLigne(texte) {
+  const morceaux = [];
+  let debut = 0;
+  let i = 0;
+  while (i < texte.length) {
+    if (texte[i].trim() !== "") {
+      i++;
+      continue;
+    }
+    const debutBlanc = i;
+    let contientSaut = false;
+    while (i < texte.length && texte[i].trim() === "") {
+      if (texte[i] === "\n") contientSaut = true;
+      i++;
+    }
+    if (contientSaut) {
+      morceaux.push(texte.slice(debut, debutBlanc), " ");
+      debut = i;
+    }
+  }
+  morceaux.push(texte.slice(debut));
+  return morceaux.join("");
+}
+
 /* LES PHRASES D'UN TEXTE (07/11/2026, règle des 3 lignes) : on coupe aux fins de phrase,
    sans changer un mot. Pas de coupe après une initiale ou une abréviation courte (« M. »,
    « art. », « n° 3. » suivi d'une minuscule) : mieux vaut un paragraphe qu'une phrase coupée. */
