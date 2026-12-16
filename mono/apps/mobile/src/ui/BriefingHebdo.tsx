@@ -65,7 +65,7 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
           {elements.map(e => (
             <View key={e.sorte + e.cle} testID="briefing-element"
               style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
-              <TitreDepliable texte={e.texte} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
+              <TitreDepliable testID="briefing-titre" texte={e.texte} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
                 lien={{ onPress: () => ouvrir(e), etiquette: `${LIBELLE_SORTE_BRIEFING[e.sorte]}, ${dateFr(e.d)} : ${e.texte}. Ouvrir la fiche`,
                   avant: (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, marginBottom: PAS }}>

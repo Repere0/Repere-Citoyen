@@ -76,5 +76,32 @@ for (const avec of [true, false]) {
   verifier(!erreurs.length, `aucune erreur de page (${erreurs.join(" | ")})`);
   await ctx.close();
 }
+/* 16/12/2026, 12 h 21 (porteur) : « le seuil de caractères ne doit pas remplacer le garde-fou visuel ». Propriété mesurée
+   sur le rendu, quelle que soit la règle du composant : un titre coupé à l'écran (contenu plus haut que sa boîte) a
+   TOUJOURS « Lire tout » dans sa carte ; un titre sans bouton est entier. Titres : 120 caractères, 60 tout juste, 59, et
+   un mot très long sans espace ; texte de 16 px puis réglage de lecture à 24 px, à 390 et 320 px. */
+for (const [larg, taille] of [[390, 16], [390, 24], [320, 24]]) {
+  const T = ["Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité nationale",
+    "Proposition de loi visant à renforcer la sécurité des piétons",
+    "Projet de loi de finances rectificative pour l'année deux mille",
+    "Anticonstitutionnellementinterministérielleréglementation"];
+  const LONGS = { scrutins: T.map((t, i) => ({ n: String(4100 + i), d: jour(i % 2), t })) };
+  const ctx = await navigateur.newContext({ viewport: { width: larg, height: 844 }, serviceWorkers: "block" });
+  await ctx.addInitScript(t => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [], tailleTexte: t })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); }, taille);
+  await ctx.route(/\/data\/scrutins\.json/, r => r.fulfill({ json: LONGS }));
+  await ctx.route(/\/data\/evenements\.json/, r => r.fulfill({ json: { r: [] } }));
+  await ctx.route(/\/data\/deliberations\/77\.json/, r => r.fulfill({ status: 404, body: "" }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/semaine", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const cartes = await page.getByTestId("briefing-element").evaluateAll(es => es.map(e => {
+    const t = e.querySelector('[data-testid="briefing-titre"]');
+    const coupe = t ? (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) : false;
+    const bouton = [...e.querySelectorAll('[role="button"]')].some(b => /Lire tout/.test(b.getAttribute("aria-label") || b.textContent));
+    return { n: (t && t.textContent || "").length, coupe, bouton };
+  }));
+  const fautifs = cartes.filter(c => c.coupe && !c.bouton);
+  verifier(cartes.length === T.length && fautifs.length === 0, `${larg} px, texte ${taille} px : aucun titre coupé sans « Lire tout » (${cartes.map(c => `${c.n} car. ${c.coupe ? "coupé" : "entier"}${c.bouton ? " + bouton" : ""}`).join(" ; ")})`);
+  await ctx.close();
+}
 await navigateur.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
