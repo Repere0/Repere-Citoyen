@@ -31,6 +31,9 @@ type Part = { groupe: string; sieges: number };
 
 /* « siVide » (refonte desktop, 03/12/2026) : ce qui s'affiche quand la table des groupes manque, au lieu de rien. */
 /* « largeurMax » (porteur, 08/12/2026 : « réduis l'hémicycle de moitié, il écrase tout ») : 320 px sur ordinateur, 640 ailleurs. */
+/* 16/12/2026 (porteur : « Sénat et Assemblée pas de la même taille ») : UNE largeur pour les deux hémicycles sur
+   ordinateur, lue par scrutins.tsx (Assemblée) et senat.tsx (Sénat). */
+export const LARGEUR_HEMICYCLE_BUREAU = 320;
 export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactNode; largeurMax?: number } = {}) {
   const { bureau } = useBureau();
   const { mode } = useTheme();
