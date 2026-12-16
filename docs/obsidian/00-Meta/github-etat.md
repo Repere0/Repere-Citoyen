@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#154](https://github.com/Repere0/Repere-Citoyen/pull/154) Ordinateur : les hémicycles de l'Assemblée et du Sénat, même taille, même mise en page
+- [#153](https://github.com/Repere0/Repere-Citoyen/pull/153) Infographie : l'évolution du budget, exercice par exercice (report de #150 sur main)
+- [#152](https://github.com/Repere0/Repere-Citoyen/pull/152) Accueil mobile compact : l'Assemblée et le Sénat en accès direct (ADR 0026)
 - [#150](https://github.com/Repere0/Repere-Citoyen/pull/150) feat(infographie): l'évolution du budget (V10.1, infographie 2)
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
@@ -30,6 +33,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`be52b61`](https://github.com/Repere0/Repere-Citoyen/commit/be52b616f89b28ea3ad3fe821af511a62b5dd49f) 2026-12-16 — Collecte du 16/12/2026
+- [`1627640`](https://github.com/Repere0/Repere-Citoyen/commit/16276400b8095430ae91c84c5c354ebad728826c) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`ed4afcd`](https://github.com/Repere0/Repere-Citoyen/commit/ed4afcd917b2de0b9d20adb23d6981f6f52a3e41) 2026-12-16 — Merge pull request #148 from Repere0/feat/qui-decide-accordeon
 - [`3208abc`](https://github.com/Repere0/Repere-Citoyen/commit/3208abc1ea5f26e61122ada7ee0ecfe520dd6c34) 2026-12-16 — fix(qui-decide): replié sur téléphone, les pastilles D-3 et le lien direct vers l'élu reviennent
 - [`9d3a0ad`](https://github.com/Repere0/Repere-Citoyen/commit/9d3a0adfb67b4faa297effd22620d4302376bbfb) 2026-12-15 — Coffre Obsidian : synchro du 16/12/2026
@@ -43,6 +48,4 @@ genere: true
 - [`08f8a29`](https://github.com/Repere0/Repere-Citoyen/commit/08f8a2991b784b9a36b095f448f9332b8380f3a5) 2026-12-15 — fix(qui-decide): pas de générique dans un attribut JSX (garde a11y des jumeaux ARIA)
 - [`bb95fe1`](https://github.com/Repere0/Repere-Citoyen/commit/bb95fe1049f3cd2077f1d32c29387fc44df572db) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
 - [`99f81df`](https://github.com/Repere0/Repere-Citoyen/commit/99f81df6b9c1123728dee809fc85400fb8d95b5f) 2026-12-15 — Merge pull request #144 from Repere0/fix/projets-mobile
-- [`07797e5`](https://github.com/Repere0/Repere-Citoyen/commit/07797e5faf59ff6e8bdbdbb6f10ccf56510f8622) 2026-12-15 — Coffre Obsidian : synchro du 15/12/2026
-- [`b04c193`](https://github.com/Repere0/Repere-Citoyen/commit/b04c1934042bcfbc55718cf226c4629a4f1538c1) 2026-12-15 — Merge pull request #143 from Repere0/fix/arrondi-votes
 

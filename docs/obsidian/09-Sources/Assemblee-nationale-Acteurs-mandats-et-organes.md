@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "organes_an"
-derniere_collecte: 2026-12-15
+derniere_collecte: 2026-12-16
 genere: true
 tags: [source]
 ---

@@ -8,7 +8,7 @@ licence: "Licence ouverte (Etalab), version à vérifier"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "senateurs"
-derniere_collecte: 2026-12-15
+derniere_collecte: 2026-12-16
 genere: true
 tags: [source]
 ---
