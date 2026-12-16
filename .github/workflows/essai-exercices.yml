@@ -1,0 +1,51 @@
+# ESSAI DES EXERCICES AJOUTÉS EN RÉSEAU RÉEL (porteur, 16/12/2026). Le conteneur de développement ne joint ni l'OFGL
+# ni data.gouv.fr. Lecture seule : les fichiers sont écrits dans l'espace du runner, rien n'est publié ni poussé ;
+# le journal montre, pour chaque exercice, combien de communes (comptes) et de projets (DGCL) la source sert.
+name: Essai exercices 2018-2025 (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "outils/ofgl.py"
+      - "outils/projets_etat.py"
+      - ".github/workflows/essai-exercices.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Projets de l'État (DGCL)
+        run: |
+          python3 outils/projets_etat.py --test
+          python3 outils/projets_etat.py .
+          python3 - <<'PY'
+          import json, collections
+          d = json.load(open("mono/scripts/projets.json", encoding="utf-8"))
+          print("exercices lus :", d["source"]["exercices"])
+          n = collections.Counter(p["annee"] for v in d["communes"].values() for p in v)
+          print("projets par exercice :", dict(sorted(n.items())))
+          print("Melun (77288) :", dict(sorted(collections.Counter(p["annee"] for p in d["communes"].get("77288", [])).items())))
+          PY
+      - name: Comptes des communes (OFGL)
+        run: |
+          python3 outils/ofgl.py --test
+          python3 outils/ofgl.py --produire
+          python3 - <<'PY'
+          import json
+          d = json.load(open("mono/scripts/comptes-communes.json", encoding="utf-8"))
+          print("exercices annoncés :", d["exercices"])
+          for a in d["exercices"]:
+              print(a, sum(1 for ex in d["terr"].values() if a in ex), "communes")
+          print("Melun (77288) :", {a: (v[3], v[4]) for a, v in sorted(d["terr"]["77288"].items())})
+          PY
