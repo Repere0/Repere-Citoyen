@@ -9,7 +9,12 @@
 export type Outil = {
   id: string; nom: string; categorie: string; description_simple: string; url_web: string;
   nom_app?: string; app_store_url: string | null; play_store_url: string | null;
+  /* 16/12/2026 (porteur) : le parcours citoyen et la section « Professionnels / par métier » sont distincts ; profils
+     (« Je suis… »), besoins (« Je veux… ») et métier sont un regroupement fait par Repère, annoncé comme tel à l'écran. */
+  public?: "citoyen" | "pro"; profils?: string[]; besoins?: string[]; metier?: string;
+  verification?: { page: string; le: string };
 };
+export type Choix = { profil?: string | null; besoin?: string | null; categorie?: string | null };
 export type Systeme = "ios" | "android" | null;
 
 /* `ios` vient de estIos (lib/installation.ts, seule règle de l'iPhone et de l'iPad dans l'application) : l'écran
@@ -37,7 +42,7 @@ export function filtrerOutils(outils: Outil[], recherche: string): Outil[] {
   const mots = plier(recherche).split(/\s+/).filter(Boolean);
   if (!mots.length) return outils;
   return outils.filter(o => {
-    const t = plier(`${o.nom} ${o.description_simple} ${o.categorie} ${o.nom_app || ""}`);
+    const t = plier(`${o.nom} ${o.description_simple} ${o.categorie} ${o.metier || ""} ${o.nom_app || ""} ${(o.besoins || []).join(" ")}`);
     return mots.every(m => t.includes(m));
   });
 }
@@ -48,4 +53,32 @@ export function parCategorie(outils: Outil[], ordre: string[]): { categorie: str
   return ordre
     .map(categorie => ({ categorie, outils: outils.filter(o => o.categorie === categorie).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }))
     .filter(g => g.outils.length > 0);
+}
+
+/* « Je suis… » puis « Je veux… », et la tuile de thème : chaque choix restreint la liste ; aucun choix, tout reste. */
+export function selectionner(outils: Outil[], { profil, besoin, categorie }: Choix): Outil[] {
+  return outils.filter(o => (!profil || (o.profils || []).includes(profil))
+    && (!besoin || (o.besoins || []).includes(besoin))
+    && (!categorie || o.categorie === categorie || o.metier === categorie));
+}
+
+/* Les besoins proposés après un profil : seulement ceux qui mènent à au moins un service (jamais une impasse), dans
+   l'ordre fixe du fichier. */
+export function besoinsPour(outils: Outil[], profil: string | null | undefined, ordre: string[]): string[] {
+  const dispo = new Set(selectionner(outils, { profil }).flatMap(o => o.besoins || []));
+  return ordre.filter(b => dispo.has(b));
+}
+
+/* Deux sections, dans cet ordre : pour tous (par catégorie), puis professionnels (par métier). Une section vide
+   n'est pas montrée. */
+export function parSection(outils: Outil[], categories: string[], metiers: string[]): { section: "citoyen" | "pro"; groupes: { categorie: string; outils: Outil[] }[] }[] {
+  const citoyens = outils.filter(o => o.public !== "pro");
+  const pros = outils.filter(o => o.public === "pro");
+  const groupesPro = metiers
+    .map(m => ({ categorie: m, outils: pros.filter(o => o.metier === m).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }))
+    .filter(g => g.outils.length > 0);
+  return [
+    { section: "citoyen" as const, groupes: parCategorie(citoyens, categories) },
+    { section: "pro" as const, groupes: groupesPro },
+  ].filter(s => s.groupes.length > 0);
 }
