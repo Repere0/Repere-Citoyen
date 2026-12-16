@@ -68,6 +68,23 @@ if (CAP) { await cellules.first().scrollIntoViewIfNeeded(); await page.waitForTi
 /* Le décompte est écrit, pas seulement coloré (invariant 7). */
 const premiere = (await cellules.first().innerText()).replace(/\s+/g, " ");
 ok(/\d+ pour/.test(premiere) && /\d+ contre/.test(premiere), "le décompte est écrit en toutes lettres dans la cellule : « " + premiere.trim() + " »");
+/* 16/12/2026 (porteur, chantier 4.3) : une micro-barre proportionnelle par groupe, segments larges de leur part ; le
+   décompte tient sur deux lignes au plus et ne coupe jamais un nombre de son mot. */
+const barres = await cellules.evaluateAll(es => es.map(e => {
+  const b = e.querySelector('[data-testid="groupe-microbarre"]');
+  return b ? [...b.children].map(c => c.getBoundingClientRect().width) : null;
+}));
+const proportions = barres.map((w, i) => {
+  const [, , p, c, a] = GROUPES[i]; const vals = [p, c, a].filter(n => n > 0); const t = vals.reduce((x, y) => x + y, 0);
+  if (!w) return false;
+  const tot = w.reduce((x, y) => x + y, 0);
+  return w.length === vals.length && w.every((x, k) => Math.abs(x / tot - vals[k] / t) < 0.03);
+});
+ok(proportions.every(Boolean), "chaque groupe a sa micro-barre, chaque segment à sa part des voix (" + proportions.map(x => (x ? "ok" : "faux")).join(",") + ")");
+const lignesDecompte = await cellules.evaluateAll(es => es.map(e => { const t = [...e.querySelectorAll("div[dir=auto]")].pop(); return t ? Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)) : 0; }));
+ok(lignesDecompte.every(n => n >= 1 && n <= 2), "le décompte tient en deux lignes au plus (" + lignesDecompte.join(",") + ")");
+const nombreSeul = (await cellules.allInnerTexts()).some(t => /\d\n|\n(pour|contre|abst)/.test(t));
+ok(!nombreSeul, "jamais un nombre séparé de son mot par un retour à la ligne");
 /* Le sigle plutot qu'un nom tronque : « RN » en dit plus que « Rassemblemen… ». */
 const noms = (await cellules.allInnerTexts()).map(t => t.trim().split("\n")[0]);
 ok(noms.slice(0, 4).join(" ") === "RN EPR LFI SOC", "les cellules portent le sigle du groupe : " + noms.slice(0, 4).join(" "));
