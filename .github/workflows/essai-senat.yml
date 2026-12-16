@@ -27,3 +27,8 @@ jobs:
       - name: Sonder
         working-directory: mono
         run: node scripts/sonde-senat.mjs
+      - name: Contenu des archives des comptes rendus de séance (liste des fichiers seulement)
+        run: |
+          curl -sSfL -A "Repere/sonde" -o "$RUNNER_TEMP/debats.zip" https://data.senat.fr/data/debats/debats.zip
+          unzip -l "$RUNNER_TEMP/debats.zip" | head -40
+          unzip -p "$RUNNER_TEMP/debats.zip" | head -c 3000 | tr -c '[:print:]\n' '.' | head -60

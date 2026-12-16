@@ -54,3 +54,40 @@ try {
   const r = await lire("https://www.senat.fr/robots.txt");
   console.log(`\nROBOTS https://www.senat.fr/robots.txt : HTTP ${r.statut}\n${r.texte.slice(0, 1500)}`);
 } catch (e) { console.log("ROBOTS : ERREUR " + e.message); }
+
+/* DEUXIÈME PASSE (16/12/2026) : la forme des fichiers légers, pour concevoir le schéma sans rien deviner. Pour chaque
+   CSV : l'en-tête et deux lignes (lus par une requête bornée aux premiers 6 Ko) ; pour chaque flux : le premier
+   élément ; pour l'agenda ICS : le premier événement de catégorie « Commission ». */
+const ECHANTILLONS = [
+  "https://data.senat.fr/data/dosleg/dossiers-legislatifs.csv",
+  "https://data.senat.fr/data/dosleg/ppl.csv",
+  "https://data.senat.fr/data/dosleg/rapports.csv",
+  "https://data.senat.fr/data/dosleg/orgdos2sen.csv",
+  "https://data.senat.fr/data/questions/questions-depuis-un-an.csv",
+  "https://data.senat.fr/data/questions/qg.csv",
+  "https://data.senat.fr/data/senateurs/ODSEN_CUR_COMS.csv",
+  "https://data.senat.fr/data/senateurs/ODSEN_CUR_OFFDEL.csv",
+  "https://data.senat.fr/data/senateurs/ODSEN_OEP.csv",
+  "https://www.senat.fr/rss/rapports.rss",
+  "https://www.senat.fr/rss/textes.rss",
+  "https://www.senat.fr/akomantoso/depots.xml",
+];
+for (const url of ECHANTILLONS) {
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": UA, Range: "bytes=0-6000" }, signal: AbortSignal.timeout(60000) });
+    const buf = Buffer.from(await r.arrayBuffer());
+    const t = (/iso-8859|latin/i.test(r.headers.get("content-type") || "") ? buf.toString("latin1") : buf.toString("utf8"));
+    console.log(`\nÉCHANTILLON ${url} : HTTP ${r.status}, ${r.headers.get("content-type")}`);
+    if (/\.csv$/.test(url)) console.log(t.split(/\r?\n/).slice(0, 3).map(l => "  | " + l.slice(0, 700)).join("\n"));
+    else console.log("  | " + t.replace(/\s+/g, " ").slice(0, 1400));
+  } catch (e) { console.log(`ÉCHANTILLON ${url} : ERREUR ${e.message}`); }
+}
+try {
+  const r = await fetch("https://www.senat.fr/aglae/Global/ical.ics", { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) });
+  const t = await r.text();
+  const ev = t.split("BEGIN:VEVENT").slice(1);
+  const cats = {}; for (const e of ev) { const c = (e.match(/CATEGORIES:([^\r\n]*)/) || [])[1] || "?"; cats[c] = (cats[c] || 0) + 1; }
+  console.log(`\nAGENDA ICS : ${ev.length} événements ; catégories ${JSON.stringify(cats)}`);
+  const com = ev.find(e => /CATEGORIES:[^\r\n]*Commission/i.test(e));
+  if (com) console.log("  | " + com.replace(/\r?\n/g, " ⏎ ").slice(0, 1200));
+} catch (e) { console.log("AGENDA ICS : ERREUR " + e.message); }
