@@ -37,6 +37,9 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     `${plateforme} : les dépenses se posent bout à bout, de la recette vers la dépense`);
   const alt = await page.getByTestId("cascade-budget-dessin").getAttribute("aria-label").catch(() => "");
   verifier(/encaissé \d+ € ; salaires \d+ € ; investissement \d+ € ; autres dépenses \d+ € ; écart de l'année/.test(alt || ""), `${plateforme} : le texte de remplacement porte les nombres`);
+  /* 16/12/2026 (ADR 0027, chantier 2) : la méthode se déplie sous « Comprendre ce graphique » ; le test fait le geste. */
+  const depli = page.getByTestId("cascade-budget").getByRole("button", { name: /Comprendre ce graphique/ });
+  if (await depli.count()) { await depli.click(); await page.waitForTimeout(400); }
   const methode = await page.getByTestId("cascade-budget-methode").innerText().catch(() => "");
   verifier(/^Méthode : .*OFGL.*calculs de Repère.* Limites : /.test(methode.replace(/\s+/g, " ")), `${plateforme} : méthode et limites écrites en clair`);
   const tout = (await page.getByTestId("cascade-budget").innerText()).toLowerCase();
