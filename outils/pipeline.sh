@@ -456,6 +456,12 @@ rm -rf site_engendre
   # requis. Aucune licence lisible, moins de 300 senateurs ou moins de 95 % avec un groupe : rien n'est ecrit.
   node scripts/collecte-senat.mjs ./data \
     || avertir "senateurs non collectes (senat.fr) - l'onglet Senat dira que la liste n'est pas disponible"
+  # TRAVAUX DU SENAT (16/12/2026, porteur : donnees validees a 16 h 34) - data.senat.fr (Licence Ouverte 2.0) et
+  # l'agenda de senat.fr. Ecrit data/senat/travaux/ (index, une categorie par fichier, textes et rapports par annee,
+  # questions par mois) et data/senat/senateurs/<matricule>.json. Reseau requis. Moins de 300 senateurs en fonction
+  # ou une categorie de donnees ouvertes vide : rien n'est ecrit. L'agenda injoignable n'arrete rien : l'index le dit.
+  node scripts/collecte-senat-travaux.mjs ./data \
+    || avertir "travaux du Senat non collectes (data.senat.fr) - l'ecran dira qu'ils ne sont pas disponibles"
   # RESUMES « EN CLAIR » (12/11/2026) - hors ligne : publie les seuls resumes valides par le porteur
   # (data/resumes/*.json), recontroles contre leur texte officiel. Un resume valide qui ne passe plus n'est pas
   # publie, et l'etape avertit.

@@ -138,6 +138,16 @@ test("garde finale : la production refuse un index sans la date des maires relev
   assert.match(conformite(d, { ...m, fichiers: { ...m.fichiers, "index.json": h(idx) } }).erreurs.join(" "), /departments\/77\.json : empreinte differente/);
 });
 
+test("miroir : les travaux du Sénat sont pris d'après leur index, et seulement des chemins senat/…/*.json (16/12/2026)", async () => {
+  const fs = await import("node:fs"); const os = await import("node:os"); const p = await import("node:path");
+  const { travauxDuSenat } = await import("../scripts/miroir-donnees.mjs");
+  const d = fs.mkdtempSync(p.join(os.tmpdir(), "senat-"));
+  assert.deepEqual(travauxDuSenat(d), [], "sans index : rien");
+  fs.mkdirSync(p.join(d, "senat/travaux"), { recursive: true });
+  fs.writeFileSync(p.join(d, "senat/travaux/index.json"), JSON.stringify({ categories: [{ fichiers: ["senat/travaux/textes-2026.json", "../../etc/passwd", "https://ailleurs.example/x.json"] }], senateurs: ["11111A", "../x"] }));
+  assert.deepEqual(travauxDuSenat(d), ["senat/travaux/textes-2026.json", "senat/senateurs/11111A.json"]);
+});
+
 /* 16/12/2026 (chantier Sénat, condition 5) : une photo de sénateur par fichier, d'après l'index ; rien d'autre. */
 test("photos du Sénat : seules les adresses senat/photos/<matricule>.json déclarées par l'index", () => {
   const d = mkdtempSync(join(tmpdir(), "miroir-photos-"));

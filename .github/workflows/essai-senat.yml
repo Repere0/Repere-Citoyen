@@ -1,0 +1,42 @@
+# SONDE DES SOURCES DU SÉNAT EN RÉSEAU RÉEL (porteur, 16/12/2026). Le conteneur de développement ne joint pas senat.fr
+# ni data.senat.fr. Lecture seule : rien n'est écrit dans le dépôt ni publié ; le journal liste les fichiers et flux
+# réellement servis, leur taille et les mentions de licence, avant tout branchement.
+name: Essai sources du Sénat (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/sonde-senat.mjs"
+      - "mono/scripts/collecte-senat-travaux.mjs"
+      - "mono/scripts/sonde-wikidata-senat.mjs"
+      - ".github/workflows/essai-senat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Sonder
+        working-directory: mono
+        run: node scripts/sonde-senat.mjs
+      - name: Contenu des archives des comptes rendus de séance (liste des fichiers seulement)
+        run: |
+          curl -sSfL -A "Repere/sonde" -o "$RUNNER_TEMP/debats.zip" https://data.senat.fr/data/debats/debats.zip
+          unzip -l "$RUNNER_TEMP/debats.zip" | head -40
+          unzip -p "$RUNNER_TEMP/debats.zip" | head -c 3000 | tr -c '[:print:]\n' '.' | head -60
+      - name: Collecte des travaux du Sénat (essai, écrit dans l'espace du runner seulement)
+        working-directory: mono
+        run: node scripts/collecte-senat-travaux.mjs "$RUNNER_TEMP/essai"
+      - name: Propriété Wikidata de l'identifiant du Sénat (photos D27)
+        working-directory: mono
+        run: node scripts/sonde-wikidata-senat.mjs

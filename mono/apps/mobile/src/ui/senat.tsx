@@ -15,8 +15,12 @@
  * COULEURS : celles des familles politiques déjà dans palette.ts (COULEURS_GROUPES_SENAT), pour
  * reconnaître un groupe seulement (invariant 7). Aucune teinte nouvelle.
  *
- * PHOTOS : aucune. Celles du Sénat ne sont pas sous licence libre (D27, ADR 0004) ; tant que la collecte
- * Wikimedia ne couvre pas les sénateurs, chaque carte porte des initiales. */
+ * PHOTOS : jamais celles du Sénat (D27, ADR 0004). Dans cette liste, des initiales : demander 348 vignettes pour une
+ * liste ferait lire jusqu'à plusieurs mégaoctets. La photo Wikimedia Commons sous licence libre, avec son crédit,
+ * est sur la fiche du sénateur, où elle est demandée seule (16/12/2026).
+ *
+ * FICHE (16/12/2026, chantier Sénat) : toucher une carte ouvre la fiche du sénateur dans Repère (/senateur) ; le
+ * bouton de droite garde le lien vers la fiche officielle sur senat.fr. Deux commandes sœurs, jamais imbriquées. */
 import { useBureau } from "../lib/bureau";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Colonnes, Panneau } from "./bureau/panneaux";
@@ -34,6 +38,7 @@ import { niveauTitre } from "./titre";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
+import { router } from "expo-router";
 
 export const SANS_GROUPE = "Non inscrit ou sans groupe publié";
 
@@ -138,21 +143,38 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
   );
   const listeRendue = (
     <>
+      <Pressable onPress={() => router.push("/senat-travaux")} accessibilityRole="link" testID="vers-travaux-senat"
+        style={({ pressed }) => [s.fiche, { justifyContent: "space-between" }, enfonce(pressed)]}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, flex: 1 }}>
+          <Ionicons name="business-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          <View style={{ flex: 1 }}>
+            <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Les travaux du Sénat</Text>
+            <Text style={TYPO.note}>Textes, rapports, questions, séances et réunions, d'après les données ouvertes du Sénat</Text>
+          </View>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      </Pressable>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>
         {choisi ? `Les ${liste.length} sénateurs ${choisi}` : `Les ${liste.length} sénateurs`}
       </Text>
       {liste.map(x => (
         <View key={x.id} style={s.fiche} testID="carte-senateur">
-          {/* Pas de photo : celles du Sénat ne sont pas sous licence libre (ADR 0004). Des initiales. */}
-          <View style={[s.avatar, { borderColor: couleurGroupeSenat(x.groupe || SANS_GROUPE) }]} accessible={false} importantForAccessibility="no">
-            <Text style={s.initiales}>{initiales(x)}</Text>
-          </View>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{x.prenom} {x.nom}</Text>
-            <Text style={TYPO.note} numberOfLines={2}>
-              {[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(" · ")}
-            </Text>
-          </View>
+          <Pressable onPress={() => router.push({ pathname: "/senateur", params: { m: x.id } })} accessibilityRole="link"
+            accessibilityLabel={`${x.prenom} ${x.nom}, ${[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(", ")}. Ouvrir sa fiche`}
+            testID="ouvrir-senateur"
+            style={({ pressed }) => ({ flex: 1, flexDirection: "row", alignItems: "center", gap: PAS * 3, minHeight: CIBLE, ...enfonce(pressed) })}>
+            {/* Des initiales dans la liste ; la photo libre est sur la fiche (voir l'en-tête). */}
+            <View style={[s.avatar, { borderColor: couleurGroupeSenat(x.groupe || SANS_GROUPE) }]} accessible={false} importantForAccessibility="no">
+              <Text style={s.initiales}>{initiales(x)}</Text>
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{x.prenom} {x.nom}</Text>
+              <Text style={TYPO.note} numberOfLines={2}>
+                {[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(" · ")}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+          </Pressable>
           {x.fiche ? (
             <Pressable onPress={() => { ouvrirLien(x.fiche); }}
               accessibilityRole="link" accessibilityLabel={`Fiche officielle ${de(x.prenom)} ${x.nom} sur senat.fr (nouvel onglet)`}

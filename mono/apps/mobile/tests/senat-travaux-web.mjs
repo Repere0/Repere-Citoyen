@@ -1,0 +1,205 @@
+/* LES TRAVAUX DU SÉNAT ET LA FICHE D'UN SÉNATEUR (16/12/2026, conditions du porteur de 16 h 34).
+ *
+ * Les fichiers sont produits par la fonction de découpage réelle (tests/fixtures/senat-travaux.mjs) et SERVIS PAR
+ * LE TEST : le conteneur ne joint pas data.senat.fr. Ce que le test prouve, sur un téléphone de 390 px :
+ *  - les huit catégories, dans l'ordre fixe ; une catégorie n'est demandée qu'à son ouverture (condition 5) ;
+ *  - « Source : Sénat — Licence Ouverte 2.0 » et la date de mise à jour du Sénat sur chaque écran (condition 1) ;
+ *  - l'agenda se dit « agenda des prochaines semaines », ou indisponible quand il l'est (condition 7) ;
+ *  - un auteur rattaché ouvre sa fiche, un auteur non rattaché est écrit sans lien (condition 2) ;
+ *  - commission d'enquête : résumé du Sénat, lien vers le rapport, « composition non disponible » (conditions 3 et 6) ;
+ *  - aucun compteur sur la fiche, ni présence, absence, patrimoine ou rang (invariants 3 et 8) ;
+ *  - aucun titre n'est coupé sans « Lire tout », aucune cible tactile sous 44 px, aucun défilement horizontal ;
+ *  - la photo vient du fichier du sénateur (Wikimedia Commons) avec son crédit ; aucune image de senat.fr.
+ * Usage : node tests/senat-travaux-web.mjs http://localhost:8811 [dossier de captures] */
+import { createRequire } from "node:module";
+import { fichiers, LISTE, MAT, PHOTO, COURT } from "./fixtures/senat-travaux.mjs";
+const { chromium } = createRequire(process.cwd() + "/")("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+const CAP = process.argv[3] || null;
+let echecs = 0;
+const ok = (c, m) => { console.log((c ? "ok    " : "ECHEC ") + m); if (!c) echecs++; };
+
+const nav = await chromium.launch();
+async function ouvrir(chemin, { agendaIndisponible = false, sansIndex = false, largeur = 390 } = {}) {
+  const servis = fichiers({ agendaIndisponible });
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: 844 }, isMobile: largeur < 600, hasTouch: largeur < 600 });
+  const page = await ctx.newPage();
+  const demandes = [], images = [];
+  page.on("request", r => { if (/\/senat\//.test(r.url())) demandes.push(r.url().split("/data/")[1]); if (r.resourceType() === "image") images.push(r.url()); });
+  await page.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: true, modeDaltonien: false, masquerImages: false, themes: [], mode: "clair", prenom: "Test", prenomRepondu: true })));
+  await page.route("**/data/senat/**", r => {
+    const c = r.request().url().split("/data/")[1].split("?")[0];
+    if (c === "senat/photos/" + MAT.a + ".json") return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PHOTO) });
+    if (sansIndex && c === "senat/travaux/index.json") return r.fulfill({ status: 404, body: "" });
+    return servis[c] ? r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(servis[c]) }) : r.fulfill({ status: 404, body: "" });
+  });
+  await page.route("**/senateurs.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LISTE) }));
+  await page.goto(BASE + chemin, { waitUntil: "networkidle" });
+  return { ctx, page, demandes, images };
+}
+/* Mesuré sur le rendu : la boîte du titre est plus petite que son texte (en hauteur sur plusieurs lignes, en largeur
+   sur une seule, où le navigateur coupe par des points de suspension), et la carte n'offre pas
+   « Lire tout ». Un titre introuvable compte comme coupé : le contrôle ne passe jamais faute de mesurer. */
+const titresCoupes = page => page.evaluate(() => [...document.querySelectorAll('[data-testid="carte-travail"]')].filter(c => {
+  const t = c.querySelector('[data-testid="titre-travail"]');
+  if (!t) return true;
+  return (t.scrollHeight > t.clientHeight + 2 || t.scrollWidth > t.clientWidth + 2) && !/Lire tout/.test(c.textContent);
+}).length);
+const ciblesPetites = page => page.evaluate(() => [...document.querySelectorAll('[role="button"],[role="link"],a,button,input')]
+  .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44); })
+  .map(e => (e.getAttribute("aria-label") || e.textContent || "").slice(0, 40)));
+const debordeH = page => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+
+/* ───── 1. L'écran « Travaux du Sénat » ───── */
+{
+  const { ctx, page, demandes, images } = await ouvrir("/senat-travaux");
+  await page.getByTestId("categories-senat").waitFor({ timeout: 20000 });
+  await page.getByTestId("carte-travail").first().waitFor({ timeout: 15000 });
+  const puces = (await page.getByTestId("categories-senat").getByRole("button").allInnerTexts()).map(t => t.trim());
+  ok(JSON.stringify(puces) === JSON.stringify(["Séances publiques", "Textes et propositions de loi", "Rapports", "Auditions", "Commissions d'enquête", "Questions", "Ordre du jour", "Travaux en commission"]),
+    "les huit catégories, dans l'ordre fixe : " + puces.join(" | "));
+  ok(!demandes.some(d => /questions-|rapports-|enquetes|seances|senateurs\//.test(d)), "à l'ouverture, seuls l'index et la catégorie ouverte sont demandés : " + demandes.join(", "));
+  ok(demandes.includes("senat/travaux/textes-2026.json") && !demandes.includes("senat/travaux/textes-2025.json"), "les textes : l'année la plus récente seulement, l'autre à la demande");
+  const src = await page.getByTestId("source-senat").innerText();
+  ok(/^Source : Sénat — Licence Ouverte 2\.0 · mise à jour par le Sénat le .*2026\.$/.test(src), "la source et la date de mise à jour du Sénat sont écrites : " + src);
+  const datesTextes = await page.getByTestId("carte-travail").evaluateAll(cs => cs.map(c => c.getAttribute("data-date")));
+  ok(datesTextes.length > 2 && datesTextes.every((d, i) => !i || datesTextes[i - 1] >= d), "les travaux publiés : du plus récent au plus ancien");
+  ok(await titresCoupes(page) === 0, "aucun titre n'est coupé sans « Lire tout »");
+  const court = page.getByTestId("carte-travail").filter({ hasText: COURT });
+  ok(await court.count() === 1 && !/Lire tout/.test(await court.innerText()), "un titre court s'affiche en entier, sans « Lire tout »");
+  ok(await page.getByTestId("carte-travail").filter({ hasText: "Lire tout" }).count() >= 1, "un titre long porte « Lire tout »");
+  ok(!(await debordeH(page)), "aucun défilement horizontal de la page");
+  const petites = await ciblesPetites(page);
+  ok(petites.length === 0, "aucune cible tactile sous 44 px : " + petites.join(" / "));
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-textes.png`, fullPage: true });
+
+  /* Filtres : recherche, thème, période, sénateur. */
+  const avant = await page.getByTestId("carte-travail").count();
+  await page.getByTestId("recherche-senat").fill("eau potable");
+  await page.waitForTimeout(300);
+  ok(await page.getByTestId("carte-travail").count() === 1, "la recherche réduit la liste au titre cherché");
+  await page.getByTestId("recherche-senat").fill("");
+  await page.getByRole("button", { name: "Thème Environnement" }).click();
+  await page.waitForTimeout(300);
+  const apresTheme = await page.getByTestId("carte-travail").count();
+  ok(apresTheme > 0 && apresTheme < avant, `le filtre de thème réduit la liste (${avant} -> ${apresTheme})`);
+  await page.getByRole("button", { name: "Tous les thèmes" }).click();
+  await page.getByTestId("filtre-senateur").fill("Lamb");
+  await page.getByRole("button", { name: "Filtrer sur Claire Lambert" }).click();
+  await page.waitForTimeout(300);
+  const lambert = await page.getByTestId("carte-travail").count();
+  ok(lambert > 0 && lambert < avant, `le filtre par sénateur réduit la liste (${lambert})`);
+  await page.getByRole("button", { name: "Retirer le filtre sur le sénateur" }).click();
+  await page.getByRole("button", { name: "Période : 2025" }).click();
+  await page.waitForTimeout(800);
+  ok(demandes.includes("senat/travaux/textes-2025.json"), "l'année 2025 n'est demandée qu'au choix de la période");
+  await page.getByRole("button", { name: "Période : 2026" }).click();
+  await page.waitForTimeout(600);
+
+  /* La fiche détaillée d'un texte : auteurs rattachés (liens) et non rattachés (sans lien), source. */
+  await page.getByTestId("carte-travail").filter({ hasText: COURT }).getByRole("link").first().click();
+  const detail = page.getByTestId("detail-travail");
+  await detail.waitFor({ timeout: 5000 });
+  ok(await detail.getByRole("link", { name: "Fiche de Claire Lambert dans Repère" }).count() === 1, "un auteur rattaché ouvre sa fiche");
+  ok(await detail.getByText("Jean Dupont").count() === 1 && await detail.getByRole("link", { name: /Jean Dupont/ }).count() === 0, "un auteur non rattaché est écrit tel que publié, sans lien");
+  ok(/Licence Ouverte 2\.0/.test(await detail.getByTestId("source-senat-detail").innerText()), "la fiche détaillée porte sa source");
+  await page.waitForTimeout(700);
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-detail.png` });
+  await page.getByRole("button", { name: "Fermer la fiche" }).click();
+
+  /* Commission d'enquête : résumé, lien vers le rapport, composition non disponible. */
+  await page.getByTestId("cat-enquetes").click();
+  await page.getByTestId("carte-travail").first().waitFor();
+  await page.getByTestId("carte-travail").first().getByRole("link").first().click();
+  await detail.waitFor();
+  ok(await detail.getByText("Résumé publié par le Sénat").count() === 1, "commission d'enquête : le résumé publié par le Sénat est proposé");
+  ok(await detail.getByRole("link", { name: /Lire le rapport et ses comptes rendus/ }).count() === 1, "commission d'enquête : lien vers le rapport");
+  ok(/non disponible dans les données actuelles/.test(await detail.getByTestId("composition-indisponible").innerText()), "commission d'enquête : la composition est dite non disponible, rien n'est déduit");
+  await page.getByRole("button", { name: "Fermer la fiche" }).click();
+
+  /* Questions : par mois. */
+  await page.getByTestId("cat-questions").click();
+  await page.getByTestId("carte-travail").first().waitFor();
+  ok(demandes.includes("senat/travaux/questions-2026-12.json") && !demandes.includes("senat/travaux/questions-2026-11.json"), "les questions : le mois le plus récent seulement");
+  ok(await page.getByRole("button", { name: /Période : novembre 2026/ }).count() === 1, "les autres mois sont proposés par leur nom");
+
+  /* Agenda : « agenda des prochaines semaines », sa licence telle qu'elle est. */
+  await page.getByTestId("cat-auditions").click();
+  await page.getByTestId("carte-travail").first().waitFor();
+  const fen = await page.getByTestId("fenetre-agenda").innerText();
+  ok(/^Agenda des prochaines semaines, du 17 décembre 2026 au 29 décembre 2026 : ce n'est pas un historique complet\.$/.test(fen), "l'agenda dit sa fenêtre (toutes catégories de l'agenda) : " + fen);
+  ok(/licence non précisée par le Sénat pour ce flux/.test(await page.getByTestId("source-senat").innerText()), "la source de l'agenda dit que sa licence n'est pas précisée, sans l'inventer");
+  await page.getByTestId("carte-travail").first().getByRole("link").first().click();
+  await detail.waitFor();
+  ok(await detail.getByText(/n'est pas publié en données ouvertes/).count() === 1 && await detail.getByText("Résumé publié par le Sénat").count() === 0, "audition : titre, date et lien, sans résumé ni recopie");
+  await page.getByRole("button", { name: "Fermer la fiche" }).click();
+  ok(!images.some(u => /senat\.fr/.test(u)), "aucune image de senat.fr");
+  await ctx.close();
+}
+
+/* ───── 2. Agenda injoignable à la collecte, index absent ───── */
+{
+  const { ctx, page } = await ouvrir("/senat-travaux?cat=seances", { agendaIndisponible: true });
+  await page.getByTestId("fenetre-agenda").waitFor({ timeout: 20000 });
+  ok(/n'a pas pu être relevé/.test(await page.getByTestId("fenetre-agenda").innerText()), "agenda injoignable : l'écran le dit, au lieu d'une liste vide muette");
+  await ctx.close();
+}
+{
+  const { ctx, page } = await ouvrir("/senat-travaux", { sansIndex: true });
+  await page.getByText("Les travaux du Sénat ne sont pas encore sur cet appareil.").waitFor({ timeout: 20000 });
+  ok(await page.getByRole("link", { name: /senat\.fr/i }).count() >= 1, "sans index : une phrase vraie et un lien vers senat.fr (invariant 5)");
+  await ctx.close();
+}
+
+/* ───── 3. La fiche d'un sénateur ───── */
+{
+  const { ctx, page, demandes, images } = await ouvrir("/senateur?m=" + MAT.a);
+  await page.getByTestId("tete-senateur").waitFor({ timeout: 20000 });
+  await page.getByTestId("travaux-textes").waitFor({ timeout: 15000 });
+  const texte = await page.locator("body").innerText();
+  ok(/Claire Lambert/.test(texte) && /Sénatrice · Essonne · Groupe de laboratoire A/.test(texte), "nom, civilité, circonscription et groupe");
+  ok(/Mandat en cours depuis le 2 octobre 2023/.test(texte), "début du mandat en cours");
+  ok(/Commission des finances/.test(await page.getByTestId("appartenances").innerText()), "les organismes dont elle est membre");
+  ok(/Photo : Photographe de laboratoire · CC BY-SA 4\.0 · Wikimedia Commons/.test(texte), "la photo libre porte son crédit (D27)");
+  ok(images.some(u => /^data:image/.test(u)) || await page.locator('img[src^="data:image"]').count() >= 1, "la photo vient du fichier du sénateur");
+  ok(demandes.includes("senat/photos/" + MAT.a + ".json") && !demandes.some(d => /photos\.json$/.test(d)), "la fiche ne demande que SA photo, jamais un fichier de toutes les photos");
+  ok(demandes.includes("senat/senateurs/" + MAT.a + ".json") && !demandes.some(d => /senat\/senateurs\/(?!19591F)/.test(d)), "la fiche ne demande que son fichier");
+  ok(/Texte · .* · (premier signataire|cosignataire)/.test(await page.getByTestId("travaux-textes").innerText()), "chaque texte dit s'il est premier signataire ou cosignataire");
+  /* Aucun compteur : ni nombre de textes, de questions ou d'interventions, ni présence, absence, patrimoine, rang. */
+  ok(!/\b\d+\s+(textes?|questions?|rapports?|interventions?|travaux|propositions?)\b/i.test(texte), "aucun compteur de travaux sur la fiche (invariants 3 et 8)");
+  ok(!/présence|absence|patrimoine|classement|\brang\b|score/i.test(texte), "ni présence, ni absence, ni patrimoine, ni rang");
+  ok(/^Voir plus$/.test((await page.getByTestId("travaux-textes").getByRole("button", { name: /Voir plus/ }).innerText()).trim()), "« Voir plus » ne dit pas combien il en reste");
+  ok(/^Source : Sénat — Licence Ouverte 2\.0 · mise à jour par le Sénat le/.test(await page.getByTestId("source-senat").innerText()), "la fiche porte la source et la date de mise à jour du Sénat");
+  ok(await page.getByTestId("fiche-officielle").getByText(/fiche officielle sur senat\.fr/).count() === 1, "le lien vers la fiche officielle sur senat.fr");
+  ok(await titresCoupes(page) === 0, "fiche : aucun titre coupé sans « Lire tout »");
+  ok(!(await debordeH(page)), "fiche : aucun défilement horizontal");
+  const petites = await ciblesPetites(page);
+  ok(petites.length === 0, "fiche : aucune cible tactile sous 44 px : " + petites.join(" / "));
+  if (CAP) await page.screenshot({ path: `${CAP}/senateur-fiche.png`, fullPage: true });
+  await ctx.close();
+}
+{
+  const { ctx, page } = await ouvrir("/senateur?m=" + MAT.c);
+  await page.getByTestId("tete-senateur").waitFor({ timeout: 20000 });
+  ok(await page.locator('img[src^="data:image"]').count() === 0 && /LP/.test(await page.getByTestId("tete-senateur").innerText()), "sans photo libre : les initiales");
+  await ctx.close();
+}
+
+/* ───── 4. Le parcours : Parlement -> Sénat -> une carte -> sa fiche -> tous les travaux ───── */
+{
+  const { ctx, page } = await ouvrir("/scrutins");
+  await page.getByRole("tab", { name: "Sénat" }).click();
+  await page.getByTestId("vers-travaux-senat").waitFor({ timeout: 20000 });
+  await page.getByRole("link", { name: /^Claire Lambert, .*Ouvrir sa fiche/ }).click();
+  await page.getByTestId("tete-senateur").waitFor({ timeout: 20000 });
+  ok(/\/senateur/.test(page.url()), "toucher une carte de sénateur ouvre sa fiche dans Repère");
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-parcours-fiche.png` });
+  await page.getByTestId("vers-travaux").click();
+  await page.getByTestId("categories-senat").waitFor({ timeout: 20000 });
+  ok(/Sénateur : Claire Lambert/.test(await page.locator("body").innerText()), "« Tous les travaux du Sénat » s'ouvre filtré sur ce sénateur");
+  await ctx.close();
+}
+
+await nav.close();
+console.log(echecs ? `\n${echecs} échec(s)` : "\nTout est vert.");
+process.exit(echecs ? 1 : 0);

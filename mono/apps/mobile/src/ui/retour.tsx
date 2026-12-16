@@ -25,7 +25,7 @@ const NOMS: Record<string, string> = {
   /* Audit V4 (4.2, 15/12/2026) : neuf écrans manquaient ; on entendait « Revenir à l'écran Retour ». Gardé par
      tests/retour-noms.test.mjs, qui relit le dossier des écrans. Chaque nom est le titre de l'écran. */
   argent: LIBELLES.argent, avis: "Donner mon avis", deliberations: "Délibérations", explorer: "Explorer",
-  installer: "Installer Repère", "mentions-legales": "Mentions légales", reglages: "Réglages", semaine: "Cette semaine",
+  installer: "Installer Repère", "mentions-legales": "Mentions légales", reglages: "Réglages", semaine: "Cette semaine", "senat-travaux": "Travaux du Sénat", senateur: "Sénateur",
   outils: LIBELLES.outils,
 };
 type Etat = { type?: string; index?: number; routes?: { name: string; state?: Etat }[] } | undefined;
