@@ -2,7 +2,7 @@
 // Les règles sont celles de scripts/collecte-photos-elus.mjs (ADR 0004, docs/data/photos-elus.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LICENCE_OK, appeler, concorde, familleRNE, photosReprises, rapprocherCandidats, vignettePlusPetite } from "../scripts/collecte-photos-elus.mjs";
+import { LICENCE_OK, appeler, concorde, familleRNE, photosReprises, rapprocherCandidats, vignettePlusPetite, fichiersPhotosSenat } from "../scripts/collecte-photos-elus.mjs";
 
 test("licences : libres acceptées (CC BY, CC BY-SA, CC0, domaine public)", () => {
   for (const l of ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC0 1.0", "CC0", "Public domain", "domaine public"])
@@ -112,4 +112,13 @@ test("sénateurs (16/12/2026, D27) : matricule P1808 ET nom de famille dans le l
   const r = rapprocherSenateurs(sen, lignes);
   assert.deepEqual(r.map(x => x.cle), ["S:19591F"]);
   assert.equal(r[0].dep, "senat");
+});
+
+/* 16/12/2026 (condition 5) : un fichier par sénateur et un index ; jamais un fichier national, jamais une clé douteuse. */
+test("photos des sénateurs : un fichier par matricule et un index", () => {
+  const ph = { data: "data:image/jpeg;base64,AA", auteur: "A", licence: "CC BY-SA 4.0" };
+  const f = fichiersPhotosSenat({ "S:19591F": ph, "S:../x": ph, "PA1": ph }, "2026-12-16", { producteur: "W" });
+  assert.deepEqual(Object.keys(f).sort(), ["19591F.json", "index.json"]);
+  assert.deepEqual(f["index.json"].matricules, ["19591F"]);
+  assert.equal(f["19591F.json"].photo.auteur, "A");
 });

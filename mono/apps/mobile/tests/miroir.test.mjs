@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { miroir, FICHIERS, verdictMiroir } from "../scripts/miroir-donnees.mjs";
+import { miroir, FICHIERS, verdictMiroir, photosDuSenat } from "../scripts/miroir-donnees.mjs";
 
 const faux = serveur => async url => {
   const chemin = url.split("/data/")[1];
@@ -136,4 +136,24 @@ test("garde finale : la production refuse un index sans la date des maires relev
   assert.deepEqual(conformite(d, { ...m, fichiers: { ...m.fichiers, "index.json": h(idx) } }).erreurs, []);
   writeFileSync(join(d, "departments", "77.json"), '{"autre":1}');
   assert.match(conformite(d, { ...m, fichiers: { ...m.fichiers, "index.json": h(idx) } }).erreurs.join(" "), /departments\/77\.json : empreinte differente/);
+});
+
+/* 16/12/2026 (chantier Sénat, condition 5) : une photo de sénateur par fichier, d'après l'index ; rien d'autre. */
+test("photos du Sénat : seules les adresses senat/photos/<matricule>.json déclarées par l'index", () => {
+  const d = mkdtempSync(join(tmpdir(), "miroir-photos-"));
+  assert.deepEqual(photosDuSenat(d), [], "sans index : aucune photo demandée");
+  mkdirSync(join(d, "senat/photos"), { recursive: true });
+  writeFileSync(join(d, "senat/photos/index.json"), JSON.stringify({ matricules: ["19591F", "../../secret", "77288", "20032A"] }));
+  assert.deepEqual(photosDuSenat(d), ["senat/photos/19591F.json", "senat/photos/20032A.json"]);
+  writeFileSync(join(d, "senat/photos/index.json"), "{illisible");
+  assert.deepEqual(photosDuSenat(d), [], "index illisible : aucune photo demandée");
+  assert.ok(FICHIERS.includes("senat/photos/index.json") && !FICHIERS.includes("senat/photos.json"), "l'index des photos est pris, plus le fichier national");
+});
+
+test("miroir : les photos du Sénat déclarées par l'index sont copiées", async () => {
+  const d = mkdtempSync(join(tmpdir(), "miroir-photos2-"));
+  const servi = { "senat/photos/index.json": JSON.stringify({ matricules: ["19591F"] }), "senat/photos/19591F.json": '{"photo":1}' };
+  const fetchFn = async u => { const c = Object.keys(servi).find(k => u.endsWith("/" + k)); return c ? { ok: true, status: 200, text: async () => servi[c] } : { ok: false, status: 404, text: async () => "" }; };
+  await miroir(d, { base: "https://exemple.invalid", fetchFn });
+  assert.ok(existsSync(join(d, "senat/photos/19591F.json")), "la photo déclarée est copiée");
 });
