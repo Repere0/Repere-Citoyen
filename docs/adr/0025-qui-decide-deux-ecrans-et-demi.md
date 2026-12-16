@@ -1,7 +1,7 @@
 # ADR 0025 — Qui décide sur téléphone : 2,5 écrans au plus, les cercles gardés
 
 - Date : 15 décembre 2026
-- Statut : **accepté** (décision du porteur, 15/12/2026, 23 h 48).
+- Statut : **accepté** (décision du porteur, 15/12/2026, 23 h 48) ; **amendé le 16/12/2026** (D-3 et lien direct, plafond non tenu, voir plus bas).
 - N'amende aucun invariant. Remplace, pour la seule page Qui décide sur téléphone, l'objectif « 2 écrans » (1 688 px à
   390 × 844).
 
@@ -37,6 +37,26 @@ Il reste 221 px au-dessus de l'objectif. Ils viennent des cercles de Qui décide
 
 Preuve : sur le rendu d'avant, les deux contrôles tombent (1 965 px ; bloc de 200 px) ; sur un rendu intermédiaire où
 le titre était coupé (« Préfet de régi… »), le contrôle d'ellipse tombe. Verts après le correctif.
+
+## Amendement du 16 décembre 2026 : D-3 et le lien direct reviennent, le plafond n'est pas tenu
+
+Décision du porteur (16/12/2026, 0 h 59) : sur les niveaux repliés du téléphone, les pastilles « ce que ça décide pour
+vous » (D-3, 02/12/2026) et le nom de l'élu en **lien direct** vers sa fiche (parcours V11 commune → élu en un geste)
+reviennent. Le lien est un frère du bouton d'accordéon (`aria-expanded`, `aria-controls`), jamais imbriqué dedans.
+
+Pour limiter la hauteur sans retirer D-3 : sur téléphone replié, l'étiquette « Ce que ça décide pour vous » n'est plus
+affichée (elle reste dans le nom accessible du groupe) et les pastilles sont plus serrées (26 px). Aucun texte coupé.
+
+| État (390 × 844, Melun) | Hauteur | Écrans |
+|---|---|---|
+| Préfet sur une ligne (15/12) | 1 909 px | 2,3 |
+| D-3 + lien direct, pastilles normales | 2 549 px | 3,0 |
+| D-3 + lien direct, pastilles compactes (retenu) | 2 339 px | 2,8 |
+| Plafond de cette ADR | 2 110 px | 2,5 |
+
+**Écart : 229 px au-dessus du plafond.** D-3 n'est pas retirée (consigne du porteur). La garde de hauteur passe à
+2 400 px : elle empêche de revenir en arrière, elle ne prétend pas que le plafond est tenu. À trancher par le porteur :
+relever le plafond à 3 écrans, ou réduire ailleurs (les cercles, environ 400 px).
 
 ## Ce qui reste ouvert
 

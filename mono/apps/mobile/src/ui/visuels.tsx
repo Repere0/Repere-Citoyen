@@ -415,17 +415,19 @@ export function pastillesDecide(decide: string | undefined): string[] {
   if (!decide || PHRASE_MGP.test(decide)) return [];
   return elementsDecide(decide).slice(0, 3);
 }
-function Pastilles({ decide }: { decide: string }) {
+/* `compacte` (porteur, 16/12/2026, téléphone replié court) : D-3 gardée, mais sans l'étiquette visible (elle reste dans
+   le nom accessible) et en pastilles plus serrées ; le texte d'une pastille n'est jamais coupé, il passe à la ligne. */
+function Pastilles({ decide, compacte }: { decide: string; compacte?: boolean }) {
   const items = pastillesDecide(decide);
   if (!items.length) return null;
   return (
-    <View testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: PAS }}>
-      <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+    <View testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
+      {compacte ? null : <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: compacte ? PAS : PAS * 2 }}>
         {items.map(x => {
           const icone = (ICONES_COMPETENCE.find(([re]) => re.test(x)) || [null, "ellipse-outline"])[1] as keyof typeof Ionicons.glyphMap;
           return (
-            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 3, minHeight: 32,
+            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: compacte ? PAS * 2 : PAS * 3, minHeight: compacte ? 26 : 32,
               borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
               <Ionicons name={icone} size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               <Text style={[TYPO.note, { color: couleurs.encre }]}>{x.charAt(0).toUpperCase() + x.slice(1)}</Text>
@@ -508,6 +510,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                 30/09/2026, controle « contraste AA » du parcours). */}
             {ouverts && basculer && !compact ? (
               <Pressable onPress={() => basculer(n.echelon)} accessibilityRole="button" accessibilityState={{ expanded: deplie }} aria-expanded={deplie}
+                aria-controls={`niveau-${n.echelon}-detail`}
                 accessibilityLabel={`${n.niveau}${n.lieu ? ", " + n.lieu : ""} : ${deplie ? "replier" : "déplier"} ce que ce niveau décide`}
                 style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                 <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>
@@ -517,7 +520,21 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
               <Text style={TYPO.etiquette}>{n.niveau}{n.lieu && !compact ? " · " + n.lieu : ""}</Text>
             )}
             {repliCourt && !deplie ? (
-              <Text testID="niveau-replie" style={TYPO.corps} numberOfLines={1}>{n.personne ? `${nomPropre(n.personne.nom)}, ${n.personne.role}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
+              /* 16/12/2026 (porteur) : replié, le nom de l'élu reste un LIEN direct vers sa fiche (parcours commune -> élu en
+                 un geste, V11). Le lien est un frère du bouton d'accordéon, jamais imbriqué dedans ; le texte n'est jamais
+                 coupé (il passe à la ligne). Sans personne : le nom de l'institution, en texte. */
+              n.personne && surNom ? (
+                <Pressable testID="niveau-replie" onPress={() => surNom(n)} accessibilityRole="link"
+                  accessibilityLabel={`Voir la fiche ${de(nomPropre(n.personne.nom))}, ${n.personne.role}`}
+                  style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                  <Text style={[TYPO.corps, { flex: 1 }]}>
+                    <Text style={{ fontFamily: POLICE.texteGras }}>{nomPropre(n.personne.nom)}</Text>{", " + n.personne.role}
+                  </Text>
+                  <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+                </Pressable>
+              ) : (
+                <Text testID="niveau-replie" style={TYPO.corps}>{n.personne ? `${nomPropre(n.personne.nom)}, ${n.personne.role}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
+              )
             ) : n.personne && surNom && !compact ? (
               /* 07/11/2026 : l'avatar (initiales sur la couleur de l'ÉCHELON, jamais d'un parti) à côté du nom. */
               /* Refonte (porteur, 09/11/2026) : une carte cliquable, sans soulignement ; le rôle dedans. */
@@ -530,9 +547,12 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
             )}
             {!compact && n.personne && surNom && !(repliCourt && !deplie) ? <CreditPhotoElu nom={n.personne.nom} dep={n.photo?.dep} cle={n.photo?.cle} /> : null}
             {!compact && n.personne && !surNom ? <Text style={TYPO.note}>{n.personne.role}</Text> : null}
-            {!compact && deplie && n.decide ? <GrilleDecide decide={n.decide} /> : null}
+            {ouverts && basculer && !compact ? (
+              <View nativeID={`niveau-${n.echelon}-detail`}>{deplie && n.decide ? <GrilleDecide decide={n.decide} /> : null}</View>
+            ) : !compact && deplie && n.decide ? <GrilleDecide decide={n.decide} /> : null}
             {/* 02/12/2026 (D-3) : replié, le niveau montre ses trois pastilles ; déplié, la grille complète les remplace. */}
-            {!compact && !deplie && !repliCourt && n.decide ? <Pastilles decide={n.decide} /> : null}
+            {/* 16/12/2026 (porteur) : D-3 vaut aussi sur téléphone replié court : trois pastilles au plus, jamais coupées. */}
+            {!compact && !deplie && n.decide ? <Pastilles decide={n.decide} compacte={repliCourt} /> : null}
             {/* La note reste visible, repliée ou non : elle porte les précisions qui empêchent une
                 lecture fausse (en Île-de-France, les transports relèvent d'Île-de-France Mobilités). */}
             {!compact && n.note && !(repliCourt && !deplie) ? <Repliable texte={n.note} style={TYPO.note} /> : null}
