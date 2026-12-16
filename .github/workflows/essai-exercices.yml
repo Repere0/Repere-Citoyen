@@ -36,6 +36,12 @@ jobs:
           n = collections.Counter(p["annee"] for v in d["communes"].values() for p in v)
           print("projets par exercice :", dict(sorted(n.items())))
           print("Melun (77288) :", dict(sorted(collections.Counter(p["annee"] for p in d["communes"].get("77288", [])).items())))
+          print("Amponville (77003) :", [(p["annee"], p["dispositif"], p["intitule"]) for p in d["communes"].get("77003", [])])
+          # Les communes de la beta sans aucun projet sur tous les exercices lus : les temoins « aucun projet » des tests.
+          beta = json.load(open("mono/data/communes-beta.json", encoding="utf-8"))["communes"]
+          sans = sorted(c for c in beta if c not in d["communes"])
+          print("communes de la beta sans projet :", len(sans), "sur", len(beta))
+          print("77 sans projet :", [(c, beta[c]) for c in sans if c.startswith("77")][:25])
           PY
       - name: Comptes des communes (OFGL)
         run: |
