@@ -344,7 +344,8 @@ python3 outils/senateurs_idf.py data/ODSEN_GENERAL.csv outils/senateurs_idf.json
 # LES COMPTES DES COMMUNES, RELEVES A LA SOURCE (blocker 8, 29/09/2026). Ecrit
 # mono/scripts/comptes-communes.json, que extract-html.js prefere au bloc fige
 # quand il est complet. Avertit s'il echoue : le bloc fige reste alors en place.
-python3 outils/ofgl.py --produire \
+python3 outils/ofgl.py --test \
+  && python3 outils/ofgl.py --produire \
   || avertir "comptes des communes non releves - le bloc fige du 29/07/2026 reste en place"
 
 # LES MAIRES, RELEVES A LA SOURCE (29/09/2026). Ecrit mono/scripts/maires.json,

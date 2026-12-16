@@ -35,14 +35,15 @@ if (!SITE || !APP) { console.error("usage : node tests/meme-verite.mjs <site> <a
 
 /* Communes representatives, choisies sur les donnees du 29/09/2026 :
  * Paris et Boulogne-Billancourt (plusieurs circonscriptions), Meaux (cas
- * courant : maire, projet, vote), Amponville (aucun projet publie),
+ * courant : maire, projet, vote), Bezalles (aucun projet publie, depuis le 16/12/2026),
  * Sartrouville (aucun vote solennel affiche). Si une commune perd sa
  * particularite, le controle le signale au lieu de tester moins en silence. */
 const COMMUNES = [
   { dep: "75", insee: "75056", nom: "Paris", attendu: "plusieurs circonscriptions" },
   { dep: "92", insee: "92012", nom: "Boulogne-Billancourt", attendu: "plusieurs circonscriptions" },
   { dep: "77", insee: "77284", nom: "Meaux", attendu: "maire, projet et vote" },
-  { dep: "77", insee: "77003", nom: "Amponville", attendu: "aucun projet" },
+  /* 16/12/2026 : Amponville a deux projets sur 2018-2023 ; Bezalles n'en a aucun sur 2018-2025 (essai-exercices.yml). */
+  { dep: "77", insee: "77033", nom: "Bezalles", attendu: "aucun projet" },
 ];
 
 const lire = f => JSON.parse(fs.readFileSync(path.join(DONNEES, f), "utf8"));

@@ -13,7 +13,9 @@ CE QUE FAIT CE SCRIPT :
 
   --produire  Releve les comptes des communes a la source (API publique de
               l'OFGL, jeu `ofgl-base-communes`), budget principal, six agregats,
-              exercices 2021, 2024 et 2025. Ecrit mono/scripts/comptes-communes.json,
+              exercices 2021 a 2025 (2022 et 2023 depuis le 16/12/2026 : le trou
+              du graphique venait de ce releve, pas de la source, qui publie
+              2018-2025). Ecrit mono/scripts/comptes-communes.json,
               que extract-html.js prefere au bloc fige quand il est present et
               complet. Compare le releve au bloc fige, commune par commune, et
               ECRIT l'ecart en annotations GitHub. Ne touche ni aux departements
@@ -81,8 +83,8 @@ def decrire():
     annoncer("exercices", json.dumps(g.get("results", []), ensure_ascii=False))
     # 3. L'export complet est-il joignable, et combien de lignes ferait le releve utile ?
     n = lire("/catalog/datasets/%s/records" % ds, limit=0,
-             where='type_de_budget="Budget principal" and agregat in ("Recettes totales","Dépenses totales","Encours de dette","Dépenses d\'investissement","Frais de personnel","Impôts et taxes") and (%s or %s or %s)' % (an(2021), an(2024), an(2025)))
-    annoncer("volume utile", "lignes budget principal, 6 agregats, 2021/2024/2025 : %s" % n.get("total_count"))
+             where='type_de_budget="Budget principal" and agregat in ("Recettes totales","Dépenses totales","Encours de dette","Dépenses d\'investissement","Frais de personnel","Impôts et taxes") and (%s)' % " or ".join(an(a) for a in EXERCICES))
+    annoncer("volume utile", "lignes budget principal, 6 agregats, %s : %s" % ("/".join(map(str, EXERCICES)), n.get("total_count")))
 
 
 # ---------------------------------------------------------------- produire
@@ -102,7 +104,10 @@ def decrire():
 #   releve au lieu d'ecraser.
 AGREGATS = ["Recettes totales", "Dépenses totales", "Encours de dette",
             "Dépenses d'investissement", "Frais de personnel", "Impôts et taxes"]
-EXERCICES = (2021, 2024, 2025)
+# 16/12/2026 (porteur) : 2022 et 2023 rejoignent le releve. La source les publie
+# (« Comptes des communes 2018-2025 ») ; seul ce tuple les omettait, d'ou le trou
+# 2021 -> 2024 du graphique d'evolution.
+EXERCICES = (2021, 2022, 2023, 2024, 2025)
 
 
 def exporter(ds, select, where):
@@ -183,6 +188,12 @@ def comparer(terr, html):
 
 
 DEST = "mono/scripts/comptes-communes.json"
+SEUIL_EXERCICE = 30000
+
+
+def exercices_servis(terr):
+    """Les exercices servis pour au moins SEUIL_EXERCICE communes, du plus ancien au plus recent."""
+    return [str(a) for a in EXERCICES if sum(1 for ex in terr.values() if str(a) in ex) >= SEUIL_EXERCICE]
 
 
 def ecrire(terr):
@@ -195,6 +206,16 @@ def ecrire(terr):
     if len(terr) < 30000 or not modifie:
         annoncer("ARRET", "releve maigre (%d collectivites) ou date absente (%r) : rien n'est ecrit" % (len(terr), modifie))
         raise SystemExit(4)
+    # UN EXERCICE MAIGRE N'EST PAS ANNONCE (16/12/2026). Un exercice que la
+    # source servirait pour moins de SEUIL_EXERCICE communes est retire du releve
+    # et de la liste, et le dit : l'ecran montre alors un exercice absent, jamais
+    # un exercice a moitie vide presente comme complet.
+    servis = exercices_servis(terr)
+    for a in EXERCICES:
+        if str(a) not in servis:
+            annoncer("exercice ecarte", "%d : %d communes seulement, exercice retire du releve" % (
+                a, sum(1 for c in terr.values() if str(a) in c)))
+    terr = {c: {a: v for a, v in ex.items() if a in servis} for c, ex in terr.items()}
     paquet = {
         "v": 1,
         "source": {
@@ -207,7 +228,7 @@ def ecrire(terr):
             "modifie": modifie,
             "releve_le": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         },
-        "exercices": [str(a) for a in EXERCICES],
+        "exercices": servis,
         "terr": {c: terr[c] for c in sorted(terr)},
     }
     os.makedirs(os.path.dirname(DEST), exist_ok=True)
@@ -342,7 +363,20 @@ def produire_territoires():
     assert relu["echelons"]["departement"]["terr"], "relu vide"
 
 
+def autotest():
+    """Sans reseau : un exercice servi pour trop peu de communes n'est pas annonce."""
+    plein = {str(i): {"2021": [1], "2022": [1], "2024": [1], "2025": [1]} for i in range(SEUIL_EXERCICE)}
+    for i in range(10):
+        plein[str(i)]["2023"] = [1]
+    obtenu = exercices_servis(plein)
+    attendu = ["2021", "2022", "2024", "2025"]
+    print(("ok     " if obtenu == attendu else "ECHEC  ") + "exercice maigre ecarte : %r" % obtenu)
+    return 0 if obtenu == attendu else 1
+
+
 if __name__ == "__main__":
+    if "--test" in sys.argv:
+        sys.exit(autotest())
     if "--produire" in sys.argv:
         try:
             t = produire()
