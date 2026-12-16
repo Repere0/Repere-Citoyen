@@ -17,7 +17,7 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
 import { CarteTravail, DetailTravail, SourceSenat } from "../ui/senat-travaux";
-import { filtrer, organismesDe, phraseFenetre, sourceDe, themesDe, type Entree, type IndexSenat } from "../lib/senat-travaux";
+import { filtrer, ordonner, organismesDe, phraseFenetre, sourceDe, themesDe, type Entree, type IndexSenat } from "../lib/senat-travaux";
 
 const PAR_PAGE = 30;
 const plat = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -73,7 +73,7 @@ export default function TravauxSenat() {
     return () => { vivant = false; };
   }, [fichier]);
 
-  const visibles = useMemo(() => (entrees ? filtrer(entrees, { q, theme, organisme, matricule }) : []), [entrees, q, theme, organisme, matricule]);
+  const visibles = useMemo(() => (entrees ? ordonner(filtrer(entrees, { q, theme, organisme, matricule }), categorie?.fenetre === "agenda") : []), [entrees, q, theme, organisme, matricule, categorie?.fenetre]);
   const themes = useMemo(() => (entrees ? themesDe(entrees) : []), [entrees]);
   const organismes = useMemo(() => (entrees ? organismesDe(entrees) : []), [entrees]);
   const suggestions = useMemo(() => {
@@ -92,13 +92,13 @@ export default function TravauxSenat() {
         lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
     </Page>
   );
-  const fenetre = categorie ? phraseFenetre(categorie, source) : null;
+  const fenetre = categorie ? phraseFenetre(categorie, source, ix.categories) : null;
   return (
     <Page>
       <Stack.Screen options={{ title: "Travaux du Sénat" }} />
       <View style={{ gap: PAS }}>
         <Text style={TYPO.question} {...niveauTitre(1)}>Les travaux du Sénat</Text>
-        <Text style={TYPO.note}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe, entrées par date.</Text>
+        <Text style={TYPO.note}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
       </View>
       <Rangee testID="categories-senat">
         {ix.categories.map(c => <Puce key={c.cat} texte={c.libelle} on={c.cat === cat} onPress={() => setCat(c.cat)} testID={`cat-${c.cat}`} />)}

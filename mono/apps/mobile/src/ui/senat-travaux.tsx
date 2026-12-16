@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
-import { chargerPhotosSenat } from "../lib/donnees";
+import { chargerPhotoSenateur } from "../lib/donnees";
 import type { PhotoElu } from "../lib/photos";
 import { lireAuteur, ligneSourceSenat, natureLisible, type Entree, type SourceSenat } from "../lib/senat-travaux";
 import { TitreDepliable } from "./titre-depliable";
@@ -48,8 +48,8 @@ function meta(e: Entree): string {
 
 export function CarteTravail({ e, ouvrir }: { e: Entree; ouvrir: (e: Entree) => void }) {
   return (
-    <View testID="carte-travail" style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
-      <TitreDepliable texte={e.titre} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
+    <View testID="carte-travail" {...({ dataSet: { date: `${e.date || ""} ${e.heure || ""}`.trim() } } as object)} style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+      <TitreDepliable testID="titre-travail" texte={e.titre} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
         lien={{ onPress: () => ouvrir(e), etiquette: `${meta(e)} : ${e.titre}. Ouvrir la fiche`,
           avant: (
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, marginBottom: PAS }}>
@@ -106,7 +106,7 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
                   <View key={i} style={{ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3 }}><Text style={TYPO.note}>{a.nom}</Text></View>
                 ))}
               </View>
-              <Text style={TYPO.micro}>Un nom sans lien n'a pas pu être rattaché de façon sûre à un seul sénateur en fonction : il est écrit tel que le Sénat le publie.</Text>
+              {auteurs.some(x => !x.matricule) ? <Text style={TYPO.micro}>Un nom sans lien n'a pas pu être rattaché de façon sûre à un seul sénateur en fonction : il est écrit tel que le Sénat le publie.</Text> : null}
             </View>
           ) : null}
           {e.resume ? (
@@ -131,16 +131,21 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
   );
 }
 
-/* Les photos des sénateurs (D27) : Wikimedia Commons sous licence libre ; vérifiées comme celles des élus. */
-export function usePhotosSenat(): Record<string, PhotoElu> {
-  const [p, setP] = useState<Record<string, PhotoElu>>({});
+/* La photo d'un sénateur (D27) : Wikimedia Commons sous licence libre ; vérifiée comme celles des élus (vignette,
+   auteur, licence), sinon les initiales. */
+export function usePhotoSenateur(matricule: string | null): PhotoElu | null {
+  const [p, setP] = useState<PhotoElu | null>(null);
   useEffect(() => {
+    setP(null);
+    if (!matricule) return undefined;
     let vivant = true;
-    chargerPhotosSenat().then(r => {
-      const brut = (r.donnees as { photos?: Record<string, PhotoElu> } | null)?.photos || {};
-      if (vivant) setP(Object.fromEntries(Object.entries(brut).filter(([, x]) => x && /^data:image\//.test(x.data) && x.auteur && x.licence)));
-    }).catch(() => {});
+    try {
+      chargerPhotoSenateur(matricule).then(r => {
+        const x = (r.donnees as { photo?: PhotoElu } | null)?.photo;
+        if (vivant && x && /^data:image\//.test(x.data) && x.auteur && x.licence) setP(x);
+      }).catch(() => {});
+    } catch { /* matricule refusé par la fabrique d'adresses : pas de photo */ }
     return () => { vivant = false; };
-  }, []);
+  }, [matricule]);
   return p;
 }

@@ -173,6 +173,8 @@ jobs:
           node apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811
           node apps/mobile/tests/filet-web.mjs http://localhost:8811
           node apps/mobile/tests/senat-web.mjs http://localhost:8811
+          # 16/12/2026 (porteur, chantier Sénat) : huit catégories chargées à l'ouverture, source et date, fiche sans compteur.
+          node apps/mobile/tests/senat-travaux-web.mjs http://localhost:8811 apps/mobile/captures
           node apps/mobile/tests/groupes-grille-web.mjs http://localhost:8811
           node apps/mobile/tests/groupes-coherence-web.mjs http://localhost:8811
           node apps/mobile/tests/votants-web.mjs http://localhost:8811

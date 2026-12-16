@@ -19,7 +19,7 @@ import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
 import { Avatar, CreditPhoto } from "../ui/avatar";
 import { lireSenateurs } from "../ui/senat";
-import { CarteTravail, DetailTravail, SourceSenat, usePhotosSenat } from "../ui/senat-travaux";
+import { CarteTravail, DetailTravail, SourceSenat, usePhotoSenateur } from "../ui/senat-travaux";
 import type { Entree, IndexSenat, SourceSenat as Src } from "../lib/senat-travaux";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 
@@ -38,8 +38,7 @@ export default function FicheSenateur() {
   const [civilite, setCivilite] = useState<string | null>(null);
   const [ouverts, setOuverts] = useState<Record<string, number>>({});
   const [detail, setDetail] = useState<Entree | null>(null);
-  const photos = usePhotosSenat();
-  const photo = mat ? photos[`S:${mat}`] || null : null;
+  const photo = usePhotoSenateur(mat);
 
   useEffect(() => {
     if (!mat) { setFiche(null); return undefined; }

@@ -103,3 +103,14 @@ Constats :
   (sans le filtre « en cours ») ; elle n'est pas encore branchée.
 - L'agenda ne couvre que quelques semaines : l'historique des séances publiques viendra des comptes rendus intégraux
   (dump PostgreSQL de 321 Mo), dans une tranche ultérieure.
+
+## 8. Interface et branchement (16/12/2026, `feat/senat-travaux`)
+
+- **Écrans.** `/senat-travaux` montre les huit catégories, avec une recherche et des filtres : thème, organisme, période
+  et sénateur. `/senateur?m=<matricule>` est la fiche d'un sénateur. Les cartes de la liste du Parlement ouvrent
+  cette fiche. Le bouton à droite de chaque carte garde le lien vers senat.fr.
+- **Photos.** Un fichier par sénateur (`senat/photos/<matricule>.json`), avec un index des matricules. La fiche ne
+  demande que la sienne ; la liste des 348 garde les initiales.
+- **Collecte quotidienne.** `outils/pipeline.sh` lance `collecte-senat-travaux.mjs` juste après `collecte-senat.mjs`.
+  L'étape n'est pas bloquante : un échec avertit, et l'écran dit que les travaux ne sont pas disponibles.
+- **Compromis d'interface à valider** : voir l'ADR 0028.

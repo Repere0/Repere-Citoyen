@@ -394,11 +394,16 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
      code d'arrondissement dans l'adresse ; chaque partie porte sa source et sa date (controle ci-dessous).
      La dix-neuvieme, /empreintes.json, est ajoutee le 01/12/2026 (mega-patch securite, lot A) : ce n'est PAS une
      donnee affichee mais le manifeste SHA-256 des fichiers publies ; le client s'en sert pour REFUSER un fichier
-     altere. Il n'affiche aucun chiffre, il n'a donc pas de source a declarer (tests/empreintes-client.test.mjs). */
+     altere. Il n'affiche aucun chiffre, il n'a donc pas de source a declarer (tests/empreintes-client.test.mjs).
+     Les vingtieme a vingt-deuxieme sont ajoutees le 16/12/2026 (chantier Senat, condition 5 du porteur) :
+     /senat/travaux/{n}.json (l'index et un fichier par categorie, annee ou mois), /senat/senateurs/{m}.json (un
+     fichier par senateur, matricule du Senat, jamais un code de commune) et /senat/photos/{m}.json (une photo
+     Wikimedia Commons par senateur). Les travaux portent leurs sources (producteur, licence, date de mise a jour,
+     adresse) dans l'index ; chaque photo porte son auteur et sa licence (controles ci-dessous s'ils sont publies). */
   const client = lire("packages/data-utils/src/client.js");
   const composees = [...client.matchAll(/\$\{BASE_DONNEES\}(\/[A-Za-z0-9_${}./-]*)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(composees)].sort(),
-    ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/questions-ecrites-index.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins.json", "/scrutins/${d}.json", "/senateurs.json"],
+    ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/questions-ecrites-index.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins.json", "/scrutins/${d}.json", "/senat/photos/${m}.json", "/senat/senateurs/${m}.json", "/senat/travaux/${n}.json", "/senateurs.json"],
     "client.js compose une adresse de donnees inattendue : " + composees.join(", "));
   const sources = existe("data/index.json") ? (JSON.parse(lire("data/index.json")).sources || {}) : {};
   /* /photos-elus/{dep}.json (D27, ADR 0004) : chaque photo porte son auteur et sa licence,
@@ -408,6 +413,21 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
     ...(existe("data/photos-elus") ? fs.readdirSync(path.join(RACINE, "data/photos-elus")).map(f => "photos-elus/" + f) : []),
     ...(existe("data/presidentielle-2027/photos.json") ? ["presidentielle-2027/photos.json"] : []),
   ];
+  /* 16/12/2026 : les photos des sénateurs, une par fichier ({ photo }), même règle. */
+  if (existe("data/senat/photos")) for (const f of fs.readdirSync(path.join(RACINE, "data/senat/photos")).filter(f => f !== "index.json")) {
+    const x = JSON.parse(lire("data/senat/photos/" + f)).photo || {};
+    assert.ok(x.auteur && x.licence && /^data:image\//.test(x.data), `senat/photos/${f} : auteur, licence ou vignette manquant`);
+    assert.ok(!/nc|nd/i.test(x.licence.replace(/cc0/i, "")), `senat/photos/${f} : licence non libre (${x.licence})`);
+  }
+  /* 16/12/2026 : l'index des travaux du Sénat déclare pour chaque source son producteur, sa licence et son adresse. */
+  if (existe("data/senat/travaux/index.json")) {
+    const ix = JSON.parse(lire("data/senat/travaux/index.json"));
+    assert.ok(ix.genere_le && ix.sources, "senat/travaux/index.json sans date ni sources");
+    for (const c of ix.categories || []) {
+      const src = ix.sources[c.source];
+      assert.ok(src && src.producteur && src.licence && /^https:\/\//.test(src.url || ""), `senat/travaux : catégorie ${c.cat} sans source déclarée (invariant 4)`);
+    }
+  }
   {
     for (const f of fichiersPhotos) {
       const ph = JSON.parse(lire("data/" + f));

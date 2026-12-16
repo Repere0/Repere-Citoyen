@@ -21,6 +21,8 @@ function clesDeClient() {
     else if (/FICHIERS_PRESIDENTIELLE/.test(suite)) for (const c of codesPres) cles.push(debut + c);
     else if (/lot/.test(suite)) cles.push(debut + "0", debut + "12", debut + "399");
     else if (/dep|code/.test(suite)) cles.push(debut + "77", debut + "2A", debut + "971", debut + "11");
+    else if (/nomTravauxSenat/.test(suite)) cles.push(debut + "index", debut + "seances", debut + "textes-2025", debut + "questions-2026-12");
+    else if (/matricule/.test(suite)) cles.push(debut + "19591F", debut + "20032A");
     else cles.push(debut + "?");
   }
   return cles;
@@ -36,5 +38,7 @@ test("chaque clé que client.js passe au magasin est admise par la garde", () =>
 test("aucun code de commune n'entre jamais, quel que soit le préfixe", () => {
   for (const p of ["dep", "vote", "reg", "proj", "delib", "photos", "socle"])
     for (const commune of ["77373", "2A004", "75056"]) assert.equal(estDonneePublique(`${p}:${commune}`, VALEUR), false, `${p}:${commune}`);
+  /* 16/12/2026 : le matricule d'un sénateur est cinq chiffres ET une lettre ; un code de commune n'est jamais admis. */
+  for (const cle of ["sen-f:77373", "sen-p:75056", "sen-f:2A004", "sen-t:77373", "sen-t:index-77373", "sen-t:../x", "sen-f:19591F:77373"]) assert.equal(estDonneePublique(cle, VALEUR), false, cle);
   for (const cle of ["socle:QGL:77373", "socle:QEL:12345", "socle:SOLT:91228", "inconnu:77", "socle", "socle:"]) assert.equal(estDonneePublique(cle, VALEUR), false, cle);
 });

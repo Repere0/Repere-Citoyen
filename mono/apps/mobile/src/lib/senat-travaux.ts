@@ -30,10 +30,15 @@ export function ligneSourceSenat(src?: SourceSenat | null, releveLe?: string | n
   return `Source : Sénat — ${licence}${maj ? ` · mise à jour par le Sénat le ${dateFr(maj)}` : releveLe ? ` · relevé par Repère le ${dateFr(releveLe)}` : ""}.`;
 }
 /* « agenda des prochaines semaines, du … au … » ; l'agenda injoignable à la collecte se dit aussi. */
-export function phraseFenetre(c: Categorie, src?: SourceSenat | null): string | null {
+/* La fenêtre est celle de tout l'agenda relevé (de la première à la dernière date publiée, toutes catégories de
+   l'agenda confondues) : une catégorie avec une seule réunion ne fait pas croire à une fenêtre d'un jour. */
+export function phraseFenetre(c: Categorie, src?: SourceSenat | null, toutes: Categorie[] = [c]): string | null {
   if (c.fenetre !== "agenda") return null;
   if (src && src.indisponible) return "L'agenda du Sénat n'a pas pu être relevé lors de la dernière collecte : cette liste est vide pour cette raison, pas faute de travaux.";
-  return `Agenda des prochaines semaines${c.du && c.au ? `, du ${dateFr(c.du)} au ${dateFr(c.au)}` : ""} : ce n'est pas un historique complet.`;
+  const ag = toutes.filter(x => x.fenetre === "agenda");
+  const du = ag.map(x => x.du).filter(Boolean).sort()[0];
+  const au = ag.map(x => x.au).filter(Boolean).sort().reverse()[0];
+  return `Agenda des prochaines semaines${du && au && du !== au ? `, du ${dateFr(du)} au ${dateFr(au)}` : du ? `, au ${dateFr(du)}` : ""} : ce n'est pas un historique complet.`;
 }
 /* Un auteur : rattaché (matricule -> nom de l'index, lien vers la fiche) ou tel que publié, sans lien. */
 export function lireAuteur(a: Auteur, noms: Record<string, string>): { nom: string; matricule?: string } {
@@ -55,3 +60,9 @@ export const NATURES: Record<string, string> = { QE: "Question écrite", QOSD: "
 export const natureLisible = (n?: string) => (n ? NATURES[n] || n : null);
 /* La source d'une catégorie (clé de l'index : ppl, rapports, questions, agenda). */
 export const sourceDe = (ix: IndexSenat | null, c?: Categorie | null) => (ix && c ? ix.sources[c.source] || null : null);
+/* L'ordre d'une liste : par date, jamais par nombre. Les travaux publiés, les plus récents d'abord ; l'agenda, dans
+   l'ordre du calendrier (la prochaine réunion d'abord). */
+export function ordonner(es: Entree[], agenda: boolean): Entree[] {
+  const cle = (e: Entree) => `${e.date || ""} ${e.heure || ""}`;
+  return [...es].sort((a, b) => (agenda ? cle(a).localeCompare(cle(b)) : cle(b).localeCompare(cle(a))));
+}

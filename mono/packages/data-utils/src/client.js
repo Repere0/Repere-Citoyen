@@ -666,13 +666,17 @@ export async function chargerProjets(dep, { delaiMs = 8000 } = {}) {
    année, questions par mois), demandé à l'ouverture de la catégorie ; un fichier par sénateur, demandé à l'ouverture de
    sa fiche. Les chemins viennent de l'index publié : la fabrique n'accepte que senat/travaux/<nom>.json, et le
    matricule du Sénat (cinq chiffres et une lettre), jamais un code de commune (invariant 2). */
-export function adresseTravauxSenat(nom = "index") {
+function nomTravauxSenat(nom) {
   const n = String(nom ?? "").replace(/^senat\/travaux\//, "").replace(/\.json$/, "");
   if (!/^[a-z]+(-\d{4}(-\d{2})?)?$/.test(n)) throw new Error("fichier de travaux du Senat invalide : " + nom);
+  return n;
+}
+export function adresseTravauxSenat(nom = "index") {
+  const n = nomTravauxSenat(nom);
   return `${BASE_DONNEES}/senat/travaux/${n}.json`;
 }
 export async function chargerTravauxSenat(nom = "index", { delaiMs = 12000 } = {}) {
-  return chargerSocle("sen-t:" + nom, adresseTravauxSenat(nom), delaiMs);
+  return chargerSocle("sen-t:" + nomTravauxSenat(nom), adresseTravauxSenat(nom), delaiMs);
 }
 export function adresseFicheSenateur(matricule) {
   const m = String(matricule ?? "").toUpperCase();
@@ -682,10 +686,15 @@ export function adresseFicheSenateur(matricule) {
 export async function chargerFicheSenateur(matricule, { delaiMs = 12000 } = {}) {
   return chargerSocle("sen-f:" + String(matricule).toUpperCase(), adresseFicheSenateur(matricule), delaiMs);
 }
-/* Les photos des sénateurs (D27) : Wikimedia Commons sous licence libre, un seul fichier national. */
-export function adressePhotosSenat() { return `${BASE_DONNEES}/senat/photos.json`; }
-export async function chargerPhotosSenat({ delaiMs = 8000 } = {}) {
-  return chargerSocle("socle:SENPH", adressePhotosSenat(), delaiMs);
+/* La photo d'un sénateur (D27) : Wikimedia Commons sous licence libre, un fichier par sénateur, demandé à l'ouverture
+   de sa fiche (condition 5 du porteur). Un sénateur sans photo : 404, et la fiche garde ses initiales. */
+export function adressePhotoSenateur(matricule) {
+  const m = String(matricule ?? "").toUpperCase();
+  if (!/^\d{5}[A-Z]$/.test(m)) throw new Error("matricule du Senat invalide : " + matricule);
+  return `${BASE_DONNEES}/senat/photos/${m}.json`;
+}
+export async function chargerPhotoSenateur(matricule, { delaiMs = 8000 } = {}) {
+  return chargerSocle("sen-p:" + String(matricule).toUpperCase(), adressePhotoSenateur(matricule), delaiMs);
 }
 export async function chargerCalendrierSenat({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:CAL", adresseCalendrierSenat(), delaiMs);
