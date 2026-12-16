@@ -662,6 +662,31 @@ export async function chargerVotes(dep, { delaiMs = 8000 } = {}) {
 export async function chargerProjets(dep, { delaiMs = 8000 } = {}) {
   return chargerSocle("proj:" + String(dep).toUpperCase(), adresseProjets(dep), delaiMs);
 }
+/* LES TRAVAUX DU SÉNAT (16/12/2026, chantier Sénat). Un index, puis un fichier par catégorie (textes et rapports par
+   année, questions par mois), demandé à l'ouverture de la catégorie ; un fichier par sénateur, demandé à l'ouverture de
+   sa fiche. Les chemins viennent de l'index publié : la fabrique n'accepte que senat/travaux/<nom>.json, et le
+   matricule du Sénat (cinq chiffres et une lettre), jamais un code de commune (invariant 2). */
+export function adresseTravauxSenat(nom = "index") {
+  const n = String(nom ?? "").replace(/^senat\/travaux\//, "").replace(/\.json$/, "");
+  if (!/^[a-z]+(-\d{4}(-\d{2})?)?$/.test(n)) throw new Error("fichier de travaux du Senat invalide : " + nom);
+  return `${BASE_DONNEES}/senat/travaux/${n}.json`;
+}
+export async function chargerTravauxSenat(nom = "index", { delaiMs = 12000 } = {}) {
+  return chargerSocle("sen-t:" + nom, adresseTravauxSenat(nom), delaiMs);
+}
+export function adresseFicheSenateur(matricule) {
+  const m = String(matricule ?? "").toUpperCase();
+  if (!/^\d{5}[A-Z]$/.test(m)) throw new Error("matricule du Senat invalide : " + matricule);
+  return `${BASE_DONNEES}/senat/senateurs/${m}.json`;
+}
+export async function chargerFicheSenateur(matricule, { delaiMs = 12000 } = {}) {
+  return chargerSocle("sen-f:" + String(matricule).toUpperCase(), adresseFicheSenateur(matricule), delaiMs);
+}
+/* Les photos des sénateurs (D27) : Wikimedia Commons sous licence libre, un seul fichier national. */
+export function adressePhotosSenat() { return `${BASE_DONNEES}/senat/photos.json`; }
+export async function chargerPhotosSenat({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:SENPH", adressePhotosSenat(), delaiMs);
+}
 export async function chargerCalendrierSenat({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:CAL", adresseCalendrierSenat(), delaiMs);
 }
