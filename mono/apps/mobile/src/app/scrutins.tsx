@@ -174,23 +174,39 @@ function GroupeCellule({ groupe, ouvert, onPress, censure = false }: { groupe: G
       <View style={s.celluleTete}>
         <View style={[s.groupePoint, { backgroundColor: couleurGroupe(sigle) }]} />
         {/* 26/11/2026 : un nom sans sigle connu passe sur deux lignes au lieu d'être coupé. */}
-        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }]} numberOfLines={2}>{etiquette}</Text>
+        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }, !censure && sigle !== GROUPE_INCONNU && { flex: 0 }]} numberOfLines={2}>{etiquette}</Text>
+        {/* La micro-barre sur la ligne du sigle : une ligne de moins par tuile. Nom sans sigle connu : la barre passe dessous. */}
+        {!censure && sigle !== GROUPE_INCONNU ? <View style={{ flex: 1 }}><MicroBarre groupe={groupe} /></View> : null}
       </View>
-      {/* 26/11/2026 (porteur) : les trois nombres sur une ligne, chacun au-dessus de son mot, alignés d'une cellule à
-          l'autre ; la position reste écrite en toutes lettres (invariant 7). */}
+      {/* 16/12/2026 (porteur, chantier 4.3) : plus de trois colonnes « nombre au-dessus du mot » qui laissaient de grands
+          vides. Une micro-barre proportionnelle (pour, contre, abstention, couleurs de vote : un FAIT, invariant 7), puis le
+          décompte dense sur une ligne, chaque nombre suivi de son mot écrit (« 12 pour · 3 contre · 1 abst. ») : la
+          couleur n'est jamais seule (groupes-grille-web.mjs). Censure : seuls les « pour » sont comptés, pas de barre. */}
       {groupe.pour == null && groupe.contre == null && groupe.abstentions == null
         ? <Text style={s.celluleStats}>décompte non publié</Text>
         : (
-          <View style={{ flexDirection: "row" }} accessible={false}>
-            {(censure ? [["pour", groupe.pour] as const] : ([["pour", groupe.pour], ["contre", groupe.contre], ["abst.", groupe.abstentions]] as const)).map(([mot, n]) => (
-              <View key={mot} style={{ flex: 1 }}>
-                <Text style={[s.celluleStats, { color: couleurs.encre, fontFamily: POLICE.donneeForte }]}>{n == null ? "–" : n}</Text>
-                <Text style={[s.celluleStats, { fontSize: 12, lineHeight: 16 }]}>{mot}</Text>
-              </View>
-            ))}
+          <View style={{ gap: PAS }} accessible={false}>
+            {!censure && sigle === GROUPE_INCONNU ? <MicroBarre groupe={groupe} /> : null}
+            {/* Espaces insécables dans « 123 pour » : la ligne ne se coupe qu'entre deux positions, jamais entre un nombre
+                et son mot. */}
+            <Text style={[s.celluleStats, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{decompteDuGroupe(groupe, true, censure).replace(/(\d) /g, "$1\u00a0")}</Text>
           </View>
         )}
     </Pressable>
+  );
+}
+
+/* La micro-barre d'un groupe : trois segments bout à bout, chacun large de sa part des voix exprimées du groupe. Une
+   part nulle ou non publiée n'a pas de segment (jamais une barre minuscule pour un zéro, invariant 5). */
+function MicroBarre({ groupe }: { groupe: Groupe }) {
+  const COULEUR = useCouleurVote();
+  const parts = ([["p", groupe.pour], ["c", groupe.contre], ["a", groupe.abstentions]] as const).filter(([, n]) => typeof n === "number" && n > 0) as [keyof typeof COULEUR, number][];
+  const total = parts.reduce((t, [, n]) => t + n, 0);
+  if (!total) return null;
+  return (
+    <View testID="groupe-microbarre" style={{ flexDirection: "row", height: 5, borderRadius: 3, overflow: "hidden", gap: 1 }}>
+      {parts.map(([k, n]) => <View key={k} style={{ flex: n / total, backgroundColor: COULEUR[k] }} />)}
+    </View>
   );
 }
 
