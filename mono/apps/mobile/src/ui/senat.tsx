@@ -18,7 +18,9 @@
  * PHOTOS : aucune. Celles du Sénat ne sont pas sous licence libre (D27, ADR 0004) ; tant que la collecte
  * Wikimedia ne couvre pas les sénateurs, chaque carte porte des initiales. */
 import { useBureau } from "../lib/bureau";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Colonnes, Panneau } from "./bureau/panneaux";
+import { LARGEUR_HEMICYCLE_BUREAU } from "./hemicycle";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { siegesHemicycle } from "@repere/core";
@@ -56,7 +58,9 @@ export async function lireSenateurs(): Promise<FichierSenat | null> {
 
 const initiales = (s: Senateur) => ((s.prenom || " ")[0] + (s.nom || " ")[0]).toUpperCase();
 
-export function PanneauSenat() {
+/* `panneaux` (ordinateur, 16/12/2026) : la composition dans le panneau de gauche, sous `tete`, la liste à droite ; la
+   légende filtre toujours la liste (un seul état). Sans `panneaux` : une colonne, comme avant. */
+export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boolean; tete?: ReactNode } = {}) {
   const { bureau } = useBureau();
   const [f, setF] = useState<FichierSenat | null | undefined>(undefined);
   const [choisi, setChoisi] = useState<string | null>(null);
@@ -89,14 +93,13 @@ export function PanneauSenat() {
   const phrase = `${total} sénateurs, par groupe, dans l'ordre alphabétique du sigle : `
     + groupes.map(g => `${g.sigle}, ${g.sieges}`).join(" ; ") + ".";
 
-  return (
-    <View style={{ gap: PAS * 4 }}>
+  const composition = (
       <View style={s.carte}>
         <Text style={TYPO.etiquette} {...niveauTitre(2)}>La composition du Sénat</Text>
         {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
            défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
-        <View onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
-          style={{ width: "100%", maxWidth: 640, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
+        <View testID="hemicycle-dessin" onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
+          style={{ width: "100%", maxWidth: bureau ? LARGEUR_HEMICYCLE_BUREAU : 640, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
           {largeur ? (
             <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition }}>
               {arc.map((p: { x: number; y: number }, i: number) => {
@@ -132,7 +135,9 @@ export function PanneauSenat() {
         </Text>
         <PastilleSource source={{ producteur: f.source.producteur, licence: f.source.licence, url: f.source.url, releve: f.genere_le }} />
       </View>
-
+  );
+  const listeRendue = (
+    <>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>
         {choisi ? `Les ${liste.length} sénateurs ${choisi}` : `Les ${liste.length} sénateurs`}
       </Text>
@@ -157,6 +162,19 @@ export function PanneauSenat() {
           ) : null}
         </View>
       ))}
+    </>
+  );
+  if (panneaux) return (
+    <Colonnes parts={[6, 4]} testID="colonnes-senat">
+      <Panneau nu testID="panneau-hemicycle"><View style={{ gap: PAS * 4 }}>{tete}{composition}</View></Panneau>
+      <Panneau testID="panneau-senateurs"><View style={{ gap: PAS * 3 }}>{listeRendue}</View></Panneau>
+    </Colonnes>
+  );
+  return (
+    <View style={{ gap: PAS * 4 }}>
+      {tete}
+      {composition}
+      {listeRendue}
     </View>
   );
 }

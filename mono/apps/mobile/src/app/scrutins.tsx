@@ -28,7 +28,7 @@ import {
 } from "../lib/donnees";
 import { Page } from "../ui/page";
 import { ResumeClairDuVote } from "../ui/resume-clair";
-import { Hemicycle } from "../ui/hemicycle";
+import { Hemicycle, LARGEUR_HEMICYCLE_BUREAU } from "../ui/hemicycle";
 import { PanneauSenat } from "../ui/senat";
 import { Onglets as SegmentsStitch } from "../ui/stitch";
 
@@ -508,6 +508,26 @@ export default function Scrutins() {
     </View>
   );
 
+  /* 16/12/2026 (porteur) : sur ordinateur, le Sénat a la même mise en page que l'Assemblée : le sélecteur de chambre à la
+     même place, la composition à gauche (même largeur de dessin), la liste des sénateurs à droite. */
+  if (panneaux && chambre === "senat") return (
+    <EcranBureau testID="page-parlement">
+      {enTete}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 6 }}>
+        <View style={{ flex: 1, maxWidth: 440 }}>
+          <SegmentsStitch testID="choix-chambre" valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
+            actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
+        </View>
+      </View>
+      <PanneauSenat panneaux tete={
+        <View style={s.intro}>
+          <Text style={TYPO.question} {...niveauTitre(1)}>Le Sénat</Text>
+          <Text style={TYPO.note}>348 sièges. Les sénateurs sont élus par environ 160 000 grands électeurs, par moitié tous les trois ans.</Text>
+        </View>
+      } />
+    </EcranBureau>
+  );
+
   if (panneaux && chambre === "an") return (
     <EcranBureau testID="page-parlement">
       {enTete}
@@ -534,7 +554,7 @@ export default function Scrutins() {
             <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{PHRASE_DEUX_CHAMBRES}</Text>
             <Text style={TYPO.micro}>Constitution, article 45.</Text>
           </View>
-          <Hemicycle largeurMax={320} siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
+          <Hemicycle largeurMax={LARGEUR_HEMICYCLE_BUREAU} siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
             corps="Repère dessine l'hémicycle d'après la liste officielle des groupes de l'Assemblée ; elle n'a pas pu être chargée cette fois-ci."
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
