@@ -1050,9 +1050,11 @@ console.log("\n--- ce qui a ete decide : ce que la source couvre, sans plus ----
   };
   const projets77 = JSON.parse(fs.readFileSync(path.join(DIST, "data/projets/77.json"), "utf8"));
   const annees = (projets77.exercices || []).map(String).sort();
-  const amp = await ouvrir("Amponville");
+  /* 16/12/2026 : Amponville a deux projets entre 2018 et 2023 (DETR 2019 et 2020), relevés depuis #156. Bezalles n'en
+     a aucun sur 2018-2025 (mesure du runner, essai-exercices.yml) : elle devient le témoin « aucun projet ». */
+  const amp = await ouvrir("Bezalles");
   verif("decide — sans projet publie, l'ecran dit les annees et les dotations couvertes, jamais « l'Etat n'a finance aucun projet »",
-    /Aucun projet aidé par l'État n'est publié pour Amponville/.test(amp) && annees.every(a => amp.includes(a))
+    /Aucun projet aidé par l'État n'est publié pour Bezalles/.test(amp) && annees.every(a => amp.includes(a))
       && /ce n'est donc pas la preuve/.test(amp) && !/n'a financé aucun projet/.test(amp),
     amp.slice(0, 600).replace(/\n+/g, " / "));
   const bondy = await ouvrir("Bondy");
@@ -1759,9 +1761,9 @@ console.log("\n--- aujourd'hui : fidele, sans doublon ni silence ---------------
     await ctx.close();
     return r;
   };
-  const amp = await auj("Amponville");
+  const amp = await auj("Bezalles");     /* témoin « aucun projet » depuis le 16/12/2026, voir plus haut */
   verif("aujourd'hui — sans projet publie, la commune le lit (jamais un bloc qui disparait sans un mot)",
-    /Aucun projet aidé par l'État n'est publié pour Amponville/.test(amp.t), "");
+    /Aucun projet aidé par l'État n'est publié pour Bezalles/.test(amp.t), "");
   const bag = await auj("Bagnolet");
   verif("aujourd'hui — le bloc des comptes dit de quoi il parle (« La dette de Bagnolet »), plus « Combien ça représente ? »",
     /La dette de Bagnolet|Les comptes de Bagnolet/.test(bag.t) && !/Combien ça représente/.test(bag.t), "");
