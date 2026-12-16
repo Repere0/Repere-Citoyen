@@ -17,6 +17,7 @@ import { Depli } from "./visuels";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { niveauTitre } from "./titre";
+import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 
 export const ICONES: Record<string, keyof typeof Ionicons.glyphMap> = {
   seances: "mic-outline", textes: "document-text-outline", rapports: "reader-outline", auditions: "people-outline",
@@ -81,7 +82,7 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
             <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
           </Pressable>
         </View>
-        <ScrollView contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
+        <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{e.titre}</Text>
           {e.titre_long && e.titre_long !== e.titre ? <Text style={TYPO.note}>{e.titre_long}</Text> : null}
           {champ("Date", e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null)}
