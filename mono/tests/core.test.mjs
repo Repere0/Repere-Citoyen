@@ -53,6 +53,8 @@ test("core — un scrutin se lit sans rien reformuler", () => {
   assert.equal(titreLisible(t), "Projet de loi relatif à la protection des enfants");
   assert.equal(procedure(t), "première lecture");
   assert.equal(decompte({ pour: 378, contre: 7, abstentions: 173 }), "378 pour, 7 contre, 173 abstentions");
+  assert.equal(titreLisible("L'ENSEMBLE DE LA    protection des enfants"), "Protection des enfants");
+  assert.equal(titreLisible(`l'ensemble de la${" ".repeat(12000)}protection des enfants (première lecture)`), "Protection des enfants");
 });
 
 test("core — calendrier vide dans deux semaines : le dernier rendez-vous passe est donne, pas inventé (V34 bloc 6)", () => {

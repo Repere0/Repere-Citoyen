@@ -35,9 +35,26 @@ export function ordinal(n) { return n === 1 ? "1re" : n + "e"; }
  * l'amorce « l'ensemble de la / du », et la parenthese de lecture, qui est
  * REAFFICHEE a cote de la date plutot que supprimee. Aucune reformulation, aucun
  * mot ajoute : le lien vers le scrutin officiel donne le texte integral. */
+const AMORCES_INTITULE = [
+  "l'ensemble de la",
+  "l'ensemble du",
+  "l'ensemble des",
+  "l'ensemble de l'",
+];
+
+function retirerAmorceIntitule(titre) {
+  const amorce = AMORCES_INTITULE.find(texte =>
+    titre.slice(0, texte.length).toLowerCase() === texte
+  );
+  if (!amorce) return titre;
+  let debut = amorce.length;
+  while (debut < titre.length && titre[debut].trim() === "") debut++;
+  return titre.slice(debut);
+}
+
 export function titreLisible(t) {
   let x = String(t || "").trim();
-  x = x.replace(/^l'ensemble (?:de la|du|des|de l')\s*/i, "");
+  x = retirerAmorceIntitule(x);
   x = x.replace(/\s*\((?:texte de la commission mixte paritaire|première lecture|nouvelle lecture|seconde délibération|lecture définitive)[^)]*\)\s*\.?\s*$/i, "");
   x = x.replace(/\.\s*$/, "");
   return x.charAt(0).toUpperCase() + x.slice(1);
