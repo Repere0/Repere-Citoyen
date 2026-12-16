@@ -8,19 +8,35 @@
  * deux lignes environ 70. À 60, un titre qui pourrait passer sur trois lignes a toujours son bouton ; un titre court n'en a
  * jamais. Sur grand écran, un titre de 61 caractères peut avoir un bouton qui ne déplie rien : c'est le prix d'une règle
  * qui ne dépend pas du moteur de rendu. */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, TextStyle, View } from "react-native";
 import { CIBLE, couleurs, POLICE, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
 export const SEUIL_TITRE_LONG = 60;
 
-export function TitreDepliable({ texte, style, testID }: { texte: string; style: TextStyle; testID?: string }) {
+/* `lien` (16/12/2026, chantier 3) : le titre ouvre une fiche. Le lien enveloppe le titre et son chevron ; « Lire tout »
+   reste un bouton FRÈRE du lien, dessous, jamais à l'intérieur (aucun interactif imbriqué). Le lecteur d'écran entend
+   le titre entier dans le nom du lien, replié ou non. */
+export function TitreDepliable({ texte, style, testID, lien }: {
+  texte: string; style: TextStyle; testID?: string; lien?: { onPress: () => void; etiquette: string; avant?: ReactNode };
+}) {
   const [ouvert, setOuvert] = useState(false);
   const long = (texte || "").length > SEUIL_TITRE_LONG;
+  const titre = <Text testID={testID} style={style} numberOfLines={long && !ouvert ? 2 : undefined}>{texte}</Text>;
   return (
     <View>
-      <Text testID={testID} style={style} numberOfLines={long && !ouvert ? 2 : undefined}>{texte}</Text>
+      {lien ? (
+        <Pressable onPress={lien.onPress} accessibilityRole="link" accessibilityLabel={lien.etiquette}
+          style={({ pressed }) => ({ minHeight: CIBLE, gap: 2, ...enfonce(pressed) })}>
+          {lien.avant}
+          <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+            <View style={{ flex: 1 }}>{titre}</View>
+            <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} style={{ marginTop: 2 }} accessible={false} importantForAccessibility="no" />
+          </View>
+        </Pressable>
+      ) : titre}
       {long ? (
         <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
           accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}

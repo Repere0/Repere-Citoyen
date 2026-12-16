@@ -14,6 +14,8 @@ import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
+import { TitreDepliable } from "./titre-depliable";
+import { Depli } from "./visuels";
 
 type Element = { sorte: "vote" | "deliberation" | "budget"; d: string; texte: string; cle: string };
 
@@ -47,23 +49,39 @@ export function useBriefing(insee: string | null, dep: string | null) {
   return elements;
 }
 
+/* 16/12/2026 (porteur, chantier 4.2) : des cartes au lieu d'une liste grise. Une icône par sorte (le nom de la sorte est
+   toujours écrit), la date, le titre sur deux lignes avec « Lire tout » s'il est long, et un chevron : la carte entière
+   mène à la fiche. La règle de choix reste écrite (« Rien n'est classé par importance », invariant 3) ; la méthode et les
+   sources se déplient. */
+const ICONE_SORTE: Record<Element["sorte"], keyof typeof Ionicons.glyphMap> = { vote: "checkbox-outline", deliberation: "document-text-outline", budget: "wallet-outline" };
+
 export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: string | null }) {
   const elements = useBriefing(insee, dep);
   return (
-    <View testID="briefing-hebdo" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Cette semaine</Text>
+    <View testID="briefing-hebdo" style={{ gap: PAS * 3 }}>
       {elements === null ? <SquelettesListe n={3} /> : (
         <>
-          <Text testID="briefing-phrase" style={TYPO.note}>{phraseBriefing(elements.length)}</Text>
+          <Text testID="briefing-phrase" style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>{phraseBriefing(elements.length)}</Text>
           {elements.map(e => (
-            <Pressable key={e.sorte + e.cle} testID="briefing-element" onPress={() => ouvrir(e)} accessibilityRole="link"
-              accessibilityLabel={`${LIBELLE_SORTE_BRIEFING[e.sorte]}, ${dateFr(e.d)} : ${e.texte}`}
-              style={({ pressed }) => [{ minHeight: CIBLE, gap: 2, justifyContent: "center" }, enfonce(pressed)]}>
-              <Text style={TYPO.note}>{LIBELLE_SORTE_BRIEFING[e.sorte]} · {dateFr(e.d)}</Text>
-              <Text style={TYPO.corps} numberOfLines={2}>{e.texte}</Text>
-            </Pressable>
+            <View key={e.sorte + e.cle} testID="briefing-element"
+              style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+              <TitreDepliable testID="briefing-titre" texte={e.texte} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
+                lien={{ onPress: () => ouvrir(e), etiquette: `${LIBELLE_SORTE_BRIEFING[e.sorte]}, ${dateFr(e.d)} : ${e.texte}. Ouvrir la fiche`,
+                  avant: (
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, marginBottom: PAS }}>
+                      <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.voile }}>
+                        <Ionicons name={ICONE_SORTE[e.sorte]} size={15} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+                      </View>
+                      <Text style={TYPO.note}>{LIBELLE_SORTE_BRIEFING[e.sorte]} · {dateFr(e.d)}</Text>
+                    </View>
+                  ) }} />
+            </View>
           ))}
-          <Text testID="briefing-regle" style={TYPO.micro}>{REGLE_BRIEFING} Sources : scrutins publics de l'Assemblée nationale, délibérations publiées en données ouvertes, fil de Repère validé.</Text>
+          <Text testID="briefing-regle" style={TYPO.micro}>Par date de publication. Rien n'est classé par importance.</Text>
+          <Depli titre="Comment cette liste est faite">
+            <Text style={TYPO.note}>{REGLE_BRIEFING}</Text>
+            <Text style={TYPO.note}>Sources : scrutins publics de l'Assemblée nationale, délibérations publiées en données ouvertes, fil de Repère validé.</Text>
+          </Depli>
         </>
       )}
     </View>
