@@ -23,6 +23,9 @@ export const FICHIERS = [
      avait reussi sur le runner (348 senateurs). Une garde du banc (tests/chaine.test.mjs) refuse desormais
      qu'une adresse de fichier entier existe sans etre ici ou produite par l'extraction. */
   "hemicycle-plan.json", "senateurs.json",
+  /* 16/12/2026 (chantier Sénat) : l'index des travaux du Sénat ; les fichiers qu'il déclare (une catégorie, une année
+     ou un mois, un sénateur) sont pris ensuite, d'après l'index lui-même (travauxDuSenat). */
+  "senat/travaux/index.json",
 ];
 const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
@@ -88,6 +91,7 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
     }
   }
   for (const f of FICHIERS) await prendre(f);
+  for (const f of travauxDuSenat(dossier)) await prendre(f);
   const depts = existsSync(join(dossier, "departments")) ? readdirSync(join(dossier, "departments")).filter(f => f.endsWith(".json")) : [];
   for (const d of depts) await prendre(`photos-elus/${d}`);
   /* 09/12/2026 : les délibérations, produites par la collecte du matin (pas par l'extraction), un fichier par département. */
@@ -99,6 +103,17 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
     }
   }
   return bilan;
+}
+
+/* Les fichiers des travaux du Sénat, tels que l'index publié les déclare. Index absent ou illisible : aucun (l'écran
+   applique la doctrine du vide). Seuls des chemins `senat/…/*.json` sont acceptés : un index altéré ne fait pas
+   télécharger autre chose. */
+export function travauxDuSenat(dossier) {
+  const f = join(dossier, "senat/travaux/index.json");
+  if (!existsSync(f)) return [];
+  let ix; try { ix = JSON.parse(readFileSync(f, "utf8")); } catch { return []; }
+  const chemins = [...(ix.categories || []).flatMap(c => c.fichiers || []), ...(ix.senateurs || []).map(m => `senat/senateurs/${m}.json`)];
+  return chemins.filter(c => typeof c === "string" && /^senat\/(travaux|senateurs)\/[A-Za-z0-9_-]+\.json$/.test(c));
 }
 
 /* Le manifeste commite par le bot (data/empreintes-publication.json). Absent : null (le build decide). Present mais

@@ -110,7 +110,7 @@ test("découpage : une catégorie par fichier, questions par année, un fichier 
   assert.deepEqual(Object.keys(d).filter(n => n.startsWith("senat/travaux/questions-")).sort(), ["senat/travaux/questions-2025-01.json", "senat/travaux/questions-2026-11.json"]);
   assert.equal(d["senat/senateurs/11111A.json"].entrees.length, 1);
   assert.equal(d["senat/senateurs/11111A.json"].entrees[0].role, "premier signataire");
-  assert.deepEqual(d["senat/travaux/textes.json"].entrees[0].auteurs, ["11111A", { nom: "Claire MARTIN" }], "rattaché : matricule ; non rattaché : le nom tel que publié");
+  assert.deepEqual(d["senat/travaux/textes-2026.json"].entrees[0].auteurs, ["11111A", { nom: "Claire MARTIN" }], "rattaché : matricule ; non rattaché : le nom tel que publié");
   assert.equal(d["senat/travaux/index.json"].noms["11111A"], "Olivier Henno", "le nom se lit dans l'index");
   assert.equal(d["senat/senateurs/22222B.json"].entrees.length, 1, "l'auteur sans lien (nom non unique) n'est rattaché à personne");
   const ix = d["senat/travaux/index.json"];

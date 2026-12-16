@@ -201,6 +201,12 @@ export function decouper(f) {
         const nom = `senat/travaux/questions-${mois}.json`; noms.push(nom);
         fichiers[nom] = { v: 1, cat, mois, entrees: es.filter(e => e.date.startsWith(mois)).map(compacter) };
       }
+    } else if (cat === "textes" || cat === "rapports") {
+      /* Par ANNÉE (mesure du 16/12/2026 : 542 et 641 Ko d'un seul tenant, résumés publiés compris). */
+      for (const an of [...new Set(es.map(e => e.date.slice(0, 4)))].sort().reverse()) {
+        const nom = `senat/travaux/${cat}-${an}.json`; noms.push(nom);
+        fichiers[nom] = { v: 1, cat, annee: an, entrees: es.filter(e => e.date.startsWith(an)).map(compacter) };
+      }
     } else {
       const nom = `senat/travaux/${cat}.json`; noms.push(nom);
       fichiers[nom] = { v: 1, cat, entrees: es.map(compacter) };
@@ -223,7 +229,7 @@ export function decouper(f) {
 }
 
 /* ---------------------------------------------------------------- collecte */
-/* Trois essais espacés : senat.fr a laissé une connexion expirer sur le runner le 16/12/2026 (ETIMEDOUT sur l'agenda). */
+/* Trois essais espacés : senat.fr n'a pas répondu dans le délai sur le runner le 16/12/2026 (ETIMEDOUT sur l'agenda). */
 async function lire(u, encodage) {
   let derniere;
   for (let essai = 1; essai <= 3; essai++) {
