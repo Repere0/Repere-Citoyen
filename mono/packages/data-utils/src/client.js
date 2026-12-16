@@ -21,7 +21,10 @@ export let BASE_DONNEES = "/data";
  * lecture restent ceux de ce fichier, la seule fabrique d'adresses du produit.
  * Une base qui porterait elle-meme un code de commune est refusee. */
 export function configurerBase(base) {
-  const b = String(base || "").replace(/\/+$/, "");
+  let b = String(base || "");
+  let fin = b.length;
+  while (fin > 0 && b[fin - 1] === "/") fin--;
+  b = b.slice(0, fin);
   if (!/^(https:\/\/[a-z0-9.-]+(:\d+)?)?(\/[A-Za-z0-9_-]+)*$/.test(b) || adresseFautive(b + "/")) {
     throw new Error("base de donnees refusee : " + base);
   }
