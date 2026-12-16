@@ -1,6 +1,7 @@
 /* ACCUEIL MOBILE COMPACT (porteur, 16/12/2026 ; ADR 0026). Mesuré avant, à 390 x 844, Melun retenue : 1 629 px
  * (1,9 écran), le Parlement derrière une seule tuile. Propriétés gardées, sur téléphone :
- *   - avec une commune, l'accueil tient en 1 200 px au plus (mesuré après : 1 151, soit 1,4 écran) ;
+ *   - avec une commune, l'accueil tient en 1 280 px au plus (mesuré : 1 151 px, puis 1 245 px avec le budget de la
+ *     commune remis dans sa carte, option A du porteur, 16/12/2026 ; décision du 10/12 gardée) ;
  *   - aucun texte coupé, aucun mot coupé en deux lignes ;
  *   - avec ou sans commune, l'Assemblée nationale et le Sénat sont deux liens directs, dans le premier écran ;
  *   - chacun ouvre « Le Parlement » sur sa chambre (le Sénat : « Le Sénat ») ;
@@ -13,11 +14,15 @@ const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
+/* Agrégats d'ESSAI (ceux de comparaison-strate-web.mjs) : la médiane des communes de 20 000 à 49 999 habitants. */
+const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2025": { mediane: 1407, n: 1258, total: 1258,
+  strates: { "20000-49999": { mediane: 1891, n: 131, total: 131 } } } } } } };
 const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-const ouvrir = async commune => {
+const ouvrir = async (commune, agregats = false) => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block", timezoneId: "Europe/Paris" });
   await ctx.addInitScript(d => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, prenom: "Arthur", mode: "clair", animationsReduites: true, alertes: [] })); if (d) localStorage.setItem("repere.departement", JSON.stringify(d)); }, commune);
   await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  if (agregats) await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   return { ctx, page };
@@ -39,7 +44,7 @@ for (const [nom, commune] of [["Melun retenue", { d: "77", c: "77288" }], ["sans
   const { ctx, page } = await ouvrir(commune);
   const m = await mesure(page);
   if (commune) {
-    verifier(m.h <= 1200, `${nom} : l'accueil tient en 1 200 px au plus (${m.h} px, soit ${(m.h / 844).toFixed(1)} écran)`);
+    verifier(m.h <= 1280, `${nom} : l'accueil tient en 1 280 px au plus (${m.h} px, soit ${(m.h / 844).toFixed(1)} écran)`);
     verifier(m.carrousel === 0, `${nom} : plus de carrousel sur l'accueil du téléphone (${m.carrousel})`);
   }
   verifier(m.coupes.length === 0, `${nom} : aucun texte coupé (${m.coupes.join(" | ") || "aucun"})`);
@@ -59,5 +64,23 @@ for (const [nom, commune] of [["Melun retenue", { d: "77", c: "77288" }], ["sans
   await ctx.close();
 }
 await nav.close();
+/* Le budget de la commune, informatif (porteur, 16/12/2026, 3 h 04) : la dépense par habitant, puis l'écart à la médiane
+   des communes de sa taille ; « médiane : calcul Repère » n'est écrit que si la médiane est là (jamais une source pour
+   un calcul absent). La part des salaires n'y est plus. */
+for (const agregats of [true, false]) {
+  const nav2 = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+  const ctx = await nav2.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  if (agregats) await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
+  else await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ status: 404, body: "" }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(3500);
+  const t = (await page.getByTestId("budget-accueil").innerText().catch(() => "")).replace(/\s+/g, " ");
+  if (agregats) verifier(/dépensés à Melun par habitant en \d{4}/.test(t) && /de (plus|moins) par habitant que la médiane des communes de sa taille|Comme la médiane/.test(t) && /médiane : calcul Repère/.test(t) && !/salaires/.test(t),
+    `budget informatif : dépense par habitant, écart à la médiane de sa taille, calcul annoncé (« ${t} »)`);
+  else verifier(/dépensés à Melun/.test(t) && !/médiane/.test(t), `sans agrégats : pas de médiane, ni écrite ni citée en source (« ${t} »)`);
+  await nav2.close();
+}
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
 console.log("accueil compact : zéro échec");

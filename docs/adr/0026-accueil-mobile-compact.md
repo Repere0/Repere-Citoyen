@@ -9,7 +9,7 @@
 
 | Accueil | Avant | Après |
 |---|---|---|
-| Melun retenue | 1 629 px (1,9 écran) | **1 151 px (1,4 écran)** |
+| Melun retenue | 1 629 px (1,9 écran) | **1 245 px (1,5 écran)** (1 151 px avant le budget, option A) |
 | Sans commune | 956 px | 898 px |
 
 Ce qui allongeait l'accueil avec une commune :
@@ -33,6 +33,12 @@ Ce qui allongeait l'accueil avec une commune :
 5. **Thèmes** : la rangée qui glisse reste, en pilules plus légères (sans filet, sur le voile, texte de 14 px ; cible
    de 44 px gardée).
 6. **Carrousel** retiré de l'accueil du **téléphone** (il reste sur tablette) : son contenu est dans « Aujourd'hui ».
+   **Sauf le budget de la commune** (décision du 10/12/2026, « rien ne disparaît de l'accueil », gardée par
+   `accueil-mobile-hauteur-web.mjs`) : option A du porteur (16/12/2026), dans la carte de la commune (+93 px). À
+   3 h 04, le porteur écarte la part des salaires (« pas pertinente ») au profit d'un **budget informatif** : la dépense
+   par habitant publiée par l'OFGL, puis l'écart à la médiane des communes de sa taille (calcul Repère, annoncé ;
+   la ligne et la mention « médiane : calcul Repère » se taisent sans médiane de strate). Les actualités de la mairie (flux RSS,
+   ADR 0007), retirées par erreur avec le carrousel, sont remises.
 7. **Mouvement** : les deux étages apparaissent en fondu court (`useApparition`, 300 ms au plus) ; rien quand
    « Réduire les animations » est actif.
 
@@ -41,7 +47,7 @@ Les noms accessibles ne changent pas (« Présidentielle 2027 : … », « Trouv
 
 ## La garde
 
-`apps/mobile/tests/accueil-compact-web.mjs` : accueil avec commune en 1 200 px au plus ; Assemblée nationale et Sénat
+`apps/mobile/tests/accueil-compact-web.mjs` : accueil avec commune en 1 280 px au plus ; Assemblée nationale et Sénat
 en liens directs dans le premier écran, avec et sans commune ; le Sénat s'ouvre en un geste ; aucun texte coupé, aucun
 mot coupé en deux lignes ; cibles de 44 px ; pas de carrousel sur téléphone.
 

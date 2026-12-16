@@ -413,6 +413,9 @@ export default function Accueil() {
   /* D23, A1 : la commune mediane de la region, pour le meme exercice que le chiffre. */
   const moyenne = useMoyenneDepenses(index, departementDe(cible.insee), argent ? argent.an : null);
   /* V10.1 P1-4 : la médiane des communes de sa strate de population (DGCL), plus la médiane brute de la région. */
+  /* L'écart à la médiane des communes de sa taille, pour la carte de la commune (16/12/2026) ; null sans médiane de strate. */
+  const ecartBrut = argent && moyenne ? titreEcart(argent.depenses, moyenne, { insee: cible.insee, pop: argent.pop }) : null;
+  const ecartAccueil = ecartBrut && ecartBrut !== "Le détail des dépenses" ? ecartBrut : null;
   const comparaison = argent && moyenne ? phrasesMoyenne(argent.nom, argent.depenses, moyenne, { insee: cible.insee, pop: argent.pop }) : null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const urlComptes: string | null = (index as any)?.sources?.comptes?.url ?? null;
@@ -704,6 +707,22 @@ export default function Accueil() {
                       <Text style={[TYPO.note, { color: D.sourd }]}>Votre commune, sur cet appareil</Text>
                     </View>
                     {/* 09/12/2026 (porteur, hotfix premium) : un bouton contour avec une flèche, plus une masse blanche. */}
+                    {/* 16/12/2026 (porteur, option A puis 3 h 04 : « un budget informatif » plutôt que la part des salaires) : le
+                        budget de la commune reste à l'accueil (décision du 10/12) sous forme de deux faits : la dépense par habitant
+                        publiée par l'OFGL, puis l'écart à la médiane des communes de sa taille (calcul Repère, annoncé). Sans
+                        médiane de strate (Paris, moins de 5 communes) : la seconde ligne se tait. Un seul lien : les comptes. */}
+                    {argent && !exemple ? (
+                      <Pressable onPress={() => { if (urlComptes) ouvrirLien(urlComptes); }} accessibilityRole="link" testID="budget-accueil"
+                        accessibilityLabel={`${argent.depenses.toLocaleString("fr-FR")} € dépensés à ${argent.nom} par habitant en ${argent.an}. ${ecartAccueil ? ecartAccueil + ". " : ""}Source : comptes ${argent.an} publiés par l'OFGL${ecartAccueil ? " ; médiane calculée par Repère" : ""}. Ouvre un site externe.`}
+                        style={({ pressed }) => ({ minHeight: CIBLE, gap: PAS, ...enfonce(pressed) })}>
+                        <Text style={[TYPO.note, { color: D.encre }]}>
+                          <Text style={{ fontFamily: POLICE.titre, fontVariant: ["tabular-nums"] }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text>
+                          {` dépensés à ${argent.nom} par habitant en ${argent.an}`}
+                        </Text>
+                        {ecartAccueil ? <Text style={[TYPO.note, { color: D.sourd }]} testID="budget-accueil-ecart">{ecartAccueil}</Text> : null}
+                        <Text style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: D.sourd }]}>{`Source : OFGL, comptes ${argent.an}${ecartAccueil ? " · médiane : calcul Repère" : ""}`}</Text>
+                      </Pressable>
+                    ) : null}
                     <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
@@ -765,7 +784,9 @@ export default function Accueil() {
                     <DernieresPublications n={2} compact />
                     {/* 16/12/2026 (accueil compact, ADR 0026) : sur téléphone, le carrousel (100 € de la commune, dernier vote du
                         député) redisait l'onglet « Aujourd'hui » ; il reste sur tablette. */}
-                    {tablette ? cartes : null}
+                    {/* Les actualités de la mairie (flux RSS officiel, ADR 0007) restent sur le téléphone : elles étaient dans
+                        le même bloc que le carrousel, retirées par erreur le 16/12 et remises le même jour. */}
+                    {tablette ? cartes : !exemple ? <ActuMairie insee={cible.insee} nom={cible.nom} /> : null}
                   </>
                 )}
                 {/* 28/11/2026 (porteur) : « Suivez Repère » en pied de l'accueil ; rien tant qu'aucune adresse n'est réglée. */}
