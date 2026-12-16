@@ -24,11 +24,13 @@ export function ChipsThemes({ actif, choisir, themes, ligne = false }: { actif?:
                d'une puce-filtre. Rien en mode lien (sans `choisir`) : ce n'est pas une bascule. */
             aria-pressed={choisir ? on : undefined}
             accessibilityLabel={choisir ? `Thème ${t}${on ? ", choisi : le retirer" : ""}` : `Thème ${t} : voir les votes et les questions liés`}
-            style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
-              borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait,
-              backgroundColor: on ? couleurs.encre : couleurs.carte, ...enfonce(pressed) })}>
-            <Ionicons name={ICONE_THEME[t] ?? "pricetag-outline"} size={18} color={on ? couleurs.sol : couleurs.encre} accessible={false} importantForAccessibility="no" />
-            <Text style={{ fontSize: 16, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{t}</Text>
+            /* 16/12/2026 (porteur, accueil compact) : sur la rangée de l'accueil (`ligne`), des pilules plus légères : sans
+               filet, sur le voile, texte de 14 ; la cible reste de 44 px. */
+            style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * (ligne ? 1.5 : 2), paddingHorizontal: PAS * (ligne ? 3 : 4),
+              borderRadius: RAYON.pastille, borderWidth: ligne && !on ? 0 : 1, borderColor: on ? couleurs.encre : couleurs.trait,
+              backgroundColor: on ? couleurs.encre : ligne ? couleurs.voile : couleurs.carte, ...enfonce(pressed) })}>
+            <Ionicons name={ICONE_THEME[t] ?? "pricetag-outline"} size={ligne ? 16 : 18} color={on ? couleurs.sol : couleurs.encre} accessible={false} importantForAccessibility="no" />
+            <Text style={{ fontSize: ligne ? 14 : 16, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{t}</Text>
           </Pressable>
         );
       });

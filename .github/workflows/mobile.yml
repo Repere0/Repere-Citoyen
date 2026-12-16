@@ -149,6 +149,7 @@ jobs:
           node apps/mobile/tests/barre-ios-web.mjs http://localhost:8811
           node apps/mobile/tests/quiz-ecran-web.mjs http://localhost:8811
           node apps/mobile/tests/accueil-refonte-web.mjs http://localhost:8811
+          node apps/mobile/tests/accueil-compact-web.mjs http://localhost:8811
           node apps/mobile/tests/calendrier-themes-web.mjs http://localhost:8811
           node apps/mobile/tests/ux-p0-web.mjs http://localhost:8811 apps/mobile/captures
           node apps/mobile/tests/vos-elus-web.mjs http://localhost:8811

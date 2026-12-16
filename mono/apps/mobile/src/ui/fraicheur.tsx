@@ -54,7 +54,7 @@ export function BandeauFraicheur() {
 /* « flottant » : la ligne se pose dans la marge haute de Page (16 px), sans repousser
    le contenu. Les réponses d'abord doivent tenir dans le premier écran à 390 x 844 :
    une ligne en flux les faisait passer de 839 à 877 px (parcours navigateur). */
-export function DatePublication({ flottant = false, compact = false }: { flottant?: boolean; compact?: boolean }) {
+export function DatePublication({ flottant = false, compact = false, badge = false }: { flottant?: boolean; compact?: boolean; badge?: boolean }) {
   const [e, setE] = useState(etatFraicheur());
   useEffect(() => {
     const desabonner = surFraicheur(setE);
@@ -68,6 +68,14 @@ export function DatePublication({ flottant = false, compact = false }: { flottan
   /* Polish (25/11/2026) : à côté du logo de l'accueil, la phrase courte tient sur deux lignes. */
   /* 01/12/2026 (méga-bench UX v2, UX-37) : une seule formule pour la même date, celle de l'accueil d'une commune
      (« Publication Repère du … »). Avant : « Données du … », « Données Repère publiées le … » et « Publication Repère du … ». */
+  /* 16/12/2026 (porteur) : dans l'en-tête de l'accueil, un micro-badge d'une ligne, « Éd. 15 déc. 2026 ». Le lecteur d'écran
+     entend la formule complète (UX-37). Jamais « mis à jour » : refusé par le porteur le 28/11/2026. */
+  if (badge) {
+    const [a, m, j] = jour.split("-");
+    const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+    return <Text testID="date-publication" numberOfLines={1} accessibilityLabel={`Publication Repère du ${dateFr(jour)}`}
+      style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: couleurs.sourd }]}>{`Éd. ${Number(j)} ${MOIS[Number(m) - 1]} ${a}`}</Text>;
+  }
   return <Text testID="date-publication" style={style}>{compact ? `Publication Repère du ${dateFr(jour)}` : `Publication Repère du ${dateFr(jour)}.`}</Text>;
 }
 
