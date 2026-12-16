@@ -23,6 +23,8 @@ export const FICHIERS = [
      avait reussi sur le runner (348 senateurs). Une garde du banc (tests/chaine.test.mjs) refuse desormais
      qu'une adresse de fichier entier existe sans etre ici ou produite par l'extraction. */
   "hemicycle-plan.json", "senateurs.json",
+  /* 16/12/2026 (chantier Sénat, D27) : les photos des sénateurs, Wikimedia Commons sous licence libre, crédit compris. */
+  "senat/photos.json",
 ];
 const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les

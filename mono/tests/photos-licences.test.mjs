@@ -98,3 +98,18 @@ test("reprise de la veille : seulement des candidats toujours listés, jamais un
   assert.deepEqual(Object.keys(photosReprises(prec, liste, new Set(["C:b"]))), ["a"]);
   assert.deepEqual(photosReprises(null, liste, new Set()), {});
 });
+
+test("sénateurs (16/12/2026, D27) : matricule P1808 ET nom de famille dans le libellé ; deux items pour un matricule, aucune photo", async () => {
+  const { rapprocherSenateurs } = await import("../scripts/collecte-photos-elus.mjs");
+  const sen = [{ id: "19591F", nom: "Iacovelli" }, { id: "11111A", nom: "Martin" }, { id: "22222B", nom: "Durand" }, { id: "33333C", nom: "Petit" }];
+  const lignes = [
+    { p: "http://www.wikidata.org/entity/Q1", v: "senateur/iacovelli_xavier19591f", img: "http://commons.wikimedia.org/wiki/Special:FilePath/X.jpg", label: "Xavier Iacovelli" },
+    { p: "Q2", v: "senateur/martin_paul11111a", img: "img2", label: "Paul Lambert" },                       /* nom différent : refusé */
+    { p: "Q3", v: "senateur/durand_luc22222b", img: "img3", label: "Luc Durand" },
+    { p: "Q4", v: "senateur/durand_luc22222b", img: "img4", label: "Luc Durand" },                          /* deux items : refusé */
+    { p: "Q5", v: "senateur-3eme-republique/petit_jean33333c", img: "img5", label: "Jean Petit" },           /* autre République */
+  ];
+  const r = rapprocherSenateurs(sen, lignes);
+  assert.deepEqual(r.map(x => x.cle), ["S:19591F"]);
+  assert.equal(r[0].dep, "senat");
+});

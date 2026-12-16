@@ -136,6 +136,32 @@ export function rapprocherCandidats(candidats, lignes, larges = [], parId = []) 
   Object.defineProperty(retenus, "raisons", { value: raisons, enumerable: false });
   return retenus;
 }
+/* SÉNATEURS (16/12/2026, chantier Sénat, D27) : propriété Wikidata P1808 « identifiant Sénat (France) », vérifiée
+   sur le runner (essai-senat.yml) : ses valeurs ont la forme « senateur/iacovelli_xavier19591f », le matricule du
+   Sénat en minuscules à la fin. Double condition, comme pour les députés : le matricule ET le nom de famille publié
+   par le Sénat dans le libellé français de l'item. Deux items pour un même matricule : aucune photo. Jamais le
+   portrait de senat.fr (droit d'auteur, mentions légales du Sénat). */
+export function rapprocherSenateurs(senateurs, lignes) {
+  const parMat = new Map();
+  for (const l of lignes) {
+    const m = /^senateur\/[a-z0-9_-]*?(\d{5}[a-z])$/i.exec(String(l.v || ""));
+    if (!m) continue;
+    const mat = m[1].toUpperCase();
+    if (!parMat.has(mat)) parMat.set(mat, new Map());
+    const items = parMat.get(mat), q = String(l.p).split("/").pop();
+    if (!items.has(q)) items.set(q, { img: l.img || null, label: l.label || "" });
+  }
+  const retenus = [];
+  for (const s of senateurs) {
+    const items = parMat.get(String(s.id || "").toUpperCase());
+    if (!items || items.size !== 1) continue;
+    const [[, it]] = [...items];
+    if (!it.img || !concorde(it.label, s.nom)) continue;
+    retenus.push({ cle: "S:" + s.id, dep: "senat", famille: s.nom, image: it.img, libelle: it.label });
+  }
+  return retenus;
+}
+
 /* VIGNETTE TROP LOURDE (17/11/2026) : au-dessus de 25 Ko, on redemande une vignette plus etroite au lieu
    de refuser la photo. Commons sert « …/NNNpx-Nom.jpg » ; la meme image existe en « …/120px-… ».
    Lu sur le runner le 17/11/2026 (collecte d'essai 152) : a une demande de 160 px, Commons repond desormais
@@ -181,6 +207,21 @@ async function main() {
       candidats.push({ cle: "M" + insee, dep, famille, image: b.img.value, libelle: b.label.value });
     }
   }
+
+  /* 2 ter. Senateurs (16/12/2026, D27). Une erreur ici ne prive ni les deputes ni les maires de leurs photos. */
+  let nbSenateurs = 0, nbSenRapproches = 0;
+  try {
+    const fs2 = path.join(SORTIE, "senateurs.json");
+    const liste = fs.existsSync(fs2) ? (JSON.parse(fs.readFileSync(fs2, "utf8")).senateurs || []) : [];
+    nbSenateurs = liste.length;
+    if (liste.length) {
+      await pause(1000);
+      const rs = await sparql(`SELECT ?p ?v ?img ?label WHERE { ?p wdt:P1808 ?v ; wdt:P18 ?img . FILTER(STRSTARTS(STR(?v), "senateur/")) OPTIONAL { ?p rdfs:label ?label FILTER(LANG(?label) = "fr") } }`);
+      const retenus = rapprocherSenateurs(liste, rs.map(b => ({ p: b.p.value, v: b.v.value, img: b.img ? b.img.value : null, label: b.label ? b.label.value : "" })));
+      nbSenRapproches = retenus.length;
+      candidats.push(...retenus);
+    }
+  } catch (e) { console.log("::warning::photos-senateurs : rapprochement impossible (" + e.message + ")"); }
 
   /* 2 bis. Candidats a la presidentielle (ADR 0008). Une erreur ici ne prive pas les elus de leurs photos. */
   let nbCandidats = 0, nbCandidatsRapproches = 0, candidatsRepris = 0;
@@ -282,7 +323,9 @@ async function main() {
   let total = 0;
   for (const [dep, photos] of Object.entries(parDep)) {
     total += Object.keys(photos).length;
-    const cible = dep === "presidentielle" ? path.join(SORTIE, "presidentielle-2027", "photos.json") : path.join(dir, dep + ".json");
+    const cible = dep === "presidentielle" ? path.join(SORTIE, "presidentielle-2027", "photos.json")
+      : dep === "senat" ? path.join(SORTIE, "senat", "photos.json") : path.join(dir, dep + ".json");
+    fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, JSON.stringify({
       v: 1, genere_le: jour,
       source: { producteur: "Wikimedia Commons (images) et Wikidata (rapprochement)", licence: "licence propre a chaque image (voir chaque entree)", releve_le: jour, url: "https://commons.wikimedia.org" },
@@ -292,7 +335,9 @@ async function main() {
   const nbDeputes = Object.keys(deputes).length;
   const nbDep = candidats.filter(c => c.cle.startsWith("PA")).length;
   const nbC = candidats.filter(c => c.cle.startsWith("C:")).length;
-  console.log(`photos-elus : ${total} photos retenues (${refusees} refusees : licence, auteur, taille) ; deputes rapproches ${nbDep}/${nbDeputes} ; maires rapproches ${candidats.length - nbDep - nbC} ; candidats rapproches ${nbCandidatsRapproches}/${nbCandidats}` + (candidatsRepris ? ` (Wikidata en echec : ${candidatsRepris} photos reprises de la veille)` : "") + (lotsEchoues ? ` ; ${lotsEchoues} lot(s) Commons en echec` : ""));
+  const nbS = candidats.filter(c => c.cle.startsWith("S:")).length;
+  console.log(`photos-senateurs : rapproches ${nbSenRapproches}/${nbSenateurs} (apres retraits : ${nbS}) ; photos retenues ${Object.keys(parDep.senat || {}).length}`);
+  console.log(`photos-elus : ${total} photos retenues (${refusees} refusees : licence, auteur, taille) ; deputes rapproches ${nbDep}/${nbDeputes} ; maires rapproches ${candidats.length - nbDep - nbC - nbS} ; candidats rapproches ${nbCandidatsRapproches}/${nbCandidats}` + (candidatsRepris ? ` (Wikidata en echec : ${candidatsRepris} photos reprises de la veille)` : "") + (lotsEchoues ? ` ; ${lotsEchoues} lot(s) Commons en echec` : ""));
   /* Tout Commons en echec : la collecte n'a rien produit, l'etape doit avertir (et alerter au bout de deux jours). */
   if (candidats.length && total === 0) throw new Error("aucune photo retenue sur " + candidats.length + " rapprochements (Commons injoignable ?)");
 }

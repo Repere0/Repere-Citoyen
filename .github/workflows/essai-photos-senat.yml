@@ -1,0 +1,31 @@
+# ESSAI : PHOTOS DES SÉNATEURS SOUS LICENCE LIBRE (porteur, 16/12/2026, D27). Lecture seule : rien n'est écrit dans
+# le dépôt ni publié ; le journal compte les sénateurs rapprochés et les licences acceptées ou refusées.
+name: Essai photos des sénateurs (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/collecte-photos-elus.mjs"
+      - "mono/scripts/sonde-photos-senateurs.mjs"
+      - ".github/workflows/essai-photos-senat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Sénateurs puis photos (comptes seulement)
+        working-directory: mono
+        run: |
+          node scripts/collecte-senat.mjs "$RUNNER_TEMP/essai"
+          node scripts/sonde-photos-senateurs.mjs "$RUNNER_TEMP/essai/senateurs.json"
