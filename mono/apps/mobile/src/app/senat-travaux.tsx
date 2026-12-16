@@ -5,7 +5,9 @@
  * Chaque écran dit sa source et sa date (« Source : Sénat — Licence Ouverte 2.0 »), l'agenda dit qu'il n'est qu'une
  * fenêtre de quelques semaines, et aucun nombre n'est attaché à un sénateur (invariants 3 et 8). */
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { dateFr } from "@repere/core";
 import { chargerTravauxSenat } from "../lib/donnees";
@@ -34,6 +36,12 @@ function Puce({ texte, on, onPress, etiquette, testID }: { texte: string; on: bo
 const Rangee = ({ children, testID }: { children: React.ReactNode; testID?: string }) => (
   <ScrollView horizontal testID={testID} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }}>{children}</ScrollView>
 );
+const Groupe = ({ titre, children, testID }: { titre: string; children: React.ReactNode; testID?: string }) => (
+  <View style={{ gap: PAS * 2 }} testID={testID}>
+    <Text style={TYPO.etiquette}>{titre}</Text>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{children}</View>
+  </View>
+);
 /* « questions-2026-12 » -> « décembre 2026 » ; « textes-2025 » -> « 2025 ». */
 function libelleFichier(f: string): string {
   const m = /-(\d{4})(?:-(\d{2}))?\.json$/.exec(f);
@@ -55,6 +63,7 @@ export default function TravauxSenat() {
   const [qSen, setQSen] = useState("");
   const [n, setN] = useState(PAR_PAGE);
   const [detail, setDetail] = useState<Entree | null>(null);
+  const [feuille, setFeuille] = useState(false);
 
   useEffect(() => {
     let vivant = true;
@@ -93,50 +102,37 @@ export default function TravauxSenat() {
     </Page>
   );
   const fenetre = categorie ? phraseFenetre(categorie, source, ix.categories) : null;
+  const periode = categorie && categorie.fichiers.length > 1 && fichier ? libelleFichier(fichier) : null;
+  const actifs = [matricule, theme, organisme].filter(Boolean).length;
   return (
     <Page>
       <Stack.Screen options={{ title: "Travaux du Sénat" }} />
-      <View style={{ gap: PAS }}>
-        <Text style={TYPO.question} {...niveauTitre(1)}>Les travaux du Sénat</Text>
-        <Text style={TYPO.note}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
-      </View>
+      <Text style={TYPO.question} {...niveauTitre(1)} testID="titre-senat-travaux">Les travaux du Sénat</Text>
       <Rangee testID="categories-senat">
         {ix.categories.map(c => <Puce key={c.cat} texte={c.libelle} on={c.cat === cat} onPress={() => setCat(c.cat)} testID={`cat-${c.cat}`} />)}
       </Rangee>
-      {categorie && categorie.fichiers.length > 1 ? (
-        <Rangee testID="periodes-senat">
-          {categorie.fichiers.map(f => <Puce key={f} texte={libelleFichier(f)} on={f === fichier} onPress={() => { setFichier(f); setN(PAR_PAGE); }} etiquette={`Période : ${libelleFichier(f)}`} />)}
+      {/* COMPACT (porteur, 16/12/2026, après #167 : « < 200 px avant la première carte ») : la recherche et un seul
+          bouton « Filtres » sur une ligne ; période, sénateur, thème et organisme dans une feuille. Le bouton dit la
+          période affichée ; les filtres actifs reviennent en puces amovibles, seulement quand il y en a. */}
+      <View style={{ flexDirection: "row", gap: PAS * 2 }} testID="barre-filtres">
+        <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd}
+          accessibilityLabel="Rechercher dans les titres de cette catégorie" testID="recherche-senat"
+          style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
+        <Pressable onPress={() => setFeuille(true)} accessibilityRole="button" testID="ouvrir-filtres"
+          accessibilityLabel={`Filtres${periode ? `, période ${periode}` : ""}${actifs ? `, ${actifs} filtre${actifs > 1 ? "s" : ""} en plus` : ""}. Ouvrir`}
+          style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+          <Ionicons name="options-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          <Text style={{ fontSize: 14, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}>{periode || "Filtres"}{actifs ? ` · ${actifs}` : ""}</Text>
+        </Pressable>
+      </View>
+      {actifs ? (
+        <Rangee testID="filtres-actifs">
+          {matricule ? <Puce texte={`${ix.noms[matricule] || matricule} ✕`} on onPress={() => setMatricule(null)} etiquette="Retirer le filtre sur le sénateur" /> : null}
+          {theme ? <Puce texte={`${theme} ✕`} on onPress={() => setTheme(null)} etiquette={`Retirer le thème ${theme}`} /> : null}
+          {organisme ? <Puce texte={`${organisme} ✕`} on onPress={() => setOrganisme(null)} etiquette={`Retirer l'organisme ${organisme}`} /> : null}
         </Rangee>
       ) : null}
       {fenetre ? <Text testID="fenetre-agenda" style={[TYPO.note, { padding: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }]}>{fenetre}</Text> : null}
-      <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher dans les titres" placeholderTextColor={couleurs.sourd}
-        accessibilityLabel="Rechercher dans les titres de cette catégorie" testID="recherche-senat"
-        style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
-      {matricule ? (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, flexWrap: "wrap" }}>
-          <Text style={TYPO.note}>Sénateur : {ix.noms[matricule] || matricule}</Text>
-          <Puce texte="Retirer" on={false} onPress={() => setMatricule(null)} etiquette="Retirer le filtre sur le sénateur" />
-        </View>
-      ) : (
-        <View style={{ gap: PAS }}>
-          <TextInput value={qSen} onChangeText={setQSen} placeholder="Filtrer par sénateur" placeholderTextColor={couleurs.sourd}
-            accessibilityLabel="Filtrer par sénateur : tapez un nom" testID="filtre-senateur"
-            style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
-          {suggestions.length ? <Rangee>{suggestions.map(([m, nom]) => <Puce key={m} texte={nom} on={false} onPress={() => { setMatricule(m); setQSen(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur ${nom}`} />)}</Rangee> : null}
-        </View>
-      )}
-      {themes.length > 1 ? (
-        <Rangee testID="themes-senat">
-          <Puce texte="Tous les thèmes" on={!theme} onPress={() => setTheme(null)} />
-          {themes.map(t => <Puce key={t} texte={t} on={theme === t} onPress={() => { setTheme(theme === t ? null : t); setN(PAR_PAGE); }} etiquette={`Thème ${t}`} />)}
-        </Rangee>
-      ) : null}
-      {organismes.length > 1 ? (
-        <Rangee testID="organismes-senat">
-          <Puce texte="Tous les organismes" on={!organisme} onPress={() => setOrganisme(null)} />
-          {organismes.map(o => <Puce key={o} texte={o} on={organisme === o} onPress={() => { setOrganisme(organisme === o ? null : o); setN(PAR_PAGE); }} etiquette={`Organisme ${o}`} />)}
-        </Rangee>
-      ) : null}
 
       {entrees === undefined ? <SquelettesListe n={3} /> : entrees === null ? (
         <Vide icone="cloud-offline-outline" titre="Cette partie des travaux n'est pas encore sur cet appareil."
@@ -155,7 +151,55 @@ export default function TravauxSenat() {
           ) : null}
         </View>
       )}
+      <Text style={TYPO.micro}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
       <SourceSenat source={source} releveLe={ix.genere_le} />
+      <Modal visible={feuille} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setFeuille(false)}>
+        <View testID="feuille-filtres" style={{ flex: 1, backgroundColor: couleurs.sol }}>
+          <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, paddingTop: PAS * 4, gap: PAS * 3 }}>
+            <Text style={[TYPO.question, { flex: 1 }]} {...niveauTitre(1)}>Filtres</Text>
+            <Pressable onPress={() => setFeuille(false)} accessibilityRole="button" accessibilityLabel="Fermer les filtres"
+              style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
+              <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            </Pressable>
+          </View>
+          <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 6 }}>
+            {categorie && categorie.fichiers.length > 1 ? (
+              <Groupe titre={categorie.cat === "questions" ? "Mois" : "Année"} testID="periodes-senat">
+                {categorie.fichiers.map(f => <Puce key={f} texte={libelleFichier(f)} on={f === fichier} onPress={() => { setFichier(f); setN(PAR_PAGE); }} etiquette={`Période : ${libelleFichier(f)}`} />)}
+              </Groupe>
+            ) : null}
+            <View style={{ gap: PAS * 2 }}>
+              <Text style={TYPO.etiquette}>Sénateur</Text>
+              {matricule ? (
+                <Puce texte={`${ix.noms[matricule] || matricule} ✕`} on onPress={() => setMatricule(null)} etiquette="Retirer le filtre sur le sénateur" />
+              ) : (
+                <>
+                  <TextInput value={qSen} onChangeText={setQSen} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd}
+                    accessibilityLabel="Filtrer par sénateur : tapez un nom" testID="filtre-senateur"
+                    style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
+                  {suggestions.length ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{suggestions.map(([m, nom]) => <Puce key={m} texte={nom} on={false} onPress={() => { setMatricule(m); setQSen(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur ${nom}`} />)}</View> : null}
+                </>
+              )}
+            </View>
+            {themes.length > 1 ? (
+              <Groupe titre="Thème publié par le Sénat" testID="themes-senat">
+                <Puce texte="Tous les thèmes" on={!theme} onPress={() => setTheme(null)} />
+                {themes.map(t => <Puce key={t} texte={t} on={theme === t} onPress={() => { setTheme(theme === t ? null : t); setN(PAR_PAGE); }} etiquette={`Thème ${t}`} />)}
+              </Groupe>
+            ) : null}
+            {organismes.length > 1 ? (
+              <Groupe titre="Commission ou organisme" testID="organismes-senat">
+                <Puce texte="Tous les organismes" on={!organisme} onPress={() => setOrganisme(null)} />
+                {organismes.map(o => <Puce key={o} texte={o} on={organisme === o} onPress={() => { setOrganisme(organisme === o ? null : o); setN(PAR_PAGE); }} etiquette={`Organisme ${o}`} />)}
+              </Groupe>
+            ) : null}
+            <Pressable onPress={() => setFeuille(false)} accessibilityRole="button" testID="voir-resultats"
+              style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.encre, ...enfonce(pressed) })}>
+              <Text style={{ fontSize: 16, fontFamily: POLICE.texteMoyen, color: couleurs.sol }}>Voir la liste</Text>
+            </Pressable>
+          </ScrollView>
+        </View>
+      </Modal>
       <DetailTravail e={detail} fermer={() => setDetail(null)} noms={ix.noms} source={source} enquete={detail?.cat === "enquetes"} />
     </Page>
   );
