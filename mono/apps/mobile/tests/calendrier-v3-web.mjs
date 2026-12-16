@@ -9,12 +9,13 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 const CAP = process.argv[3] || null;
+const MAINTENANT = new Date("2026-12-16T12:00:00+01:00");
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
 /* Le texte VU : hors de la carte de partage, préparée hors de l'écran pour l'image (elle garde le titre officiel). */
 const texteVu = page => page.evaluate(() => { const c = document.querySelector('[data-testid="carte-story"]'); const s = c && c.parentElement; const st = s ? s.style.display : null; if (s) s.style.display = "none"; const t = document.body.innerText; if (s) s.style.display = st; return t; });
 const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const J = k => jourParis(new Date(Date.now() + k * 864e5));
+const J = k => jourParis(new Date(MAINTENANT.getTime() + k * 864e5));
 /* Jours restant dans la semaine en cours (lundi -> dimanche), aujourd'hui compris. */
 const rang = (new Date(J(0) + "T12:00:00Z").getUTCDay() + 6) % 7;
 const resteSemaine = 7 - rang;
@@ -34,6 +35,7 @@ await ctx.addInitScript(() => {
   localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" }));
 });
 const page = await ctx.newPage();
+await page.clock.setFixedTime(MAINTENANT);
 const erreurs = [];
 page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
 await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" });
