@@ -18,6 +18,16 @@ for (const [nom, vue, avec] of [["mobile", { width: 390, height: 844 }, true], [
   await ctx.route(/\/data\/insee-idf\.json/, r => avec ? r.fulfill({ status: 200, contentType: "application/json", body: INSEE }) : r.fulfill({ status: 404, body: "" }));
   const page = await ctx.newPage();
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  /* 16/12/2026 (porteur, chantier 4.1) : sur le téléphone, la ligne se déplie sous « Données et sources de Melun ».
+     Repliée, elle ne montre ni chômage ni population ; dépliée, tout ce qui suit est vérifié comme avant. */
+  /* La hauteur se mesure à l'arrivée, repli fermé : c'est l'écran que le lecteur voit d'abord (2 écrans au plus). */
+  const hArrivee = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
+  if (nom !== "ordinateur") {
+    const d = page.getByRole("button", { name: /^Données et sources de Melun/ });
+    verifier(await d.count() === 1 && await d.getAttribute("aria-expanded") === "false" && await page.getByTestId("contexte-commune").count() === 0,
+      `${nom} : la ligne de contexte est repliée sous « Données et sources de Melun » (aria-expanded)`);
+    if (await d.count()) { await d.click(); await page.waitForTimeout(600); }
+  }
   const l = page.getByTestId("contexte-commune");
   const t = await l.innerText().catch(() => "");
   if (avec) {
@@ -34,8 +44,8 @@ for (const [nom, vue, avec] of [["mobile", { width: 390, height: 844 }, true], [
     verifier(await page.getByTestId("mention-odbl").count() === 0, `${nom} : sans chômage affiché, pas de mention ODbL`);
   }
   if (nom === "mobile") {
-    const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
-    verifier(h > 0 && h <= 2 * 844, `mobile : l'accueil de Melun tient en 2 écrans (${h} px)`);
+    const h = hArrivee;
+    verifier(h > 0 && h <= 2 * 844, `mobile : l'accueil de Melun tient en 2 écrans à l'arrivée, repli fermé (${h} px)`);
   }
   await ctx.close();
 }

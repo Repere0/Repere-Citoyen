@@ -22,6 +22,10 @@ for (const [nom, W, H, mobile, route] of [["téléphone, Commune", 390, 844, tru
   });
   const page = await ctx.newPage();
   await page.goto(BASE + route, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  /* 16/12/2026 (porteur, chantier 4.1) : sur le téléphone, la ligne population et sources de la commune se déplie sous
+     « Données et sources de Melun ». Le test fait le geste du lecteur ; la population reste à l'écran une fois ouverte. */
+  const depli = page.getByRole("button", { name: /^Données et sources de / });
+  if (await depli.count()) { await depli.first().click(); await page.waitForTimeout(600); }
   const texte = (await page.locator("body").innerText()).replace(/[  ]/g, " ");
   verifier(/par habitant/i.test(texte), `${nom} : le montant par habitant est affiché`);
   verifier(texte.includes(`${attendu} hab`), `${nom} (Melun, ${an}) : la population du calcul de l'OFGL, ${attendu} hab., est écrite à l'écran`);
