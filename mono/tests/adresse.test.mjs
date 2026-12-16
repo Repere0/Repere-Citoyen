@@ -42,6 +42,7 @@ test("sur toutes les communes publiées : un slug par commune, tous distincts", 
 test("titreOnglet : l'écran et la commune, sinon « Repère »", () => {
   assert.equal(titreOnglet("/finances", "Melun"), "Finances de Melun - Repère");
   assert.equal(titreOnglet("/finances/", "Melun"), "Finances de Melun - Repère");
+  assert.equal(titreOnglet("/finances///", "Melun"), "Finances de Melun - Repère");
   assert.equal(titreOnglet("/finances", ""), "Finances - Repère");
   assert.equal(titreOnglet("/inconnu", "Melun"), "Repère");
   assert.equal(titreOnglet("/", "Melun"), "Repère");
