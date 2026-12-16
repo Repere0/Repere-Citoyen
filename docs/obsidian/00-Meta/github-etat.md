@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#166](https://github.com/Repere0/Repere-Citoyen/pull/166) Photos des sénateurs sous licence libre (Wikimedia Commons, D27)
+- [#167](https://github.com/Repere0/Repere-Citoyen/pull/167) Sénat : fiche d'un sénateur, écran « Travaux du Sénat », collecte quotidienne
 - [#165](https://github.com/Repere0/Repere-Citoyen/pull/165) Sénat : sources vérifiées, collecte des travaux par catégorie et découpage (non publiée) (brouillon)
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
@@ -33,7 +33,13 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ab80de0`](https://github.com/Repere0/Repere-Citoyen/commit/ab80de0fa8ccfbb2294b08f88e45cb3186bc4e46) 2026-12-16 — Merge pull request #166 from Repere0/data/photos-senateurs
+- [`e02d762`](https://github.com/Repere0/Repere-Citoyen/commit/e02d762bd71661a959769c478d72c4e53749123b) 2026-12-16 — sonde des photos du Sénat : plus aucun remplacement par motif sur le texte de la licence (CodeQL)
+- [`ae04f9c`](https://github.com/Repere0/Repere-Citoyen/commit/ae04f9c889fba69c6bf3b396105bce7546e84ab2) 2026-12-16 — photos des sénateurs : un fichier par sénateur et un index, plus de fichier national
+- [`cf7db01`](https://github.com/Repere0/Repere-Citoyen/commit/cf7db017a2a7d8d5171df6d2d43191eef66e57fd) 2026-12-16 — sonde des photos du Sénat : chevrons retirés en entier (alerte CodeQL « Incomplete multi-character sanitization »)
+- [`932f942`](https://github.com/Repere0/Repere-Citoyen/commit/932f942f9da710d6ce183aa8c7a67f67a4529172) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`181adfd`](https://github.com/Repere0/Repere-Citoyen/commit/181adfdc51a5379dfd0f7d2de5badedc1ed388c3) 2026-12-16 — Merge pull request #164 from Repere0/feat/votes-groupes-compacts
+- [`1a039cb`](https://github.com/Repere0/Repere-Citoyen/commit/1a039cbbf750c12d3d496e800a13eccc3bd099cb) 2026-12-16 — data(photos): sénateurs sous licence libre (Wikimedia Commons, D27), jamais les portraits de senat.fr
 - [`9a9306b`](https://github.com/Repere0/Repere-Citoyen/commit/9a9306bc5dd83cec094ed223128ffbed9b80ed4b) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`0ed0eff`](https://github.com/Repere0/Repere-Citoyen/commit/0ed0eff2d7a4230dba96f68ba0e9638b5180a7c2) 2026-12-16 — Merge pull request #163 from Repere0/feat/en-tete-commune-compact
 - [`59f96ed`](https://github.com/Repere0/Repere-Citoyen/commit/59f96edfe9df77158dc645f8d8547406d6bd0d74) 2026-12-16 — feat(votes): tuiles des groupes compactes, micro-barre proportionnelle, décompte écrit sans nombre orphelin
@@ -42,10 +48,4 @@ genere: true
 - [`d79498f`](https://github.com/Repere0/Repere-Citoyen/commit/d79498f3d095b0d81194d5775b9da5356898edd5) 2026-12-16 — Collecte du 16/12/2026
 - [`e829053`](https://github.com/Repere0/Repere-Citoyen/commit/e829053b7252d29184ca549920c2294f69d7fe6e) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`c4a3366`](https://github.com/Repere0/Repere-Citoyen/commit/c4a33665266d851b899eccf8a35fa4f72f860c72) 2026-12-16 — Merge pull request #158 from Repere0/feat/publications-semaine
-- [`26929d8`](https://github.com/Repere0/Repere-Citoyen/commit/26929d869e4538e56d782c8331d131fc7df12567) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
-- [`13aff5b`](https://github.com/Repere0/Repere-Citoyen/commit/13aff5b9c2eecfef596eb9f4843da402dcae60b4) 2026-12-16 — Merge pull request #156 from Repere0/data/exercices-2018-2025
-- [`502cbbb`](https://github.com/Repere0/Repere-Citoyen/commit/502cbbb5e15bb6353b032fa89222318e16789871) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
-- [`ba8c3ad`](https://github.com/Repere0/Repere-Citoyen/commit/ba8c3ad647d9ed95a7aa6d9d38eb193ba6eccff3) 2026-12-16 — Merge pull request #157 from Repere0/feat/projets-aides
-- [`23ae2ad`](https://github.com/Repere0/Repere-Citoyen/commit/23ae2adea0fdae6f28b3b1dea07f9885727f2547) 2026-12-16 — test(cascade): ouvrir « Comprendre ce graphique » avant de lire la méthode ([[0027-projets-aides-et-finances|ADR 0027]])
-- [`9f61847`](https://github.com/Repere0/Repere-Citoyen/commit/9f61847d48f0fe6a51d92786b5e371f6d4d615d2) 2026-12-16 — test(semaine): aucun titre coupé à l'écran sans « Lire tout », mesuré sur le rendu
 
