@@ -56,25 +56,25 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse[].ville` | texte/vide | 2803 | Paris 07 SP · Cenon |
 | `acteur.adresses.adresse[].valElec` | texte/vide | 6199 | 01 40 63 75 53 · 01 40 63 79 37 |
 | `acteur.mandats.mandat[]` | liste | 2995 | de 2 a 814 entrees |
-| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98586 | http://www.w3.org/2001/XMLSchema-instance |
-| `acteur.mandats.mandat[].@xsi:type` | texte | 98586 | MandatSimple_Type · MandatMission_Type |
-| `acteur.mandats.mandat[].uid` | texte | 98586 | PM391145 · PM15423365 |
-| `acteur.mandats.mandat[].acteurRef` | texte | 98586 | PA1001 · PA1002 |
-| `acteur.mandats.mandat[].legislature` | texte/vide | 98586 | 13 · 14 |
-| `acteur.mandats.mandat[].typeOrgane` | texte | 98586 | DELEGBUREAU · GOUVERNEMENT |
-| `acteur.mandats.mandat[].dateDebut` | texte | 98586 | 2007-06-28 · 2010-03-22 |
-| `acteur.mandats.mandat[].datePublication` | texte/vide | 98586 | 2010-03-23 · 2012-06-27 |
-| `acteur.mandats.mandat[].dateFin` | texte/vide | 98586 | 2008-10-08 · 2010-11-13 |
-| `acteur.mandats.mandat[].preseance` | texte/vide | 98586 | 24 · 50 |
-| `acteur.mandats.mandat[].nominPrincipale` | texte | 98586 | 0 · 1 |
-| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98586 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98586 | Membre · membre |
-| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98586 | Membre · membre |
-| `acteur.mandats.mandat[].organes.organeRef` | texte | 98465 | PO391141 · PO384206 |
+| `acteur.mandats.mandat[].@xmlns:xsi` | texte | 98590 | http://www.w3.org/2001/XMLSchema-instance |
+| `acteur.mandats.mandat[].@xsi:type` | texte | 98590 | MandatSimple_Type · MandatMission_Type |
+| `acteur.mandats.mandat[].uid` | texte | 98590 | PM391145 · PM15423365 |
+| `acteur.mandats.mandat[].acteurRef` | texte | 98590 | PA1001 · PA1002 |
+| `acteur.mandats.mandat[].legislature` | texte/vide | 98590 | 13 · 14 |
+| `acteur.mandats.mandat[].typeOrgane` | texte | 98590 | DELEGBUREAU · GOUVERNEMENT |
+| `acteur.mandats.mandat[].dateDebut` | texte | 98590 | 2007-06-28 · 2010-03-22 |
+| `acteur.mandats.mandat[].datePublication` | texte/vide | 98590 | 2010-03-23 · 2012-06-27 |
+| `acteur.mandats.mandat[].dateFin` | texte/vide | 98590 | 2008-10-08 · 2010-11-13 |
+| `acteur.mandats.mandat[].preseance` | texte/vide | 98590 | 24 · 50 |
+| `acteur.mandats.mandat[].nominPrincipale` | texte | 98590 | 0 · 1 |
+| `acteur.mandats.mandat[].infosQualite.codeQualite` | texte/vide | 98590 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98590 | Membre · membre |
+| `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98590 | Membre · membre |
+| `acteur.mandats.mandat[].organes.organeRef` | texte | 98469 | PO391141 · PO384206 |
 | `acteur.mandats.mandat[].libelle` | texte/vide | 6048 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
 | `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6048 | PM773756 · PM789978 |
 | `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6048 | PM769451 · PM786854 |
-| `acteur.mandats.mandat[].suppleants` | vide | 4922 |  |
+| `acteur.mandats.mandat[].suppleants` | vide | 4923 |  |
 | `acteur.mandats.mandat[].chambre` | vide | 3362 |  |
 | `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3362 | Auvergne-Rhône-Alpes · Hauts-de-France |
 | `acteur.mandats.mandat[].election.lieu.regionType` | texte/vide | 3362 | Métropolitain · Collectivités d'outre-mer et Nouvelle-Calédonie |
@@ -123,11 +123,11 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse.ville` | texte | 31 | Paris 07 SP |
 | `acteur.mandats.mandat[].organes.organeRef[]` | liste/texte | 410 | de 2 a 7 entrees · PO702890 · PO702892 |
 | `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 128 | de 2 a 6 entrees |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 463 | M. · Mme |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 463 | Thomas · Bernard |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 463 | Jacquelin · Combes |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 463 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 463 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 461 | M. · Mme |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 461 | Thomas · Bernard |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 461 | Jacquelin · Combes |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 461 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 461 |  |
 | `acteur.adresses.@xmlns:xsi` | texte | 77 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.adresses.@xsi:nil` | texte | 77 | true |
 | `acteur.mandats.mandat.@xmlns:xsi` | texte | 5 | http://www.w3.org/2001/XMLSchema-instance |
