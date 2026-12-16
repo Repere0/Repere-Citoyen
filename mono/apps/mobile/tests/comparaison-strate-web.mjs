@@ -5,7 +5,7 @@
  *     et la mention du calcul (« comparaison factuelle : aucune commune n'est rangée ») ;
  *   - la médiane brute de la région n'apparaît plus nulle part comme point de comparaison ;
  *   - Paris : une phrase vraie, aucun chiffre comparé ;
- *   - l'accueil (téléphone) dit le même rapport que Finances.
+ *   - l'accueil (téléphone) ne porte plus le budget depuis le 16/12/2026 (porteur, 20 h 38) : aucune comparaison n'y est écrite.
  * Usage : node apps/mobile/tests/comparaison-strate-web.mjs http://localhost:8811 [dossier de captures] */
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/")("playwright");
@@ -41,8 +41,9 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     if (m && nom === "Melun") {
       await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
       const acc = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-      /* L'accueil titre l'écart en euros (titreEcart) : 2 495 − 1 891 = 604 €. */
-      verifier(/604 € de plus par habitant que la médiane des communes de sa taille/.test(acc) && !/commune médiane d'Île-de-France/.test(acc), `${plateforme}, accueil de ${nom} : l'écart à la médiane de sa strate, comme Finances`);
+      /* 16/12/2026, 20 h 38 (porteur) : sur l'accueil du téléphone, les représentants et plus le budget ; la comparaison par
+         strate reste dans Finances (contrôlée ci-dessus). L'accueil ne compare donc plus rien, et surtout pas à la médiane brute. */
+      verifier(!/par habitant que la médiane/.test(acc) && !/commune médiane d'Île-de-France/.test(acc), `${plateforme}, accueil de ${nom} : plus de budget ni de comparaison sur l'accueil (ils sont dans Finances)`);
     }
     await ctx.close();
   }
