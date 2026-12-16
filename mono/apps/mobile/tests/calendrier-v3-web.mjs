@@ -1,8 +1,9 @@
 /* CALENDRIER SIMPLIFIÉ (porteur, 09/12/2026 : « trop lourd, l'utilisateur doit scroller pour comprendre »). Écrit AVANT
  * le code. À 390 x 844, agenda d'ESSAI injecté (jamais une donnée réelle) :
- *   - en tête, une phrase : « Aujourd'hui : <sujet court> » ;
+ *   - en tête, « Aujourd'hui » et le titre PUBLIÉ, entier, replié sur deux lignes avec « Lire tout » (16/12/2026, brief
+ *     UI/UX, chantier 2 : plus de sujet abrégé par « … ») ; la carte ouvre la fiche du rendez-vous ;
  *   - la semaine en cours seulement, un jour par ligne, fermé ; un toucher ouvre le jour (accordéon) ;
- *   - dans un jour, le sujet court se lit d'abord ; le titre officiel est derrière « Voir le texte officiel » ;
+ *   - dans un jour, chaque ligne porte le titre publié (deux lignes et « Lire tout ») et ouvre la fiche du rendez-vous ;
  *   - les filtres (institution, thèmes, mois) sont repliés sous « Filtrer ».
  * Usage : node apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -41,8 +42,13 @@ await page.getByTestId("cal-prochain").waitFor({ timeout: 15000 }).catch(() => {
 await page.waitForTimeout(800);
 
 const tete = await page.getByTestId("cal-prochain").innerText().catch(() => "");
-verifier(/Aujourd'hui/.test(tete) && /ESSAI Examen du PLF 2027/.test(tete), `en tête, « Aujourd'hui : » et le sujet court (« ${tete.replace(/\n/g, " | ")} »)`);
-verifier(!/seconde partie/.test(tete), "le titre officiel n'est pas dans l'en-tête");
+verifier(/Aujourd'hui/i.test(tete) && /ESSAI Examen du projet de loi de finances pour 2027/.test(tete), `en tête, « Aujourd'hui » et le titre publié (« ${tete.replace(/\n/g, " | ")} »)`);
+verifier(!/…/.test(tete), "aucun titre abrégé par « … » dans l'en-tête");
+verifier(await page.getByTestId("cal-prochain").getByRole("button", { name: "Lire tout le titre" }).count() === 1, "le titre long de l'en-tête porte « Lire tout »");
+await page.getByTestId("cal-prochain").getByRole("link").first().click(); await page.waitForTimeout(700);
+verifier((await page.getByTestId("fiche-rdv-titre").innerText().catch(() => "")) === OFFICIEL, "la carte « Aujourd'hui » ouvre la fiche, titre publié mot pour mot");
+verifier(/Heures/.test(await page.getByTestId("fiche-rdv").innerText().catch(() => "")) && /Organe/.test(await page.getByTestId("fiche-rdv").innerText().catch(() => "")), "la fiche dit l'heure et l'organe");
+await page.getByRole("button", { name: "Fermer la fiche" }).click(); await page.waitForTimeout(500);
 
 const jours = page.locator('[data-testid="jour-frise"]:visible');
 const n = await jours.count();
@@ -57,10 +63,11 @@ verifier(await entete.getAttribute("aria-expanded") === "true", "un toucher ouvr
 const lignes = page.locator('[data-testid="cal-ligne"]:visible');
 verifier(await lignes.count() === 2, `les deux rendez-vous du jour s'affichent (${await lignes.count()})`);
 const titres = await page.locator('[data-testid="cal-titre"]:visible').allInnerTexts();
-verifier(titres.includes("ESSAI Examen du PLF 2027") && titres.includes("ESSAI Questions au Gouvernement"), `le sujet court se lit d'abord (${titres.join(" | ")})`);
-verifier(!(await texteVu(page)).includes(OFFICIEL), "le titre officiel est replié");
-await page.getByRole("button", { name: /Voir le texte officiel/ }).first().click(); await page.waitForTimeout(400);
-verifier((await texteVu(page)).includes(OFFICIEL), "« Voir le texte officiel » montre le titre publié, mot pour mot");
+verifier(titres.includes(OFFICIEL) && titres.includes("ESSAI Questions au Gouvernement (séance de 15 heures)"), `chaque ligne porte le titre publié, entier dans le DOM (${titres.join(" | ")})`);
+const lireTout = page.locator('[data-testid="cal-ligne"]:visible').getByRole("button", { name: "Lire tout le titre" });
+verifier(await lireTout.count() >= 1 && await lireTout.first().getAttribute("aria-expanded") === "false", "un titre long porte « Lire tout », fermé (aria-expanded)");
+await lireTout.first().click(); await page.waitForTimeout(300);
+verifier(await page.locator('[data-testid="cal-ligne"]:visible').getByRole("button", { name: "Réduire le titre" }).first().getAttribute("aria-expanded") === "true", "« Lire tout » déplie le titre sur place");
 
 verifier(!(await page.getByRole("tablist", { name: "Afficher une institution" }).isVisible().catch(() => false)), "les filtres sont repliés à l'arrivée");
 const filtrer = page.getByRole("button", { name: /Filtrer/ });

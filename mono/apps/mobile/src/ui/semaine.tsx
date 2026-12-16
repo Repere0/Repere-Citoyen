@@ -101,7 +101,8 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
     !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null,
     /* Ordinateur : sans le nom de la commune (dont la longueur varie, jusqu'à « Saint-Germain-en-Laye ») : la ligne ne doit
        jamais se replier. Mesuré : à 98 % de la largeur en local, repliée sur la CI (17 px libres au lieu de 37). */
-    compact ? "Concerne tout le pays." : `Cela concerne tout le pays, pas seulement ${nom}.`,
+    /* 16/12/2026 (brief UI/UX, chantier 2) : dans le calendrier (`ici`), le titre de l'écran le dit déjà ; pas deux fois. */
+    ici ? null : compact ? "Concerne tout le pays." : `Cela concerne tout le pays, pas seulement ${nom}.`,
     votes.length && !compact ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
     manquantes.length && compact ? `${manquantes[0] === "Sénat" ? "Sénat" : "Assemblée"} : calendrier pas encore arrivé, seul${lues[0] === "Sénat" ? " le Sénat est compté" : "e l'Assemblée est comptée"}.` : null,
     manquantes.length && !compact ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
