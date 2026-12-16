@@ -173,19 +173,37 @@ export const CATEGORIES = [
   ["enquetes", "Commissions d'enquête", "rapports"], ["questions", "Questions", "questions"],
   ["ordre", "Ordre du jour", "agenda"], ["commissions", "Travaux en commission", "agenda"],
 ];
+/* FORME PUBLIÉE D'UN AUTEUR (mesure du 16/12/2026 : 1,2 Mo pour les seuls textes, à cause des cosignataires). Un
+   auteur rattaché s'écrit par son matricule (le nom est dans `noms` de l'index) ; un auteur non rattaché garde son nom
+   tel que publié, dans un objet. Aucune information n'est perdue, rien n'est deviné. */
+const compacter = e => {
+  const c = { ...e };
+  if (c.titre_long && c.titre_long === c.titre) delete c.titre_long;
+  for (const k of Object.keys(c)) if (c[k] === null || (Array.isArray(c[k]) && !c[k].length)) delete c[k];
+  if (e.auteurs) c.auteurs = e.auteurs.map(a => (a.matricule ? a.matricule : { nom: a.nom }));
+  return c;
+};
+/* Dans la fiche d'un sénateur, la liste des cosignataires n'est pas répétée : on dit seulement s'il est premier
+   signataire (le premier nom publié) ou cosignataire. C'est un fait sur le texte, pas un compteur. */
+const pourFiche = (e, mat) => {
+  const c = compacter(e);
+  if (e.cat === "textes") { c.role = e.auteurs[0] && e.auteurs[0].matricule === mat ? "premier signataire" : "cosignataire"; delete c.auteurs; }
+  return c;
+};
 export function decouper(f) {
   const fichiers = {};
   const categories = CATEGORIES.map(([cat, libelle, src]) => {
     const es = f.entrees.filter(e => e.cat === cat);
     const noms = [];
     if (cat === "questions") {
-      for (const an of [...new Set(es.map(e => e.date.slice(0, 4)))].sort().reverse()) {
-        const nom = `senat/travaux/questions-${an}.json`; noms.push(nom);
-        fichiers[nom] = { v: 1, cat, annee: an, entrees: es.filter(e => e.date.startsWith(an)) };
+      /* Par MOIS (mesure du 16/12/2026 : 2,1 Mo pour la seule année 2026 ; « par année » ne suffisait pas). */
+      for (const mois of [...new Set(es.map(e => e.date.slice(0, 7)))].sort().reverse()) {
+        const nom = `senat/travaux/questions-${mois}.json`; noms.push(nom);
+        fichiers[nom] = { v: 1, cat, mois, entrees: es.filter(e => e.date.startsWith(mois)).map(compacter) };
       }
     } else {
       const nom = `senat/travaux/${cat}.json`; noms.push(nom);
-      fichiers[nom] = { v: 1, cat, entrees: es };
+      fichiers[nom] = { v: 1, cat, entrees: es.map(compacter) };
     }
     const dates = es.map(e => e.date).sort();
     /* Condition 7 : les catégories de l'agenda disent leur fenêtre (« agenda des prochaines semaines »), jamais un
@@ -196,10 +214,11 @@ export function decouper(f) {
   const parSen = {};
   for (const e of f.entrees) for (const a of e.auteurs || []) if (a.matricule) (parSen[a.matricule] ||= []).push(e);
   for (const [mat, s] of Object.entries(f.senateurs)) {
-    fichiers[`senat/senateurs/${mat}.json`] = { v: 1, matricule: mat, senateur: s, entrees: parSen[mat] || [] };
+    fichiers[`senat/senateurs/${mat}.json`] = { v: 1, matricule: mat, senateur: s, entrees: (parSen[mat] || []).map(e => pourFiche(e, mat)) };
   }
   fichiers["senat/travaux/index.json"] = { v: 1, genere_le: f.genere_le, depuis: f.depuis, sources: f.sources, categories,
-    senateurs: Object.keys(f.senateurs).sort() };
+    senateurs: Object.keys(f.senateurs).sort(),
+    noms: Object.fromEntries(Object.entries(f.senateurs).map(([m, s]) => [m, `${s.prenom} ${s.nom}`])) };
   return fichiers;
 }
 

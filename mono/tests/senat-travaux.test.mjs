@@ -99,7 +99,7 @@ test("textes : fenêtre du mandat, URL en https", () => {
 test("découpage : une catégorie par fichier, questions par année, un fichier par sénateur ; index sans compteur par sénateur", async () => {
   const { decouper } = await import("../scripts/collecte-senat-travaux.mjs");
   const f = { genere_le: "2026-12-16", depuis: "2023-10-02", sources: { ppl: { producteur: "Sénat", licence: "Licence Ouverte 2.0", modifie: "x" } },
-    senateurs: { "11111A": { nom: "Henno" }, "22222B": { nom: "Martin" } },
+    senateurs: { "11111A": { nom: "Henno", prenom: "Olivier" }, "22222B": { nom: "Martin", prenom: "Claire" } },
     entrees: [
       { cat: "questions", date: "2026-11-18", titre: "q1", auteurs: [{ nom: "Claire Martin", matricule: "22222B" }] },
       { cat: "questions", date: "2025-01-10", titre: "q0", auteurs: [{ nom: "X" }] },
@@ -107,8 +107,11 @@ test("découpage : une catégorie par fichier, questions par année, un fichier 
       { cat: "auditions", date: "2026-12-17", titre: "Audition de M. X" },
     ] };
   const d = decouper(f);
-  assert.deepEqual(Object.keys(d).filter(n => n.startsWith("senat/travaux/questions-")).sort(), ["senat/travaux/questions-2025.json", "senat/travaux/questions-2026.json"]);
+  assert.deepEqual(Object.keys(d).filter(n => n.startsWith("senat/travaux/questions-")).sort(), ["senat/travaux/questions-2025-01.json", "senat/travaux/questions-2026-11.json"]);
   assert.equal(d["senat/senateurs/11111A.json"].entrees.length, 1);
+  assert.equal(d["senat/senateurs/11111A.json"].entrees[0].role, "premier signataire");
+  assert.deepEqual(d["senat/travaux/textes.json"].entrees[0].auteurs, ["11111A", { nom: "Claire MARTIN" }], "rattaché : matricule ; non rattaché : le nom tel que publié");
+  assert.equal(d["senat/travaux/index.json"].noms["11111A"], "Olivier Henno", "le nom se lit dans l'index");
   assert.equal(d["senat/senateurs/22222B.json"].entrees.length, 1, "l'auteur sans lien (nom non unique) n'est rattaché à personne");
   const ix = d["senat/travaux/index.json"];
   assert.equal(ix.categories.length, 8);
