@@ -724,7 +724,7 @@ export default function Accueil() {
                         médiane de strate (Paris, moins de 5 communes) : la seconde ligne se tait. Un seul lien : les comptes. */}
                     {/* 16/12/2026 (brief UI/UX, chantier 4) : « Vos élus à … », une ligne : le maire et le député, leurs
                         initiales, leur rôle écrit ; un toucher ouvre l'annuaire des élus. Aucune photo ici (la fiche porte la
-                        photo libre, D27), aucun classement. Sans élu publié pour la commune, la ligne ne s'affiche pas. */}
+                        photo libre, D27), aucun ordre de mérite. Sans élu publié pour la commune, la ligne ne s'affiche pas. */}
                     {/* Élus et budget dans un même bloc serré : deux lignes-liens, sans le grand écart de la carte. */}
                     <View style={{ gap: PAS }}>
                     {!exemple && (maire || depute) ? (() => {
