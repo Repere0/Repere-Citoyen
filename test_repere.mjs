@@ -143,12 +143,27 @@ console.log("\n--- statique --------------------------------------------------")
 /* Invariant 3 — aucun classement dans le TEXTE VISIBLE. Les commentaires du
    fichier expliquent la regle et emploient donc les mots interdits : on les
    retire avant de chercher. */
+const sansCommentaires = (texte, ouverture, fermeture) => {
+  let visible = "";
+  let position = 0;
+  while (position < texte.length) {
+    const debut = texte.indexOf(ouverture, position);
+    if (debut < 0) return visible + texte.slice(position);
+    visible += texte.slice(position, debut);
+    const fin = texte.indexOf(fermeture, debut + ouverture.length);
+    if (fin < 0) return visible;
+    position = fin + fermeture.length;
+  }
+  return visible;
+};
 {
-  let visible = SRC.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const visible = sansCommentaires(sansCommentaires(SRC, "<!--", "-->"), "/*", "*/");
   const pieges = [/\bpalmar[eè]s\b/i, /\bclassement des\b/i, /\bnote sur \d/i, /\bmieux class/i];
   const trouves = pieges.filter(r => r.test(visible)).map(r => String(r));
   verif("invariant 3 — aucun vocabulaire de classement visible",
     trouves.length === 0, trouves.join(", "));
+  verif("invariant 3 — les commentaires HTML non terminés restent non visibles",
+    sansCommentaires("visible<!-- caché", "<!--", "-->") === "visible");
 }
 
 /* ==========================================================================
