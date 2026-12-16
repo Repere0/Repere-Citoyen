@@ -31,6 +31,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`d79498f`](https://github.com/Repere0/Repere-Citoyen/commit/d79498f3d095b0d81194d5775b9da5356898edd5) 2026-12-16 — Collecte du 16/12/2026
+- [`e829053`](https://github.com/Repere0/Repere-Citoyen/commit/e829053b7252d29184ca549920c2294f69d7fe6e) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`c4a3366`](https://github.com/Repere0/Repere-Citoyen/commit/c4a33665266d851b899eccf8a35fa4f72f860c72) 2026-12-16 — Merge pull request #158 from Repere0/feat/publications-semaine
 - [`26929d8`](https://github.com/Repere0/Repere-Citoyen/commit/26929d869e4538e56d782c8331d131fc7df12567) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
 - [`13aff5b`](https://github.com/Repere0/Repere-Citoyen/commit/13aff5b9c2eecfef596eb9f4843da402dcae60b4) 2026-12-16 — Merge pull request #156 from Repere0/data/exercices-2018-2025
@@ -44,6 +46,4 @@ genere: true
 - [`66f026f`](https://github.com/Repere0/Repere-Citoyen/commit/66f026f014d4f0c184f4b466d815427813d27dc7) 2026-12-16 — test: Bezalles remplace Amponville comme témoin « aucun projet publié »
 - [`5bcf706`](https://github.com/Repere0/Repere-Citoyen/commit/5bcf7063e5c6ee316e23c4f09292405513696436) 2026-12-16 — ci(essai): imprimer les codes des communes qui ont un projet (la liste de la bêta n'est pas dans le dépôt)
 - [`5ac6ea5`](https://github.com/Repere0/Repere-Citoyen/commit/5ac6ea51c6c6048f283f6eef8555418e5bec94ab) 2026-12-16 — Coffre Obsidian : synchro du 16/12/2026
-- [`66bef83`](https://github.com/Repere0/Repere-Citoyen/commit/66bef83aae4db36dec9e0c6e5bb6eb2a92a45ca2) 2026-12-16 — ci(essai): lister les communes de la bêta sans aucun projet sur 2018-2025
-- [`cb0a547`](https://github.com/Repere0/Repere-Citoyen/commit/cb0a54715cf81aae9d8fdf0df558dbf14c2e4773) 2026-12-16 — Merge pull request #155 from Repere0/feat/outils-par-profil
 
