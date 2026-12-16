@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "mono/scripts/sonde-senat.mjs"
+      - "mono/scripts/collecte-senat-travaux.mjs"
       - ".github/workflows/essai-senat.yml"
   workflow_dispatch:
 
@@ -32,3 +33,6 @@ jobs:
           curl -sSfL -A "Repere/sonde" -o "$RUNNER_TEMP/debats.zip" https://data.senat.fr/data/debats/debats.zip
           unzip -l "$RUNNER_TEMP/debats.zip" | head -40
           unzip -p "$RUNNER_TEMP/debats.zip" | head -c 3000 | tr -c '[:print:]\n' '.' | head -60
+      - name: Collecte des travaux du Sénat (essai, écrit dans l'espace du runner seulement)
+        working-directory: mono
+        run: node scripts/collecte-senat-travaux.mjs "$RUNNER_TEMP/essai"
