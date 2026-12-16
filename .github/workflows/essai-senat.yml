@@ -8,6 +8,7 @@ on:
     paths:
       - "mono/scripts/sonde-senat.mjs"
       - "mono/scripts/collecte-senat-travaux.mjs"
+      - "mono/scripts/sonde-wikidata-senat.mjs"
       - ".github/workflows/essai-senat.yml"
   workflow_dispatch:
 
@@ -36,3 +37,6 @@ jobs:
       - name: Collecte des travaux du Sénat (essai, écrit dans l'espace du runner seulement)
         working-directory: mono
         run: node scripts/collecte-senat-travaux.mjs "$RUNNER_TEMP/essai"
+      - name: Propriété Wikidata de l'identifiant du Sénat (photos D27)
+        working-directory: mono
+        run: node scripts/sonde-wikidata-senat.mjs
