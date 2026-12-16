@@ -204,18 +204,28 @@ export function decouper(f) {
 }
 
 /* ---------------------------------------------------------------- collecte */
+/* Trois essais espacés : senat.fr a laissé une connexion expirer sur le runner le 16/12/2026 (ETIMEDOUT sur l'agenda). */
 async function lire(u, encodage) {
-  const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(180000) });
-  if (!r.ok) throw new Error(`${u} : HTTP ${r.status}`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  return { texte: new TextDecoder(encodage).decode(buf), modifie: r.headers.get("last-modified") };
+  let derniere;
+  for (let essai = 1; essai <= 3; essai++) {
+    try {
+      const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(180000) });
+      if (!r.ok) throw new Error(`${u} : HTTP ${r.status}`);
+      const buf = Buffer.from(await r.arrayBuffer());
+      return { texte: new TextDecoder(encodage).decode(buf), modifie: r.headers.get("last-modified") };
+    } catch (e) { derniere = e; if (essai < 3) await new Promise(ok => setTimeout(ok, 5000 * essai)); }
+  }
+  throw new Error(`${u} : ${derniere && (derniere.cause?.code || derniere.message)}`);
 }
 
 export async function collecter(sortie) {
   const enc = "windows-1252";                                /* data.senat.fr sert ses CSV en latin-1 (mesuré) */
-  const [ppl, rap, qs, gen, elu, coms, offdel, ics] = await Promise.all([
+  const [ppl, rap, qs, gen, elu, coms, offdel] = await Promise.all([
     lire(SOURCES.ppl, enc), lire(SOURCES.rapports, enc), lire(SOURCES.questions, enc), lire(SOURCES.general, enc),
-    lire(SOURCES.elusen, enc), lire(SOURCES.coms, enc), lire(SOURCES.offdel, enc), lire(SOURCES.agenda, "utf-8")]);
+    lire(SOURCES.elusen, enc), lire(SOURCES.coms, enc), lire(SOURCES.offdel, enc)]);
+  /* L'agenda (senat.fr) n'est pas bloquant : injoignable, ses quatre catégories sont vides ET l'index le dit
+     (`indisponible`), pour que l'écran écrive une phrase vraie au lieu d'une liste vide (invariant 5). */
+  const ics = await lire(SOURCES.agenda, "utf-8").catch(e => { console.log(`::warning::agenda du Sénat injoignable (${e.message}) : catégories de l'agenda vides, dites comme telles`); return { texte: "", modifie: null, indisponible: true }; });
   const sen = senateursEnFonction(lireCsv(gen.texte, ","), lireCsv(elu.texte, ","));
   const n = Object.keys(sen).length;
   if (n < SENATEURS_MIN) throw new Error(`travaux du Sénat : ${n} sénateurs en fonction lus, moins de ${SENATEURS_MIN} ; rien n'est écrit`);
@@ -232,6 +242,7 @@ export async function collecter(sortie) {
     v: 1, genere_le: new Date().toISOString().slice(0, 10), depuis,
     sources: Object.fromEntries(Object.entries(SOURCES).map(([k, u]) => [k, { producteur: "Sénat", url: u,
       licence: k === "agenda" ? "non précisée par le Sénat pour ce flux" : LICENCE_DATA,
+      ...(k === "agenda" && ics.indisponible ? { indisponible: true } : {}),
       modifie: { ppl, rapports: rap, questions: qs, general: gen, elusen: elu, coms, offdel, agenda: ics }[k].modifie || null }])),
     senateurs: Object.fromEntries(Object.entries(sen).map(([m, s]) => [m, { ...s, appartenances: appartenances(lireCsv(coms.texte, ","), lireCsv(offdel.texte, ","), sen)[m] || [] }])),
     entrees,
