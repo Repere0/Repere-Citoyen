@@ -65,6 +65,8 @@ const ECHANTILLONS = [
   "https://data.senat.fr/data/dosleg/orgdos2sen.csv",
   "https://data.senat.fr/data/questions/questions-depuis-un-an.csv",
   "https://data.senat.fr/data/questions/qg.csv",
+  "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv",
+  "https://data.senat.fr/data/senateurs/ODSEN_ELUSEN.csv",
   "https://data.senat.fr/data/senateurs/ODSEN_CUR_COMS.csv",
   "https://data.senat.fr/data/senateurs/ODSEN_CUR_OFFDEL.csv",
   "https://data.senat.fr/data/senateurs/ODSEN_OEP.csv",
@@ -74,11 +76,11 @@ const ECHANTILLONS = [
 ];
 for (const url of ECHANTILLONS) {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA, Range: "bytes=0-6000" }, signal: AbortSignal.timeout(60000) });
+    const r = await fetch(url, { headers: { "User-Agent": UA, Range: "bytes=0-30000" }, signal: AbortSignal.timeout(60000) });
     const buf = Buffer.from(await r.arrayBuffer());
     const t = (/iso-8859|latin/i.test(r.headers.get("content-type") || "") ? buf.toString("latin1") : buf.toString("utf8"));
     console.log(`\nÉCHANTILLON ${url} : HTTP ${r.status}, ${r.headers.get("content-type")}`);
-    if (/\.csv$/.test(url)) console.log(t.split(/\r?\n/).slice(0, 3).map(l => "  | " + l.slice(0, 700)).join("\n"));
+    if (/\.csv$/.test(url)) { const l = t.split(/\r?\n/); const i = l.findIndex(x => !x.startsWith("%")); console.log(l.slice(i < 0 ? 0 : i, (i < 0 ? 0 : i) + 3).map(x => "  | " + x.slice(0, 900)).join("\n")); }
     else console.log("  | " + t.replace(/\s+/g, " ").slice(0, 1400));
   } catch (e) { console.log(`ÉCHANTILLON ${url} : ERREUR ${e.message}`); }
 }
