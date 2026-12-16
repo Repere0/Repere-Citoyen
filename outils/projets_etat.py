@@ -59,6 +59,13 @@ BETA = {"075", "077", "078", "091", "092", "093", "094", "095"}
 # Les deux exercices les plus recents publies. On en garde deux et pas un :
 # un fil qui ne porte qu'une seule annee n'est pas un fil.
 EXERCICES = ("2025", "2024")
+# 16/12/2026 (porteur) : les exercices plus anciens que la DGCL publie aussi
+# (2018 a 2023), pour suivre les projets d'une commune sur plusieurs annees.
+# Ils sont FACULTATIFS : un fichier absent du catalogue, ou dont aucune ligne
+# n'est retenue (colonnes renommees dans un ancien fichier), est ecarte avec un
+# avertissement, et `exercices` ne liste que ceux qui ont ete lus. Les deux
+# exercices recents restent obligatoires, comme avant.
+ANCIENS = ("2023", "2022", "2021", "2020", "2019", "2018")
 
 JEU = ("https://www.data.gouv.fr/api/1/datasets/"
        "projets-finances-par-les-dotations-de-soutien-a-linvestissement-"
@@ -168,7 +175,7 @@ def ressources():
         titre = (r.get("title") or "").lower()
         if (r.get("format") or "").lower() != "csv":
             continue
-        for ex in EXERCICES:
+        for ex in EXERCICES + ANCIENS:
             if ex in titre and r.get("url"):
                 trouvees.setdefault(ex, {"url": r["url"],
                                          "maj": (r.get("last_modified") or "")[:10]})
@@ -182,20 +189,36 @@ def collecter():
         raise SystemExit("exercice(s) introuvable(s) au catalogue : "
                          + ", ".join(manquants))
 
-    par_commune, refus, lus = {}, {}, 0
-    for ex in EXERCICES:                          # du plus recent au plus ancien
-        brut = telecharger(trouvees[ex]["url"]).decode("utf-8-sig", "replace")
-        dialecte = csv.Sniffer().sniff(brut[:4096], delimiters=",;\t")
-        for ligne in csv.DictReader(io.StringIO(brut), dialect=dialecte):
-            lus += 1
-            p = retenir(ligne, refus)
-            if p:
-                par_commune.setdefault(p.pop("insee"), []).append(p)
+    par_commune, refus, lus, lus_ex = {}, {}, 0, []
+    for ex in EXERCICES + ANCIENS:                # du plus recent au plus ancien
+        if ex not in trouvees:
+            print("::warning::projets de l'Etat : exercice %s absent du catalogue, ecarte" % ex)
+            continue
+        try:
+            brut = telecharger(trouvees[ex]["url"]).decode("utf-8-sig", "replace")
+            dialecte = csv.Sniffer().sniff(brut[:4096], delimiters=",;\t")
+            retenus = []
+            for ligne in csv.DictReader(io.StringIO(brut), dialect=dialecte):
+                lus += 1
+                p = retenir(ligne, refus)
+                if p:
+                    retenus.append(p)
+        except Exception as e:
+            if ex in EXERCICES:
+                raise
+            print("::warning::projets de l'Etat : exercice %s illisible (%s), ecarte" % (ex, e))
+            continue
+        if not retenus and ex in ANCIENS:
+            print("::warning::projets de l'Etat : exercice %s lu mais aucune ligne retenue (colonnes ?), ecarte" % ex)
+            continue
+        lus_ex.append(ex)
+        for p in retenus:
+            par_commune.setdefault(p.pop("insee"), []).append(p)
 
-    return par_commune, refus, lus, licence, maj_jeu, trouvees
+    return par_commune, refus, lus, licence, maj_jeu, trouvees, lus_ex
 
 
-def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees):
+def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees, lus_ex=EXERCICES):
     dest = os.path.join(RACINE, "mono", "scripts", "projets.json")
 
     # Refus 1 : on n'ecrase un releve valide que par quelque chose de complet.
@@ -213,7 +236,7 @@ def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees):
             "producteur_citoyen": "l'État",
             "licence": "Licence Ouverte 2.0",
             "url": PAGE,
-            "exercices": list(EXERCICES),
+            "exercices": list(lus_ex),
             "mis_a_jour_le": maj_jeu,
             "releve_le": AUJ,
         },
@@ -232,7 +255,7 @@ def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees):
 
     total = sum(len(v) for v in par_commune.values())
     print("projets.json               %s  (%.0f Ko)" % (dest, len(brut.encode("utf-8")) / 1024))
-    print("lignes lues                %d sur %s" % (lus, " + ".join(EXERCICES)))
+    print("lignes lues                %d sur %s" % (lus, " + ".join(lus_ex)))
     print("projets retenus            %d, repartis sur %d communes"
           % (total, len(par_commune)))
     if licence and "lov2" not in licence.lower() and "ouverte" not in licence.lower():
@@ -347,7 +370,40 @@ def autotest():
     else:
         print("ok     un refus est compte par motif")
 
-    print("\n%d cas, %d echec(s)." % (len(CAS) + 1, echecs))
+    # 16/12/2026 : un exercice ANCIEN absent, illisible ou sans ligne retenue est
+    # ecarte sans faire tomber le releve, et n'est pas annonce dans `exercices`.
+    # Un exercice RECENT absent arrete le releve, comme avant.
+    global ressources, telecharger
+    vraies = (ressources, telecharger)
+    ligne = "exercice;dispositif;beneficiaire_type;beneficiaire_dep;beneficiaire_code_insee;intitule;subvention\n"
+    bonne = ligne + "%s;DSIL;commune;077;77288;Ecole;10\n"
+    autre = "annee;montant\n2019;5\n"                     # colonnes renommees : rien de retenu
+    fichiers = {"u25": bonne % 2025, "u24": bonne % 2024, "u23": bonne % 2023, "u19": autre}
+    ressources = lambda: ({"2025": {"url": "u25"}, "2024": {"url": "u24"}, "2023": {"url": "u23"},
+                           "2019": {"url": "u19"}, "2018": {"url": "u18"}}, "lov2", "2026-07-24")
+    def faux(url):
+        if url not in fichiers:
+            raise IOError("404")
+        return fichiers[url].encode("utf-8")
+    telecharger = faux
+    try:
+        par_commune, _, _, _, _, _, lus_ex = collecter()
+        if lus_ex != ["2025", "2024", "2023"] or [p["annee"] for p in par_commune.get("77288", [])] != [2025, 2024, 2023]:
+            echecs += 1
+            print("ECHEC  exercices anciens : attendu 2025, 2024, 2023 lus, obtenu %r" % lus_ex)
+        else:
+            print("ok     un exercice ancien absent, illisible ou vide est ecarte, les autres sont lus")
+        ressources = lambda: ({"2025": {"url": "u25"}}, "lov2", "2026-07-24")
+        try:
+            collecter()
+            echecs += 1
+            print("ECHEC  un exercice recent absent doit arreter le releve")
+        except SystemExit:
+            print("ok     un exercice recent absent arrete le releve")
+    finally:
+        ressources, telecharger = vraies
+
+    print("\n%d cas, %d echec(s)." % (len(CAS) + 3, echecs))
     return 1 if echecs else 0
 
 
