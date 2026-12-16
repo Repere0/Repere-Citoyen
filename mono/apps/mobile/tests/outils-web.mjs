@@ -50,8 +50,21 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   const couv = await page.getByTestId("couverture-outils").boundingBox();
   const premiere = await page.locator('[data-testid^="outil-"]').first().boundingBox();
   ok(couv && couv.y < 900 && couv.y < premiere.y, `390 px : la couverture est dans le premier écran, avant les services (y = ${couv && Math.round(couv.y)})`);
+  /* 16/12/2026 (brief UI/UX, chantier 3) : la couverture tient sur une ligne (compte réel, « liste non exhaustive ») ; le
+     détail est dans « À propos de cette liste ». */
   const couvTexte = await page.getByTestId("couverture-outils").innerText();
-  ok(couvTexte.includes(`${N} services publics`) && /pas la liste de tous/.test(couvTexte), `la couverture dit le compte réel (${N}) et sa limite`);
+  ok(couvTexte.includes(`${N} services publics`) && /non exhaustive/.test(couvTexte), `la couverture dit le compte réel (${N}) et sa limite (« ${couvTexte} »)`);
+  ok(couv && couv.height <= 60, `la couverture tient sur une ligne (${couv && Math.round(couv.height)} px)`);
+  await page.getByTestId("couverture-outils").click(); await page.waitForTimeout(500);
+  const detail = await page.getByTestId("a-propos-outils").innerText().catch(() => "");
+  ok(/pas la liste de tous/.test(detail) && /n'est affilié à aucun/.test(detail) && /ne vous connecte à rien/.test(detail), "« À propos de cette liste » : la couverture entière, la non-affiliation et la confidentialité");
+  await page.getByRole("button", { name: "Fermer « À propos de cette liste »" }).click(); await page.waitForTimeout(400);
+  ok(await page.getByTestId("a-propos-outils").count() === 0, "la feuille se ferme");
+  /* Les tuiles par thème viennent avant le choix par profil, replié à l'arrivée. */
+  const grilleB = await page.getByTestId("grille-themes").boundingBox(), profilB = await page.getByTestId("ouvrir-profil").boundingBox();
+  ok(grilleB && profilB && grilleB.y < profilB.y, "les tuiles par thème d'abord, « Par profil » ensuite");
+  ok(await page.getByTestId("profil-particulier").count() === 0 && await page.getByTestId("ouvrir-profil").getAttribute("aria-expanded") === "false", "« Je suis… / Je veux… » est replié à l'arrivée (aria-expanded)");
+  ok(grilleB && grilleB.y < 900, `390 px : les tuiles par thème sont dans le premier écran (y = ${grilleB && Math.round(grilleB.y)})`);
   /* Les pros forment une section distincte, après « Pour tous ». */
   const cit = await page.getByTestId("section-citoyen").boundingBox(), pro = await page.getByTestId("section-pro").boundingBox();
   ok(cit && pro && cit.y < pro.y, "deux sections : « Pour tous » puis « Professionnels / par métier »");
@@ -61,6 +74,8 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(c1.length === 0, "aucun texte coupé" + (c1.length ? " : " + c1.join(" | ") : ""));
 
   /* « Je suis… » → « Je veux… » → services : agriculteur qui déclare. */
+  await page.getByTestId("ouvrir-profil").click(); await page.waitForTimeout(300);
+  ok(await page.getByTestId("ouvrir-profil").getAttribute("aria-expanded") === "true", "« Par profil » s'ouvre");
   ok(await page.getByTestId("besoin-declarer").count() === 0, "« Je veux… » n'apparaît qu'après « Je suis… »");
   await page.getByTestId("profil-agriculteur").click(); await page.waitForTimeout(400);
   ok(await page.getByTestId("profil-agriculteur").getAttribute("aria-pressed") === "true", "le profil choisi est annoncé (aria-pressed)");
@@ -86,6 +101,7 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(hCarte < 220, `390 px : une carte garde la hauteur de son contenu (${Math.round(hCarte)} px)`);
   ok(await page.getByTestId("app-franceconnect").count() === 0, "sans application : pas de bouton « Télécharger l'app » (FranceConnect)");
   ok(t.includes("n'est affilié à aucun de ces services"), "la mention de non-affiliation est écrite");
+  ok(/Par profil : Agriculteur|Par profil : je suis/.test(await page.getByTestId("ouvrir-profil").innerText()), "le bouton « Par profil » dit le choix en cours");
 
   /* La recherche : sans accent ni majuscule. */
   const champ = page.getByLabel("Rechercher un service public");
