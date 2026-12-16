@@ -162,6 +162,47 @@ export function appartenances(coms, offdel, sen) {
   return par;
 }
 
+/* ---------------------------------------------------------------- découpage (porteur, 16/12/2026, 16 h 34, condition 5) */
+/* Rien n'est publié d'un seul tenant (4,3 Mo mesurés) : un fichier par catégorie, chargé à l'ouverture de la
+   catégorie ; les questions aussi par année ; un fichier par sénateur, chargé à l'ouverture de sa fiche. L'index est
+   léger : catégories, fichiers, sources (producteur, licence, date de mise à jour, adresse) ; aucun compteur par
+   sénateur. */
+export const CATEGORIES = [
+  ["seances", "Séances publiques", "agenda"], ["textes", "Textes et propositions de loi", "ppl"],
+  ["rapports", "Rapports", "rapports"], ["auditions", "Auditions", "agenda"],
+  ["enquetes", "Commissions d'enquête", "rapports"], ["questions", "Questions", "questions"],
+  ["ordre", "Ordre du jour", "agenda"], ["commissions", "Travaux en commission", "agenda"],
+];
+export function decouper(f) {
+  const fichiers = {};
+  const categories = CATEGORIES.map(([cat, libelle, src]) => {
+    const es = f.entrees.filter(e => e.cat === cat);
+    const noms = [];
+    if (cat === "questions") {
+      for (const an of [...new Set(es.map(e => e.date.slice(0, 4)))].sort().reverse()) {
+        const nom = `senat/travaux/questions-${an}.json`; noms.push(nom);
+        fichiers[nom] = { v: 1, cat, annee: an, entrees: es.filter(e => e.date.startsWith(an)) };
+      }
+    } else {
+      const nom = `senat/travaux/${cat}.json`; noms.push(nom);
+      fichiers[nom] = { v: 1, cat, entrees: es };
+    }
+    const dates = es.map(e => e.date).sort();
+    /* Condition 7 : les catégories de l'agenda disent leur fenêtre (« agenda des prochaines semaines »), jamais un
+       historique complet. */
+    return { cat, libelle, fichiers: noms, entrees: es.length, source: src,
+      ...(src === "agenda" ? { fenetre: "agenda", du: dates[0] || null, au: dates[dates.length - 1] || null } : {}) };
+  });
+  const parSen = {};
+  for (const e of f.entrees) for (const a of e.auteurs || []) if (a.matricule) (parSen[a.matricule] ||= []).push(e);
+  for (const [mat, s] of Object.entries(f.senateurs)) {
+    fichiers[`senat/senateurs/${mat}.json`] = { v: 1, matricule: mat, senateur: s, entrees: parSen[mat] || [] };
+  }
+  fichiers["senat/travaux/index.json"] = { v: 1, genere_le: f.genere_le, depuis: f.depuis, sources: f.sources, categories,
+    senateurs: Object.keys(f.senateurs).sort() };
+  return fichiers;
+}
+
 /* ---------------------------------------------------------------- collecte */
 async function lire(u, encodage) {
   const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(180000) });
@@ -196,8 +237,10 @@ export async function collecter(sortie) {
     entrees,
   };
   if (sortie) {
-    fs.mkdirSync(path.join(sortie, "senat"), { recursive: true });
-    fs.writeFileSync(path.join(sortie, "senat", "travaux.json"), JSON.stringify(fichier));
+    for (const [nom, contenu] of Object.entries(decouper(fichier))) {
+      fs.mkdirSync(path.dirname(path.join(sortie, nom)), { recursive: true });
+      fs.writeFileSync(path.join(sortie, nom), JSON.stringify(contenu));
+    }
   }
   return fichier;
 }
@@ -211,7 +254,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`auteurs rattachés : textes ${ratt("textes")}, rapports ${ratt("rapports")}, enquêtes ${ratt("enquetes")}, questions ${ratt("questions")}`);
   const types = {}; for (const s of Object.values(f.senateurs)) for (const a of s.appartenances) types[a.type] = (types[a.type] || 0) + 1;
   console.log(`types d'appartenances : ${JSON.stringify(types)}`);
-  console.log(`taille : ${Math.round(JSON.stringify(f).length / 1024)} Ko`);
+  console.log(`taille d'un seul tenant (jamais publiée) : ${Math.round(JSON.stringify(f).length / 1024)} Ko`);
+  const morceaux = Object.entries(decouper(f)).map(([n, c]) => [n, JSON.stringify(c).length]);
+  const ko = n => Math.round(n / 1024);
+  const sen = morceaux.filter(([n]) => n.startsWith("senat/senateurs/")).map(([, t]) => t).sort((a, b) => a - b);
+  console.log(`découpage : ${morceaux.filter(([n]) => n.startsWith("senat/travaux/")).map(([n, t]) => `${n.replace("senat/travaux/", "")} ${ko(t)} Ko`).join(", ")}`);
+  console.log(`fiches sénateur : ${sen.length} fichiers, médiane ${ko(sen[Math.floor(sen.length / 2)])} Ko, plus lourde ${ko(sen[sen.length - 1])} Ko`);
   const ex = c => JSON.stringify(f.entrees.find(e => e.cat === c) || null).slice(0, 600);
   for (const c of Object.keys(par)) console.log(`exemple ${c} : ${ex(c)}`);
 }
