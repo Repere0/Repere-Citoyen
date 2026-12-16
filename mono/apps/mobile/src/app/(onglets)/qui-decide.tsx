@@ -79,7 +79,8 @@ export default function QuiDecide() {
   const { bureau } = useBureau();
   const ancre = useRef<ComponentRef<typeof View>>(null);
   const reduit = useMouvementReduit();
-  const basculer = (e: Echelon) => setOuverts(o => { const n = new Set(o); if (n.has(e)) n.delete(e); else n.add(e); return n; });
+  /* V10.1 P1-3 (porteur, 15/12/2026) : sur téléphone, un accordéon : ouvrir un niveau replie les autres. */
+  const basculer = (e: Echelon) => setOuverts(o => (o.has(e) ? new Set<Echelon>() : new Set<Echelon>([e])));
   /* V59 (bloc 1.1) : le nom de l'intercommunalité vient du découpage officiel quand la fiche ne le porte pas. */
   const decoupage = useDecoupage(choix ? choix.insee : null);
   return (
@@ -196,6 +197,31 @@ export default function QuiDecide() {
               </Details>
             </View>
           ) : null;
+      /* Sur téléphone (porteur, 15/12/2026, 23 h 48) : le préfet sur une ligne, nom et titre, qui ouvre sa fiche ; la
+         précision et la source restent, la carte d'élu (photo, initiales) disparaît. Ordinateur inchangé (blocPrefet). */
+      const blocPrefetCourt = prefet ? (
+            <View style={{ gap: PAS }}>
+              <Pressable onPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })}
+                accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
+                style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                <Text style={[TYPO.corps, { flex: 1 }]}>
+                  <Text style={{ fontFamily: POLICE.texteGras }}>{prefet.nom}</Text>{" · "}<Text>Préfet de région</Text>
+                </Text>
+                <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+              </Pressable>
+              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>
+              <Details titre="Source et contrôle">
+                <View style={{ gap: PAS }}>
+                  <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
+                  <Pressable onPress={() => ouvrirLien(prefet.url)} accessibilityRole="link"
+                    accessibilityLabel="Voir la page de la préfecture de région (site officiel)"
+                    style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+                    <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Page de la préfecture de région ↗</Text>
+                  </Pressable>
+                </View>
+              </Details>
+            </View>
+          ) : null;
       /* QUI DÉCIDE SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 9 et 10) : les cercles et les sujets à
          gauche ; à droite, le détail d'UN niveau (la commune par défaut), ouvert, sans défilement de la page. */
       if (bureau) {
@@ -262,7 +288,7 @@ export default function QuiDecide() {
             sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
           {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
           <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
-            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(o => new Set(o).add(e)); defilerVers(ancre, reduit); } }} />
+            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(new Set([e] as Echelon[])); defilerVers(ancre, reduit); } }} />
           {/* L'aiguilleur : quatre sujets, un geste chacun. */}
           <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
@@ -273,7 +299,7 @@ export default function QuiDecide() {
             {SUJETS.map(x => {
               const on = sujet === x.cle;
               return (
-                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(o => new Set(o).add(x.echelon)); defilerVers(ancre, reduit); } }}
+                <Pressable key={x.cle} onPress={() => { setNiveauVu(null); setSujet(on ? null : x.cle); if (!on) { setOuverts(new Set([x.echelon] as Echelon[])); defilerVers(ancre, reduit); } }}
                   accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${x.texte} : qui s'en occupe ?`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
@@ -307,7 +333,8 @@ export default function QuiDecide() {
               <Text style={[TYPO.note, { color: couleurs.encre }]}>Montrer tous les niveaux</Text>
             </Pressable>
           ) : null}
-          <Chaine niveaux={niveauVu ? visibles.filter(n => n.echelon === niveauVu) : sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} surNom={n => router.push({ pathname: "/elu", params: {
+          {/* V10.1 P1-3 : un cercle choisi déplie son niveau et replie les autres, qui restent dans la liste (accordéon). */}
+          <Chaine niveaux={sujet ? visibles.filter(n => n.echelon === (SUJETS.find(y => y.cle === sujet) as Sujet).echelon) : visibles} ouverts={ouverts} basculer={basculer} repliCourt surNom={n => router.push({ pathname: "/elu", params: {
             nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
             niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
           </View>
@@ -315,7 +342,7 @@ export default function QuiDecide() {
           {/* 12/11/2026 (porteur) : le préfet est une carte comme les autres élus ; la source et le contrôle
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}
-          {blocPrefet}
+          {blocPrefetCourt}
           <SignalerErreur contexte={`qui décide pour ${d.nomCommune}`} donnee={`Qui décide : ${d.nomCommune}`} />
         </Page>
       );

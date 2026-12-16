@@ -37,6 +37,9 @@ const contenu = page => page.evaluate(() => {
   return e ? { h: e.scrollHeight, texte: e.innerText } : { h: 0, texte: document.body.innerText };
 });
 const onglet = async (page, nom) => { await page.getByText(nom, { exact: true }).last().click(); await page.waitForTimeout(1200); };
+/* 15/12/2026 (V10.1 P1-3, accordéon) : sur téléphone, l'intercommunalité est repliée par défaut ; son mode d'élection est
+   écrit dans le niveau déplié. Le test fait le geste du lecteur (l'ouvrir), puis relit l'écran. */
+const ouvrirInterco = async page => { const n = page.locator('[aria-label*="Intercommunalité"][aria-expanded="false"]').first(); if (await n.count()) { await n.click(); await page.waitForTimeout(600); } };
 const dep = page => page.evaluate(() => localStorage.getItem("repere.departement"));
 
 /* 1. C1 : la question en tête ; « Oui » retient, le rechargement retrouve la commune */
@@ -130,8 +133,10 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   if (nom === "Melun") {
     await onglet(page, "Qui décide");
     const q = (await contenu(page)).texte;
-    verifier(/suffrage universel direct/.test(q) && /fléchés/.test(q), "intercommunalité (1 000 habitants et plus) : élus au suffrage universel direct, fléchage");
-    verifier(!/Vous ne l'élisez pas directement/.test(q), "intercommunalité : la phrase fausse a disparu");
+    await ouvrirInterco(page);
+    const qi = (await contenu(page)).texte;
+    verifier(/suffrage universel direct/.test(qi) && /fléchés/.test(qi), "intercommunalité (1 000 habitants et plus) : élus au suffrage universel direct, fléchage");
+    verifier(!/Vous ne l'élisez pas directement/.test(qi), "intercommunalité : la phrase fausse a disparu");
     verifier(/Communauté d'agglomération Melun Val de Seine/i.test(q), "intercommunalité : le nom se lit (« Communauté d'agglomération Melun Val de Seine »)");
     verifier(/Kadir Mebarek/.test(q) && !/MEBAREK/.test(q), "nom propre : « Kadir Mebarek », jamais « MEBAREK »");
     if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-qui-decide-melun.png` });
@@ -143,6 +148,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   const { ctx, page } = await ecran();
   await choisir(page, "Boissettes");
   await onglet(page, "Qui décide");
+  await ouvrirInterco(page);
   const q = (await contenu(page)).texte;
   verifier(/ordre du tableau/.test(q) && !/pas directement/.test(q) && !/suffrage universel direct/.test(q), "intercommunalité (moins de 1 000 habitants) : « ordre du tableau », pas de fléchage");
   await ctx.close();
