@@ -162,7 +162,8 @@ for (const [saisie, quoi] of [[null, "« Passer »"], ["12345", "une saisie refu
   await page.getByTestId("bonjour").waitFor({ timeout: 10000 }).catch(() => {});
   verifier(await page.getByTestId("bonjour").isVisible().catch(() => false), "étape 3 : l'accueil dit bonjour");
   verifier(await page.getByTestId("illustration-commune").count() === 0, "étape 3 : plus d'illustration de recherche");
-  for (const t of ["Présidentielle 2027", "Le Parlement", "Trouver mes élus", "Outils"]) {
+  /* 16/12/2026 (porteur, ADR 0026) : les trois institutions en accès direct, puis les trois actions. */
+  for (const t of ["Présidentielle 2027", "Assemblée nationale", "Sénat", "Trouver mes élus", "Outils", "Testez votre culture civique"]) {
     const b = await page.getByRole("link", { name: new RegExp("^" + t) }).first().boundingBox({ timeout: 3000 }).catch(() => null);
     verifier(b && b.y < 844, `étape 3 : la carte « ${t} » commence dans le premier écran (${b && Math.round(b.y)} px)`);
   }

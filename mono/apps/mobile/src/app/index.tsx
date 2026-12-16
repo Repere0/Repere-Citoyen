@@ -16,7 +16,7 @@ import { noterArrondissement } from "../lib/arrondissement";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { espacesFines } from "../ui/donnees";
 import { useEffect, useMemo, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
@@ -48,7 +48,7 @@ import { PourquoiJeVois } from "../ui/pourquoi";
 import { SignalerErreur } from "../ui/contact";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { METHODE_COMPTES, USAGE_PAR_HABITANT, srcVote } from "../lib/sources";
-import { enfonce } from "../ui/mouvement";
+import { enfonce, useApparition } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BandeauDemo } from "../ui/demo";
 import { BandeauAlertes } from "../ui/alertes";
@@ -207,16 +207,26 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
   );
 }
 
-/* Les trois accès rapides de l'accueil (07/11/2026) : mêmes écrans, mêmes noms qu'avant. */
-/* router.push écrit en toutes lettres : le contrôle de parcours (tests/parcours.test.mjs) le lit. */
-/* Couleur de chaque tuile : celle d'un échelon (une section), jamais d'un parti (invariant 7). */
-const ACCES: { ouvrir: () => void; texte: string; sous: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap; couleur: string }[] = [
+/* L'ACCUEIL EN DEUX ÉTAGES (porteur, 16/12/2026, « ultra-compact, premium », ADR 0026).
+   1. Les INSTITUTIONS, en accès direct, sans commune : la présidentielle, l'Assemblée nationale, le Sénat. Trois cartes
+      côte à côte, plus riches (un pictogramme sur pastille, un badge « 2027 »), sans cadre.
+   2. Les ACTIONS, en rangées basses : trouver mes élus, les outils, le quiz. Aucun sous-titre.
+   router.push écrit en toutes lettres : le contrôle de parcours (tests/parcours.test.mjs) le lit. Les noms accessibles
+   ne changent pas (« Présidentielle 2027 : … », « Trouver mes élus : … », « Outils : … », « Testez votre culture… »). */
+/* `part` : la largeur relative de la carte. Mesuré à 390 px : à parts égales, « Présidentielle » (14 px) se coupait en
+   plein mot ; le Sénat, nom court, cède sa place. */
+const INSTITUTIONS: { ouvrir: () => void; texte: string; badge?: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap; testID: string; part: number }[] = [
   /* 09/11/2026 (porteur) : la tuile ouvre la page de la présidentielle ; le guide « Ma voix » y est à un geste. */
-  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle 2027", sous: "Élection de 2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", couleur: couleurs.dept },
-  { ouvrir: () => router.push("/scrutins"), texte: "Le Parlement", sous: "Assemblée et Sénat", etiquette: "Le Parlement : l'Assemblée nationale et le Sénat, leur composition et les votes publics", icone: "business", couleur: couleurs.france },
-  { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", sous: "Du maire au député", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people", couleur: couleurs.ville },
-  /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui ») parmi les quatre. */
-  { ouvrir: () => router.push("/outils"), texte: "Outils", sous: "Services publics", etiquette: "Outils : les services publics et démarches utiles", icone: "apps", couleur: couleurs.agglo },
+  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle", badge: "2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", testID: "acces-presidentielle", part: 1.25 },
+  { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "an" } }), texte: "Assemblée nationale", etiquette: "Assemblée nationale : les députés et les votes publics", icone: "business", testID: "acces-an", part: 1.25 },
+  { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "senat" } }), texte: "Sénat", etiquette: "Sénat : les sénateurs, leurs groupes et leurs commissions", icone: "library", testID: "acces-senat", part: 0.8 },
+];
+const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap }[] = [
+  { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people" },
+  /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui »). */
+  { ouvrir: () => router.push("/outils"), texte: "Outils", etiquette: "Outils : les services publics et démarches utiles", icone: "apps" },
+  /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
+  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
 ];
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
@@ -246,6 +256,8 @@ export default function Accueil() {
   const [index, setIndex] = useState<Index | null>(null);
   const [filtre, setFiltre] = useState("");
   const { bureau, tablette } = useBureau();
+  /* 16/12/2026 : les deux étages de l'accueil apparaissent en fondu court (240 ms) ; rien si « Réduire les animations ». */
+  const apparition = useApparition(0);
   const [champActif, setChampActif] = useState(false);
   const [cherche, setCherche] = useState(false);
   const [page, setPage] = useState(0);
@@ -561,7 +573,7 @@ export default function Accueil() {
                 <Logo size={40} />
                 <View style={{ flexShrink: 1, gap: 2 }}>
                   <Text style={s.marque} accessibilityRole="header" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>Repère</Text>
-                  <DatePublication compact />
+                  <DatePublication badge />
                 </View>
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
@@ -629,7 +641,8 @@ export default function Accueil() {
               ) : (
                 <>
                   <Text style={s.bonjour} testID="bonjour" {...niveauTitre(1)}>{prenom ? `Bonjour ${prenom}` : "Bonjour"}</Text>
-                  <Text style={s.sousTitre}>Ce qui se passe chez vous, expliqué simplement.</Text>
+                  {/* 16/12/2026 (porteur) : le slogan, une ligne fine sous « Bonjour ». */}
+                  <Text style={s.slogan} testID="slogan">La vie civique française, décodée.</Text>
                 </>
               )}
             </View>
@@ -686,29 +699,42 @@ export default function Accueil() {
                      d'étiquette « Commune » qui redisait la même chose. Une ligne discrète, puis le nom en grand. */
                   <Carte>
                     <View style={{ gap: PAS }}>
-                      <Text style={[TYPO.note, { color: D.sourd }]} {...niveauTitre(2)}>Votre commune, sur cet appareil</Text>
-                      <Text style={[TYPO.question, { color: D.encre }]}>{nomRetenue}</Text>
+                      {/* 16/12/2026 (accueil compact) : le nom de la commune en titre de section, la ligne d'aide en petit. */}
+                      <Text style={[TYPO.section, { color: D.encre }]} {...niveauTitre(2)}>{nomRetenue}</Text>
+                      <Text style={[TYPO.note, { color: D.sourd }]}>Votre commune, sur cet appareil</Text>
                     </View>
                     {/* 09/12/2026 (porteur, hotfix premium) : un bouton contour avec une flèche, plus une masse blanche. */}
                     <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
                 ) : null}
-                {/* 02/12/2026 (porteur) : les quatre cartes, tout de suite sous la commune : l'âme de l'accueil. */}
-                <View style={s.tuiles}>
-                  {ACCES.map(a => (
-                    <Pressable key={a.texte} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
-                      testID="tuile-accueil" style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.tuile, hovered && { borderColor: D.sourd }, pressed && enfonce(true)]}>
-                      <Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" />
-                      {/* 26/11/2026 (porteur) : un titre d'une ligne et une ligne d'aide, dans toutes les cartes ; plus de
-                          « Présidentielle 2027 » cassé sur deux lignes. */}
-                      <View style={{ gap: 2, flex: 1 }}>
-                        <Text style={s.tuileTexte} numberOfLines={1}>{a.texte === "Présidentielle 2027" ? "Présidentielle" : a.texte}</Text>
-                        <Text style={s.tuileSous} numberOfLines={1}>{a.sous}</Text>
+                {/* 16/12/2026 (porteur) : 1. les institutions, en accès direct, avec ou sans commune. */}
+                <Animated.View testID="institutions" style={[s.institutions, { opacity: apparition, transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }] }]}>
+                  {INSTITUTIONS.map(a => (
+                    <Pressable key={a.testID} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
+                      testID="tuile-accueil" nativeID={a.testID}
+                      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.institution, { flex: a.part }, hovered && { backgroundColor: D.voile }, pressed && enfonce(true)]}>
+                      <View style={s.institutionTete}>
+                        <View style={s.pastilleIcone}>
+                          <Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" />
+                        </View>
+                        {a.badge ? <Text style={s.badgeInstitution}>{a.badge}</Text> : null}
                       </View>
+                      <Text style={s.institutionTexte}>{a.texte}</Text>
                     </Pressable>
                   ))}
-                </View>
+                </Animated.View>
+                {/* 2. les actions, en rangées basses, sans sous-titre. */}
+                <Animated.View testID="actions-accueil" style={[s.actions, { opacity: apparition }]}>
+                  {ACTIONS.map((a, i) => (
+                    <Pressable key={a.texte} onPress={a.ouvrir} accessibilityRole="link" accessibilityLabel={a.etiquette}
+                      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.action, i > 0 && s.actionFilet, hovered && { backgroundColor: D.voile }, pressed && enfonce(true)]}>
+                      <Ionicons name={`${a.icone}-outline` as keyof typeof Ionicons.glyphMap} size={20} color={D.encre} accessible={false} importantForAccessibility="no" />
+                      <Text style={s.actionTexte}>{a.texte}</Text>
+                      <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
+                    </Pressable>
+                  ))}
+                </Animated.View>
                 {/* ADR 0013 (25/11/2026) : les alertes locales, à l'ouverture ; 02/12/2026 : sous les quatre cartes. */}
                 {premiere ? null : <BandeauAlertes insee={retenue ? retenue.c : null} />}
 
@@ -716,15 +742,7 @@ export default function Accueil() {
                 {/* Le quiz : une carte pleine largeur, à part des quatre accès (fond civique, bordure d'accent).
                     Sans commune (17/11/2026), il devient l'une des quatre cartes. */}
                 {/* 02/12/2026 : le quiz n'a pas d'autre entrée que l'accueil : sa carte reste, avec ou sans commune. */}
-                {<Pressable onPress={() => router.push("/quiz")} accessibilityRole="link"
-                  accessibilityLabel="Testez votre culture civique : jouer au quiz"
-                  style={({ pressed }) => [s.jeunes, pressed && enfonce(true)]}>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={[s.tuileTexte, { fontSize: 16 }]}>Testez votre culture civique</Text>
-                    <Text style={s.note}>Quatre définitions, une seule juste.</Text>
-                  </View>
-                  <View style={s.jouer}><Text style={s.jouerTexte}>Jouer</Text></View>
-                </Pressable>}
+                {/* 16/12/2026 : le quiz est la sixième tuile (voir ACCES) ; sa carte pleine largeur est retirée. */}
 
 
                 {premiere ? (
@@ -745,7 +763,9 @@ export default function Accueil() {
                     {/* V37 bloc 6 : le rappel de la prochaine élection, s'il tombe dans les 180 jours. */}
                     <RappelElection compact />
                     <DernieresPublications n={2} compact />
-                    {cartes}
+                    {/* 16/12/2026 (accueil compact, ADR 0026) : sur téléphone, le carrousel (100 € de la commune, dernier vote du
+                        député) redisait l'onglet « Aujourd'hui » ; il reste sur tablette. */}
+                    {tablette ? cartes : null}
                   </>
                 )}
                 {/* 28/11/2026 (porteur) : « Suivez Repère » en pied de l'accueil ; rien tant qu'aucune adresse n'est réglée. */}
@@ -854,17 +874,26 @@ const s = feuille(() => StyleSheet.create({
   /* Taille 26 : la pastille « Chercher » passe sous le logo au lieu de sortir de la marge. */
   barreHaut: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2, paddingVertical: PAS * 2 },
   outil: { width: CIBLE, height: CIBLE, alignItems: "center", justifyContent: "center" },
-  tuiles: { flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 },
+  /* 16/12/2026 (ADR 0026) : surfaces subtiles, sans filet ; l'ombre douce du mode (aucune en sombre). */
+  institutions: { flexDirection: "row", gap: PAS * 2 },
+  institution: { flex: 1, minHeight: 96, justifyContent: "space-between", gap: PAS * 2, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: D.carte, ...OMBRE },
+  institutionTete: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  pastilleIcone: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: D.voile },
+  badgeInstitution: { fontFamily: POLICE.titre, fontSize: 12, lineHeight: 16, color: D.encre, paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: D.voile, fontVariant: ["tabular-nums"] },
+  institutionTexte: { fontFamily: POLICE.titre, fontSize: 14, lineHeight: 20, color: D.encre },
+  actions: { borderRadius: RAYON.carte, backgroundColor: D.carte, overflow: "hidden", ...OMBRE },
+  action: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 4 },
+  actionFilet: { borderTopWidth: 1, borderTopColor: D.trait },
+  actionTexte: { flex: 1, fontFamily: POLICE.texteMoyen, fontSize: 16, lineHeight: 24, color: D.encre },
+  slogan: { fontFamily: POLICE.texte, fontSize: 14, lineHeight: 20, color: D.sourd },
   /* Fond D.voile : la teinte demandée par le porteur à 3 unités près, sans couleur hors palette. */
   /* Step Up (25/11/2026) : des cartes aérées, l'icône dans une pastille, une ombre douce au lieu du filet. */
   /* Polish (25/11/2026) : une grille régulière — même hauteur, icône au même endroit, titre sur deux lignes au plus,
      un filet fin au lieu de l'ombre. */
   /* 10/12/2026 (porteur : l'accueil du téléphone en deux écrans) : l'icône sans pastille, au-dessus du texte ; 92 px au
      lieu de 128. L'icône à gauche du texte a été essayée : à 390 px, elle coupait « Trouver mes élus ». */
-  tuile: { width: "48%", flexGrow: 1, minHeight: 92, gap: PAS, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: D.carte, borderWidth: 1, borderColor: D.trait },
   tuileIcone: { width: 40, height: 40, borderRadius: RAYON.bloc, backgroundColor: D.voile, alignItems: "center", justifyContent: "center" },
   tuileTexte: { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 24, color: D.encre },
-  tuileSous: { fontFamily: POLICE.texte, fontSize: 14, lineHeight: 20, color: D.sourd },
   marque: { fontFamily: POLICE.section, fontSize: 20, lineHeight: 24, letterSpacing: -0.3, color: D.encre },
   /* L'action principale : plus haute, filet plus marqué (refonte du 09/11/2026). */
   chercher: { minHeight: 60, borderRadius: RAYON.bloc, backgroundColor: D.carte, borderWidth: 1.5, borderColor: D.sourd, paddingHorizontal: PAS * 6, flexDirection: "row", alignItems: "center", gap: PAS * 3, marginTop: PAS * 4, ...OMBRE },
@@ -916,11 +945,8 @@ const s = feuille(() => StyleSheet.create({
   illustrationPuce: { position: "absolute", width: 40, height: 40, borderRadius: 20, backgroundColor: D.carte, borderWidth: 1, borderColor: D.trait, alignItems: "center", justifyContent: "center" },
   accrocheA: { fontFamily: POLICE.affiche, fontSize: 28, lineHeight: 36, letterSpacing: -0.4, color: D.encre },
   sousTitre: { fontFamily: POLICE.texte, fontSize: 16, lineHeight: 24, color: D.sourd },
-  jouer: { minHeight: 36, paddingHorizontal: PAS * 4, borderRadius: 999, backgroundColor: D.encre, alignItems: "center", justifyContent: "center" },
-  jouerTexte: { fontFamily: POLICE.titre, fontSize: 16, color: D.sol },
   accroche: { fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 30, letterSpacing: -0.2, color: D.encre, marginTop: PAS * 4 },
   soutenir: { minHeight: CIBLE, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2, paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: D.trait, backgroundColor: D.carte, marginTop: PAS * 2 },
-  jeunes: { minHeight: CIBLE + 16, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: 16, backgroundColor: ACCENTS.fondCivique, borderWidth: 1.5, borderColor: ACCENTS.autorite },
   reassurances: { gap: PAS * 2 },
   reassurance: { flexDirection: "row", alignItems: "center", gap: PAS * 2 },
   resultat: {

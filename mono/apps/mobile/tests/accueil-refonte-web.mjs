@@ -33,13 +33,16 @@ verifier(await sous.evaluate(e => getComputedStyle(e).fontSize) === "16px", "le 
 const champ = page.getByLabel(/Où habitez-vous/);
 verifier(await champ.getAttribute("placeholder") === "Votre ville ou code postal", "le champ de recherche dit « Votre ville ou code postal » (plus d'exemple Melun)");
 /* 17/11/2026 (porteur) : sans commune, l'accueil ne contient QUE la recherche, quatre cartes et « Soutenir Repère ». */
-const cartes = ["Présidentielle 2027", "Le Parlement", "Trouver mes élus", "Outils"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
+/* 16/12/2026 (porteur, accueil compact, ADR 0026) : deux étages. Les INSTITUTIONS (présidentielle, Assemblée nationale,
+   Sénat) côte à côte ; les ACTIONS (élus, outils, quiz) en rangées dessous. Le Sénat et l'Assemblée sans commune. */
+const cartes = ["Présidentielle 2027", "Assemblée nationale", "Sénat", "Outils", "Trouver mes élus", "Testez votre culture civique"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
 const soutenir = page.getByTestId("soutenir-accueil");
 const ys = [await y(bonjour), await y(sous), await y(champ), await y(cartes[0]), await y(soutenir)];
 verifier(ys.every((v, i) => i === 0 || v > ys[i - 1]), "ordre : Bonjour, sous-titre, recherche, cartes, Soutenir (" + ys.map(Math.round).join(" < ") + ")");
 verifier((await champ.boundingBox()).y + 60 < 844 / 2 + 100, "la recherche est dans le haut de l'écran");
 const b = await Promise.all(cartes.map(a => a.boundingBox()));
-verifier(b.every(Boolean) && Math.abs(b[0].y - b[1].y) < 2 && Math.abs(b[2].y - b[3].y) < 2 && b[2].y > b[0].y + 20, "quatre cartes en grille 2 x 2");
+verifier(b.every(Boolean) && Math.abs(b[0].y - b[1].y) < 2 && Math.abs(b[1].y - b[2].y) < 2 && b[4].y > b[0].y + 20 && b[3].y > b[4].y && b[5].y > b[3].y,
+  "trois institutions sur une ligne, puis les actions en rangées (élus, outils, quiz)");
 verifier(b.every(r => r.height >= 44 && r.width >= 44) && (await soutenir.boundingBox()).height >= 44, "cartes et Soutenir : 44 px au moins");
 const texte = await page.locator("body").innerText();
 for (const absent of ["Dernières publications", "Melun", "Un exemple", "Thème ", "Aucun compte"])
