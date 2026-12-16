@@ -35,7 +35,7 @@ import { Text, View } from "react-native";
 import { actusFlux, chargerActuellesRss, chargerMairies } from "../../lib/donnees";
 import { router, Stack } from "expo-router";
 import {
-  dateFr, datePublication, decompte, euros, financementProjet, montantCourt, ordinal, parHabitant, phrasePosition,
+  dateFr, decompte, euros, financementProjet, montantCourt, ordinal, parHabitant, phrasePosition,
   repartitionVote, texteDe,
   titreLisible, nomPropre, LIBELLES, copieVoteVide, ETAT_VOTE, estParis, departementDeIndex, repartitionDepenses, phraseDepensesParHabitant, population as populationExercice } from "@repere/core";
 import { Vide } from "../../lib/composants";
@@ -56,14 +56,14 @@ import { faitsAffichables, repereDuJourPour } from "../../lib/repere-jour";
 import { Etiquette } from "../../ui/resume";
 import { Reponse, typo } from "../../ui/reponse";
 import { BarrePart, Repartition } from "../../ui/visuels";
-import { DateDonnee } from "../../ui/fraicheur";
+import { DatePublication } from "../../ui/fraicheur";
 import { CetteSemaineCommune, aujourdhui } from "../../ui/cette-semaine-commune";
 import { SignalerErreur } from "../../ui/contact";
 
 /* VOS DÉCIDEURS (maquette Stitch, 09/11/2026) : composant partagé avec l'accueil (ui/decideurs). */
 import { Decideurs } from "../../ui/decideurs";
 import { prochaineElection } from "../../lib/elections";
-import { BarreBudget, ChiffreQuiCompte } from "../../ui/visuels";
+import { BarreBudget, ChiffreQuiCompte, Depli } from "../../ui/visuels";
 import { deputeParNom, groupeDe, useGroupes } from "../../lib/groupes";
 import { DataBadge } from "../../ui/donnees";
 import { useCouleurVote } from "../../lib/couleur-vote";
@@ -116,7 +116,6 @@ export default function ChezVous() {
       if (bureau) return <CommuneBureau r={r} choix={choix} />;
       const { d } = r;
       const nom = d.nomCommune;
-      const publie = datePublication(r.index);
       const depIndex = departementDeIndex(r.index, d.dep);
       const projet = d.dernierProjet;
       const f = projet ? financementProjet(projet.p) : null;
@@ -145,11 +144,20 @@ export default function ChezVous() {
           {/* VARIANTE A (porteur, 11/11/2026) : le nom de la commune en grand titre, le territoire au-dessus,
              la date de publication dessous. La barre haute ne répète plus le nom. */}
           <Stack.Screen options={{ title: "" }} />
-          <View>
-            <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
+          {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le territoire en micro-badge et la date d'édition
+              (« Éd. 15 déc. 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
+              sur deux lignes. Les états « publication précédente » et « impossible à vérifier » restent dits par le
+              bandeau de fraîcheur de la page (invariant 9). */}
+          <View testID="en-tete-commune" style={{ gap: 2 }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }}>
+              {depIndex ? (
+                <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
+                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{[depIndex.nom, depIndex.region].filter(Boolean).join(" · ")}</Text>
+                </View>
+              ) : null}
+              <DatePublication badge />
+            </View>
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
-            {/* « Publication » et non « mis a jour » : vraie dans les trois etats de l'invariant 9. */}
-            <DateDonnee quoi="Publication Repère" date={publie} testID="date-donnee" />
           </View>
 
           <View style={{ gap: PAS * 3 }}>
@@ -208,7 +216,11 @@ export default function ChezVous() {
           {choix ? (
             <View style={{ gap: PAS }}>
               <QuestionRetenir choix={choix} />
-              <ContexteCommune court code={choix.insee} populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} />
+              {/* 16/12/2026 (porteur, chantier 4.1) : la ligne population, chômage et sources, qui passait sur deux lignes,
+                  se déplie. Ouverte, elle garde sa mention ODbL visible à côté du chômage (décision V8 du 15/12/2026). */}
+              <Depli titre={`Données et sources ${de(nom)}`}>
+                <ContexteCommune court code={choix.insee} populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} />
+              </Depli>
             </View>
           ) : null}
 
