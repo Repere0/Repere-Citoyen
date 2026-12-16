@@ -123,8 +123,8 @@ for (const chemin of ["/chez-vous", "/finances"]) {
   const page = await contexte0.newPage();
   const contexte = contexte0;
   await page.goto(BASE + "/a-venir", { waitUntil: "networkidle" });
-  /* 09/12/2026 (calendrier simplifié) : H3 change de forme. Le titre lu d'abord est le sujet court (règle fixe), deux
-     lignes au plus ; le titre publié, entier, est derrière « Voir le texte officiel » (et non plus « Lire tout »). */
+  /* 16/12/2026 (brief UI/UX, chantier 1) : H3 change encore de forme. Le titre PUBLIÉ s'affiche, deux lignes au plus ;
+     s'il est plus long, « Lire tout » le déplie sur place. Aucun titre coupé sans ce bouton (mesuré au rendu). */
   await deplierCalendrier(page);
   await page.getByTestId("cal-ligne").first().waitFor({ timeout: 20000 });
   const lignes = await page.getByTestId("cal-titre").evaluateAll(els => els.map(e => {
@@ -134,15 +134,17 @@ for (const chemin of ["/chez-vous", "/finances"]) {
   const max = Math.max(...lignes);
   verifier(lignes.length >= 6, `H3 · ${lignes.length} titres de séance mesurés`);
   verifier(max <= 2, `H3 · aucun titre de séance au-delà de 2 lignes (max ${max})`);
-  const boutons = page.getByRole("button", { name: /^Voir le texte officiel/ });
+  const coupes = await page.getByTestId("cal-ligne").evaluateAll(ls => ls.filter(l => {
+    const t = l.querySelector('[data-testid="cal-titre"]');
+    return !t || ((t.scrollHeight > t.clientHeight + 2 || t.scrollWidth > t.clientWidth + 2) && !/Lire tout/.test(l.textContent));
+  }).length);
+  verifier(coupes === 0, `H3 · aucun titre coupé sans « Lire tout » (${coupes})`);
+  const boutons = page.getByRole("button", { name: "Lire tout le titre" });
   const n = await boutons.count();
-  verifier(n > 0, `H3 · « Voir le texte officiel » est proposé sur les titres longs (${n})`);
+  verifier(n > 0, `H3 · « Lire tout » est proposé sur les titres longs (${n})`);
   if (n) {
     const b = await boutons.first().boundingBox();
-    verifier(b && b.height >= 44, `H3 · « Voir le texte officiel » : cible de 44 px au moins (${b && Math.round(b.height)})`);
-    await boutons.first().click();
-    await page.waitForTimeout(300);
-    verifier(await page.getByTestId("cal-titre-officiel").count() >= 1, "H3 · le titre publié, entier, s'affiche");
+    verifier(b && b.height >= 44, `H3 · « Lire tout » : cible de 44 px au moins (${b && Math.round(b.height)})`);
   }
   if (CAP) await page.screenshot({ path: `${CAP}/hotfix-calendrier.png` });
   await contexte.close();

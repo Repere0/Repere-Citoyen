@@ -18,10 +18,14 @@
  * Par journee, @repere/core (regrouperParJour) : meme regle que le site. */
 import { DroiteEnTete } from "../../ui/reglages";
 import { useRef, useState, type ComponentRef } from "react";
-import { Animated, Pressable, Text, View } from "react-native";
+import { Animated, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { TitreDepliable } from "../../ui/titre-depliable";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
+import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { router, Stack } from "expo-router";
 import {
-  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, sujetCourt, THEMES_CALENDRIER, themesDuRendezVous,
+  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous,
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
@@ -50,7 +54,8 @@ import { useTheme } from "../../lib/themeChoix";
 
 type Ev = { titre: string; debut: string; institution: string; categorie?: string; lieu?: string; description?: string; source: Record<string, string> };
 type Groupe = { jour: string; institution: string; titre: string; debut: string; debuts: string[]; fins?: (string | null)[]; seances: number;
-  categorie: string | null; lieu: string | null; points: string[] | null; textesLibres: string[]; dossiers?: string[] };
+  categorie: string | null; lieu: string | null; points: string[] | null; textesLibres: string[]; dossiers?: string[]; url?: string | null;
+  source?: Record<string, string> };
 
 const JOURS_OUVERTS = 3;
 const LETTRES = ["L", "M", "M", "J", "V", "S", "D"];
@@ -103,62 +108,101 @@ function NoeudJour({ iso, rang }: { iso: string; rang: number }) {
   );
 }
 
-function Ligne({ g, resumes }: { g: Groupe; resumes: unknown }) {
-  /* espaces insecables dans chaque heure : « 21 h 30 » ne se coupe jamais (vu sur capture) */
-  /* debut et fin de chaque seance, au meme rang. Fin absente : on l'ecrit, on ne la
-     devine pas (doctrine du vide, invariant 5). */
-  const heures = g.debuts.map((x, i) => {
+/* espaces insecables dans chaque heure : « 21 h 30 » ne se coupe jamais (vu sur capture) */
+/* debut et fin de chaque seance, au meme rang. Fin absente : on l'ecrit, on ne la devine pas (doctrine du vide, invariant 5). */
+function heuresDe(g: Groupe): string {
+  return g.debuts.map((x, i) => {
     const debut = heureFr(x);
     if (!debut) return "";
     const fin = g.fins && g.fins[i] ? heureFr(g.fins[i]) : "";
-    return (fin ? `${debut} à ${fin}` : debut).replace(/ /g, " ");
+    return (fin ? `${debut} à ${fin}` : debut).replace(/ /g, "\u00a0");
   }).filter(Boolean).join(", ");
+}
+const metaDe = (g: Groupe) => [g.institution, g.categorie, g.lieu].filter(Boolean).join(" · ");
+
+/* UNE LIGNE DU CALENDRIER (porteur, 16/12/2026, brief UI/UX, chantiers 1 et 2). Le titre PUBLIÉ, entier, sur deux lignes
+   au plus avec « Lire tout » (TitreDepliable, mesuré au rendu) : plus de sujet abrégé par « … ». Toute la ligne ouvre
+   la fiche du rendez-vous (heures, lieu, organe, ordre du jour complet, explication, lien officiel). Plus de « + »
+   isolés sous la ligne : l'ordre du jour et le reste sont dans la fiche, annoncés par une ligne courte. */
+function Ligne({ g, ouvrir, resumes }: { g: Groupe; ouvrir: (g: Groupe) => void; resumes: unknown }) {
+  const heures = heuresDe(g);
+  const plus = [
+    g.points && g.points.length ? `${g.points.length} ${g.points.length > 1 ? "autres points" : "autre point"} à l'ordre du jour` : null,
+    g.seances > 1 ? `${g.seances} séances ce jour-là` : null,
+  ].filter(Boolean).join(" · ");
   return (
-    /* V35 bloc 2 (D68) : une séance se lit heure > titre > institution ; le jour est porté par le bloc. */
-    /* 07/11/2026 : une frise verticale ; à gauche l'icône de l'institution sur un fil, à droite l'heure en chiffres. */
+    /* 07/11/2026 : une frise verticale ; à gauche l'icône de l'institution sur un fil. */
     <View testID="cal-ligne" style={{ flexDirection: "row", gap: PAS * 3 }}>
-      {/* 26/11/2026 (porteur) : l'icône posée SUR le fil — le fil passe derrière, centré, sans coupure ; le rond a un
-          filet pour se détacher du fil. */}
-      {/* 02/12/2026 (porteur : « des icônes plus grosses pour différencier les types ») : 40 px et un pictogramme de 20,
-          sans couleur nouvelle (invariant 7 : une couleur coderait un sens ; le type reste écrit sous le titre). */}
+      {/* 02/12/2026 : le pictogramme dit le TYPE de réunion, d'après la catégorie publiée ; sans couleur nouvelle (invariant 7). */}
       <View style={{ alignItems: "center", width: 40 }}>
         <View style={{ position: "absolute", top: 0, bottom: 0, width: 2, left: 19, backgroundColor: couleurs.trait }} />
         <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, alignItems: "center", justifyContent: "center" }}>
-          {/* 02/12/2026 (refonte) : le pictogramme dit le TYPE de réunion, d'après la catégorie publiée par la source ; sans
-              catégorie reconnue, celui de l'institution. L'institution reste écrite sous le titre. */}
           <Ionicons name={/^Séance publique$/.test(g.categorie || "") ? "mic-outline" : /commission/i.test(g.categorie || "") ? "people-outline" : g.institution === "Sénat" ? "library-outline" : "business-outline"} size={20} testID="picto-seance" color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
       </View>
-      <View style={{ flex: 1, gap: 2, paddingTop: PAS, paddingBottom: PAS * 4 }}>
-      {/* Retour iPhone (11/11/2026) : l'heure ne doit plus écraser le titre. Le titre (17 px, encre) se lit
-          d'abord ; l'heure passe dessous, en 13 px gris. */}
-      {/* 28/11/2026 (hotfix H3) : deux lignes au plus, « Lire tout » déplie (titres de 4 à 11 lignes mesurés). */}
-      {/* 09/12/2026 (porteur, calendrier simplifié) : le sujet court d'abord (règle fixe, core/calendrier.js : jamais
-          réécrit), le titre publié derrière « Voir le texte officiel », mot pour mot. */}
-      <Text testID="cal-titre" style={TYPO.reponse}>{sujetCourt(g.titre)}</Text>
-      {sujetCourt(g.titre) !== g.titre.trim().replace(/\.\s*$/, "") ? (
-        <Depli titre="Voir le texte officiel">
-          <Text testID="cal-titre-officiel" style={TYPO.note}>{g.titre}</Text>
-        </Depli>
-      ) : null}
-      <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{heures || "Heure non publiée"}</Text>
-      <Text style={TYPO.note}>
-        {[g.institution, g.categorie, g.lieu, g.seances > 1 ? `${g.seances} séances ce jour-là` : null].filter(Boolean).join(" · ")}
-      </Text>
-      {g.points && g.points.length ? (
-        <Depli titre={`+ ${g.points.length} ${g.points.length > 1 ? "autres points" : "autre point"} à l'ordre du jour`}>
-          {g.points.map((p, k) => <Text key={k} style={TYPO.note}>• {p}</Text>)}
-        </Depli>
-      ) : null}
-      {g.textesLibres.length ? (
-        <Depli titre="En savoir plus">
-          {g.textesLibres.map((t, k) => <Text key={k} style={TYPO.note}>{t}</Text>)}
-        </Depli>
-      ) : null}
-      {/* 27/11/2026 : l'explication relue du dossier de la séance, s'il y en a une ; sinon, rien. */}
-      <ExpliquerDesDossiers index={resumes} dossiers={g.dossiers} />
+      <View style={{ flex: 1, paddingBottom: PAS * 3 }}>
+        <TitreDepliable testID="cal-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={TYPO.reponse}
+          lien={{ onPress: () => ouvrir(g), etiquette: `${heures || "Heure non publiée"}, ${metaDe(g)} : ${g.titre}. Ouvrir la fiche`,
+            avant: <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{heures || "Heure non publiée"}</Text> }} />
+        <Text style={TYPO.note}>{metaDe(g)}</Text>
+        {plus ? <Text style={TYPO.note} testID="cal-plus">{plus} : dans la fiche.</Text> : null}
+        {/* 27/11/2026 : l'explication relue du dossier de la séance, s'il y en a une ; une action utile, gardée sur la ligne. */}
+        <ExpliquerDesDossiers index={resumes} dossiers={g.dossiers} />
       </View>
     </View>
+  );
+}
+
+/* LA FICHE D'UN RENDEZ-VOUS (16/12/2026). Tout ce que la source publie, rien de plus : titre officiel entier, jour, heures,
+   organe, type, lieu, ordre du jour, textes libres, explication relue du dossier s'il y en a une, lien officiel et source. */
+function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () => void; resumes: unknown }) {
+  const marges = useSafeAreaInsets();
+  if (!g) return null;
+  const heures = heuresDe(g);
+  const lien = g.url || (g.source && /^https:\/\//.test(g.source.url || "") ? g.source.url : null);
+  const champ = (libelle: string, valeur?: string | null) => (valeur ? (
+    <View style={{ gap: 2 }}><Text style={TYPO.micro}>{libelle}</Text><Text style={TYPO.corps}>{valeur}</Text></View>
+  ) : null);
+  return (
+    <Modal visible animationType="slide" onRequestClose={fermer}>
+      <View testID="fiche-rdv" style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
+        <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
+          <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>
+          <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
+            style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
+            <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        </View>
+        <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
+          <Text style={TYPO.question} {...niveauTitre(1)} testID="fiche-rdv-titre">{g.titre}</Text>
+          {champ("Jour", majuscule(jourFr(g.jour) || g.jour))}
+          {champ("Heures", heures || "Heure non publiée par la source")}
+          {champ("Organe", g.institution)}
+          {champ("Type de réunion", g.categorie)}
+          {champ("Lieu", g.lieu)}
+          {g.points && g.points.length ? (
+            <View style={{ gap: PAS }}>
+              <Text style={TYPO.micro}>Autres points à l'ordre du jour</Text>
+              {g.points.map((p, k) => <Text key={k} style={TYPO.corps}>• {p}</Text>)}
+            </View>
+          ) : null}
+          {g.textesLibres.length ? (
+            <View style={{ gap: PAS }}>
+              <Text style={TYPO.micro}>Précisions publiées</Text>
+              {g.textesLibres.map((t, k) => <Text key={k} style={TYPO.corps}>{t}</Text>)}
+            </View>
+          ) : null}
+          <ExpliquerDesDossiers index={resumes} dossiers={g.dossiers} />
+          {lien ? (
+            <Pressable onPress={() => ouvrirLien(lien)} accessibilityRole="link" accessibilityLabel={`Voir l'agenda officiel ${g.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"}, ouvre un site externe`}
+              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+              <Text style={TYPO.lien}>{`Voir l'agenda officiel ${g.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} ↗`}</Text>
+            </Pressable>
+          ) : null}
+          <Text style={TYPO.micro}>Sous réserve de modification : l'agenda peut changer, le site officiel fait foi.</Text>
+        </ScrollView>
+      </View>
+    </Modal>
   );
 }
 
@@ -217,6 +261,7 @@ export default function AVenir() {
   const [suite, setSuite] = useState(false);
   /* 27/11/2026 : les explications publiées, lues une fois pour toutes les séances de l'écran. */
   const resumes = useResumesClairs();
+  const [fiche, setFiche] = useState<Groupe | null>(null);
   return (
     <AvecDonnees rendu={r => {
       const { d } = r;
@@ -279,11 +324,11 @@ export default function AVenir() {
             source={lues.map(x => ligneSource({ producteur: x.source.producteur_affiche || x.source.producteur, maj: x.source.releve_le })).filter(Boolean).join(" ")} /></DroiteEnTete> }} />
           {/* En-tête compact (porteur, 09/11/2026) : le titre, une ligne qui dit que l'agenda est national,
               puis directement la frise des jours. */}
+          {/* 16/12/2026 (brief UI/UX, chantier 2) : un titre et une ligne ; « Ce qui a été publié cette semaine » descend avec
+              les liens du pied de l'écran (il parle du passé, l'écran de ce qui vient). */}
           <View style={{ gap: PAS }}>
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
-            {/* 09/12/2026 (porteur, lot 2 de la V2) : ce qui a été publié, en regard de ce qui est annoncé. */}
-            <LienFleche testID="lien-semaine" texte="Ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
           </View>
 
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
@@ -309,10 +354,13 @@ export default function AVenir() {
                 const heure = heureFr(g.debuts[0] || g.debut);
                 return (
                   /* 09/12/2026 (porteur) : une phrase, lisible sans défiler : « Aujourd'hui : Examen du PLF 2027 ». */
-                  <View testID="cal-prochain" accessible accessibilityLabel={`Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}. ${g.titre}. ${g.institution}.`}
-                    style={{ gap: PAS, paddingVertical: PAS * 4, paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
-                    <Text style={TYPO.reponse} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{quandCourt} : </Text>{sujetCourt(g.titre)}</Text>
-                    <Text style={TYPO.note}>{[heure ? heure.replace(/ /g, "\u00a0") : null, g.institution].filter(Boolean).join(" · ")}</Text>
+                  <View testID="cal-prochain" style={{ paddingVertical: PAS * 3, paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+                    {/* 16/12/2026 (brief, chantier 2) : la carte entière ouvre la fiche ; le titre publié entier, deux lignes au
+                        plus et « Lire tout » ; l'heure, l'organe et le type sur une ligne. */}
+                    <TitreDepliable testID="cal-prochain-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={TYPO.reponse}
+                      lien={{ onPress: () => setFiche(g), etiquette: `Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}, ${metaDe(g)}. ${g.titre}. Ouvrir la fiche`,
+                        avant: <Text style={[TYPO.etiquette, { color: couleurs.encre }]}>{[quandCourt, heure ? heure.replace(/ /g, "\u00a0") : null].filter(Boolean).join(" · ")}</Text> }} />
+                    <Text style={TYPO.note}>{metaDe(g)}</Text>
                   </View>
                 );
               })() : null}
@@ -381,14 +429,14 @@ export default function AVenir() {
                     <NoeudJour iso={iso} rang={rang} />
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text {...niveauTitre(2)} style={[TYPO.corps, { fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
-                      {ouvert ? null : <Text style={TYPO.note} numberOfLines={1}>{`${items.length} rendez-vous · ${sujetCourt(items[0].titre)}`}</Text>}
+                      {ouvert ? null : <Text style={TYPO.note}>{`${items.length} rendez-vous · ${[...new Set(items.map(x => x.institution === "Sénat" ? "Sénat" : "Assemblée nationale"))].join(" et ")}`}</Text>}
                     </View>
                     <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
                   </Pressable>
                   {ouvert ? parMoment(items).map(([moment, liste]) => (
                     <View key={moment} style={{ gap: PAS * 4 }}>
                       <Text {...niveauTitre(2)} style={[TYPO.etiquette, { paddingTop: PAS * 2 }]}>{moment}</Text>
-                      {liste.map((g, i) => <Ligne key={g.debut + i} g={g} resumes={resumes} />)}
+                      {liste.map((g, i) => <Ligne key={g.debut + i} g={g} ouvrir={setFiche} resumes={resumes} />)}
                     </View>
                   )) : null}
                 </Carte>
@@ -442,8 +490,10 @@ export default function AVenir() {
             </>
           )}
 
+          <FicheRendezVous g={fiche} fermer={() => setFiche(null)} resumes={resumes} />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
           <View style={{ gap: 0 }}>
+            <LienFleche testID="lien-semaine" icone="newspaper-outline" texte="Ce qui a été publié cette semaine" etiquette="Ouvrir ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
             <LienFleche icone="git-network-outline" texte="Comment une loi devient loi" etiquette={`Ouvrir : comment une loi devient loi, ${ETAPES_LOI.length} étapes`} onPress={() => router.push("/procedure")} />
             <LienFleche icone="help-circle-outline" texte="Questions au Gouvernement" etiquette="Ouvrir les Questions au Gouvernement" onPress={() => router.push("/scrutins?mode=qag")} />
             <LienFleche icone="book-outline" texte="Dictionnaire citoyen" etiquette="Ouvrir le dictionnaire citoyen" onPress={() => router.push("/dictionnaire")} />

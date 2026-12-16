@@ -7,10 +7,15 @@
  * Le seuil est un nombre de caractères, pas une mesure de rendu : à 390 px, une ligne de 17 px tient environ 35 caractères,
  * deux lignes environ 70. À 60, un titre qui pourrait passer sur trois lignes a toujours son bouton ; un titre court n'en a
  * jamais. Sur grand écran, un titre de 61 caractères peut avoir un bouton qui ne déplie rien : c'est le prix d'une règle
- * qui ne dépend pas du moteur de rendu. */
-import { useState, type ReactNode } from "react";
+ * qui ne dépend pas du moteur de rendu.
+ *
+ * MESURE DU RENDU EN PLUS DU SEUIL (porteur, 16/12/2026, brief UI/UX, chantier 1 : « ne pas se fier uniquement au seuil
+ * de 60 caractères »). Sous le seuil, le titre est mesuré une fois rendu : s'il fait plus de deux lignes (grande police
+ * du confort de lecture, colonne étroite), il est replié et « Lire tout » apparaît. Le titre garde tout son texte, que
+ * le lecteur d'écran lit en entier. */
+import { useEffect, useState, type ReactNode } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, Text, TextStyle, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextStyle, View } from "react-native";
 import { CIBLE, couleurs, POLICE, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
@@ -23,8 +28,16 @@ export function TitreDepliable({ texte, style, testID, lien }: {
   texte: string; style: TextStyle; testID?: string; lien?: { onPress: () => void; etiquette: string; avant?: ReactNode };
 }) {
   const [ouvert, setOuvert] = useState(false);
-  const long = (texte || "").length > SEUIL_TITRE_LONG;
-  const titre = <Text testID={testID} style={style} numberOfLines={long && !ouvert ? 2 : undefined}>{texte}</Text>;
+  const [deborde, setDeborde] = useState(false);
+  useEffect(() => { setDeborde(false); }, [texte]);
+  const long = (texte || "").length > SEUIL_TITRE_LONG || deborde;
+  const ligne = Number(StyleSheet.flatten(style)?.lineHeight) || 24;
+  /* Sous le seuil, le titre est d'abord rendu sans limite : sa hauteur dit son nombre de lignes. Plus de deux lignes :
+     il est replié et « Lire tout » apparaît. Une fois vu trop long, il le reste (jusqu'à un autre texte). */
+  const titre = (
+    <Text testID={testID} style={style} numberOfLines={long && !ouvert ? 2 : undefined}
+      onLayout={long ? undefined : e => { if (e.nativeEvent.layout.height > ligne * 2 + 2) setDeborde(true); }}>{texte}</Text>
+  );
   return (
     <View>
       {lien ? (
@@ -39,7 +52,7 @@ export function TitreDepliable({ texte, style, testID, lien }: {
       ) : titre}
       {long ? (
         <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
-          accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+          accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} testID="lire-tout" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
           <Text style={[TYPO.note, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>{ouvert ? "Réduire" : "Lire tout"}</Text>
         </Pressable>
