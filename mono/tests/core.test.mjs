@@ -11,7 +11,7 @@ import path from "node:path";
 import {
   dateFr, jourFr, euros, titreLisible, procedure, decompte, positionsFiables, positionSur,
   calculerFaits, valeur, rapports, dernierExercice, evolution, deriverAujourdhui,
-  mots, motsCible, correspond, trouverCommunes, elusDepartement, chaineDecision, listeFr, departementDe,
+  mots, motsCible, correspond, trouverCommunes, elusDepartement, chaineDecision, listeFr, departementDe, normaliserSautsDeLigne,
 } from "../packages/core/src/index.js";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
@@ -53,6 +53,12 @@ test("core — un scrutin se lit sans rien reformuler", () => {
   assert.equal(titreLisible(t), "Projet de loi relatif à la protection des enfants");
   assert.equal(procedure(t), "première lecture");
   assert.equal(decompte({ pour: 378, contre: 7, abstentions: 173 }), "378 pour, 7 contre, 173 abstentions");
+});
+
+test("format — les espaces autour des sauts de ligne deviennent un espace", () => {
+  assert.equal(normaliserSautsDeLigne("  texte \t\n \n suivant  "), "  texte suivant  ");
+  assert.equal(normaliserSautsDeLigne("sans saut\tde ligne"), "sans saut\tde ligne");
+  assert.equal(normaliserSautsDeLigne("retour\rseul"), "retour\rseul");
 });
 
 test("core — calendrier vide dans deux semaines : le dernier rendez-vous passe est donne, pas inventé (V34 bloc 6)", () => {
