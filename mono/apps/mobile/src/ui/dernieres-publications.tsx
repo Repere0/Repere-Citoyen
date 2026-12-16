@@ -13,6 +13,7 @@
  * - la date affichee est celle du fait (le vote, la decision), dite comme telle, et non
  *   une date de publication par Repere, que les fichiers ne portent pas entree par entree.
  * L'accueil est toujours sombre : la carte lit la palette sombre. */
+import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { ageReleve, dateFr, titreLisible } from "@repere/core";
@@ -60,7 +61,8 @@ export function DernieresPublications({ n = 3, compact = false }: { n?: number; 
             {/* « compact » (porteur, 10/12/2026, accueil en deux écrans) : la date du fait seule, sur une ligne ; « il y a N jours »
                 s'en déduit et poussait la ligne sur deux. */}
             <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{!compact && age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
-            <Text style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} numberOfLines={2}>{x.texte}</Text>
+            {/* 16/12/2026 (brief UI/UX, chantier 1) : deux lignes au plus, et « Lire tout » quand le titre dépasse. */}
+            <TitreDepliable texte={x.texte} style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} />
           </View>
         );
       })}

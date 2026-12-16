@@ -2,6 +2,7 @@
  * Aucune notification poussée, aucun serveur : à l'ouverture, on compare les fichiers publics déjà publiés
  * aux sujets choisis (core/alertes.js). Une seule demande, douce et refusable, tant que `alertes` vaut null ;
  * « Non merci » écrit [] et la demande ne revient pas. Sans nouveauté : une phrase vraie, pas de cadre vide. */
+import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -80,7 +81,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
       {liste.slice(0, 4).map((x, i) => (
         <View key={i} style={{ gap: 2 }}>
           <Text style={TYPO.note}>{LIBELLE_ALERTE[x.sujet as keyof typeof LIBELLE_ALERTE]}{x.sujet === "elections" ? "" : ` · ${dateFr(x.d)}`}</Text>
-          <Text style={TYPO.corps} numberOfLines={2}>{x.texte}</Text>
+          <TitreDepliable texte={x.texte} style={TYPO.corps} />
         </View>
       ))}
       <Text style={TYPO.micro}>Publié ces {FENETRE_ALERTES_JOURS} derniers jours, d'après les fichiers de Repère. Aucune notification n'est envoyée.</Text>
