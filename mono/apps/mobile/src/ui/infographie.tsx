@@ -14,6 +14,7 @@ import { couleurs, JAUGE, PAS, POLICE, TYPO } from "../lib/theme";
 import { rapportContraste } from "../lib/palette";
 import { PastilleSource, type InfoSource } from "./source";
 import { niveauTitre } from "./titre";
+import { Depli } from "./visuels";
 
 export function Infographie({ titre, phrase, alt, methode, limites, source, testID, children }: {
   titre: string; phrase: string; alt: string; methode: string; limites: string; source: InfoSource | null;
@@ -27,7 +28,11 @@ export function Infographie({ titre, phrase, alt, methode, limites, source, test
       <View accessible accessibilityRole="image" accessibilityLabel={alt} testID={testID ? `${testID}-dessin` : undefined}>
         {children}
       </View>
-      <Text testID={testID ? `${testID}-methode` : undefined} style={TYPO.micro}>{`Méthode : ${methode} Limites : ${limites}`}</Text>
+      {/* 16/12/2026 (porteur, chantier 2) : la méthode et les limites ne font plus un pavé sous le dessin. À l'écran : la
+          phrase, le dessin, sa légende et la source ; le reste se déplie. */}
+      <Depli titre="Comprendre ce graphique : sources et méthode">
+        <Text testID={testID ? `${testID}-methode` : undefined} style={TYPO.note}>{`Méthode : ${methode} Limites : ${limites}`}</Text>
+      </Depli>
       <PastilleSource source={source} />
     </View>
   );
@@ -73,16 +78,27 @@ export function CascadeBudget({ etapes, ecart }: { etapes: Etape[]; ecart: numbe
    en bas, puis investissement, puis autres), le total écrit au-dessus, et la médiane de la strate de la commune pour
    CET exercice, en trait pointillé sur la colonne. Une légende nomme les trois parts (jamais la couleur seule). */
 type Barre = { an: string; salaires: number; investissement: number; autres: number; total: number; mediane: number | null };
-export function EvolutionEmpilee({ barres }: { barres: Barre[] }) {
+/* `absentes` (16/12/2026, porteur) : les exercices entre deux colonnes que Repère n'a pas. Plus de trou muet : une colonne
+   vide, en pointillé, porte l'année et le mot « absent », et une ligne sous le dessin dit pourquoi. */
+export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; absentes?: string[] }) {
   const HAUT = 160;
+  const colonnes: ({ type: "barre"; b: Barre } | { type: "absente"; an: string })[] = [
+    ...barres.map(b => ({ type: "barre" as const, b })), ...absentes.map(an => ({ type: "absente" as const, an }))]
+    .sort((x, y) => (x.type === "barre" ? x.b.an : x.an).localeCompare(y.type === "barre" ? y.b.an : y.an));
+  const large = colonnes.length > 4 ? 56 : 72;
   const max = Math.max(...barres.map(b => Math.max(b.total, b.mediane ?? 0))) || 1;
   const h = (v: number) => (v / max) * HAUT;
   const parts = [["salaires", "Salaires", JAUGE.salaires], ["investissement", "Investissement", JAUGE.investissement], ["autres", "Autres dépenses", JAUGE.autres]] as const;
   return (
     <View style={{ gap: PAS * 3 }}>
       <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-around", height: HAUT + 28, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
-        {barres.map(b => (
-          <View key={b.an} testID={`evolution-${b.an}`} style={{ alignItems: "center", width: 72 }}>
+        {colonnes.map(c => c.type === "absente" ? (
+          <View key={c.an} testID={`evolution-absente-${c.an}`} style={{ alignItems: "center", justifyContent: "flex-end", width: large, height: HAUT + 28 }}>
+            <Text style={[TYPO.micro, { marginBottom: PAS }]}>absent</Text>
+            <View style={{ width: 32, height: HAUT / 3, borderWidth: 1, borderStyle: "dashed", borderColor: couleurs.sourd, borderBottomWidth: 0, borderTopLeftRadius: 2, borderTopRightRadius: 2 }} />
+          </View>
+        ) : (({ b }) => (
+          <View key={b.an} testID={`evolution-${b.an}`} style={{ alignItems: "center", width: large }}>
             <Text style={[TYPO.note, { color: couleurs.encre, fontVariant: ["tabular-nums"], marginBottom: PAS }]}>{euros(b.total)}</Text>
             <View style={{ width: 44, height: h(b.total), flexDirection: "column-reverse", gap: 2 }}>
               {parts.map(([cle, , fond]) => (
@@ -94,11 +110,15 @@ export function EvolutionEmpilee({ barres }: { barres: Barre[] }) {
               <View testID={`mediane-${b.an}`} style={{ position: "absolute", bottom: h(b.mediane), left: 4, right: 4, borderTopWidth: 2, borderStyle: "dashed", borderColor: couleurs.encre }} />
             ) : null}
           </View>
-        ))}
+        ))(c))}
       </View>
       <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
-        {barres.map(b => <Text key={b.an} style={[TYPO.note, { width: 72, textAlign: "center", color: couleurs.encre }]}>{b.an}</Text>)}
+        {colonnes.map(c => { const an = c.type === "barre" ? c.b.an : c.an;
+          return <Text key={an} style={[TYPO.note, { width: large, textAlign: "center", color: c.type === "barre" ? couleurs.encre : couleurs.sourd }]}>{an}</Text>; })}
       </View>
+      {absentes.length ? (
+        <Text testID="evolution-absentes" style={TYPO.micro}>{`${absentes.join(" et ")} : comptes pas encore repris par Repère, la colonne est laissée vide.`}</Text>
+      ) : null}
       <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 3, rowGap: PAS }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {parts.map(([cle, libelle, fond]) => (
           <View key={cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>

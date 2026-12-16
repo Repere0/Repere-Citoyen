@@ -46,7 +46,10 @@ test("pied de page : un composant, une bordure fine au-dessus ; « Site officiel
 
 /* ── 4. Finances, 5. bulle ── */
 test("Finances : « projets aidés » en ligne compacte avec une flèche", () => {
-  assert.match(lire("src/app/(onglets)/finances.tsx") + lire("src/ui/ecran-argent.tsx"), /<LienFleche texte=\{`\$\{listeProjets\.length\}[^`]*par l'État`\}/);
+  /* 16/12/2026 (porteur, chantier 1) : la ligne fléchée est devenue le bouton de l'aperçu des projets (ui/projets-aides.tsx),
+     remonté sous le chiffre héros ; Finances rend cet aperçu. */
+  assert.match(lire("src/ui/projets-aides.tsx"), /<LienFleche texte=\{liste\.length > 1 \? `Voir les \$\{liste\.length\} projets`/);
+  assert.match(lire("src/ui/ecran-argent.tsx"), /<ApercuProjets liste=\{listeProjets\}/);
 });
 test("bulle « Votre commune » : bouton contour avec flèche, plus de masse blanche", () => {
   assert.match(lire("src/app/index.tsx"), /<BoutonContour texte=\{`Voir ce qui se passe à \$\{nomRetenue\}`\}/);

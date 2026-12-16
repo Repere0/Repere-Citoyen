@@ -37,6 +37,7 @@ import { enfonce } from "../mouvement";
 import { SignalerErreur } from "../contact";
 import { PartageBudget } from "../partage/partage-budget";
 import { DroiteEnTete } from "../reglages";
+import { titreProjet, totalAides, type Projet } from "../../lib/projets";
 
 type Pret = Extract<EtatCommune, { pret: true }>;
 
@@ -94,15 +95,19 @@ function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }
 }
 
 /* Un accordéon fermé par défaut : la carte garde sa hauteur, le lecteur déplie s'il veut plus (porteur, 10/12/2026). */
-function Details({ children }: { children: ReactNode }) {
+function Details({ children, aDroite }: { children: ReactNode; aDroite?: ReactNode }) {
   const [ouvert, setOuvert] = useState(false);
   return (
     <View style={{ gap: PAS * 4 }}>
+      {/* `aDroite` (16/12/2026) : un lien posé sur la même ligne que l'accordéon, sans ajouter de hauteur à la carte. */}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 4 }}>
       <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} testID="budget-details"
         style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
         <Text style={TYPO.lien}>{ouvert ? "Moins de détails" : "Plus de détails sur le budget"}</Text>
         <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
       </Pressable>
+      {aDroite}
+      </View>
       {ouvert ? children : null}
     </View>
   );
@@ -118,7 +123,9 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const maire = d.fiche && d.fiche.maire && d.fiche.maire.nom ? d.fiche.maire.nom : null;
   const vote = d.dernierVote;
   const { faits, sources } = repereDuJourPour(r, nom, choix ? choix.insee : "", "france");
-  const projets = ((d.faits || []) as { type: string; p?: { intitule?: string; annee?: string | number } }[]).filter(x => x.type === "projet" && x.p).slice(0, 3);
+  const tousProjets = ((d.faits || []) as { type: string; p?: Projet }[]).filter(x => x.type === "projet" && x.p);
+  const projets = tousProjets.slice(0, 3);
+  const totalProjets = montantCourt(totalAides(tousProjets.map(x => x.p as Projet)));
   const agglo = d.fiche && d.fiche.agglo && d.fiche.agglo.nom ? nomPropre(d.fiche.agglo.nom) : null;
   const filet = useFiletCarte();
   return (
@@ -183,7 +190,18 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
           {/* 10/12/2026 (porteur : « jamais de barre de défilement dans une carte ») : mesuré à 1 440 x 900 sur Melun, le
               budget dépassait sa carte de 363 px. L'évolution, les projets aidés et « En clair » passent dans un accordéon. */}
-          {(d.exercice && hab && hab.depenses !== null) || projets.length ? <Details>
+          {/* 16/12/2026 (porteur, chantier 1) : les projets aidés ne restent plus cachés dans l'accordéon : une ligne visible,
+              sur la même ligne que « Plus de détails » (la page ne doit pas défiler à 1 440 x 900, bureau-web.mjs). */}
+          {(d.exercice && hab && hab.depenses !== null) || projets.length ? <Details aDroite={tousProjets.length ? (
+            <Pressable testID="ligne-projets-bureau" onPress={() => router.push({ pathname: "/finances", params: { detail: "1", liste: "projets" } })}
+              accessibilityRole="link" accessibilityLabel={`Voir les ${tousProjets.length} projets aidés par l'État à ${nom}${totalProjets ? `, ${totalProjets.texte} d'aides (somme : calcul Repère)` : ""}`}
+              style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2,
+                paddingHorizontal: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: hovered ? couleurs.voile : "transparent", ...enfonce(pressed) })}>
+              <Ionicons name="construct-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+              <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{`${tousProjets.length} projet${tousProjets.length > 1 ? "s" : ""} aidé${tousProjets.length > 1 ? "s" : ""} par l'État`}</Text>
+              <Ionicons name="chevron-forward" size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+            </Pressable>
+          ) : null}>
           {d.exercice && hab && hab.depenses !== null ? <Evolution comptes={d.fiche?.comptes} /> : null}
           {d.exercice && hab && hab.depenses !== null ? <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" /> : null}
           {projets.length ? (
@@ -193,7 +211,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                 const f = financementProjet(x.p);
                 /* V10.1 P1-2 (15/12/2026) : le navigateur coupait l'intitulé à deux lignes au milieu d'un mot (mesuré). Il est
                    abrégé à la fin d'un mot (extraitIntitule) ; le lecteur d'écran entend l'intitulé entier. */
-                const entier = String(x.p?.intitule || "");
+                const entier = titreProjet(String(x.p?.intitule || ""));
                 const suite = `${x.p?.annee ? ` (${x.p.annee})` : ""}${(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}`;
                 return <Text key={i} testID="projet-bureau" style={TYPO.corps} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
               })}

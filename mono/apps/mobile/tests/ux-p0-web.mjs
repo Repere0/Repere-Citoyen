@@ -94,7 +94,11 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   {
     await onglet(page, "Finances");
     const f = await contenu(page);
-    verifier(f.h > 0 && f.h <= 2 * 844, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : ${f.h} px, soit ${(f.h / 844).toFixed(1)} écran(s), pour 2 au plus`);
+    /* 16/12/2026 (ADR 0027) : l'aperçu des projets aidés remonte sous le chiffre héros ; avec des projets publiés, le
+       plafond passe à 1 900 px (mesure : Melun 1 853, Paris 1 833). Sans projet, il reste à deux écrans. */
+    const aProjets = await page.getByTestId("apercu-projets").count() > 0;
+    const plafond = aProjets ? 1900 : 2 * 844;
+    verifier(f.h > 0 && f.h <= plafond, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : ${f.h} px, soit ${(f.h / 844).toFixed(1)} écran(s), pour ${plafond} px au plus${aProjets ? " (aperçu des projets, ADR 0027)" : ""}`);
     const chiffreF = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
     verifier(!!chiffreF && chiffreF.y + chiffreF.height <= 777, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : le chiffre héros est dans le premier écran (bas à ${chiffreF ? Math.round(chiffreF.y + chiffreF.height) : "?"} px)`);
     if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-finances-${nom.toLowerCase()}.png` });
