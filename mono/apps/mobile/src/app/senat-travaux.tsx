@@ -111,7 +111,7 @@ export default function TravauxSenat() {
       <Rangee testID="categories-senat">
         {ix.categories.map(c => <Puce key={c.cat} texte={c.libelle} on={c.cat === cat} onPress={() => setCat(c.cat)} testID={`cat-${c.cat}`} />)}
       </Rangee>
-      {/* COMPACT (porteur, 16/12/2026, après #167 : « < 200 px avant la première carte ») : la recherche et un seul
+      {/* COMPACT (porteur, 16/12/2026, après la PR 167 : « < 200 px avant la première carte ») : la recherche et un seul
           bouton « Filtres » sur une ligne ; période, sénateur, thème et organisme dans une feuille. Le bouton dit la
           période affichée ; les filtres actifs reviennent en puces amovibles, seulement quand il y en a. */}
       <View style={{ flexDirection: "row", gap: PAS * 2 }} testID="barre-filtres">
