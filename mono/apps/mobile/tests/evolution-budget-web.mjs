@@ -1,0 +1,46 @@
+/* INFOGRAPHIE 2 : L'ÉVOLUTION DU BUDGET (V10.1, 15/12/2026). Test d'acceptation : la tendance se lit en 3 secondes.
+ * Téléphone et ordinateur (Finances, vue « Évolution », Melun, comptes locaux : 2021 publié SANS frais de personnel,
+ * 2024 et 2025 complets) :
+ *   - la phrase à retenir dit le premier et le dernier exercice, les deux montants et la variation (calcul annoncé) ;
+ *   - une colonne par exercice publié et complet (2024, 2025), aucune inventée, et 2021 nommé comme incomplet ;
+ *   - les colonnes montent avec le total ; la médiane de la strate est tracée sur chaque colonne ;
+ *   - les années absentes sont nommées dans les limites ; aucun mot de rang.
+ * Usage : node apps/mobile/tests/evolution-budget-web.mjs http://localhost:8811 [dossier de captures] */
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.cwd() + "/")("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+const CAP = process.argv[3];
+let echecs = 0;
+const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
+const strate = m => ({ "20000-49999": { mediane: m, n: 131, total: 131 } });
+const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2021": { mediane: 1182, n: 1260, total: 1260, strates: strate(1595) }, "2024": { mediane: 1376, n: 1261, total: 1261, strates: strate(1855) }, "2025": { mediane: 1407, n: 1258, total: 1258, strates: strate(1891) } } } } };
+const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinateur", 1440, 900, false]]) {
+  const ctx = await nav.newContext({ viewport: { width: W, height: H }, isMobile: m, hasTouch: m, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/finances?detail=1", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
+  await page.getByRole("tab", { name: /Évolution/ }).first().click().catch(async () => page.getByText("Évolution", { exact: true }).first().click());
+  await page.waitForTimeout(1500);
+  const phrase = (await page.getByTestId("evolution-budget-phrase").innerText().catch(() => "")).replace(/\s+/g, " ");
+  verifier(/^De 2024 à 2025, les dépenses de Melun passent de [\d ]+ € à [\d ]+ € par habitant \([+−]\d+ %, calcul Repère\)\.$/.test(phrase), `${plateforme} : la phrase à retenir (« ${phrase} »)`);
+  const ans = [];
+  for (const an of ["2021", "2022", "2023", "2024", "2025"]) ans.push(await page.getByTestId(`evolution-${an}`).count());
+  verifier(ans.join("") === "00011", `${plateforme} : une colonne par exercice publié et complet, rien d'inventé (${ans.join("")})`);
+  const hauteurs = [];
+  for (const an of ["2024", "2025"]) hauteurs.push(await page.getByTestId(`evolution-${an}`).evaluate(e => { const c = [...e.children].find(x => x.children.length >= 3); return c ? Math.round(c.getBoundingClientRect().height) : 0; }));
+  verifier(hauteurs[0] > 0 && hauteurs[0] < hauteurs[1], `${plateforme} : les colonnes montent avec le total (${hauteurs.join(" < ")} px)`);
+  const medianes = await Promise.all(["2024", "2025"].map(an => page.getByTestId(`mediane-${an}`).count()));
+  verifier(medianes.every(n => n === 1), `${plateforme} : la médiane de la strate tracée sur chaque colonne`);
+  const methode = (await page.getByTestId("evolution-budget-methode").innerText().catch(() => "")).replace(/\s+/g, " ");
+  verifier(/2021 : publié sans toutes les lignes/.test(methode) && /inflation/.test(methode), `${plateforme} : l'exercice incomplet et la limite de l'inflation sont écrits (« ${methode.slice(0, 160)} »)`);
+  const tout = (await page.getByTestId("evolution-budget").innerText().catch(() => "")).toLowerCase();
+  verifier(!/mieux|pire|meilleur|(^|\s)rangs?(?![a-zé])|top /.test(tout), `${plateforme} : aucun mot de rang ni de jugement`);
+  if (CAP) { await page.getByTestId("evolution-budget").scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${CAP}/evolution-${W}.png` }); }
+  await ctx.close();
+}
+await nav.close();
+if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
+console.log("évolution du budget : zéro échec");

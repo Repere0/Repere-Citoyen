@@ -68,3 +68,49 @@ export function CascadeBudget({ etapes, ecart }: { etapes: Etape[]; ecart: numbe
     </View>
   );
 }
+
+/* L'ÉVOLUTION DU BUDGET (infographie 2) : une colonne par exercice publié, les dépenses par habitant empilées (salaires
+   en bas, puis investissement, puis autres), le total écrit au-dessus, et la médiane de la strate de la commune pour
+   CET exercice, en trait pointillé sur la colonne. Une légende nomme les trois parts (jamais la couleur seule). */
+type Barre = { an: string; salaires: number; investissement: number; autres: number; total: number; mediane: number | null };
+export function EvolutionEmpilee({ barres }: { barres: Barre[] }) {
+  const HAUT = 160;
+  const max = Math.max(...barres.map(b => Math.max(b.total, b.mediane ?? 0))) || 1;
+  const h = (v: number) => (v / max) * HAUT;
+  const parts = [["salaires", "Salaires", JAUGE.salaires], ["investissement", "Investissement", JAUGE.investissement], ["autres", "Autres dépenses", JAUGE.autres]] as const;
+  return (
+    <View style={{ gap: PAS * 3 }}>
+      <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-around", height: HAUT + 28, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
+        {barres.map(b => (
+          <View key={b.an} testID={`evolution-${b.an}`} style={{ alignItems: "center", width: 72 }}>
+            <Text style={[TYPO.note, { color: couleurs.encre, fontVariant: ["tabular-nums"], marginBottom: PAS }]}>{euros(b.total)}</Text>
+            <View style={{ width: 44, height: h(b.total), flexDirection: "column-reverse", gap: 2 }}>
+              {parts.map(([cle, , fond]) => (
+                <View key={cle} style={[{ height: Math.max(1, h(b[cle]) - 2), backgroundColor: fond, borderRadius: 2 }, trait(fond)]} />
+              ))}
+            </View>
+            {b.mediane !== null ? (
+              /* La médiane de sa strate : un trait pointillé à sa hauteur, plus large que la colonne. */
+              <View testID={`mediane-${b.an}`} style={{ position: "absolute", bottom: h(b.mediane), left: 4, right: 4, borderTopWidth: 2, borderStyle: "dashed", borderColor: couleurs.encre }} />
+            ) : null}
+          </View>
+        ))}
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
+        {barres.map(b => <Text key={b.an} style={[TYPO.note, { width: 72, textAlign: "center", color: couleurs.encre }]}>{b.an}</Text>)}
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 3, rowGap: PAS }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {parts.map(([cle, libelle, fond]) => (
+          <View key={cle} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+            <View style={[{ width: 10, height: 10, borderRadius: 2, backgroundColor: fond }, trait(fond)]} />
+            <Text style={TYPO.micro}>{libelle}</Text>
+          </View>
+        ))}
+        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+          <View style={{ width: 14, borderTopWidth: 2, borderStyle: "dashed", borderColor: couleurs.encre }} />
+          <Text style={TYPO.micro}>Médiane des communes de sa taille</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
