@@ -16,7 +16,7 @@ import { SquelettesListe } from "../ui/squelette";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { CartePartage } from "../ui/partage/carte-partage";
 import { messageActu } from "../ui/partage/messages";
-import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
+import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { niveauTitre } from "../ui/titre";
 import { Repliable } from "../ui/repliable";
 import { useTheme } from "../lib/themeChoix";

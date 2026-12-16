@@ -236,8 +236,6 @@ export default function AVenir() {
       const dernierBrut = (d.dernierPasse || null) as Ev | null;
       const dernierPasse = dernierBrut && (!institution || dernierBrut.institution === institution) ? dernierBrut : null;
       const affiches = choisi ? duJour : deuxSemaines;
-      const debutSemaine = decaler(jour, -rangLundi(jour));
-      const semaine = Array.from({ length: 7 }, (_, i) => decaler(debutSemaine, i));
       /* Le mois : des cases vides avant le 1er (semaine commencant le lundi). */
       const premier = `${jour.slice(0, 8)}01`;
       const [an, mo] = jour.split("-").map(Number);
