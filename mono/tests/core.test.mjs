@@ -55,6 +55,17 @@ test("core — un scrutin se lit sans rien reformuler", () => {
   assert.equal(decompte({ pour: 378, contre: 7, abstentions: 173 }), "378 pour, 7 contre, 173 abstentions");
 });
 
+test("core — les suffixes de procédure restent lus sans regex à risque", () => {
+  const suffixes = ["texte de la commission mixte paritaire", "première lecture", "nouvelle lecture", "seconde délibération", "lecture définitive"];
+  for (const suffixe of suffixes) {
+    assert.equal(procedure(`Titre (${suffixe.toUpperCase()})`), suffixe);
+    assert.equal(titreLisible(`Titre (${suffixe}).`), "Titre");
+  }
+  const titreLong = `Titre${" ".repeat(12000)}(première lecture${" (lecture définitive".repeat(4000)})`;
+  assert.equal(procedure(titreLong), "première lecture");
+  assert.equal(titreLisible(titreLong), "Titre");
+});
+
 test("core — calendrier vide dans deux semaines : le dernier rendez-vous passe est donne, pas inventé (V34 bloc 6)", () => {
   const agendaAN = { source: { producteur: "Assemblée nationale", url: "https://exemple.test/agenda", releve_le: "2026-10-28" },
     evenements: [
