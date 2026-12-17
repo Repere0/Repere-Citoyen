@@ -3,11 +3,11 @@
 Produit par `outils/echantillon_scrutins.py` a partir du fichier telecharge
 par la collecte quotidienne. **Ce document est engendre : ne le modifie pas a la main.**
 
-- Fichiers dans l'archive : **10459**
+- Fichiers dans l'archive : **10502**
 - Fichiers ouverts pour le tirage : **3000** (pas de 3)
 - Fichiers decrits : **3000** — tous ceux qui ont ete ouverts
-- Cles distinctes trouvees : **152**
-- Fichier montre en entier plus bas : `json/VTANR5L17V3588.json` (le plus riche de l'echantillon)
+- Cles distinctes trouvees : **158**
+- Fichier montre en entier plus bas : `json/VTANR5L17V3421.json` (le plus riche de l'echantillon)
 
 ## Arborescence des cles
 
@@ -38,7 +38,7 @@ une seule fois sont reprises a part, plus bas.
 | `scrutin.demandeur.texte` | texte/vide | 3000 | Président du groupe "Socialistes et apparentés" · Présidente du groupe "La France insoumise - Nouveau Front Populaire" |
 | `scrutin.demandeur.referenceLegislative` | vide | 3000 |  |
 | `scrutin.objet.libelle` | texte | 3000 | la motion de censure déposée en application de l'article 49, alinéa 2, de la Constituti... · l'amendement n° 29 de Mme Pirès Beaune à l'article 2 de la proposition de loi visant à ... |
-| `scrutin.objet.dossierLegislatif` | vide | 1893 |  |
+| `scrutin.objet.dossierLegislatif` | vide | 1896 |  |
 | `scrutin.objet.referenceLegislative` | vide | 3000 |  |
 | `scrutin.modePublicationDesVotes` | texte | 3000 | DecompteNominatif |
 | `scrutin.syntheseVote.nombreVotants` | texte | 3000 | 197 · 41 |
@@ -60,117 +60,123 @@ une seule fois sont reprises a part, plus bas.
 | `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteVoix.contre` | texte | 36000 | 0 · 7 |
 | `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteVoix.abstentions` | texte | 36000 | 0 · 1 |
 | `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteVoix.nonVotantsVolontaires` | texte | 36000 | 0 · 1 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants` | vide | 30459 |  |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours` | vide | 19558 |  |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres` | vide | 16656 |  |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions` | vide | 30917 |  |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[]` | liste | 1165 | de 2 a 10 entrees |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].acteurRef` | texte | 3759 | PA795050 · PA795958 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].mandatRef` | texte | 3759 | PM843272 · PM843422 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].parDelegation` | texte | 3759 | false |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].numPlace` | texte | 3759 | 322 · 323 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].causePositionVote` | texte | 3759 | MG · PSE |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[]` | liste | 13471 | de 2 a 123 entrees |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].acteurRef` | texte | 183025 | PA794906 · PA796070 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].mandatRef` | texte | 183025 | PM843284 · PM843746 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].parDelegation` | texte | 183025 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].numPlace` | texte/vide | 183025 | 544 · 638 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.acteurRef` | texte | 4376 | PA227089 · PA721908 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.mandatRef` | texte | 4376 | PM843131 · PM843467 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.parDelegation` | texte | 4376 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.numPlace` | texte/vide | 4376 | 395 · 402 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.causePositionVote` | texte | 4376 | MG · PAN |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.acteurRef` | texte | 2971 | PA793796 · PA794530 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.mandatRef` | texte | 2971 | PM842723 · PM840327 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.parDelegation` | texte | 2971 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.numPlace` | texte | 2971 | 485 · 051 |
-| `scrutin.miseAuPoint.nonVotants[]` | liste/vide | 8847 | 2 entree(s) |
-| `scrutin.miseAuPoint.pours` | vide | 2767 |  |
-| `scrutin.miseAuPoint.abstentions[]` | liste/vide | 8937 | 2 entree(s) |
-| `scrutin.miseAuPoint.nonVotantsVolontaires[]` | liste/vide | 8998 | 2 entree(s) |
-| `scrutin.miseAuPoint.contres` | vide | 2758 |  |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants` | vide | 30470 |  |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours` | vide | 19563 |  |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres` | vide | 16699 |  |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions` | vide | 31196 |  |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[]` | liste | 1140 | de 2 a 10 entrees |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].acteurRef` | texte | 3674 | PA795050 · PA795958 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].mandatRef` | texte | 3674 | PM843272 · PM843422 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].parDelegation` | texte | 3674 | false |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].numPlace` | texte/vide | 3674 | 322 · 323 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant[].causePositionVote` | texte | 3674 | MG · PSE |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[]` | liste | 13373 | de 2 a 124 entrees |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].acteurRef` | texte | 180078 | PA794906 · PA796070 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].mandatRef` | texte | 180078 | PM843284 · PM843746 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].parDelegation` | texte | 180078 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant[].numPlace` | texte/vide | 180078 | 544 · 638 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.acteurRef` | texte | 4390 | PA227089 · PA721908 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.mandatRef` | texte | 4390 | PM843131 · PM843467 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.parDelegation` | texte | 4390 | false |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.numPlace` | texte/vide | 4390 | 395 · 402 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.nonVotants.votant.causePositionVote` | texte | 4390 | MG · PAN |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.acteurRef` | texte | 3064 | PA793796 · PA794530 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.mandatRef` | texte | 3064 | PM842723 · PM840327 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.parDelegation` | texte | 3064 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.pours.votant.numPlace` | texte | 3064 | 485 · 051 |
+| `scrutin.miseAuPoint.nonVotants[]` | liste/vide | 8870 | 2 entree(s) |
+| `scrutin.miseAuPoint.pours` | vide | 2775 |  |
+| `scrutin.miseAuPoint.abstentions[]` | liste/vide | 8944 | 2 entree(s) |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[]` | liste/vide | 8999 | 2 entree(s) |
+| `scrutin.miseAuPoint.contres` | vide | 2774 |  |
 | `scrutin.miseAuPoint.dysfonctionnement.nonVotants` | vide | 3000 |  |
-| `scrutin.miseAuPoint.dysfonctionnement.pour` | vide | 2974 |  |
-| `scrutin.miseAuPoint.dysfonctionnement.contre` | vide | 2980 |  |
-| `scrutin.miseAuPoint.dysfonctionnement.abstentions` | vide | 2994 |  |
-| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires` | vide | 2991 |  |
+| `scrutin.miseAuPoint.dysfonctionnement.pour` | vide | 2973 |  |
+| `scrutin.miseAuPoint.dysfonctionnement.contre` | vide | 2974 |  |
+| `scrutin.miseAuPoint.dysfonctionnement.abstentions` | vide | 2998 |  |
+| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires` | vide | 2990 |  |
 | `scrutin.lieuVote` | texte | 3000 | Salons · Hémicycle |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[]` | liste | 16425 | de 2 a 120 entrees |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].acteurRef` | texte | 205530 | PA795950 · PA794798 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].mandatRef` | texte | 205530 | PM843419 · PM843188 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].parDelegation` | texte | 205530 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].numPlace` | texte/vide | 205530 | 259 · 365 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.acteurRef` | texte | 2373 | PA721202 · PA841419 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.mandatRef` | texte | 2373 | PM840435 · PM843005 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.parDelegation` | texte | 2373 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.numPlace` | texte | 2373 | 549 · 496 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.acteurRef` | texte | 2919 | PA346782 · PA841381 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.mandatRef` | texte | 2919 | PM840426 · PM842966 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.parDelegation` | texte | 2919 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.numPlace` | texte | 2919 | 172 · 463 |
-| `scrutin.objet.dossierLegislatif.libelle` | texte | 1107 | La relance et la décentralisation du logement · Retrouver la confiance et l’équilibre dans les rapports locatifs |
-| `scrutin.objet.dossierLegislatif.dossierRef` | texte | 1107 | DLR5L17N54608 · DLR5L17N53069 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[]` | liste | 2710 | de 2 a 102 entrees |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].acteurRef` | texte | 22014 | PA642847 · PA266797 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].mandatRef` | texte | 22014 | PM843056 · PM843071 |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].parDelegation` | texte | 22014 | false · true |
-| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].numPlace` | texte | 22014 | 165 · 169 |
-| `scrutin.miseAuPoint.contres.votant[]` | liste | 72 | de 2 a 41 entrees |
-| `scrutin.miseAuPoint.contres.votant[].acteurRef` | texte | 269 | PA841665 · PA841381 |
-| `scrutin.miseAuPoint.contres.votant[].mandatRef` | texte | 269 | PM843227 · PM842966 |
-| `scrutin.miseAuPoint.contres.votant[].parDelegation` | texte | 269 | false |
-| `scrutin.miseAuPoint.contres.votant[].numPlace` | texte | 269 | 487 · 463 |
-| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.acteurRef` | texte | 20 | PA2940 · PA342384 |
-| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.mandatRef` | texte | 20 | PM842531 · PM842771 |
-| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.parDelegation` | texte | 20 | false |
-| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.numPlace` | texte | 20 | 495 · 637 |
-| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.acteurRef` | texte | 9 | PA841575 · PA793342 |
-| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.mandatRef` | texte | 9 | PM843143 · PM842345 |
-| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.parDelegation` | texte | 9 | false |
-| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.numPlace` | texte | 9 | 134 · 204 |
-| `scrutin.miseAuPoint.pours.votant[]` | liste | 91 | de 2 a 33 entrees |
-| `scrutin.miseAuPoint.pours.votant[].acteurRef` | texte | 307 | PA720822 · PA795966 |
-| `scrutin.miseAuPoint.pours.votant[].mandatRef` | texte | 307 | PM840318 · PM843530 |
-| `scrutin.miseAuPoint.pours.votant[].parDelegation` | texte | 307 | false |
-| `scrutin.miseAuPoint.pours.votant[].numPlace` | texte | 307 | 045 · 076 |
-| `scrutin.miseAuPoint.abstentions[].votant[]` | liste | 16 | de 2 a 3 entrees |
-| `scrutin.miseAuPoint.abstentions[].votant[].acteurRef` | texte | 35 | PA841315 · PA609332 |
-| `scrutin.miseAuPoint.abstentions[].votant[].mandatRef` | texte | 35 | PM842906 · PM840396 |
-| `scrutin.miseAuPoint.abstentions[].votant[].parDelegation` | texte | 35 | false |
-| `scrutin.miseAuPoint.abstentions[].votant[].numPlace` | texte | 35 | 565 · 421 |
-| `scrutin.miseAuPoint.abstentions[].votant.acteurRef` | texte | 47 | PA840801 · PA759832 |
-| `scrutin.miseAuPoint.abstentions[].votant.mandatRef` | texte | 47 | PM842471 · PM874998 |
-| `scrutin.miseAuPoint.abstentions[].votant.parDelegation` | texte | 47 | false |
-| `scrutin.miseAuPoint.abstentions[].votant.numPlace` | texte | 47 | 014 · 259 |
-| `scrutin.miseAuPoint.pours.votant.acteurRef` | texte | 142 | PA840745 · PA840849 |
-| `scrutin.miseAuPoint.pours.votant.mandatRef` | texte | 142 | PM881117 · PM886221 |
-| `scrutin.miseAuPoint.pours.votant.parDelegation` | texte | 142 | false |
-| `scrutin.miseAuPoint.pours.votant.numPlace` | texte | 142 | 057 · 227 |
-| `scrutin.miseAuPoint.contres.votant.acteurRef` | texte | 170 | PA841981 · PA842183 |
-| `scrutin.miseAuPoint.contres.votant.mandatRef` | texte | 170 | PM843533 · PM874930 |
-| `scrutin.miseAuPoint.contres.votant.parDelegation` | texte | 170 | false |
-| `scrutin.miseAuPoint.contres.votant.numPlace` | texte | 170 | 041 · 239 |
-| `scrutin.miseAuPoint.nonVotants[].votant.acteurRef` | texte | 145 | PA720230 · PA722150 |
-| `scrutin.miseAuPoint.nonVotants[].votant.mandatRef` | texte | 145 | PM842984 · PM843590 |
-| `scrutin.miseAuPoint.nonVotants[].votant.parDelegation` | texte | 145 | false |
-| `scrutin.miseAuPoint.nonVotants[].votant.numPlace` | texte | 145 | 238 · 486 |
-| `scrutin.miseAuPoint.nonVotants[].votant[]` | liste | 8 | 2 entree(s) |
-| `scrutin.miseAuPoint.nonVotants[].votant[].acteurRef` | texte | 16 | PA793322 · PA722150 |
-| `scrutin.miseAuPoint.nonVotants[].votant[].mandatRef` | texte | 16 | PM840246 · PM843590 |
-| `scrutin.miseAuPoint.nonVotants[].votant[].parDelegation` | texte | 16 | false |
-| `scrutin.miseAuPoint.nonVotants[].votant[].numPlace` | texte | 16 | 093 · 486 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[]` | liste | 16417 | de 2 a 123 entrees |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].acteurRef` | texte | 204382 | PA795950 · PA794798 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].mandatRef` | texte | 204382 | PM843419 · PM843188 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].parDelegation` | texte | 204382 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant[].numPlace` | texte/vide | 204382 | 259 · 365 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.acteurRef` | texte | 2256 | PA721202 · PA841419 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.mandatRef` | texte | 2256 | PM840435 · PM843005 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.parDelegation` | texte | 2256 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant.numPlace` | texte | 2256 | 549 · 496 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.acteurRef` | texte | 2884 | PA346782 · PA841381 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.mandatRef` | texte | 2884 | PM840426 · PM842966 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.parDelegation` | texte | 2884 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.contres.votant.numPlace` | texte | 2884 | 172 · 463 |
+| `scrutin.objet.dossierLegislatif.libelle` | texte | 1104 | La relance et la décentralisation du logement · Retrouver la confiance et l’équilibre dans les rapports locatifs |
+| `scrutin.objet.dossierLegislatif.dossierRef` | texte | 1104 | DLR5L17N54608 · DLR5L17N53069 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[]` | liste | 2548 | de 2 a 109 entrees |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].acteurRef` | texte | 21195 | PA642847 · PA266797 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].mandatRef` | texte | 21195 | PM843056 · PM843071 |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].parDelegation` | texte | 21195 | false · true |
+| `scrutin.ventilationVotes.organe.groupes.groupe[].vote.decompteNominatif.abstentions.votant[].numPlace` | texte | 21195 | 165 · 169 |
+| `scrutin.miseAuPoint.contres.votant[]` | liste | 71 | de 2 a 9 entrees |
+| `scrutin.miseAuPoint.contres.votant[].acteurRef` | texte | 197 | PA841665 · PA841381 |
+| `scrutin.miseAuPoint.contres.votant[].mandatRef` | texte | 197 | PM843227 · PM842966 |
+| `scrutin.miseAuPoint.contres.votant[].parDelegation` | texte | 197 | false |
+| `scrutin.miseAuPoint.contres.votant[].numPlace` | texte | 197 | 487 · 463 |
+| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.acteurRef` | texte | 26 | PA2940 · PA342384 |
+| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.mandatRef` | texte | 26 | PM842531 · PM842771 |
+| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.parDelegation` | texte | 26 | false |
+| `scrutin.miseAuPoint.dysfonctionnement.contre.votant.numPlace` | texte | 26 | 495 · 637 |
+| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.acteurRef` | texte | 10 | PA841575 · PA793342 |
+| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.mandatRef` | texte | 10 | PM843143 · PM842345 |
+| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.parDelegation` | texte | 10 | false |
+| `scrutin.miseAuPoint.dysfonctionnement.nonVotantsVolontaires.votant.numPlace` | texte | 10 | 134 · 204 |
+| `scrutin.miseAuPoint.pours.votant[]` | liste | 82 | de 2 a 24 entrees |
+| `scrutin.miseAuPoint.pours.votant[].acteurRef` | texte | 271 | PA720822 · PA795966 |
+| `scrutin.miseAuPoint.pours.votant[].mandatRef` | texte | 271 | PM840318 · PM843530 |
+| `scrutin.miseAuPoint.pours.votant[].parDelegation` | texte | 271 | false |
+| `scrutin.miseAuPoint.pours.votant[].numPlace` | texte | 271 | 045 · 076 |
+| `scrutin.miseAuPoint.abstentions[].votant[]` | liste | 22 | de 2 a 25 entrees |
+| `scrutin.miseAuPoint.abstentions[].votant[].acteurRef` | texte | 82 | PA841315 · PA609332 |
+| `scrutin.miseAuPoint.abstentions[].votant[].mandatRef` | texte | 82 | PM842906 · PM840396 |
+| `scrutin.miseAuPoint.abstentions[].votant[].parDelegation` | texte | 82 | false |
+| `scrutin.miseAuPoint.abstentions[].votant[].numPlace` | texte | 82 | 565 · 421 |
+| `scrutin.miseAuPoint.abstentions[].votant.acteurRef` | texte | 34 | PA840801 · PA759832 |
+| `scrutin.miseAuPoint.abstentions[].votant.mandatRef` | texte | 34 | PM842471 · PM874998 |
+| `scrutin.miseAuPoint.abstentions[].votant.parDelegation` | texte | 34 | false |
+| `scrutin.miseAuPoint.abstentions[].votant.numPlace` | texte | 34 | 014 · 259 |
+| `scrutin.miseAuPoint.pours.votant.acteurRef` | texte | 143 | PA840745 · PA840849 |
+| `scrutin.miseAuPoint.pours.votant.mandatRef` | texte | 143 | PM881117 · PM886221 |
+| `scrutin.miseAuPoint.pours.votant.parDelegation` | texte | 143 | false |
+| `scrutin.miseAuPoint.pours.votant.numPlace` | texte | 143 | 057 · 227 |
+| `scrutin.miseAuPoint.contres.votant.acteurRef` | texte | 155 | PA841981 · PA842183 |
+| `scrutin.miseAuPoint.contres.votant.mandatRef` | texte | 155 | PM843533 · PM874930 |
+| `scrutin.miseAuPoint.contres.votant.parDelegation` | texte | 155 | false |
+| `scrutin.miseAuPoint.contres.votant.numPlace` | texte | 155 | 041 · 239 |
+| `scrutin.miseAuPoint.nonVotants[].votant.acteurRef` | texte | 126 | PA720230 · PA722142 |
+| `scrutin.miseAuPoint.nonVotants[].votant.mandatRef` | texte | 126 | PM842984 · PM843500 |
+| `scrutin.miseAuPoint.nonVotants[].votant.parDelegation` | texte | 126 | false |
+| `scrutin.miseAuPoint.nonVotants[].votant.numPlace` | texte | 126 | 238 · 505 |
 | `scrutin.miseAuPoint.dysfonctionnement.pour.votant.acteurRef` | texte | 26 | PA342384 · PA840869 |
 | `scrutin.miseAuPoint.dysfonctionnement.pour.votant.mandatRef` | texte | 26 | PM842771 · PM842522 |
 | `scrutin.miseAuPoint.dysfonctionnement.pour.votant.parDelegation` | texte | 26 | false |
 | `scrutin.miseAuPoint.dysfonctionnement.pour.votant.numPlace` | texte | 26 | 637 · 047 |
-| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.acteurRef` | texte | 6 | PA840869 · PA794786 |
-| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.mandatRef` | texte | 6 | PM842522 · PM843242 |
-| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.parDelegation` | texte | 6 | false |
-| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.numPlace` | texte | 6 | 047 · 547 |
-| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant.acteurRef` | texte | 2 | PA794894 · PA793262 |
-| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant.mandatRef` | texte | 2 | PM840351 · PM842438 |
-| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant.parDelegation` | texte | 2 | false |
-| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant.numPlace` | texte | 2 | 138 · 571 |
+| `scrutin.miseAuPoint.dysfonctionnement.pour.votant[]` | liste | 1 | 2 entree(s) |
+| `scrutin.miseAuPoint.dysfonctionnement.pour.votant[].acteurRef` | texte | 2 | PA608264 · PA774958 |
+| `scrutin.miseAuPoint.dysfonctionnement.pour.votant[].mandatRef` | texte | 2 | PM843179 · PM843389 |
+| `scrutin.miseAuPoint.dysfonctionnement.pour.votant[].parDelegation` | texte | 2 | false |
+| `scrutin.miseAuPoint.dysfonctionnement.pour.votant[].numPlace` | texte | 2 | 475 · 415 |
+| `scrutin.miseAuPoint.nonVotants[].votant[]` | liste | 4 | 2 entree(s) |
+| `scrutin.miseAuPoint.nonVotants[].votant[].acteurRef` | texte | 8 | PA842155 · PA720138 |
+| `scrutin.miseAuPoint.nonVotants[].votant[].mandatRef` | texte | 8 | PM843674 · PM842846 |
+| `scrutin.miseAuPoint.nonVotants[].votant[].parDelegation` | texte | 8 | false |
+| `scrutin.miseAuPoint.nonVotants[].votant[].numPlace` | texte | 8 | 616 · 228 |
+| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.acteurRef` | texte | 2 | PA794786 · PA841075 |
+| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.mandatRef` | texte | 2 | PM843242 · PM842690 |
+| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.parDelegation` | texte | 2 | false |
+| `scrutin.miseAuPoint.dysfonctionnement.abstentions.votant.numPlace` | texte | 2 | 547 · 018 |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[]` | liste | 1 | 2 entree(s) |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[].acteurRef` | texte | 2 | PA721410 · PA793342 |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[].mandatRef` | texte | 2 | PM843350 · PM842345 |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[].parDelegation` | texte | 2 | false |
+| `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[].numPlace` | texte | 2 | 174 · 204 |
 
 ## Cles vues UNE SEULE FOIS
 
@@ -179,7 +185,8 @@ C'est exactement ce que l'ancien tirage — les soixante premiers par ordre
 alphabetique — ratait par construction. Une ingestion doit les traiter
 comme facultatives.
 
-_Aucune : toutes les cles apparaissent au moins deux fois._
+- `scrutin.miseAuPoint.dysfonctionnement.pour.votant[]`
+- `scrutin.miseAuPoint.nonVotantsVolontaires[].votant[]`
 
 ## Un fichier entier, listes tronquees a trois entrees
 
@@ -188,14 +195,14 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
   "scrutin": {
     "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-    "uid": "VTANR5L17V3588",
-    "numero": "3588",
+    "uid": "VTANR5L17V3421",
+    "numero": "3421",
     "organeRef": "PO838901",
     "legislature": "17",
     "sessionRef": "SCR5A2026O1",
-    "seanceRef": "RUANR5L17S2026IDS29881",
-    "dateScrutin": "2025-11-08",
-    "quantiemeJourSeance": "2",
+    "seanceRef": "RUANR5L17S2026IDS29864",
+    "dateScrutin": "2025-11-05",
+    "quantiemeJourSeance": "1",
     "typeVote": {
       "codeTypeVote": "SPO",
       "libelleTypeVote": "scrutin public ordinaire",
@@ -205,27 +212,27 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
       "code": "rejeté",
       "libelle": "L'Assemblée nationale n'a pas adopté"
     },
-    "titre": "l'amendement n° 1661 de M. Bentz à l'article 14 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
+    "titre": "l'amendement n° 15 de Mme Sylvie Bonnet et les amendements identiques suivants après l'article 5 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
     "demandeur": {
-      "texte": "Présidente du groupe \"Rassemblement National\"",
+      "texte": "Présidente de séance",
       "referenceLegislative": null
     },
     "objet": {
-      "libelle": "l'amendement n° 1661 de M. Bentz à l'article 14 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
+      "libelle": "l'amendement n° 15 de Mme Sylvie Bonnet et les amendements identiques suivants après l'article 5 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
       "dossierLegislatif": null,
       "referenceLegislative": null
     },
     "modePublicationDesVotes": "DecompteNominatif",
     "syntheseVote": {
-      "nombreVotants": "307",
-      "suffragesExprimes": "295",
-      "nbrSuffragesRequis": "148",
+      "nombreVotants": "237",
+      "suffragesExprimes": "223",
+      "nbrSuffragesRequis": "112",
       "annonce": "L'Assemblée nationale n'a pas adopté",
       "decompte": {
         "nonVotants": "15",
-        "pour": "85",
-        "contre": "210",
-        "abstentions": "12",
+        "pour": "94",
+        "contre": "129",
+        "abstentions": "14",
         "nonVotantsVolontaires": "0"
       }
     },
@@ -238,25 +245,25 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
               "organeRef": "PO845401",
               "nombreMembresGroupe": "123",
               "vote": {
-                "positionMajoritaire": "pour",
+                "positionMajoritaire": "contre",
                 "decompteVoix": {
-                  "nonVotants": "1",
-                  "pour": "72",
-                  "contre": "1",
-                  "abstentions": "0",
-                  "nonVotantsVolontaires": "0"
+                  "nonVotants": "0",
+                  "pour": "1",
+                  "contre": "48",
+                  "abstentions": "2",
+                  "nonVotantsVolontaires": "2"
                 },
                 "decompteNominatif": {
-                  "nonVotants": {
+                  "nonVotants": null,
+                  "pours": {
                     "votant": {
-                      "acteurRef": "PA794354",
-                      "mandatRef": "PM842960",
+                      "acteurRef": "PA841825",
+                      "mandatRef": "PM843392",
                       "parDelegation": "false",
-                      "numPlace": "100",
-                      "causePositionVote": "PSE"
+                      "numPlace": "155"
                     }
                   },
-                  "pours": {
+                  "contres": {
                     "votant": [
                       {
                         "acteurRef": "PA841495",
@@ -271,23 +278,30 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
                         "numPlace": "094"
                       },
                       {
-                        "acteurRef": "PA842279",
-                        "mandatRef": "PM843779",
+                        "acteurRef": "PA793238",
+                        "mandatRef": "PM842426",
                         "parDelegation": "false",
-                        "numPlace": "026"
+                        "numPlace": "073"
                       },
-                      "... (72 entrees au total, tronque)"
+                      "... (48 entrees au total, tronque)"
                     ]
                   },
-                  "contres": {
-                    "votant": {
-                      "acteurRef": "PA794734",
-                      "mandatRef": "PM843146",
-                      "parDelegation": "false",
-                      "numPlace": "008"
-                    }
-                  },
-                  "abstentions": null
+                  "abstentions": {
+                    "votant": [
+                      {
+                        "acteurRef": "PA841645",
+                        "mandatRef": "PM843200",
+                        "parDelegation": "false",
+                        "numPlace": "054"
+                      },
+                      {
+                        "acteurRef": "PA793832",
+                        "mandatRef": "PM842678",
+                        "parDelegation": "false",
+                        "numPlace": "126"
+                      }
+                    ]
+                  }
                 }
               }
             },
@@ -298,8 +312,8 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
                 "positionMajoritaire": "contre",
                 "decompteVoix": {
                   "nonVotants": "7",
-                  "pour": "0",
-                  "contre": "55",
+                  "pour": "1",
+                  "contre": "41",
                   "abstentions": "0",
                   "nonVotantsVolontaires": "0"
                 },
@@ -330,7 +344,14 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
                       "... (7 entrees au total, tronque)"
                     ]
                   },
-                  "pours": null,
+                  "pours": {
+                    "votant": {
+                      "acteurRef": "PA719890",
+                      "mandatRef": "PM842855",
+                      "parDelegation": "false",
+                      "numPlace": "257"
+                    }
+                  },
                   "contres": {
                     "votant": [
                       {
@@ -351,7 +372,7 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
                         "parDelegation": "true",
                         "numPlace": "286"
                       },
-                      "... (55 entrees au total, tronque)"
+                      "... (41 entrees au total, tronque)"
                     ]
                   },
                   "abstentions": null
@@ -362,30 +383,28 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
               "organeRef": "PO845413",
               "nombreMembresGroupe": "71",
               "vote": {
-                "positionMajoritaire": "contre",
+                "positionMajoritaire": "pour",
                 "decompteVoix": {
                   "nonVotants": "0",
-                  "pour": "1",
-                  "contre": "34",
+                  "pour": "25",
+                  "contre": "0",
                   "abstentions": "0",
                   "nonVotantsVolontaires": "0"
                 },
                 "decompteNominatif": {
                   "nonVotants": null,
                   "pours": {
-                    "votant": {
-                      "acteurRef": "PA795136",
-                      "mandatRef": "PM843353",
-                      "parDelegation": "false",
-                      "numPlace": "599"
-                    }
-                  },
-                  "contres": {
                     "votant": [
+                      {
+                        "acteurRef": "PA795228",
+                        "mandatRef": "PM840447",
+                        "parDelegation": "false",
+                        "numPlace": "627"
+                      },
                       {
                         "acteurRef": "PA793262",
                         "mandatRef": "PM842438",
-                        "parDelegation": "true",
+                        "parDelegation": "false",
                         "numPlace": "571"
                       },
                       {
@@ -394,15 +413,10 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
                         "parDelegation": "false",
                         "numPlace": "544"
                       },
-                      {
-                        "acteurRef": "PA794138",
-                        "mandatRef": "PM842909",
-                        "parDelegation": "false",
-                        "numPlace": "526"
-                      },
-                      "... (34 entrees au total, tronque)"
+                      "... (25 entrees au total, tronque)"
                     ]
                   },
+                  "contres": null,
                   "abstentions": null
                 }
               }
@@ -415,25 +429,55 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
     "miseAuPoint": {
       "nonVotants": [
         null,
-        null
+        {
+          "votant": {
+            "acteurRef": "PA721296",
+            "mandatRef": "PM843698",
+            "parDelegation": "false",
+            "numPlace": "313"
+          }
+        }
       ],
       "pours": {
-        "votant": {
-          "acteurRef": "PA794734",
-          "mandatRef": "PM843146",
-          "parDelegation": "false",
-          "numPlace": "008"
-        }
+        "votant": [
+          {
+            "acteurRef": "PA774954",
+            "mandatRef": "PM842843",
+            "parDelegation": "false",
+            "numPlace": "183"
+          },
+          {
+            "acteurRef": "PA721816",
+            "mandatRef": "PM843551",
+            "parDelegation": "false",
+            "numPlace": "176"
+          },
+          {
+            "acteurRef": "PA793394",
+            "mandatRef": "PM842486",
+            "parDelegation": "false",
+            "numPlace": "453"
+          },
+          "... (5 entrees au total, tronque)"
+        ]
       },
       "abstentions": [
         null,
         {
-          "votant": {
-            "acteurRef": "PA722390",
-            "mandatRef": "PM843317",
-            "parDelegation": "false",
-            "numPlace": "181"
-          }
+          "votant": [
+            {
+              "acteurRef": "PA841315",
+              "mandatRef": "PM842906",
+              "parDelegation": "false",
+              "numPlace": "565"
+            },
+            {
+              "acteurRef": "PA841243",
+              "mandatRef": "PM842825",
+              "parDelegation": "false",
+              "numPlace": "566"
+            }
+          ]
         }
       ],
       "nonVotantsVolontaires": [
@@ -442,10 +486,10 @@ _Aucune : toutes les cles apparaissent au moins deux fois._
       ],
       "contres": {
         "votant": {
-          "acteurRef": "PA795136",
-          "mandatRef": "PM843353",
+          "acteurRef": "PA795402",
+          "mandatRef": "PM873746",
           "parDelegation": "false",
-          "numPlace": "599"
+          "numPlace": "312"
         }
       },
       "dysfonctionnement": {

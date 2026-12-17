@@ -38,15 +38,15 @@ une seule fois sont reprises a part, plus bas.
 | `question.minInt.organeRef` | texte | 3000 | PO847641 · PO855123 |
 | `question.minInt.abrege` | texte | 3000 | Justice · Transports |
 | `question.minInt.developpe` | texte | 3000 | Ministère de la justice · Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... |
-| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1688 | JO_QUESTION |
-| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1688 | 2024-10-01 · 2024-10-15 |
-| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1688 |  |
-| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1688 |  |
-| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1688 |  |
-| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1688 |  |
-| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1688 | PO847641 · PO847661 |
-| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1688 | Justice · Agriculture, souveraineté alimentaire et forêt |
-| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1688 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
+| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1686 | JO_QUESTION |
+| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1686 | 2024-10-01 · 2024-10-15 |
+| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1686 |  |
+| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1686 |  |
+| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1686 |  |
+| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1686 |  |
+| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1686 | PO847641 · PO847661 |
+| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1686 | Justice · Agriculture, souveraineté alimentaire et forêt |
+| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1686 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
 | `question.textesQuestion.texteQuestion.infoJO.typeJO` | texte | 2999 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion.infoJO.dateJO` | texte | 2999 | 2024-10-01 · 2025-09-30 |
 | `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte | 2999 | 5016 · 8338 |
@@ -72,16 +72,16 @@ une seule fois sont reprises a part, plus bas.
 | `question.cloture.infoJO.referenceNOR` | vide | 1897 |  |
 | `question.signalement` | vide | 2842 |  |
 | `question.renouvellements` | vide | 2664 |  |
-| `question.minAttribs.minAttrib[]` | liste | 1312 | de 2 a 9 entrees |
-| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3746 | JO_QUESTION · JO_LOI_DECRET |
-| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3746 | 2025-09-30 · 2025-10-07 |
-| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3746 |  |
-| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3746 |  |
-| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3746 |  |
-| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3746 |  |
-| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3746 | PO855123 · PO855077 |
-| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3746 | Transports · Intérieur |
-| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3746 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
+| `question.minAttribs.minAttrib[]` | liste | 1314 | de 2 a 9 entrees |
+| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3750 | JO_QUESTION · JO_LOI_DECRET |
+| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3750 | 2025-09-30 · 2025-10-07 |
+| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3750 |  |
+| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3750 |  |
+| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3750 |  |
+| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3750 |  |
+| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3750 | PO855123 · PO855077 |
+| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3750 | Transports · Intérieur |
+| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3750 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
 | `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 238 | JO_QUESTION |
 | `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 238 | 2026-02-17 · 2026-02-10 |
 | `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 238 |  |
