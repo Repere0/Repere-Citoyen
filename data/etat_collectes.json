@@ -1,76 +1,76 @@
 {
  "v": 1,
- "maj": "2026-12-17T12:19:55Z",
+ "maj": "2026-12-18T18:20:23Z",
  "sources": {
   "agenda_an": {
    "titre": "Assemblee nationale — reunions (seance, commissions, enquetes)",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:35Z",
-   "derniere_tentative": "2026-12-17T11:56:35Z",
+   "derniere_reussite": "2026-12-18T17:54:59Z",
+   "derniere_tentative": "2026-12-18T17:54:59Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "senateurs": {
    "titre": "Senat — base Senateurs (dernier etat connu, ODSEN_GENERAL)",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:36Z",
-   "derniere_tentative": "2026-12-17T11:56:36Z",
+   "derniere_reussite": "2026-12-18T17:54:59Z",
+   "derniere_tentative": "2026-12-18T17:54:59Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "organes_an": {
    "titre": "Assemblee nationale — acteurs, mandats et organes (historique)",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:37Z",
-   "derniere_tentative": "2026-12-17T11:56:37Z",
+   "derniere_reussite": "2026-12-18T17:55:01Z",
+   "derniere_tentative": "2026-12-18T17:55:01Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "questions_gouvernement": {
    "titre": "Assemblée nationale — Questions au Gouvernement",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:38Z",
-   "derniere_tentative": "2026-12-17T11:56:38Z",
+   "derniere_reussite": "2026-12-18T17:55:01Z",
+   "derniere_tentative": "2026-12-18T17:55:01Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "questions_ecrites": {
    "titre": "Assemblée nationale — Questions écrites",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:39Z",
-   "derniere_tentative": "2026-12-17T11:56:39Z",
+   "derniere_reussite": "2026-12-18T17:55:01Z",
+   "derniere_tentative": "2026-12-18T17:55:01Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "scrutins_an": {
    "titre": "Assemblee nationale — scrutins publics",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:40Z",
-   "derniere_tentative": "2026-12-17T11:56:40Z",
+   "derniere_reussite": "2026-12-18T17:55:03Z",
+   "derniere_tentative": "2026-12-18T17:55:03Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "dossiers_an": {
    "titre": "Assemblee nationale — dossiers legislatifs",
    "cadence": "quotidienne",
-   "derniere_reussite": "2026-12-17T11:56:41Z",
-   "derniere_tentative": "2026-12-17T11:56:41Z",
+   "derniere_reussite": "2026-12-18T17:55:03Z",
+   "derniere_tentative": "2026-12-18T17:55:03Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "circos_min": {
    "titre": "Communes et cantons par circonscription legislative (ministere de l'Interieur, 2017)",
    "cadence": "figee (decoupage de 2010)",
-   "derniere_reussite": "2026-12-17T11:56:42Z",
-   "derniere_tentative": "2026-12-17T11:56:42Z",
+   "derniere_reussite": "2026-12-18T17:55:04Z",
+   "derniere_tentative": "2026-12-18T17:55:04Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   },
   "circos_bv": {
    "titre": "Bureaux de vote et leur circonscription legislative (derive des resultats 2022)",
    "cadence": "a chaque scrutin legislatif",
-   "derniere_reussite": "2026-12-17T11:56:44Z",
-   "derniere_tentative": "2026-12-17T11:56:44Z",
+   "derniere_reussite": "2026-12-18T17:55:05Z",
+   "derniere_tentative": "2026-12-18T17:55:05Z",
    "echecs_consecutifs": 0,
    "derniere_erreur": null
   }

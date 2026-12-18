@@ -122,12 +122,12 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.adresses.adresse.codePostal` | texte | 31 | 75355 |
 | `acteur.adresses.adresse.ville` | texte | 31 | Paris 07 SP |
 | `acteur.mandats.mandat[].organes.organeRef[]` | liste/texte | 410 | de 2 a 7 entrees · PO702890 · PO702892 |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 128 | de 2 a 6 entrees |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 460 | M. · Mme |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 460 | Thomas · Bernard |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 460 | Jacquelin · Combes |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 460 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 460 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[]` | liste | 129 | de 2 a 6 entrees |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].qualite` | texte | 462 | M. · Mme |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].prenom` | texte | 462 | Thomas · Bernard |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].nom` | texte | 462 | Jacquelin · Combes |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateDebut` | vide | 462 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur[].dateFin` | vide | 462 |  |
 | `acteur.adresses.@xmlns:xsi` | texte | 77 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.adresses.@xsi:nil` | texte | 77 | true |
 | `acteur.mandats.mandat.@xmlns:xsi` | texte | 5 | http://www.w3.org/2001/XMLSchema-instance |
@@ -163,11 +163,11 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.mandats.mandat.mandature.placeHemicycle` | vide | 4 |  |
 | `acteur.mandats.mandat.mandature.mandatRemplaceRef` | vide | 4 |  |
 | `acteur.mandats.mandat.collaborateurs` | vide | 4 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite` | texte | 2 | M. · Mme |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom` | texte | 2 | Arthur · Julie |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.nom` | texte | 2 | Delattre · San Nicolas |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut` | vide | 2 |  |
-| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin` | vide | 2 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite` | texte | 1 | M. |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom` | texte | 1 | Arthur |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.nom` | texte | 1 | Delattre |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut` | vide | 1 |  |
+| `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin` | vide | 1 |  |
 | `acteur.etatCivil.infoNaissance.dateNais.@xmlns:xsi` | texte | 17 | http://www.w3.org/2001/XMLSchema-instance |
 | `acteur.etatCivil.infoNaissance.dateNais.@xsi:nil` | texte | 17 | true |
 
@@ -181,6 +181,11 @@ comme facultatives.
 - `acteur.mandats.mandat.libelle`
 - `acteur.mandats.mandat.missionSuivanteRef`
 - `acteur.mandats.mandat.missionPrecedenteRef`
+- `acteur.mandats.mandat[].collaborateurs.collaborateur.qualite`
+- `acteur.mandats.mandat[].collaborateurs.collaborateur.prenom`
+- `acteur.mandats.mandat[].collaborateurs.collaborateur.nom`
+- `acteur.mandats.mandat[].collaborateurs.collaborateur.dateDebut`
+- `acteur.mandats.mandat[].collaborateurs.collaborateur.dateFin`
 
 ## Un fichier entier, listes tronquees a trois entrees
 
