@@ -1,5 +1,30 @@
 {
  "v": 1,
- "maj": "2026-12-18",
- "etapes": {}
+ "maj": "2026-12-19",
+ "etapes": {
+  "le schema des questions ecrites n'a pas pu etre decrit": {
+   "message": "le schema des questions ecrites n'a pas pu etre decrit",
+   "depuis": "2026-12-19",
+   "vu_le": "2026-12-19",
+   "jours": 1
+  },
+  "questions ecrites non rafraichies (N/N/N) - le reste de l application continue": {
+   "message": "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue",
+   "depuis": "2026-12-19",
+   "vu_le": "2026-12-19",
+   "jours": 1
+  },
+  "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus": {
+   "message": "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus",
+   "depuis": "2026-12-19",
+   "vu_le": "2026-12-19",
+   "jours": 1
+  },
+  "senateurs non collectes (senat.fr) - l'onglet Senat dira que la liste n'est pas disponible": {
+   "message": "senateurs non collectes (senat.fr) - l'onglet Senat dira que la liste n'est pas disponible",
+   "depuis": "2026-12-19",
+   "vu_le": "2026-12-19",
+   "jours": 1
+  }
+ }
 }
