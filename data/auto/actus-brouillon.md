@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-19T11:18:43.392Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-20T11:28:26.130Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -544,6 +544,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-19
   - Lien : https://www.conches-sur-gondoire.fr/actualites/fermeture-de-la-mairie-poste-communale/
   - Résumé : L’article Fermeture de la mairie/poste communale est apparu en premier sur Mairie de Conches sur Gondoire.
+
+## Coulommes (77130)
+
+- **➡️ Arrêté N°40-2026 : places de stationnement réservées**
+  - Date : 2026-12-18
+  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-n40-2026-places-de-stationnement-reservees/
+  - Résumé : 
+
+- **🚧 Réouverture du pont de l’A4 – D33**
+  - Date : 2026-12-17
+  - Lien : https://coulommes.fr/%f0%9f%9a%a7-reouverture-du-pont-de-la4-d33/
+  - Résumé : Les travaux concernant le pont de l’autoroute A4 franchissant la route départementale D33 sont désormais terminés. Le pont est à nouveau accessible et la circulation est rétablie.
+
+- **➡️​ Convocation du Conseil Municipal**
+  - Date : 2026-12-14
+  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-convocation-du-conseil-municipal-2/
+  - Résumé : 
 
 ## Coulommiers (77131)
 
@@ -1241,6 +1258,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://mairiedelepin.fr/ordre-du-jour-conseil-municipal-jeudi-17-decembre-2026/
   - Résumé : Consulter l’ordre du jour du Conseil Municipal The post Ordre du Jour – Conseil Municipal – Jeudi 17 décembre 2026 appeared first on Mairie Le Pin.
 
+## Le Plessis-l'Évêque (77366)
+
+- **REOMI, grilles tarifaires de 2025**
+  - Date : 2025-03-18
+  - Lien : https://www.leplessis-leveque.com/2025/03/18/reomi-nouvelles-grilles-tarifaires-de-2025/
+  - Résumé : 
+
+- **Consommons mieux avec nos producteurs locaux**
+  - Date : 2025-03-18
+  - Lien : https://www.leplessis-leveque.com/2025/03/18/consommons-mieux-avec-nos-producteurs-locaux/
+  - Résumé : 
+
+- **Inscription en crèche**
+  - Date : 2025-02-24
+  - Lien : https://www.leplessis-leveque.com/2025/02/24/inscription-en-creche/
+  - Résumé : La clôture des dépôts pour les dossiers de demande d’inscription Read more…
+
 ## Presles-en-Brie (77377)
 
 - **Samedi 19 décembre de 10h à 17h**
@@ -1333,6 +1367,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.saint-augustin77.fr/non-classe/difficultes-financieres/
   - Résumé : L’article Difficultés financières est apparu en premier sur Mairie de Saint Augustin.
 
+## Saint-Germain-Laval (77409)
+
+- **FERMETURE ANTICIPÉE DES SERVICES**
+  - Date : 2026-12-18
+  - Lien : https://www.saint-germain-laval.fr/fermeture-anticipee-des-services/
+  - Résumé : En raison des fêtes de fin d’année, tous les services municipaux fermeront exceptionnellement leurs portes à 16h00 les JEUDIS 24 & 31 DÉCEMBRE 2026. Nous vous remercions de votre compréhension […] L’article FERMETURE ANTICIPÉE DES SERVICES est apparu en premier sur Saint-Germain-Laval.
+
+- **CONGÉS MÉDIATHÈQUE**
+  - Date : 2026-12-14
+  - Lien : https://www.saint-germain-laval.fr/conges-mediatheque/
+  - Résumé : En raison des congés de fêtes de fin d’année, notre médiathèque sera fermée du JEUDI 24 DÉCEMBRE 2026 au SAMEDI 02 JANVIER 2027 inclus. Réouverture au public le LUNDI 04 […] L’article CONGÉS MÉDIATHÈQUE est apparu en premier sur Saint-Germain-Laval.
+
+- **SOS ENCOMBRANTS**
+  - Date : 2026-11-24
+  - Lien : https://www.saint-germain-laval.fr/sos-encombrants/
+  - Résumé : Un encombrant difficile à transporter en déchèterie ? Vous ne disposez […] L’article SOS ENCOMBRANTS est apparu en premier sur Saint-Germain-Laval.
+
 ## Saint-Germain-sur-École (77412)
 
 - **Activités enfance et jeunesse**
@@ -1352,11 +1403,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Saint-Mammès (77419)
 
-- **Noël au marché**
-  - Date : 2026-12-19
-  - Lien : https://www.saint-mammes.com/noel-au-marche/
-  - Résumé : À Champagne-sur-Seine Samedi 19 décembre 2026 de 8h30 – 12h30Place Paul Jay – Champagne-sur-Seine L’article Noël au marché est apparu en premier sur Village de Saint-Mammès.
-
 - **CCAS : fermeture exceptionnelle**
   - Date : 2026-12-03
   - Lien : https://www.saint-mammes.com/ccas-fermeture-exceptionnelle/
@@ -1366,6 +1412,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-01
   - Lien : https://www.saint-mammes.com/don-du-sang/
   - Résumé : Dates des prochaines collectes Collectes de décembre 2026 : Moret le 01/12 de 15h00 à 19h30, salle Roland Dagnaud Fontainebleau le 09/12 de 15h00 à 19h30, Hôtel de Ville Montereau le 26/12 de 10h30 à 15h30, salle Nodet-Semisoroff Champagne le 30/12 de 15h00 à 19h30, salle Marcel Pagnol Tous les…
+
+- **Ligne R : travaux novembre-décembre**
+  - Date : 2026-10-30
+  - Lien : https://www.saint-mammes.com/ligne-r-travaux/
+  - Résumé : Travaux Ligne R La SNCF nous informe des travaux prévus sur les mois de novembre et décembre : NOVEMBRE Travaux en semaine Du lundi 2 au vendredi 6 novembre, du lundi 9 au vendredi 13 novembre, du lundi 16 au vendredi 20 novembre, du lundi 23 au vendredi 27 novembre et du lundi 30 novembre […]…
 
 ## Saint-Rémy-de-la-Vanne (77432)
 
@@ -2403,6 +2454,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://montchauvet.fr/bonjour-tout-le-monde/
   - Résumé : Bienvenue dans WordPress. Ceci est votre premier article.
 
+## Montfort-l'Amaury (78420)
+
+- **Retour sur… | Les coulisses de la magie**
+  - Date : 2026-12-18
+  - Lien : https://www.montfortlamaury.fr/retour-sur/retour-sur-coulisses-de-la-magie-11-12-26/
+  - Résumé : Promesse tenue pour le spectacle familial et participatif de Noël, Les coulisses de la magie, le vendredi 11 décembre. Arnaud et JB ont tenu le Boléro en haleine, racontant l’histoire de la magie tout en faisant des tours.
+
+- **Exposition | Élisabeth Schlossberg**
+  - Date : 2026-12-18
+  - Lien : https://www.montfortlamaury.fr/agenda/exposition-elisabeth-schlossberg-07_31-01-27/
+  - Résumé : Du 7 au 31 janvier, la Maison du Tourisme et du Patrimoine vous invite à découvrir l’univers tendre et fantaisiste d’Élisabeth Schlossberg, illustratrice de livres pour enfants. Une immersion dans le monde de la littérature jeunesse, où les images racontent autant d’histoires que les mots.
+
+- **🎉 JOYEUSES FÊTES 🎉**
+  - Date : 2026-12-17
+  - Lien : https://www.montfortlamaury.fr/bulletins-municipaux/joyeuses-fetes-2026/
+  - Résumé : Belles fêtes de fin d'année !
+
 ## Morainvilliers (78431)
 
 - **Bonjour tout le monde !**
@@ -2766,10 +2834,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.ville-viroflay.fr/actualites/avis-de-publicite-3/
   - Résumé : 2122-1-4 du code général de la propriété des personnes publiques (CGPPP) et d’informer les candidats potentiels sur les caractéristiques essentielles du titre d’occupation temporaire du domaine public que la Ville de Viroflay entend délivrer, celle-ci procède par la présente, à une publicité…
 
-- **Déchets végétaux : suspension hivernale de la collecte**
+- **Inscription sur les listes électorales**
   - Date : 2026-11-30
-  - Lien : https://www.ville-viroflay.fr/actualites/%f0%9f%8c%bf%f0%9f%93%a2-avec-larrivee-du-printemps-la-collecte-des-dechets-vegetaux-a-repris-a-viroflay-depuis-le-11-mars-%f0%9f%8c%bf%e2%99%bb%ef%b8%8f/
-  - Résumé : Le ramassage hebdomadaire des déchets végétaux est suspendu pendant la période hivernale, le dernier passage est prévu ce mardi 8 décembre et reprendra le mardi 16 mars 2027. Pendant cette interruption : vous pouvez déposer vos végétaux directement en déchèterie.
+  - Lien : https://www.ville-viroflay.fr/actualites/inscription-sur-les-listes-electorales/
+  - Résumé : Pour voter à l'élection présidentielle des 18 avril et 2 mai prochain, vous pouvez vous inscrire sur les listes électorales jusqu'au 12 mars 2027. Pour participer au scrutin, il est nécessaire : d’être inscrit sur les listes électorales ; de posséder la nationalité française d’être majeur au…
 
 ## Angerville (91016)
 
@@ -3188,15 +3256,15 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.milly-la-foret.fr/2026/12/05/fermeture-mediatheque-fetes-fin-dannee/
   - Résumé : À l’occasion des fêtes de fin d’année, la médiathèque fermera ses portes dès le mercredi 16 décembre au soir et jusqu’au lundi 4 janvier 2027 inclus. ℹ️ La boîte de retour des documents restera accessible jusqu’au vendredi 18 décembre.
 
+- **Grève – écoles – Mercredi 1er décembre 2026 – Milly-La-Forêt**
+  - Date : 2026-11-30
+  - Lien : https://www.milly-la-foret.fr/2026/11/30/coupures-electricite-30-octobre-2026-milly-la-foret-2/
+  - Résumé : 👉 la classe des petites et moyennes section de l’école Jean de la Fontaine sera concernée. ✅ Aucun enseignant gréviste n’est annoncé dans l’ école Jean Cocteau.
+
 - **Informations du SEMEA – Préservons nos cours d’eau**
   - Date : 2026-11-22
   - Lien : https://www.milly-la-foret.fr/2026/11/22/informations-du-semea-preservons-nos-cours-deau/
   - Résumé : Le SEMEA (Syndicat mixte des bassins versants de la rivière École, du ru de la Mare-aux-Évées et de leurs affluents) agit pour préserver les milieux aquatiques, entretenir les cours d’eau et prévenir les risques d’inondation. 🌿 Pour mieux comprendre ses actions et adopter les bons gestes, deux…
-
-- **2/12/26 > 3/01/27 – Festivités de Noël**
-  - Date : 2026-11-16
-  - Lien : https://www.milly-la-foret.fr/2026/11/16/2-12-26-3-01-27-festivites-de-noel/
-  - Résumé : [Noël à Milly] 🎄 La magie des fêtes s’invite à Milly-la-Forêt ! ✨ Du 2 décembre au 3 janvier, la ville se pare de ses plus belles couleurs pour célébrer Noël et partager de beaux moments en famille ou entre amis.
 
 ## Moigny-sur-École (91408)
 
@@ -3757,23 +3825,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-16
   - Lien : https://www.gagny.fr/evenement/patinoire-et-grande-roue-2026/
   - Résumé : Du 18 décembre 2026 au 3 janvier 2027 !
-
-## Neuilly-Plaisance (93049)
-
-- **CHAMMAM Houcine**
-  - Date : 2026-12-18
-  - Lien : https://www.mairie-neuillyplaisance.com/cardiologues/chammam-houcine
-  - Résumé : 
-
-- **Expressions politiques**
-  - Date : 2026-12-15
-  - Lien : https://www.mairie-neuillyplaisance.com/actualites/expressions-politiques
-  - Résumé : 
-
-- **Corrections du concours de dictées - 15e édition**
-  - Date : 2026-12-10
-  - Lien : https://www.mairie-neuillyplaisance.com/actualites/corrections-du-concours-de-dictees-15e-edition
-  - Résumé : body { overflow: hidden; /* Hide scrollbars */ } La remise des prix des concours de dictées et de nouvelles aura lieu le samedi 9 janvier 2027. Les personnes concernées recevront prochainement leur invitation.
 
 ## Neuilly-sur-Marne (93050)
 
@@ -4904,6 +4955,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-07-20
   - Lien : https://us-en-vexin.fr/actualites/fermeture-du-reseau-cuivre/
   - Résumé : Après 50 ans de service, le réseau cuivre est maintenant vieillissant. Il nécessite des réparations plus fréquentes, et ne permet plus une qualité de connexion internet suffisante pour accompagner les usages du quotidien.
+
+## Vémars (95641)
+
+- **⚽💚 ÉVÉNEMENT EXCEPTIONNEL À VÉMARS !🔥 OPÉRATION COACH RT × TONSSER 🔥**
+  - Date : 2026-12-18
+  - Lien : https://mairiedevemars.fr/2026/12/18/%e2%9a%bd%f0%9f%92%9a-evenement-exceptionnel-a-vemars-%f0%9f%94%a5-operation-coach-rt-x-tonsser-%f0%9f%94%a5/
+  - Résumé : ÉVÉNEMENT EXCEPTIONNEL À VÉMARS ! 🔥 OPÉRATION COACH RT × TONSSER 🔥 est apparu en premier sur Mairie de Vémars.
+
+- **Recrutement**
+  - Date : 2026-12-17
+  - Lien : https://mairiedevemars.fr/2026/12/17/recrutement/
+  - Résumé : Recrutement La Ville de Vémars recrute un ANIMATEUR ENFANCE (H/F) Titulaire du BAFASens du travail en équipe et de l’animation auprès des enfants (de 3 à 11 ans) Poste permanent à temps completVous souhaitez rejoindre une équipe dynamique au service des familles ? fr/…/o095261112001155……
+
+- **BULLETIN D’INFORMATION N°5**
+  - Date : 2026-12-11
+  - Lien : https://mairiedevemars.fr/2026/12/11/le-marche-de-noel-de-vemars-arrive-copy/
+  - Résumé : BULLETIN D’INFORMATION N°5 L’article BULLETIN D’INFORMATION N°5 est apparu en premier sur Mairie de Vémars.
 
 ## Vigny (95658)
 
