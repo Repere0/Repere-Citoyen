@@ -30,11 +30,13 @@ test("toute autre forme : le nom entier du texte est recopié, la phrase reste c
   ]) assert.equal(titreEnClair(officiel), clair);
 });
 
-test("les deux budgets portent leur nom courant, la mission est recopiée", () => {
-  assert.equal(titreEnClair("Suite de la discussion du projet de loi de finances pour 2027"), "Budget de l'État pour 2027");
-  assert.equal(titreEnClair("Discussion du projet de loi de financement de la sécurité sociale pour 2027"), "Budget de la Sécurité sociale pour 2027");
+/* Vérifié le 22/12/2026 (porteur : « neutres et exacts ») : un texte en discussion est un PROJET, jamais un budget
+   adopté ; la loi de financement de la sécurité sociale n'a pas de portée budgétaire (vie-publique.fr), donc pas « budget ». */
+test("les deux textes financiers portent un nom courant exact, la mission est recopiée", () => {
+  assert.equal(titreEnClair("Suite de la discussion du projet de loi de finances pour 2027"), "Projet de budget de l'État pour 2027");
+  assert.equal(titreEnClair("Discussion du projet de loi de financement de la sécurité sociale pour 2027"), "Projet de financement de la Sécurité sociale pour 2027");
   assert.equal(titreEnClair("PLF pour 2027 – Examen des amendements de séance sur la mission « Écologie, développement et mobilité durables » (et articles 81 et 82)"),
-    "Budget de l'État pour 2027 : Écologie, développement et mobilité durables");
+    "Projet de budget de l'État pour 2027 : Écologie, développement et mobilité durables");
 });
 
 test("hors règle : rien, le titre officiel reste seul (jamais deviné)", () => {

@@ -12,7 +12,7 @@ const J = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(
 const CAS = [
   ["Discussion de la proposition de loi visant à mettre fin au devoir conjugal", "devoir conjugal"],
   ["Discussion du projet de loi relatif à la protection des enfants", "protection des enfants"],
-  ["Suite de la discussion du projet de loi de finances pour 2027", "Budget de l'État pour 2027"],
+  ["Suite de la discussion du projet de loi de finances pour 2027", "Projet de budget de l'État"],
   ["PLF pour 2027 – Examen des amendements de séance sur la mission « Écologie, développement et mobilité durables » (et articles 81 et 82)", "Écologie"],
   ["Discussion de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur", "garantir l'information"],
 ];
