@@ -20,7 +20,8 @@ const J = k => jourParis(new Date(Date.now() + k * 864e5));
 const rang = (new Date(J(0) + "T12:00:00Z").getUTCDay() + 6) % 7;
 const resteSemaine = 7 - rang;
 const nav = await chromium.launch();
-const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block",
+  /* Le fuseau du lecteur : ailleurs, une note « à l'heure de Paris » s'ajoute (48 px, vu sur le runner en UTC). */ timezoneId: "Europe/Paris" });
 const OFFICIEL = "ESSAI Examen du projet de loi de finances pour 2027 : seconde partie, articles non rattachés";
 await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
   source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) },
