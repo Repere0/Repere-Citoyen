@@ -19,6 +19,7 @@
  * suit la forme ecrite par scripts/agenda-an.mjs (« Également à l'ordre du jour :
  * A ; B »). Ils sont listes mot pour mot, sans doublon (au sens du texte), et sans le texte du
  * groupe lui-meme. Une description d'une autre forme (Senat) reste un texte libre. */
+import { dateFr } from "./format.js";
 
 const AMORCE = /^(suite de la discussion|discussion)\s+/i;
 const PREFIXE_POINTS = /^Également à l'ordre du jour\s*:\s*/;
@@ -89,6 +90,15 @@ export function ageReleve(releve_le, maintenant) {
   return Math.round((auj - rel) / 864e5);
 }
 export const AGE_RELEVE_NORMAL = 1;
+
+/* L'AGENDA RESTE AU DERNIER RELEVE RECU (porteur, 22/12/2026) : senat.fr ne repondait plus depuis deux jours. Sa date
+   s'ecrit partout ou on le lit ; rien quand le releve est normal (invariant 9). */
+/** @param {string} institution @param {string | null | undefined} releve_le @param {Date} [maintenant] @returns {string | null} */
+export function phraseAgendaAncien(institution, releve_le, maintenant) {
+  const age = ageReleve(releve_le, maintenant);
+  if (age === null || age <= AGE_RELEVE_NORMAL) return null;
+  return `Agenda ${institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"}, dernière mise à jour : ${dateFr(releve_le)} (il y a ${age} jours). Il a pu changer depuis.`;
+}
 
 /* LE SUJET COURT D'UN RENDEZ-VOUS (porteur, 09/12/2026, calendrier simplifié). Une règle fixe, jamais une réécriture
    (CONTEXTE § 10 : aucun résumé écrit par une machine) : on coupe au premier « : », tiret long ou parenthèse quand ce
