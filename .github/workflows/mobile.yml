@@ -64,7 +64,9 @@ jobs:
     # ajoutés ; durées mesurées 21 et 34 min avant eux). Dépôt public : minutes gratuites.
     # 01/12/2026 (soir) : 50 min coupées deux fois sur la PR #54 ; mesuré : l'installation de WebKit (« Diagnostic Safari ») prend
     # de 1 à 33 min selon le runner, les parcours environ 18 min. Dépôt public : minutes gratuites.
-    timeout-minutes: 70
+    # 22/12/2026 : 70 min coupées sur la PR #198 pendant les parcours, sans test en échec ; mesuré le même jour :
+    # 47 à 68 min selon le runner sur six exécutions vertes. Dépôt public : minutes gratuites.
+    timeout-minutes: 95
     defaults:
       run:
         working-directory: mono
