@@ -163,6 +163,8 @@ jobs:
           # 16/12/2026 (brief UI/UX, chantier 1) : un titre court qui dépasse deux lignes (police 24 px, 320 px) a « Lire tout ».
           node apps/mobile/tests/titres-mesure-web.mjs http://localhost:8811
           node apps/mobile/tests/trois-secondes-web.mjs http://localhost:8811
+          # 16/12/2026 (brief UI/UX, chantier 1) : sur les écrans principaux, aucun texte coupé sans « Lire tout » ni lien qui le porte.
+          node apps/mobile/tests/troncature-partout-web.mjs http://localhost:8811
           node apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811
           node apps/mobile/tests/questions-ecrites-web.mjs http://localhost:8811
           node apps/mobile/tests/questions-depute-web.mjs http://localhost:8811

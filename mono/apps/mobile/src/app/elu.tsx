@@ -22,6 +22,7 @@
  *   - « Ce qu'il défend » : absent. Les scrutins publies ne portent ni theme ni
  *     dossier : rien a compter sans inventer (BLOCAGES.md, section 15).
  *   - Patrimoine, presence ou absence aux seances : jamais (invariant 8). */
+import { TitreDepliable } from "../ui/titre-depliable";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { BadgeGroupe } from "../ui/badge-groupe";
@@ -92,7 +93,7 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
         <DataBadge texte={POSITION[pos]} couleur={COULEUR_VOTE[pos as keyof typeof COULEUR_VOTE]} />
         <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
       </View>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} numberOfLines={3}>{titreLisible(f.sc.t)}</Text>
+      <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} />
       {/* V13 bloc C : la micro-jauge du scrutin entier, et son decompte en toutes lettres. */}
       {rep ? (
         <View style={{ gap: PAS }}>
