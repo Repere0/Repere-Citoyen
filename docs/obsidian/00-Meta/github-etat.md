@@ -40,6 +40,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`80e0618`](https://github.com/Repere0/Repere-Citoyen/commit/80e0618cc3207527ae923555a63a51851681ea29) 2026-12-22 — Collecte du 22/12/2026
+- [`468a074`](https://github.com/Repere0/Repere-Citoyen/commit/468a074a444e63cf76c6e56d40e9ff9647fb4d10) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`a3da2aa`](https://github.com/Repere0/Repere-Citoyen/commit/a3da2aa4568ed4391fc64128d685c7c76121a6cb) 2026-12-22 — Merge pull request #198 from Repere0/data/tri-sites-etat
 - [`2812cb7`](https://github.com/Repere0/Repere-Citoyen/commit/2812cb72c6f3ea43846cc2aad575edb7a0586ade) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`85fcf6c`](https://github.com/Repere0/Repere-Citoyen/commit/85fcf6c1789708034c02a4e8c6f74a9607025e00) 2026-12-22 — Merge pull request #202 from Repere0/fix/agenda-senat-date
@@ -53,6 +55,4 @@ genere: true
 - [`8793178`](https://github.com/Repere0/Repere-Citoyen/commit/8793178773fda8a56d6c280c080a9c1f1da928a3) 2026-12-22 — Collecte du 22/12/2026
 - [`96ce93c`](https://github.com/Repere0/Repere-Citoyen/commit/96ce93cd6c6ff54ee84ffa0d28790b08a918e953) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`dfc1140`](https://github.com/Repere0/Repere-Citoyen/commit/dfc1140c41fc1f805d928c378bd390ea8a26f78f) 2026-12-22 — Merge pull request #197 from Repere0/chore/poids-collecte
-- [`192c116`](https://github.com/Repere0/Repere-Citoyen/commit/192c116505272783489fcbe7b143eccd56dcb8e7) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`05d1828`](https://github.com/Repere0/Repere-Citoyen/commit/05d1828e8137d711f9454f4fad0031effcbb5efa) 2026-12-22 — Merge pull request #196 from Repere0/ci/file-epreuve
 
