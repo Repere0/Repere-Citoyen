@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-33 sources : 29 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+34 sources : 30 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -28,6 +28,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Comptes des communes | OFGL | Licence ouverte | annuelle | Intégrée | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ |
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
 | Sénateurs (base ODSEN) | Sénat | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv |
+| Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | Licence ouverte 2.0 | mensuelle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet |
 | Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://evrycourcouronnes-grandparissud.opendatasoft.com |
 | Délibérations d'Issy-les-Moulineaux | Ville d'Issy-les-Moulineaux (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://data.issy.com |
 | Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |

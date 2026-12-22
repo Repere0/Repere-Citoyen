@@ -1,12 +1,12 @@
-# TRI DES SITES DE L'ÉTAT (porteur, 22/12/2026). Lecture seule : rien n'est écrit dans le dépôt
-# ni publié ; le journal liste les candidats et compte les sites écartés par raison.
-name: Tri des sites de l'État (réseau réel)
+# ESSAI DE LA COLLECTE DES SITES DE L'ÉTAT (porteur, 22/12/2026). Lecture seule : rien n'est écrit dans le dépôt
+# ni publié ; le journal liste les sites retenus et la cause de chaque exclusion.
+name: Essai sites de l'État (réseau réel)
 
 on:
   pull_request:
     paths:
-      - "mono/scripts/tri-sites-etat.mjs"
-      - ".github/workflows/tri-sites-etat.yml"
+      - "mono/scripts/collecte-sites-etat.mjs"
+      - ".github/workflows/essai-sites-etat.yml"
   workflow_dispatch:
 
 permissions:
@@ -23,4 +23,4 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
-      - run: node mono/scripts/tri-sites-etat.mjs
+      - run: node mono/scripts/collecte-sites-etat.mjs "$RUNNER_TEMP/essai"

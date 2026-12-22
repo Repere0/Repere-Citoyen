@@ -14,6 +14,8 @@ export const FICHIERS = [
   "actus-hebdo.json", "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 22/12/2026 : les démarches de l'État (DINUM), produites par la chaîne du matin. */
   "demarches-etat.json",
+  /* 22/12/2026 : quelques sites de l'État (SIG). */
+  "sites-etat.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
   /* 12/11/2026 : les photos des candidats (ADR 0008) sont produites par la chaine, pas versionnees : sans cette
