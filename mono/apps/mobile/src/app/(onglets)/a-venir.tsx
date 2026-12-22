@@ -25,7 +25,7 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { router, Stack } from "expo-router";
 import {
-  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous,
+  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous, titreEnClair,
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
@@ -118,6 +118,13 @@ function heuresDe(g: Groupe): string {
     return (fin ? `${debut} à ${fin}` : debut).replace(/ /g, "\u00a0");
   }).filter(Boolean).join(", ");
 }
+/* 22/12/2026 (porteur, « 3 secondes ») : la ligne en clair d'abord (règle fixe de @repere/core), le titre officiel entier,
+   dépliable, juste dessous, en plus petit : au-delà de deux lignes, « Lire tout » y donne la suite. Sans ligne en clair, le titre officiel garde la première place. */
+const enClair = (g: Groupe) => {
+  const clair = titreEnClair(g.titre);
+  return { style: clair ? TYPO.note : TYPO.reponse, nom: clair ? `${clair}. Titre officiel : ` : "",
+    ligne: clair ? <Text testID="cal-clair" style={TYPO.reponse} numberOfLines={2}>{clair}</Text> : null };
+};
 const metaDe = (g: Groupe) => [g.institution, g.categorie, g.lieu].filter(Boolean).join(" · ");
 
 /* UNE LIGNE DU CALENDRIER (porteur, 16/12/2026, brief UI/UX, chantiers 1 et 2). Le titre PUBLIÉ, entier, sur deux lignes
@@ -125,7 +132,7 @@ const metaDe = (g: Groupe) => [g.institution, g.categorie, g.lieu].filter(Boolea
    la fiche du rendez-vous (heures, lieu, organe, ordre du jour complet, explication, lien officiel). Plus de « + »
    isolés sous la ligne : l'ordre du jour et le reste sont dans la fiche, annoncés par une ligne courte. */
 function Ligne({ g, ouvrir, resumes }: { g: Groupe; ouvrir: (g: Groupe) => void; resumes: unknown }) {
-  const heures = heuresDe(g);
+  const heures = heuresDe(g), clair = enClair(g);
   const plus = [
     g.points && g.points.length ? `${g.points.length} ${g.points.length > 1 ? "autres points" : "autre point"} à l'ordre du jour` : null,
     g.seances > 1 ? `${g.seances} séances ce jour-là` : null,
@@ -141,9 +148,9 @@ function Ligne({ g, ouvrir, resumes }: { g: Groupe; ouvrir: (g: Groupe) => void;
         </View>
       </View>
       <View style={{ flex: 1, paddingBottom: PAS * 3 }}>
-        <TitreDepliable testID="cal-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={TYPO.reponse}
-          lien={{ onPress: () => ouvrir(g), etiquette: `${heures || "Heure non publiée"}, ${metaDe(g)} : ${g.titre}. Ouvrir la fiche`,
-            avant: <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{heures || "Heure non publiée"}</Text> }} />
+        <TitreDepliable testID="cal-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={clair.style}
+          lien={{ onPress: () => ouvrir(g), etiquette: `${heures || "Heure non publiée"}, ${metaDe(g)} : ${clair.nom}${g.titre}. Ouvrir la fiche`,
+            avant: <><Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{heures || "Heure non publiée"}</Text>{clair.ligne}</> }} />
         <Text style={TYPO.note}>{metaDe(g)}</Text>
         {plus ? <Text style={TYPO.note} testID="cal-plus">{plus} : dans la fiche.</Text> : null}
         {/* 27/11/2026 : l'explication relue du dossier de la séance, s'il y en a une ; une action utile, gardée sur la ligne. */}
@@ -357,9 +364,9 @@ export default function AVenir() {
                   <View testID="cal-prochain" style={{ paddingVertical: PAS * 3, paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
                     {/* 16/12/2026 (brief, chantier 2) : la carte entière ouvre la fiche ; le titre publié entier, deux lignes au
                         plus et « Lire tout » ; l'heure, l'organe et le type sur une ligne. */}
-                    <TitreDepliable testID="cal-prochain-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={TYPO.reponse}
-                      lien={{ onPress: () => setFiche(g), etiquette: `Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}, ${metaDe(g)}. ${g.titre}. Ouvrir la fiche`,
-                        avant: <Text style={[TYPO.etiquette, { color: couleurs.encre }]}>{[quandCourt, heure ? heure.replace(/ /g, "\u00a0") : null].filter(Boolean).join(" · ")}</Text> }} />
+                    <TitreDepliable testID="cal-prochain-titre" texte={g.titre.trim().replace(/\.\s*$/, "")} style={enClair(g).style}
+                      lien={{ onPress: () => setFiche(g), etiquette: `Prochain rendez-vous : ${quandCourt}${heure ? `, ${heure}` : ""}, ${metaDe(g)}. ${enClair(g).nom}${g.titre}. Ouvrir la fiche`,
+                        avant: <><Text style={[TYPO.etiquette, { color: couleurs.encre }]}>{[quandCourt, heure ? heure.replace(/ /g, "\u00a0") : null].filter(Boolean).join(" · ")}</Text>{enClair(g).ligne}</> }} />
                     <Text style={TYPO.note}>{metaDe(g)}</Text>
                   </View>
                 );

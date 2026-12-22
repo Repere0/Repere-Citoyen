@@ -108,3 +108,24 @@ export function sujetCourt(titre) {
   const mots = x.split(/\s+/);
   return mots.length > 8 ? mots.slice(0, 8).join(" ") + "…" : x;
 }
+
+/* LA LIGNE EN CLAIR D'UN RENDEZ-VOUS (porteur, 22/12/2026 : « compréhensible en 3 secondes »). Une règle fixe, jamais une
+   réécriture : les mots de procédure partent, la nature du texte et le sujet sont recopiés. La nature reste devant le
+   sujet : « Proposition de loi : mettre fin à… » dit une intention, pas un fait. Deux noms courants seulement, pour les
+   deux budgets. Le titre officiel entier reste affiché dessous. Hors de ces formes : null, rien n'est deviné. */
+const DEBAT = "(?:suite de la |fin de la )?discussion(?:, après engagement de la procédure accélérée,)? (?:de la |du )";
+const RE_BUDGET = new RegExp(`^(?:${DEBAT})?(?:projet de loi de finances|plf) pour (\\d{4})(?: [–—-] .*?mission « ([^»]+) ».*)?$`, "i");
+const RE_BUDGET_SECU = new RegExp(`^(?:${DEBAT})?(?:projet de loi de financement de la sécurité sociale|plfss) pour (\\d{4})$`, "i");
+const RE_LOI = new RegExp(`^${DEBAT}((?:proposition|projet) de loi(?: organique| constitutionnelle)?) (?:visant à|tendant à|relatifs? (?:à|aux?)|relatives? (?:à|aux?)) (?:la |les |l')?(.+)$`, "i");
+/** @param {string | null | undefined} titre @returns {string | null} */
+export function titreEnClair(titre) {
+  const x = String(titre ?? "").trim().replace(/\.$/, "");
+  if (!x || x.length > 1000 || x.includes(";")) return null;
+  const b = RE_BUDGET.exec(x);
+  if (b) return `Budget de l'État pour ${b[1]}${b[2] ? ` : ${b[2].trim()}` : ""}`;
+  const s = RE_BUDGET_SECU.exec(x);
+  if (s) return `Budget de la Sécurité sociale pour ${s[1]}`;
+  const l = RE_LOI.exec(x);
+  if (!l || /^ce que /i.test(l[2])) return null;
+  return `${l[1].charAt(0).toUpperCase()}${l[1].slice(1)} : ${l[2]}`;
+}
