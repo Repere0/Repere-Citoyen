@@ -426,7 +426,7 @@ export default function AVenir() {
                 const ouvert = choisi || ouverts.has(iso);
                 return (
                 <View key={iso} testID="jour-frise">
-                <Carte echelon="france">
+                <Carte echelon="france" serree>
                   {/* 09/12/2026 (porteur, calendrier simplifié) : l'en-tête du jour est un accordéon, fermé à l'arrivée ; il
                       dit le nombre de rendez-vous et le sujet court du premier. */}
                   <Pressable testID="jour-entete" onPress={() => basculerJour(iso)} accessibilityRole="button"
@@ -436,7 +436,7 @@ export default function AVenir() {
                     <NoeudJour iso={iso} rang={rang} />
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text {...niveauTitre(2)} style={[TYPO.corps, { fontWeight: "600" }]}>{iso === aujourdhui ? "Aujourd'hui · " : iso === decaler(aujourdhui, 1) ? "Demain · " : ""}{iso === aujourdhui || iso === decaler(aujourdhui, 1) ? jourFr(iso) : majuscule(jourFr(iso))}</Text>
-                      {ouvert ? null : <Text style={TYPO.note}>{`${items.length} rendez-vous · ${[...new Set(items.map(x => x.institution === "Sénat" ? "Sénat" : "Assemblée nationale"))].join(" et ")}`}</Text>}
+                      {ouvert ? null : <Text style={TYPO.note}>{`${items.length} rendez-vous · ${[...new Set(items.map(x => x.institution === "Sénat" ? "Sénat" : "Assemblée"))].join(" et ")}`}</Text>}
                     </View>
                     <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
                   </Pressable>

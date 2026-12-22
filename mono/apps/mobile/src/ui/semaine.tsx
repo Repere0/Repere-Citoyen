@@ -117,7 +117,8 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
   return (
     <View testID="semaine-parlement" style={[s.carte, style]}>
       <AvecPicto picto="parlement"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Cette semaine au Parlement</Text></AvecPicto>
-      <Text style={s.phrase}>{typo(phrase)}</Text>
+      {/* 22/12/2026 (porteur : compacter) : au calendrier, la phrase tient sur une ligne (« cette semaine » est déjà le titre de la carte) ; les prochains rendez-vous remontent. */}
+      <Text style={ici ? [TYPO.corps, { fontWeight: "600" }] : s.phrase}>{typo(ici ? phrase.replace(/ cette semaine\.$/, ".") : phrase)}</Text>
 
       {/* Sept colonnes egales : a 360 px, 44 px chacune. Le nombre est ecrit pour
           le lecteur d'ecran ; a l'oeil, des points (jamais plus de 4). */}
@@ -127,7 +128,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
             accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
             aria-pressed={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
             accessibilityLabel={choisirJour ? `${libelleJour(j)} Afficher ce jour.` : libelleJour(j)}
-            style={({ pressed }) => [s.jour, compact && { paddingVertical: 2 }, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
+            style={({ pressed }) => [s.jour, (compact || ici) && { paddingVertical: 2 }, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
             <Text style={[s.jourNom, i === 0 && s.encre]}>{i === 0 ? "Auj." : jourCourt(j.date)}</Text>
             <Text style={s.jourNum}>{Number(j.date.slice(8, 10))}</Text>
             <View style={s.points}>

@@ -56,6 +56,15 @@ verifier(n >= 1 && n <= resteSemaine, `seuls les jours de la semaine en cours so
 verifier(!/ESSAI Proposition de loi sur le logement/.test(await texteVu(page)), "un rendez-vous de la semaine suivante n'est pas affiché d'emblée");
 verifier(await page.locator('[data-testid="cal-ligne"]:visible').count() === 0, "les jours sont fermés à l'arrivée");
 
+/* 22/12/2026 (porteur : compacter la semaine) : plafonds mesurés à 390 px, texte standard, un seul agenda arrivé.
+   Avant : 303 px pour la carte de la semaine, 138 px pour un jour fermé. */
+const haut = async t => Math.round((await page.locator(`[data-testid="${t}"]:visible`).first().boundingBox())?.height ?? 9999);
+const [hSemaine, hJour] = [await haut("semaine-parlement"), await haut("jour-frise")];
+verifier(hSemaine <= 268, `la carte de la semaine tient en 268 px, phrase du Sénat absent comprise (${hSemaine})`);
+verifier(hJour <= 112, `un jour fermé tient en 112 px (${hJour})`);
+const petits = await page.locator('[data-testid="semaine-jour"]:visible, [data-testid="jour-entete"]:visible').evaluateAll(L => L.map(e => Math.round(e.getBoundingClientRect().height)).filter(h => h < 48));
+verifier(!petits.length, `compacter ne réduit aucune cible sous 48 px (${petits.join(", ") || "aucune"})`);
+
 const entete = jours.first().getByTestId("jour-entete");
 verifier(await entete.getAttribute("aria-expanded") === "false", "l'en-tête d'un jour est un bouton d'accordéon fermé");
 await entete.click(); await page.waitForTimeout(500);
