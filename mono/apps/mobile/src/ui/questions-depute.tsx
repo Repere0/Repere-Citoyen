@@ -6,6 +6,7 @@
  * (core/questions.js, questionsDuDepute). Chaque question renvoie à son texte officiel. */
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
+import { ReleveAncien } from "./releve-ancien";
 import { router } from "expo-router";
 import { dateFr, de, questionsDuDepute } from "@repere/core";
 import { chargerQuestionsEcritesIndex } from "../lib/donnees";
@@ -48,9 +49,12 @@ export function QuestionsDepute({ refDepute, nom }: { refDepute: string; nom: st
   const releve = index.source?.releve_le;
   if (!total) {
     return (
+      <View style={{ gap: PAS }}>
       <Text testID="questions-depute-aucune" style={TYPO.note}>
         Aucune question écrite {de(nom)} dans les données publiées par l'Assemblée nationale{releve ? ` (relevé du ${dateFr(releve)})` : ""}.
       </Text>
+      <ReleveAncien quoi="Questions écrites" date={releve} />
+      </View>
     );
   }
   return (
@@ -58,6 +62,7 @@ export function QuestionsDepute({ refDepute, nom }: { refDepute: string; nom: st
       <Text style={TYPO.corps}>
         {total.toLocaleString("fr-FR")} question{total > 1 ? "s" : ""} écrite{total > 1 ? "s" : ""} posée{total > 1 ? "s" : ""} au Gouvernement{total > MAX ? `, dont les ${MAX} plus récentes` : ""} :
       </Text>
+      <ReleveAncien quoi="Questions écrites" date={releve} />
       {questions.map(q => (
         <View key={q.uid} testID="question-depute" style={{ gap: PAS }}>
           <Text style={TYPO.note}>{q.d ? dateFr(q.d) : "Date non publiée"} · {q.ministere || "Ministère non précisé"} · {q.rep ? "réponse publiée" : "sans réponse publiée"}</Text>

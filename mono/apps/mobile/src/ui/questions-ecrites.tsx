@@ -14,6 +14,7 @@ import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
 import { PastilleSource } from "./source";
+import { ReleveAncien } from "./releve-ancien";
 import { ReponseResumee, textePropre } from "./reponse-an";
 import { LienFleche } from "./liens-premium";
 import { ouvrirLien } from "../lib/ouvrir-lien";
@@ -83,6 +84,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
         <Text style={TYPO.etiquette}>À l'Assemblée</Text>
         <Text style={[TYPO.chiffre, { fontVariant: ["tabular-nums"] }]}>{index.total.toLocaleString("fr-FR")}</Text>
         <Text style={TYPO.corps}>questions écrites des députés dans le relevé officiel, avec la réponse du ministre quand elle est publiée.</Text>
+        <ReleveAncien quoi="Questions écrites" date={index.source.releve_le} />
       </View>
       <TextInput testID="qe-recherche" value={saisie} onChangeText={setSaisie}
         placeholder="Député, ministère ou mot-clé" placeholderTextColor={couleurs.sourd}

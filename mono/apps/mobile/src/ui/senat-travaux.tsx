@@ -15,6 +15,7 @@ import { lireAuteur, ligneSourceSenat, natureLisible, type Entree, type SourceSe
 import { TitreDepliable } from "./titre-depliable";
 import { Depli } from "./visuels";
 import { enfonce } from "./mouvement";
+import { ReleveAncien } from "./releve-ancien";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { niveauTitre } from "./titre";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
@@ -31,10 +32,13 @@ export const LIBELLES: Record<string, string> = {
 /* La ligne de source, visible sur chaque écran (condition 1 du porteur). */
 export function SourceSenat({ source, releveLe, testID = "source-senat" }: { source?: SourceSenat | null; releveLe?: string | null; testID?: string }) {
   return (
+    <View>
+    <ReleveAncien quoi="Travaux du Sénat" date={releveLe} />
     <Pressable disabled={!source?.url} onPress={() => source?.url && ouvrirLien(source.url)} accessibilityRole={source?.url ? "link" : "text"}
       testID={testID} style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
       <Text style={TYPO.micro}>{ligneSourceSenat(source, releveLe)}</Text>
     </Pressable>
+    </View>
   );
 }
 
@@ -142,8 +146,8 @@ export function usePhotoSenateur(matricule: string | null): PhotoElu | null {
     let vivant = true;
     try {
       chargerPhotoSenateur(matricule).then(r => {
-        const x = (r.donnees as { photo?: PhotoElu } | null)?.photo;
-        if (vivant && x && /^data:image\//.test(x.data) && x.auteur && x.licence) setP(x);
+        const d = r.donnees as { photo?: PhotoElu; genere_le?: string } | null, x = d?.photo;
+        if (vivant && x && /^data:image\//.test(x.data) && x.auteur && x.licence) setP({ ...x, releve: d?.genere_le });
       }).catch(() => {});
     } catch { /* matricule refusé par la fabrique d'adresses : pas de photo */ }
     return () => { vivant = false; };
