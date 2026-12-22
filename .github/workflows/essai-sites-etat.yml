@@ -1,0 +1,26 @@
+# ESSAI DE LA COLLECTE DES SITES DE L'ÉTAT (porteur, 22/12/2026). Lecture seule : rien n'est écrit dans le dépôt
+# ni publié ; le journal liste les sites retenus et la cause de chaque exclusion.
+name: Essai sites de l'État (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/collecte-sites-etat.mjs"
+      - ".github/workflows/essai-sites-etat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: node mono/scripts/collecte-sites-etat.mjs "$RUNNER_TEMP/essai"

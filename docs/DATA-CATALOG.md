@@ -31,6 +31,7 @@ Règles de tenue :
 | Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
 | Annuaire de l'administration | DILA (Service-Public) | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration | JSON (API Opendatasoft) | Licence ouverte | quotidienne | Intégrée | |
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne | ODS | Licence ouverte 2.0 | trimestrielle | Intégrée | |
+| Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet | CSV | Licence ouverte 2.0 | mensuelle | Intégrée | |
 | Photos d'élus et de candidats | Wikimedia Commons | https://commons.wikimedia.org | Images sous licence libre | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement | CSV | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | |
 | Population des communes | Insee (via l'API Découpage administratif) | https://geo.api.gouv.fr/communes | JSON | Licence ouverte | annuelle | À intégrer | |
