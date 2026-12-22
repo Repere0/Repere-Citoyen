@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "questions_gouvernement"
-derniere_collecte: 2026-12-16
+derniere_collecte: 2026-12-21
 genere: true
 tags: [source]
 ---

@@ -12,8 +12,10 @@ tags: [adr]
 # ADR 0028 — Travaux du Sénat et fiche d'un sénateur : ce qui est montré, ce qui ne l'est pas
 
 - Date : 16 décembre 2026
-- Statut : **proposé**. Les données et leurs conditions sont acceptées par le porteur (16/12/2026, 15 h 48 puis
-  16 h 34, conditions 1 à 8). Restent à valider les quatre compromis d'interface ci-dessous.
+- Statut : **accepté** (porteur, 16/12/2026, 18 h 26 : les quatre compromis ci-dessous sont validés). Les données et
+  leurs conditions avaient été acceptées le même jour (15 h 48 puis 16 h 34, conditions 1 à 8).
+- Condition ajoutée le même jour : moins de 200 px avant la première carte sur téléphone. Les filtres passent dans une
+  feuille (voir « Filtres compacts » plus bas).
 - N'amende aucun invariant. S'appuie sur D27 (ADR 0004) pour les photos et sur les invariants 3, 4, 5, 8 et 9.
 
 ## Ce qui est construit
@@ -81,3 +83,18 @@ produits par la fonction de découpage réelle.
 
 - La composition historique des commissions d'enquête.
 - L'historique des séances publiques, à tirer des comptes rendus intégraux.
+
+## Filtres compacts (porteur, 16/12/2026, 18 h 26)
+
+- **Constat.** Il y avait environ 520 px de filtres avant la première carte (titre, phrase d'introduction, période, recherche,
+  sénateur, thèmes).
+- **Correctif.**
+  - Sous le titre : les catégories, puis une ligne avec la recherche et un bouton « Filtres ». Le bouton affiche la
+    période (« 2026 », « décembre 2026 ») et le nombre de filtres en plus.
+  - La période, le sénateur, le thème et l'organisme sont dans une feuille.
+  - Un filtre actif revient en puce amovible. Cette rangée n'apparaît que s'il y en a.
+  - La phrase d'introduction passe au pied de l'écran, près de la source.
+- **Mesure à 390 px** (`senat-travaux-web.mjs`).
+  - Du titre à la première carte : 180 px, pour un plafond de 200 px.
+  - Depuis le haut de la fenêtre : 268 px, contre 544 px avant. La barre de navigation et la date de publication sont
+    comprises : elles sont communes à tous les écrans.
