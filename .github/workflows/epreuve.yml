@@ -38,6 +38,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 # UNE EPREUVE A LA FOIS, dans l'ordre d'arrivee (28/09/2026). Trois PR ouvertes a la
 # meme minute ont lance trois telechargements simultanes des archives de
@@ -47,12 +48,29 @@ permissions:
 concurrency:
   group: epreuve-sources-publiques
   cancel-in-progress: false
+  # AUCUNE N'EST ANNULEE, POUR DE VRAI (22/12/2026, #159). Par defaut, GitHub ne garde qu'UNE execution en attente :
+  # 30 des 60 dernieres epreuves avaient ete annulees. `queue: max` en garde jusqu'a 100, toujours une a la fois.
+  queue: max
 
 jobs:
   epreuve:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      # Une file qui garde tout garderait aussi les commits depasses (25 min chacun) : une PR repoussee entre-temps
+      # s'arrete ici. Lecture seule ; en cas de doute (API muette), l'epreuve se fait.
+      - name: S'arreter si la PR a deja un commit plus recent
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.pull_request.number }}
+          EPROUVE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          tete="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMERO" --jq .head.sha || true)"
+          if [ -n "$tete" ] && [ "$tete" != "$EPROUVE" ]; then
+            echo "::error::Commit $EPROUVE depasse par $tete : cette epreuve ne servirait a rien, la suivante est en file."
+            exit 1
+          fi
       - name: Recuperer le depot
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

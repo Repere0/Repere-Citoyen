@@ -90,3 +90,11 @@ test("lot B : chaque action est epinglee sur un SHA complet (une etiquette @v7 s
   const toutes = workflows.flatMap(w => nonEpingles(w.texte).map(f => `${w.nom} ${f}`));
   assert.deepEqual(toutes, []);
 });
+
+test("épreuve : une à la fois, et aucune en attente n'est annulée par la suivante (#159)", () => {
+  const y = readFileSync(join(RACINE, ".github", "workflows", "epreuve.yml"), "utf8");
+  const bloc = /^concurrency:\n((?: .*\n|\s*#.*\n)+)/m.exec(y)[1];
+  assert.match(bloc, /^ {2}group: epreuve-sources-publiques$/m, "un seul groupe : les sources publiques ne sont pas sollicitées en parallèle");
+  assert.match(bloc, /^ {2}cancel-in-progress: false$/m);
+  assert.match(bloc, /^ {2}queue: max$/m, "sans queue: max, GitHub ne garde qu'une épreuve en attente");
+});
