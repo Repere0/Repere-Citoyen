@@ -20,11 +20,13 @@ import { useBureau } from "./bureau";
 /* Refonte du 30/09/2026 : l'echelon se dit par un point de couleur devant l'etiquette.
    07/11/2026 (refonte globale, demande du porteur) : le filet de 4 px a gauche revient,
    couleur de l'echelon (ou `accent`) ; `onPress` rend toute la carte touchable (Pression). */
-export function Carte({ echelon, children, titre, onPress, etiquette }: {
+export function Carte({ echelon, children, titre, onPress, etiquette, serree = false }: {
   echelon?: Echelon; children: ReactNode; titre?: string; onPress?: () => void; etiquette?: string;
+  /* Marges réduites (22/12/2026) : une liste de jours fermés, au calendrier. */
+  serree?: boolean;
 }) {
   /* Décision du porteur, 10/11/2026 : aucun filet coloré à gauche ; le point et le nom de l'échelon suffisent. */
-  const style = [s.carte, { backgroundColor: couleurs.carte }];
+  const style = [s.carte, { backgroundColor: couleurs.carte }, serree ? { paddingVertical: PAS * 2, paddingHorizontal: PAS * 4 } : null];
   const corps = (
     <>
       {titre ? (

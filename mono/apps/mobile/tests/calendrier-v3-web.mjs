@@ -20,7 +20,8 @@ const J = k => jourParis(new Date(Date.now() + k * 864e5));
 const rang = (new Date(J(0) + "T12:00:00Z").getUTCDay() + 6) % 7;
 const resteSemaine = 7 - rang;
 const nav = await chromium.launch();
-const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block",
+  /* Le fuseau du lecteur : ailleurs, une note « à l'heure de Paris » s'ajoute (48 px, vu sur le runner en UTC). */ timezoneId: "Europe/Paris" });
 const OFFICIEL = "ESSAI Examen du projet de loi de finances pour 2027 : seconde partie, articles non rattachés";
 await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
   source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) },
@@ -55,6 +56,15 @@ const n = await jours.count();
 verifier(n >= 1 && n <= resteSemaine, `seuls les jours de la semaine en cours sont listés (${n}, au plus ${resteSemaine})`);
 verifier(!/ESSAI Proposition de loi sur le logement/.test(await texteVu(page)), "un rendez-vous de la semaine suivante n'est pas affiché d'emblée");
 verifier(await page.locator('[data-testid="cal-ligne"]:visible').count() === 0, "les jours sont fermés à l'arrivée");
+
+/* 22/12/2026 (porteur : compacter la semaine) : plafonds mesurés à 390 px, texte standard, un seul agenda arrivé.
+   Avant : 303 px pour la carte de la semaine, 138 px pour un jour fermé. */
+const haut = async t => Math.round((await page.locator(`[data-testid="${t}"]:visible`).first().boundingBox())?.height ?? 9999);
+const [hSemaine, hJour] = [await haut("semaine-parlement"), await haut("jour-frise")];
+verifier(hSemaine <= 268, `la carte de la semaine tient en 268 px, phrase du Sénat absent comprise (${hSemaine})`);
+verifier(hJour <= 112, `un jour fermé tient en 112 px (${hJour})`);
+const petits = await page.locator('[data-testid="semaine-jour"]:visible, [data-testid="jour-entete"]:visible').evaluateAll(L => L.map(e => Math.round(e.getBoundingClientRect().height)).filter(h => h < 48));
+verifier(!petits.length, `compacter ne réduit aucune cible sous 48 px (${petits.join(", ") || "aucune"})`);
 
 const entete = jours.first().getByTestId("jour-entete");
 verifier(await entete.getAttribute("aria-expanded") === "false", "l'en-tête d'un jour est un bouton d'accordéon fermé");
