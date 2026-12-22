@@ -31,6 +31,7 @@
  * senat.fr. Le lecteur est eprouve sur un extrait recopie de l'echantillon (tests/senat.test.mjs). */
 import fs from "node:fs";
 import path from "node:path";
+import { lireCsv, senateursEnFonction, SOURCES } from "./collecte-senat-travaux.mjs";
 
 export const SOURCE = "https://www.senat.fr/api-senat/senateurs.json";
 /* La page de licence du Senat. La page des senateurs, elle, ne nomme PAS la licence : elle renvoie ici
@@ -100,8 +101,26 @@ async function json(url) {
   return r.json();
 }
 
-export async function collecter(sortie, { brut, pageLicence } = {}) {
-  const liste = brut !== undefined ? brut : await json(SOURCE);
+/* LE SECOURS (22/12/2026) : quand senat.fr ne repond pas (deux jours de suite sur le runner), la meme liste existe sur
+   data.senat.fr, donnees ouvertes du meme producteur. Elle donne nom, groupe et commission ; ni siege, ni libelle du
+   groupe, ni adresse de fiche : ces champs restent absents, jamais reconstruits. Les courriels ne sont pas repris. */
+export function depuisOdsen({ general, elusen }) {
+  const G = lireCsv(general), enFonction = senateursEnFonction(G, lireCsv(elusen));
+  return G.filter(g => /^ACTIF$/i.test(g["État"] || g["Etat"] || "") && enFonction[g.Matricule]).map(g => ({
+    matricule: g.Matricule, nom: g["Nom usuel"], prenom: g["Prénom usuel"], civilite: g["Qualité"],
+    groupe: { code: g["Groupe politique"] }, organismes: g["Commission permanente"] ? [{ type: "COMMISSION", libelle: g["Commission permanente"] }] : [] }));
+}
+const texte = async u => { const r = await fetch(u, { headers: { "user-agent": "Repere/1.0 (application civique ; contact via le depot)" } }); if (!r.ok) throw new Error(`${u} : HTTP ${r.status}`); return new TextDecoder("windows-1252").decode(await r.arrayBuffer()); }; /* data.senat.fr : latin-1, comme collecte-senat-travaux */
+const lireSecours = async () => ({ general: await texte(SOURCES.general), elusen: await texte(SOURCES.elusen) });
+
+export async function collecter(sortie, { brut, pageLicence, lire = () => json(SOURCE), secours = lireSecours } = {}) {
+  let liste, url = SOURCE;
+  try { liste = brut !== undefined ? brut : await lire(); }
+  catch (e) {
+    const cause = `${e.message}${e.cause ? " — " + (e.cause.code || e.cause.message) : ""}`;
+    try { liste = depuisOdsen(await secours()); url = SOURCES.general; console.log(`senateurs : senat.fr muet (${cause}), liste lue sur data.senat.fr`); }
+    catch (e2) { throw new Error(`senateurs : senat.fr (${cause}) et data.senat.fr (${e2.message}) muets ; rien n'est ecrit`); }
+  }
   if (!Array.isArray(liste)) throw new Error("senateurs : la source n'est plus un tableau ; rien n'est ecrit");
   const senateurs = liste.map(senateurPublie).filter(Boolean).sort((a, b) => a.nom.localeCompare(b.nom, "fr") || a.prenom.localeCompare(b.prenom, "fr"));
   if (senateurs.length < SENATEURS_MIN) throw new Error(`senateurs : ${senateurs.length} lus, moins de ${SENATEURS_MIN} ; rien n'est ecrit`);
@@ -113,7 +132,7 @@ export async function collecter(sortie, { brut, pageLicence } = {}) {
   const fichier = {
     v: 1,
     genere_le: new Date().toISOString().slice(0, 10),
-    source: { producteur: "Sénat", licence, url: SOURCE },
+    source: { producteur: "Sénat", licence, url },
     groupes: groupesDuSenat(senateurs),
     senateurs,
   };
@@ -125,6 +144,10 @@ export async function collecter(sortie, { brut, pageLicence } = {}) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
-  const f = await collecter(process.argv[2] || "./data");
+  /* --secours : saute senat.fr, pour eprouver le secours en reseau reel (essai-senat.yml). */
+  const f = await collecter(process.argv[2] || "./data", process.argv.includes("--secours") ? { lire: async () => { throw new Error("saute expres"); } } : {});
+  const casses = f.senateurs.filter(x => /\uFFFD|Ã/.test(x.nom + x.prenom + (x.commission || ""))).length;
+  if (casses) console.log(`::warning::senateurs : ${casses} nom(s) aux accents casses`);
+  console.log("exemples : " + JSON.stringify(f.senateurs.filter(x => /[éèç]/i.test(x.prenom)).slice(0, 3)));
   console.log(`senateurs.json : ${f.senateurs.length} senateurs, ${f.groupes.length} groupes (source ${f.source.producteur}, ${f.source.licence})`);
 }
