@@ -488,11 +488,11 @@ export default function Scrutins() {
           <View key={x.uid} style={{ borderRadius: RAYON.bloc, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.sol, overflow: "hidden" }}>
             <Pressable testID="question-accordeon" onPress={() => { if (on) setQagOuverte(null); else { setQagOuverte(x.uid); if (x.uid !== qagSelection) choisirQag(x.uid); } }}
               accessibilityRole="button" accessibilityState={{ expanded: on }} aria-expanded={on}
-              accessibilityLabel={`Question de ${x.auteur.nom || "auteur non identifié"}, ${x.d ? dateFr(x.d) : "date non fournie"}`}
+              accessibilityLabel={`Question de ${x.auteur.nom || "auteur non identifié"}, ${x.ministere || "ministère non précisé"}, ${x.d ? dateFr(x.d) : "date non fournie"}, n° ${x.n}`}
               style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4 }, pressed && enfonce(true)]}>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} numberOfLines={1}>{x.auteur.nom || "Auteur non identifié"}</Text>
-                <Text style={TYPO.note} numberOfLines={1}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
+                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{x.auteur.nom || "Auteur non identifié"}</Text>
+                <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
               </View>
               <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </Pressable>
@@ -661,8 +661,8 @@ export default function Scrutins() {
                 <Pressable key={x.uid} onPress={() => choisirQag(x.uid)} accessibilityRole="button"
                   style={({ pressed }) => [s.selectionCard, x.uid === qagSelection && s.selectionCardActive, pressed && enfonce(true)]}>
                   <Text style={TYPO.micro}>{x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
-                  <Text numberOfLines={2} style={s.selectionTitre}>{x.auteur.nom || "Auteur non identifié"}</Text>
-                  <Text numberOfLines={1} style={TYPO.note}>{x.ministere || "Ministère non précisé"}</Text>
+                  <Text style={s.selectionTitre}>{x.auteur.nom || "Auteur non identifié"}</Text>
+                  <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"}</Text>
                 </Pressable>
               ))}
             </ScrollView>

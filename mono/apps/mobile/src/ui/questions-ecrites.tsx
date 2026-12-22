@@ -86,13 +86,14 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
         return (
           <View key={x.uid} testID="qe-item" style={{ borderRadius: RAYON.bloc, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.sol, overflow: "hidden" }}>
             <Pressable onPress={() => setOuverte(on ? null : x.uid)} accessibilityRole="button" accessibilityState={{ expanded: on }} aria-expanded={on}
-              accessibilityLabel={`Question écrite de ${x.auteur.nom || "auteur non identifié"}, ${x.ministere || "ministère non précisé"}, ${x.d ? dateFr(x.d) : "date non fournie"}`}
+              /* 22/12/2026 : le sujet, coupé à deux lignes tant que la question est fermée, est lu en entier et s'écrit en entier à l'ouverture. */
+              accessibilityLabel={`Question écrite de ${x.auteur.nom || "auteur non identifié"}, ${x.ministere || "ministère non précisé"}, ${x.d ? dateFr(x.d) : "date non fournie"}. ${[x.rubrique, x.analyse].filter(Boolean).join(" · ")} ${x.rep ? "Réponse publiée" : "Sans réponse"}, n° ${x.n}`}
               style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4 }, pressed && enfonce(true)]}>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} numberOfLines={1}>{x.auteur.nom || "Auteur non identifié"}</Text>
-                <Text style={TYPO.note} numberOfLines={1}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"}</Text>
+                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} >{x.auteur.nom || "Auteur non identifié"}</Text>
+                <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"}</Text>
                 {/* La rubrique est écrite : la recherche la lit, le lecteur doit voir pourquoi une question est sortie. */}
-                {x.rubrique || x.analyse ? <Text style={TYPO.note} numberOfLines={2}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
+                {x.rubrique || x.analyse ? <Text style={TYPO.note} numberOfLines={on ? undefined : 2}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
                 <Text style={TYPO.micro}>{x.rep ? "Réponse publiée" : "Sans réponse"} · n° {x.n}</Text>
               </View>
               <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />

@@ -60,6 +60,32 @@ for (const taille of [16, 24]) {
   }
   await ctx.close();
 }
+/* LES AUTRES ÉCRANS, ET L'ORDINATEUR (22/12/2026). Les questions n'existent pas dans les données du dépôt : intitulés longs
+   d'essai, servis ici seulement. */
+const LONG = "Ministère d'essai de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche";
+const SOURCE = { producteur: "Assemblée nationale (ESSAI)", producteur_affiche: "Assemblée nationale (ESSAI)", licence: "Licence Ouverte 2.0", url: "https://data.assemblee-nationale.fr/", releve_le: "2026-12-01" };
+const Q = [1, 2].map(i => ({ uid: "ESSAI" + i, n: String(i), d: "2026-12-01", auteur: { ref: null, nom: "Marie-Antoinette d'Essai de la Très Longue Circonscription du Nord" }, groupe: { nom: "Groupe d'essai", abrege: null, couleur: "#6B7280" }, ministere: LONG,
+  rubrique: "énergie et carburants", analyse: "Conséquences de la hausse du prix de l'électricité pour les petites communes rurales et leurs équipements publics chauffés", rep: false, url: "https://www.assemblee-nationale.fr/", lot: 0 }));
+export const AUTRES = ["/recherche?q=budget", "/scrutins?mode=qag", "/scrutins?mode=qe", "/scrutins?chambre=senat", "/repere-du-jour", "/vote", "/quiz", "/dictionnaire", "/explorer", "/sources", "/pour-vous", "/demarches"];
+let questionsVues = 0;
+for (const [largeur, taille, liste] of [[390, 16, AUTRES], [390, 24, AUTRES], [1440, 16, [...ECRANS, ...AUTRES]]]) {
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
+  await ctx.addInitScript(([t, c]) => {
+    localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, animationsReduites: true, mode: "clair", tailleTexte: t }));
+    localStorage.setItem("repere.departement", JSON.stringify(c));
+  }, [taille, COMMUNE]);
+  for (const g of ["questions-gouvernement", "questions-ecrites"]) await ctx.route(`**/data/${g}-index.json`, r => r.fulfill({ json: { v: 1, source: SOURCE, total: 2, taille_lot: 64, questions: Q } }));
+  const page = await ctx.newPage();
+  for (const ecran of liste) {
+    await page.goto(BASE + ecran, { waitUntil: "networkidle" }).catch(() => {});
+    await page.waitForTimeout(900);
+    if (/mode=q/.test(ecran) && (await page.evaluate(() => document.body.innerText)).includes("Marie-Antoinette")) questionsVues++;
+    const c = await page.evaluate(coupes);
+    verifier(c.length === 0, `${largeur} px, texte ${taille} px, ${ecran} : aucun texte coupé sans suite` + (c.length ? ` (${c.length}) : « ${c.slice(0, 4).join(" » | « ")} »` : ""));
+  }
+  await ctx.close();
+}
+verifier(questionsVues === 6, `les questions d'essai étaient à l'écran (${questionsVues} fois sur 6) : le contrôle n'est pas vide`);
 await nav.close();
 console.log(echecs ? `troncature : ${echecs} échec(s)` : "troncature : zéro échec");
 process.exit(echecs ? 1 : 0);
