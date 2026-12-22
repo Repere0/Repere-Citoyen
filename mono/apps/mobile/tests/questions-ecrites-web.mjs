@@ -76,6 +76,28 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(/questions écrites ne sont pas encore sur cet appareil/i.test(corps) && await page.getByRole("link", { name: /source des questions écrites/i }).count() === 1, "sans relevé : une phrase vraie et un lien vers la source");
   await ctx.close();
 }
+/* L'INDEX DÉCOUPÉ (22/12/2026) : les récentes à l'arrivée, le reste à la première recherche seulement. */
+{
+  const D = fs.mkdtempSync(path.join(os.tmpdir(), "qe-dec-"));
+  execFileSync("node", [path.join(RACINE, "scripts/collecte-questions-ecrites.mjs"), D, path.join(RACINE, "tests/fixtures/questions-ecrites/json"), path.join(RACINE, "tests/fixtures/questions-ecrites/acteur"), "--recentes=3", "--tranche=5"], { stdio: "pipe" });
+  for (const casse of [false, true]) {
+    const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })));
+    let tranches = 0, laisser; const barriere = new Promise(r => { laisser = r; });
+    await ctx.route(/\/data\/questions-ecrites/, async r => { const p = new URL(r.request().url()).pathname.replace(/^\/data\//, ""); if (p.includes("tranches")) { tranches++; await barriere; if (casse && p.endsWith("0001.json")) return r.fulfill({ status: 404, body: "" }); }
+      const f = path.join(D, p); return fs.existsSync(f) ? r.fulfill({ contentType: "application/json", body: fs.readFileSync(f, "utf8") }) : r.fulfill({ status: 404, body: "" }); });
+    const page = await ctx.newPage(); await page.goto(BASE + "/scrutins?mode=qe", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+    const items = page.getByTestId("qe-item");
+    verifier(tranches === 0 && await items.count() === 3, `index découpé : 3 récentes à l'arrivée, aucune tranche demandée (${await items.count()}, ${tranches})`);
+    await page.getByTestId("qe-recherche").fill("zzzz"); await page.waitForTimeout(400);
+    verifier(await page.getByTestId("qe-attente").isVisible() && await page.getByTestId("qe-aucun").count() === 0, "index découpé : pendant le chargement, l'attente est dite, aucune absence affirmée");
+    laisser(); await page.waitForTimeout(1200);
+    if (casse) { verifier(await page.getByTestId("qe-panne").isVisible() && await page.getByTestId("qe-aucun").count() === 0, "index découpé : une tranche manque, l'écran le dit et propose de réessayer"); }
+    else { verifier(await page.getByTestId("qe-aucun").isVisible(), "index découpé : liste complète, une vraie absence se dit");
+      await page.getByTestId("qe-recherche").fill("chloe"); await page.waitForTimeout(400); verifier(await items.count() === 4, `index découpé : la recherche trouve les 4 questions, anciennes comprises (${await items.count()})`); }
+    await ctx.close();
+  }
+}
 await nav.close();
 console.log(echecs ? `questions écrites : ${echecs} échec(s)` : "questions écrites : zéro échec");
 process.exit(echecs ? 1 : 0);
