@@ -3,11 +3,11 @@
 Produit par `outils/echantillon_scrutins.py` a partir du fichier telecharge
 par la collecte quotidienne. **Ce document est engendre : ne le modifie pas a la main.**
 
-- Fichiers dans l'archive : **20564**
+- Fichiers dans l'archive : **20845**
 - Fichiers ouverts pour le tirage : **3000** (pas de 6)
 - Fichiers decrits : **3000** — tous ceux qui ont ete ouverts
 - Cles distinctes trouvees : **104**
-- Fichier montre en entier plus bas : `QANR5L17QE6465.json` (le plus riche de l'echantillon)
+- Fichier montre en entier plus bas : `QANR5L17QE1009.json` (le plus riche de l'echantillon)
 
 ## Arborescence des cles
 
@@ -38,73 +38,73 @@ une seule fois sont reprises a part, plus bas.
 | `question.minInt.organeRef` | texte | 3000 | PO847641 · PO855123 |
 | `question.minInt.abrege` | texte | 3000 | Justice · Transports |
 | `question.minInt.developpe` | texte | 3000 | Ministère de la justice · Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... |
-| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1683 | JO_QUESTION |
-| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1683 | 2024-10-01 · 2024-10-15 |
-| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1683 |  |
-| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1683 |  |
-| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1683 |  |
-| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1683 |  |
-| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1683 | PO847641 · PO847661 |
-| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1683 | Justice · Agriculture, souveraineté alimentaire et forêt |
-| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1683 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
+| `question.minAttribs.minAttrib.infoJO.typeJO` | texte | 1706 | JO_QUESTION |
+| `question.minAttribs.minAttrib.infoJO.dateJO` | texte | 1706 | 2024-10-01 · 2024-10-15 |
+| `question.minAttribs.minAttrib.infoJO.pageJO` | vide | 1706 |  |
+| `question.minAttribs.minAttrib.infoJO.numJO` | vide | 1706 |  |
+| `question.minAttribs.minAttrib.infoJO.urlLegifrance` | vide | 1706 |  |
+| `question.minAttribs.minAttrib.infoJO.referenceNOR` | vide | 1706 |  |
+| `question.minAttribs.minAttrib.denomination.organeRef` | texte | 1706 | PO847641 · PO847661 |
+| `question.minAttribs.minAttrib.denomination.abrege` | texte | 1706 | Justice · Agriculture, souveraineté alimentaire et forêt |
+| `question.minAttribs.minAttrib.denomination.developpe` | texte | 1706 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
 | `question.textesQuestion.texteQuestion.infoJO.typeJO` | texte | 2999 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion.infoJO.dateJO` | texte | 2999 | 2024-10-01 · 2025-09-30 |
-| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte | 2999 | 5016 · 8338 |
-| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte | 2999 | 20240025 · 20250039 |
+| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte/vide | 2999 | 5016 · 8338 |
+| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte/vide | 2999 | 20240025 · 20250039 |
 | `question.textesQuestion.texteQuestion.infoJO.urlLegifrance` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.infoJO.referenceNOR` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.texte` | texte | 2999 | M. Antoine Villedieu attire l'attention de M. le garde des sceaux, ministre de la justi... · M. Julien Rancoule attire l'attention de M. le ministre auprès du ministre de l'aménage... |
-| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1896 | JO_QUESTION |
-| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1896 | 2024-12-10 · 2026-06-23 |
-| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1896 | 6668 · 5733 |
-| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1896 | 20240035 · 20260025 |
-| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1896 |  |
-| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1896 |  |
-| `question.textesReponse.texteReponse.texte` | texte | 1896 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
-| `question.cloture.codeCloture` | texte | 1985 | REP_PUB · FM |
-| `question.cloture.libelleCloture` | texte | 1985 | Réponse publiée · Fin de mandat |
-| `question.cloture.dateCloture` | texte | 1985 | 2024-12-10 · 2026-06-23 |
-| `question.cloture.infoJO.typeJO` | texte | 1897 | JO_QUESTION |
-| `question.cloture.infoJO.dateJO` | texte | 1897 | 2024-12-10 · 2026-06-23 |
-| `question.cloture.infoJO.pageJO` | texte | 1897 | 6668 · 5733 |
-| `question.cloture.infoJO.numJO` | texte | 1897 | 20240035 · 20260025 |
-| `question.cloture.infoJO.urlLegifrance` | vide | 1897 |  |
-| `question.cloture.infoJO.referenceNOR` | vide | 1897 |  |
-| `question.signalement` | vide | 2842 |  |
-| `question.renouvellements` | vide | 2664 |  |
-| `question.minAttribs.minAttrib[]` | liste | 1317 | de 2 a 9 entrees |
-| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3756 | JO_QUESTION · JO_LOI_DECRET |
-| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3756 | 2025-09-30 · 2025-10-07 |
-| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3756 |  |
-| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3756 |  |
-| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3756 |  |
-| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3756 |  |
-| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3756 | PO855123 · PO855077 |
-| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3756 | Transports · Intérieur |
-| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3756 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
-| `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 238 | JO_QUESTION |
-| `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 238 | 2026-02-17 · 2026-02-10 |
-| `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 238 |  |
-| `question.renouvellements.renouvellement.infoJO.numJO` | texte | 238 | 20260007 · 20260006 |
-| `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 238 |  |
-| `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 238 |  |
-| `question.textesReponse` | vide | 1103 |  |
-| `question.cloture` | vide | 1015 |  |
-| `question.renouvellements.renouvellement[]` | liste | 98 | de 2 a 8 entrees |
-| `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 275 | JO_QUESTION |
-| `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 275 | 2026-01-13 · 2026-05-05 |
-| `question.renouvellements.renouvellement[].infoJO.pageJO` | vide | 275 |  |
-| `question.renouvellements.renouvellement[].infoJO.numJO` | texte | 275 | 20260002 · 20260018 |
-| `question.renouvellements.renouvellement[].infoJO.urlLegifrance` | vide | 275 |  |
-| `question.renouvellements.renouvellement[].infoJO.referenceNOR` | vide | 275 |  |
-| `question.signalement.dateDepotSignal` | texte | 158 | 2026-03-23 · 2025-05-19 |
-| `question.signalement.infoJO.typeJO` | texte | 158 | JO_QUESTION |
-| `question.signalement.infoJO.dateJO` | texte | 158 | 2026-03-24 · 2025-05-20 |
-| `question.signalement.infoJO.pageJO` | vide | 158 |  |
-| `question.signalement.infoJO.numJO` | texte | 158 | 20260012 · 20250020 |
-| `question.signalement.infoJO.urlLegifrance` | vide | 158 |  |
-| `question.signalement.infoJO.referenceNOR` | vide | 158 |  |
-| `question.cloture.infoJO` | vide | 88 |  |
+| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1852 | JO_QUESTION |
+| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1852 | 2024-12-10 · 2026-06-23 |
+| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1852 | 6668 · 5733 |
+| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1852 | 20240035 · 20260025 |
+| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1852 |  |
+| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1852 |  |
+| `question.textesReponse.texteReponse.texte` | texte | 1852 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
+| `question.cloture.codeCloture` | texte | 1954 | REP_PUB · FM |
+| `question.cloture.libelleCloture` | texte | 1954 | Réponse publiée · Fin de mandat |
+| `question.cloture.dateCloture` | texte | 1954 | 2024-12-10 · 2026-06-23 |
+| `question.cloture.infoJO.typeJO` | texte | 1870 | JO_QUESTION |
+| `question.cloture.infoJO.dateJO` | texte | 1870 | 2024-12-10 · 2026-06-23 |
+| `question.cloture.infoJO.pageJO` | texte/vide | 1870 | 6668 · 5733 |
+| `question.cloture.infoJO.numJO` | texte/vide | 1870 | 20240035 · 20260025 |
+| `question.cloture.infoJO.urlLegifrance` | vide | 1870 |  |
+| `question.cloture.infoJO.referenceNOR` | vide | 1870 |  |
+| `question.signalement` | vide | 2844 |  |
+| `question.renouvellements` | vide | 2689 |  |
+| `question.minAttribs.minAttrib[]` | liste | 1294 | de 2 a 8 entrees |
+| `question.minAttribs.minAttrib[].infoJO.typeJO` | texte | 3691 | JO_QUESTION · JO_LOI_DECRET |
+| `question.minAttribs.minAttrib[].infoJO.dateJO` | texte | 3691 | 2025-09-30 · 2025-10-07 |
+| `question.minAttribs.minAttrib[].infoJO.pageJO` | vide | 3691 |  |
+| `question.minAttribs.minAttrib[].infoJO.numJO` | vide | 3691 |  |
+| `question.minAttribs.minAttrib[].infoJO.urlLegifrance` | vide | 3691 |  |
+| `question.minAttribs.minAttrib[].infoJO.referenceNOR` | vide | 3691 |  |
+| `question.minAttribs.minAttrib[].denomination.organeRef` | texte | 3691 | PO855123 · PO855077 |
+| `question.minAttribs.minAttrib[].denomination.abrege` | texte | 3691 | Transports · Intérieur |
+| `question.minAttribs.minAttrib[].denomination.developpe` | texte | 3691 | Ministère auprès du ministre de l’aménagement du territoire et de la décentralisation, ... · Ministère de l'intérieur |
+| `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 228 | JO_QUESTION |
+| `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 228 | 2026-02-17 · 2026-02-10 |
+| `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 228 |  |
+| `question.renouvellements.renouvellement.infoJO.numJO` | texte/vide | 228 | 20260007 · 20260006 |
+| `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 228 |  |
+| `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 228 |  |
+| `question.textesReponse` | vide | 1147 |  |
+| `question.cloture` | vide | 1046 |  |
+| `question.renouvellements.renouvellement[]` | liste | 83 | de 2 a 7 entrees |
+| `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 231 | JO_QUESTION |
+| `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 231 | 2026-01-13 · 2026-05-05 |
+| `question.renouvellements.renouvellement[].infoJO.pageJO` | vide | 231 |  |
+| `question.renouvellements.renouvellement[].infoJO.numJO` | texte/vide | 231 | 20260002 · 20260018 |
+| `question.renouvellements.renouvellement[].infoJO.urlLegifrance` | vide | 231 |  |
+| `question.renouvellements.renouvellement[].infoJO.referenceNOR` | vide | 231 |  |
+| `question.signalement.dateDepotSignal` | texte | 156 | 2026-03-23 · 2025-05-19 |
+| `question.signalement.infoJO.typeJO` | texte | 156 | JO_QUESTION |
+| `question.signalement.infoJO.dateJO` | texte | 156 | 2026-03-24 · 2025-05-20 |
+| `question.signalement.infoJO.pageJO` | vide | 156 |  |
+| `question.signalement.infoJO.numJO` | texte | 156 | 20260012 · 20250020 |
+| `question.signalement.infoJO.urlLegifrance` | vide | 156 |  |
+| `question.signalement.infoJO.referenceNOR` | vide | 156 |  |
+| `question.cloture.infoJO` | vide | 84 |  |
 | `question.textesQuestion.texteQuestion[]` | liste | 1 | 2 entree(s) |
 | `question.textesQuestion.texteQuestion[].infoJO.typeJO` | texte | 2 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion[].infoJO.dateJO` | texte | 2 | 2026-04-14 · 2026-04-21 |
@@ -116,13 +116,13 @@ une seule fois sont reprises a part, plus bas.
 | `question.textesQuestion.texteQuestion[].erratum` | texte | 1 | Au lieu de « 1,1g/L, pouvant atteindre 25 g/L localement. Dans dix villages proches de ... |
 | `question.textesReponse.texteReponse[]` | liste | 1 | 2 entree(s) |
 | `question.textesReponse.texteReponse[].infoJO.typeJO` | texte | 2 | JO_QUESTION |
-| `question.textesReponse.texteReponse[].infoJO.dateJO` | texte | 2 | 2025-05-06 · 2025-06-03 |
-| `question.textesReponse.texteReponse[].infoJO.pageJO` | texte | 2 | 3299 · 4618 |
-| `question.textesReponse.texteReponse[].infoJO.numJO` | texte | 2 | 20250018 · 20250022 |
+| `question.textesReponse.texteReponse[].infoJO.dateJO` | texte | 2 | 2026-01-13 · 2026-01-20 |
+| `question.textesReponse.texteReponse[].infoJO.pageJO` | texte | 2 | 136 · 482 |
+| `question.textesReponse.texteReponse[].infoJO.numJO` | texte | 2 | 20260002 · 20260003 |
 | `question.textesReponse.texteReponse[].infoJO.urlLegifrance` | vide | 2 |  |
 | `question.textesReponse.texteReponse[].infoJO.referenceNOR` | vide | 2 |  |
-| `question.textesReponse.texteReponse[].texte` | texte | 2 | Des règles spécifiques concernant la durée du travail régissent le secteur de l'animati... · <p>Des règles spécifiques concernant la durée du travail régissent le secteur de l’anim... |
-| `question.textesReponse.texteReponse[].erratum` | texte | 1 | Les agents de contrôle de l’inspection du travail en charge du suivi des différents éta... |
+| `question.textesReponse.texteReponse[].texte` | texte | 2 | Le 2° de l'article L. 1123-1 du code général de la propriété des personnes publiques (C... · <p>Le 2° de l’article L. 1123-1 du code général de la propriété des personnes publiques... |
+| `question.textesReponse.texteReponse[].erratum` | texte | 1 | Le 2° de l’article L. 1123-1 du code général de la propriété des personnes publiques (C... |
 
 ## Cles vues UNE SEULE FOIS
 
@@ -144,24 +144,24 @@ comme facultatives.
     "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
     "@xsi:type": "QuestionEcrite_Type",
-    "uid": "QANR5L17QE6465",
+    "uid": "QANR5L17QE1009",
     "identifiant": {
-      "numero": "6465",
+      "numero": "1009",
       "regime": "5eme Republique",
       "legislature": "17"
     },
     "type": "QE",
     "indexationAN": {
-      "rubrique": "mort et décès",
+      "rubrique": "retraites : généralités",
       "teteAnalyse": null,
       "analyses": {
-        "analyse": "Formation des thanatopracteurs"
+        "analyse": "Versement des pensions de réversion pour les défunts du secteur privé"
       }
     },
     "auteur": {
       "identite": {
-        "acteurRef": "PA719404",
-        "mandatRef": "PM842648"
+        "acteurRef": "PA794798",
+        "mandatRef": "PM843188"
       },
       "groupe": {
         "organeRef": "PO845407",
@@ -170,55 +170,40 @@ comme facultatives.
       }
     },
     "minInt": {
-      "organeRef": "PO855064",
-      "abrege": "Santé et accès aux soins",
-      "developpe": "Ministère auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l’accès aux soins"
+      "organeRef": "PO847666",
+      "abrege": "Travail et emploi",
+      "developpe": "Ministère du travail et de l’emploi"
     },
     "minAttribs": {
       "minAttrib": [
         {
           "infoJO": {
             "typeJO": "JO_QUESTION",
-            "dateJO": "2025-05-06",
+            "dateJO": "2024-10-15",
             "pageJO": null,
             "numJO": null,
             "urlLegifrance": null,
             "referenceNOR": null
           },
           "denomination": {
-            "organeRef": "PO855064",
-            "abrege": "Santé et accès aux soins",
-            "developpe": "Ministère auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l’accès aux soins"
+            "organeRef": "PO847666",
+            "abrege": "Travail et emploi",
+            "developpe": "Ministère du travail et de l’emploi"
           }
         },
         {
           "infoJO": {
             "typeJO": "JO_LOI_DECRET",
-            "dateJO": "2025-10-05",
+            "dateJO": "2024-12-24",
             "pageJO": null,
             "numJO": null,
             "urlLegifrance": null,
             "referenceNOR": null
           },
           "denomination": {
-            "organeRef": "PO873446",
-            "abrege": "Travail, santé, solidarités, familles, autonomie et personnes handicapées",
-            "developpe": "Ministère du travail, de la santé, des solidarités, des familles, de l’autonomie et des personnes handicapées"
-          }
-        },
-        {
-          "infoJO": {
-            "typeJO": "JO_LOI_DECRET",
-            "dateJO": "2025-10-13",
-            "pageJO": null,
-            "numJO": null,
-            "urlLegifrance": null,
-            "referenceNOR": null
-          },
-          "denomination": {
-            "organeRef": "PO873673",
-            "abrege": "Santé, familles, autonomie et personnes handicapées",
-            "developpe": "Ministère de la santé, des familles, de l’autonomie et des personnes handicapées"
+            "organeRef": "PO855059",
+            "abrege": "Travail et emploi",
+            "developpe": "Ministère auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé du travail et de l’emploi"
           }
         }
       ]
@@ -227,75 +212,63 @@ comme facultatives.
       "texteQuestion": {
         "infoJO": {
           "typeJO": "JO_QUESTION",
-          "dateJO": "2025-05-06",
-          "pageJO": "3219",
-          "numJO": "20250018",
+          "dateJO": "2024-10-15",
+          "pageJO": "5487",
+          "numJO": "20240027",
           "urlLegifrance": null,
           "referenceNOR": null
         },
-        "texte": "M. Didier Le Gac attire l'attention de M. le ministre auprès de la ministre du travail, de la santé, de la solidarité et des familles, chargé de la santé et de l'accès aux soins, sur la formation des thanatopracteurs. En effet, depuis la loi « bioéthique » du 2 août 2021 et son décret d'application du 27 avril 2022 relative aux dons du corps à la science, l'accès aux laboratoires d'anatomie pour l'apprentissage des thanatopracteurs a été supprimé, que ce soit dans le cadre de la formation initiale mais également pour les formations complémentaires telles, par exemple, que les formations en matière de reconstruction après traumatisme. Pour les thanatopracteurs français qui souhaiteraient enrichir leurs compétences, la seule possibilité semble être désormais de se former à l'étranger, notamment en Belgique où est dispensée une formation relative aux corps donnés à la science. Plus généralement, il semblerait que la qualité des services proposés en thanatopraxie régresserait en raison du manque flagrant de formation. C'est pourquoi, interpellé à ce sujet par un thanatopracteur du Finistère, il lui demande ce que le Gouvernement entend faire pour revenir sur le décret du 27 avril 2022 précité et permettre aux facultés de médecine de proposer la délivrance d'un diplôme universitaire de réhabilitation post-traumatique sur défunts."
+        "texte": "Mme Françoise Buffet attire l'attention de Mme la ministre du travail et de l'emploi sur le sentiment d'injustice éprouvé par certains retraités au sujet des modalités de versement de la pension de réversion d'un défunt qui a travaillé dans le privé. À la différence des pensions de réversion des défunts du secteur public, la pension est en effet soumise à des conditions de ressources lorsque le défunt travaillait dans le privé. Si les veuves et veufs sont essentiellement des femmes et que les inégalités salariales ont longtemps escamoté ce sujet, le nombre de personnes qui ne pourront pas toucher la pension de réversion d'un conjoint défunt va aller en s'accroissant. Les veufs et veuves de la classe moyenne seront en particulier les plus pénalisés, avec une chute de niveau de vie qui peut être brutale. Dans ces conditions, Mme la députée souhaiterait savoir si l'harmonisation du versement des pensions de réversion des secteurs public et privé est envisagée à plus ou moins long terme. Par ailleurs, une modification de l'article D. 353-1-1 du code de la sécurité sociale afin de lisser l'effet de seuil pourrait être opportun, aussi Mme la députée souhaiterait connaître la position de Mme la ministre sur l'opportunité d'introduire une telle mesure lors de l'examen de la prochaine loi de financement de la sécurité sociale. Enfin, afin de limiter l'impact de ces dispositions pour les veufs et veuves des classes moyennes, elle lui demande si une augmentation du plafond est envisageable."
       }
     },
     "textesReponse": {
       "texteReponse": {
         "infoJO": {
           "typeJO": "JO_QUESTION",
-          "dateJO": "2026-07-14",
-          "pageJO": "6665",
-          "numJO": "20260028",
+          "dateJO": "2025-06-03",
+          "pageJO": "4604",
+          "numJO": "20250022",
           "urlLegifrance": null,
           "referenceNOR": null
         },
-        "texte": "Fin 2019 ont été révélés d'importants dysfonctionnements au sein du centre de don des corps de l'université Paris-Descartes, et notamment un manque de respect des corps ayant fait l'objet d'un don à la science dans leur utilisation, respect qui, aux termes du code civil, ne cesse pourtant pas avec la mort. En réponse à cette affaire, le législateur a consacré, dans la loi de bioéthique de 2021, des principes éthiques afférents au don du corps et créé un régime d'autorisation des structures bénéficiaires des dons (établissement de santé, de formation ou de recherche). L'objectif était d'entourer le dispositif de toutes les garanties juridiques et éthiques. Un groupe de travail pluridisciplinaire présidé par la conseillère d'État Emmanuelle Prada-Bordenave et réunissant notamment des professeurs d'anatomie et de médecine légale a été constitué à la demande des ministres chargés de la santé et de l'enseignement supérieur et de la recherche, pour préfigurer le décret d'application de la loi. Ce groupe de travail a conclu à la nécessité de restreindre l'accès aux corps ayant fait l'objet d'un don à la science et de réserver leur utilisation à la formation des professions médicales. Cette restriction a été retranscrite dans le décret du 27 avril 2022 relatif au don de corps à des fins d'enseignement médical et de recherche, qui prévoit : « Les programmes de formation faisant appel à une utilisation de corps donnés à des fins d'enseignement médical et de recherche concernent exclusivement la formation des membres des professions médicales, des personnels qui interviennent dans les blocs opératoires sous la supervision des premiers, et des personnes qui se destinent à l'exercice de ces professions ». Le Gouvernement est conscient que certaines professions paramédicales ainsi que la profession des thanatopracteurs avaient auparavant l'habitude de se former sur des corps ayant fait l'objet d'un don à la science, et de l'importance de cette modalité pratique de formation. Ainsi, les thanatopracteurs ont en effet toujours accès à une formation pratique à la réalisation de soins de conservation sur les corps de défunts dans le cadre de l'organisation des funérailles (incinération/inhumation) lors de stages auprès d'opérateurs funéraires. Cette formation pratique, qui donne lieu à évaluation, est obligatoire pour valider le diplôme national de thanatopracteur. L'encadrement de l'accès aux corps ayant fait l'objet d'un don à la science pourra être réinterrogé, le cas échéant dans le cadre des travaux préparatoires de la prochaine révision des lois de bioéthique, en lien avec le comité consultatif national d'éthique et pour répondre aux besoins de la profession."
+        "texte": "La pension de réversion est un avantage conjugal représentant une partie de la retraite dont bénéficiait ou aurait pu bénéficier l'assuré décédé, reversée, sous certaines conditions, à son conjoint survivant ou ses ex-conjoints survivants. Elle repose sur une logique de solidarité nationale. Comme d'autres prestations de solidarité, elle contribue au maintien du niveau de vie des retraités confrontés au décès de leur conjoint, sous conditions de ressources. Le Gouvernement s'est engagé, dans le cadre des débats sur le projet de loi rectificatif de financement de la sécurité sociale pour 2023, à ce que l'Etat mène une réflexion pour étudier les effets des mesures adoptées sur les droits familiaux et conjugaux. Il a ainsi saisi le Conseil d'orientation des retraites (COR) afin d'obtenir une analyse à la fois sur l'impact des mesures en matière de droits familiaux et conjugaux adoptées dans le cadre de la réforme de 2023 et sur les pistes envisageables d'harmonisations des régimes de retraite. Le COR a consacré des réunions de travail sur ce sujet, la dernière en date ayant eu lieu le 20 mars 2025. Le rapport devrait être remis en 2025. La question d'une révision éventuelle des règles de la réversion fait partie du périmètre de travail des partenaires sociaux dans le cadre de la délégation paritaire permanente, convoquée par le Premier ministre. Les partenaires sociaux ont d'ailleurs organisé le 3 avril 2025 une séance de travail sur le thème des droits familiaux et conjugaux."
       }
     },
     "cloture": {
       "codeCloture": "REP_PUB",
       "libelleCloture": "Réponse publiée",
-      "dateCloture": "2026-07-14",
+      "dateCloture": "2025-06-03",
       "infoJO": {
         "typeJO": "JO_QUESTION",
-        "dateJO": "2026-07-14",
-        "pageJO": "6665",
-        "numJO": "20260028",
+        "dateJO": "2025-06-03",
+        "pageJO": "4604",
+        "numJO": "20250022",
         "urlLegifrance": null,
         "referenceNOR": null
       }
     },
     "signalement": {
-      "dateDepotSignal": "2026-06-08",
+      "dateDepotSignal": "2025-05-19",
       "infoJO": {
         "typeJO": "JO_QUESTION",
-        "dateJO": "2026-06-09",
+        "dateJO": "2025-05-20",
         "pageJO": null,
-        "numJO": "20260023",
+        "numJO": "20250020",
         "urlLegifrance": null,
         "referenceNOR": null
       }
     },
     "renouvellements": {
-      "renouvellement": [
-        {
-          "infoJO": {
-            "typeJO": "JO_QUESTION",
-            "dateJO": "2025-12-02",
-            "pageJO": null,
-            "numJO": "20250048",
-            "urlLegifrance": null,
-            "referenceNOR": null
-          }
-        },
-        {
-          "infoJO": {
-            "typeJO": "JO_QUESTION",
-            "dateJO": "2026-05-12",
-            "pageJO": null,
-            "numJO": "20260019",
-            "urlLegifrance": null,
-            "referenceNOR": null
-          }
+      "renouvellement": {
+        "infoJO": {
+          "typeJO": "JO_QUESTION",
+          "dateJO": "2025-03-11",
+          "pageJO": null,
+          "numJO": "20250010",
+          "urlLegifrance": null,
+          "referenceNOR": null
         }
-      ]
+      }
     }
   }
 }
