@@ -46,13 +46,13 @@ export function estDonneePublique(cle, valeur) {
      Trois formes, et aucune ne laisse passer un code de commune (cinq caractères) :
        - par territoire : dep, vote, reg, proj, delib, photos, suivis d'un code de 1 à 3 caractères ;
        - le socle : socle: et 3 à 5 lettres ;
-       - les lots numérotés : socle:QGL:, socle:QEL:, socle:SOLT:, et un numéro de 1 à 3 chiffres.
+       - les lots numérotés : socle:QGL:, socle:QEL:, socle:QET:, socle:SOLT:, et un numéro de 1 à 3 chiffres.
      16/12/2026 (chantier Sénat) : deux formes de plus, aucune ne laisse passer un code de commune :
        - les travaux du Sénat : sen-t: et un nom de fichier en minuscules, suivi au plus d'une année et d'un mois ;
        - la fiche et la photo d'un sénateur : sen-f: ou sen-p:, et un matricule du Sénat (cinq chiffres ET une lettre). */
   const cleAdmise = /^(dep|vote|reg|proj|delib|photos):[0-9A-Z]{1,3}$/.test(String(cle))
     || /^socle:[A-Z]{3,5}$/.test(String(cle))
-    || /^socle:(QGL|QEL|SOLT):\d{1,3}$/.test(String(cle))
+    || /^socle:(QGL|QEL|QET|SOLT):\d{1,3}$/.test(String(cle))
     || /^sen-t:[a-z]+(-\d{4}(-\d{2})?)?$/.test(String(cle))
     || /^sen-(f|p):\d{5}[A-Z]$/.test(String(cle));
   if (!cleAdmise) return false;

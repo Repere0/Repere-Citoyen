@@ -40,5 +40,5 @@ test("aucun code de commune n'entre jamais, quel que soit le préfixe", () => {
     for (const commune of ["77373", "2A004", "75056"]) assert.equal(estDonneePublique(`${p}:${commune}`, VALEUR), false, `${p}:${commune}`);
   /* 16/12/2026 : le matricule d'un sénateur est cinq chiffres ET une lettre ; un code de commune n'est jamais admis. */
   for (const cle of ["sen-f:77373", "sen-p:75056", "sen-f:2A004", "sen-t:77373", "sen-t:index-77373", "sen-t:../x", "sen-f:19591F:77373"]) assert.equal(estDonneePublique(cle, VALEUR), false, cle);
-  for (const cle of ["socle:QGL:77373", "socle:QEL:12345", "socle:SOLT:91228", "inconnu:77", "socle", "socle:"]) assert.equal(estDonneePublique(cle, VALEUR), false, cle);
+  for (const cle of ["socle:QGL:77373", "socle:QEL:12345", "socle:QET:77288", "socle:SOLT:91228", "inconnu:77", "socle", "socle:"]) assert.equal(estDonneePublique(cle, VALEUR), false, cle);
 });

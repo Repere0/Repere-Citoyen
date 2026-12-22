@@ -1328,6 +1328,17 @@ async function extraire() {
       ecrire(path.join(destDir, nomLot), JSON.parse(fs.readFileSync(path.join(sourceDir, nomLot), "utf8")));
     }
     console.log(nom + " : " + lots.length + " lot(s)");
+    /* L'index decoupe (22/12/2026) : ses tranches le suivent, toutes ou rien. */
+    const srcT = path.join(ICI, nom + "-tranches"), destT = path.join(SORTIE, nom + "-tranches");
+    fs.rmSync(destT, { recursive: true, force: true });
+    if (releve.tranches) {
+      const t = fs.existsSync(srcT) ? fs.readdirSync(srcT).filter(x => /^\d{4}\.json$/.test(x)).sort() : [];
+      const lues = t.map(x => JSON.parse(fs.readFileSync(path.join(srcT, x), "utf8")));
+      if (t.length !== releve.tranches || lues.reduce((a, x) => a + x.questions.length, 0) !== releve.total) throw new Error("tranches " + etiquette + " incompletes : " + t.length + "/" + releve.tranches);
+      fs.mkdirSync(destT, { recursive: true });
+      t.forEach((x, i) => ecrire(path.join(destT, x), lues[i]));
+      console.log(nom + " : " + t.length + " tranche(s) d'index");
+    }
   }
 
   if (scrutinsDetails) {

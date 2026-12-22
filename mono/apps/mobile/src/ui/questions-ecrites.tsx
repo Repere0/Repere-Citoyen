@@ -21,7 +21,7 @@ import { ouvrirLien } from "../lib/ouvrir-lien";
 type Resume = { uid: string; n: string; d: string; auteur: { nom: string | null }; ministere: string | null; rubrique: string | null; analyse: string | null; rep: boolean; lot: number };
 type Detail = { uid: string; n: string; d: string; auteur: { nom: string | null }; groupe?: { nom: string }; question: string | null; reponse: string | null; reponsePublieeLe: string | null; url: string };
 type Source = { producteur_affiche: string; licence: string; url: string; releve_le: string };
-type Index = { total: number; source: Source; questions: Resume[] };
+type Index = { total: number; tranches?: number; source: Source; questions: Resume[] };
 
 const URL_SOURCE = "https://data.assemblee-nationale.fr/travaux-parlementaires/questions/questions-ecrites";
 const MAX = 50;
@@ -36,9 +36,23 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
 
   useEffect(() => {
     let vivant = true;
-    chargerQuestionsEcritesIndex().then(r => { if (!vivant) return; setIndex((r.donnees as Index | null) || null); setCharge(true); });
+    chargerQuestionsEcritesIndex({ complet: false }).then(r => { if (!vivant) return; setIndex((r.donnees as Index | null) || null); setCharge(true); });
     return () => { vivant = false; };
   }, []);
+
+  /* 22/12/2026 (poids mesuré : 1,1 Mo compressé) : à l'arrivée, les plus récentes seulement ; l'index entier part à la
+     première recherche. Tant qu'il n'est pas là, l'écran le dit et n'affirme aucune absence (invariant 5). */
+  const partiel = !!index && !!index.tranches && index.questions.length < index.total;
+  const cherche = saisie.trim().length > 0;
+  const [panne, setPanne] = useState(false);
+  const [essai, setEssai] = useState(0);
+  useEffect(() => {
+    if (!partiel || !cherche) return;
+    let vivant = true;
+    setPanne(false);
+    chargerQuestionsEcritesIndex().then(r => { if (!vivant) return; if (r.donnees) setIndex(r.donnees as Index); else setPanne(true); }, () => { if (vivant) setPanne(true); });
+    return () => { vivant = false; };
+  }, [partiel, cherche, essai]);
 
   useEffect(() => {
     setDetail(null);
@@ -77,7 +91,10 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
       <Text style={TYPO.etiquette} accessibilityLiveRegion="polite">
         {saisie.trim() ? `${visibles.length}${visibles.length === MAX ? " premiers" : ""} résultat${visibles.length > 1 ? "s" : ""}${visibles.length === MAX ? " : précisez la recherche" : ""}` : "Questions récentes"}
       </Text>
-      {saisie.trim() && !visibles.length ? (
+      {partiel && cherche ? (panne ? (
+        <LienFleche role="button" testID="qe-panne" texte="La liste complète n'est pas arrivée : seules les plus récentes sont cherchées. Réessayer" onPress={() => setEssai(n => n + 1)} />
+      ) : <Text testID="qe-attente" style={TYPO.note} accessibilityLiveRegion="polite">{`Recherche dans les plus récentes ; la liste complète (${index.total.toLocaleString("fr-FR")}) se charge…`}</Text>) : null}
+      {saisie.trim() && !visibles.length && !partiel ? (
         <Text testID="qe-aucun" style={TYPO.note}>Aucune question écrite ne correspond à « {saisie.trim()} » dans le relevé.</Text>
       ) : null}
       {visibles.map(x => {
