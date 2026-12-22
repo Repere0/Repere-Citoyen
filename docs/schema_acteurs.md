@@ -71,9 +71,9 @@ une seule fois sont reprises a part, plus bas.
 | `acteur.mandats.mandat[].infosQualite.libQualite` | texte | 98632 | Membre · membre |
 | `acteur.mandats.mandat[].infosQualite.libQualiteSex` | texte/vide | 98632 | Membre · membre |
 | `acteur.mandats.mandat[].organes.organeRef` | texte | 98511 | PO391141 · PO384206 |
-| `acteur.mandats.mandat[].libelle` | texte/vide | 6047 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
-| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6047 | PM773756 · PM789978 |
-| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6047 | PM769451 · PM786854 |
+| `acteur.mandats.mandat[].libelle` | texte/vide | 6051 | Mise en place du plan de relance · L'avenir des trains d'équilibre du territoire |
+| `acteur.mandats.mandat[].missionSuivanteRef` | texte/vide | 6051 | PM773756 · PM789978 |
+| `acteur.mandats.mandat[].missionPrecedenteRef` | texte/vide | 6051 | PM769451 · PM786854 |
 | `acteur.mandats.mandat[].suppleants` | vide | 4925 |  |
 | `acteur.mandats.mandat[].chambre` | vide | 3362 |  |
 | `acteur.mandats.mandat[].election.lieu.region` | texte/vide | 3362 | Auvergne-Rhône-Alpes · Hauts-de-France |
