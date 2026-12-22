@@ -9,6 +9,10 @@ genere: true
 
 ### PR ouvertes
 
+- [#199](https://github.com/Repere0/Repere-Citoyen/pull/199) Titres : plus aucun texte coupé sans suite, questions des députés et ordinateur compris
+- [#198](https://github.com/Repere0/Repere-Citoyen/pull/198) Sources : tri des 743 sites de l'État (SIG), en lecture seule
+- [#197](https://github.com/Repere0/Repere-Citoyen/pull/197) Collecte : le poids des données publiées, mesuré à chaque passage
+- [#196](https://github.com/Repere0/Repere-Citoyen/pull/196) CI : les épreuves en attente ne sont plus annulées (#159)
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
@@ -26,6 +30,7 @@ genere: true
 
 ### Issues ouvertes
 
+- [#200](https://github.com/Repere0/Repere-Citoyen/issues/200) [ALERTE] collecte : en échec depuis au moins 2 jours
 - [#190](https://github.com/Repere0/Repere-Citoyen/issues/190) Mesurer Lighthouse en production avant de conclure sur la performance
 - [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
 - [#160](https://github.com/Repere0/Repere-Citoyen/issues/160) Projets aidés : prévoir une limite ou une pagination au-delà d'environ 300 projets par commune
@@ -35,6 +40,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`41ff0b1`](https://github.com/Repere0/Repere-Citoyen/commit/41ff0b11785ae03bc0c2932e81524c9f22ffa8d8) 2026-12-22 — Collecte du 22/12/2026
+- [`a323def`](https://github.com/Repere0/Repere-Citoyen/commit/a323def5683fbfee78e5a8ad71296618c7cc266d) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`61bd982`](https://github.com/Repere0/Repere-Citoyen/commit/61bd9825aad08882eef3a88a57fd3a9243944dfc) 2026-12-22 — Merge pull request #195 from Repere0/feat/demarches-etat
 - [`324d3c5`](https://github.com/Repere0/Repere-Citoyen/commit/324d3c5100b033cdf6b08000f0a6ec6ebcc1bc50) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`0551a7a`](https://github.com/Repere0/Repere-Citoyen/commit/0551a7ab1c6aa8a35eb87c380f3adf132c275190) 2026-12-22 — Merge pull request #194 from Repere0/test/hemicycle-577
@@ -48,6 +55,4 @@ genere: true
 - [`387622a`](https://github.com/Repere0/Repere-Citoyen/commit/387622a628efa6f90aa1cb9dea8fbd50e8c44260) 2026-12-22 — feat(calendrier): la semaine et les jours se resserrent, la suite se voit plus tôt
 - [`269363c`](https://github.com/Repere0/Repere-Citoyen/commit/269363c2769401df730fb8160ce127be1957231e) 2026-12-22 — fix(recherche): une liste pas encore arrivée n'est plus dite « aucune commune »
 - [`c3d25c5`](https://github.com/Repere0/Repere-Citoyen/commit/c3d25c5813b431b231713890fb451b9001699fe0) 2026-12-22 — fix(accessibilité): ce qui se voit s'entend, et chaque feuille a un nom
-- [`1989dc2`](https://github.com/Repere0/Repere-Citoyen/commit/1989dc26054e222aa401465a58f67a3758b6d032) 2026-12-22 — Merge pull request #189 from Repere0/fix/clavier-liens
-- [`b3d3bd3`](https://github.com/Repere0/Repere-Citoyen/commit/b3d3bd3e903dfa4b3f18fefc6d79fa52be19fe88) 2026-12-22 — Merge pull request #168 from Repere0/feat/senat-filtres-compacts
 

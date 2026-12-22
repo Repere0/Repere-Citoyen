@@ -6,9 +6,9 @@ url: "https://data.assemblee-nationale.fr/static/openData/repository/17/question
 format: "JSON (zip)"
 licence: "Licence ouverte"
 frequence: "quotidienne"
-statut: "Intégrée"
+statut: "En erreur"
 cle_collecte: "questions_ecrites"
-derniere_collecte: 2026-12-21
+derniere_collecte: null
 genere: true
 tags: [source]
 ---
@@ -17,7 +17,7 @@ tags: [source]
 
 - Adresse : https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip
 - Format : JSON (zip) · Licence : Licence ouverte · Fréquence : quotidienne
-- Statut : **Intégrée**
+- Statut : **En erreur** — collecte du 2026-12-22 : archive zip invalide ou tronquee (3685345 octets) : probablement une page d'erreur ou un telechargement interrompu
 - Collecte du matin : clé `questions_ecrites` (outils/collecte.py)
 
 > [!note] Note générée par scripts/sync-sources.mjs depuis docs/DATA-CATALOG.md : modifiez le catalogue, pas cette note.
