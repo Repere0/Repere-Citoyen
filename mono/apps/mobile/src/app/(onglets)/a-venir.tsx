@@ -25,7 +25,7 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { router, Stack } from "expo-router";
 import {
-  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous, titreEnClair,
+  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, phraseAgendaAncien, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous, titreEnClair,
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
@@ -125,7 +125,9 @@ const enClair = (g: Groupe) => {
   return { style: clair ? TYPO.note : TYPO.reponse, nom: clair ? `${clair}. Titre officiel : ` : "",
     ligne: clair ? <Text testID="cal-clair" style={TYPO.reponse} numberOfLines={2}>{clair}</Text> : null };
 };
-const metaDe = (g: Groupe) => [g.institution, g.categorie, g.lieu].filter(Boolean).join(" · ");
+/* Un agenda qui n'est pas du jour (senat.fr muet, 22/12/2026) porte sa date sur chacun de ses rendez-vous. */
+const agendaDu = (g: Groupe) => (phraseAgendaAncien(g.institution, g.source?.releve_le) ? `agenda du ${(dateFr(g.source?.releve_le) || "").replace(/ \d{4}$/, "")}` : null);
+const metaDe = (g: Groupe) => [g.institution, g.categorie, g.lieu, agendaDu(g)].filter(Boolean).join(" · ");
 
 /* UNE LIGNE DU CALENDRIER (porteur, 16/12/2026, brief UI/UX, chantiers 1 et 2). Le titre PUBLIÉ, entier, sur deux lignes
    au plus avec « Lire tout » (TitreDepliable, mesuré au rendu) : plus de sujet abrégé par « … ». Toute la ligne ouvre
@@ -182,6 +184,7 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
         </View>
         <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
           <Text style={TYPO.question} {...niveauTitre(1)} testID="fiche-rdv-titre">{g.titre}</Text>
+          {phraseAgendaAncien(g.institution, g.source?.releve_le) ? <Text style={[TYPO.note, { color: couleurs.encre }]}>{phraseAgendaAncien(g.institution, g.source?.releve_le)}</Text> : null}
           {champ("Jour", majuscule(jourFr(g.jour) || g.jour))}
           {champ("Heures", heures || "Heure non publiée par la source")}
           {champ("Organe", g.institution)}

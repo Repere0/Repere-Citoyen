@@ -18,7 +18,7 @@
  *
  * `testID="semaine-parlement"` : tests/parcours-web.mjs la mesure. */
 import { router } from "expo-router";
-import { AGE_RELEVE_NORMAL, ageReleve, dateFr, heureFr, jourCourt, jourFr, LIBELLES } from "@repere/core";
+import { dateFr, heureFr, jourCourt, jourFr, LIBELLES, phraseAgendaAncien } from "@repere/core";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { AGENDA_PAS_ARRIVE } from "../lib/absences";
 import { srcAgenda } from "../lib/sources";
@@ -109,9 +109,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
     /* Ordinateur : formulation courte (mesuré le 15/12/2026 : hors du fuseau de Paris, la note longue repliait la ligne). */
     horsParis() ? (compact ? "Heures de Paris." : "Jours et heures à l'heure de Paris, comme l'agenda publié.") : null,
     /* 08/10/2026 : l'age du releve, comme le site et le calendrier (invariant 9) */
-    ...sp.institutions.map(x => ({ x, age: ageReleve(x.source && x.source.releve_le) }))
-      .filter(({ age }) => age !== null && age > AGE_RELEVE_NORMAL)
-      .map(({ x, age }) => `Agenda ${x.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} relevé le ${dateFr(x.source.releve_le)}, il y a ${age} jours : il a pu changer depuis.`),
+    ...sp.institutions.map(x => phraseAgendaAncien(x.institution, x.source && x.source.releve_le)),
   ].filter(Boolean) as string[];
 
   return (
