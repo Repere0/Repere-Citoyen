@@ -98,7 +98,7 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, 
           const on = actif === n.echelon;
           return (
             <Pressable key={n.echelon} testID="legende-niveau" onPress={() => choisir(n.echelon)} accessibilityRole="button"
-              accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${n.niveau} : ${n.institution}. Montrer sa carte`}
+              accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${[...new Set([NOMS[n.echelon], n.niveau, n.institution])].join(", ")}. Montrer sa carte`}
               style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 2,
                 borderRadius: RAYON.pastille, borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
               <View style={{ width: 14, height: 14, borderRadius: 7, borderWidth: EPAISSEUR, borderColor: couleurs[n.echelon] }} />

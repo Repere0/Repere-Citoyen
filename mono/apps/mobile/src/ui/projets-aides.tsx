@@ -163,7 +163,7 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
   const effacer = () => { setQ(""); setTheme(null); setAnnee(null); setDispositif(null); };
   const basculer = (i: number) => setDeplie(s => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   return (
-    <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false}>
+    <Modal aria-label="Projets aidés par l'État" visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false}>
       <View style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
         <View style={{ width: "100%", maxWidth: 760, alignSelf: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>

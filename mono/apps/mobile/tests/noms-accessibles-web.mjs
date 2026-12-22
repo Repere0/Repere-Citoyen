@@ -1,0 +1,51 @@
+/* CE QUI SE VOIT S'ENTEND (audit du 22/12/2026 ; WCAG 2.5.3 et 4.1.2).
+ * 1. Un aria-label REMPLACE le contenu d'un bouton pour le lecteur d'écran : le fait du « Repère du jour », la définition
+ *    du « Saviez-vous » et la description de chaque outil n'étaient jamais lus. Tout mot visible doit être dans le nom.
+ * 2. Toute feuille ouverte (role=dialog) porte un nom.
+ * Tolérés : les initiales d'un avatar et d'un prénom (trois lettres au plus), les nombres d'une date (relue en toutes lettres).
+ * Usage : node apps/mobile/tests/noms-accessibles-web.mjs http://localhost:8811 */
+import { createRequire } from "node:module";
+import { fichiers, LISTE } from "./fixtures/senat-travaux.mjs";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const BASE = process.argv[2] || "http://localhost:8811";
+let echecs = 0;
+const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
+const nav = await chromium.launch();
+const SENAT = fichiers({});
+const PAGES = ["/", "/chez-vous", "/finances?detail=1", "/qui-decide", "/a-venir", "/outils", "/elus", "/scrutins", "/senat-travaux", "/recherche"];
+let lus = 0;
+for (const largeur of [390, 1440]) {
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: 900 }, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "sombre", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/senat/**", r => { const c = r.request().url().split("/data/")[1].split("?")[0]; return SENAT[c] ? r.fulfill({ json: SENAT[c] }) : r.fulfill({ status: 404, body: "" }); });
+  await ctx.route("**/senateurs.json", r => r.fulfill({ json: LISTE }));
+  const page = await ctx.newPage();
+  const ouvrir = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(1000); };
+  for (const u of PAGES) {
+    await ouvrir(u);
+    const r = await page.evaluate(() => {
+      const mots = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+      const tous = [...document.querySelectorAll('[role="button"][aria-label],[role="link"][aria-label],[role="tab"][aria-label],a[aria-label],button[aria-label]')].filter(e => e.getBoundingClientRect().height > 0 && (e.innerText || "").trim());
+      const muets = tous.map(e => { const nom = new Set(mots(e.getAttribute("aria-label")));
+        return { nom: e.getAttribute("aria-label").slice(0, 70), manque: [...new Set(mots(e.innerText))].filter(m => m.length > 3 && !/^\d+$/.test(m) && !nom.has(m)) }; }).filter(x => x.manque.length);
+      return { n: tous.length, muets };
+    });
+    lus += r.n;
+    ok(!r.muets.length, `${largeur} px, ${u} : ${r.n} élément(s), tout mot visible est lu${r.muets.length ? ` — ${r.muets.length} muet(s), ex. « ${r.muets[0].nom} » tait : ${r.muets[0].manque.slice(0, 6).join(", ")}` : ""}`);
+  }
+  const dialogue = async (quoi, attendu) => {
+    const nom = await page.locator('[role="dialog"]').last().getAttribute("aria-label", { timeout: 5000 }).catch(() => null);
+    ok(!!nom && attendu.test(nom), `${largeur} px, ${quoi} : la feuille a un nom (« ${nom} »)`);
+  };
+  await ouvrir("/chez-vous"); await page.getByRole("button", { name: /D'où vient cette information/ }).first().click(); await page.waitForTimeout(600); await dialogue("source", /D'où vient cette information/);
+  if (largeur === 390) {
+    await ouvrir("/outils"); await page.getByRole("button", { name: /À propos/ }).first().click(); await page.waitForTimeout(600); await dialogue("À propos des outils", /À propos de cette liste/);
+    await ouvrir("/senat-travaux"); await page.getByRole("button", { name: /Filtre/ }).first().click(); await page.waitForTimeout(600); await dialogue("filtres du Sénat", /Filtres/);
+  }
+  await ctx.close();
+}
+ok(lus > 100, `${lus} éléments mesurés (le contrôle n'est pas vide)`);
+await nav.close();
+console.log(echecs ? `\n${echecs} ECHEC(S)` : "\nRESULTAT : tout ce qui se voit s'entend, chaque feuille a un nom");
+process.exit(echecs ? 1 : 0);

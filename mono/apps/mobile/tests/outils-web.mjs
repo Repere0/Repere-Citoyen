@@ -130,7 +130,7 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(await ouvert(page) === "https://apps.apple.com/fr/app/id505488770", `iPhone : « Télécharger l'app » ouvre l'App Store (${await ouvert(page)})`);
   const h = (await page.getByTestId("app-impots").boundingBox()).height;
   ok(h >= 44, `cible tactile de 44 px au moins (${Math.round(h)} px)`);
-  ok(await page.getByRole("link", { name: /^ameli, site officiel, ouvre un site externe$/ }).count() === 1, "chaque carte-lien a un nom accessible clair");
+  ok(await page.getByRole("link", { name: /^ameli, Santé\. .{20,} Site officiel, ouvre un site externe$/ }).count() === 1, "chaque carte-lien a un nom accessible clair");
   await ctx.close();
 }
 { /* Réglage « mode daltonien » : la variante Okabe-Ito (ADR 0014). */

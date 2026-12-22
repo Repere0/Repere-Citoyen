@@ -64,7 +64,7 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
             </View>
           </Pressable>
           )}
-          <Modal visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
+          <Modal aria-label="Partager" visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
             <Pressable onPress={() => setOuverte(false)} accessibilityLabel="Fermer le partage" accessibilityRole="button"
               style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 })}>
               {/* Le panneau garde le toucher (répondeur) : seul le fond ferme. */}

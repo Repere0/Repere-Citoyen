@@ -171,7 +171,7 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
     <View style={{ gap: 2 }}><Text style={TYPO.micro}>{libelle}</Text><Text style={TYPO.corps}>{valeur}</Text></View>
   ) : null);
   return (
-    <Modal visible animationType="slide" onRequestClose={fermer}>
+    <Modal aria-label={g.titre} visible animationType="slide" onRequestClose={fermer}>
       <View testID="fiche-rdv" style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>

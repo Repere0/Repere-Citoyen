@@ -73,7 +73,7 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
     <View style={{ gap: 2 }}><Text style={TYPO.micro}>{libelle}</Text><Text style={TYPO.corps}>{valeur}</Text></View>
   ) : null);
   return (
-    <Modal visible animationType="slide" onRequestClose={fermer}>
+    <Modal aria-label={`${LIBELLES[e.cat] || e.cat} : ${e.titre}`} visible animationType="slide" onRequestClose={fermer}>
       <View testID="detail-travail" style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{LIBELLES[e.cat] || e.cat}</Text>

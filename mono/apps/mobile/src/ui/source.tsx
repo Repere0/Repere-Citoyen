@@ -62,13 +62,15 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
   const [ouverte, setOuverte] = useState(false);
   if (!source || !source.producteur) return null;
   const date = dateDite(source);
+  /* 22/12/2026 : le mot affiché ouvre le nom lu (WCAG 2.5.3) ; dire « Budget » ou « Source » à voix haute touche la pastille. */
+  const libelle = `${source.methode ? (court ? "Calcul Repère" : "Calculé par Repère · source") : (nom || "Source")}${quoi ? " " + quoi : ""}`;
   return (
     <>
       {/* Zone tactile de 48 px, texte discret. */}
       <Pressable
         onPress={() => setOuverte(true)}
         accessibilityRole="button"
-        accessibilityLabel={`D'où vient cette information ? ${source.methode ? "Calcul de Repère à partir de données de " : ""}${source.producteur}${date ? ". " + date : ""}`}
+        accessibilityLabel={`${libelle} : D'où vient cette information ? ${source.methode ? "Calcul de Repère à partir de données de " : ""}${source.producteur}${date ? ". " + date : ""}`}
         style={({ pressed }) => [s.zone, pressed && enfonce(true)]}
       >
         {/* Invariant 4 : un calcul se dit calcul, a l'oeil aussi, pas seulement
@@ -76,7 +78,7 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
         {/* 07/11/2026 : une forme pour toutes les sources, petit texte gris et icône de lien. */}
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
           <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          <Text style={s.lien}>{source.methode ? (court ? "Calcul Repère" : "Calculé par Repère · source") : (nom || "Source")}{quoi ? " " + quoi : ""}</Text>
+          <Text style={s.lien}>{libelle}</Text>
         </View>
       </Pressable>
       <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
@@ -93,7 +95,7 @@ export function FeuilleSource({ source, visible, onFermer, citation }: { source:
   const traite = r.pret ? datePublication(r.index) : null;
   const detail = ligneSource(source.releve && !source.mention ? { ...source, mention: "relevé le " + dateFr(source.releve) } : source);
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
+    <Modal aria-label="D'où vient cette information ?" visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
       <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.feuille, { paddingTop: (Platform.OS === "android" ? marges.top : 0) + PAS * 6, paddingBottom: marges.bottom + PAS * 8 }]}>
         <Etiquette texte="D'où vient cette information ?" />
         <Text style={TYPO.question} {...niveauTitre(1)}>{source.producteur}</Text>

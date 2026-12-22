@@ -238,7 +238,7 @@ type Mode = "votes" | "qag" | "qe";
 function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   const ONGLETS = [
     { cle: "votes" as const, texte: "Votes publics", etiquette: "Votes publics" },
-    { cle: "qag" as const, texte: "Orales", etiquette: "Questions au Gouvernement" },
+    { cle: "qag" as const, texte: "Orales", etiquette: "Orales : questions au Gouvernement" },
     /* 09/12/2026 (porteur) : les questions écrites des députés, à côté des Questions au Gouvernement. */
     { cle: "qe" as const, texte: "Écrites", etiquette: "Questions écrites" },
   ];

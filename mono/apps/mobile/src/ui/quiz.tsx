@@ -61,7 +61,7 @@ function LesRangs({ ouvert, fermer, points }: { ouvert: boolean; fermer: () => v
     /* Bench du 08/12/2026 (Léa, Android) : le bas de la liste passait sous la barre de gestes. Une Modal Android est
        une autre fenêtre : elle a besoin de son propre SafeAreaProvider pour lire les marges, et d'être translucide
        sous les barres pour que ces marges soient vraies. Au moins 24 px en bas, même si la marge lue est 0. */
-    <Modal visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false} statusBarTranslucent navigationBarTranslucent>
+    <Modal aria-label="Les rangs" visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false} statusBarTranslucent navigationBarTranslucent>
       <SafeAreaProvider>
         <ContenuRangs fermer={fermer} points={points} atteint={atteint} rangAtteint={rangAtteint} />
       </SafeAreaProvider>
