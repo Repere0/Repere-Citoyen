@@ -90,8 +90,9 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, 
       <Text style={[TYPO.note, { textAlign: "center" }]}>Aucun niveau ne commande aux autres. Touchez un cercle.</Text>
       {/* 02/12/2026 (porteur) : une rangée de puces au lieu d'une pile de cinq lignes (~260 px mesurés) ; l'institution
           reste dans le nom lu par le lecteur d'écran et sur la carte du niveau. */}
+      {/* 22/12/2026 (audit) : un groupe de boutons, pas une liste (une liste n'admet que des éléments de liste ; axe, critique). */}
       {/* 09/12/2026 (porteur, « moins de scroll ») : une seule ligne de puces, qu'on fait glisser ; le contenu remonte. */}
-      <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="legende-niveaux" accessibilityRole="list" showsHorizontalScrollIndicator={false}
+      <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="legende-niveaux" role="group" aria-label="Les niveaux de décision" showsHorizontalScrollIndicator={false}
         style={{ flexGrow: 0, marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 2, paddingHorizontal: PAS * 4 }}>
         {presents.map(n => {
           const on = actif === n.echelon;
