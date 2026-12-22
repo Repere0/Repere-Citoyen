@@ -46,7 +46,9 @@ export function regrouperParJour(evenements) {
     let g = index.get(k);
     if (!g) {
       g = { jour, institution: e.institution, cle: e.cle, source: e.source, titre: e.titre, debut: e.debut,
-        categorie: e.categorie || null, lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [] };
+        categorie: e.categorie || null, lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [],
+        /* 16/12/2026 (fiche d'un rendez-vous) : l'adresse publiée par la source pour CE rendez-vous, si elle en donne une. */
+        url: /^https:\/\//.test(String(e.url || "")) ? e.url : null };
       index.set(k, g);
       groupes.push(g);
     }
@@ -105,4 +107,31 @@ export function sujetCourt(titre) {
     .replace(/projet de loi de finances pour (\d{4})/i, "PLF $1");
   const mots = x.split(/\s+/);
   return mots.length > 8 ? mots.slice(0, 8).join(" ") + "…" : x;
+}
+
+/* LA LIGNE EN CLAIR D'UN RENDEZ-VOUS (porteur, 22/12/2026 : « compréhensible en 3 secondes »). Une règle fixe, jamais une
+   réécriture : les mots de procédure partent, la nature du texte et le sujet sont recopiés. La nature reste devant le
+   sujet : « Proposition de loi : mettre fin à… » dit une intention, pas un fait. Deux noms courants seulement, pour les
+   deux textes financiers : « projet » toujours (rien n'est adopté), et « financement », pas « budget », pour la Sécurité
+   sociale (cette loi n'a pas de portée budgétaire, vie-publique.fr). Le titre officiel entier reste affiché dessous. Quand retirer le mot de liaison casserait
+   la phrase, le nom entier du texte est recopié. Hors débat d'un texte : null, rien n'est deviné. */
+const DEBAT = "(?:suite de la |fin de la )?discussion(?:, après engagement de la procédure accélérée,)? (?:de la |du )";
+const RE_BUDGET = new RegExp(`^(?:${DEBAT})?(?:projet de loi de finances|plf) pour (\\d{4})(?: [–—-] .*?mission « ([^»]+) ».*)?$`, "i");
+const RE_BUDGET_SECU = new RegExp(`^(?:${DEBAT})?(?:projet de loi de financement de la sécurité sociale|plfss) pour (\\d{4})$`, "i");
+const RE_LOI = new RegExp(`^${DEBAT}((?:proposition|projet) de loi(?: organique| constitutionnelle)?)( .+)$`, "i");
+const RE_LIEN = /^ (?:visant|tendant|relatifs?|relatives?) (?:à|aux?) (?:la |les |l')?/i;
+/** @param {string | null | undefined} titre @returns {string | null} */
+export function titreEnClair(titre) {
+  const x = String(titre ?? "").trim().replace(/\.$/, "");
+  if (!x || x.length > 1000 || x.includes(";")) return null;
+  const b = RE_BUDGET.exec(x);
+  if (b) return `Projet de budget de l'État pour ${b[1]}${b[2] ? ` : ${b[2].trim()}` : ""}`;
+  const s = RE_BUDGET_SECU.exec(x);
+  if (s) return `Projet de financement de la Sécurité sociale pour ${s[1]}`;
+  const l = RE_LOI.exec(x);
+  if (!l) return null;
+  const nature = l[1].charAt(0).toUpperCase() + l[1].slice(1), lien = RE_LIEN.exec(l[2]);
+  const sujet = lien ? l[2].slice(lien[0].length) : "";
+  /* « visant à X et à Y », « à ce que », « à la fois » : retirer le premier « à » casserait la phrase ; le nom entier. */
+  return !sujet || / (?:à|aux?) la fois | à ce que /i.test(l[2]) || /(?:,|\bet|\bou|\bni) (?:à|aux?) /i.test(sujet) ? nature + l[2] : `${nature} : ${sujet}`;
 }
