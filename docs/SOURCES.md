@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-32 sources : 28 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+33 sources : 29 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -18,6 +18,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Cesson | Commune de Cesson (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cesson-grandparissud.opendatasoft.com |
 | Délibérations de Nandy | Commune de Nandy (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://nandy-grandparissud.opendatasoft.com |
 | Annuaire de l'administration | DILA (Service-Public) | Licence ouverte | quotidienne | Intégrée | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration |
+| Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | Licence ouverte 2.0 | trimestrielle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne |
 | Découpage administratif | Etalab, DGCL, Insee | Licence ouverte | annuelle | Intégrée | https://www.npmjs.com/package/@etalab/decoupage-administratif |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement |
 | Base officielle des codes postaux | La Poste | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux |

@@ -4,6 +4,8 @@
  * l'État et des caisses, Repère ne leur est pas affilié) : un pictogramme décoratif par catégorie, et le nom écrit. */
 import { useMemo, useState, type ReactNode } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { router } from "expo-router";
+import { LienFleche } from "../../ui/liens-premium";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -222,6 +224,13 @@ export default function Outils() {
       ) : null}
     </View>
   );
+  /* 22/12/2026 (brief du porteur) : au-delà de la sélection de Repère, la liste officielle de la DINUM, sur son écran ; le mot
+     déjà tapé la suit. */
+  const versDemarches = (
+    <LienFleche testID="vers-demarches" icone="document-text-outline"
+      texte={recherche.trim() ? `Chercher « ${recherche.trim()} » dans les démarches de l'État` : "Toutes les démarches de l'État"}
+      onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
+  );
   const resultats = sections.length === 0 ? (
     <Vide icone="search-outline" titre={recherche.trim() ? `Aucun service ne correspond à « ${recherche.trim()} ».` : "Aucun service pour ce choix."}
       corps="Essayez un autre mot ou un autre choix, ou cherchez votre démarche sur le site officiel de l'administration."
@@ -266,7 +275,7 @@ export default function Outils() {
       {tete}
       {feuille}
       <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
-        <Panneau statique testID="panneau-parcours">{champ}{parcours}</Panneau>
+        <Panneau statique testID="panneau-parcours">{champ}{versDemarches}{parcours}</Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
           {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
@@ -280,6 +289,7 @@ export default function Outils() {
     <Page sansDate>
       {tete}
       {champ}
+      {versDemarches}
       {parcours}
       {resultats}
       {pied}
