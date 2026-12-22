@@ -110,7 +110,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
   const lien = f && base ? lienScrutin(base, f.sc) : null;
   const bas = useBasSur(PAS * 6);
   return (
-    <Modal visible={!!f} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
+    <Modal aria-label="Comprendre ce vote" visible={!!f} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
       {f ? (
         <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 6, paddingBottom: bas, gap: PAS * 3, maxWidth: 640, width: "100%", alignSelf: "center" }}>
           <Text style={TYPO.question} {...niveauTitre(2)}>Comprendre ce vote</Text>

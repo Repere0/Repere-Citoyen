@@ -324,7 +324,8 @@ export default function Accueil() {
   const trouvees = recherche.resultats as Ligne[];
   const suggestions = recherche.suggestions as Ligne[];
   const manquante = cherches.length && !recherche.codePostal ? manquantes.find(([, , c]) => correspond(cherches, c)) : undefined;
-  const rien = (cherches.length > 0 || !!recherche.codePostal) && trouvees.length === 0 && !manquante && suggestions.length === 0;
+  /* 22/12/2026 (invariant 5) : sans la liste, on ne sait pas ; ni « aucune commune », ni « code postal indisponible ». */
+  const rien = !!beta && (cherches.length > 0 || !!recherche.codePostal) && trouvees.length === 0 && !manquante && suggestions.length === 0;
   /* Le departement se lit par @repere/core (departementDe), comme sur le site :
      trois chiffres outre-mer (971...), deux ailleurs, 2A/2B en Corse. */
   const nomDep = (code: string) => {
@@ -824,6 +825,7 @@ export default function Accueil() {
                 <SuivezRepere />
               </>
             )}
+            {etat === ETATS.EN_COURS && !beta && filtre.trim() ? <Text style={s.note} accessibilityLiveRegion="polite">La liste des communes se charge…</Text> : null}
             {etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={72} /> : null}
             {etat !== ETATS.SERVI && etat !== ETATS.EN_COURS && phrase ? (
               <Vide icone="location-outline" titre={phrase.titre} corps={phrase.corps}
@@ -879,7 +881,7 @@ export default function Accueil() {
                 {suggestions.map(([insee, nom]) => <Bouton key={insee} texte={nom} discret onPress={() => setFiltre(nom)} />)}
               </View>
             ) : null}
-            {recherche.codePostal && trouvees.length === 0 && !manquante ? (
+            {beta && recherche.codePostal && trouvees.length === 0 && !manquante ? (
               recherche.codePostal.disponible
                 ? <Vide icone="location-outline" titre={`Aucune commune d'Île-de-France pour le code postal ${recherche.codePostal.saisi}.`}
                     corps="Pendant la bêta, l'application ne couvre que l'Île-de-France. Vous pouvez aussi taper le nom de la commune."

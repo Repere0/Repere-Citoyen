@@ -153,7 +153,7 @@ export default function TravauxSenat() {
       )}
       <Text style={TYPO.micro}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
       <SourceSenat source={source} releveLe={ix.genere_le} />
-      <Modal visible={feuille} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setFeuille(false)}>
+      <Modal aria-label="Filtres" visible={feuille} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setFeuille(false)}>
         <View testID="feuille-filtres" style={{ flex: 1, backgroundColor: couleurs.sol }}>
           <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, paddingTop: PAS * 4, gap: PAS * 3 }}>
             <Text style={[TYPO.question, { flex: 1 }]} {...niveauTitre(1)}>Filtres</Text>

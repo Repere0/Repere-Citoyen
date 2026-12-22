@@ -63,7 +63,7 @@ export function BandeauRepere({ faits, sources, onOuvrir }: {
   if (!premier) return null;
   return (
     <Pressable onPress={onOuvrir} accessibilityRole="button"
-      accessibilityLabel="Ouvrir le Repère du jour"
+      accessibilityLabel={`Repère du jour : ${PREFIXE}${premier.f.texte} Ouvrir le Repère du jour`}
       style={({ pressed }) => [s.zone, pressed && enfonce(true)]}>
       {/* Refonte (porteur, 09/11/2026) : un bloc discret, sans icône ni fond ; un filet fin dessous. */}
       <Animated.View testID={fraiche ? "repere-frais" : undefined}

@@ -52,7 +52,7 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
      fiche porte le lien. Sur téléphone, la carte reste le lien vers le site officiel. */
   if (bureau && choisir) return (
     <Pressable testID={`choix-${o.id}`} onPress={() => choisir(o)} accessibilityRole="button" accessibilityState={{ selected: !!choisi }} aria-pressed={!!choisi}
-      accessibilityLabel={`${o.nom} : afficher la fiche`}
+      accessibilityLabel={`${o.nom}, ${o.public === "pro" ? o.metier : o.categorie} : afficher la fiche`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ minHeight: CIBLE, gap: PAS, padding: PAS * 3, borderRadius: RAYON.bloc,
         backgroundColor: choisi ? couleurs.voile : hovered ? couleurs.voile : couleurs.carte, borderWidth: 1, borderColor: choisi ? couleurs.encre : couleurs.trait, ...enfonce(pressed) })}>
       <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{o.nom}</Text>
@@ -65,7 +65,8 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
     <View testID={`outil-${o.id}`} {...(bureau ? CARTE_SURVOL : {})} style={{ ...(bureau ? { flexGrow: 1, flexBasis: "23%", minWidth: 240 } : null), borderRadius: RAYON.carte, overflow: "hidden",
       backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, borderTopWidth: teinte ? 4 : 1, borderTopColor: teinte || couleurs.trait }}>
       <Pressable onPress={() => ouvrirLien(o.url_web)} accessibilityRole="link" testID={`lien-${o.id}`}
-        accessibilityLabel={`${o.nom}, site officiel, ouvre un site externe`}
+        /* 22/12/2026 : ce nom remplace le contenu de la carte à l'oreille ; sans la description, elle n'était jamais lue. */
+        accessibilityLabel={`${o.nom}, ${o.public === "pro" ? `Professionnels · ${o.metier}` : o.categorie}. ${o.description_simple} Site officiel, ouvre un site externe`}
         style={({ pressed }) => ({ ...(bureau ? { flexGrow: 1 } : null), minHeight: CIBLE, gap: PAS * 2, padding: PAS * 4, ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
           <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: teinte || couleurs.sol }}>
@@ -81,7 +82,7 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
       </Pressable>
       {app ? (
         <Pressable onPress={() => ouvrirLien(app.url)} accessibilityRole="link" testID={`app-${o.id}`}
-          accessibilityLabel={`Télécharger l'application ${o.nom_app || o.nom}, ouvre ${app.vers}`}
+          accessibilityLabel={`Télécharger l'app ${o.nom_app || o.nom}, ouvre ${app.vers}`}
           style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, flexDirection: "row", alignItems: "center", gap: PAS * 2,
             borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
           <Ionicons name="download-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -294,7 +295,7 @@ function AProposListe({ visible, fermer, pied }: { visible: boolean; fermer: () 
   const marges = useSafeAreaInsets();
   if (!visible) return null;
   return (
-    <Modal visible transparent animationType="slide" onRequestClose={fermer}>
+    <Modal aria-label="À propos de cette liste" visible transparent animationType="slide" onRequestClose={fermer}>
       {/* Le fond assombri : la page reste devinée derrière, un toucher ferme la feuille. */}
       {/* 22/12/2026 : retour d'appui (garde appui.test.mjs) — le voile fonce un peu sous le doigt avant de fermer. */}
       <Pressable onPress={fermer} accessibilityLabel="Fermer"
