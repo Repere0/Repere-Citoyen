@@ -101,7 +101,7 @@ function ecrireDepartement(d, v) {
  * « 93 » doit voir que Repere lui propose UN DEPARTEMENT, pas une commune dont
  * le nom contiendrait 93. Les deux groupes sont tries alphabetiquement, sans
  * aucun ordre de valeur — l'invariant 3 interdit de classer des territoires. */
-function Entree({ index, communesBeta, onBesoinCommunes, departement, onOuvrir, onCommuneDirecte, onSurvol }) {
+function Entree({ index, communesBeta, communesEnPanne, onBesoinCommunes, departement, onOuvrir, onCommuneDirecte, onSurvol }) {
   const [filtre, setFiltre] = useState("");
   const cherches = mots(filtre);
 
@@ -150,7 +150,10 @@ function Entree({ index, communesBeta, onBesoinCommunes, departement, onOuvrir, 
     const m = manquantes.find(([, , cible]) => correspond(cherches, cible));
     return m ? m[1] : null;
   }, [manquantes, cherches]);
-  const rien = cherches.length > 0 && trouveesC.length === 0 && trouvesD.length === 0 && !manquanteTrouvee;
+  /* 22/12/2026 : la liste arrive apres la premiere frappe. Sans elle, on ne sait pas si la commune existe : l'ecran dit
+     qu'il charge, ou que la liste n'est pas arrivee, jamais « aucune commune » (invariant 5). */
+  const sansReponse = cherches.length > 0 && trouveesC.length === 0 && trouvesD.length === 0 && !manquanteTrouvee;
+  const rien = sansReponse && !!communesBeta;
   const nomDep = code => {
     const d = index.departements.find(x => x.code === code);
     return d && d.nom ? d.nom : "département " + code;
@@ -170,6 +173,11 @@ function Entree({ index, communesBeta, onBesoinCommunes, departement, onOuvrir, 
         <Vide titre={`${manquanteTrouvee} existe bien en Île-de-France : c'est nous qui n'avons pas encore sa fiche.`}
           corps="Les données publiées que Repère lit ne contiennent pas de fiche pour cette commune. Ce n'est pas une erreur de votre part, et ce n'est pas la preuve que la commune n'existe pas." />
       ) : null}
+
+      {sansReponse && !communesBeta ? (communesEnPanne
+        ? <Vide titre="La liste des communes n'est pas arrivée jusqu'à cet appareil."
+            corps="Repère ne peut donc pas chercher par commune pour l'instant. Tapez le nom ou le numéro de votre département, ou rechargez la page." />
+        : <Chargement titre="La liste des communes se charge…" />) : null}
 
       {rien ? (
         /* 08/10/2026 : « Rien ne correspond à « Lyon » » etait faux — Lyon existe, et le
@@ -470,11 +478,12 @@ export default function App() {
      Meme fichier pour tout le monde : le serveur n'apprend rien du lecteur.
      Une seule demande, quoi qu'il arrive ; son absence n'est pas bloquante —
      la recherche par departement continue de fonctionner. */
+  const [communesEnPanne, setCommunesEnPanne] = useState(false);
   const communesDemandees = useRef(false);
   const demanderCommunes = useCallback(() => {
     if (communesDemandees.current) return;
     communesDemandees.current = true;
-    chargerCommunesBeta().then(r => { if (r.donnees) setCommunesBeta(r.donnees); });
+    chargerCommunesBeta().then(r => { if (r.donnees) setCommunesBeta(r.donnees); else setCommunesEnPanne(true); });
   }, []);
 
   /* CHANGER D'ONGLET EST AUSSI UNE ETAPE, DEPUIS LE 18/09/2026. Mesure en
@@ -587,7 +596,7 @@ export default function App() {
         {/* AVANT UN CHOIX : un seul champ, qui accepte une commune ou un
             departement. APRES : la ligne repliee habituelle, pour changer. */}
         {index && !departement ? (
-          <Entree index={index} communesBeta={communesBeta} onBesoinCommunes={demanderCommunes} departement={departement}
+          <Entree index={index} communesBeta={communesBeta} communesEnPanne={communesEnPanne} onBesoinCommunes={demanderCommunes} departement={departement}
             onOuvrir={ouvrir} onCommuneDirecte={ouvrir} onSurvol={prechargerDepartement} />
         ) : null}
         {/* OU SUIS-JE, EN UNE LIGNE (29/09/2026). Mesure a 360 et 390 px, commune
