@@ -551,6 +551,9 @@ echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichier
 # CONTEXTE DES AGENTS (29/09/2026) : CLAUDE.md, AGENTS.md, skills. Il n'entre
 # pas dans le site publie, donc il AVERTIT et ne bloque jamais la publication ;
 # sur une pull request, l'avertissement se lit dans l'epreuve.
+# POIDS DE LA COLLECTE (22/12/2026, porteur) : par famille, dans le journal et le resume du run. Mesure, ne bloque rien.
+node mono/scripts/poids-donnees.mjs mono/data || avertir "le poids des donnees n'a pas pu etre mesure"
+
 echo "== contexte des agents =="
 node outils/derive_contexte.mjs \
   || avertir "le contexte des agents a derive (voir outils/derive_contexte.mjs ci-dessus)"
