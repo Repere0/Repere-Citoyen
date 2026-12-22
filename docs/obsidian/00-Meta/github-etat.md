@@ -12,7 +12,6 @@ genere: true
 - [#209](https://github.com/Repere0/Repere-Citoyen/pull/209) chore(mesure) : Lighthouse en production, médiane sur cinq passes (#190)
 - [#208](https://github.com/Repere0/Repere-Citoyen/pull/208) ci(épreuve) : 40 flux de mairies au lieu de 768
 - [#206](https://github.com/Repere0/Repere-Citoyen/pull/206) feat(fraîcheur) : questions, sénateurs et photos disent leur dernière mise à jour
-- [#204](https://github.com/Repere0/Repere-Citoyen/pull/204) Questions écrites : l'index se charge par tranches (1,1 Mo compressé d'un coup aujourd'hui)
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
@@ -40,6 +39,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`f6c607e`](https://github.com/Repere0/Repere-Citoyen/commit/f6c607e98cbdd586e91d47996f231e4cfcf1fd95) 2026-12-22 — Merge pull request #204 from Repere0/perf/index-questions
+- [`f976813`](https://github.com/Repere0/Repere-Citoyen/commit/f9768135041d5149cbd0576ecff764581628e607) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`80e0618`](https://github.com/Repere0/Repere-Citoyen/commit/80e0618cc3207527ae923555a63a51851681ea29) 2026-12-22 — Collecte du 22/12/2026
 - [`468a074`](https://github.com/Repere0/Repere-Citoyen/commit/468a074a444e63cf76c6e56d40e9ff9647fb4d10) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`a3da2aa`](https://github.com/Repere0/Repere-Citoyen/commit/a3da2aa4568ed4391fc64128d685c7c76121a6cb) 2026-12-22 — Merge pull request #198 from Repere0/data/tri-sites-etat
@@ -53,6 +54,4 @@ genere: true
 - [`78dd9f8`](https://github.com/Repere0/Repere-Citoyen/commit/78dd9f8d56b5dd3b015a3938b24619b6b78ebf29) 2026-12-22 — Merge pull request #199 from Repere0/feat/titres-restants
 - [`7a7abc6`](https://github.com/Repere0/Repere-Citoyen/commit/7a7abc6e08d8de2ae7e65d5b67e6128ec716a5ba) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`8793178`](https://github.com/Repere0/Repere-Citoyen/commit/8793178773fda8a56d6c280c080a9c1f1da928a3) 2026-12-22 — Collecte du 22/12/2026
-- [`96ce93c`](https://github.com/Repere0/Repere-Citoyen/commit/96ce93cd6c6ff54ee84ffa0d28790b08a918e953) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`dfc1140`](https://github.com/Repere0/Repere-Citoyen/commit/dfc1140c41fc1f805d928c378bd390ea8a26f78f) 2026-12-22 — Merge pull request #197 from Repere0/chore/poids-collecte
 
