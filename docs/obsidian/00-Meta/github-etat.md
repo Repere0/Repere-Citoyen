@@ -9,8 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#209](https://github.com/Repere0/Repere-Citoyen/pull/209) chore(mesure) : Lighthouse en production, médiane sur cinq passes (#190)
+- [#208](https://github.com/Repere0/Repere-Citoyen/pull/208) ci(épreuve) : 40 flux de mairies au lieu de 768
 - [#206](https://github.com/Repere0/Repere-Citoyen/pull/206) feat(fraîcheur) : questions, sénateurs et photos disent leur dernière mise à jour
-- [#205](https://github.com/Repere0/Repere-Citoyen/pull/205) ci(mobile) : plafond de 70 à 95 min
 - [#204](https://github.com/Repere0/Repere-Citoyen/pull/204) Questions écrites : l'index se charge par tranches (1,1 Mo compressé d'un coup aujourd'hui)
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
 - [#202](https://github.com/Repere0/Repere-Citoyen/pull/202) Calendrier : l'agenda du Sénat dit sa dernière mise à jour partout
@@ -31,6 +32,7 @@ genere: true
 
 ### Issues ouvertes
 
+- [#210](https://github.com/Repere0/Repere-Citoyen/issues/210) Accessibilité : des libellés posés sur des blocs sans rôle
 - [#207](https://github.com/Repere0/Repere-Citoyen/issues/207) CI mobile : découper les parcours en jobs parallèles au lieu de relever la limite
 - [#190](https://github.com/Repere0/Repere-Citoyen/issues/190) Mesurer Lighthouse en production avant de conclure sur la performance
 - [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
@@ -40,6 +42,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`58bfabc`](https://github.com/Repere0/Repere-Citoyen/commit/58bfabcece5dd9feb7c89fc8b03ff8782be27c7d) 2026-12-22 — Merge pull request #205 from Repere0/ci/plafond-mobile
+- [`36aab3f`](https://github.com/Repere0/Repere-Citoyen/commit/36aab3f531d78a8d3e2c2f983dcc3d466ddb68c6) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
+- [`ad56643`](https://github.com/Repere0/Repere-Citoyen/commit/ad566438a90cce6e5de18d44ec191082622ee0c0) 2026-12-22 — ci(mobile) : plafond de 70 à 95 min, la PR #198 a été coupée sans test en échec
 - [`8e2611a`](https://github.com/Repere0/Repere-Citoyen/commit/8e2611a4a88fa5ac1fbe343ab12c07f4f38bd080) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`78dd9f8`](https://github.com/Repere0/Repere-Citoyen/commit/78dd9f8d56b5dd3b015a3938b24619b6b78ebf29) 2026-12-22 — Merge pull request #199 from Repere0/feat/titres-restants
 - [`7a7abc6`](https://github.com/Repere0/Repere-Citoyen/commit/7a7abc6e08d8de2ae7e65d5b67e6128ec716a5ba) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
@@ -52,7 +57,4 @@ genere: true
 - [`c337f77`](https://github.com/Repere0/Repere-Citoyen/commit/c337f77f6a7f90439d8b96c480bf8f647a6df3c6) 2026-12-22 — Merge pull request #201 from Repere0/fix/collecte-secours
 - [`7e3b3f6`](https://github.com/Repere0/Repere-Citoyen/commit/7e3b3f65facc9d4cf177c3042c95d670e706e730) 2026-12-22 — feat(titres): plus aucun texte coupé sans suite, questions des députés et ordinateur compris
 - [`801f887`](https://github.com/Repere0/Repere-Citoyen/commit/801f8871a6c4d572da4c2999ea82c3005fb06ddc) 2026-12-22 — fix(collecte): la liste des sénateurs a un secours officiel
-- [`2aa38ce`](https://github.com/Repere0/Repere-Citoyen/commit/2aa38ce6017d60854224eea84ded5120c78ba21b) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`41ff0b1`](https://github.com/Repere0/Repere-Citoyen/commit/41ff0b11785ae03bc0c2932e81524c9f22ffa8d8) 2026-12-22 — Collecte du 22/12/2026
-- [`1df0a0d`](https://github.com/Repere0/Repere-Citoyen/commit/1df0a0de13abdb82525e2623debc226bb7400a8c) 2026-12-22 — chore(collecte): le poids des données publiées, mesuré par famille à chaque passage
 
