@@ -37,6 +37,7 @@ import { NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, OMBRE_CARTE_BUREAU, OMBRE_CARTE
 import { LIBELLES } from "@repere/core";
 import { Retour } from "../ui/retour";
 import { fondreEcran, poserStylesWeb, useBureau } from "../lib/bureau";
+import { poserClavierLiens } from "../lib/clavier-liens";
 import { BarreNavigation } from "../ui/bureau/barre-laterale";
 
 /* Le theme de navigation reprend les neutres de la palette (aucune couleur ici). */
@@ -98,7 +99,7 @@ export default function Coquille() {
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
      guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
-  useEffect(() => { poserStylesWeb(); }, []);
+  useEffect(() => { poserStylesWeb(); poserClavierLiens(); }, []);
   /* 03/12/2026 (porteur, iPhone installé) : html et body prennent le fond du thème choisi ; sinon la zone de la barre
      d'accueil laissait voir du blanc sous l'application. Sans dépendance : couleurs change avec le thème, à chaque rendu. */
   useEffect(() => {
