@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { filtrerDemarches, statutDemarche } from "@repere/core";
+import { dateFr, filtrerDemarches, statutDemarche } from "@repere/core";
 import { chargerDemarches } from "../lib/donnees";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
@@ -43,13 +43,15 @@ export default function Demarches() {
   return (
     <Page sansDate>
       <Stack.Screen options={{ title: "Démarches de l'État" }} />
-      <Question etiquette="Services publics" question="Les démarches de l'État"
-        sous="Les démarches les plus utilisées, avec leur adresse officielle. Repère ne vous connecte à rien." />
+      <Question etiquette="Services publics" question="Démarches de l'État (DINUM)"
+        sous="La liste publiée par la DINUM, avec les adresses officielles. Repère ne vous connecte à rien." />
       {!releve ? (charge ? (
         <Vide titre="La liste des démarches n'est pas encore sur cet appareil." corps="Repère la reprend de la Direction interministérielle du numérique ; elle reste consultable sur le site officiel."
           lien={{ texte: "Voir la liste sur data.gouv.fr", url: URL_SOURCE }} />
       ) : <SquelettesListe n={4} hauteur={72} />) : (
         <>
+          {/* Porteur, 22/12/2026 : producteur, licence et date de mise à jour écrits en toutes lettres, avant la liste. */}
+          <Text testID="demarches-provenance" style={TYPO.note}>{`Source : ${releve.source.producteur} · ${releve.source.licence} · mise à jour le ${dateFr(releve.source.maj)}.`}</Text>
           <TextInput testID="demarches-recherche" value={saisie} onChangeText={setSaisie} placeholder="Passeport, bourse, permis..." placeholderTextColor={couleurs.sourd}
             accessibilityLabel="Rechercher une démarche" autoCorrect={false}
             style={{ width: "100%", minHeight: CIBLE, borderWidth: 1, borderColor: couleurs.trait, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 4, color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />

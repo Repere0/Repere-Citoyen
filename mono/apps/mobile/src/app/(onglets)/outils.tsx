@@ -227,9 +227,13 @@ export default function Outils() {
   /* 22/12/2026 (brief du porteur) : au-delà de la sélection de Repère, la liste officielle de la DINUM, sur son écran ; le mot
      déjà tapé la suit. */
   const versDemarches = (
-    <LienFleche testID="vers-demarches" icone="document-text-outline"
-      texte={recherche.trim() ? `Chercher « ${recherche.trim()} » dans les démarches de l'État` : "Toutes les démarches de l'État"}
-      onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
+    <View testID="bloc-demarches" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Démarches de l'État (DINUM)</Text>
+      <Text style={TYPO.note}>Une liste officielle, distincte des services choisis par Repère sur cette page.</Text>
+      <LienFleche testID="vers-demarches" icone="document-text-outline"
+        texte={recherche.trim() ? `Y chercher « ${recherche.trim()} »` : "Ouvrir la liste des démarches"}
+        onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
+    </View>
   );
   const resultats = sections.length === 0 ? (
     <Vide icone="search-outline" titre={recherche.trim() ? `Aucun service ne correspond à « ${recherche.trim()} ».` : "Aucun service pour ce choix."}
@@ -275,7 +279,7 @@ export default function Outils() {
       {tete}
       {feuille}
       <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
-        <Panneau statique testID="panneau-parcours">{champ}{versDemarches}{parcours}</Panneau>
+        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}</Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
           {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
@@ -289,8 +293,8 @@ export default function Outils() {
     <Page sansDate>
       {tete}
       {champ}
-      {versDemarches}
       {parcours}
+      {versDemarches}
       {resultats}
       {pied}
       {feuille}

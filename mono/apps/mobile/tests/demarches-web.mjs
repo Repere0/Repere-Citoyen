@@ -17,6 +17,10 @@ for (const [w, h, present] of [[390, 844, true], [1440, 900, true], [390, 844, f
   let demandes = 0;
   await ctx.route("**/demarches-etat.json", r => { demandes++; return present ? r.fulfill({ json: releve }) : r.fulfill({ status: 404, body: "" }); });
   const page = await ctx.newPage(), t = `${w} px`;
+  const scripts = []; page.on("response", async r => { if (/\.js(\?|$)/.test(r.url())) scripts.push(await r.text().catch(() => "")); });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(500);
+  ok(scripts.length > 0 && !scripts.some(x => x.includes("demarches-recherche")), `${t} : l'accueil ne charge pas le code de l'écran (${scripts.length} script(s))`);
+  ok(demandes === 0, `${t} : l'accueil ne télécharge pas la liste (${demandes} demande)`);
   await page.goto(BASE + "/outils", { waitUntil: "networkidle" }); await page.waitForTimeout(700);
   ok(demandes === 0, `${t} : ouvrir Outils ne télécharge pas la liste (${demandes} demande)`);
   if (!present) {
@@ -25,6 +29,7 @@ for (const [w, h, present] of [[390, 844, true], [1440, 900, true], [390, 844, f
     await ctx.close(); continue;
   }
   await page.getByLabel("Rechercher un service public").fill("passeport"); await page.waitForTimeout(300);
+  ok(/Démarches de l'État \(DINUM\)/i.test(await page.getByTestId("bloc-demarches").innerText()) && await page.getByTestId("bloc-demarches").evaluate(e => !e.closest('[data-testid^="section-"]')), `${t} : bloc DINUM nommé, à part de la sélection de Repère`);
   await page.getByTestId("vers-demarches").click(); await page.waitForTimeout(1200);
   ok(/\/demarches\?q=passeport/.test(page.url()) && await page.getByTestId("demarche").count() === 1, `${t} : le mot tapé dans Outils suit le lecteur`);
   await page.getByTestId("demarches-recherche").fill(""); await page.waitForTimeout(300);
@@ -39,6 +44,11 @@ for (const [w, h, present] of [[390, 844, true], [1440, 900, true], [390, 844, f
   const m = await page.evaluate(() => { const L = [...document.querySelectorAll('[data-testid="demarche"]')]; return { bas: Math.min(...L.map(e => e.getBoundingClientRect().height)), coupe: L.flatMap(e => [...e.querySelectorAll("*")]).filter(e => !e.children.length && e.scrollWidth > e.clientWidth + 1 && e.clientWidth).length, large: document.documentElement.scrollWidth - innerWidth, premier: Math.round(L[0].getBoundingClientRect().top) }; });
   ok(m.bas >= 48 && !m.coupe && m.large <= 0, `${t} : cibles de 48 px au moins, aucun intitulé coupé, aucun débordement (${m.bas}, ${m.coupe}, ${m.large})`);
   ok(m.premier < h * 0.6, `${t} : la première démarche se voit sans défiler (${m.premier} px)`);
+  const prov = await page.getByTestId("demarches-provenance").innerText();
+  ok(/DINUM/.test(prov) && /Licence Ouverte 2\.0/.test(prov) && /mise à jour le 20 octobre 2026/.test(prov), `${t} : producteur, licence et date écrits en toutes lettres (« ${prov} »)`);
+  const noms = await page.getByTestId("demarche").evaluateAll(L => L.map(e => e.innerText.split("\n")[0]));
+  ok(JSON.stringify(noms) === JSON.stringify([...noms].sort((a, b) => a.localeCompare(b, "fr"))), `${t} : ordre alphabétique, aucun autre tri`);
+  ok(!/satisfaction|usagers par an|recours|note \d|les plus/i.test(await page.locator("body").innerText()), `${t} : ni satisfaction, ni volume, ni « les plus utilisées »`);
   ok(/octobre 2026/.test(await page.locator("body").innerText()) && await page.getByRole("button", { name: /D'où vient cette information/ }).count() >= 1, `${t} : édition et source affichées`);
   if (CAP) await page.screenshot({ path: `${CAP}/demarches-${w}.png` });
   await ctx.close();

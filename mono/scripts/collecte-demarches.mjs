@@ -6,7 +6,7 @@
  * interministérielle du numérique, data.gouv.fr, Licence Ouverte 2.0, trimestriel, fichier ODS.
  * Écrit data/demarches-etat.json : { v, genere_le, edition, source, demarches: [{ id, nom, domaine, usagers, statut, fc, url }] }.
  *
- * COLONNES : relevées sur le runner le 22/12/2026 (sonde), 243 lignes, 234 avec une adresse. Une colonne renommée, une
+ * COLONNES : relevées sur le runner le 22/12/2026 (sonde), 243 lignes, 233 avec une adresse https. Une colonne renommée, une
  * licence illisible ou moins de 150 démarches : rien n'est écrit, le fichier de la veille reste.
  * CE QUE LE SCRIPT NE FAIT PAS : reprendre la satisfaction, les volumes ou le taux de recours (ils inviteraient à
  * classer, invariant 3), ouvrir les adresses, en deviner une. */
@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const SLUG = "observatoire-de-la-qualite-des-demarches-en-ligne";
 export const MINIMUM = 150;
@@ -74,7 +75,7 @@ async function principal(sortie) {
   const contenu = JSON.stringify({ v: 1, genere_le: new Date().toISOString().slice(0, 10), edition: edition(res.title),
     source: { producteur: "Direction interministérielle du numérique (DINUM)", jeu: "Vos démarches essentielles", licence: "Licence Ouverte 2.0", url: `https://www.data.gouv.fr/datasets/${SLUG}`, maj }, demarches });
   fs.writeFileSync(path.join(sortie, "demarches-etat.json"), contenu);
-  console.log(`démarches de l'État : ${demarches.length} publiées, ${ecartees} écartées (sans adresse https), édition ${edition(res.title)}, ${Math.round(contenu.length / 1024)} Ko`);
+  console.log(`démarches de l'État : ${demarches.length} publiées, ${ecartees} écartées (sans adresse https), édition ${edition(res.title)}, ${Math.round(Buffer.byteLength(contenu) / 1024)} Ko (${Math.round(gzipSync(contenu).length / 1024)} Ko compressé)`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
