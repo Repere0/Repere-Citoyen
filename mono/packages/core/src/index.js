@@ -24,6 +24,7 @@ export * from "./comptes.js";
 export * from "./aujourdhui.js";
 export * from "./recherche.js";
 export * from "./questions.js";
+export * from "./demarches.js";
 export * from "./texte-an.js";
 export * from "./deliberations.js";
 export * from "./contexte.js";

@@ -189,6 +189,7 @@ export function adresseEvenements() { return `${BASE_DONNEES}/evenements.json`; 
 /* Agregats regionaux pre-calcules (30/10/2026) : un fichier pour toute la France, sans code de commune. */
 export function adresseAgregatsRegionaux() { return `${BASE_DONNEES}/agregats-regionaux.json`; }
 /* Sites des mairies d'Ile-de-France (D28, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
+export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
 export function adresseMairies() { return `${BASE_DONNEES}/mairies-idf.json`; }
 /* L'actu locale hebdomadaire des communes pilotes (D29-D31, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
 export function adresseActusHebdo() { return `${BASE_DONNEES}/actus-hebdo.json`; }
@@ -745,6 +746,10 @@ export async function chargerPresidentielle(fichier, { delaiMs = 8000 } = {}) {
 }
 export async function chargerActuellesRss({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:RSS", adresseActuellesRss(), delaiMs);
+}
+/* Les démarches de l'État (22/12/2026) : un fichier national, lu à l'ouverture de l'écran seulement. */
+export async function chargerDemarches({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:DEM", adresseDemarches(), delaiMs);
 }
 export async function chargerMairies({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:MAI", adresseMairies(), delaiMs);
