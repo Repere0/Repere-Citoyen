@@ -84,3 +84,27 @@ test("licence : la page du Sénat renvoie vers data.senat.fr/licence/, et c'est 
   assert.equal(licenceDeLaPage("<p>L'utilisation de ces données vaut acceptation de la licence.</p>"), null,
     "une page qui parle de « la licence » sans la nommer ne suffit pas : on ne publie pas un chiffre sans sa licence");
 });
+
+/* LE SECOURS (22/12/2026) : senat.fr ne répondait plus au robot depuis deux jours, la liste n'était plus publiée, alors que
+   data.senat.fr (données ouvertes du même producteur) donnait les 348 sénateurs. */
+const TG = "Matricule,Qualité,Nom usuel,Prénom usuel,État,Groupe politique,Commission permanente,Circonscription,Courrier électronique";
+const TE = "Matricule,Date de début de mandat,Date de fin de mandat";
+const odsen = n => ({ general: [TG, ...Array.from({ length: n }, (_, i) => `S${i},${i % 2 ? "Mme" : "M."},Nom${String(i).padStart(3, "0")},Prénom,ACTIF,${["UC", "SER", "LR"][i % 3]},commission des lois,Nord,x${i}@senat.fr`), "ANC,M.,Ancien,Paul,ANCIEN,LR,,Gard,a@senat.fr"].join("\n"),
+  elusen: [TE, ...Array.from({ length: n }, (_, i) => `S${i},2023-10-02 00:00:00.0,`), "ANC,2011-10-01 00:00:00.0,2017-09-30 00:00:00.0"].join("\n") });
+
+test("secours : senat.fr muet, la liste vient de data.senat.fr et le dit ; ni courriel, ni ancien sénateur, ni siège inventé", async () => {
+  const f = await collecter(null, { lire: async () => { throw new Error("ETIMEDOUT"); }, secours: async () => odsen(348), pageLicence: PAGE });
+  assert.equal(f.senateurs.length, 348);
+  assert.match(f.source.url, /^https:\/\/data\.senat\.fr\//);
+  assert.equal(f.source.licence, "Licence Ouverte 2.0");
+  assert.deepEqual(f.senateurs[0], { id: "S0", nom: "Nom000", prenom: "Prénom", groupe: "UC", civilite: "M.", commission: "commission des lois" });
+  assert.doesNotMatch(JSON.stringify(f), /@senat|Ancien|siege"|fiche"/);
+  assert.deepEqual(f.groupes.map(g => g.sigle), ["LR", "SER", "UC"]);
+});
+test("secours : la source normale répond, elle seule est lue ; les deux muettes, rien n'est écrit et les deux causes sont dites", async () => {
+  let appele = 0;
+  const f = await collecter(null, { lire: async () => beaucoup(), secours: async () => { appele++; return odsen(348); }, pageLicence: PAGE });
+  assert.equal(appele, 0); assert.match(f.source.url, /api-senat/);
+  await assert.rejects(() => collecter(null, { lire: async () => { throw new Error("ETIMEDOUT"); }, secours: async () => { throw new Error("HTTP 503"); }, pageLicence: PAGE }), /ETIMEDOUT.*HTTP 503/s);
+  await assert.rejects(() => collecter(null, { lire: async () => { throw new Error("ETIMEDOUT"); }, secours: async () => odsen(12), pageLicence: PAGE }), /moins de 300/);
+});
