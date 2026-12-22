@@ -736,12 +736,15 @@ export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = 
   if (!complet || !n) return tete;
   const morceaux = [];
   for (let i = 0; i < n; i += 3) {
-    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(k => chargerSocle("socle:QET:" + k, adresseQuestionsEcritesTranche(k), delaiMs)));
+    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(k => chargerQuestionsEcritesTranche(k, { delaiMs })));
     const rate = lot.find(r => !r.donnees || !Array.isArray(r.donnees.questions));
     if (rate) return { etat: rate.etat === ETATS.SERVI ? ETATS.ECHEC : rate.etat, donnees: null, raison: "tranche manquante" };
     morceaux.push(...lot.map(r => r.donnees.questions));
   }
   return { ...tete, donnees: { ...tete.donnees, questions: morceaux.flat() } };
+}
+export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:QET:" + String(lot), adresseQuestionsEcritesTranche(lot), delaiMs);
 }
 export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);
