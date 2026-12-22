@@ -14,7 +14,6 @@ genere: true
 - [#206](https://github.com/Repere0/Repere-Citoyen/pull/206) feat(fraîcheur) : questions, sénateurs et photos disent leur dernière mise à jour
 - [#204](https://github.com/Repere0/Repere-Citoyen/pull/204) Questions écrites : l'index se charge par tranches (1,1 Mo compressé d'un coup aujourd'hui)
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
-- [#202](https://github.com/Repere0/Repere-Citoyen/pull/202) Calendrier : l'agenda du Sénat dit sa dernière mise à jour partout
 - [#198](https://github.com/Repere0/Repere-Citoyen/pull/198) Outils : quelques sites de l'État (SIG), à part, vérifiés à chaque collecte
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
@@ -42,6 +41,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`85fcf6c`](https://github.com/Repere0/Repere-Citoyen/commit/85fcf6c1789708034c02a4e8c6f74a9607025e00) 2026-12-22 — Merge pull request #202 from Repere0/fix/agenda-senat-date
+- [`db6a24f`](https://github.com/Repere0/Repere-Citoyen/commit/db6a24f893946425db3caaab5250123eb04e8fd1) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`58bfabc`](https://github.com/Repere0/Repere-Citoyen/commit/58bfabcece5dd9feb7c89fc8b03ff8782be27c7d) 2026-12-22 — Merge pull request #205 from Repere0/ci/plafond-mobile
 - [`36aab3f`](https://github.com/Repere0/Repere-Citoyen/commit/36aab3f531d78a8d3e2c2f983dcc3d466ddb68c6) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`ad56643`](https://github.com/Repere0/Repere-Citoyen/commit/ad566438a90cce6e5de18d44ec191082622ee0c0) 2026-12-22 — ci(mobile) : plafond de 70 à 95 min, la PR #198 a été coupée sans test en échec
@@ -55,6 +56,4 @@ genere: true
 - [`05d1828`](https://github.com/Repere0/Repere-Citoyen/commit/05d1828e8137d711f9454f4fad0031effcbb5efa) 2026-12-22 — Merge pull request #196 from Repere0/ci/file-epreuve
 - [`d8dd525`](https://github.com/Repere0/Repere-Citoyen/commit/d8dd525f8dfa57f40e5ff1fcddb8249b20817c00) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`c337f77`](https://github.com/Repere0/Repere-Citoyen/commit/c337f77f6a7f90439d8b96c480bf8f647a6df3c6) 2026-12-22 — Merge pull request #201 from Repere0/fix/collecte-secours
-- [`7e3b3f6`](https://github.com/Repere0/Repere-Citoyen/commit/7e3b3f65facc9d4cf177c3042c95d670e706e730) 2026-12-22 — feat(titres): plus aucun texte coupé sans suite, questions des députés et ordinateur compris
-- [`801f887`](https://github.com/Repere0/Repere-Citoyen/commit/801f8871a6c4d572da4c2999ea82c3005fb06ddc) 2026-12-22 — fix(collecte): la liste des sénateurs a un secours officiel
 
