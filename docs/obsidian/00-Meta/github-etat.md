@@ -39,6 +39,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`8a816ba`](https://github.com/Repere0/Repere-Citoyen/commit/8a816bae002d8db047453b5a97f713df80b047ef) 2026-12-22 — Collecte du 22/12/2026
+- [`67cd0d7`](https://github.com/Repere0/Repere-Citoyen/commit/67cd0d79d119c05ea43957c0df29274695c190f6) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`f6c607e`](https://github.com/Repere0/Repere-Citoyen/commit/f6c607e98cbdd586e91d47996f231e4cfcf1fd95) 2026-12-22 — Merge pull request #204 from Repere0/perf/index-questions
 - [`f976813`](https://github.com/Repere0/Repere-Citoyen/commit/f9768135041d5149cbd0576ecff764581628e607) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`80e0618`](https://github.com/Repere0/Repere-Citoyen/commit/80e0618cc3207527ae923555a63a51851681ea29) 2026-12-22 — Collecte du 22/12/2026
@@ -52,6 +54,4 @@ genere: true
 - [`ad56643`](https://github.com/Repere0/Repere-Citoyen/commit/ad566438a90cce6e5de18d44ec191082622ee0c0) 2026-12-22 — ci(mobile) : plafond de 70 à 95 min, la PR #198 a été coupée sans test en échec
 - [`8e2611a`](https://github.com/Repere0/Repere-Citoyen/commit/8e2611a4a88fa5ac1fbe343ab12c07f4f38bd080) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`78dd9f8`](https://github.com/Repere0/Repere-Citoyen/commit/78dd9f8d56b5dd3b015a3938b24619b6b78ebf29) 2026-12-22 — Merge pull request #199 from Repere0/feat/titres-restants
-- [`7a7abc6`](https://github.com/Repere0/Repere-Citoyen/commit/7a7abc6e08d8de2ae7e65d5b67e6128ec716a5ba) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`8793178`](https://github.com/Repere0/Repere-Citoyen/commit/8793178773fda8a56d6c280c080a9c1f1da928a3) 2026-12-22 — Collecte du 22/12/2026
 
