@@ -30,7 +30,6 @@ genere: true
 
 ### Issues ouvertes
 
-- [#200](https://github.com/Repere0/Repere-Citoyen/issues/200) [ALERTE] collecte : en échec depuis au moins 2 jours
 - [#190](https://github.com/Repere0/Repere-Citoyen/issues/190) Mesurer Lighthouse en production avant de conclure sur la performance
 - [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
 - [#160](https://github.com/Repere0/Repere-Citoyen/issues/160) Projets aidés : prévoir une limite ou une pagination au-delà d'environ 300 projets par commune
@@ -39,6 +38,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`8793178`](https://github.com/Repere0/Repere-Citoyen/commit/8793178773fda8a56d6c280c080a9c1f1da928a3) 2026-12-22 — Collecte du 22/12/2026
+- [`96ce93c`](https://github.com/Repere0/Repere-Citoyen/commit/96ce93cd6c6ff54ee84ffa0d28790b08a918e953) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`dfc1140`](https://github.com/Repere0/Repere-Citoyen/commit/dfc1140c41fc1f805d928c378bd390ea8a26f78f) 2026-12-22 — Merge pull request #197 from Repere0/chore/poids-collecte
 - [`192c116`](https://github.com/Repere0/Repere-Citoyen/commit/192c116505272783489fcbe7b143eccd56dcb8e7) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`05d1828`](https://github.com/Repere0/Repere-Citoyen/commit/05d1828e8137d711f9454f4fad0031effcbb5efa) 2026-12-22 — Merge pull request #196 from Repere0/ci/file-epreuve
@@ -52,6 +53,4 @@ genere: true
 - [`a323def`](https://github.com/Repere0/Repere-Citoyen/commit/a323def5683fbfee78e5a8ad71296618c7cc266d) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`61bd982`](https://github.com/Repere0/Repere-Citoyen/commit/61bd9825aad08882eef3a88a57fd3a9243944dfc) 2026-12-22 — Merge pull request #195 from Repere0/feat/demarches-etat
 - [`324d3c5`](https://github.com/Repere0/Repere-Citoyen/commit/324d3c5100b033cdf6b08000f0a6ec6ebcc1bc50) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`0551a7a`](https://github.com/Repere0/Repere-Citoyen/commit/0551a7ab1c6aa8a35eb87c380f3adf132c275190) 2026-12-22 — Merge pull request #194 from Repere0/test/hemicycle-577
-- [`045cef6`](https://github.com/Repere0/Repere-Citoyen/commit/045cef6ab53c0dd7d99b605d8eaac4856e4e64a3) 2026-12-22 — Merge pull request #193 from Repere0/feat/calendrier-compact
 
