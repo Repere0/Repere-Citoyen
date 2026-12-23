@@ -68,6 +68,34 @@ export function etatDesSources({ index, journal, evenements, aujourdhui }) {
   return lignes;
 }
 
+/* LES FAMILLES PUBLIÉES À PART (23/12/2026, mandat P5) : elles ne sont pas dans index.sources, donc le tableau les ignorait.
+   On lit le fichier SERVI : ce qui n'est pas écrit dedans se dit, rien n'est deviné. `seuil` : jours avant « ancienne ». */
+export const FAMILLES = [
+  { cle: "agenda de l'Assemblée", fichier: "agenda-an.json", seuil: 3 },
+  { cle: "agenda du Sénat", fichier: "calendrier-senat.json", seuil: 3 },
+  { cle: "sénateurs", fichier: "senateurs.json", seuil: 3 },
+  { cle: "travaux du Sénat", fichier: "senat/travaux/index.json", seuil: 3 },
+  { cle: "questions écrites", fichier: "questions-ecrites-index.json", seuil: 3 },
+  { cle: "questions au Gouvernement", fichier: "questions-gouvernement-index.json", seuil: 3 },
+  { cle: "délibérations", fichier: "deliberations/meta.json", seuil: 3 },
+  { cle: "photos des élus", fichier: "photos-elus/77.json", seuil: 45 },
+  { cle: "démarches de l'État", fichier: "demarches-etat.json", seuil: 3 },
+  { cle: "sites de l'État", fichier: "sites-etat.json", seuil: 3 },
+];
+export function etatDesFamilles({ lire, aujourdhui }) {
+  return FAMILLES.map(({ cle, fichier, seuil }) => {
+    let o = null, erreur = null;
+    try { o = lire(fichier); } catch (e) { erreur = e.code === "ENOENT" ? "absente de cette publication" : `illisible (${e.message})`; }
+    if (!o) return { cle, producteur: "non publié", source: null, releve: null, age: null, etat: `anomalie : ${erreur || "vide"}` };
+    const s = [].concat(o.source || Object.values(o.sources || {})).find(x => x && typeof x === "object") || {};
+    const source = s.maj || s.modifie || null, releve = s.releve_le || o.releve_le || o.genere_le || (o.maj && !s.maj ? o.maj : null) || null;
+    const manque = [!s.producteur && "producteur", !s.licence && "licence", !releve && "date du relevé"].filter(Boolean);
+    const age = jours(releve && String(releve).slice(0, 10), aujourdhui);
+    const etat = age !== null && age > seuil ? `ancienne : relevé vieux de ${age} jours, toujours servie` : "servie";
+    return { cle, producteur: s.producteur || "non publié", source: source && String(source).slice(0, 10), releve: releve && String(releve).slice(0, 10), age, etat: manque.length ? `${etat} ; non écrit dans le fichier : ${manque.join(", ")}` : etat };
+  });
+}
+
 export function tableau(lignes, aujourdhui) {
   const d = x => x || "non publiée";
   const t = [`# Santé des données de Repère (${aujourdhui})`, "",
@@ -81,6 +109,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const ici = dirname(fileURLToPath(import.meta.url));
   const lire = p => JSON.parse(readFileSync(join(ici, "..", "..", p), "utf8"));
   const aujourdhui = process.argv[2] || new Date().toISOString().slice(0, 10);
-  const lignes = etatDesSources({ index: lire("mono/data/index.json"), journal: lire("data/journal_collecte.json"), evenements: lire("mono/data/evenements.json"), aujourdhui });
+  const lignes = [...etatDesSources({ index: lire("mono/data/index.json"), journal: lire("data/journal_collecte.json"), evenements: lire("mono/data/evenements.json"), aujourdhui }),
+    ...etatDesFamilles({ lire: f => lire(`mono/data/${f}`), aujourdhui })];
   console.log(tableau(lignes, aujourdhui));
 }
