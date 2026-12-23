@@ -1,11 +1,11 @@
 /* PAGES LISIBLES SANS JAVASCRIPT (ADR 0031, 23/12/2026) : titre, donnée sourcée, date ; et rien qu'on ne puisse tenir. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avecSansJs, calendrier } from "../scripts/sans-js.mjs";
+import { avecSansJs, calendrier, contenusSansJs, ecrireSenateurs } from "../scripts/sans-js.mjs";
 import { ecrireSeo } from "../scripts/seo.mjs";
 import { preparer } from "../scripts/cloudflare.mjs";
 
@@ -50,11 +50,51 @@ test("invariant 2 : aucune page ni adresse ne porte une commune ; les écrans se
   assert.doesNotMatch(regles, /^\/a-venir|^\/finances/m, "une réécriture passerait devant la page (mesuré en production le 23/12/2026)");
   assert.match(regles, /^\/elu \/ 200$/m);
   assert.match(readFileSync(join(dist, "a-venir.html"), "utf8"), /<noscript><style>[\s\S]*Le calendrier du Parlement[\s\S]*<\/noscript><div id="root">/);
-  assert.match(readFileSync(join(dist, "index.html"), "utf8"), /<noscript>JS<\/noscript>/, "l'accueil est inchangé");
+  assert.match(readFileSync(join(dist, "index.html"), "utf8"), /<noscript><style>[\s\S]*La vie publique, près de chez vous\./);
+  assert.match(readFileSync(join(dist, "finances.html"), "utf8"), /<noscript>JS<\/noscript>/, "un écran qui demande une commune garde le message");
   const plan = readFileSync(join(dist, "sitemap.xml"), "utf8");
   assert.doesNotMatch(regles + plan, /\/commune|melun|\b(75|77|78|9[1-5])\d{3}\b/i);
 });
 
 test("balise <noscript> absente : la construction échoue au lieu de publier une page illisible", () => {
   assert.throws(() => avecSansJs("<html></html>", "x"), /noscript/);
+});
+
+/* DEUXIÈME TEMPS (porteur, 23/12/2026) : accueil, Parlement, dictionnaire, fiches des sénateurs. */
+const SEN = [["12345A", "Zola", "Émile", "Mme"], ["23456B", "Écrivain", "Anne", "M."], ["34567C", "Martin", "Zoé", null]];
+function site({ sansFiche = null } = {}) {
+  const dist = mkdtempSync(join(tmpdir(), "sansjs-")), ecrire = (f, o) => { mkdirSync(dirname(join(dist, "data", f)), { recursive: true }); writeFileSync(join(dist, "data", f), JSON.stringify(o)); };
+  ecrire("scrutins.json", { source: { producteur: "Assemblée nationale", licence: "Licence Ouverte 2.0", url: "https://data.assemblee-nationale.fr/x", releve_le: "2027-01-04" }, url_scrutin: "https://www.assemblee-nationale.fr/dyn/17/scrutins/",
+    scrutins: [{ n: "1", d: "2026-12-01", t: "l'ensemble du texte ancien", sl: "l'Assemblée nationale n'a pas adopté", dec: { pour: "1", contre: "300", abstentions: "0" } },
+      { n: "2", d: "2026-12-14", t: "la motion de censure", tv: "motion de censure", sl: "l'Assemblée nationale n'a pas adopté", dec: { pour: "120", contre: "0", abstentions: "0" } }] });
+  ecrire("senat/travaux/index.json", { genere_le: "2027-01-04", senateurs: SEN.map(s => s[0]), sources: { general: { producteur: "Sénat", licence: "Licence Ouverte", url: "https://data.senat.fr/x.csv" } } });
+  ecrire("senateurs.json", { senateurs: SEN.map(([id, , , civilite]) => ({ id, civilite, fiche: `https://www.senat.fr/senateur/${id}.html` })) });
+  for (const [m, nom, prenom] of SEN) if (m !== sansFiche) ecrire(`senat/senateurs/${m}.json`, { matricule: m, entrees: [{ cat: "textes" }, { cat: "textes" }], senateur: { nom, prenom, circonscription: "Essonne", groupe: "Groupe X", debut_mandat: "2023-10-02", appartenances: [{ organisme: "Commission des lois", depuis: "2023-10-04" }] } });
+  return dist;
+}
+
+test("accueil et Parlement : le vote le plus récent d'abord, résultat, source et date ; la censure ne dit jamais « 0 contre »", () => {
+  const c = contenusSansJs(site(), { maintenant });
+  assert.match(c[""], /14 décembre 2026/); assert.doesNotMatch(c[""], /texte ancien/, "un seul vote sur l'accueil");
+  assert.ok(c.scrutins.indexOf("14 décembre 2026") < c.scrutins.indexOf("1er décembre 2026"));
+  assert.match(c.scrutins, /120 votes pour/); assert.doesNotMatch(c.scrutins, /\b0 contre/);
+  for (const k of ["", "scrutins"]) assert.match(c[k], /Assemblée nationale, licence : Licence Ouverte 2\.0, relevé par Repère le 4 janvier 2027/);
+  assert.match(c.dictionnaire, /Navette parlementaire/);
+  for (const h of Object.values(c)) { assert.match(h, /<h1>/); assert.match(h, /Page écrite le lundi 4 janvier 2027/); assert.doesNotMatch(h, /<script|<img/); }
+  assert.match(contenusSansJs(mkdtempSync(join(tmpdir(), "vide-")), { maintenant }).scrutins, /n'étaient pas disponibles[\s\S]*senat\.fr\/senateurs/, "rien reçu : dit, avec les liens officiels");
+});
+
+test("sénateurs : tous, par ordre alphabétique, sans nombre de travaux ; une fiche manquante : aucune page", () => {
+  const dist = site();
+  assert.equal(ecrireSenateurs(dist, { maintenant }), 3);
+  assert.deepEqual(readdirSync(join(dist, "senateur")).sort(), ["12345A.html", "23456B.html", "34567C.html"]);
+  const l = readFileSync(join(dist, "senateurs.html"), "utf8");
+  assert.ok(l.indexOf("Écrivain") < l.indexOf("Martin") && l.indexOf("Martin") < l.indexOf("Zola"));
+  const f = readFileSync(join(dist, "senateur", "12345A.html"), "utf8");
+  assert.match(f, /<title>Émile Zola - Repère<\/title>[\s\S]*Sénatrice · Essonne · Groupe X[\s\S]*Commission des lois[\s\S]*Sénat, licence : Licence Ouverte, relevé par Repère le 4 janvier 2027/);
+  assert.doesNotMatch(f, /<script|<img|\b\d+ (travaux|textes)|présen|absen|patrimoine/i, "invariants 3 et 8");
+  assert.doesNotMatch(readFileSync(join(dist, "senateur", "34567C.html"), "utf8"), /Sénat(eur|rice) ·/, "civilité non publiée : rien n'est deviné");
+  const trou = site({ sansFiche: "23456B" });
+  assert.equal(ecrireSenateurs(trou, { maintenant }), 0); assert.ok(!existsSync(join(trou, "senateur")) && !existsSync(join(trou, "senateurs.html")));
+  assert.doesNotMatch(contenusSansJs(trou, { maintenant }).scrutins, /href="\/senateurs">Voir les/);
 });
