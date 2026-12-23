@@ -17,8 +17,8 @@ const TYPES = {
 };
 
 const serveur = http.createServer((req, rep) => {
-  /* Une adresse d'écran ouvre l'application, comme en production ; une adresse hors du dossier aussi, sans jamais le quitter. */
-  const f = fichierServi(DIST, req.url) || fichierServi(DIST, "/");
+  /* Une adresse d'écran ouvre sa page si elle existe (/finances : finances.html), sinon l'application, comme en production ; une adresse hors du dossier aussi, sans jamais le quitter. */
+  const f = fichierServi(DIST, req.url) || fichierServi(DIST, `${req.url.split("?")[0].replace(/\/+$/, "")}.html`) || fichierServi(DIST, "/");
   if (!f) { rep.writeHead(404); return rep.end("introuvable"); }
   const corps = fs.readFileSync(f);
   rep.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream",

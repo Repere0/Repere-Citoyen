@@ -1,7 +1,7 @@
 # ADR 0031 — Des pages lisibles sans JavaScript, écrites à la construction
 
 - Date : 23 décembre 2026
-- Statut : **proposé**, en attente du porteur. Rien n'est appliqué.
+- Statut : **accepté** par le porteur le 23 décembre 2026, option A, en deux temps (voir « Décision »)
 - Demande : mandat du 23/12/2026, P2 (« sans JS, la page affiche titre + donnée sourcée + date »).
 
 ## Le constat
@@ -29,18 +29,25 @@ même objection que pour les pages de commune côté serveur, écrites à la con
 Les fiches Sénat portent le nom d'un élu, pas celui d'une commune : elles entrent dans A si le porteur le veut, **toutes ou
 aucune**. En choisir trois serait mettre trois élus en avant (invariant 3).
 
-## Recommandation
+## Décision
 
-**A**, d'abord avec le seul Calendrier, puis mesurer. Conditions :
+1. **Calendrier seul d'abord.** Fait avec cet ADR.
+2. **Ensuite**, une seconde PR, pour les pages sans commune dans l'adresse : accueil, Parlement, dictionnaire, fiche sénateur
+   (identifiant du sénateur). Toutes les fiches de sénateurs ou aucune : en choisir quelques-unes les mettrait en avant (invariant 3).
+3. **Interdit** : `/commune/{code}`, `/melun` et toute adresse qui dit une commune. L'invariant 2 n'est pas amendé.
 
-1. Chaque page écrit sa date de construction et la date de sa source. Une page gardée après sa publication ne se dit jamais
-   actuelle (invariant 9).
-2. Le service worker ne la met pas en cache : `estDocument` l'exclut déjà, un test le garde.
-3. Mêmes données, mêmes phrases que l'application, par les fonctions de `@repere/core`. Aucun texte écrit à la main.
-4. Un lien vers l'application, aucun script, aucune image distante.
+## Comment
 
-## Questions au porteur
+- Le contenu est écrit dans la balise `<noscript>` de la page de l'écran (`scripts/sans-js.mjs`, `scripts/seo.mjs`). Aucune
+  adresse nouvelle ; avec JavaScript, rien ne change et aucun texte figé ne se montre.
+- La page dit quand elle a été écrite, qu'elle ne se met pas à jour seule, et la date du relevé de chaque agenda (invariant 9).
+  Agenda absent à la construction : la page le dit et donne le lien officiel (invariant 5).
+- Mêmes calculs que l'écran, par `@repere/core`. Aucun script, aucune image. Le service worker ne la garde pas.
+- **Défaut trouvé en route** : Cloudflare Pages suit une réécriture avant de regarder les fichiers. Les neuf pages par écran
+  écrites depuis le 26/11 (titre, description) n'étaient jamais servies : `/a-venir` répondait l'accueil. Un écran qui a sa
+  page n'a plus de réécriture (`scripts/cloudflare.mjs`).
 
-1. A seule, ou A puis B ?
-2. Les 348 fiches de sénateurs : dedans ou dehors ?
-3. C reste-t-il exclu ? Un oui à C amende l'invariant 2 et demande un ADR propre.
+## Limite
+
+Un moteur qui exécute JavaScript lit l'application, pas `<noscript>`. Le gain porte sur les lecteurs et outils sans script,
+et sur les aperçus de lien, qui reçoivent enfin le titre de l'écran.

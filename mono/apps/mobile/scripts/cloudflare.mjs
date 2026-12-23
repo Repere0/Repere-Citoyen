@@ -13,7 +13,7 @@
 //   _headers    securite du navigateur (CSP stricte, cadres interdits, aucun referent), sw.js jamais mis en
 //               cache (comme vercel.json), fichiers empreintes en cache long.
 // Le « #melun » n'est jamais envoye au serveur : il suffit que /finances reponde l'application.
-import { copyFileSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -91,7 +91,10 @@ export function entetes(html) {
 }
 
 export function preparer(dossierApp, dist) {
-  const liste = routes(dossierApp);
+  /* 23/12/2026 : Pages suit une réécriture AVANT de regarder les fichiers. Un écran qui a sa propre page (finances.html,
+     scripts/seo.mjs) ne doit donc pas en avoir : mesuré en production, /a-venir répondait la page de l'accueil, et les titres
+     et descriptions écrits depuis le 26/11 n'avaient jamais été servis. Pages sert finances.html sous /finances tout seul. */
+  const liste = routes(dossierApp).filter(r => !existsSync(join(dist, `${r.slice(1)}.html`)));
   writeFileSync(join(dist, "_redirects"), redirections(liste));
   writeFileSync(join(dist, "_headers"), entetes(readFileSync(join(dist, "index.html"), "utf8")));
   copyFileSync(join(dist, "index.html"), join(dist, "404.html"));

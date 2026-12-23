@@ -28,7 +28,7 @@ test("robots.txt fermé sans adresse de production ; sitemap des écrans princip
 
 test("au build : fichiers écrits ; un aperçu n'a pas de sitemap", () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "seo-"));
-  fs.writeFileSync(path.join(d, "index.html"), INDEX);
+  fs.writeFileSync(path.join(d, "index.html"), INDEX.replace("</head>", "</head><noscript>x</noscript>"));
   assert.deepEqual(ecrireSeo(d, { adresse: "", jour: "2026-11-26" }), { pages: PAGES.length, indexable: false });
   assert.ok(!fs.existsSync(path.join(d, "sitemap.xml")));
   assert.match(fs.readFileSync(path.join(d, "finances.html"), "utf8"), /<title>Où va l'argent de ma commune - Repère<\/title>/);
