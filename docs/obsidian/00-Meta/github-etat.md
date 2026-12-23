@@ -9,11 +9,10 @@ genere: true
 
 ### PR ouvertes
 
+- [#221](https://github.com/Repere0/Repere-Citoyen/pull/221) mesure Lighthouse : nommer le plus grand élément à chaque passe
 - [#219](https://github.com/Repere0/Repere-Citoyen/pull/219) fix(a11y) : un rôle à chaque libellé (ticket 210)
 - [#217](https://github.com/Repere0/Repere-Citoyen/pull/217) feat(projets aidés) : une ligne, une fiche, une carte par projet (ADR 0029, à valider)
 - [#216](https://github.com/Repere0/Repere-Citoyen/pull/216) feat(partage) : une carte par rendez-vous, et la source des Finances dans une bulle (à valider)
-- [#215](https://github.com/Repere0/Repere-Citoyen/pull/215) feat(qui décide) : la liste d'abord, les anneaux en repère (ADR 0030, à valider)
-- [#214](https://github.com/Repere0/Repere-Citoyen/pull/214) feat(outils) : trois entrées, un thème par ligne, six services des agents publics (à valider)
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
@@ -39,6 +38,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0a78601`](https://github.com/Repere0/Repere-Citoyen/commit/0a7860134acfbc0c5656db40036bc6605fc7fe9d) 2026-12-23 — Merge pull request #215 from Repere0/feat/qui-decide
+- [`63742e2`](https://github.com/Repere0/Repere-Citoyen/commit/63742e25d2e08e6958d76f93b8cb18b033da6537) 2026-12-23 — Merge pull request #214 from Repere0/feat/outils-compact
+- [`cbba311`](https://github.com/Repere0/Repere-Citoyen/commit/cbba311fb1cb6e178e9d4d7abe021268cc17d940) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`becf9d5`](https://github.com/Repere0/Repere-Citoyen/commit/becf9d52f96dce06d002cb0fe86cf9c867d42016) 2026-12-23 — Collecte du 23/12/2026
 - [`0fde7b5`](https://github.com/Repere0/Repere-Citoyen/commit/0fde7b53b3768ea727013fdf2b3fc338088cbecb) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`f2718b9`](https://github.com/Repere0/Repere-Citoyen/commit/f2718b9ecdbedb55526d423ea085d2e1f06e3560) 2026-12-23 — Merge pull request #218 from Repere0/perf/index-scrutins
@@ -49,9 +51,6 @@ genere: true
 - [`fdfc1cb`](https://github.com/Repere0/Repere-Citoyen/commit/fdfc1cb57bc9585475a2ca9f2d75db8d68ffb264) 2026-12-23 — Merge remote-tracking branch 'origin/main' into perf/decalages
 - [`5306a07`](https://github.com/Repere0/Repere-Citoyen/commit/5306a0713d6e94376710fef0c6e7d41ae401dc9e) 2026-12-23 — Merge pull request #213 from Repere0/perf/assemblee-ecran
 - [`4e63044`](https://github.com/Repere0/Repere-Citoyen/commit/4e630445c7c27ce198fbf33dd4dcb60128df3271) 2026-12-23 — perf(accueil, Ma commune) : la place des cartes est tenue pendant la lecture (ticket 212)
-- [`814ddb0`](https://github.com/Repere0/Repere-Citoyen/commit/814ddb09559635074f81d13806e5376662e5a971) 2026-12-23 — Merge branch 'perf/assemblee-ecran' into perf/index-scrutins
-- [`46d5f28`](https://github.com/Repere0/Repere-Citoyen/commit/46d5f289f5b624107dec4214f117e1922300c7a3) 2026-12-23 — main intégrée (mesure Lighthouse)
-- [`a417746`](https://github.com/Repere0/Repere-Citoyen/commit/a4177468593ea5362d4f41b69d9e4d203b814200) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`a8ddc5d`](https://github.com/Repere0/Repere-Citoyen/commit/a8ddc5de1538dd577615e92465d3ed20c6296877) 2026-12-23 — Merge pull request #209 from Repere0/mesure/lighthouse-production
-- [`e5168d8`](https://github.com/Repere0/Repere-Citoyen/commit/e5168d8c5e1655281bca4ffe627ef488dc239e5a) 2026-12-23 — Merge remote-tracking branch 'origin/main' into perf/assemblee-ecran
+- [`76d9aa1`](https://github.com/Repere0/Repere-Citoyen/commit/76d9aa1753e5b9addc5071f8eecb900a2ff5cc6b) 2026-12-23 — test(qui décide) : les libellés des anneaux se mesurent sur ordinateur, où vit le dessin
+- [`198eb6b`](https://github.com/Repere0/Repere-Citoyen/commit/198eb6b277cccb94bd079526b70244ad281c0ce0) 2026-12-23 — Merge remote-tracking branch 'origin/main' into feat/qui-decide
 
