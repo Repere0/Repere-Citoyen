@@ -13,10 +13,11 @@ const impots = LISTE.outils.find(o => o.id === "impots");
 
 /* 16/12/2026 (porteur) : 17 services pour tous (les 10 du 27/11 et 7 ajoutés), 15 pour les professionnels, dans une
    section distincte. Toute adresse ajoutée le 16/12 porte la page officielle qui la cite. */
-test("la liste : 17 services pour tous, 15 professionnels, chacun complet, adresses officielles en https, sans doublon", () => {
+/* 23/12/2026 (porteur : « élargir le nombre de sites ») : six services des agents publics, 21 professionnels. */
+test("la liste : 17 services pour tous, 21 professionnels, chacun complet, adresses officielles en https, sans doublon", () => {
   const citoyens = LISTE.outils.filter(o => o.public === "citoyen"), pros = LISTE.outils.filter(o => o.public === "pro");
   assert.equal(citoyens.length, 17, "services pour tous");
-  assert.equal(pros.length, 15, "services professionnels");
+  assert.equal(pros.length, 21, "services professionnels");
   assert.equal(citoyens.length + pros.length, LISTE.outils.length, "chaque service a sa section");
   for (const id of ["ameli", "ants", "caf", "france-travail", "franceconnect", "impots", "legifrance", "mes-droits-sociaux", "mon-compte-formation", "service-public"])
     assert.ok(citoyens.some(o => o.id === id), id + " : les dix du 27/11 restent");
@@ -133,4 +134,11 @@ test("la carte : plus de bouton « Site web », un seul lien pour toute la carte
   assert.doesNotMatch(ecran, /texte="Site web"/, "le bouton « Site web » a disparu");
   assert.match(ecran, /testID=\{`lien-\$\{o\.id\}`\}/, "la carte entière est un lien (testID lien-<id>)");
   assert.match(ecran, /useTeinteOutil/, "la teinte suit le mode et le réglage daltonien");
+});
+
+test("téléphone : chaque service professionnel est dans une famille et une seule, aucun métier oublié (23/12/2026)", async () => {
+  const { parFamille, FAMILLES_PRO } = await import("../src/lib/outils.ts");
+  assert.deepEqual(FAMILLES_PRO.flatMap(([, m]) => m).sort(), [...LISTE.metiers].sort(), "métiers des familles = métiers de la liste");
+  const vus = parFamille(LISTE.outils).flatMap(g => g.outils.map(o => o.id));
+  assert.deepEqual([...vus].sort(), LISTE.outils.filter(o => o.public === "pro").map(o => o.id).sort());
 });

@@ -12,7 +12,8 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import LISTE from "../../lib/outils-citoyens.json";
-import { aUneApp, besoinsPour, filtrerOutils, lienApp, parSection, selectionner, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { aUneApp, besoinsPour, filtrerOutils, lienApp, parCategorie, parFamille, parSection, selectionner, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { ChoixVue, ResultatsOutils, ThemesOutils, type Vue } from "../../ui/outils-telephone";
 import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
@@ -29,12 +30,15 @@ const OUTILS = LISTE.outils as Outil[];
 const PROFILS = LISTE.profils as [string, string][];
 const BESOINS = LISTE.besoins as [string, string][];
 const ORDRE_BESOINS = BESOINS.map(([k]) => k);
+const trier = (l: Outil[]) => [...l].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 const libelle = (liste: [string, string][], k: string | null) => (liste.find(([c]) => c === k) || [null, ""])[1];
 const PRO = "Professionnels / par métier";
 const ICONE: Record<string, keyof typeof Ionicons.glyphMap> = {
   "Identité et connexion": "id-card-outline", "Démarches et droits": "document-text-outline", "Impôts": "calculator-outline",
   "Santé": "medkit-outline", "Aides et famille": "people-outline", "Emploi et formation": "briefcase-outline",
   [PRO]: "construct-outline",
+  "Créer et gérer son activité": "storefront-outline", "Agriculture et artisanat": "leaf-outline", "Marchés publics": "receipt-outline",
+  "Agents publics et collectivités": "school-outline",
 };
 
 function systemeDeLAppareil(): Systeme {
@@ -121,9 +125,9 @@ export default function Outils() {
   const [besoin, setBesoin] = useState<string | null>(null);
   const [theme, setTheme] = useState<string | null>(null);
   const [choisi, setChoisi] = useState<Outil | null>(null);
-  /* 16/12/2026 (brief UI/UX, chantier 3) : « À propos de cette liste » dans une feuille ; « Je suis… / Je veux… » replié. */
+  /* 16/12/2026 (brief UI/UX, chantier 3) : « À propos de cette liste » dans une feuille ; « Je suis… / Je veux… » : une des trois entrées du téléphone (23/12/2026). */
   const [aPropos, setAPropos] = useState(false);
-  const [parProfil, setParProfil] = useState(false);
+  const [vue, setVue] = useState<Vue>("citoyen");
   const { bureau } = useBureau();
   const systeme = useMemo(systemeDeLAppareil, []);
   const teinteDe = useTeinteOutil();
@@ -189,34 +193,32 @@ export default function Outils() {
     </View>
   );
   const profilRemplit = profil ? `${libelle(PROFILS, profil)}${besoin ? ` · ${libelle(BESOINS, besoin)}` : ""}` : null;
+  const choixProfil = (
+    <View testID="choix-profil" style={{ gap: PAS * 2 }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je suis…</Text>
+      <Rangee bureau={bureau}>
+        {PROFILS.map(([k, t]) => <Puce key={k} texte={t} on={profil === k} testID={`profil-${k}`}
+          onPress={() => { setProfil(profil === k ? null : k); setBesoin(null); }} />)}
+      </Rangee>
+      {profil ? (
+        <>
+          <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je veux…</Text>
+          <Rangee bureau={bureau}>
+            {besoins.map(k => <Puce key={k} texte={libelle(BESOINS, k)} on={besoin === k} testID={`besoin-${k}`} onPress={() => setBesoin(besoin === k ? null : k)} />)}
+          </Rangee>
+        </>
+      ) : null}
+    </View>
+  );
   const parcours = (
     <View style={{ gap: PAS * 3 }}>
       {grille}
-      <Pressable testID="ouvrir-profil" onPress={() => setParProfil(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: parProfil || bureau }}
-        aria-expanded={parProfil || bureau} disabled={bureau}
-        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3,
-          borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+      <View testID="ouvrir-profil" style={{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3,
+        borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
         <Ionicons name="person-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{profilRemplit ? `Par profil : ${profilRemplit}` : "Par profil : je suis…, je veux…"}</Text>
-        {bureau ? null : <Ionicons name={parProfil ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />}
-      </Pressable>
-      {parProfil || bureau ? (
-        <View testID="choix-profil" style={{ gap: PAS * 2 }}>
-          <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je suis…</Text>
-          <Rangee bureau={bureau}>
-            {PROFILS.map(([k, t]) => <Puce key={k} texte={t} on={profil === k} testID={`profil-${k}`}
-              onPress={() => { setProfil(profil === k ? null : k); setBesoin(null); }} />)}
-          </Rangee>
-          {profil ? (
-            <>
-              <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je veux…</Text>
-              <Rangee bureau={bureau}>
-                {besoins.map(k => <Puce key={k} texte={libelle(BESOINS, k)} on={besoin === k} testID={`besoin-${k}`} onPress={() => setBesoin(besoin === k ? null : k)} />)}
-              </Rangee>
-            </>
-          ) : null}
-        </View>
-      ) : null}
+      </View>
+      {choixProfil}
       {actif ? (
         <Pressable onPress={toutEffacer} accessibilityRole="button" testID="effacer-choix"
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
@@ -290,15 +292,26 @@ export default function Outils() {
       </Colonnes>
     </EcranBureau>
   );
+  /* Téléphone (porteur, 23/12/2026) : la recherche porte sur tout ; sans mot tapé, l'entrée choisie. */
+  const vide = resultats;
   return (
     <Page sansDate>
       {tete}
       {champ}
-      {parcours}
+      {recherche.trim() ? <ResultatsOutils outils={trier(filtrerOutils(OUTILS, recherche))} systeme={systeme} vide={vide} /> : (
+        <View style={{ gap: PAS * 4 }}>
+          <ChoixVue vue={vue} choisir={v => { setVue(v); if (v !== "profil") toutEffacer(); }} />
+          {vue === "profil" ? (
+            <>
+              {choixProfil}
+              {profil ? <ResultatsOutils outils={trier(retenus)} systeme={systeme} vide={vide} /> : <Text style={TYPO.note}>Choisissez ce qui vous ressemble : seuls les services utiles restent.</Text>}
+            </>
+          ) : <ThemesOutils key={vue} groupes={vue === "pro" ? parFamille(OUTILS) : parCategorie(OUTILS, LISTE.categories)} systeme={systeme} icone={c => ICONE[c] || "apps-outline"} teinte={c => vue === "pro" ? null : teinteDe(c)} />}
+        </View>
+      )}
       {versDemarches}
       <SitesEtat />
-      {resultats}
-      {pied}
+      <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>
       {feuille}
     </Page>
   );

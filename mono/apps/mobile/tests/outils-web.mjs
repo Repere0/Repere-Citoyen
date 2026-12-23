@@ -45,13 +45,16 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
   for (const c of ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"])
     ok(t.toLowerCase().includes(c.toLowerCase()), `catégorie « ${c} » affichée`);
-  ok(await page.locator('[data-testid^="outil-"]').count() === N, `${N} cartes de services (${await page.locator('[data-testid^="outil-"]').count()})`);
-  /* 16/12/2026 (porteur) : la phrase de couverture est visible en haut, avant le premier service, pas cachée en bas. */
-  const couv = await page.getByTestId("couverture-outils").boundingBox();
-  const premiere = await page.locator('[data-testid^="outil-"]').first().boundingBox();
-  ok(couv && couv.y < 900 && couv.y < premiere.y, `390 px : la couverture est dans le premier écran, avant les services (y = ${couv && Math.round(couv.y)})`);
-  /* 16/12/2026 (brief UI/UX, chantier 3) : la couverture tient sur une ligne (compte réel, « liste non exhaustive ») ; le
-     détail est dans « À propos de cette liste ». */
+  /* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : trois entrées, un thème par ligne qui nomme ses services,
+     un service par ligne. La page faisait plusieurs écrans ; elle tient sous deux. */
+  const visibles = async () => (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
+  const citoyens = LISTE.outils.filter(o => o.public !== "pro"), pros = LISTE.outils.filter(o => o.public === "pro");
+  const hauteur = await page.evaluate(() => { const z = document.querySelector('[data-testid="grille-themes"]'); let e = z, h = 0; while (e) { h = Math.max(h, e.scrollHeight); e = e.parentElement; } return h; });
+  ok(hauteur <= 1500, `390 px : la page tient en moins de deux écrans (${hauteur} px, 1 500 au plus)`);
+  const manque = citoyens.filter(o => !t.includes(o.nom)).map(o => o.nom);
+  ok(manque.length === 0, "chaque service pour tous est nommé avant même d'ouvrir un thème" + (manque.length ? " ; absents : " + manque.join(", ") : ""));
+  const couv = await page.getByTestId("couverture-outils").boundingBox(), grilleB = await page.getByTestId("grille-themes").boundingBox();
+  ok(couv && grilleB && couv.y < grilleB.y && grilleB.y < 500, `390 px : la couverture, puis les thèmes, dans le premier écran (thèmes à ${grilleB && Math.round(grilleB.y)} px)`);
   const couvTexte = await page.getByTestId("couverture-outils").innerText();
   ok(couvTexte.includes(`${N} services publics`) && /non exhaustive/.test(couvTexte), `la couverture dit le compte réel (${N}) et sa limite (« ${couvTexte} »)`);
   ok(couv && couv.height <= 60, `la couverture tient sur une ligne (${couv && Math.round(couv.height)} px)`);
@@ -60,90 +63,78 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(/pas la liste de tous/.test(detail) && /n'est affilié à aucun/.test(detail) && /ne vous connecte à rien/.test(detail), "« À propos de cette liste » : la couverture entière, la non-affiliation et la confidentialité");
   await page.getByRole("button", { name: "Fermer « À propos de cette liste »" }).click(); await page.waitForTimeout(400);
   ok(await page.getByTestId("a-propos-outils").count() === 0, "la feuille se ferme");
-  /* Les tuiles par thème viennent avant le choix par profil, replié à l'arrivée. */
-  const grilleB = await page.getByTestId("grille-themes").boundingBox(), profilB = await page.getByTestId("ouvrir-profil").boundingBox();
-  ok(grilleB && profilB && grilleB.y < profilB.y, "les tuiles par thème d'abord, « Par profil » ensuite");
-  ok(await page.getByTestId("profil-particulier").count() === 0 && await page.getByTestId("ouvrir-profil").getAttribute("aria-expanded") === "false", "« Je suis… / Je veux… » est replié à l'arrivée (aria-expanded)");
-  ok(grilleB && grilleB.y < 900, `390 px : les tuiles par thème sont dans le premier écran (y = ${grilleB && Math.round(grilleB.y)})`);
-  /* Les pros forment une section distincte, après « Pour tous ». */
-  const cit = await page.getByTestId("section-citoyen").boundingBox(), pro = await page.getByTestId("section-pro").boundingBox();
-  ok(cit && pro && cit.y < pro.y, "deux sections : « Pour tous » puis « Professionnels / par métier »");
-  ok(await page.getByTestId("section-pro").locator('[data-testid^="outil-"]').count() === N_PRO, `${N_PRO} services dans la section des pros`);
-  ok(await page.getByTestId("section-citoyen").locator('[data-testid="outil-portailpro"]').count() === 0, "aucun service pro mêlé aux services de tous");
+  ok(t.includes("n'est affilié à aucun de ces services"), "la mention de non-affiliation est écrite sur la page");
   const c1 = await coupes(page);
   ok(c1.length === 0, "aucun texte coupé" + (c1.length ? " : " + c1.join(" | ") : ""));
 
-  /* « Je suis… » → « Je veux… » → services : agriculteur qui déclare. */
-  await page.getByTestId("ouvrir-profil").click(); await page.waitForTimeout(300);
-  ok(await page.getByTestId("ouvrir-profil").getAttribute("aria-expanded") === "true", "« Par profil » s'ouvre");
+  /* Ouvrir un thème montre ses services et referme le précédent. */
+  const sante = page.getByTestId("theme-Santé");
+  await sante.click(); await page.waitForTimeout(300);
+  const attendus = citoyens.filter(o => o.categorie === "Santé").map(o => o.id).sort();
+  ok(await sante.getAttribute("aria-expanded") === "true" && JSON.stringify(await visibles()) === JSON.stringify(attendus), `thème « Santé » ouvert : ses seuls services (${(await visibles()).join(", ")})`);
+  const teinte = await sante.getByTestId("pastille-theme").evaluate(e => getComputedStyle(e).backgroundColor);
+  ok(teinte === "rgb(252, 231, 243)", `la pastille porte la teinte « Santé » du mode clair, le nom est écrit à côté (${teinte})`);
+
+  /* Un toucher sur la ligne ouvre le site ; l'application est une commande à part. */
+  await page.getByTestId("lien-ameli").click();
+  ok(await ouvert(page) === "https://www.ameli.fr", `la ligne d'ameli ouvre https://www.ameli.fr (${await ouvert(page)})`);
+  const lien = await page.getByTestId("lien-ameli").boundingBox(), app = await page.getByTestId("app-ameli").boundingBox();
+  ok(lien && app && lien.height >= 48 && app.height >= 44 && app.width >= 44, `cibles : ligne ${lien && Math.round(lien.height)} px de haut, application ${app && Math.round(app.width)} x ${app && Math.round(app.height)} px`);
+  const imbriques = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="lien-"], [data-testid^="theme-"]')].filter(l => l.querySelector('a, button, [role="link"], [role="button"]')).length);
+  ok(imbriques === 0, `aucune commande imbriquée dans une autre (${imbriques})`);
+  ok(await page.getByRole("link", { name: /^ameli, Santé\. .{20,} Site officiel, ouvre un site externe$/ }).count() === 1, "chaque ligne a un nom accessible clair");
+  await page.getByTestId("theme-Impôts").click(); await page.waitForTimeout(300);
+  ok(await sante.getAttribute("aria-expanded") === "false" && JSON.stringify(await visibles()) === JSON.stringify(["impots"]), "ouvrir « Impôts » referme « Santé »");
+  await page.getByTestId("app-impots").click();
+  ok(await ouvert(page) === "https://apps.apple.com/fr/app/id505488770", `iPhone : « L'app » ouvre l'App Store (${await ouvert(page)})`);
+  await page.getByTestId("theme-Identité et connexion").click(); await page.waitForTimeout(300);
+  ok(await page.getByTestId("app-franceconnect").count() === 0, "sans application : pas de bouton « L'app » (FranceConnect)");
+
+  /* Les professionnels : une entrée distincte, tous leurs services nommés. */
+  await page.getByTestId("vue-pro").click(); await page.waitForTimeout(400);
+  const tp = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+  const manqueP = pros.filter(o => !tp.includes(o.nom)).map(o => o.nom);
+  ok(await page.getByTestId("vue-pro").getAttribute("aria-pressed") === "true" && manqueP.length === 0, `« Professionnels » : les ${N_PRO} services sont nommés` + (manqueP.length ? " ; absents : " + manqueP.join(", ") : ""));
+  ok(await page.getByTestId("theme-Santé").count() === 0, "aucun thème de tous mêlé aux professionnels");
+
+  /* Par profil : agriculteur qui déclare ; jamais d'impasse. */
+  await page.getByTestId("vue-profil").click(); await page.waitForTimeout(400);
   ok(await page.getByTestId("besoin-declarer").count() === 0, "« Je veux… » n'apparaît qu'après « Je suis… »");
   await page.getByTestId("profil-agriculteur").click(); await page.waitForTimeout(400);
   ok(await page.getByTestId("profil-agriculteur").getAttribute("aria-pressed") === "true", "le profil choisi est annoncé (aria-pressed)");
   await page.getByTestId("besoin-declarer").click(); await page.waitForTimeout(400);
-  const ids = (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
-  ok(JSON.stringify(ids) === JSON.stringify(["msa", "portailpro", "telepac"]), `agriculteur + déclarer : MSA, Portailpro, Telepac (${ids.join(", ")})`);
-  /* Chaque profil mène à au moins un besoin, chaque besoin à au moins un service : jamais d'impasse. */
-  let impasses = [];
+  ok(JSON.stringify(await visibles()) === JSON.stringify(["msa", "portailpro", "telepac"]), `agriculteur + déclarer : MSA, Portailpro, Telepac (${(await visibles()).join(", ")})`);
+  const impasses = [];
   for (const [k] of LISTE.profils) {
-    await page.getByTestId(`profil-${k}`).click(); await page.waitForTimeout(150);
-    const bs = await page.locator('[data-testid^="besoin-"]').count();
-    if (!bs) impasses.push(k);
-    if (await page.getByTestId(`profil-${k}`).getAttribute("aria-pressed") === "true") { await page.getByTestId(`profil-${k}`).click(); await page.waitForTimeout(150); }
+    if (await page.getByTestId(`profil-${k}`).getAttribute("aria-pressed") !== "true") await page.getByTestId(`profil-${k}`).click();
+    await page.waitForTimeout(150);
+    if (!await page.locator('[data-testid^="besoin-"]').count() || !(await visibles()).length) impasses.push(k);
   }
-  ok(impasses.length === 0, "chaque « Je suis… » propose au moins un « Je veux… »" + (impasses.length ? " : " + impasses.join(", ") : ""));
-  await page.getByTestId("theme-Santé").click(); await page.waitForTimeout(300);
-  const sante = await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)));
-  ok(sante.length === LISTE.outils.filter(o => o.public !== "pro" && o.categorie === "Santé").length && sante.includes("ameli"), `thème « Santé » : ses seuls services (${sante.join(", ")})`);
-  await page.getByTestId("effacer-choix").click(); await page.waitForTimeout(300);
-  ok(await page.locator('[data-testid^="outil-"]').count() === N, "« Tout effacer » remet tous les services");
-  /* 27/11/2026 : en colonne, un flexBasis de 300 étirait chaque carte à 300 px de haut, du vide sous le texte. */
-  const hCarte = (await page.getByTestId("outil-legifrance").boundingBox()).height;
-  ok(hCarte < 220, `390 px : une carte garde la hauteur de son contenu (${Math.round(hCarte)} px)`);
-  ok(await page.getByTestId("app-franceconnect").count() === 0, "sans application : pas de bouton « Télécharger l'app » (FranceConnect)");
-  ok(t.includes("n'est affilié à aucun de ces services"), "la mention de non-affiliation est écrite");
-  ok(/Par profil : Agriculteur|Par profil : je suis/.test(await page.getByTestId("ouvrir-profil").innerText()), "le bouton « Par profil » dit le choix en cours");
+  ok(impasses.length === 0, "chaque « Je suis… » mène à un besoin et à un service" + (impasses.length ? " ; impasses : " + impasses.join(", ") : ""));
 
-  /* La recherche : sans accent ni majuscule. */
+  /* La recherche porte sur tout, sans accent ni majuscule. */
   const champ = page.getByLabel("Rechercher un service public");
   await champ.fill("IMPOT"); await page.waitForTimeout(300);
-  const imp = (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
-  ok(JSON.stringify(imp) === JSON.stringify(["impots", "portailpro"]), `recherche « IMPOT » : impots.gouv et Portailpro (${imp.join(", ")})`);
+  ok(JSON.stringify(await visibles()) === JSON.stringify(["impots", "portailpro"]), `recherche « IMPOT » : impots.gouv et Portailpro (${(await visibles()).join(", ")})`);
+  ok((await page.getByTestId("outil-impots").innerText()).includes("Impôts"), "un résultat dit sa rubrique en toutes lettres");
   await champ.fill("zzzz"); await page.waitForTimeout(300);
   ok((await page.locator("body").innerText()).includes("Aucun service ne correspond"), "recherche sans résultat : une phrase vraie et un lien (invariant 5)");
   await page.getByRole("button", { name: "Effacer la recherche" }).click(); await page.waitForTimeout(300);
-  ok(await page.locator('[data-testid^="outil-"]').count() === N, "« Effacer » remet tous les services");
-
-  /* Le clic sur une carte renvoie vers le bon site ; sur iPhone, l'app vers l'App Store. */
-  /* 27/11/2026, soir (porteur) : toute la carte ouvre le site ; plus de bouton « Site web ». */
-  ok(!t.includes("Site web"), "plus aucun bouton « Site web »");
-  await page.getByTestId("lien-ameli").click();
-  ok(await ouvert(page) === "https://www.ameli.fr", `la carte d'ameli ouvre https://www.ameli.fr (${await ouvert(page)})`);
-  const hLien = (await page.getByTestId("lien-ameli").boundingBox()).height;
-  ok(hLien >= 48, `la carte-lien fait 48 px au moins (${Math.round(hLien)} px)`);
-  const imbriques = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="lien-"]')]
-    .filter(l => l.querySelector('a, button, [role="link"], [role="button"]')).length);
-  ok(imbriques === 0, `aucune commande imbriquée dans une carte-lien (${imbriques})`);
-  ok((await page.getByTestId("lien-ameli").innerText()).includes("Santé"), "le nom de la catégorie est écrit sur la carte, la couleur n'est jamais seule");
-  const filet = await page.getByTestId("outil-ameli").evaluate(e => getComputedStyle(e).borderTopColor);
-  ok(filet === "rgb(252, 231, 243)", `filet de la carte à la teinte « Santé » du mode clair (${filet})`);
-  await page.getByTestId("app-impots").click();
-  ok(await ouvert(page) === "https://apps.apple.com/fr/app/id505488770", `iPhone : « Télécharger l'app » ouvre l'App Store (${await ouvert(page)})`);
-  const h = (await page.getByTestId("app-impots").boundingBox()).height;
-  ok(h >= 44, `cible tactile de 44 px au moins (${Math.round(h)} px)`);
-  ok(await page.getByRole("link", { name: /^ameli, Santé\. .{20,} Site officiel, ouvre un site externe$/ }).count() === 1, "chaque carte-lien a un nom accessible clair");
+  ok(await page.getByTestId("choix-vue").count() === 1, "« Effacer » ramène aux trois entrées");
   await ctx.close();
 }
 { /* Réglage « mode daltonien » : la variante Okabe-Ito (ADR 0014). */
   const { ctx, page } = await ouvrir();
   await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", modeDaltonien: true })));
   await page.goto(BASE + "/outils", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  const filet = await page.getByTestId("outil-ameli").evaluate(e => getComputedStyle(e).borderTopColor);
-  ok(filet === "rgb(242, 220, 232)", `mode daltonien : filet « Santé » de la variante (${filet})`);
+  const filet = await page.getByTestId("theme-Santé").getByTestId("pastille-theme").evaluate(e => getComputedStyle(e).backgroundColor);
+  ok(filet === "rgb(242, 220, 232)", `mode daltonien : pastille « Santé » de la variante (${filet})`);
   await ctx.close();
 }
 { /* Android : le Play Store. */
   const { ctx, page } = await ouvrir({ ua: ANDROID });
   await page.goto(BASE + "/outils", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.getByTestId("theme-Aides et famille").click(); await page.waitForTimeout(300);
   await page.getByTestId("app-caf").click();
   ok(await ouvert(page) === "https://play.google.com/store/apps/details?id=fr.cnaf.mobile.moncompte", `Android : le Play Store (${await ouvert(page)})`);
   await ctx.close();

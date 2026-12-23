@@ -82,3 +82,17 @@ export function parSection(outils: Outil[], categories: string[], metiers: strin
     { section: "pro" as const, groupes: groupesPro },
   ].filter(s => s.groupes.length > 0);
 }
+
+/* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : sur téléphone, les métiers se lisent en quatre familles au
+   lieu de onze titres dont sept n'avaient qu'un service. Regroupement fait par Repère, ordre fixe ; le métier reste écrit
+   sur chaque ligne. Un métier oublié ici ferait disparaître ses services : tests/outils.test.mjs le garde. */
+export const FAMILLES_PRO: [string, string[]][] = [
+  ["Créer et gérer son activité", ["Tous métiers", "Indépendants et employeurs", "Micro-entrepreneurs", "Employeurs", "Entreprises", "Import, export, transport"]],
+  ["Agriculture et artisanat", ["Agriculture", "Artisanat"]],
+  ["Marchés publics", ["Marchés publics"]],
+  ["Agents publics et collectivités", ["Agents publics et concours", "Collectivités"]],
+];
+export function parFamille(outils: Outil[]): { categorie: string; outils: Outil[] }[] {
+  return FAMILLES_PRO.map(([categorie, metiers]) => ({ categorie, outils: outils.filter(o => o.public === "pro" && metiers.includes(o.metier || "")).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }))
+    .filter(g => g.outils.length > 0);
+}
