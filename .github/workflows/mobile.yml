@@ -57,16 +57,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  mobile:
+  # DEUX MOITIES EN PARALLELE (22/12/2026, #207) : une seule tache prenait 47 a 68 min, dont 45 de parcours. Chaque
+  # tache reconstruit l'application (environ 1 min) : plus simple qu'un artefact, et rien n'attend.
+  socle:
     runs-on: ubuntu-24.04
-    # 26/11/2026 : 25 min ne suffisaient plus (tous les tests verts, coupé pendant le dépôt des captures).
-    # 01/12/2026 : 35 min coupées pendant les parcours (PR #53 : la semaine au Parlement et le lecteur qui revient
-    # ajoutés ; durées mesurées 21 et 34 min avant eux). Dépôt public : minutes gratuites.
-    # 01/12/2026 (soir) : 50 min coupées deux fois sur la PR #54 ; mesuré : l'installation de WebKit (« Diagnostic Safari ») prend
-    # de 1 à 33 min selon le runner, les parcours environ 18 min. Dépôt public : minutes gratuites.
-    # 22/12/2026 : 70 min coupées sur la PR #198 pendant les parcours, sans test en échec ; mesuré le même jour :
-    # 47 à 68 min selon le runner sur six exécutions vertes. Dépôt public : minutes gratuites.
-    timeout-minutes: 95
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: mono
@@ -102,7 +97,7 @@ jobs:
           pnpm build
 
       - name: Socle partage et invariants
-        run: node --test --test-concurrency=1 tests/core.test.mjs tests/titre-en-clair.test.mjs tests/releve-ancien.test.mjs tests/questions-tranches.test.mjs tests/sites-etat.test.mjs tests/agenda-ancien.test.mjs tests/poids-donnees.test.mjs tests/demarches.test.mjs tests/invariants.test.mjs tests/sante.test.mjs tests/donnees.test.mjs tests/votes-vides.test.mjs tests/profil.test.mjs tests/hemicycle-plan.test.mjs tests/senat.test.mjs tests/senat-travaux.test.mjs tests/vote-vide-site.test.mjs tests/collecte-groupes.test.mjs tests/photos-licences.test.mjs apps/mobile/tests/cibles.test.mjs apps/mobile/tests/recherche-flou.test.mjs apps/mobile/tests/resume-extractif.test.mjs apps/mobile/tests/conformite.test.mjs apps/mobile/tests/onglets.test.mjs apps/mobile/tests/theme.test.mjs apps/mobile/tests/daltonisme.test.mjs apps/mobile/tests/parcours.test.mjs apps/mobile/tests/absences.test.mjs apps/mobile/tests/chaine.test.mjs apps/mobile/tests/dictionnaire.test.mjs apps/mobile/tests/niveaux.test.mjs apps/mobile/tests/vides-dates.test.mjs apps/mobile/tests/theme-proxy.test.mjs tests/repere-du-jour.test.mjs tests/decoupage.test.mjs tests/local-types.test.mjs tests/noms.test.mjs apps/mobile/tests/quiz.test.mjs apps/mobile/tests/pwa.test.mjs apps/mobile/tests/miroir.test.mjs apps/mobile/tests/cloudflare.test.mjs apps/mobile/tests/echelle.test.mjs tests/adresse.test.mjs tests/recherche-commune.test.mjs tests/resumes.test.mjs tests/codes-postaux.test.mjs tests/alerte-collecte.test.mjs tests/veille-collecte.test.mjs tests/resumes-clairs.test.mjs tests/generer-resumes.test.mjs tests/textes-officiels.test.mjs tests/paris-arrondissements.test.mjs apps/mobile/tests/appui.test.mjs apps/mobile/tests/avis.test.mjs apps/mobile/tests/polices.test.mjs apps/mobile/tests/domaine.test.mjs apps/mobile/tests/seo.test.mjs apps/mobile/tests/installation.test.mjs tests/workflow-resumes.test.mjs tests/explications.test.mjs tests/budget-calcule.test.mjs apps/mobile/tests/outils.test.mjs apps/mobile/tests/projets-lecture.test.mjs apps/mobile/tests/reseaux.test.mjs tests/nature-scrutin.test.mjs tests/empreintes.test.mjs tests/empreintes-client.test.mjs tests/garde-commit-bot.test.mjs tests/workflows-securite.test.mjs tests/supply-chain.test.mjs tests/injection-ia.test.mjs apps/mobile/tests/liens.test.mjs tests/langue.test.mjs apps/mobile/tests/decisions-ux.test.mjs tests/sante-donnees.test.mjs apps/mobile/tests/etats-aria.test.mjs apps/mobile/tests/mega-patch-beta.test.mjs apps/mobile/tests/bench-corrections.test.mjs apps/mobile/tests/tablette-p0.test.mjs apps/mobile/tests/v1-2.test.mjs apps/mobile/tests/theme-abonnement.test.mjs apps/mobile/tests/premium-ux.test.mjs tests/sujet-court.test.mjs tests/questions-ecrites.test.mjs tests/deliberations.test.mjs tests/insee.test.mjs tests/magasin-cles.test.mjs tests/briefing.test.mjs tests/explorateur.test.mjs apps/mobile/tests/retour-noms.test.mjs tests/questions-depute.test.mjs tests/issue-scrutin.test.mjs tests/recherche-locale.test.mjs tests/strates.test.mjs tests/cascade-budget.test.mjs tests/votants.test.mjs tests/evolution-empilee.test.mjs tests/extrait-intitule.test.mjs tests/arrondi-votes.test.mjs tests/effectifs-groupes.test.mjs tests/amendements.test.mjs tests/verifier-collectes.test.mjs tests/veille-citoyenne.test.mjs tests/sources-md.test.mjs tests/deliberations-siren.test.mjs
+        run: node --test --test-concurrency=1 tests/core.test.mjs tests/titre-en-clair.test.mjs tests/fusionner-pr.test.mjs tests/releve-ancien.test.mjs tests/questions-tranches.test.mjs tests/sites-etat.test.mjs tests/agenda-ancien.test.mjs tests/poids-donnees.test.mjs tests/demarches.test.mjs tests/invariants.test.mjs tests/sante.test.mjs tests/donnees.test.mjs tests/votes-vides.test.mjs tests/profil.test.mjs tests/hemicycle-plan.test.mjs tests/senat.test.mjs tests/senat-travaux.test.mjs tests/vote-vide-site.test.mjs tests/collecte-groupes.test.mjs tests/photos-licences.test.mjs apps/mobile/tests/cibles.test.mjs apps/mobile/tests/recherche-flou.test.mjs apps/mobile/tests/resume-extractif.test.mjs apps/mobile/tests/conformite.test.mjs apps/mobile/tests/onglets.test.mjs apps/mobile/tests/theme.test.mjs apps/mobile/tests/daltonisme.test.mjs apps/mobile/tests/parcours.test.mjs apps/mobile/tests/absences.test.mjs apps/mobile/tests/chaine.test.mjs apps/mobile/tests/dictionnaire.test.mjs apps/mobile/tests/niveaux.test.mjs apps/mobile/tests/vides-dates.test.mjs apps/mobile/tests/theme-proxy.test.mjs tests/repere-du-jour.test.mjs tests/decoupage.test.mjs tests/local-types.test.mjs tests/noms.test.mjs apps/mobile/tests/quiz.test.mjs apps/mobile/tests/pwa.test.mjs apps/mobile/tests/miroir.test.mjs apps/mobile/tests/cloudflare.test.mjs apps/mobile/tests/echelle.test.mjs tests/adresse.test.mjs tests/recherche-commune.test.mjs tests/resumes.test.mjs tests/codes-postaux.test.mjs tests/alerte-collecte.test.mjs tests/veille-collecte.test.mjs tests/resumes-clairs.test.mjs tests/generer-resumes.test.mjs tests/textes-officiels.test.mjs tests/paris-arrondissements.test.mjs apps/mobile/tests/appui.test.mjs apps/mobile/tests/avis.test.mjs apps/mobile/tests/polices.test.mjs apps/mobile/tests/domaine.test.mjs apps/mobile/tests/seo.test.mjs apps/mobile/tests/installation.test.mjs tests/workflow-resumes.test.mjs tests/explications.test.mjs tests/budget-calcule.test.mjs apps/mobile/tests/outils.test.mjs apps/mobile/tests/projets-lecture.test.mjs apps/mobile/tests/reseaux.test.mjs tests/nature-scrutin.test.mjs tests/empreintes.test.mjs tests/empreintes-client.test.mjs tests/garde-commit-bot.test.mjs tests/workflows-securite.test.mjs tests/supply-chain.test.mjs tests/injection-ia.test.mjs apps/mobile/tests/liens.test.mjs tests/langue.test.mjs apps/mobile/tests/decisions-ux.test.mjs tests/sante-donnees.test.mjs apps/mobile/tests/etats-aria.test.mjs apps/mobile/tests/mega-patch-beta.test.mjs apps/mobile/tests/bench-corrections.test.mjs apps/mobile/tests/tablette-p0.test.mjs apps/mobile/tests/v1-2.test.mjs apps/mobile/tests/theme-abonnement.test.mjs apps/mobile/tests/premium-ux.test.mjs tests/sujet-court.test.mjs tests/questions-ecrites.test.mjs tests/deliberations.test.mjs tests/insee.test.mjs tests/magasin-cles.test.mjs tests/briefing.test.mjs tests/explorateur.test.mjs apps/mobile/tests/retour-noms.test.mjs tests/questions-depute.test.mjs tests/issue-scrutin.test.mjs tests/recherche-locale.test.mjs tests/strates.test.mjs tests/cascade-budget.test.mjs tests/votants.test.mjs tests/evolution-empilee.test.mjs tests/extrait-intitule.test.mjs tests/arrondi-votes.test.mjs tests/effectifs-groupes.test.mjs tests/amendements.test.mjs tests/verifier-collectes.test.mjs tests/veille-citoyenne.test.mjs tests/sources-md.test.mjs tests/deliberations-siren.test.mjs
 
       - name: Construire l'application (iOS, Android, web)
         working-directory: mono/apps/mobile
@@ -129,137 +124,10 @@ jobs:
           for i in $(seq 1 20); do curl -sf http://localhost:8811/ >/dev/null && break; sleep 0.5; done
           node apps/mobile/tests/webkit-iphone-web.mjs http://localhost:8811 apps/mobile/captures
 
-      - name: Parcours dans un navigateur (360 / 390 / 430 px, pannes)
+      - name: Cartes de partage (story 1080 x 1920, logo, contraste, source)
         run: |
           npx playwright install --with-deps chromium
-          node scripts/serveur-statique.mjs apps/mobile/dist-web 8811 &
-          for i in $(seq 1 20); do curl -sf http://localhost:8811/ >/dev/null && break; sleep 0.5; done
-          node apps/mobile/tests/parcours-web.mjs http://localhost:8811 apps/mobile/captures
-          node apps/mobile/tests/commune-web.mjs http://localhost:8811
-          node apps/mobile/tests/reseau-lent-web.mjs http://localhost:8811
-          node apps/mobile/tests/recherche-web.mjs http://localhost:8811
-          node apps/mobile/tests/elections-web.mjs http://localhost:8811
-          node apps/mobile/tests/partage-texte-web.mjs http://localhost:8811
-          node apps/mobile/tests/partage-image-web.mjs http://localhost:8811
-          node apps/mobile/tests/partage-reseaux-web.mjs http://localhost:8811
-          node apps/mobile/tests/entetes-montants-web.mjs http://localhost:8811
-          node apps/mobile/tests/onboarding-web.mjs http://localhost:8811
-          node apps/mobile/tests/hotfix-ux-web.mjs http://localhost:8811
-          node apps/mobile/tests/fix-web-web.mjs http://localhost:8811
-          node apps/mobile/tests/adresse-web.mjs http://localhost:8811
-          node apps/mobile/tests/en-clair-web.mjs http://localhost:8811
-          node apps/mobile/tests/barre-ios-web.mjs http://localhost:8811
-          node apps/mobile/tests/quiz-ecran-web.mjs http://localhost:8811
-          node apps/mobile/tests/accueil-refonte-web.mjs http://localhost:8811
-          node apps/mobile/tests/accueil-compact-web.mjs http://localhost:8811
-          node apps/mobile/tests/calendrier-themes-web.mjs http://localhost:8811
-          node apps/mobile/tests/ux-p0-web.mjs http://localhost:8811 apps/mobile/captures
-          node apps/mobile/tests/vos-elus-web.mjs http://localhost:8811
-          node apps/mobile/tests/clavier-liens-web.mjs http://localhost:8811
-          node apps/mobile/tests/noms-accessibles-web.mjs http://localhost:8811
-          node apps/mobile/tests/recherche-attente-web.mjs http://localhost:8811
-          node apps/mobile/tests/annuaire-senateurs-web.mjs http://localhost:8811
-          node apps/mobile/tests/a11y-web.mjs http://localhost:8811
-          node apps/mobile/tests/voix-web.mjs http://localhost:8811
-          node apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811
-          node apps/mobile/tests/refonte-pouvoirs-web.mjs http://localhost:8811
-          node apps/mobile/tests/calendrier-v2-web.mjs http://localhost:8811
-          node apps/mobile/tests/agenda-ancien-web.mjs http://localhost:8811
-          node apps/mobile/tests/releve-ancien-web.mjs http://localhost:8811
-          node apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811
-          # 16/12/2026 (brief UI/UX, chantier 1) : un titre court qui dépasse deux lignes (police 24 px, 320 px) a « Lire tout ».
-          node apps/mobile/tests/titres-mesure-web.mjs http://localhost:8811
-          node apps/mobile/tests/trois-secondes-web.mjs http://localhost:8811
-          # 16/12/2026 (brief UI/UX, chantier 1) : sur les écrans principaux, aucun texte coupé sans « Lire tout » ni lien qui le porte.
-          node apps/mobile/tests/troncature-partout-web.mjs http://localhost:8811
-          node apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811
-          node apps/mobile/tests/questions-ecrites-web.mjs http://localhost:8811
-          node apps/mobile/tests/questions-depute-web.mjs http://localhost:8811
-          node apps/mobile/tests/resultat-votes-web.mjs http://localhost:8811
-          node apps/mobile/tests/deliberations-web.mjs http://localhost:8811
-          node apps/mobile/tests/contexte-commune-web.mjs http://localhost:8811
-          node apps/mobile/tests/pastilles-bureau-web.mjs http://localhost:8811
-          node apps/mobile/tests/interactions-web.mjs http://localhost:8811
-          node apps/mobile/tests/qui-decide-court-web.mjs http://localhost:8811
-          node apps/mobile/tests/hemicycle-577-web.mjs http://localhost:8811
-          node apps/mobile/tests/hemicycle-web.mjs http://localhost:8811
-          node apps/mobile/tests/fondu-web.mjs http://localhost:8811
-          node apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811
-          node apps/mobile/tests/filet-web.mjs http://localhost:8811
-          node apps/mobile/tests/senat-web.mjs http://localhost:8811
-          # 16/12/2026 (porteur, chantier Sénat) : huit catégories chargées à l'ouverture, source et date, fiche sans compteur.
-          node apps/mobile/tests/senat-travaux-web.mjs http://localhost:8811 apps/mobile/captures
-          node apps/mobile/tests/groupes-grille-web.mjs http://localhost:8811
-          node apps/mobile/tests/groupes-coherence-web.mjs http://localhost:8811
-          node apps/mobile/tests/votants-web.mjs http://localhost:8811
-          node apps/mobile/tests/parlement-filtre-web.mjs http://localhost:8811
-          node apps/mobile/tests/chips-themes-web.mjs http://localhost:8811
-          node apps/mobile/tests/groupe-defilement-web.mjs http://localhost:8811
-          node apps/mobile/tests/recherche-tolerante-web.mjs http://localhost:8811
-          node apps/mobile/tests/simplification-web.mjs http://localhost:8811
-          node apps/mobile/tests/final-polish-web.mjs http://localhost:8811
-          node apps/mobile/tests/fix-iphone-web.mjs http://localhost:8811
-          node apps/mobile/tests/fraicheur-mouvement-web.mjs http://localhost:8811
-          node apps/mobile/tests/mode-web.mjs http://localhost:8811
-          node apps/mobile/tests/avis-web.mjs http://localhost:8811
-          node apps/mobile/tests/bureau-web.mjs http://localhost:8811
-          # 15/12/2026 (porteur) : l'accueil de l'ordinateur à 1 440 x 900 avec deux semaines parlementaires servies par le test.
-          node apps/mobile/tests/bureau-accueil-agenda-web.mjs http://localhost:8811
-          node apps/mobile/tests/idf-premium-web.mjs http://localhost:8811
-          node apps/mobile/tests/desktop-ux-final-web.mjs http://localhost:8811
-          node apps/mobile/tests/hemicycles-bureau-web.mjs http://localhost:8811
-          # 10/12/2026 (porteur, docs/DESIGN.md) : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC.
-          node apps/mobile/tests/design-system-v3-web.mjs http://localhost:8811 apps/mobile/captures
-          # 10/12/2026 (porteur) : l'accueil du téléphone tient en deux écrans (1 688 px à 390 x 844), cibles de 44 px.
-          node apps/mobile/tests/accueil-mobile-hauteur-web.mjs http://localhost:8811 apps/mobile/captures
-          # 16/12/2026 (brief UI/UX, chantier 4) : « Vos élus » sur la carte de la commune, budget condensé, plafond de 1 280 px.
-          node apps/mobile/tests/accueil-elus-web.mjs http://localhost:8811 apps/mobile/captures
-          node apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811
-          node apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
-          node apps/mobile/tests/v1-2-web.mjs http://localhost:8811
-          node apps/mobile/tests/theme-bascule-web.mjs http://localhost:8811
-          # 15/12/2026 (audit V4, R3) : la population du calcul de l'OFGL écrite là où le montant par habitant l'est, téléphone et ordinateur.
-          node apps/mobile/tests/populations-web.mjs http://localhost:8811
-          # 15/12/2026 (audit V4, R2) : la recherche cherche dans les délibérations de la commune et les questions écrites.
-          node apps/mobile/tests/recherche-decisions-web.mjs http://localhost:8811 apps/mobile/captures
-          node apps/mobile/tests/recherche-projets-web.mjs http://localhost:8811
-          node apps/mobile/tests/projets-intitules-web.mjs http://localhost:8811
-          # 16/12/2026 (ADR 0027) : projets aidés, aperçu remonté, titres accentués, filtres, détail dépliable.
-          node apps/mobile/tests/projets-aides-web.mjs http://localhost:8811
-          # 16/12/2026 (porteur, chantier 4.1) : en-tête de la commune compact, contexte replié.
-          node apps/mobile/tests/en-tete-commune-web.mjs http://localhost:8811
-          # 15/12/2026 (audit V4, R9) : le nom des onglets, tel qu'un lecteur d'écran le calcule, sans glyphe d'icône.
-          node apps/mobile/tests/onglets-noms-web.mjs http://localhost:8811
-          node apps/mobile/tests/v1-1-recovery-web.mjs http://localhost:8811
-          node apps/mobile/tests/installation-web.mjs http://localhost:8811
-          node apps/mobile/tests/outils-web.mjs http://localhost:8811
-          node apps/mobile/tests/demarches-web.mjs http://localhost:8811
-          node apps/mobile/tests/sites-etat-web.mjs http://localhost:8811
-          node apps/mobile/tests/budget-clair-web.mjs http://localhost:8811
-          node apps/mobile/tests/alertes-web.mjs http://localhost:8811
-          node apps/mobile/tests/navigation-bureau-web.mjs http://localhost:8811
-          node apps/mobile/tests/info-bulle-web.mjs http://localhost:8811
-          node apps/mobile/tests/explorateur-web.mjs http://localhost:8811
-          node apps/mobile/tests/comparaison-strate-web.mjs http://localhost:8811
-          node apps/mobile/tests/cascade-budget-web.mjs http://localhost:8811
-          node apps/mobile/tests/evolution-budget-web.mjs http://localhost:8811
-          node apps/mobile/tests/briefing-web.mjs http://localhost:8811
-          node apps/mobile/tests/audit-ui-web.mjs http://localhost:8811 apps/mobile/captures/audit
-          # 13/11/2026 : refonte UX (ordre de la page commune, Paris, en-tete de Finances, FAQ, Repere du jour).
-          node apps/mobile/tests/refonte-web.mjs http://localhost:8811
-          # PWA : une copie de l'export recoit le manifeste et le service worker, puis on coupe le reseau.
-          cp -r apps/mobile/dist-web apps/mobile/dist-pwa
-          node apps/mobile/scripts/pwa.mjs apps/mobile/dist-pwa
-          node scripts/serveur-statique.mjs apps/mobile/dist-pwa 8812 &
-          for i in $(seq 1 20); do curl -sf http://localhost:8812/ >/dev/null && break; sleep 0.5; done
-          node apps/mobile/tests/pwa-web.mjs http://localhost:8812
-          # 23/11/2026 : polices woff2 reduites et plafonds du premier ecran (audit pre-beta M1).
-          node apps/mobile/tests/poids-web.mjs http://localhost:8812
-          # 12/11/2026 : marges de securite de l'iPhone, emulees (34 px) sur le build PWA.
-          node apps/mobile/tests/marges-ios-web.mjs http://localhost:8812
-
-      - name: Cartes de partage (story 1080 x 1920, logo, contraste, source)
-        run: node apps/mobile/tests/partage-story-web.mjs http://localhost:8811 apps/mobile/captures
+          node apps/mobile/tests/partage-story-web.mjs http://localhost:8811 apps/mobile/captures
 
       - name: Meme verite sur le site et dans l'application
         # Pour cinq communes representatives, le maire, les adjoints, la
@@ -278,7 +146,214 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: mobile-captures
+          name: mobile-captures-socle
           path: mono/apps/mobile/captures
           retention-days: 7
           if-no-files-found: ignore
+
+  parcours:
+    runs-on: ubuntu-24.04
+    # 45 min de parcours mesurees le 22/12/2026, reparties. Si une part depasse encore, augmenter PARTIES et `partie`, pas la limite.
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        partie: [0, 1, 2, 3]
+    env:
+      PARTIES: "4"
+      PARTIE: ${{ matrix.partie }}
+    defaults:
+      run:
+        working-directory: mono
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mono/apps/mobile/package-lock.json
+
+      - name: Installer l'application (verrou exact)
+        working-directory: mono/apps/mobile
+        run: npm ci --no-audit --no-fund
+
+      - name: Extraire les donnees du depot (hors reseau)
+        run: |
+          APP=$(cd .. && ls -1 app_repere_v18_*.html | grep -v '\.bak$' | sort -V | tail -1)
+          echo "fichier autonome : $APP"
+          node scripts/extract-html.js "../$APP" ./data
+
+      - name: Construire le site (deux invariants relisent sa sortie)
+        run: |
+          corepack enable pnpm
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Construire l'application (web seulement)
+        working-directory: mono/apps/mobile
+        env:
+          CI: "1"
+          EXPO_OFFLINE: "1"
+          EXPO_PUBLIC_CONTACT_EMAIL: "repere0@protonmail.com"
+        run: |
+          EXPO_PUBLIC_REPERE_DONNEES=/data npx expo export --platform web --output-dir dist-web
+          cp -r ../../data dist-web/data
+
+      - name: Parcours dans un navigateur (360 / 390 / 430 px, pannes)
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/serveur-statique.mjs apps/mobile/dist-web 8811 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8811/ >/dev/null && break; sleep 0.5; done
+          # `p` : un parcours sur PARTIES pour cette tache, dans l'ordre de la liste. La liste reste unique : ajouter une ligne suffit.
+          n=0
+          p() { n=$((n + 1)); if [ $((n % PARTIES)) -eq "$PARTIE" ]; then echo "::group::$1"; node "$@"; echo "::endgroup::"; echo "$1 : ${SECONDS} s"; fi; }
+          p apps/mobile/tests/parcours-web.mjs http://localhost:8811 apps/mobile/captures
+          p apps/mobile/tests/commune-web.mjs http://localhost:8811
+          p apps/mobile/tests/reseau-lent-web.mjs http://localhost:8811
+          p apps/mobile/tests/recherche-web.mjs http://localhost:8811
+          p apps/mobile/tests/elections-web.mjs http://localhost:8811
+          p apps/mobile/tests/partage-texte-web.mjs http://localhost:8811
+          p apps/mobile/tests/partage-image-web.mjs http://localhost:8811
+          p apps/mobile/tests/partage-reseaux-web.mjs http://localhost:8811
+          p apps/mobile/tests/entetes-montants-web.mjs http://localhost:8811
+          p apps/mobile/tests/onboarding-web.mjs http://localhost:8811
+          p apps/mobile/tests/hotfix-ux-web.mjs http://localhost:8811
+          p apps/mobile/tests/fix-web-web.mjs http://localhost:8811
+          p apps/mobile/tests/adresse-web.mjs http://localhost:8811
+          p apps/mobile/tests/en-clair-web.mjs http://localhost:8811
+          p apps/mobile/tests/barre-ios-web.mjs http://localhost:8811
+          p apps/mobile/tests/quiz-ecran-web.mjs http://localhost:8811
+          p apps/mobile/tests/accueil-refonte-web.mjs http://localhost:8811
+          p apps/mobile/tests/accueil-compact-web.mjs http://localhost:8811
+          p apps/mobile/tests/calendrier-themes-web.mjs http://localhost:8811
+          p apps/mobile/tests/ux-p0-web.mjs http://localhost:8811 apps/mobile/captures
+          p apps/mobile/tests/vos-elus-web.mjs http://localhost:8811
+          p apps/mobile/tests/clavier-liens-web.mjs http://localhost:8811
+          p apps/mobile/tests/noms-accessibles-web.mjs http://localhost:8811
+          p apps/mobile/tests/recherche-attente-web.mjs http://localhost:8811
+          p apps/mobile/tests/annuaire-senateurs-web.mjs http://localhost:8811
+          p apps/mobile/tests/a11y-web.mjs http://localhost:8811
+          p apps/mobile/tests/voix-web.mjs http://localhost:8811
+          p apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811
+          p apps/mobile/tests/refonte-pouvoirs-web.mjs http://localhost:8811
+          p apps/mobile/tests/calendrier-v2-web.mjs http://localhost:8811
+          p apps/mobile/tests/agenda-ancien-web.mjs http://localhost:8811
+          p apps/mobile/tests/releve-ancien-web.mjs http://localhost:8811
+          p apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811
+          # 16/12/2026 (brief UI/UX, chantier 1) : un titre court qui dépasse deux lignes (police 24 px, 320 px) a « Lire tout ».
+          p apps/mobile/tests/titres-mesure-web.mjs http://localhost:8811
+          p apps/mobile/tests/trois-secondes-web.mjs http://localhost:8811
+          # 16/12/2026 (brief UI/UX, chantier 1) : sur les écrans principaux, aucun texte coupé sans « Lire tout » ni lien qui le porte.
+          p apps/mobile/tests/troncature-partout-web.mjs http://localhost:8811
+          p apps/mobile/tests/mega-patch-v3-web.mjs http://localhost:8811
+          p apps/mobile/tests/questions-ecrites-web.mjs http://localhost:8811
+          p apps/mobile/tests/questions-depute-web.mjs http://localhost:8811
+          p apps/mobile/tests/resultat-votes-web.mjs http://localhost:8811
+          p apps/mobile/tests/deliberations-web.mjs http://localhost:8811
+          p apps/mobile/tests/contexte-commune-web.mjs http://localhost:8811
+          p apps/mobile/tests/pastilles-bureau-web.mjs http://localhost:8811
+          p apps/mobile/tests/interactions-web.mjs http://localhost:8811
+          p apps/mobile/tests/qui-decide-court-web.mjs http://localhost:8811
+          p apps/mobile/tests/hemicycle-577-web.mjs http://localhost:8811
+          p apps/mobile/tests/hemicycle-web.mjs http://localhost:8811
+          p apps/mobile/tests/fondu-web.mjs http://localhost:8811
+          p apps/mobile/tests/parcours-citoyen-web.mjs http://localhost:8811
+          p apps/mobile/tests/filet-web.mjs http://localhost:8811
+          p apps/mobile/tests/senat-web.mjs http://localhost:8811
+          # 16/12/2026 (porteur, chantier Sénat) : huit catégories chargées à l'ouverture, source et date, fiche sans compteur.
+          p apps/mobile/tests/senat-travaux-web.mjs http://localhost:8811 apps/mobile/captures
+          p apps/mobile/tests/groupes-grille-web.mjs http://localhost:8811
+          p apps/mobile/tests/groupes-coherence-web.mjs http://localhost:8811
+          p apps/mobile/tests/votants-web.mjs http://localhost:8811
+          p apps/mobile/tests/parlement-filtre-web.mjs http://localhost:8811
+          p apps/mobile/tests/chips-themes-web.mjs http://localhost:8811
+          p apps/mobile/tests/groupe-defilement-web.mjs http://localhost:8811
+          p apps/mobile/tests/recherche-tolerante-web.mjs http://localhost:8811
+          p apps/mobile/tests/simplification-web.mjs http://localhost:8811
+          p apps/mobile/tests/final-polish-web.mjs http://localhost:8811
+          p apps/mobile/tests/fix-iphone-web.mjs http://localhost:8811
+          p apps/mobile/tests/fraicheur-mouvement-web.mjs http://localhost:8811
+          p apps/mobile/tests/mode-web.mjs http://localhost:8811
+          p apps/mobile/tests/avis-web.mjs http://localhost:8811
+          p apps/mobile/tests/bureau-web.mjs http://localhost:8811
+          # 15/12/2026 (porteur) : l'accueil de l'ordinateur à 1 440 x 900 avec deux semaines parlementaires servies par le test.
+          p apps/mobile/tests/bureau-accueil-agenda-web.mjs http://localhost:8811
+          p apps/mobile/tests/idf-premium-web.mjs http://localhost:8811
+          p apps/mobile/tests/desktop-ux-final-web.mjs http://localhost:8811
+          p apps/mobile/tests/hemicycles-bureau-web.mjs http://localhost:8811
+          # 10/12/2026 (porteur, docs/DESIGN.md) : liens sans ambre, aucun défilement dans une carte, menu Options, introduction PC.
+          p apps/mobile/tests/design-system-v3-web.mjs http://localhost:8811 apps/mobile/captures
+          # 10/12/2026 (porteur) : l'accueil du téléphone tient en deux écrans (1 688 px à 390 x 844), cibles de 44 px.
+          p apps/mobile/tests/accueil-mobile-hauteur-web.mjs http://localhost:8811 apps/mobile/captures
+          # 16/12/2026 (brief UI/UX, chantier 4) : « Vos élus » sur la carte de la commune, budget condensé, plafond de 1 280 px.
+          p apps/mobile/tests/accueil-elus-web.mjs http://localhost:8811 apps/mobile/captures
+          p apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811
+          p apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
+          p apps/mobile/tests/v1-2-web.mjs http://localhost:8811
+          p apps/mobile/tests/theme-bascule-web.mjs http://localhost:8811
+          # 15/12/2026 (audit V4, R3) : la population du calcul de l'OFGL écrite là où le montant par habitant l'est, téléphone et ordinateur.
+          p apps/mobile/tests/populations-web.mjs http://localhost:8811
+          # 15/12/2026 (audit V4, R2) : la recherche cherche dans les délibérations de la commune et les questions écrites.
+          p apps/mobile/tests/recherche-decisions-web.mjs http://localhost:8811 apps/mobile/captures
+          p apps/mobile/tests/recherche-projets-web.mjs http://localhost:8811
+          p apps/mobile/tests/projets-intitules-web.mjs http://localhost:8811
+          # 16/12/2026 (ADR 0027) : projets aidés, aperçu remonté, titres accentués, filtres, détail dépliable.
+          p apps/mobile/tests/projets-aides-web.mjs http://localhost:8811
+          # 16/12/2026 (porteur, chantier 4.1) : en-tête de la commune compact, contexte replié.
+          p apps/mobile/tests/en-tete-commune-web.mjs http://localhost:8811
+          # 15/12/2026 (audit V4, R9) : le nom des onglets, tel qu'un lecteur d'écran le calcule, sans glyphe d'icône.
+          p apps/mobile/tests/onglets-noms-web.mjs http://localhost:8811
+          p apps/mobile/tests/v1-1-recovery-web.mjs http://localhost:8811
+          p apps/mobile/tests/installation-web.mjs http://localhost:8811
+          p apps/mobile/tests/outils-web.mjs http://localhost:8811
+          p apps/mobile/tests/demarches-web.mjs http://localhost:8811
+          p apps/mobile/tests/sites-etat-web.mjs http://localhost:8811
+          p apps/mobile/tests/budget-clair-web.mjs http://localhost:8811
+          p apps/mobile/tests/alertes-web.mjs http://localhost:8811
+          p apps/mobile/tests/navigation-bureau-web.mjs http://localhost:8811
+          p apps/mobile/tests/info-bulle-web.mjs http://localhost:8811
+          p apps/mobile/tests/explorateur-web.mjs http://localhost:8811
+          p apps/mobile/tests/comparaison-strate-web.mjs http://localhost:8811
+          p apps/mobile/tests/cascade-budget-web.mjs http://localhost:8811
+          p apps/mobile/tests/evolution-budget-web.mjs http://localhost:8811
+          p apps/mobile/tests/briefing-web.mjs http://localhost:8811
+          p apps/mobile/tests/audit-ui-web.mjs http://localhost:8811 apps/mobile/captures/audit
+          # 13/11/2026 : refonte UX (ordre de la page commune, Paris, en-tete de Finances, FAQ, Repere du jour).
+          p apps/mobile/tests/refonte-web.mjs http://localhost:8811
+          # PWA : une copie de l'export recoit le manifeste et le service worker, puis on coupe le reseau.
+          cp -r apps/mobile/dist-web apps/mobile/dist-pwa
+          node apps/mobile/scripts/pwa.mjs apps/mobile/dist-pwa
+          node scripts/serveur-statique.mjs apps/mobile/dist-pwa 8812 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8812/ >/dev/null && break; sleep 0.5; done
+          p apps/mobile/tests/pwa-web.mjs http://localhost:8812
+          # 23/11/2026 : polices woff2 reduites et plafonds du premier ecran (audit pre-beta M1).
+          p apps/mobile/tests/poids-web.mjs http://localhost:8812
+          # 12/11/2026 : marges de securite de l'iPhone, emulees (34 px) sur le build PWA.
+          p apps/mobile/tests/marges-ios-web.mjs http://localhost:8812
+
+      - name: Garder les captures des parcours
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-captures-${{ matrix.partie }}
+          path: mono/apps/mobile/captures
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Un seul resultat a lire, sous le nom d'avant : rouge si une part est rouge, coupee ou absente.
+  mobile:
+    needs: [socle, parcours]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Toutes les parts sont vertes
+        env:
+          SOCLE: ${{ needs.socle.result }}
+          PARCOURS: ${{ needs.parcours.result }}
+        run: |
+          echo "socle : $SOCLE ; parcours : $PARCOURS"
+          [ "$SOCLE" = success ] && [ "$PARCOURS" = success ]

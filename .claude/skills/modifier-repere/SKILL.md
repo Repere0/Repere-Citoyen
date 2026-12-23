@@ -45,5 +45,7 @@ description: Toute modification du code ou des données de Repère (mono/, outil
   (contrôles ajoutés, garde cassée), le poids. Pas de résumé flatteur.
 - Pousser la branche, ouvrir une PR vers `main`, **ne jamais la fusionner** sans le
   porteur. Une PR dont l'épreuve est rouge ne se fusionne pas.
+- « clean » n'est pas « prêt » (porteur, 23/12/2026) : après l'accord, fusionner par `node outils/fusionner_pr.mjs <n>
+  --fusionner`, qui exige tous les workflows du commit de tête terminés et verts, épreuve et CI mobile comprises.
 - Si le changement rend faux une ligne de `CLAUDE.md` ou de `CONTEXTE_PROJET.md`,
   la corriger dans la même PR.
