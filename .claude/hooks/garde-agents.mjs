@@ -50,8 +50,10 @@ function jugerMots(mots, renfort, prof) {
   }
   const regle = ecritUneRegle(nom, a, mots) && (renfort ? REFUS("Un renfort ne modifie pas les règles.") : ACCORD("Cette commande modifie un fichier qui porte les règles du produit ou des agents. La lancer ?"));
   if (regle) return regle;
-  if (["bash", "sh", "zsh", "eval", "xargs", "powershell", "pwsh", "cmd"].includes(nom) && prof < 3)
+  if (["bash", "sh", "zsh", "eval", "xargs", "powershell", "pwsh", "cmd"].includes(nom)) {
+    if (prof >= 3) return REFUS("Commande trop imbriquée pour être relue : l'écrire directement.");
     return pire(a.filter(x => /\s/.test(x)).map(x => juger1(x, renfort, prof + 1)).concat(nom === "eval" || nom === "xargs" ? jugerMots(a.filter(x => !x.startsWith("-")), renfort, prof + 1) : []));
+  }
   if (["npx", "pnpm", "yarn", "npm", "bunx"].includes(nom)) {
     const i = a.findIndex(x => /^(wrangler|netlify|netlify-cli)(@|$)/.test(x));
     return i >= 0 ? jugerMots(["wrangler", ...a.slice(i + 1)], renfort, prof) : null;
@@ -131,7 +133,7 @@ function juger1(texte, renfort, prof = 0) {
 export function juger(e) {
   const nom = e.tool_name || "", i = e.tool_input || {};
   if (nom === "Bash" || nom === "PowerShell") return juger1(String(i.command || ""), Boolean(e.agent_type));
-  if (nom.startsWith("mcp__") && /merge_pull|create_deployment|request_promote|request_rollback|push_files|create_or_update_file|_secret/i.test(nom)) return REFUS("Fusion, déploiement, secrets et écriture directe par un connecteur : réservés au porteur.");
+  if (nom.startsWith("mcp__") && /merge_pull|auto_merge|project_env|assign_alias|create_deployment|request_promote|request_rollback|push_files|create_or_update_file|_secret/i.test(nom)) return REFUS("Fusion, déploiement, secrets et écriture directe par un connecteur : réservés au porteur.");
   const f = String(i.file_path || i.notebook_path || "").replace(/\\/g, "/");
   if (/^(Edit|Write|NotebookEdit)$/.test(nom) && /(^|\/)(CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.claude\/.*|outils\/mistral\/tarifs\.json)$/.test(f)) return ACCORD("Ce fichier porte les règles du produit ou des agents. Le modifier ?");
   return null;

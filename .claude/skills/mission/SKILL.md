@@ -17,6 +17,7 @@ Seulement pour un choix difficile à défaire, un fait contestable ou une règle
 - Écrire d'abord son propre avis, en deux lignes, dans ses notes.
 - Appeler l'outil `demander_avis` du connecteur `mistral` avec une question neutre, **sans donner cet avis**. Joindre les pièces par `fichiers` ou `base`, sans les recopier.
 - `courant` par défaut ; `audit` pour l'architecture, la sécurité ou la méthode d'un chiffre.
+- Vérifier chaque objection dans le code avant de la retenir : au premier essai (23/12), Small a eu deux objections justes sur trois, un contresens, et a manqué les trous les plus graves. Son avis complète une relecture, il ne la remplace pas.
 - Comparer. Un désaccord se tranche par un test ou une source officielle, jamais par le nombre d'IA d'accord.
 - Mistral refuse (plafond, crédit, réseau) : continuer sans lui et l'écrire dans le rapport.
 

@@ -59,7 +59,7 @@ test("une apostrophe dans un bloc de texte ne cache pas la commande qui suit ; u
 test("les connecteurs : lire un déploiement passe, le lancer non", () => {
   const c = n => juger({ tool_name: n, tool_input: {} })?.decision ?? "laisse";
   for (const n of ["mcp__Vercel__get_deployment", "mcp__Vercel__list_deployments", "mcp__mistral__demander_avis"]) assert.equal(c(n), "laisse", n);
-  for (const n of ["mcp__Vercel__create_deployment", "mcp__Vercel__request_promote", "mcp__github__push_files"]) assert.equal(c(n), "deny", n);
+  for (const n of ["mcp__Vercel__create_deployment", "mcp__Vercel__request_promote", "mcp__github__push_files", "mcp__github__enable_pr_auto_merge", "mcp__Vercel__create_project_env", "mcp__Vercel__assign_alias"]) assert.equal(c(n), "deny", n);
 });
 test("contournements trouvés à l'essai du 23/12 : options déplacées, enrobage, réglages réécrits par une commande", () => {
   for (const c of ["gh pr -R a/b merge 3", "gh pr --repo=a/b merge 3", "gh --repo=a/b pr merge 3", "timeout 60 gh pr merge 3", "timeout -k 5 60 git push origin main",
@@ -68,4 +68,9 @@ test("contournements trouvés à l'essai du 23/12 : options déplacées, enrobag
     "cat x | tee .claude/settings.json", "cp /tmp/x .claude/settings.json", "mv .claude/hooks /tmp", "rm -rf .claude", "rm AGENTS.md", "git checkout main -- .claude/settings.json",
     "python3 -c 'open(\".claude/settings.json\",\"w\")'"]) { assert.equal(sh(c), "ask", c); assert.equal(sh(c, "qa-independant"), "deny", c + " (renfort)"); }
   for (const c of ["cat .claude/settings.json", "sed -n 1,20p CLAUDE.md", "grep -n deny .claude/settings.json > /tmp/x", "cp CLAUDE.md /tmp/copie.md", "timeout 60 pnpm test", "gh pr -R a/b view 3", "node outils/derive_contexte.mjs 2>&1"]) assert.equal(sh(c), "laisse", c);
+});
+test("imbrication trop profonde pour être lue : refusée, jamais laissée en silence", () => {
+  let c = "gh pr merge 3";
+  for (let i = 1; i <= 6; i++) { c = `bash -c ${JSON.stringify(c)}`; assert.equal(sh(c), "deny", `${i} niveau(x)`); }
+  assert.equal(sh("bash -c 'pnpm test'"), "laisse");
 });
