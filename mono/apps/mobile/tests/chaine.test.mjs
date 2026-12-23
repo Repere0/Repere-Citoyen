@@ -244,3 +244,18 @@ test("source des élus : chaque date est écrite pour ce qu'elle couvre (maires,
   const r = srcElus({ ...base, locaux: { ...locaux, regions_maj: null } }).usage;
   assert.match(r, /Intercommunalités et conseils départementaux : table publiée le 20 novembre 2026, relevée par Repère le 2 décembre 2026\. Conseils régionaux : version du 11 août 2026\./);
 });
+
+/* LES PARCOURS EN PARALLÈLE (22/12/2026, #207) : chaque partie lance sa part de la même liste. Un parcours lancé hors de
+ * `p` tournerait quatre fois ; un numéro de partie oublié laisserait un quart des tests sans lancement, CI verte. */
+test("mobile.yml : les parts couvrent toute la liste, et le résultat unique attend tout le monde", () => {
+  const yml = lire(join(DEPOT, ".github", "workflows", "mobile.yml"));
+  const parties = Number(/^ {6}PARTIES: "?(\d+)"?$/m.exec(yml)?.[1]);
+  assert.deepEqual(JSON.parse(/partie: (\[[\d, ]+\])/.exec(yml)?.[1] || "[]"), Array.from({ length: parties }, (_, i) => i), "une partie manque ou se répète");
+  const bloc = yml.slice(yml.indexOf("- name: Parcours dans un navigateur"), yml.indexOf("- name: Garder les captures des parcours"));
+  const lignes = bloc.split("\n").map((l) => l.trim());
+  assert.ok(lignes.filter((l) => /^p apps\/mobile\/tests\/\S+-web\.mjs /.test(l)).length > 90, "la liste des parcours n'est plus lue");
+  assert.deepEqual(lignes.filter((l) => /^node apps\/mobile\/tests\//.test(l)), [], "parcours lancé hors de la répartition");
+  const fin = yml.slice(yml.indexOf("\n  mobile:\n"));
+  assert.match(fin, /needs: \[socle, parcours\]/);
+  assert.match(fin, /if: always\(\)/, "sans always(), un échec laisserait le résultat « ignoré », donc accepté");
+});
