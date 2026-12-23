@@ -178,6 +178,12 @@ export function adresseQuestionEcriteLot(lot) {
   return `${BASE_DONNEES}/questions-ecrites/${lotPadded}.json`;
 }
 export function adresseScrutinsIndex() { return `${BASE_DONNEES}/scrutins-index.json`; }
+export function adresseScrutinsTranche(tranche) {
+  const n = Number(tranche);
+  if (tranche === null || tranche === undefined || String(tranche).trim() === "" || !Number.isInteger(n) || n < 0 || n > 9999) throw new Error("tranche de scrutins invalide : " + tranche);
+  const lotPadded = String(n).padStart(4, "0");
+  return `${BASE_DONNEES}/scrutins-tranches/${lotPadded}.json`;
+}
 export function adresseScrutinLot(lot) {
   /* Number("") et Number(null) valent 0 : une absence ne doit JAMAIS tomber sur le lot 0000. */
   if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de scrutin invalide : " + lot);
@@ -730,18 +736,21 @@ export async function chargerQuestionGouvernementLot(lot, { delaiMs = 8000 } = {
 /* L'index des questions ecrites (22/12/2026) : la tete porte les plus recentes ; les tranches portent tout, demandees trois
    par trois et seulement si `complet`. Une tranche manque : la liste n'est pas dite complete, elle est en echec. Un index
    d'avant le decoupage (sans `tranches`) est deja entier. */
-export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = true } = {}) {
-  const tete = await chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+async function reunirTranches(tete, liste, charger) {
   const n = tete.donnees ? Number(tete.donnees.tranches) || 0 : 0;
-  if (!complet || !n) return tete;
+  if (!n) return tete;
   const morceaux = [];
   for (let i = 0; i < n; i += 3) {
-    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(k => chargerQuestionsEcritesTranche(k, { delaiMs })));
-    const rate = lot.find(r => !r.donnees || !Array.isArray(r.donnees.questions));
+    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(charger));
+    const rate = lot.find(r => !r.donnees || !Array.isArray(r.donnees[liste]));
     if (rate) return { etat: rate.etat === ETATS.SERVI ? ETATS.ECHEC : rate.etat, donnees: null, raison: "tranche manquante" };
-    morceaux.push(...lot.map(r => r.donnees.questions));
+    morceaux.push(...lot.map(r => r.donnees[liste]));
   }
-  return { ...tete, donnees: { ...tete.donnees, questions: morceaux.flat() } };
+  return { ...tete, donnees: { ...tete.donnees, [liste]: morceaux.flat() } };
+}
+export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = true } = {}) {
+  const tete = await chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+  return complet ? reunirTranches(tete, "questions", k => chargerQuestionsEcritesTranche(k, { delaiMs })) : tete;
 }
 export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = {}) {
   return chargerSocle("socle:QET:" + String(lot), adresseQuestionsEcritesTranche(lot), delaiMs);
@@ -749,8 +758,13 @@ export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = 
 export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);
 }
-export async function chargerScrutinsIndex({ delaiMs = 8000 } = {}) {
-  return chargerSocle("socle:SOI", adresseScrutinsIndex(), delaiMs);
+/* 23/12/2026 (#212) : meme decoupage que les questions ecrites. */
+export async function chargerScrutinsIndex({ delaiMs = 20000, complet = true } = {}) {
+  const tete = await chargerSocle("socle:SOI", adresseScrutinsIndex(), delaiMs);
+  return complet ? reunirTranches(tete, "scrutins", k => chargerScrutinsTranche(k, { delaiMs })) : tete;
+}
+export async function chargerScrutinsTranche(lot, { delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:SOIT:" + String(lot), adresseScrutinsTranche(lot), delaiMs);
 }
 export async function chargerScrutinLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SOLT:" + String(lot), adresseScrutinLot(lot), delaiMs);

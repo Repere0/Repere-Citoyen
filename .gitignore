@@ -44,6 +44,7 @@ mono/scripts/elus-locaux.json
 # servis par Netlify, jamais conserves dans l'historique Git.
 mono/scripts/scrutins-index.json
 mono/scripts/scrutins-details/
+mono/scripts/scrutins-tranches/
 mono/scripts/questions-gouvernement-index.json
 mono/scripts/questions-gouvernement/
 mono/scripts/questions-ecrites-index.json

@@ -56,6 +56,47 @@ for (const [w, h] of [[390, 844], [412, 823], [1440, 900]]) for (const [nom, ret
   ok(await page.getByText("Les votes de l'Assemblée").first().isVisible() && await absente.count() === 0, "pendant la lecture : aucune absence affirmée");
   await ctx.close();
 }
+/* 5. L'index découpé : les récents à l'arrivée ; le reste pour chercher, filtrer, ou ouvrir un ancien scrutin. */
+{
+  const tout = Array.from({ length: 30 }, (_, i) => ({ ...index.scrutins[0], n: String(i + 1), t: i === 1 ? "la motion de censure la plus ancienne" : `ESSAI : l'ensemble du projet de loi numéro ${i + 1}`, lot: 0 }));
+  const tete = { ...index, total_publics: 30, tranches: 3, scrutins: tout.slice(-10) };
+  const fiche = x => ({ ...x, u: x.url, groupes: [] });
+  const servir = async (chemin, { panne = false, attente = 0 } = {}) => {
+    const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+    await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })));
+    const etat = { tranches: 0, lots: 0, panne };
+    await ctx.route("**/data/**", async r => {
+      const p = new URL(r.request().url()).pathname.split("/data/")[1], t = /^scrutins-tranches\/000(\d)/.exec(p);
+      if (p === "empreintes.json") return r.fulfill({ status: 404, body: "" });
+      if (p === "scrutins-index.json") return r.fulfill({ json: tete });
+      if (t) { etat.tranches++; await new Promise(x => setTimeout(x, attente)); return etat.panne ? r.fulfill({ status: 404, body: "" }) : r.fulfill({ json: { v: 1, source: SOURCE, tranche: +t[1], scrutins: tout.slice(t[1] * 10, t[1] * 10 + 10) } }); }
+      if (p === "scrutins-details/0000.json") { etat.lots++; return r.fulfill({ json: { v: 1, source: SOURCE, scrutins: tout.map(fiche) } }); }
+      return r.continue();
+    });
+    const page = await ctx.newPage(); await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1000);
+    return { ctx, page, etat };
+  };
+  const cartes = page => page.getByRole("button", { name: /^Scrutin n°/ });
+  {
+    const { ctx, page, etat } = await servir("/scrutins", { attente: 1500 });
+    ok(etat.tranches === 0 && await cartes(page).count() === 10 && /30/.test(await page.getByTestId("liste-scrutins").innerText()), `à l'arrivée : les récents et le total officiel, aucune tranche demandée (${await cartes(page).count()} cartes, ${etat.tranches})`);
+    await page.getByLabel("Rechercher un scrutin").fill("la plus ancienne"); await page.waitForTimeout(500);
+    ok(await page.getByTestId("scrutins-attente").isVisible() && await page.getByText(/Aucun scrutin de cette nature/).count() === 0, "pendant le chargement : l'attente est dite, aucune absence affirmée");
+    await page.waitForTimeout(3000);
+    ok(await cartes(page).count() === 1 && await page.getByTestId("scrutins-attente").count() === 0, `la recherche trouve un scrutin ancien (${await cartes(page).count()})`);
+    await page.getByLabel("Rechercher un scrutin").fill("zzzz"); await page.waitForTimeout(400);
+    ok(await page.getByText(/Aucun scrutin/).count() === 1, "liste complète : une vraie absence se dit");
+    ok(await page.getByTestId("fiche-scrutin").getByText(/numéro 30/).first().isVisible(), "la fiche ouverte n'a pas disparu quand la liste complète est arrivée");
+    await ctx.close();
+  }
+  { const { ctx, page, etat } = await servir("/scrutins"); await page.getByRole("button", { name: "Afficher : Motions" }).click(); await page.waitForTimeout(1500);
+    ok(etat.tranches === 3 && await cartes(page).count() === 1, `le filtre par nature cherche dans tous les scrutins (${await cartes(page).count()}, ${etat.tranches} tranches)`); await ctx.close(); }
+  { const { ctx, page } = await servir("/scrutins?n=2"); await page.waitForTimeout(1500);
+    ok(await page.getByTestId("fiche-scrutin").getByText(/motion de censure la plus ancienne/).first().isVisible(), "un lien vers un ancien scrutin ouvre sa fiche"); await ctx.close(); }
+  { const { ctx, page, etat } = await servir("/scrutins", { panne: true }); await page.getByLabel("Rechercher un scrutin").fill("la plus ancienne"); await page.waitForTimeout(1500);
+    const re = page.getByTestId("scrutins-panne"); ok(await re.isVisible() && await page.getByText(/Aucun scrutin/).count() === 0, "une tranche manque : l'écran le dit, sans affirmer une absence");
+    etat.panne = false; await re.click(); await page.waitForTimeout(1500); ok(await cartes(page).count() === 1, "« Réessayer » finit la recherche"); await ctx.close(); }
+}
 await nav.close();
 console.log(echecs ? `\n${echecs} ECHEC(S)` : "\nRESULTAT : l'Assemblée ne charge que ce qu'elle montre, et ne saute pas");
 process.exit(echecs ? 1 : 0);
