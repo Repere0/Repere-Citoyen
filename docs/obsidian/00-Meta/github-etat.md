@@ -9,7 +9,10 @@ genere: true
 
 ### PR ouvertes
 
-- [#228](https://github.com/Repere0/Repere-Citoyen/pull/228) Repère AI Workshop : renforts, garde et deuxième avis de Mistral
+- [#233](https://github.com/Repere0/Repere-Citoyen/pull/233) Perf : Ma commune, Calendrier et Outils bloquent moins longtemps
+- [#232](https://github.com/Repere0/Repere-Citoyen/pull/232) Mesure : profil du temps de blocage en production
+- [#231](https://github.com/Repere0/Repere-Citoyen/pull/231) Outils : seize sites de l'État de plus à vérifier (choix éditorial) (brouillon)
+- [#230](https://github.com/Repere0/Repere-Citoyen/pull/230) Calendrier : le test ne dépend plus de l'heure de lancement
 - [#226](https://github.com/Repere0/Repere-Citoyen/pull/226) feat(accueil) : « Projets aidés par l'État (N) » dans la carte de la commune
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
@@ -34,6 +37,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`dc18a4c`](https://github.com/Repere0/Repere-Citoyen/commit/dc18a4c374971a8d90510aad3983c7b5b40caa58) 2026-12-23 — Merge pull request #228 from Repere0/feat/ai-workshop
+- [`476dbd7`](https://github.com/Repere0/Repere-Citoyen/commit/476dbd7744a65aa82a5ab624566f9b9a878fdbfd) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`b058529`](https://github.com/Repere0/Repere-Citoyen/commit/b058529b3b963184a3cfa6764bee89d974dbf363) 2026-12-23 — Fusion de main dans feat/ai-workshop (listes de tests additionnees)
 - [`cd9891d`](https://github.com/Repere0/Repere-Citoyen/commit/cd9891dc15bdbcd045d75529d04632425ed9179f) 2026-12-23 — Merge pull request #222 from Repere0/perf/accueil-elus
 - [`5987246`](https://github.com/Repere0/Repere-Citoyen/commit/5987246737b9b17cb98bac6a97ac6a961c403891) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`7a08fb3`](https://github.com/Repere0/Repere-Citoyen/commit/7a08fb3e36fece777e7319e13786210699b2dc89) 2026-12-23 — Merge pull request #229 from Repere0/test/quiz-hasard
@@ -46,7 +52,4 @@ genere: true
 - [`7d95178`](https://github.com/Repere0/Repere-Citoyen/commit/7d951788141bc0ce2c421dc53e2ae047bd6da4a6) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`65fe85f`](https://github.com/Repere0/Repere-Citoyen/commit/65fe85f30b973831e4fa83debc226a4d01769e4a) 2026-12-23 — Merge pull request #224 from Repere0/perf/code-commun
 - [`fa6128e`](https://github.com/Repere0/Repere-Citoyen/commit/fa6128e76c9d86f91dfc82ee9157e81f37deba9c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`cdddf51`](https://github.com/Repere0/Repere-Citoyen/commit/cdddf51039ce834b447dc06e97aa613ef28ab104) 2026-12-23 — Merge pull request #223 from Repere0/securite/codeql-186
-- [`bd100ad`](https://github.com/Repere0/Repere-Citoyen/commit/bd100ad6eddf965735d147564ef0839b84598c14) 2026-12-23 — test(ouverture): palette lue comme un texte, l'epreuve n'installe pas l'application
-- [`f0ec8e3`](https://github.com/Repere0/Repere-Citoyen/commit/f0ec8e3878821425ce14b05b6f0d2fea108a1f99) 2026-12-23 — test(ouverture) : contrôlée sur le build complet ; l'export brut garde son voile
 
