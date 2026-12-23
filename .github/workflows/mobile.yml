@@ -119,14 +119,14 @@ jobs:
       # joignable) : la reproduction se fait ICI, ou le reseau fonctionne.
       - name: Diagnostic Safari iOS (WebKit, iPhone 14 Pro)
         run: |
-          npx playwright install --with-deps webkit
+          i() { timeout -k 10 300 npx playwright install --with-deps webkit; }; i || i # telechargement fige 33 min le 23/12/2026 : borne, un second essai
           node scripts/serveur-statique.mjs apps/mobile/dist-web 8811 &
           for i in $(seq 1 20); do curl -sf http://localhost:8811/ >/dev/null && break; sleep 0.5; done
           node apps/mobile/tests/webkit-iphone-web.mjs http://localhost:8811 apps/mobile/captures
 
       - name: Cartes de partage (story 1080 x 1920, logo, contraste, source)
         run: |
-          npx playwright install --with-deps chromium
+          i() { timeout -k 10 300 npx playwright install --with-deps chromium; }; i || i # telechargement fige 33 min le 23/12/2026 : borne, un second essai
           node apps/mobile/tests/partage-story-web.mjs http://localhost:8811 apps/mobile/captures
 
       - name: Meme verite sur le site et dans l'application
@@ -204,7 +204,7 @@ jobs:
 
       - name: Parcours dans un navigateur (360 / 390 / 430 px, pannes)
         run: |
-          npx playwright install --with-deps chromium
+          i() { timeout -k 10 300 npx playwright install --with-deps chromium; }; i || i # telechargement fige 33 min le 23/12/2026 : borne, un second essai
           node scripts/serveur-statique.mjs apps/mobile/dist-web 8811 &
           for i in $(seq 1 20); do curl -sf http://localhost:8811/ >/dev/null && break; sleep 0.5; done
           # `p` : un parcours sur PARTIES pour cette tache, dans l'ordre de la liste. La liste reste unique : ajouter une ligne suffit.
