@@ -62,7 +62,7 @@ async function main() {
         if (qui === "commune") {
           /* manifest.json : même origine, sans charger l'application ; le cache reste celui d'une première visite. */
           const p = await nav.newPage(); await p.goto(base + "/manifest.json");
-          await p.evaluate(c => { localStorage.setItem("repere.departement", JSON.stringify(c)); localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true })); }, COMMUNE);
+          for (const kv of [["repere.departement", JSON.stringify(COMMUNE)], ["repere.profil", JSON.stringify({ prenomRepondu: true })]]) await p.evaluate(([k, v]) => localStorage.setItem(k, v), kv);
           await p.close();
         }
         const r = await lighthouse(base + chemin, { port: Number(new URL(nav.wsEndpoint()).port), logLevel: "error", onlyCategories: NOTES.map(x => x[0]), disableStorageReset: qui === "commune" }, format === "ordinateur" ? desktopConfig : undefined);
