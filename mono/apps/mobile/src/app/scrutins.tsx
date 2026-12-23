@@ -295,14 +295,17 @@ export default function Scrutins() {
     });
   }, []);
 
+  /* 23/12/2026 (ticket 212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
+  const veutQag = mode === "qag" && chambre === "an";
   useEffect(() => {
+    if (!veutQag || qagCharge) return;
     chargerQuestionsGouvernementIndex().then(r => {
       const d = r.donnees as QagIndex | null;
       setQagIndex(d);
       setQagCharge(true);
       if (d?.questions?.length) setQagSelection((params.question && d.questions.find(x => x.uid === params.question)?.uid) || d.questions[d.questions.length - 1].uid);
     });
-  }, []);
+  }, [veutQag, qagCharge]);
 
   useEffect(() => {
     if (!qagIndex || !qagSelection) return;
