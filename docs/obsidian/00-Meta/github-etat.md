@@ -10,7 +10,6 @@ genere: true
 ### PR ouvertes
 
 - [#209](https://github.com/Repere0/Repere-Citoyen/pull/209) chore(mesure) : Lighthouse en production, médiane sur cinq passes (#190)
-- [#208](https://github.com/Repere0/Repere-Citoyen/pull/208) ci(épreuve) : 40 flux de mairies au lieu de 768
 - [#206](https://github.com/Repere0/Repere-Citoyen/pull/206) feat(fraîcheur) : questions, sénateurs et photos disent leur dernière mise à jour
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
@@ -39,6 +38,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`e1311d8`](https://github.com/Repere0/Repere-Citoyen/commit/e1311d85ccf5f3e9a21ce322a8300d7d00ed7e6d) 2026-12-23 — Merge pull request #208 from Repere0/ci/epreuve-flux-echantillon
+- [`ed6ab52`](https://github.com/Repere0/Repere-Citoyen/commit/ed6ab52ef7154dd8f20b9623278e5f764f2ea7ec) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`8a816ba`](https://github.com/Repere0/Repere-Citoyen/commit/8a816bae002d8db047453b5a97f713df80b047ef) 2026-12-22 — Collecte du 22/12/2026
 - [`67cd0d7`](https://github.com/Repere0/Repere-Citoyen/commit/67cd0d79d119c05ea43957c0df29274695c190f6) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`f6c607e`](https://github.com/Repere0/Repere-Citoyen/commit/f6c607e98cbdd586e91d47996f231e4cfcf1fd95) 2026-12-22 — Merge pull request #204 from Repere0/perf/index-questions
@@ -50,8 +51,6 @@ genere: true
 - [`85fcf6c`](https://github.com/Repere0/Repere-Citoyen/commit/85fcf6c1789708034c02a4e8c6f74a9607025e00) 2026-12-22 — Merge pull request #202 from Repere0/fix/agenda-senat-date
 - [`db6a24f`](https://github.com/Repere0/Repere-Citoyen/commit/db6a24f893946425db3caaab5250123eb04e8fd1) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
 - [`58bfabc`](https://github.com/Repere0/Repere-Citoyen/commit/58bfabcece5dd9feb7c89fc8b03ff8782be27c7d) 2026-12-22 — Merge pull request #205 from Repere0/ci/plafond-mobile
+- [`5bb6ba2`](https://github.com/Repere0/Repere-Citoyen/commit/5bb6ba2bd8bc70e8b26b92bab2315b1bc0b128d0) 2026-12-22 — ci(épreuve) : 40 flux de mairies au lieu de 768, deux épreuves coupées à 30 min
 - [`36aab3f`](https://github.com/Repere0/Repere-Citoyen/commit/36aab3f531d78a8d3e2c2f983dcc3d466ddb68c6) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`ad56643`](https://github.com/Repere0/Repere-Citoyen/commit/ad566438a90cce6e5de18d44ec191082622ee0c0) 2026-12-22 — ci(mobile) : plafond de 70 à 95 min, la PR #198 a été coupée sans test en échec
-- [`8e2611a`](https://github.com/Repere0/Repere-Citoyen/commit/8e2611a4a88fa5ac1fbe343ab12c07f4f38bd080) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`78dd9f8`](https://github.com/Repere0/Repere-Citoyen/commit/78dd9f8d56b5dd3b015a3938b24619b6b78ebf29) 2026-12-22 — Merge pull request #199 from Repere0/feat/titres-restants
 
