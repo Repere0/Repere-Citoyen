@@ -22,7 +22,7 @@ import { chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
 import { Avatar } from "../ui/avatar";
 import { chargerFiches } from "../lib/annuaire";
 import { Vide } from "../lib/composants";
-import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
+import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
 import { AvatarElu } from "../ui/avatar";
 import { CarteListe, Puces } from "../ui/donnees";
 import { Loupe } from "../ui/loupe";

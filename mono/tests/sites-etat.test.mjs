@@ -28,3 +28,8 @@ test("adresse : https, réponse correcte, et l'arrivée reste en .gouv.fr ; le r
   assert.match(exclus["b.gouv.fr"], /404/); assert.match(exclus["c.gouv.fr"], /parking/); assert.match(exclus["e.gouv.fr"], /ETIMEDOUT/);
 });
 test("une colonne renommée arrête la collecte en la nommant", () => { assert.throws(() => trier(lireCsv("site,visibility\na,True")), /label_site/); });
+
+test("un site demandé que la source ne cite pas est nommé, jamais oublié en silence", () => {
+  const { absents } = trier([["label_site", "description", "visibility", "parked", "deleted"], [UTILES[0], "Un service.", "True", "False", "False"]]);
+  assert.deepEqual(absents, UTILES.slice(1));
+});

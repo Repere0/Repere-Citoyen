@@ -19,9 +19,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreSegments } from "./visuels";
 import { pourcentagesVote } from "@repere/core";
-import { ACCENTS, CIBLE, couleurs, feuille, JAUGE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { ACCENTS, CIBLE, couleurs, feuille, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useCouleurVote } from "../lib/couleur-vote";
-import { espacesFines } from "./donnees";
 import { enfonce } from "./mouvement";
 
 /* ── Le cartouche « En clair » ─────────────────────────────────────────── */

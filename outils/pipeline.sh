@@ -557,6 +557,7 @@ echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichier
 # sur une pull request, l'avertissement se lit dans l'epreuve.
 # POIDS DE LA COLLECTE (22/12/2026, porteur) : par famille, dans le journal et le resume du run. Mesure, ne bloque rien.
 node mono/scripts/poids-donnees.mjs mono/data || avertir "le poids des donnees n'a pas pu etre mesure"
+node mono/scripts/sante-donnees.mjs || avertir "l'etat des donnees n'a pas pu etre ecrit"
 
 echo "== contexte des agents =="
 node outils/derive_contexte.mjs \
