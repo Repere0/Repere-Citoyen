@@ -13,7 +13,6 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View, type TextStyle } from "react-native";
 import { PAS, TYPO } from "../lib/theme";
 import { EnClair } from "./stitch";
-import { niveauTitre } from "./titre";
 
 /* Une etiquette de categorie : libelle en capitales de style. */
 export function Etiquette({ texte, couleur }: { texte: string; couleur?: string }) {

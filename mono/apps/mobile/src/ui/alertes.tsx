@@ -11,7 +11,7 @@ import { actusFlux, chargerActuellesRss, chargerCatalogueScrutins, chargerEvenem
 import { FENETRE_ALERTES_JOURS, LIBELLE_ALERTE, dateFr, jourParis, nouveautes, titreLisible } from "@repere/core";
 import { prochaineElection } from "../lib/elections";
 import { useProfil } from "../lib/profil";
-import { CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
