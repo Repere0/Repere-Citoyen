@@ -87,6 +87,25 @@ export function semaineParlement({ cal, agendaAN, maintenant }) {
   return { jours, institutions, votesSolennels, total: jours.reduce((n, j) => n + j.seances, 0) };
 }
 
+/* LES RENDEZ-VOUS DES DEUX AGENDAS, FUSIONNES ET TRIES (heure de Paris). Sortie de deriverAujourdhui le 23/12/2026 (ADR 0031) :
+   le calendrier ecrit a la construction lit la meme regle que l'ecran.
+   V34 bloc 6 : `passes` garde les rendez-vous deja passes de la meme source, pour dire « Dernier événement : … »
+   quand rien ne vient dans les deux semaines. Jamais une date inventee : seulement celles du releve. */
+export function rendezVous({ cal, agendaAN, maintenant: instant }) {
+  const maintenant = minuteParis(instant instanceof Date ? instant : new Date());
+  const aVenir = [], passes = [];
+  for (const [inst, donnees] of [["Sénat", cal], ["Assemblée nationale", agendaAN]]) {
+    if (!donnees || !Array.isArray(donnees.evenements)) continue;
+    for (const e of donnees.evenements) {
+      const ev = { ...e, institution: inst, source: donnees.source || {} };
+      if (e.debut + ":00" >= maintenant + ":00") aVenir.push(ev); else passes.push(ev);
+    }
+  }
+  aVenir.sort((a, b) => (a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0));
+  passes.sort((a, b) => (a.debut < b.debut ? 1 : a.debut > b.debut ? -1 : 0));
+  return { aVenir, passes };
+}
+
 export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, pos, deputes, cal, agendaAN, evenements, maintenant: instant }) {
   const now = instant instanceof Date ? instant : new Date();
   const nomCommune = fiche.nom || "";
@@ -128,21 +147,8 @@ export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, po
    * `prochain` et `srcCal` restent exposes pour les deux prototypes
    * (AujourdhuiJournal, AujourdhuiTerritoire), qui n'en lisent qu'un. */
   /* heure de Paris, comme les agendas (minuteParis, 07/10/2026) */
-  const maintenant = minuteParis(now);
   const dansSeptJours = minuteParis(new Date(now.getTime() + 7 * 864e5));
-  const aVenir = [];
-  /* V34 bloc 6 : les rendez-vous deja passes de la meme source, pour dire « Dernier événement : … »
-     quand rien ne vient dans les deux semaines. Jamais une date inventee : seulement celles du releve. */
-  const passes = [];
-  for (const [inst, donnees] of [["Sénat", cal], ["Assemblée nationale", agendaAN]]) {
-    if (!donnees || !Array.isArray(donnees.evenements)) continue;
-    for (const e of donnees.evenements) {
-      const ev = { ...e, institution: inst, source: donnees.source || {} };
-      if (e.debut + ":00" >= maintenant + ":00") aVenir.push(ev); else passes.push(ev);
-    }
-  }
-  aVenir.sort((a, b) => (a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0));
-  passes.sort((a, b) => (a.debut < b.debut ? 1 : a.debut > b.debut ? -1 : 0));
+  const { aVenir, passes } = rendezVous({ cal, agendaAN, maintenant: now });
   const dernierPasse = passes[0] || null;
   /* LES SEANCES PUBLIQUES D'ABORD — 28/09/2026. Mesure : la semaine du 28/09
      affichait trois auditions de commission du Senat, et l'ouverture de la

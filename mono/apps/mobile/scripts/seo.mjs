@@ -12,6 +12,7 @@
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { avecSansJs, contenusSansJs } from "./sans-js.mjs";
 
 export const PAGES = [
   { chemin: "finances", titre: "Où va l'argent de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
@@ -56,7 +57,11 @@ export function sitemap(adresse, jour) {
 /* Au build. `adresse` : process.env.ADRESSE_SITE (production seulement). `jour` : AAAA-MM-JJ, heure de Paris. */
 export function ecrireSeo(dist, { adresse = process.env.ADRESSE_SITE || "", jour = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date()) } = {}) {
   const index = readFileSync(join(dist, "index.html"), "utf8");
-  for (const p of PAGES) writeFileSync(join(dist, `${p.chemin}.html`), pageEcran(index, p));
+  const sansJs = contenusSansJs(dist);
+  for (const p of PAGES) {
+    const page = pageEcran(index, p);
+    writeFileSync(join(dist, `${p.chemin}.html`), sansJs[p.chemin] ? avecSansJs(page, sansJs[p.chemin]) : page);
+  }
   writeFileSync(join(dist, "robots.txt"), robots(adresse));
   if (adresse) writeFileSync(join(dist, "sitemap.xml"), sitemap(adresse, jour));
   return { pages: PAGES.length, indexable: !!adresse };
