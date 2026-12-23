@@ -285,12 +285,10 @@ export default function QuiDecide() {
           <Stack.Screen options={{ title: LIBELLES.qui }} />
           {/* 12/11/2026 (audit des doublons) : plus d'étiquette « Qui décide », déjà le titre de l'écran et la question. */}
           <Question question={`Qui décide pour ${d.nomCommune} ?`}
-            sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
-          {/* 02/12/2026 (porteur) : les cercles autour de chez vous, en écho au logo. Un toucher sur un niveau montre sa carte. */}
-          <CerclesPouvoirs niveaux={visibles} actif={niveauVu}
-            choisir={e => { const on = niveauVu === e; setSujet(null); setNiveauVu(on ? null : e); if (!on) { setOuverts(new Set([e] as Echelon[])); defilerVers(ancre, reduit); } }} />
-          {/* L'aiguilleur : quatre sujets, un geste chacun. */}
-          <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
+            sous="Du plus proche de chez vous au plus lointain. Aucun niveau ne commande aux autres." />
+          {/* 23/12/2026 (porteur, ADR 0030) : le grand dessin des cercles (400 px, peu cliquable, cinq couleurs) laisse la place à la
+              liste, où chaque niveau porte ses anneaux en petit et s'ouvre sur toute sa largeur. */}
+          <Text style={TYPO.etiquette}>Qui s'occupe de…</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
           {/* 09/12/2026 (porteur, « moins de scroll ») : les sujets aussi sur une seule ligne qu'on fait glisser. */}
           <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="sujets-qui-decide" showsHorizontalScrollIndicator={false}
@@ -326,7 +324,7 @@ export default function QuiDecide() {
           })()}
           {/* Refonte (porteur, 09/11/2026) : un sujet choisi filtre la frise sur son niveau ; le toucher
               à nouveau montre de nouveau tous les niveaux. */}
-          {sujet || niveauVu ? (
+          {sujet ? (
             <Pressable onPress={() => { setSujet(null); setNiveauVu(null); }} accessibilityRole="button" accessibilityLabel="Montrer tous les niveaux"
               style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
               <Ionicons name="close-circle-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
