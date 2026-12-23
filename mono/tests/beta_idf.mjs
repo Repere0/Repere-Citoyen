@@ -17,10 +17,11 @@
  */
 import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 import { chromium } from "playwright";
+import { fichierServi } from "../scripts/chemin-servi.mjs";
 const RAC=process.argv[2];
 const T={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json"};
-const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split("?")[0]);if(u==="/")u="/index.html";const f=path.join(RAC,u);
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end("non");}
+const sv=http.createServer((q,r)=>{const f=fichierServi(RAC,q.url);
+ if(!f){r.writeHead(404);return r.end("non");}
  const d=fs.readFileSync(f);r.writeHead(200,{"content-type":T[path.extname(f)]||"application/octet-stream","content-length":d.length});r.end(d);});
 await new Promise(r=>sv.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+sv.address().port+"/";

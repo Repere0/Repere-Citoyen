@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#228](https://github.com/Repere0/Repere-Citoyen/pull/228) Repère AI Workshop : renforts, garde et deuxième avis de Mistral
+- [#226](https://github.com/Repere0/Repere-Citoyen/pull/226) feat(accueil) : « Projets aidés par l'État (N) » dans la carte de la commune
+- [#222](https://github.com/Repere0/Repere-Citoyen/pull/222) perf(web) : la page parle dès l'ouverture, « Vos élus » plus tôt (ticket 212)
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
@@ -32,19 +35,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`5b825a5`](https://github.com/Repere0/Repere-Citoyen/commit/5b825a52077c41a44aa3f963fbfe375d7503f58f) 2026-12-23 — Collecte du 23/12/2026
-- [`916e1fd`](https://github.com/Repere0/Repere-Citoyen/commit/916e1fdb10d4ff55197d87e28d886868cd7a9db0) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`1812fcb`](https://github.com/Repere0/Repere-Citoyen/commit/1812fcb04fba96202b48cdf454ccf82e0c3d0fee) 2026-12-23 — Merge pull request #219 from Repere0/fix/libelles-roles
-- [`6123493`](https://github.com/Repere0/Repere-Citoyen/commit/612349361d965446b43f181ca200cecf4670dfb5) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`a8978d8`](https://github.com/Repere0/Repere-Citoyen/commit/a8978d86338a7b51bbe31b8e0e3855319ea8b262) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`73eb16c`](https://github.com/Repere0/Repere-Citoyen/commit/73eb16ce9a70f6cc5b6efbe09c14bc93b5817e9d) 2026-12-23 — Merge pull request #217 from Repere0/feat/projets-aides-refonte
-- [`78a70c5`](https://github.com/Repere0/Repere-Citoyen/commit/78a70c5dfa6d5c214434a3b688d81fa383133641) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`4002f9d`](https://github.com/Repere0/Repere-Citoyen/commit/4002f9d4177c772752966bd811820e332b1d7842) 2026-12-23 — Merge pull request #203 from Repere0/dependabot/github_actions/actions-dd3500c422
-- [`ffb9ec2`](https://github.com/Repere0/Repere-Citoyen/commit/ffb9ec29bc3b92f333e924cbfab3c53db2abeb2b) 2026-12-23 — Merge pull request #221 from Repere0/mesure/lcp-par-passe
-- [`970a2da`](https://github.com/Repere0/Repere-Citoyen/commit/970a2da740df7eaa93f711a01c9addd40b039b01) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`bcd7742`](https://github.com/Repere0/Repere-Citoyen/commit/bcd774218e25acb629904f22ed09453b3565fc6e) 2026-12-23 — Merge pull request #216 from Repere0/feat/carte-partage
-- [`7aa9a5d`](https://github.com/Repere0/Repere-Citoyen/commit/7aa9a5d52f482d1b340991ffb0217c21d8c6d111) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`0a78601`](https://github.com/Repere0/Repere-Citoyen/commit/0a7860134acfbc0c5656db40036bc6605fc7fe9d) 2026-12-23 — Merge pull request #215 from Repere0/feat/qui-decide
-- [`63742e2`](https://github.com/Repere0/Repere-Citoyen/commit/63742e25d2e08e6958d76f93b8cb18b033da6537) 2026-12-23 — Merge pull request #214 from Repere0/feat/outils-compact
-- [`ad0b138`](https://github.com/Repere0/Repere-Citoyen/commit/ad0b1383ea200ba012204d546573732044b3838c) 2026-12-23 — mesure : le plus grand élément est nommé à chaque passe
+- [`7a08fb3`](https://github.com/Repere0/Repere-Citoyen/commit/7a08fb3e36fece777e7319e13786210699b2dc89) 2026-12-23 — Merge pull request #229 from Repere0/test/quiz-hasard
+- [`609a825`](https://github.com/Repere0/Repere-Citoyen/commit/609a825b16527b3f5d630ecf6b2534f424ed8dc5) 2026-12-23 — test(quiz): un bon score au hasard ne fait plus tomber la CI
+- [`00847f5`](https://github.com/Repere0/Repere-Citoyen/commit/00847f558691dbd02d3e7b22a4d5b42fb6842c7e) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`f402fed`](https://github.com/Repere0/Repere-Citoyen/commit/f402fed8c3246c69e42f9e7797ff86667bd5ec2b) 2026-12-23 — Merge pull request #227 from Repere0/test/troncature-derniers-ecrans
+- [`6542695`](https://github.com/Repere0/Repere-Citoyen/commit/65426950af9907b6fe9f0204af8d99edbc00fcbd) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`725d5e8`](https://github.com/Repere0/Repere-Citoyen/commit/725d5e8deda4420c44f4bf5256a5c568eeff09c3) 2026-12-23 — Merge pull request #225 from Repere0/docs/adr-29-30
+- [`7d95178`](https://github.com/Repere0/Repere-Citoyen/commit/7d951788141bc0ce2c421dc53e2ae047bd6da4a6) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`65fe85f`](https://github.com/Repere0/Repere-Citoyen/commit/65fe85f30b973831e4fa83debc226a4d01769e4a) 2026-12-23 — Merge pull request #224 from Repere0/perf/code-commun
+- [`fa6128e`](https://github.com/Repere0/Repere-Citoyen/commit/fa6128e76c9d86f91dfc82ee9157e81f37deba9c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`cdddf51`](https://github.com/Repere0/Repere-Citoyen/commit/cdddf51039ce834b447dc06e97aa613ef28ab104) 2026-12-23 — Merge pull request #223 from Repere0/securite/codeql-186
+- [`d2e4c13`](https://github.com/Repere0/Repere-Citoyen/commit/d2e4c13e15602d2e745d2be2df58b11c09ccddf9) 2026-12-23 — test : le contrôle anti-coupe lit dix écrans de plus
+- [`5cb88a7`](https://github.com/Repere0/Repere-Citoyen/commit/5cb88a7a053bad5b114a1793d457e3df63587d59) 2026-12-23 — docs : [[0029-projets-aides-fiche-et-partage|ADR 0029]] et 0030 acceptées ; l'outil de fusion connaît les PR d'application seule
+- [`97781d7`](https://github.com/Repere0/Repere-Citoyen/commit/97781d74d9fb371060cdb19b6c216c5155df75d9) 2026-12-23 — perf(web) : 12,6 Ko de code commun en moins (table des pictogrammes, module de fichiers du téléphone)
+- [`e2d0ec3`](https://github.com/Repere0/Repere-Citoyen/commit/e2d0ec303ad05df68d69f3f53e20369514732d86) 2026-12-23 — fix(sécurité) : un seul contrôle de chemin pour les serveurs locaux (ticket 186, CodeQL 13 à 20)
+- [`b164bc7`](https://github.com/Repere0/Repere-Citoyen/commit/b164bc74f5185ee1a8fbba32a221c9326cc2e617) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 

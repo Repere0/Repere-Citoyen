@@ -5,6 +5,7 @@
  * phrase vraie (doctrine du vide, invariant 5), rassure sur ce qui est gardé (les deux clés de l'appareil ne sont pas
  * touchées) et donne trois gestes : réessayer, revenir à l'accueil, signaler (par la messagerie du lecteur, sans
  * traceur). */
+import { useEffect } from "react";
 import Constants from "expo-constants";
 import { Platform, Pressable, ScrollView, Text, View, useColorScheme } from "react-native";
 import type { ErrorBoundaryProps } from "expo-router";
@@ -12,8 +13,10 @@ import { NEUTRES_FILET } from "../lib/palette";
 import { COURRIEL_AVIS, lienSignalement } from "../lib/avis";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { leverOuverture } from "../lib/ouverture";
 
 export function FiletErreur({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => { leverOuverture(true); }, []);
   const c = NEUTRES_FILET[useColorScheme() === "dark" ? "sombre" : "clair"];
   const chemin = Platform.OS === "web" && typeof window !== "undefined" ? window.location.pathname : "";
   const accueil = () => {

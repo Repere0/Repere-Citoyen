@@ -1,7 +1,8 @@
 # ADR 0030 — Qui décide sur téléphone : la liste d'abord, les anneaux en repère
 
 - Date : 23 décembre 2026
-- Statut : **proposé**, à valider par le porteur (demande du 23/12/2026, 1 h 49 : « idée sympa mais pas charmé par les
+- Statut : **accepté** par le porteur le 23/12/2026 à 9 h 23, après contrôle des invariants (neutralité, ni compteur ni
+  classement, D27, ni page de commune côté serveur ni traceur) (demande du 23/12/2026, 1 h 49 : « idée sympa mais pas charmé par les
   couleurs, le rond est difficilement cliquable, ergonomie pas folle, pas assez clair »).
 - N'amende aucun invariant. Remplace, sur téléphone, « les cercles restent » de l'ADR 0025. L'ordinateur ne change pas.
 

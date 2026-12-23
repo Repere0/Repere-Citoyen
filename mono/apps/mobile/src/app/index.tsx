@@ -366,23 +366,25 @@ export default function Accueil() {
     const dep = departementDe(cible.insee);
     if (!dep) return undefined;
     const exempleIci = cible === EXEMPLE;
-    Promise.all([
-      chargerDepartement(dep),
-      exempleIci ? null : chargerDeputes(), chargerCatalogueScrutins(), chargerVotes(dep),
-    ]).then(([r, de, ca, vo]) => {
+    const pDep = chargerDepartement(dep), pDeputes = exempleIci ? null : chargerDeputes();
+    /* 23/12/2026 (porteur : « afficher Vos élus plus tôt ») : le maire et le député n'attendent plus les scrutins. */
+    Promise.all([pDep, pDeputes]).then(([r, de]) => {
+      if (!vivant) return;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const fv = r.donnees ? (r.donnees as any).communes?.[cible.insee] : null;
+      setElusLus(true);
+      setMaire(fv && fv.maire && typeof fv.maire.nom === "string" ? fv.maire.nom : null);
+      const cs = fv ? (Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo]) : [];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const dd: any = de && de.donnees && cs.length === 1 ? (de.donnees as any).deputes?.[dep + "-" + cs[0]] : null;
+      setDepute(cs.length > 1 ? { partagee: cs.length } : dd && dd.nom ? { nom: [dd.prenom, dd.nom].filter(Boolean).join(" ") } : null);
+    }).catch(() => { if (vivant) setElusLus(true); });
+    Promise.all([pDep, pDeputes, chargerCatalogueScrutins(), chargerVotes(dep)]).then(([r, de, ca, vo]) => {
       if (!vivant) return;
       /* LE VOTE (D21) : seulement pour la commune retenue, et seulement si les deux releves
          de l'Assemblee se correspondent (positionsFiables). Sinon, l'exemple, dit comme tel. */
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const fv = r.donnees ? (r.donnees as any).communes?.[cible.insee] : null;
-      setElusLus(true);
-      setMaire(fv && fv.maire && typeof fv.maire.nom === "string" ? fv.maire.nom : null);
-      {
-        const cs = fv ? (Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo]) : [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const dd: any = de && de.donnees && cs.length === 1 ? (de.donnees as any).deputes?.[dep + "-" + cs[0]] : null;
-        setDepute(cs.length > 1 ? { partagee: cs.length } : dd && dd.nom ? { nom: [dd.prenom, dd.nom].filter(Boolean).join(" ") } : null);
-      }
       let vu: VoteVu | null = null;
       if (fv && de && ca && vo && de.donnees && ca.donnees && vo.donnees) {
         const circos = Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo];
