@@ -15,9 +15,9 @@
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
 import { useTheme } from "../lib/themeChoix";
 import { useBureau } from "../lib/bureau";
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { compositionGroupes, effectifsDansLaSalle, groupesACerner, siegesDuPlan, siegesHemicycle } from "@repere/core";
 import { bordureGroupe, couleurGroupe, groupeDe, GROUPE_INCONNU, useFichierGroupes, usePlanHemicycle } from "../lib/groupes";
@@ -26,15 +26,60 @@ import { CIBLE, feuille, couleurs, OMBRE, PAS, POLICE, RAYON, TYPO } from "../li
 import { PastilleSource } from "./source";
 import { REFLET_AVATAR, rapportContraste } from "../lib/palette";
 import { niveauTitre } from "./titre";
+import { Squelette } from "./squelette";
 
 type Part = { groupe: string; sieges: number };
+type Place = { x: number; y: number; groupe: string };
+
+/* 23/12/2026 (ticket 212, Lighthouse mobile) : sur le web, le reflet est un dégradé du siège lui-même ; un élément par siège au
+   lieu de deux (577 au lieu de 1 154). Ailleurs, la vue du dessus. */
+const REFLET_WEB = Platform.OS === "web" ? ({ backgroundImage: `radial-gradient(circle at 35% 31%, ${REFLET_AVATAR.clair} 0 17%, transparent 18%)` } as unknown as ViewStyle) : null;
+
+/* Les sièges, dessinés à part et retenus : la page se redessine à chaque donnée qui arrive, pas eux. */
+const Sieges = memo(function Sieges({ places, rayon, point, choisi, cernes, sombre }: { places: Place[]; rayon: number; point: number; choisi: string | null; cernes: Set<string>; sombre: boolean }) {
+  void sombre; // les couleurs du thème sont lues au rendu : changer de mode redessine
+  return <>{places.map((p, i) => {
+    const g = p.groupe, fond = couleurGroupe(g), actif = choisi === g;
+    return (
+      <View key={i} style={[{
+        position: "absolute", width: point, height: point, borderRadius: point / 2, backgroundColor: fond,
+        opacity: choisi && !actif ? 0.2 : 1,
+        ...(cernes.has(g) ? { borderWidth: 1.25, borderColor: couleurs.encre } : faible(fond) ? { borderWidth: 1, borderColor: couleurs.sourd } : { borderWidth: 0.75, borderColor: bordureGroupe(fond) }),
+        shadowColor: OMBRE.shadowColor, shadowOpacity: choisi && !actif ? 0 : 0.35, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
+        transform: [{ scale: actif ? 1.35 : 1 }], zIndex: actif ? 2 : 1,
+        left: rayon + p.x * (rayon - point / 2) - point / 2, top: rayon - p.y * (rayon - point / 2) - point / 2,
+      }, REFLET_WEB]}>
+        {REFLET_WEB ? null : <View style={{ position: "absolute", top: point * 0.14, left: point * 0.18, width: point * 0.34, height: point * 0.34,
+          borderRadius: point * 0.17, backgroundColor: REFLET_AVATAR.clair }} />}
+      </View>
+    );
+  })}</>;
+});
+/* Sous 3:1 sur la carte (WCAG 1.4.11) : un trait gris dessine le point. */
+const faible = (fond: string) => rapportContraste(fond, couleurs.carte) < 3;
+
+/* Largeur sur hauteur du dessin : un demi-cercle, plus un siège (0,032 rayon). Tient la place avant toute mesure. */
+const PROPORTION = 2 / 1.032;
+
+/* Pendant la lecture : la place de la carte est déjà tenue, pour que la page ne saute pas quand elle arrive. Douze
+   groupes, comme aujourd'hui ; si leur nombre change, l'écart est d'une ligne. */
+function Attente({ largeurMax, bureau }: { largeurMax: number; bureau: boolean }) {
+  return (
+    <View testID="hemicycle-attente" style={s.carte} accessible accessibilityRole="progressbar" accessibilityLabel="Composition de l'Assemblée : chargement en cours">
+      <Squelette hauteur={18} />
+      <View style={{ width: "100%", maxWidth: largeurMax, alignSelf: "center", aspectRatio: PROPORTION, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }} />
+      <View style={{ height: Math.ceil(12 / (bureau ? 3 : 2)) * (CIBLE + PAS) - PAS }} />
+      <View style={{ height: 60 + PAS * 4 + CIBLE + PAS * 2 }} />
+    </View>
+  );
+}
 
 /* « siVide » (refonte desktop, 03/12/2026) : ce qui s'affiche quand la table des groupes manque, au lieu de rien. */
 /* « largeurMax » (porteur, 08/12/2026 : « réduis l'hémicycle de moitié, il écrase tout ») : 320 px sur ordinateur, 640 ailleurs. */
 /* 16/12/2026 (porteur : « Sénat et Assemblée pas de la même taille ») : UNE largeur pour les deux hémicycles sur
    ordinateur, lue par scrutins.tsx (Assemblée) et senat.tsx (Sénat). */
 export const LARGEUR_HEMICYCLE_BUREAU = 320;
-export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactNode; largeurMax?: number } = {}) {
+export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactNode; largeurMax?: number } = {}) {
   const { bureau } = useBureau();
   const { mode } = useTheme();
   const fichier = useFichierGroupes();
@@ -60,18 +105,19 @@ export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactN
   const parts = salle.parts;
   const total = salle.total;
   const arc = useMemo(() => (vraiPlan ? [] : siegesHemicycle(total, 12, 0.35)), [total, vraiPlan]);
-  if (!fichier || !total) return <>{siVide}</>;
-
   /* Deux couleurs trop proches (DEM/EPR, LIOT/Inconnu…) : le second groupe est cerné de la couleur
      du texte (blanc en sombre, encre en clair), sans toucher à la palette (invariant 7). */
-  const cernes: Set<string> = groupesACerner(parts.map(p => p.groupe), couleurGroupe);
-  /* Sous 3:1 sur la carte (WCAG 1.4.11) : un trait gris dessine le point. */
-  const faible = (fond: string) => rapportContraste(fond, couleurs.carte) < 3;
+  const cernes: Set<string> = useMemo(() => groupesACerner(parts.map(p => p.groupe), couleurGroupe), [parts]);
   /* Le vrai plan porte son groupe sur chaque siège ; l'arc, lui, range les groupes dans l'ordre affiché. */
-  const siegeDe = parts.flatMap(p => Array(p.sieges).fill(p.groupe) as string[]);
-  const places: { x: number; y: number; groupe: string }[] = vraiPlan
-    ? reels
-    : arc.map((p: { x: number; y: number }, i: number) => ({ ...p, groupe: siegeDe[i] }));
+  const places: Place[] = useMemo(() => {
+    if (vraiPlan) return reels as Place[];
+    const siegeDe = parts.flatMap(p => Array(p.sieges).fill(p.groupe) as string[]);
+    return arc.map((p: { x: number; y: number }, i: number) => ({ ...p, groupe: siegeDe[i] }));
+  }, [vraiPlan, reels, arc, parts]);
+  /* Tant qu'un des deux fichiers se lit, on ne dessine pas : l'arc provisoire était refait aussitôt, dans un autre ordre. */
+  if (fichier === undefined || (fichier && plan === undefined)) return <Attente largeurMax={largeurMax} bureau={bureau} />;
+  if (!fichier || !total) return <>{siVide}</>;
+
   const rayon = largeur / 2;
   const point = Math.max(3, rayon * (vraiPlan ? 0.032 : 0.04));
   const ordre = vraiPlan ? "de la gauche vers la droite de l'hémicycle, vue du perchoir" : "dans l'ordre alphabétique";
@@ -84,26 +130,11 @@ export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactN
       {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
          défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
       <View role="img" testID="hemicycle-dessin" onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
-        style={{ width: "100%", maxWidth: largeurMax, alignSelf: "center", overflow: "hidden", height: rayon + point }}>
+        style={{ width: "100%", maxWidth: largeurMax, alignSelf: "center", overflow: "hidden", ...(largeur ? { height: rayon + point } : { aspectRatio: PROPORTION }) }}>
         {largeur ? (
           <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition,
             transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>
-            {places.map((p, i: number) => {
-              const g = p.groupe, fond = couleurGroupe(g), actif = choisi === g;
-              return (
-                <View key={i} style={{
-                  position: "absolute", width: point, height: point, borderRadius: point / 2, backgroundColor: fond,
-                  opacity: choisi && !actif ? 0.2 : 1,
-                  ...(cernes.has(g) ? { borderWidth: 1.25, borderColor: couleurs.encre } : faible(fond) ? { borderWidth: 1, borderColor: couleurs.sourd } : { borderWidth: 0.75, borderColor: bordureGroupe(fond) }),
-                  shadowColor: OMBRE.shadowColor, shadowOpacity: choisi && !actif ? 0 : 0.35, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
-                  transform: [{ scale: actif ? 1.35 : 1 }], zIndex: actif ? 2 : 1,
-                  left: rayon + p.x * (rayon - point / 2) - point / 2, top: rayon - p.y * (rayon - point / 2) - point / 2,
-                }}>
-                  <View style={{ position: "absolute", top: point * 0.14, left: point * 0.18, width: point * 0.34, height: point * 0.34,
-                    borderRadius: point * 0.17, backgroundColor: REFLET_AVATAR.clair }} />
-                </View>
-              );
-            })}
+            <Sieges places={places} rayon={rayon} point={point} choisi={choisi} cernes={cernes} sombre={mode === "sombre"} />
           </Animated.View>
         ) : null}
       </View>
@@ -147,7 +178,7 @@ export function Hemicycle({ siVide = null, largeurMax = 640 }: { siVide?: ReactN
       </View>
     </View>
   );
-}
+});
 
 const s = feuille(() => StyleSheet.create({
   carte: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, padding: PAS * 6, gap: PAS * 4 },
