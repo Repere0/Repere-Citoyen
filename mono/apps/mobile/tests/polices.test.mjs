@@ -31,3 +31,15 @@ test("les polices de texte gardent le français, l'euro et les espaces fines", (
   const t = caracteresTexte();
   for (const c of "àâçéèêëîïôœùûüÿÀÉÈÇŒ€«»\u00a0\u202f\u2019\u2026\u2013\u2014") assert.ok(t.includes(c), `caractère perdu : ${c} (U+${c.codePointAt(0).toString(16)})`);
 });
+
+test("web : la table des noms et la police sortent de la même règle, et le téléphone garde ses modules (23/12/2026)", async () => {
+  const { createRequire } = await import("node:module");
+  const { readFileSync } = await import("node:fs");
+  const config = createRequire(import.meta.url)("../metro.config.js");
+  const vu = (nom, p) => config.resolver.resolveRequest({ resolveRequest: () => ({ filePath: "ordinaire" }) }, nom, p).filePath;
+  const reduite = JSON.parse(readFileSync(vu("./vendor/react-native-vector-icons/glyphmaps/Ionicons.json", "web"), "utf8"));
+  assert.deepEqual(Object.keys(reduite).sort(), [...gardes].sort());
+  assert.ok(Object.entries(reduite).every(([n, c]) => table[n] === c));
+  assert.match(vu("expo-file-system", "web"), /fichiers-web\.js$/);
+  for (const p of ["ios", "android"]) for (const n of ["expo-file-system", "./glyphmaps/Ionicons.json"]) assert.equal(vu(n, p), "ordinaire", `${p} : ${n}`);
+});

@@ -8,12 +8,11 @@
 // Les adresses sont réécrites dans le JavaScript exporté. expo-font écrit « src:url(...) » sans format :
 // le navigateur reconnaît le woff2 à son contenu.
 // Le téléphone (iOS, Android) n'est pas concerné : il garde les TTF embarqués.
-import { readFileSync, writeFileSync, readdirSync, statSync, rmSync } from "node:fs";
-import { join, relative, sep, dirname } from "node:path";
+import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import subsetFont from "subset-font";
-
-const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { fichiers, nomsIonicons, sourcesApp, tableIonicons } from "./pictogrammes.mjs";
 
 /* Les caractères des polices de texte : tout le français, l'anglais, les noms propres d'Europe de l'Ouest et
    centrale (Latin étendu A : ł, ő, š…), la ponctuation typographique, l'euro et les espaces insécables. */
@@ -24,38 +23,7 @@ export function caracteresTexte() {
   return s;
 }
 
-function fichiers(dossier, filtre) {
-  const out = [];
-  for (const n of readdirSync(dossier)) {
-    const p = join(dossier, n);
-    const st = statSync(p);
-    if (st.isDirectory()) out.push(...fichiers(p, filtre));
-    else if (filtre(p)) out.push(p);
-  }
-  return out;
-}
-
-/* Les noms d'Ionicons cités dans le code : toute chaîne littérale qui est un nom de la table, plus ses variantes
-   (« newspaper » écrit seul sert aussi à `${nom}-outline`). Trop large ne coûte que quelques octets ; trop étroit
-   donnerait un carré vide : la garde `nomsManquants` le vérifie sur le code. */
-export function nomsIonicons(sources, table) {
-  const noms = new Set();
-  for (const src of sources) {
-    for (const m of src.matchAll(/["'`]([a-z0-9-]+)["'`$]/g)) {
-      const base = m[1].replace(/-(outline|sharp)$/, "");
-      for (const v of [base, `${base}-outline`, `${base}-sharp`]) if (v in table) noms.add(v);
-    }
-  }
-  return [...noms].sort();
-}
-
-export function sourcesApp() {
-  return fichiers(join(APP, "src"), p => /\.(tsx?|jsx?)$/.test(p)).map(p => readFileSync(p, "utf8"));
-}
-
-export function tableIonicons() {
-  return JSON.parse(readFileSync(join(APP, "node_modules", "@expo", "vector-icons", "build", "vendor", "react-native-vector-icons", "glyphmaps", "Ionicons.json"), "utf8"));
-}
+export { nomsIonicons, sourcesApp, tableIonicons };
 
 export async function allegerPolices(dist) {
   const assets = join(dist, "assets");
