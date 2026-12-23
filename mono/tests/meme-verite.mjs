@@ -210,6 +210,13 @@ async function texteApp(nav, { nom }) {
       /* On LIT la feuille, on ne la fouille pas : toutLire ouvre toutes les feuilles de source, et il n'y
          en a pas ici — ses clics tombaient sur les titres de projet. Les phrases suffisent. */
       t += "\n" + (await p.locator("body").innerText());
+      /* 23/12/2026 (ADR 0029) : la phrase du site vit dans la fiche du projet ; celle du plus récent est ouverte puis refermée. */
+      const premier = p.getByTestId("ligne-projet").first();
+      if (await premier.count()) {
+        await premier.click(); await p.waitForTimeout(500);
+        t += "\n" + (await p.locator("body").innerText());
+        await p.getByRole("button", { name: "Revenir à tous les projets" }).click(); await p.waitForTimeout(300);
+      }
       await p.getByRole("button", { name: "Fermer la liste des projets" }).click();
       await p.waitForTimeout(400);
     }

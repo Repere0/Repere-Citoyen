@@ -67,13 +67,13 @@ export function ApercuProjets({ liste, nom, ouvrir, source }: { liste: Projet[];
             const f = financementProjet(p), m = montantCourt(p.subvention);
             return (
               <Pressable key={i} testID="exemple-projet" onPress={() => ouvrir(liste.indexOf(p))} accessibilityRole="button" accessibilityLabel={`${titreProjet(p.intitule)}, ${euros(p.subvention)} de l'État en ${p.annee}. Ouvrir la fiche`}
-                style={({ pressed }) => ({ width: 216, padding: PAS * 3, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.sol, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
+                style={({ pressed }) => ({ width: 250, padding: PAS * 3, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.sol, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
                   <Ionicons name={themeProjet(p.intitule).icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
                   <Text style={[TYPO.micro, { flex: 1 }]}>{p.annee}</Text>
                   <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteGras, fontVariant: ["tabular-nums"] }]}>{m ? m.texte : euros(p.subvention)}</Text>
                 </View>
-                <Text numberOfLines={3} style={[TYPO.note, { color: couleurs.encre, minHeight: 60 }]}>{titreProjet(p.intitule)}</Text>
+                <Text style={[TYPO.note, { flex: 1, color: couleurs.encre }]}>{titreProjet(p.intitule)}</Text>
                 <BarrePart part={f ? f.partPct : null} />
               </Pressable>
             );
@@ -131,9 +131,8 @@ function LigneProjet({ p, ouvrir, premier }: { p: Projet; ouvrir: () => void; pr
       style={({ pressed }) => ({ minHeight: 64, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, borderTopWidth: premier ? 0 : 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
       <IconeTheme intitule={p.intitule} taille={16} />
       <View style={{ flex: 1, gap: 2 }}>
-        {/* Deux lignes : la ligne entière ouvre la fiche, qui écrit le titre en entier ; il est aussi lu en entier. */}
-        <Text numberOfLines={2} style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{titre}</Text>
-        <Text style={TYPO.micro}>{`${p.annee} · ${p.dispositif} · ${th.theme}`}</Text>
+        <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{titre}</Text>
+        <Text style={TYPO.micro}>{th.theme}</Text>
       </View>
       <View style={{ alignItems: "flex-end" }}>
         <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteGras, fontVariant: ["tabular-nums"] }]}>{m ? m.texte : euros(p.subvention)}</Text>
@@ -272,7 +271,7 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
             </View>
           ) : null}
           <Text style={TYPO.micro} accessibilityLiveRegion="polite" testID="compte-projets">
-            {`${filtres.length} projet${filtres.length > 1 ? "s" : ""}${filtres.length !== liste.length ? ` sur ${liste.length}` : ""}${total && filtres.length ? ` · ${total.texte} de l'État (somme : calcul Repère)` : ""}`}
+            {`${filtres.length} projet${filtres.length > 1 ? "s" : ""}${filtres.length !== liste.length ? ` sur ${liste.length}` : ""}${total && filtres.length ? ` · ${total.texte} de l'État (calcul Repère)` : ""}`}
           </Text>
         </View>
         <FlatList
