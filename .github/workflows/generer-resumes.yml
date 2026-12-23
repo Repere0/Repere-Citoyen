@@ -140,6 +140,8 @@ jobs:
           esac
           if [ "${{ steps.reglages.outputs.mode }}" != "simulation" ] && [ -z "$MISTRAL_API_KEY" ]; then
             echo "::error::Secret MISTRAL_API_KEY absent : rien n'est appelé."; exit 1; fi
+          # 23/12/2026 : sans pipefail, `tee` rendait vert un lot entierement refuse par Mistral (402 du 20/12).
+          set -o pipefail
           node scripts/generer_resumes.mjs --liste "$RUNNER_TEMP/lots.json" $OPTIONS | tee "$RUNNER_TEMP/compte-rendu.txt"
           { echo '```'; cat "$RUNNER_TEMP/compte-rendu.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
