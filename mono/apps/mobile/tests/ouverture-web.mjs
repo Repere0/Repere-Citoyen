@@ -1,6 +1,7 @@
 /* L'OUVERTURE SUR LE WEB (23/12/2026). Mesuré avant sur téléphone lent : page blanche 4,6 s. Ici, dans un vrai navigateur : la
  * page parle avant tout JavaScript ; l'écran part quand l'application est dessinée ; les données lues en avance ne sont pas
- * demandées deux fois ; « Vos élus » n'attend pas les scrutins. Usage : node apps/mobile/tests/ouverture-web.mjs http://localhost:8811 */
+ * demandées deux fois ; « Vos élus » n'attend pas les scrutins. Se lance sur le build COMPLET (pwa.mjs), pas sur l'export brut.
+ * Usage : node apps/mobile/tests/ouverture-web.mjs http://localhost:8812 */
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
@@ -33,10 +34,12 @@ const ouvrir = async (commune, options = {}) => {
   const vues = [];
   page.on("request", r => { if (r.url().includes("/data/")) vues.push(new URL(r.url()).pathname); });
   await page.route("**/data/scrutins.json", () => {});
+  await page.addInitScript(() => new MutationObserver(() => { if (document.querySelector('[data-testid="demarrage"]')) window.voileVu = true; }).observe(document, { childList: true, subtree: true }));
   await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
   const la = await page.getByTestId("elus-accueil").waitFor({ timeout: 6000 }).then(() => true).catch(() => false);
   ok(la, "« Vos élus » s'affiche sans attendre les scrutins");
   await page.locator("#ouverture").waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
+  ok(await page.evaluate(() => window.voileVu) !== true, "aucun second voile par-dessus une page prête");
   ok(await page.locator("#ouverture").count() === 0, "application dessinée : l'écran d'ouverture est parti");
   const deux = vues.filter((u, i) => /departments|deputes\.json|communes-beta/.test(u) && vues.indexOf(u) !== i);
   ok(vues.includes("/data/departments/77.json") && deux.length === 0, `les données lues en avance ne sont pas demandées deux fois${deux.length ? " : " + deux.join(", ") : ""}`);
