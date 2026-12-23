@@ -85,6 +85,7 @@ test("santé — les autres élus relevés (rne_elus.py) ont leur ligne ; un dé
 test("santé — les familles publiées à part ont toutes un état ; une absente, une ancienne et une date manquante se disent", () => {
   const F = { "agenda-an.json": { source: { producteur: "Assemblée nationale", licence: "Licence Ouverte 2.0", releve_le: "2026-12-23" } },
     "calendrier-senat.json": { source: { producteur: "Sénat", licence: "x", releve_le: "2026-12-10" } },
+    "senat/travaux/index.json": { genere_le: "2026-12-23", sources: { a: { producteur: "Sénat", licence: "x", maj: "Wed, 23 Dec 2026 05:12:00 GMT" } } },
     "sites-etat.json": { genere_le: "2026-12-23", source: { producteur: "SIG", licence: "Licence Ouverte 2.0", maj: "2026-12-01" } },
     "deliberations/meta.json": { maj: "2026-12-23", source: "texte" } };
   const l = etatDesFamilles({ aujourdhui: "2026-12-23", lire: f => { if (F[f]) return F[f]; throw Object.assign(new Error("x"), { code: "ENOENT" }); } });
@@ -94,5 +95,6 @@ test("santé — les familles publiées à part ont toutes un état ; une absent
   assert.match(de("agenda du Sénat").etat, /^ancienne : relevé vieux de 13 jours, toujours servie/);
   assert.match(de("sénateurs").etat, /anomalie : absente de cette publication/);
   assert.deepEqual([de("sites de l'État").source, de("sites de l'État").releve], ["2026-12-01", "2026-12-23"], "deux dates, jamais confondues");
+  assert.equal(de("travaux du Sénat").source, "2026-12-23", "date d'en-tête HTTP, vue « Wed, 23 De » à l'épreuve du 23/12");
   assert.match(de("délibérations").etat, /non écrit dans le fichier : producteur, licence/);
 });

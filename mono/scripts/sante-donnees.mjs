@@ -82,6 +82,13 @@ export const FAMILLES = [
   { cle: "démarches de l'État", fichier: "demarches-etat.json", seuil: 3 },
   { cle: "sites de l'État", fichier: "sites-etat.json", seuil: 3 },
 ];
+/* Date ISO, ou date d'en-tête HTTP (« Wed, 23 Dec 2026 05:12:00 GMT », écrite par le Sénat) ; autre chose : dite illisible. */
+const jourLu = d => {
+  if (!d) return null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(String(d))) return String(d).slice(0, 10);
+  const t = new Date(d);
+  return Number.isNaN(+t) ? "illisible" : t.toISOString().slice(0, 10);
+};
 export function etatDesFamilles({ lire, aujourdhui }) {
   return FAMILLES.map(({ cle, fichier, seuil }) => {
     let o = null, erreur = null;
@@ -89,10 +96,10 @@ export function etatDesFamilles({ lire, aujourdhui }) {
     if (!o) return { cle, producteur: "non publié", source: null, releve: null, age: null, etat: `anomalie : ${erreur || "vide"}` };
     const s = [].concat(o.source || Object.values(o.sources || {})).find(x => x && typeof x === "object") || {};
     const source = s.maj || s.modifie || null, releve = s.releve_le || o.releve_le || o.genere_le || (o.maj && !s.maj ? o.maj : null) || null;
-    const manque = [!s.producteur && "producteur", !s.licence && "licence", !releve && "date du relevé"].filter(Boolean);
-    const age = jours(releve && String(releve).slice(0, 10), aujourdhui);
+    const manque = [!s.producteur && "producteur", !s.licence && "licence", (!releve || jourLu(releve) === "illisible") && "date du relevé"].filter(Boolean);
+    const age = jourLu(releve) === "illisible" ? null : jours(jourLu(releve), aujourdhui);
     const etat = age !== null && age > seuil ? `ancienne : relevé vieux de ${age} jours, toujours servie` : "servie";
-    return { cle, producteur: s.producteur || "non publié", source: source && String(source).slice(0, 10), releve: releve && String(releve).slice(0, 10), age, etat: manque.length ? `${etat} ; non écrit dans le fichier : ${manque.join(", ")}` : etat };
+    return { cle, producteur: s.producteur || "non publié", source: jourLu(source), releve: jourLu(releve), age, etat: manque.length ? `${etat} ; non écrit dans le fichier : ${manque.join(", ")}` : etat };
   });
 }
 
