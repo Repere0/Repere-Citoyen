@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#213](https://github.com/Repere0/Repere-Citoyen/pull/213) perf(assemblée) : charger ce qui se voit, ne plus faire sauter la page
 - [#209](https://github.com/Repere0/Repere-Citoyen/pull/209) chore(mesure) : Lighthouse en production, médiane sur cinq passes (#190)
 - [#203](https://github.com/Repere0/Repere-Citoyen/pull/203) ci: bump the actions group across 1 directory with 4 updates
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
@@ -27,16 +28,21 @@ genere: true
 
 ### Issues ouvertes
 
+- [#212](https://github.com/Repere0/Repere-Citoyen/issues/212) Performance mobile : Assemblée d'abord, puis Outils et Ma commune
 - [#210](https://github.com/Repere0/Repere-Citoyen/issues/210) Accessibilité : des libellés posés sur des blocs sans rôle
 - [#207](https://github.com/Repere0/Repere-Citoyen/issues/207) CI mobile : découper les parcours en jobs parallèles au lieu de relever la limite
-- [#190](https://github.com/Repere0/Repere-Citoyen/issues/190) Mesurer Lighthouse en production avant de conclure sur la performance
 - [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
-- [#160](https://github.com/Repere0/Repere-Citoyen/issues/160) Projets aidés : prévoir une limite ou une pagination au-delà d'environ 300 projets par commune
 - [#151](https://github.com/Repere0/Repere-Citoyen/issues/151) Test non déterministe : calendrier-v3-web.mjs échoue entre 23 h 45 et minuit (Paris)
 - [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`c736e79`](https://github.com/Repere0/Repere-Citoyen/commit/c736e7902dcfa1105e0e54ccfaf72315d1c68026) 2026-12-23 — Merge pull request #211 from Repere0/ci/parcours-paralleles
+- [`15d0257`](https://github.com/Repere0/Repere-Citoyen/commit/15d02571cf096e809e464e3969644996facff62e) 2026-12-23 — test(accueil) : l'horloge se cale sur la dernière publication, la date du jour faisait échouer toutes les PR
+- [`462f0a5`](https://github.com/Repere0/Repere-Citoyen/commit/462f0a5ffa83a6bfaaf650d3107f0a7b89baf24c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`0b83742`](https://github.com/Repere0/Repere-Citoyen/commit/0b83742e140ff5296475e9d2a05ef597522ea807) 2026-12-23 — Collecte du 23/12/2026
+- [`1be828e`](https://github.com/Repere0/Repere-Citoyen/commit/1be828ee3eecf2d3d253e4f5e59ec45ee8520e3c) 2026-12-23 — ci(mobile) : parcours en quatre parts parallèles, résultat unique « mobile » (#207) ; fusionner_pr.mjs contrôle le commit de tête
+- [`fb6e7d4`](https://github.com/Repere0/Repere-Citoyen/commit/fb6e7d47514f66f2663eb6ad62684517022e2c70) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`7bcc6e4`](https://github.com/Repere0/Repere-Citoyen/commit/7bcc6e4151387cceb8fe40dfab5340e191bf4546) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`6e578f3`](https://github.com/Repere0/Repere-Citoyen/commit/6e578f316048a5ad7ed80a658816c7a20e3230d3) 2026-12-23 — Merge pull request #206 from Repere0/feat/date-des-releves
 - [`e1311d8`](https://github.com/Repere0/Repere-Citoyen/commit/e1311d85ccf5f3e9a21ce322a8300d7d00ed7e6d) 2026-12-23 — Merge pull request #208 from Repere0/ci/epreuve-flux-echantillon
@@ -46,10 +52,4 @@ genere: true
 - [`f6c607e`](https://github.com/Repere0/Repere-Citoyen/commit/f6c607e98cbdd586e91d47996f231e4cfcf1fd95) 2026-12-22 — Merge pull request #204 from Repere0/perf/index-questions
 - [`f976813`](https://github.com/Repere0/Repere-Citoyen/commit/f9768135041d5149cbd0576ecff764581628e607) 2026-12-22 — Coffre Obsidian : synchro du 23/12/2026
 - [`80e0618`](https://github.com/Repere0/Repere-Citoyen/commit/80e0618cc3207527ae923555a63a51851681ea29) 2026-12-22 — Collecte du 22/12/2026
-- [`468a074`](https://github.com/Repere0/Repere-Citoyen/commit/468a074a444e63cf76c6e56d40e9ff9647fb4d10) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`a3da2aa`](https://github.com/Repere0/Repere-Citoyen/commit/a3da2aa4568ed4391fc64128d685c7c76121a6cb) 2026-12-22 — Merge pull request #198 from Repere0/data/tri-sites-etat
-- [`2812cb7`](https://github.com/Repere0/Repere-Citoyen/commit/2812cb72c6f3ea43846cc2aad575edb7a0586ade) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`85fcf6c`](https://github.com/Repere0/Repere-Citoyen/commit/85fcf6c1789708034c02a4e8c6f74a9607025e00) 2026-12-22 — Merge pull request #202 from Repere0/fix/agenda-senat-date
-- [`db6a24f`](https://github.com/Repere0/Repere-Citoyen/commit/db6a24f893946425db3caaab5250123eb04e8fd1) 2026-12-22 — Coffre Obsidian : synchro du 22/12/2026
-- [`58bfabc`](https://github.com/Repere0/Repere-Citoyen/commit/58bfabcece5dd9feb7c89fc8b03ff8782be27c7d) 2026-12-22 — Merge pull request #205 from Repere0/ci/plafond-mobile
 
