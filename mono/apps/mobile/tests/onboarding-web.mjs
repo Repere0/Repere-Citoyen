@@ -94,16 +94,20 @@ const lireProfil = page => page.evaluate(() => JSON.parse(localStorage.getItem("
   const cles = await page.evaluate(() => Object.keys(localStorage));
   verifier(cles.every(k => k === "repere.profil" || k === "repere.departement"), "aucune autre clé de stockage (" + cles.join(", ") + ")");
   verifier(!demandees.some(u => /marie|H%C3%A9l/i.test(u)), "le prénom n'apparaît dans aucune adresse demandée (" + demandees.length + " requêtes)");
-  /* AU LANCEMENT SUIVANT, le voile de démarrage : bref, et il ne capte aucun geste. */
+  /* AU LANCEMENT SUIVANT, le voile de démarrage : bref, et il ne capte aucun geste. 23/12/2026 : quand la page porte l'écran
+     d'ouverture (build complet), c'est lui qui montre le logo ; ouverture-web.mjs le contrôle, et qu'aucun voile ne le rejoue. */
   await page.goto(BASE + "/", { waitUntil: "commit" });
-  const voile = page.getByTestId("demarrage");
-  await voile.waitFor({ state: "attached", timeout: 10000 });
-  const pointeur = await voile.evaluate(e => getComputedStyle(e).pointerEvents);
-  const vu = Date.now();
-  await voile.waitFor({ state: "detached", timeout: 5000 });
-  const duree = Date.now() - vu;
-  verifier(pointeur === "none", "lancement suivant : le voile ne capte aucun geste (pointer-events " + pointeur + ")");
-  verifier(duree <= 1500, "lancement suivant : le voile part en 1,5 s au plus (" + duree + " ms)");
+  await page.locator("#root").waitFor({ state: "attached", timeout: 10000 });
+  if (await page.locator("#style-ouverture").count() === 0) {
+    const voile = page.getByTestId("demarrage");
+    await voile.waitFor({ state: "attached", timeout: 10000 });
+    const pointeur = await voile.evaluate(e => getComputedStyle(e).pointerEvents);
+    const vu = Date.now();
+    await voile.waitFor({ state: "detached", timeout: 5000 });
+    const duree = Date.now() - vu;
+    verifier(pointeur === "none", "lancement suivant : le voile ne capte aucun geste (pointer-events " + pointeur + ")");
+    verifier(duree <= 1500, "lancement suivant : le voile part en 1,5 s au plus (" + duree + " ms)");
+  }
   verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
   await contexte.close();
 }

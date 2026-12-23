@@ -324,6 +324,19 @@ export const PHRASES = Object.freeze({
    le fichier est servi comme avant (limite ecrite dans docs/SECURITY-AUDIT.md). Ce controle attrape une copie
    corrompue, partielle ou d'une autre generation ; il ne protege pas contre un attaquant maitre de l'origine,
    c'est le role du manifeste commite dans Git, verifie au build (apps/mobile/scripts/miroir-donnees.mjs). */
+/* L'AVANCE (23/12/2026, apps/mobile/scripts/ouverture-web.mjs) : la page web demande quelques fichiers avant l'arrivée du
+   code. Une réponse d'avance sert UNE fois, avec les mêmes contrôles ; en échec ou trop lente, la demande ordinaire part. */
+async function demander(url, options) {
+  const avance = globalThis.repereAvance;
+  const prise = avance && Object.hasOwn(avance, url) ? avance[url] : null;
+  if (prise) {
+    delete avance[url];
+    const coupe = new Promise((_, non) => options.signal.addEventListener("abort", () => non(new Error("délai dépassé")), { once: true }));
+    const rep = await Promise.race([prise.catch(() => null), coupe]);
+    if (rep && rep.ok) return rep;
+  }
+  return fetch(url, options);
+}
 let manifesteEnCours = null, manifesteRelu = false;
 function manifesteSession(forcer = false) {
   if (manifesteEnCours && !forcer) return manifesteEnCours;
@@ -331,7 +344,7 @@ function manifesteSession(forcer = false) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const rep = await fetch(`${BASE_DONNEES}/empreintes.json`, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
+      const rep = await demander(`${BASE_DONNEES}/empreintes.json`, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
       if (!rep.ok || (rep.headers.get("content-type") || "").indexOf("json") === -1) return null;
       const m = JSON.parse(await rep.text());
       return m && m.v === 1 && m.algorithme === "sha256" && m.fichiers && typeof m.fichiers === "object" ? m : null;
@@ -368,7 +381,7 @@ async function auReseau(url, delaiMs) {
   const minuteur = setTimeout(() => ctrl.abort(), delaiMs);
   let rep;
   try {
-    rep = await fetch(url, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
+    rep = await demander(url, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
   } catch (e) {
     clearTimeout(minuteur);
     throw e;   /* reseau coupe, delai depasse : ECHEC */

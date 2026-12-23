@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, StyleSheet } from "react-native";
 import { NEUTRES_PAR_MODE } from "../lib/palette";
+import { leverOuverture, ouvertureWeb } from "../lib/ouverture";
 import { Logo } from "./logo";
 import { useMouvementReduit } from "./mouvement";
 import { useProfil } from "../lib/profil";
@@ -23,7 +24,9 @@ export const DUREE_DEMARRAGE = { entree: 350, tenue: 500, sortie: 350 };
 /* Le retard qu'on tolere avant de couper court : au-dela, le voile part sans attendre l'animation. */
 export const MARGE_FILET = 250;
 export const PLAFOND_DEMARRAGE = DUREE_DEMARRAGE.entree + DUREE_DEMARRAGE.tenue + DUREE_DEMARRAGE.sortie + MARGE_FILET;
-let dejaJoue = false;
+/* WEB (23/12/2026) : l'écran d'ouverture est écrit dans la page (scripts/ouverture-web.mjs) et a déjà montré le logo pendant
+   le chargement. Le voile animé ne le rejoue pas : il aurait caché 1,2 s de plus une application déjà dessinée. */
+let dejaJoue = !!ouvertureWeb();
 
 export function Demarrage() {
   const reduit = useMouvementReduit();
@@ -34,6 +37,7 @@ export function Demarrage() {
   const [fini, setFini] = useState(dejaJoue);
   const logo = useRef(new Animated.Value(0)).current;
   const voile = useRef(new Animated.Value(1)).current;
+  useEffect(() => { leverOuverture(reduit); }, [reduit]);
   useEffect(() => {
     if (fini) return;
     dejaJoue = true;
