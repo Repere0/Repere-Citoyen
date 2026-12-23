@@ -28,7 +28,7 @@ import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
 import { ResumeClairDuVote } from "../ui/resume-clair";
 import MascotteRepere from "../ui/mascotte-repere";
-import { Frise, Repartition } from "../ui/visuels";
+import { Frise } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
 import { Timeline } from "../ui/timeline";
 import { DataBadge } from "../ui/donnees";
