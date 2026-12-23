@@ -169,6 +169,7 @@ export default function Argent() {
   /* `liste=projets` (16/12/2026) : venue de la ligne des projets de Ma commune (ordinateur), la liste s'ouvre d'emblée. */
   const { projets: projetsCherches, liste: listeDemandee } = useLocalSearchParams<{ projets?: string; liste?: string }>();
   const [tousProjets, setTousProjets] = useState(Boolean(projetsCherches) || listeDemandee === "projets");
+  const [projetOuvert, setProjetOuvert] = useState<number | null>(null);
   return (
     <AvecDonnees rendu={r => {
       const { d } = r;
@@ -203,7 +204,7 @@ export default function Argent() {
       /* 16/12/2026 (porteur, chantier 1) : l'aperçu des projets remonte sous le chiffre héros quand les comptes sont là ;
          sinon il reste à sa place, en bas. Les états vides (rien de publié, pas encore arrivé) restent en bas. */
       const projetsEnHaut = Boolean(ex && rr.length >= 2 && ch && r.projetsLus && listeProjets.length);
-      const apercu = <ApercuProjets liste={listeProjets} nom={nom} ouvrir={() => setTousProjets(true)} source={srcProjets(d, true)} />;
+      const apercu = <ApercuProjets liste={listeProjets} nom={nom} ouvrir={i => { setProjetOuvert(i ?? null); setTousProjets(true); }} source={srcProjets(d, true)} />;
       const dep = ch && ch.depenses !== null ? montantCourt(ch.depenses) : null;
       const rec = ch && ch.recettes !== null ? montantCourt(ch.recettes) : null;
       /* LE GRAND CHIFFRE DE CHAQUE VUE. Tout vient des comptes publiés ; l'évolution est un calcul, et
@@ -505,7 +506,7 @@ export default function Argent() {
               })()
             ) : projetsEnHaut ? null : apercu}
           </View>
-          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
+          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} projet={projetOuvert} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
             nomDe={code => aideNommee(r.projets, code)} source={srcProjets(d)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
