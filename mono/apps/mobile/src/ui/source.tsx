@@ -98,7 +98,7 @@ export function BulleSource({ source, testID }: { source: InfoSource | null | un
   return (
     <>
       <Pressable testID={testID} onPress={() => setOuverte(true)} accessibilityRole="button"
-        accessibilityLabel={`D'où viennent ces chiffres ? ${source.producteur}${date ? `. ${date}` : ""}`}
+        accessibilityLabel={`D'où vient cette information ? ${source.producteur}${date ? `. ${date}` : ""}`}
         style={({ pressed }) => [{ minWidth: CIBLE, minHeight: CIBLE, alignItems: "center", justifyContent: "center", marginRight: -PAS * 2 }, pressed && enfonce(true)]}>
         <Ionicons name="information-circle-outline" size={24} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
