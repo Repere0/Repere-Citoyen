@@ -57,7 +57,14 @@ function fichiersDe(dossier) {
 }
 const MAX_LOTS = 400;
 
-async function lire(base, chemin, fetchFn) {
+/* Trois essais quand le réseau coupe (aucune réponse) ; un code du serveur, même 404, est une réponse. `reprises` : ce qu'il reste
+   de nouvelles tentatives pour TOUT le miroir (20) ; site injoignable, on ne l'attend pas 1 200 fois. */
+async function lire(base, chemin, fetchFn, reprises) {
+  let r = await lireUneFois(base, chemin, fetchFn);
+  for (let i = 1; i < 3 && r.statut === 0 && reprises.reste > 0; i++) { reprises.reste--; await new Promise(ok => setTimeout(ok, reprises.attente * i)); r = await lireUneFois(base, chemin, fetchFn); }
+  return r;
+}
+async function lireUneFois(base, chemin, fetchFn) {
   try {
     const r = await fetchFn(`${base}/${chemin}`);
     if (!r.ok) return { statut: r.status };
@@ -69,14 +76,15 @@ async function lire(base, chemin, fetchFn) {
 /* INTEGRITE (01/12/2026, mega-patch securite, lot A). Avec `manifeste` (data/empreintes-publication.json, lu dans
    Git par build-web.mjs), un fichier recu n'est pose que si son empreinte SHA-256 est celle que la collecte a
    commitee. Sinon il va dans `bilan.alteres`, n'est jamais copie, et verdictMiroir bloque la production. */
-export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, manifeste = null } = {}) {
+export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, manifeste = null, attente = 1500 } = {}) {
+  const reprises = { reste: 20, attente };
   const bilan = { copies: [], manquants: [], alteres: [], remplaces: [], perimes: [] };
   const poser = (chemin, t) => {
     const f = join(dossier, chemin); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, t); bilan.copies.push(chemin);
   };
   const prendre = async chemin => {
     if (existsSync(join(dossier, chemin))) return "present";
-    const r = await lire(base, chemin, fetchFn);
+    const r = await lire(base, chemin, fetchFn, reprises);
     if (r.t !== undefined) {
       const e = manifeste ? ecarts(manifeste, { [chemin]: r.t }) : [];
       if (e.length) { bilan.alteres.push(...e); return "altere"; }
@@ -91,7 +99,7 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
     for (const chemin of fichiersDe(dossier)) {
       const attendu = manifeste.fichiers[chemin];
       if (!attendu || sha256(readFileSync(join(dossier, chemin))) === attendu) continue;
-      const r = await lire(base, chemin, fetchFn);
+      const r = await lire(base, chemin, fetchFn, reprises);
       if (r.t === undefined) { bilan.perimes.push(`${chemin} (${r.statut || r.erreur})`); continue; }
       if (ecarts(manifeste, { [chemin]: r.t }).length) { bilan.perimes.push(`${chemin} (empreinte differente chez ${base})`); continue; }
       writeFileSync(join(dossier, chemin), r.t); bilan.remplaces.push(chemin);

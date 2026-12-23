@@ -167,3 +167,18 @@ test("miroir : les photos du Sénat déclarées par l'index sont copiées", asyn
   await miroir(d, { base: "https://exemple.invalid", fetchFn });
   assert.ok(existsSync(join(d, "senat/photos/19591F.json")), "la photo déclarée est copiée");
 });
+
+/* 24/12/2026 : le déploiement de #122 a été refusé pour UN fichier sur 1 235 (« fetch failed »). Une coupure se retente ; une
+   réponse du serveur (404) est une réponse, elle ne se retente pas. */
+test("miroir : une coupure réseau se retente, un 404 jamais, une panne durable reste dite", async () => {
+  const essayer = async reponses => { let n = 0; const d = mkdtempSync(join(tmpdir(), "miroir-"));
+    const b = await miroir(d, { base: "http://x", attente: 0, fetchFn: async u => { if (!u.endsWith("/senateurs.json")) return { ok: false, status: 404 }; const r = reponses[Math.min(n++, reponses.length - 1)]; if (r === "coupure") throw new TypeError("fetch failed"); return r; } });
+    return { n, copie: b.copies.includes("senateurs.json"), dit: b.manquants.find(m => m.startsWith("senateurs.json")) }; };
+  const bon = { ok: true, status: 200, text: async () => "{}" };
+  assert.deepEqual(await essayer(["coupure", "coupure", bon]), { n: 3, copie: true, dit: undefined });
+  assert.deepEqual(await essayer([{ ok: false, status: 404 }]), { n: 1, copie: false, dit: "senateurs.json (404)" });
+  assert.deepEqual(await essayer(["coupure"]), { n: 3, copie: false, dit: "senateurs.json (fetch failed)" });
+  /* Site injoignable : les nouvelles tentatives sont comptées pour tout le miroir, sinon 1 200 attentes feraient une heure. */
+  let appels = 0; const b = await miroir(mkdtempSync(join(tmpdir(), "miroir-")), { base: "http://x", attente: 0, fetchFn: async () => { appels++; throw new TypeError("fetch failed"); } });
+  assert.ok(appels <= b.manquants.length + 20, `${appels} appels pour ${b.manquants.length} fichiers`);
+});
