@@ -36,15 +36,28 @@ for (const route of ["/", "/chez-vous", "/recherche"]) {
   await ctx.close();
 }
 
-/* 1 bis. Les fichiers arrivent mais leur lecture lève une erreur (ici : formatage des nombres en panne) : l'écran
+/* 1 bis. Les fichiers arrivent mais leur lecture lève une erreur (ici : un projet illisible) : l'écran
    ne dit plus « n'a pas réussi à joindre le serveur », faux, mais que la lecture a échoué, et propose de réessayer. */
+{
+  const ctx = await contexte();
+  const page = await ctx.newPage();
+  await page.route("**/data/projets/77.json*", r => r.fulfill({ status: 200, contentType: "application/json", body: '{"communes":{"77288":[null]}}' }));
+  await page.goto(BASE + "/finances#melun", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const t = await page.locator("body").innerText();
+  verifier(!/joindre le serveur/.test(t) && /sont arrivées, mais Repère n'a pas pu les lire/.test(t), "lecture en échec : la phrase dit que le réseau a répondu (pas « joindre le serveur »)");
+  verifier(await page.getByRole("button", { name: "Réessayer" }).first().isVisible(), "lecture en échec : Réessayer est proposé");
+  await ctx.close();
+}
+
+/* 1 ter. Le navigateur ne sait pas mettre un nombre en forme : depuis le 23/12/2026 (ticket 212) les comptes ne sont écrits
+   qu'à l'affichage, c'est donc le filet qui répond, sans accuser le réseau, et « Réessayer » reste proposé. */
 {
   const ctx = await contexte(() => { const vrai = Number.prototype.toLocaleString; Number.prototype.toLocaleString = function (...a) { if (!window.__repare) throw new Error("Intl indisponible (test)"); return vrai.apply(this, a); }; });
   const page = await ctx.newPage();
   await page.goto(BASE + "/finances#melun", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   const t = await page.locator("body").innerText();
-  verifier(!/joindre le serveur/.test(t) && /sont arrivées, mais Repère n'a pas pu les lire/.test(t), "lecture en échec : la phrase dit que le réseau a répondu (pas « joindre le serveur »)");
-  verifier(await page.getByRole("button", { name: "Réessayer" }).first().isVisible(), "lecture en échec : Réessayer est proposé");
+  verifier(!/joindre le serveur/.test(t) && /Repère a rencontré une erreur/.test(t), "nombres impossibles à écrire : le filet répond, sans accuser le réseau");
+  verifier(await page.getByRole("button", { name: "Réessayer" }).first().isVisible(), "nombres impossibles à écrire : Réessayer est proposé");
   await ctx.close();
 }
 
