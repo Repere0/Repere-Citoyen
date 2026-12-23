@@ -6,7 +6,7 @@
  * factices : le conteneur ne joint pas data.gouv.fr. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normCanton, dateIso, conseilDepartementalReleve, conseilRegionalReleve, intercoReleve } from "../scripts/extract-html.js";
+import { normCanton, dateIso, conseilDepartementalReleve, conseilRegionalReleve, intercoReleve, cantonsAJour } from "../scripts/extract-html.js";
 
 const CN = ["Melun", "Fontainebleau", "Savigny-le-Temple", "Mitry-Mory"];
 const p = (nom, fonction, canton_nom, debut = "01/07/2021") => ({ nom, fonction, debut, canton: "99", canton_nom });
@@ -74,4 +74,13 @@ test("intercommunalité : les délégués de la commune ; une commune sous deux 
   assert.equal(intercoReleve({ epci: "CA", delegues: [{ nom: "A" }], multiple: ["CA", "EPT"] }), null);
   assert.equal(intercoReleve({ epci: "CA", delegues: [] }), null);
   assert.equal(intercoReleve(undefined), null);
+});
+
+test("canton renommé par décret (Évry, 2021-213) : retrouvé dans le relevé ; un nom voisin ne l'est pas", () => {
+  const cn = ["Massy", "Évry"], releve = [p("Anne A", "", "Massy"), p("Paul P", "", "Evry-Courcouronnes")];
+  assert.match(conseilDepartementalReleve(cn, [0, 1], releve).garde, /Evry-Courcouronnes/, "sans le décret : département gardé");
+  const r = conseilDepartementalReleve(cantonsAJour(cn), [0, 1], releve);
+  assert.equal(r.garde, undefined);
+  assert.deepEqual(r.conseil.map(x => x.canton), [0, 1]);
+  assert.deepEqual(cantonsAJour(["Évry", "Évry-Nord", "Massy"]), ["Évry-Courcouronnes", "Évry-Nord", "Massy"]);
 });

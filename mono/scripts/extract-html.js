@@ -546,6 +546,13 @@ export function conseilDepartementalReleve(cn, dcan, releves) {
   return raisons.length ? { garde: raisons.join(" ; ") } : { conseil: conseil.sort(parRang) };
 }
 
+/* CANTONS RENOMMES PAR DECRET depuis la version figee : meme canton, meme perimetre, autre nom. Une entree par decret,
+ * jamais une ressemblance de noms. « Évry » n'est porte que par un canton en France (Essonne).
+ *   - Décret n° 2021-213 du 24 février 2021 : Évry devient Évry-Courcouronnes. Sans cette ligne, le departement 91
+ *     gardait ses elus d'aout (vu dans le tableau de sante du 23/12/2026). */
+const CANTONS_RENOMMES = { "Évry": "Évry-Courcouronnes" };
+export const cantonsAJour = cn => (cn || []).map(n => CANTONS_RENOMMES[n] || n);
+
 export function conseilRegionalReleve(bloc, releves) {
   if (!Array.isArray(releves) || !releves.length) return { garde: "absent du relevé" };
   const avant = (bloc || []).length;
@@ -1128,6 +1135,7 @@ async function extraire() {
    * perimetre des 8 departements IDF de la beta aujourd'hui, mais porte ici
    * pour que l'extraction ne mente pas silencieusement si un departement
    * alsacien entrait un jour dans le decoupage publie. */
+  const cn = cantonsAJour(RNE.cn);
   for (const [d, paquet] of paquets) {
     const depRne = (d === "67" || d === "68") ? "6AE" : d;
     const ligne = (RNE.dep || {})[depRne];
@@ -1138,7 +1146,7 @@ async function extraire() {
       .map((l, i) => ({ ...personneDe(RNE, l, dateDe(ddep, i)), canton: dcan[i] != null ? dcan[i] : null }))
       .sort((a, b) => rangFonction(a.fonction) - rangFonction(b.fonction));
     if (locaux && locaux.departements) {
-      const r = conseilDepartementalReleve(RNE.cn || [], dcan, locaux.departements[depRne]);
+      const r = conseilDepartementalReleve(cn, dcan, locaux.departements[depRne]);
       if (r.conseil) { paquet.conseil_departemental = r.conseil; bilanLocaux.departements.push(d); }
       else bilanLocaux.departementsGardes[d] = r.garde;
     }
@@ -1151,7 +1159,6 @@ async function extraire() {
     for (const c of Object.values(paquet.communes)) {
       if (c.canton) for (const code of c.canton) codes.add(code);
     }
-    const cn = RNE.cn || [];
     paquet.cantons = Object.fromEntries([...codes].map(c => [c, cn[c] || null]));
   }
 
