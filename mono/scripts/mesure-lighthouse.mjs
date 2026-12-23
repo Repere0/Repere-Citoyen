@@ -40,6 +40,13 @@ export function causes(r) {
     `décalages : ${lignes("layout-shifts", x => `${(x.score || 0).toFixed(3)} ${String(x.node?.snippet || "").slice(0, 120)}`).join(" ; ")}`,
   ];
 }
+/* Le plus grand élément de CETTE passe : son heure simulée, son heure observée, son texte. La médiane d'une page peut changer
+   parce que l'élément change, et la première passe seule ne le dit pas (accueil, 23/12/2026 : 0,8 s puis 6,0 s). */
+export function plusGrand(r) {
+  const s = v => (typeof v === "number" ? `${(v / 1000).toFixed(1)} s` : "?");
+  const n = (r?.audits?.["lcp-breakdown-insight"]?.details?.items || []).find(x => x.type === "node");
+  return `${s(r?.audits?.["largest-contentful-paint"]?.numericValue)} (observé ${s(r?.audits?.metrics?.details?.items?.[0]?.observedLargestContentfulPaint)}) « ${String(n?.nodeLabel || n?.snippet || "?").replace(/\s+/g, " ").slice(0, 90)} »`;
+}
 /* Une commune choisie : posée dans le stockage local AVANT la mesure, comme le fait l'accueil ; jamais dans une adresse. */
 export const COMMUNE = { d: "77", c: "77288" };
 
@@ -73,7 +80,7 @@ async function main() {
       if (j) {
         faites++;
         const rates = Object.values(j.audits).filter(a => a.score === 0 && a.scoreDisplayMode === "binary").map(a => a.id);
-        console.log(`${nom} passe ${i + 1} : ${Math.round((j.categories.performance.score ?? 0) * 100)} ; ratés : ${rates.join(", ") || "aucun"}`);
+        console.log(`${nom} passe ${i + 1} : ${Math.round((j.categories.performance.score ?? 0) * 100)} ; ratés : ${rates.join(", ") || "aucun"} ; plus grand élément : ${plusGrand(j)}`);
         if (!rapports.some(Boolean)) for (const l of causes(j)) console.log("   " + l);
       }
       rapports.push(j);
