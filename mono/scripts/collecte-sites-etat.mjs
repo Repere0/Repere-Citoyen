@@ -15,8 +15,8 @@ export const MINIMUM = 5;
 /* Aucun de ceux d'Outils (outils-citoyens.json) : le test le garde. */
 export const UTILES = [
   "arretonslesviolences.gouv.fr", "associations.gouv.fr", "cartes.gouv.fr", "complementaire-sante-solidaire.gouv.fr",
-  "culturecheznous.gouv.fr", "devenirenseignant.gouv.fr", "essonne.gouv.fr", "etudiant.gouv.fr", "france-services.gouv.fr",
-  "france-visas.gouv.fr", "geoportail.gouv.fr", "hauts-de-seine.gouv.fr", "jeprotegemonenfant.gouv.fr",
+  "devenirenseignant.gouv.fr", "essonne.gouv.fr", "france-services.gouv.fr",
+  "france-visas.gouv.fr", "hauts-de-seine.gouv.fr", "jeprotegemonenfant.gouv.fr",
   "maprimerenov.gouv.fr", "maprocuration.gouv.fr", "masecurite.interieur.gouv.fr", "prix-carburants.gouv.fr",
   "prix.conso.gouv.fr", "rdv-prefecture.interieur.gouv.fr", "registre-coproprietes.gouv.fr", "securite-routiere.gouv.fr",
   "seine-et-marne.gouv.fr", "seine-saint-denis.gouv.fr", "servicesalapersonne.gouv.fr", "tarifs-bancaires.gouv.fr",
