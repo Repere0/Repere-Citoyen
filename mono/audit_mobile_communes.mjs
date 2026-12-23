@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import { chromium } from "playwright";
+import { fichierServi } from "./scripts/chemin-servi.mjs";
 
 const DIST = path.resolve(process.argv[2] || "apps/web/dist");
 const OUT = path.resolve("../Claude outputs/audit_mobile_16_09_2026");
@@ -17,9 +18,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript",
   ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 const serveur = http.createServer((req, rep) => {
-  const p0 = decodeURIComponent(req.url.split("?")[0]);
-  const f = path.join(DIST, p0 === "/" ? "index.html" : p0);
-  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+  const f = fichierServi(DIST, req.url);
+  if (!f) {
     rep.writeHead(404, { "content-type": "application/json" });
     return rep.end('{"erreur":"introuvable"}');
   }
