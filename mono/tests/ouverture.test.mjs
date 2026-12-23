@@ -1,9 +1,9 @@
 /* L'ouverture sur le web (23/12/2026) : l'écran écrit dans la page, l'ordre des demandes, et l'avance lue une seule fois. */
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { codesDesEcrans, ouvrirVite, scriptOuverture, TEINTES } from "../apps/mobile/scripts/ouverture-web.mjs";
 import { empreintesScripts } from "../apps/mobile/scripts/cloudflare.mjs";
-import { NEUTRES_PAR_MODE } from "../apps/mobile/src/lib/palette.ts";
 
 const H = "0".repeat(32), js = n => `/_expo/static/js/web/${n}-${H}.js`;
 const FICHIERS = [js("entry"), js("index"), js("outils"), js("_layout"), js("double"), js("double").replace("0", "1"),
@@ -29,7 +29,9 @@ function jouer({ chemin = "/", garde = null } = {}) {
 test("l'écran d'ouverture est dans la page, aux teintes de la palette, et s'efface sans JavaScript", () => {
   assert.match(PAGE, /<div id="ouverture">[\s\S]*La vie publique, près de chez vous\./);
   assert.match(PAGE, /<noscript><style>#ouverture\{display:none!important\}/);
-  const n = NEUTRES_PAR_MODE.sombre;
+  /* Lue comme un texte : l'importer exigerait les paquets de l'application, que l'epreuve et la collecte n'installent pas. */
+  const bloc = readFileSync(new URL("../apps/mobile/src/lib/palette.ts", import.meta.url), "utf8").match(/NEUTRES_SOMBRE: Neutres = \{([\s\S]*?)\}/)[1];
+  const n = Object.fromEntries([...bloc.matchAll(/(\w+): "(#\w+)"/g)].map(m => [m[1], m[2]]));
   assert.deepEqual(TEINTES, { sol: n.sol, encre: n.encre, sourd: n.sourd });
   assert.equal(ouvrirVite(PAGE, { fichiers: FICHIERS, ecrans: [] }), PAGE, "deux passages ne le doublent pas");
   assert.throws(() => ouvrirVite(HTML, { fichiers: FICHIERS.slice(0, 5), ecrans: [] }), /0 police/);
