@@ -28,7 +28,7 @@ import { LARGEUR_HEMICYCLE_BUREAU } from "./hemicycle";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { siegesHemicycle } from "@repere/core";
-import { chargerSenateurs } from "../lib/donnees";
+import { lireSenateurs, type FichierSenat, type Senateur } from "../lib/senateurs";
 import { COULEURS_GROUPES_SENAT, NEUTRES_PAR_MODE, rapportContraste } from "../lib/palette";
 import { CIBLE, couleurs, feuille, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { PastilleSource } from "./source";
@@ -43,24 +43,10 @@ import { router } from "expo-router";
 
 export const SANS_GROUPE = "Non inscrit ou sans groupe publié";
 
-export type Senateur = { id: string; nom: string; prenom: string; groupe: string; civilite?: string; siege?: number; groupeLibelle?: string; commission?: string; fiche?: string };
-export type GroupeSenat = { sigle: string; sieges: number; libelle?: string };
-export type FichierSenat = { source: { producteur: string; licence: string; url?: string }; genere_le: string; groupes: GroupeSenat[]; senateurs: Senateur[] };
-
 export function couleurGroupeSenat(sigle: string): string {
   return COULEURS_GROUPES_SENAT[sigle] || NEUTRES_PAR_MODE.clair.sourd;
 }
 
-export async function lireSenateurs(): Promise<FichierSenat | null> {
-  try {
-    const r = await chargerSenateurs();
-    const d = r.donnees as Partial<FichierSenat> | null;
-    if (!d || !d.source || !d.source.producteur || !d.source.licence || !d.genere_le || !Array.isArray(d.senateurs) || !d.senateurs.length) return null;
-    return d as FichierSenat;
-  } catch {
-    return null;
-  }
-}
 
 const initiales = (s: Senateur) => ((s.prenom || " ")[0] + (s.nom || " ")[0]).toUpperCase();
 

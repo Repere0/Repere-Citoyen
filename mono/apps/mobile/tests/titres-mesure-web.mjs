@@ -16,6 +16,8 @@ const nav = await chromium.launch();
 
 for (const [largeur, taille] of [[390, 16], [320, 24]]) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: 800 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  /* Horloge à 10 h : le rendez-vous d'essai est à 23 h 50 (échec de #238 à 23 h 51, 23/12/2026). */
+  await ctx.clock.setFixedTime(new Date(`${J(0)}T10:00:00+01:00`));
   await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
     source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) },
     evenements: [{ debut: `${J(0)}T23:50`, titre: COURT_MAIS_LARGE, categorie: "Commission" }] }) }));

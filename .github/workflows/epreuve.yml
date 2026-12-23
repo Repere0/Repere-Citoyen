@@ -55,7 +55,9 @@ concurrency:
 jobs:
   epreuve:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 40 et non 30 (23/12/2026) : 24 min en temps normal ; le telechargement des sources a pris 9 min au lieu de 20 s le
+    # 23/12 et l'epreuve de #236 a ete coupee sans aucun test en echec (deux fois deja le 22/12).
+    timeout-minutes: 40
     steps:
       # Une file qui garde tout garderait aussi les commits depasses (25 min chacun) : une PR repoussee entre-temps
       # s'arrete ici. Lecture seule ; en cas de doute (API muette), l'epreuve se fait.
