@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mistral": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/outils/mistral/serveur.mjs"],
+      "env": { "NODE_USE_ENV_PROXY": "1" },
+      "timeout": 200000
+    }
+  }
+}

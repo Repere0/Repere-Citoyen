@@ -1,0 +1,63 @@
+/* La garde des agents (.claude/hooks/garde-agents.mjs) : ce qu'elle refuse, ce qu'elle fait confirmer, ce qu'elle laisse. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { juger } from "../../.claude/hooks/garde-agents.mjs";
+const HOOK = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.claude/hooks/garde-agents.mjs");
+const sh = (command, agent) => juger({ tool_name: "Bash", tool_input: { command }, ...(agent ? { agent_type: agent } : {}) })?.decision ?? "laisse";
+
+test("refusé : fusion directe, main, force nue, secrets, déploiement, protections", () => {
+  for (const c of [
+    "gh pr merge 224 --merge", "cd /x && gh pr merge 224", "gh -R a/b pr merge 3",
+    "gh api -X PUT repos/a/b/pulls/3/merge", "gh api graphql -f query='mutation{mergePullRequest(input:{})}'",
+    "git push origin main", "git push origin HEAD:main", "git push origin +feat:refs/heads/main", "git -C /tmp/aw push origin main",
+    "git push -f origin feat/x", "git push --force", "git push -uf origin feat/x", "git push origin +feat/x",
+    "git push --mirror", "git push --all origin",
+    "REPERE_FUSION=1 git push origin feat/x", "bash -c 'gh pr merge 3'",
+    "gh secret set MISTRAL_API_KEY", "gh workflow run cloudflare.yml", "gh api repos/a/b/actions/workflows/c.yml/dispatches -f ref=main",
+    "gh api -X PUT repos/a/b/rulesets/1", "npx wrangler pages deploy dist", "netlify deploy --prod",
+    "echo $MISTRAL_API_KEY", "printenv MISTRAL_API_KEY", "node outils/derive_contexte.mjs --sceller",
+  ]) assert.equal(sh(c), "deny", c);
+});
+test("à confirmer par le porteur : pousser une branche, ouvrir une PR, fusionner par l'outil du projet", () => {
+  for (const c of ["git push origin feat/x", "git push", "git push --force-with-lease origin feat/x", "gh pr create --fill",
+    "node outils/fusionner_pr.mjs 222 --fusionner"]) assert.equal(sh(c), "ask", c);
+});
+test("laissé : lecture, tests, commit local, et ces mots cités dans un texte", () => {
+  for (const c of ["git status", "git fetch origin main", "gh pr view 3", "gh api repos/a/b/pulls/3", "node outils/fusionner_pr.mjs 222",
+    "git commit -m 'interdit gh pr merge et git push origin main'", "grep -rn 'gh pr merge' .", "git log origin/main", "gh secret list"])
+    assert.equal(sh(c), "laisse", c);
+});
+test("un renfort ne commite ni ne pousse, même une branche", () => {
+  for (const c of ["git push origin feat/x", "git commit -m x", "gh pr create --fill", "git reset --hard", "node outils/fusionner_pr.mjs 2 --fusionner"])
+    assert.equal(sh(c, "qa-independant"), "deny", c);
+  assert.equal(sh("pnpm test", "qa-independant"), "laisse");
+});
+test("les règles du produit se confirment, le reste s'écrit librement, une fusion par connecteur est refusée", () => {
+  const ed = f => juger({ tool_name: "Edit", tool_input: { file_path: f } })?.decision ?? "laisse";
+  for (const f of ["/r/CLAUDE.md", "/r/AGENTS.md", "/r/.claude/settings.json", "C:\\r\\.claude\\invariants.sha256", "/r/.mcp.json", "/r/outils/mistral/tarifs.json"]) assert.equal(ed(f), "ask", f);
+  assert.equal(ed("/r/mono/apps/mobile/src/a.tsx"), "laisse");
+  assert.equal(juger({ tool_name: "mcp__github__merge_pull_request", tool_input: {} }).decision, "deny");
+});
+test("lancée comme Claude Code la lance : décision en JSON ; entrée illisible = refus", () => {
+  const l = e => spawnSync(process.execPath, [HOOK], { input: e, encoding: "utf8" });
+  const r = l(JSON.stringify({ tool_name: "Bash", tool_input: { command: "gh pr merge 3" } }));
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.permissionDecision, "deny");
+  assert.equal(l(JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls" } })).stdout, "");
+  assert.equal(l("pas du json").status, 2);
+});
+test("une apostrophe dans un bloc de texte ne cache pas la commande qui suit ; un bloc donné à bash est lu", () => {
+  const bloc = "cat > note.md <<'FIN'\nl'app et gh pr merge 3\ngit push origin main\nFIN\n";
+  assert.equal(sh(bloc), "laisse", "un texte cité n'est pas un ordre");
+  assert.equal(sh(bloc + "git push origin main"), "deny");
+  assert.equal(sh("bash <<'FIN'\ngit push origin main\nFIN"), "deny");
+  assert.equal(sh("echo l'app\ngit push origin main"), "deny", "guillemet jamais fermé");
+  assert.equal(sh("# l'app d'abord\ngit push origin main # vers l'app"), "deny", "apostrophe en commentaire");
+});
+test("les connecteurs : lire un déploiement passe, le lancer non", () => {
+  const c = n => juger({ tool_name: n, tool_input: {} })?.decision ?? "laisse";
+  for (const n of ["mcp__Vercel__get_deployment", "mcp__Vercel__list_deployments", "mcp__mistral__demander_avis"]) assert.equal(c(n), "laisse", n);
+  for (const n of ["mcp__Vercel__create_deployment", "mcp__Vercel__request_promote", "mcp__github__push_files"]) assert.equal(c(n), "deny", n);
+});
