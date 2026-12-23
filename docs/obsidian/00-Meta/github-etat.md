@@ -9,9 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#239](https://github.com/Repere0/Repere-Citoyen/pull/239) Petits gains de JavaScript, poids servi écrit à chaque collecte, tests stables à minuit
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
-- [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations de Cachan : les dates sont lues (1 054 décisions au lieu de 251)
 - [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
 - [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
@@ -27,7 +27,13 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`537776d`](https://github.com/Repere0/Repere-Citoyen/commit/537776dcf63f83c44cf7618458346f1ffbeee3f3) 2026-12-23 — Merge pull request #122 from Repere0/fix/deliberations-dates-compactes
+- [`85d0f4c`](https://github.com/Repere0/Repere-Citoyen/commit/85d0f4c7c743a73e991c149573758188668f3ccf) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
 - [`939b0af`](https://github.com/Repere0/Repere-Citoyen/commit/939b0af34e6598cfb6e3cc7ce68a09b414e3821b) 2026-12-23 — Merge pull request #238 from Repere0/feat/pages-sans-js
+- [`21d7938`](https://github.com/Repere0/Repere-Citoyen/commit/21d793855059e50ede1bc449d50c735a5fb19ff7) 2026-12-23 — fix(deliberations): les formats de date particuliers ne valent que pour Cachan ; parcours a 1 054 deliberations
+- [`1e93670`](https://github.com/Repere0/Repere-Citoyen/commit/1e93670cc4969d208c78fe4cc7d130c263ba8277) 2026-12-11 — fix(délibérations) : JJ_MM_AAAA et séparateurs _ - . / (2e essai réel : 431 rejets restants)
+- [`2019866`](https://github.com/Repere0/Repere-Citoyen/commit/2019866d2cac9149e264a42d5fbb126c7a4dace0) 2026-12-11 — fix(délibérations) : le format JJ_MM_AA de Cachan est lu (464 rejets restants à l'essai réel)
+- [`5889960`](https://github.com/Repere0/Repere-Citoyen/commit/5889960a3996f5785d1aca5a0361a671aae4c58a) 2026-12-11 — fix(délibérations) : les dates compactes JJMMAAAA sont lues (Cachan : 811 décisions rejetées)
 - [`bfc295e`](https://github.com/Repere0/Repere-Citoyen/commit/bfc295ed8e8aa9f50857c72f2c45cdeefc380462) 2026-12-23 — test(web): les adresses ecrites sont dans une liste fermee, sans commune (invariant 2)
 - [`5d2e7bc`](https://github.com/Repere0/Repere-Citoyen/commit/5d2e7bcbe0455515f0d858c1c5b6362416db8d37) 2026-12-23 — feat(web): accueil, Parlement, dictionnaire et fiches de senateurs lisibles sans JavaScript ([[0031-pages-lisibles-sans-javascript|ADR 0031]], 2e temps)
 - [`78d7145`](https://github.com/Repere0/Repere-Citoyen/commit/78d71458944d4d6ac9072d2ad8d18b4d2ce182a3) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
@@ -36,10 +42,4 @@ genere: true
 - [`d5370bc`](https://github.com/Repere0/Repere-Citoyen/commit/d5370bc074d578748e6db9d7603b2e8ae5355442) 2026-12-23 — feat(web): le calendrier se lit sans JavaScript, et les pages par ecran sont enfin servies
 - [`08af232`](https://github.com/Repere0/Repere-Citoyen/commit/08af232a7650b172e0eb1f731b6e42f9c8b0f286) 2026-12-23 — Merge remote-tracking branch 'origin/main' into docs/adr-0031-prerendu
 - [`0a713fd`](https://github.com/Repere0/Repere-Citoyen/commit/0a713fdb1798699d1ff2825190650d0c3585d75c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`51e1ea3`](https://github.com/Repere0/Repere-Citoyen/commit/51e1ea363a1bd9cfa16fd782d0c9ba8a06c705e8) 2026-12-23 — Collecte du 23/12/2026
-- [`a838ef9`](https://github.com/Repere0/Repere-Citoyen/commit/a838ef9ff1c0474c93dba248c9524a014e7d60d8) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`5ec0901`](https://github.com/Repere0/Repere-Citoyen/commit/5ec0901c8d7c310f88073cff8caaf89ff2a56756) 2026-12-23 — Merge pull request #237 from Repere0/fix/canton-evry
-- [`c73ebd3`](https://github.com/Repere0/Repere-Citoyen/commit/c73ebd394151aeaefc4a89cb27d75a09cabd37ff) 2026-12-23 — fix(elus): le canton d'Evry-Courcouronnes est retrouve, l'Essonne a ses elus a jour
-- [`1d438e6`](https://github.com/Repere0/Repere-Citoyen/commit/1d438e644e75886990d5e0d337ab600cf767e429) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`119bc90`](https://github.com/Repere0/Repere-Citoyen/commit/119bc90ce8112780e3e4439880f3737668f61fe4) 2026-12-23 — Collecte du 23/12/2026
 
