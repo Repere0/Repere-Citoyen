@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { lireQuestions } from "./questions-an.mjs";
+import { decouperIndex, ecrireTranches } from "./decouper-index.mjs";
 
 const SORTIE = process.argv[2] || "./data";
 const ENTREE = process.argv[3] || "../data/brut_Scrutins";
@@ -247,7 +248,10 @@ for (let debut = 0, lot = 0; debut < retenus.length; debut += LOT, lot++) {
   fs.writeFileSync(path.join(dirLots, String(lot).padStart(4, "0") + ".json"), JSON.stringify(paquet));
 }
 
-fs.writeFileSync(path.join(SORTIE, "scrutins-index.json"), JSON.stringify(index));
+/* 23/12/2026 (#212) : l'index pesait 4,4 Mo a lire pour afficher 16 scrutins. Les 200 derniers d'abord, le reste par tranches. */
+const { tete, tranches } = decouperIndex(index, "scrutins", { recentes: 200, tranche: 1500 });
+ecrireTranches(path.join(SORTIE, "scrutins-tranches"), tranches);
+fs.writeFileSync(path.join(SORTIE, "scrutins-index.json"), JSON.stringify(tete));
 console.log("scrutins publics : " + retenus.length + " / " + totalSource
   + " ; " + Math.ceil(retenus.length / LOT) + " lots ; "
-  + Buffer.byteLength(JSON.stringify(index)) + " octets d'index");
+  + Buffer.byteLength(JSON.stringify(tete)) + " octets d'index, " + tranches.length + " tranche(s)");

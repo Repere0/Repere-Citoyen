@@ -34,7 +34,7 @@ export const FICHIERS = [
      photo par fichier, prise ensuite d'après l'index (photosDuSenat). */
   "senat/photos/index.json",
 ];
-const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites", "questions-ecrites-tranches"];
+const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites", "questions-ecrites-tranches", "scrutins-tranches"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
    releves (maires.json, comptes-*.json, elus-locaux.json) n'existent pas : l'extraction y retombe sur le bloc fige.
    Ces fichiers-la doivent donc etre ceux de la collecte, conformes au manifeste de Git ; la garde `conformite`
