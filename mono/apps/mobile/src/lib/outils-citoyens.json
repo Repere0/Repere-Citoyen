@@ -1,7 +1,7 @@
 {
   "v": 1,
   "verifie_le": "2026-12-16",
-  "note": "Sélection établie par Repère (décisions du porteur, 27/11 et 16/12/2026). Chaque adresse est citée par une page officielle (champ verification, consultée par recherche web le 16/12/2026) ; aucune n'a été ouverte depuis le conteneur. Ordre des catégories fixe, services par ordre alphabétique : aucune valeur n'est attachée à cet ordre. Profils, besoins et métiers : regroupement fait par Repère. null : aucune application trouvée.",
+  "note": "Sélection établie par Repère (décisions du porteur, 27/11 et 16/12/2026). Chaque adresse est citée par une page officielle (champ verification, consultée par recherche web le 16/12/2026) ; aucune n'a été ouverte depuis le conteneur. Les six services des agents publics ont été vérifiés de la même façon le 23/12/2026. Ordre des catégories fixe, services par ordre alphabétique : aucune valeur n'est attachée à cet ordre. Profils, besoins et métiers : regroupement fait par Repère. null : aucune application trouvée.",
   "categories": [
     "Identité et connexion",
     "Démarches et droits",
@@ -691,6 +691,132 @@
         "le": "2026-12-16"
       },
       "metier": "Collectivités"
+    },
+    {
+      "id": "choisir-service-public",
+      "nom": "Choisir le service public",
+      "categorie": "Professionnels",
+      "description_simple": "Les offres d'emploi de l'État, des collectivités et des hôpitaux publics.",
+      "url_web": "https://choisirleservicepublic.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "emploi"
+      ],
+      "verification": {
+        "page": "info.gouv.fr",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
+    },
+    {
+      "id": "concours-territorial",
+      "nom": "Concours territorial",
+      "categorie": "Professionnels",
+      "description_simple": "S'inscrire aux concours et examens des collectivités, avec leur calendrier.",
+      "url_web": "https://www.concours-territorial.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "emploi"
+      ],
+      "verification": {
+        "page": "cnfpt.fr",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
+    },
+    {
+      "id": "cnfpt",
+      "nom": "CNFPT",
+      "categorie": "Professionnels",
+      "description_simple": "Se former et préparer un concours quand on travaille pour une collectivité.",
+      "url_web": "https://www.cnfpt.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "emploi"
+      ],
+      "verification": {
+        "page": "cnfpt.fr, documents de préparation aux concours",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
+    },
+    {
+      "id": "cng",
+      "nom": "Centre national de gestion (CNG)",
+      "categorie": "Professionnels",
+      "description_simple": "Les concours et la carrière des médecins et directeurs des hôpitaux publics.",
+      "url_web": "https://www.cng.sante.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "emploi"
+      ],
+      "verification": {
+        "page": "cng.sante.fr, présentation des missions",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
+    },
+    {
+      "id": "ensap",
+      "nom": "Ensap",
+      "categorie": "Professionnels",
+      "description_simple": "Les bulletins de paie et le compte de retraite des agents de l'État.",
+      "url_web": "https://ensap.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "gerer"
+      ],
+      "verification": {
+        "page": "retraitesdeletat.gouv.fr",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
+    },
+    {
+      "id": "retraites-etat",
+      "nom": "Retraites de l'État",
+      "categorie": "Professionnels",
+      "description_simple": "La retraite des fonctionnaires de l'État, des magistrats et des militaires.",
+      "url_web": "https://retraitesdeletat.gouv.fr",
+      "app_store_url": null,
+      "play_store_url": null,
+      "public": "pro",
+      "profils": [
+        "agent"
+      ],
+      "besoins": [
+        "droits"
+      ],
+      "verification": {
+        "page": "retraitesdeletat.gouv.fr",
+        "le": "2026-12-23"
+      },
+      "metier": "Agents publics et concours"
     }
   ],
   "sections": [
@@ -737,6 +863,10 @@
     [
       "elu",
       "Élu ou agent local"
+    ],
+    [
+      "agent",
+      "Agent public ou candidat"
     ]
   ],
   "besoins": [
@@ -793,7 +923,7 @@
       "Répondre à un marché public"
     ]
   ],
-  "couverture": "Repère réunit ici 32 services publics : 17 pour tous, 15 pour les professionnels. Ce n'est pas la liste de tous les sites publics : les sites des collectivités et des ordres professionnels n'y sont pas encore.",
+  "couverture": "Repère réunit ici 38 services publics : 17 pour tous, 21 pour les professionnels. Ce n'est pas la liste de tous les sites publics : les sites des collectivités et des ordres professionnels n'y sont pas encore.",
   "metiers": [
     "Tous métiers",
     "Indépendants et employeurs",
@@ -804,6 +934,7 @@
     "Marchés publics",
     "Agriculture",
     "Artisanat",
-    "Collectivités"
+    "Collectivités",
+    "Agents publics et concours"
   ]
 }
