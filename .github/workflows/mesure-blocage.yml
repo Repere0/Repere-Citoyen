@@ -1,0 +1,26 @@
+# PROFIL DU BLOCAGE EN PRODUCTION (ticket 212, 23/12/2026). Lecture seule : charge le site public, n'écrit rien.
+name: Profil du blocage (production)
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/mesure-blocage.mjs"
+      - ".github/workflows/mesure-blocage.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts playwright@1.49.0
+      - name: Profiler
+        env:
+          CANAL: chrome
+        run: for p in /outils /chez-vous /a-venir; do PLAYWRIGHT="$RUNNER_TEMP/pw" node mono/scripts/mesure-blocage.mjs https://repere-enq.pages.dev "$p" 77 77288 30; done
