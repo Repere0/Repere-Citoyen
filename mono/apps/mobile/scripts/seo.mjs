@@ -12,7 +12,7 @@
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { avecSansJs, contenusSansJs } from "./sans-js.mjs";
+import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
 export const PAGES = [
   { chemin: "finances", titre: "Où va l'argent de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
@@ -62,7 +62,10 @@ export function ecrireSeo(dist, { adresse = process.env.ADRESSE_SITE || "", jour
     const page = pageEcran(index, p);
     writeFileSync(join(dist, `${p.chemin}.html`), sansJs[p.chemin] ? avecSansJs(page, sansJs[p.chemin]) : page);
   }
+  /* L'accueil en dernier : les autres pages partent de l'index nu. */
+  writeFileSync(join(dist, "index.html"), avecSansJs(index, sansJs[""]));
+  const senateurs = ecrireSenateurs(dist);
   writeFileSync(join(dist, "robots.txt"), robots(adresse));
   if (adresse) writeFileSync(join(dist, "sitemap.xml"), sitemap(adresse, jour));
-  return { pages: PAGES.length, indexable: !!adresse };
+  return { pages: PAGES.length, senateurs, indexable: !!adresse };
 }

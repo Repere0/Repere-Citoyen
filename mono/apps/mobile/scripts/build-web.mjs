@@ -94,6 +94,6 @@ console.log(`Polices web : ${Math.round(pol.avant / 1024)} Ko de TTF -> ${Math.r
 appliquer(app, dist);
 {
   const r = ecrireSeo(dist);
-  console.log(`Référencement : ${r.pages} pages d'écran, ${r.indexable ? "robots.txt et sitemap.xml (production)" : "robots.txt fermé (aperçu ou local)"}`);
+  console.log(`Référencement : ${r.pages} pages d'écran, ${r.senateurs} fiches de sénateurs lisibles sans JavaScript, ${r.indexable ? "robots.txt et sitemap.xml (production)" : "robots.txt fermé (aperçu ou local)"}`);
 }
 console.log("PWA prete dans apps/mobile/dist");

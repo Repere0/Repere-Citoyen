@@ -32,7 +32,7 @@ aucune**. En choisir trois serait mettre trois élus en avant (invariant 3).
 ## Décision
 
 1. **Calendrier seul d'abord.** Fait avec cet ADR.
-2. **Ensuite**, une seconde PR, pour les pages sans commune dans l'adresse : accueil, Parlement, dictionnaire, fiche sénateur
+2. **Ensuite** (fait, seconde PR) : les pages sans commune dans l'adresse, accueil, Parlement, dictionnaire, fiche sénateur
    (identifiant du sénateur). Toutes les fiches de sénateurs ou aucune : en choisir quelques-unes les mettrait en avant (invariant 3).
 3. **Interdit** : `/commune/{code}`, `/melun` et toute adresse qui dit une commune. L'invariant 2 n'est pas amendé.
 
@@ -46,6 +46,16 @@ aucune**. En choisir trois serait mettre trois élus en avant (invariant 3).
 - **Défaut trouvé en route** : Cloudflare Pages suit une réécriture avant de regarder les fichiers. Les neuf pages par écran
   écrites depuis le 26/11 (titre, description) n'étaient jamais servies : `/a-venir` répondait l'accueil. Un écran qui a sa
   page n'a plus de réécriture (`scripts/cloudflare.mjs`).
+
+## Les fiches de sénateurs
+
+- `/senateur/{identifiant du Sénat}` et `/senateurs` (liste alphabétique) : des pages entières, sans script, qui mènent à
+  l'application. Écrites à la construction, toutes ou aucune ; un sénateur qui quitte le Sénat perd sa page à la publication
+  suivante.
+- Elles montrent le groupe, la circonscription, le début du mandat, les organismes, la source et la date. Jamais un nombre de
+  travaux, une présence, un patrimoine (invariants 3 et 8), ni une photo.
+- Elles ne sont pas dans `sitemap.xml` : à décider par le porteur.
+- Invariant 2 vérifié par un test : aucune adresse écrite ne porte une commune.
 
 ## Limite
 
