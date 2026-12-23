@@ -102,7 +102,7 @@ export default function RepereDuJourEcran() {
 
           {prochaine && jours !== null ? (
             <Bloc etiquette="Le prochain rendez-vous">
-              <View style={{ flexDirection: "row", alignItems: "baseline", gap: PAS * 2 }} accessible
+              <View role="group" style={{ flexDirection: "row", alignItems: "baseline", gap: PAS * 2 }} accessible
                 accessibilityLabel={jours === 0 ? `Aujourd'hui : ${prochaine.titre}` : `Dans ${jours} jour${jours > 1 ? "s" : ""} : ${prochaine.titre}, le ${dateFr(prochaine.date as string)}`}>
                 <Text style={[TYPO.chiffre, { fontSize: 40, lineHeight: 52 }]}>{jours === 0 ? "Aujourd'hui" : jours}</Text>
                 {jours === 0 ? null : <Text style={TYPO.note}>jour{jours > 1 ? "s" : ""}</Text>}
@@ -133,7 +133,7 @@ export default function RepereDuJourEcran() {
             { titre: "Ce que Repère ne fait pas", contenu: "Repère n'écrit aucun fait à la main et n'invente rien quand une donnée manque : dans ce cas, aucun fait n'est affiché." },
           ]} />
           {producteurs.length > 0 ? (
-            <Text style={TYPO.note} accessibilityLabel={`Sources : ${producteurs.join(", ")}${publie ? `. Publication du ${dateFr(publie)}` : ""}`}>
+            <Text role="group" style={TYPO.note} accessibilityLabel={`Sources : ${producteurs.join(", ")}${publie ? `. Publication du ${dateFr(publie)}` : ""}`}>
               {`Sources : ${producteurs.join(" · ")}${publie ? ` · Publication du ${dateFr(publie)}` : ""}`}
             </Text>
           ) : null}

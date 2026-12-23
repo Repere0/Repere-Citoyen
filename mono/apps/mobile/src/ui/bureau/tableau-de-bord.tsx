@@ -367,7 +367,7 @@ const SUJETS_EXPLORER: { texte: string; chemin: string; icone: keyof typeof Ioni
 ];
 function Explorer() {
   return (
-    <View testID="explorer" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }} accessibilityLabel="Explorer">
+    <View role="group" testID="explorer" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }} accessibilityLabel="Explorer">
       <Text style={[TYPO.etiquette, { marginRight: PAS * 2 }]} {...niveauTitre(2)}>Explorer</Text>
       {SUJETS_EXPLORER.map(x => (
         <Pressable key={x.chemin} testID="explorer-sujet" {...CARTE_SURVOL} onPress={() => router.push(x.chemin as never)} accessibilityRole="link"

@@ -91,7 +91,7 @@ function ContenuRangs({ fermer, points, atteint, rangAtteint }: { fermer: () => 
             const aVenir = i > rangAtteint;
             const teinte = aVenir ? couleurs.sourd : couleurs.encre;
             return (
-              <View key={r.cle} style={{ flexDirection: "row", gap: PAS * 3, position: "relative" }} testID="rang-ligne"
+              <View role="group" key={r.cle} style={{ flexDirection: "row", gap: PAS * 3, position: "relative" }} testID="rang-ligne"
                 accessibilityLabel={`${r.nom}, ${r.max === null ? `${r.min} points et plus` : `de ${r.min} à ${r.max} points`}${ici ? ". Votre rang." : passe ? ". Franchi." : ". À venir."}`}>
                 {/* LE FIL (14/11/2026, porteur, iPhone : les cercles et le trait se chevauchaient). Le trait ne dépend plus
                     de la mise en page : deux segments posés en absolu dans la ligne, DERRIÈRE le jalon (zIndex 0), qui
@@ -245,7 +245,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
       </View>
       <Text style={[TYPO.donnee, { fontFamily: POLICE.donneeForte, color: couleurs.encre }]} testID="quiz-rang">{fini ? total : rang + 1}/{total}</Text>
       {/* La série : réponses justes d'affilée, remise à zéro à la première erreur. Jamais enregistrée ni partagée. */}
-      <View accessible accessibilityLiveRegion="polite"
+      <View role="group" accessible accessibilityLiveRegion="polite"
         accessibilityLabel={serie ? `Série : ${pluriel(serie)} d'affilée` : "Série : aucune réponse juste d'affilée pour l'instant"}
         style={{ flexDirection: "row", alignItems: "center", gap: PAS, minHeight: 32, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
         <Animated.View style={{ transform: [{ scale: pop }] }}>

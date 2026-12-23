@@ -125,10 +125,10 @@ export default function Faq() {
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, maxWidth: 640, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Questions fréquentes" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Questions fréquentes</Text>
-      <ScrollView horizontal focusable showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 3, paddingHorizontal: PAS * 4 }}
+      <ScrollView role="group" horizontal focusable showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 3, paddingHorizontal: PAS * 4 }}
         accessibilityLabel="Ce que Repère garantit">
         {ATOUTS.map(a => (
-          <View key={a.titre} accessible accessibilityLabel={`${a.titre}. ${a.texte}`}
+          <View role="group" key={a.titre} accessible accessibilityLabel={`${a.titre}. ${a.texte}`}
             style={{ width: 168, gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
             <Ionicons name={a.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{a.titre}</Text>

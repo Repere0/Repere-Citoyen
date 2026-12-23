@@ -463,7 +463,7 @@ export default function Accueil() {
   const cartes = (
     <>
             {!exemple ? <ActuMairie insee={cible.insee} nom={cible.nom} /> : null}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={pas}
+            <ScrollView role="group" horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={pas}
               accessibilityLabel={argent ? "Cartes à faire défiler : l'argent de la commune, puis un vote" : "Un vote, à titre d'exemple"}
               contentContainerStyle={{ gap: PAS * 3 }}
               onMomentumScrollEnd={e => setPage(Math.round(e.nativeEvent.contentOffset.x / pas))}>

@@ -106,7 +106,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         {serie.length === 0 ? (
           <Text testID="explorer-budget-vide" style={TYPO.corps}>Les comptes publiés {de(nom)} ne donnent pas ce montant par habitant.</Text>
         ) : (
-          <View style={{ gap: PAS * 3 }} accessible accessibilityLabel={serie.map(p => `${p.an} : ${p.commune} € par habitant${p.mediane !== null ? `, médiane des communes de sa taille ${p.mediane} €` : ""}`).join(" ; ")}>
+          <View role="group" style={{ gap: PAS * 3 }} accessible accessibilityLabel={serie.map(p => `${p.an} : ${p.commune} € par habitant${p.mediane !== null ? `, médiane des communes de sa taille ${p.mediane} €` : ""}`).join(" ; ")}>
             {serie.map(p => (
               <View key={p.an} testID="explorer-annee" style={{ gap: 2, opacity: annee && annee !== p.an ? 0.45 : 1 }}>
                 <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen }]}>{p.an}</Text>

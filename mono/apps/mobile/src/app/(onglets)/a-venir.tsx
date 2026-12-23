@@ -467,7 +467,7 @@ export default function AVenir() {
                 const pe = prochaineElection(new Date());
                 if (!pe || !pe.election.date) return null;
                 return (
-                  <View testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}, dans ${pe.jours} jours.`}
+                  <View role="group" testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}, dans ${pe.jours} jours.`}
                     style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
                     <View style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.encre, alignItems: "center", justifyContent: "center" }}>
                       <Ionicons name="checkbox-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />

@@ -21,7 +21,7 @@ function Navette() {
   const boite = { flex: 1, minHeight: CIBLE, borderRadius: 12, borderWidth: 1, borderColor: couleurs.encre,
     alignItems: "center" as const, justifyContent: "center" as const, padding: PAS * 2 };
   return (
-    <View accessible accessibilityLabel="Le texte passe de l'Assemblée nationale au Sénat, puis revient, jusqu'à ce qu'ils s'accordent."
+    <View role="img" accessible accessibilityLabel="Le texte passe de l'Assemblée nationale au Sénat, puis revient, jusqu'à ce qu'ils s'accordent."
       style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, marginTop: PAS * 2 }}>
       <View style={boite}><Text style={{ fontWeight: "700", color: couleurs.encre, textAlign: "center" }}>Assemblée nationale</Text></View>
       <Text style={{ color: couleurs.sourd, fontSize: 16 }}>⇄</Text>
@@ -88,7 +88,7 @@ export default function Procedure() {
       <Text style={TYPO.note}>
         Ce qui est écrit ici est le résumé de Repère. Le texte de la Constitution (articles 45 et 61) fait foi.
       </Text>
-      <LienSortant url={CONSTITUTION_45_URL} texte="La Constitution, texte intégral" etiquette="Ouvrir le texte de la Constitution" />
+      <LienSortant url={CONSTITUTION_45_URL} texte="La Constitution, texte intégral" etiquette="Ouvrir le texte intégral de la Constitution" />
     </Page>
   );
 }

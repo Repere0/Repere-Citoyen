@@ -38,14 +38,14 @@ export function ChipsThemes({ actif, choisir, themes, ligne = false }: { actif?:
      puces passées à la ligne le 08/12 (bench, Léa) ajoutaient 112 px à l'accueil. La marge de droite laisse la dernière
      puce entière en fin de défilement ; la puce coupée au bord dit qu'il y en a d'autres. */
   if (ligne) return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Thèmes : filtrer la recherche par sujet"
+    <ScrollView role="group" horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Thèmes : filtrer la recherche par sujet"
       testID="themes-ligne" contentContainerStyle={{ gap: PAS * 2, paddingVertical: PAS, paddingRight: PAS * 4 }}>
       {puces}
     </ScrollView>
   );
   return (
     /* Bench du 08/12/2026 (Léa) : la rangée défilante coupait la dernière puce au bord droit ; elles passent à la ligne. */
-    <View accessibilityLabel="Thèmes : filtrer la recherche par sujet" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, paddingVertical: PAS }}>
+    <View role="group" accessibilityLabel="Thèmes : filtrer la recherche par sujet" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, paddingVertical: PAS }}>
       {puces}
     </View>
   );

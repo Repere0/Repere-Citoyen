@@ -73,7 +73,7 @@ export function DatePublication({ flottant = false, compact = false, badge = fal
   if (badge) {
     const [a, m, j] = jour.split("-");
     const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-    return <Text testID="date-publication" numberOfLines={1} accessibilityLabel={`Publication Repère du ${dateFr(jour)}`}
+    return <Text role="group" testID="date-publication" numberOfLines={1} accessibilityLabel={`Publication Repère du ${dateFr(jour)}`}
       style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: couleurs.sourd }]}>{`Éd. ${Number(j)} ${MOIS[Number(m) - 1]} ${a}`}</Text>;
   }
   return <Text testID="date-publication" style={style}>{compact ? `Publication Repère du ${dateFr(jour)}` : `Publication Repère du ${dateFr(jour)}.`}</Text>;

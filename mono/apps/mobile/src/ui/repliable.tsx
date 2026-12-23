@@ -15,7 +15,7 @@ export function Repliable({ texte, style }: { texte: string; style?: StyleProp<T
   if (texte.length <= SEUIL) return <Text style={style ?? TYPO.corps}>{texte}</Text>;
   return (
     <View>
-      <Text style={style ?? TYPO.corps} numberOfLines={ouvert ? undefined : LIGNES} accessibilityLabel={texte}>{texte}</Text>
+      <Text role="group" style={style ?? TYPO.corps} numberOfLines={ouvert ? undefined : LIGNES} accessibilityLabel={texte}>{texte}</Text>
       <Pressable onPress={() => ouvrir(!ouvert)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }}
         aria-expanded={ouvert} testID="repliable"
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>

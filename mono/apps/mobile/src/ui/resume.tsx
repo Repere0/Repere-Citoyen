@@ -35,7 +35,7 @@ export function Resume({ phrase, chiffre, legende, enClair, children, geant }: {
           repoussait hors du premier écran. */}
       {!geant ? <Text style={TYPO.reponse}>{phrase}</Text> : null}
       {chiffre ? (
-        <View accessible accessibilityLabel={`${chiffre}${legende ? ", " + legende : ""}`}>
+        <View role="group" accessible accessibilityLabel={`${chiffre}${legende ? ", " + legende : ""}`}>
           {(() => {
             /* Plafonné à 70 px, comme sur l'accueil (UX-08) : au réglage A 26, il ne tenait plus dans la largeur. */
             const style = geant ? [TYPO.chiffre, { fontSize: Math.min(TYPO.chiffre.fontSize * 1.75, 70), lineHeight: Math.min(TYPO.chiffre.lineHeight * 1.6, 72), letterSpacing: -2 }] : TYPO.stat;

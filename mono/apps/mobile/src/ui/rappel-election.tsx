@@ -59,7 +59,7 @@ export function RappelElection({ aujourdhui = new Date(), compact = false }: { a
     </View>
   );
   return (
-    <View accessibilityLabel={`${titre}, ${quand}, ${date}`}
+    <View role="group" accessibilityLabel={`${titre}, ${quand}, ${date}`}
       style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: D.carte }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
         <Ionicons name="calendar-outline" size={22} color={D.encre} accessible={false} importantForAccessibility="no" />
@@ -68,7 +68,7 @@ export function RappelElection({ aujourdhui = new Date(), compact = false }: { a
       {/* 07/11/2026 : la durée en grand (invariant 6 : suivre une durée est permis), la date à côté. */}
       {jours > 0 ? (
         <View style={{ flexDirection: "row", alignItems: "baseline", gap: PAS * 2 }}>
-          <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 28, lineHeight: 34, color: D.encre, letterSpacing: -0.5 }}
+          <Text role="group" style={{ fontFamily: POLICE.donneeForte, fontSize: 28, lineHeight: 34, color: D.encre, letterSpacing: -0.5 }}
             accessibilityLabel={String(jours)}>{compte}</Text>
           <Text style={{ fontFamily: POLICE.texte, fontSize: 16, lineHeight: 21, color: D.sourd }}>{jours === 1 ? "jour" : "jours"} · {date}</Text>
         </View>
