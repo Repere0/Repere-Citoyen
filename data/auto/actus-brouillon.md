@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-22T20:18:38.813Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-22T23:48:12.528Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -173,23 +173,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-21
   - Lien : https://www.mairie-boissise-le-roi.fr/actualite/comite-de-la-jeunesse-2/
   - Résumé : mercredi 13 janvier... L’article Comité de la Jeunesse : prochaines rencontres est apparu en premier sur Ville de Boissise-le-Roi.
-
-## Boissy-aux-Cailles (77041)
-
-- **Delib et PV CM 2025**
-  - Date : 2025-02-02
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2025/
-  - Résumé : 
-
-- **delib et PV CM 2024**
-  - Date : 2024-01-31
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2024/
-  - Résumé : 
-
-- **delib et pv cm 2023**
-  - Date : 2023-01-04
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2023/
-  - Résumé : 
 
 ## Boissy-le-Châtel (77042)
 
@@ -1055,6 +1038,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://mairie-grandpuits-bailly-carrois.fr/2026/12/20/coupure-de-courant-prevue-mardi-22-decembre-en-matinee/
   - Résumé : 221-AVCT20261126095605.39114-GRANDPUITS-BAILLY-CARROIS-20230803130333_ProgTx Mairie PJ 20230618-1550
 
+## Gretz-Armainvilliers (77215)
+
+- **Communiqué de presse – Le parrainage en mission locale**
+  - Date : 2026-12-21
+  - Lien : https://www.gretz-armainvilliers.fr/communique-de-presse-le-parrainage-en-mission-locale/
+  - Résumé : 🤝 DEVENEZ PARRAIN OU MARRAINE, AIDEZ UN JEUNE À CONSTRUIRE SON AVENIR !
+
+- **La Ville recrute des encadrants pour l’étude surveillée !**
+  - Date : 2026-12-17
+  - Lien : https://www.gretz-armainvilliers.fr/la-ville-recrute-des-encadrants-pour-letude-surveillee/
+  - Résumé : La Ville de Gretz-Armainvilliers recherche des encadrants (H/F) pour accompagner les élèves pendant l’étude surveillée, après la classe.
+
+- **🎒 Rentrée scolaire 2027-2028 : les inscriptions en petite section sont ouvertes !**
+  - Date : 2026-12-17
+  - Lien : https://www.gretz-armainvilliers.fr/%f0%9f%8e%92-rentree-scolaire-2027-2028-les-inscriptions-en-petite-section-sont-ouvertes/
+  - Résumé : Votre enfant est né en 2024 ?
+
 ## Grisy-Suisnes (77217)
 
 - **Horaire mairie : vacances de noël**
@@ -1457,6 +1457,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Nanteuil-lès-Meaux (77330)
 
+- **Campagne de sensibilisation aux dangers de l’alcool au volant**
+  - Date : 2026-12-22
+  - Lien : https://www.nanteuil-les-meaux.fr/actualites/campagne-de-sensibilisation-aux-dangers-de-lalcool-au-volant/
+  - Résumé : À l’approche des fêtes de fin d’année, le ministère de l’Intérieur lance une nouvelle campagne nationale de sensibilisation aux dangers de l’alcool au volant. Celui qui a bu ne doit pas reprendre le volant, même s’il pense être en état de conduire, même s’il assure que tout va bien.
+
 - **Retour sur le concert Gospel**
   - Date : 2026-12-22
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/retour-sur-le-concert-gospel/
@@ -1466,11 +1471,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-20
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/fermetures-mairie/
   - Résumé : Nous vous informons que la mairie sera fermée les samedis 26 décembre et 2 janvier. La permanence urbanisme prévue le 2 janvier est également annulée et reportée au samedi 9 janvier.
-
-- **Opération tranquillité vacances**
-  - Date : 2026-12-18
-  - Lien : https://www.nanteuil-les-meaux.fr/actualites/operation-tranquillite-vacances-3/
-  - Résumé : Vous vous absentez pendant les vacances de Noël ? Profitez de l’Opération Tranquillité Vacances !
 
 ## Obsonville (77342)
 
@@ -1612,6 +1612,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Quincy-Voisins (77382)
 
+- **Le Père Noël a reçu son autorisation de survol**
+  - Date : 2026-12-22
+  - Lien : https://www.quincy-voisins.com/actualites/le-pere-noel-a-recu-son-autorisation-de-survol/
+  - Résumé : C’est signé, tamponné, validé ! C’est signé, tamponné, validé !
+
 - **Le Père Noël a fait un saut dans les écoles !**
   - Date : 2026-12-22
   - Lien : https://www.quincy-voisins.com/actualites/le-pere-noel-a-fait-un-saut-dans-les-ecoles/
@@ -1621,11 +1626,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-21
   - Lien : https://www.quincy-voisins.com/actualites/les-violons-ont-fait-vibrer-le-temple/
   - Résumé : Jeudi 17 décembre au soir, le conservatoire municipal de musique a réuni un nombreux public au temple, à l'occasion d'un moment musical consacré au violon, au violoncelle et au piano, porté par la classe de violon de Virginie Bourlard. Les cordes ont vibré, les notes ont résonné et la musique a…
-
-- **Concert de Noël du conservatoire de musique**
-  - Date : 2026-12-16
-  - Lien : https://www.quincy-voisins.com/actualites/concert-de-noel-du-conservatoire-de-musique/
-  - Résumé : Samedi 12 décembre après-midi à la Salle des Fêtes a eu lieu le concert de Noël du conservatoire municipal de musique dirigé par Virginie Bourlard Ce moment a permis de mettre en lumière le talent et les progrès des élèves. Les musiques et les chants tantôt classiques, traditionnels, modernes ou…
 
 ## Roissy-en-Brie (77390)
 
@@ -3168,6 +3168,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-09-20
   - Lien : https://thiverval-grignon.com/responsable-des-services-techniques-h-f/
   - Résumé : 🌳 À la recherche de votre prochain défi managérial au cœur d’un territoire unique ?
+
+## Trappes (78621)
+
+- **Parent’Aise : du répit pour les familles monoparentales**
+  - Date : 2026-12-18
+  - Lien : https://trappes.fr/parentaise/
+  - Résumé : Soufflez, on s'occupe de vos enfants L’article Parent’Aise : du répit pour les familles monoparentales est apparu en premier sur Mairie de Trappes.
+
+- **Vos papiers d’identité sans attendre**
+  - Date : 2026-12-17
+  - Lien : https://trappes.fr/papiers-identite/
+  - Résumé : Prenez rendez-vous avant la forte affluence. L’article Vos papiers d’identité sans attendre est apparu en premier sur Mairie de Trappes.
+
+- **Sport et culture : il reste des places !**
+  - Date : 2026-12-16
+  - Lien : https://trappes.fr/sport-et-culture/
+  - Résumé : Lancez-vous ! L’article Sport et culture : il reste des places !
 
 ## Vaux-sur-Seine (78638)
 

@@ -164,6 +164,12 @@ export function adresseQuestionGouvernementLot(lot) {
 }
 /* 09/12/2026 (porteur) : les questions écrites, publiées comme les Questions au Gouvernement (index et lots de 64). */
 export function adresseQuestionsEcritesIndex() { return `${BASE_DONNEES}/questions-ecrites-index.json`; }
+export function adresseQuestionsEcritesTranche(tranche) {
+  const n = Number(tranche);
+  if (tranche === null || tranche === undefined || String(tranche).trim() === "" || !Number.isInteger(n) || n < 0 || n > 9999) throw new Error("tranche de questions écrites invalide : " + tranche);
+  const lotPadded = String(n).padStart(4, "0");
+  return `${BASE_DONNEES}/questions-ecrites-tranches/${lotPadded}.json`;
+}
 export function adresseQuestionEcriteLot(lot) {
   if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de questions écrites invalide : " + lot);
   const n = Number(lot);
@@ -189,6 +195,7 @@ export function adresseEvenements() { return `${BASE_DONNEES}/evenements.json`; 
 /* Agregats regionaux pre-calcules (30/10/2026) : un fichier pour toute la France, sans code de commune. */
 export function adresseAgregatsRegionaux() { return `${BASE_DONNEES}/agregats-regionaux.json`; }
 /* Sites des mairies d'Ile-de-France (D28, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
+export function adresseSitesEtat() { return `${BASE_DONNEES}/sites-etat.json`; }
 export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
 export function adresseMairies() { return `${BASE_DONNEES}/mairies-idf.json`; }
 /* L'actu locale hebdomadaire des communes pilotes (D29-D31, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
@@ -720,8 +727,24 @@ export async function chargerQuestionsGouvernementIndex({ delaiMs = 20000 } = {}
 export async function chargerQuestionGouvernementLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QGL:" + String(lot), adresseQuestionGouvernementLot(lot), delaiMs);
 }
-export async function chargerQuestionsEcritesIndex({ delaiMs = 20000 } = {}) {
-  return chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+/* L'index des questions ecrites (22/12/2026) : la tete porte les plus recentes ; les tranches portent tout, demandees trois
+   par trois et seulement si `complet`. Une tranche manque : la liste n'est pas dite complete, elle est en echec. Un index
+   d'avant le decoupage (sans `tranches`) est deja entier. */
+export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = true } = {}) {
+  const tete = await chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+  const n = tete.donnees ? Number(tete.donnees.tranches) || 0 : 0;
+  if (!complet || !n) return tete;
+  const morceaux = [];
+  for (let i = 0; i < n; i += 3) {
+    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(k => chargerQuestionsEcritesTranche(k, { delaiMs })));
+    const rate = lot.find(r => !r.donnees || !Array.isArray(r.donnees.questions));
+    if (rate) return { etat: rate.etat === ETATS.SERVI ? ETATS.ECHEC : rate.etat, donnees: null, raison: "tranche manquante" };
+    morceaux.push(...lot.map(r => r.donnees.questions));
+  }
+  return { ...tete, donnees: { ...tete.donnees, questions: morceaux.flat() } };
+}
+export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:QET:" + String(lot), adresseQuestionsEcritesTranche(lot), delaiMs);
 }
 export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);
@@ -750,6 +773,10 @@ export async function chargerActuellesRss({ delaiMs = 8000 } = {}) {
 /* Les démarches de l'État (22/12/2026) : un fichier national, lu à l'ouverture de l'écran seulement. */
 export async function chargerDemarches({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:DEM", adresseDemarches(), delaiMs);
+}
+/* Quelques sites de l'État (SIG, 22/12/2026) : lus à l'ouverture du bloc seulement. */
+export async function chargerSitesEtat({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:SIG", adresseSitesEtat(), delaiMs);
 }
 export async function chargerMairies({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:MAI", adresseMairies(), delaiMs);

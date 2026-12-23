@@ -1,10 +1,10 @@
 /* LIGHTHOUSE EN PRODUCTION (issue #190, porteur, 22/12/2026) : cinq passes par page, médiane et étendue. Lecture seule.
  * Le conteneur de travail ne joint pas repere-enq.pages.dev, et une passe seule varie trop (27 à 67 en local).
- * Usage (runner GitHub) : node scripts/mesure-lighthouse.mjs mobile|ordinateur [passes] */
-import { spawnSync } from "node:child_process";
+ * Usage (runner GitHub) : node scripts/mesure-lighthouse.mjs mobile|ordinateur [passes] [vide|commune]
+ * LIGHTHOUSE_DOSSIER : dossier où `lighthouse` est installé. LIGHTHOUSE_BASE et LIGHTHOUSE_PAGES : essai local. */
+import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 
 export const BASE = "https://repere-enq.pages.dev";
@@ -25,19 +25,57 @@ export function ligne(nom, rapports) {
 }
 export const entete = () => { const c = ["Page", ...NOTES.map(x => x[1]), ...TEMPS.map(x => (x[3] ? `${x[1]} (${x[3]})` : x[1]))]; return `| ${c.join(" | ")} |\n|${c.map(() => "---").join("|")}|`; };
 
-function main() {
-  const [format = "mobile", n = "5"] = process.argv.slice(2);
-  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "lh-"));
-  const sortie = [`### ${format}, ${n} passes, ${new Date().toISOString()}`, "", entete()];
+/* La cause, en clair : ce qui occupe le fil principal, le code non utilisé, l'élément le plus grand et ce qui bouge. */
+export function causes(r) {
+  const lignes = (k, f, n = 5) => (r?.audits?.[k]?.details?.items || []).slice(0, n).map(f);
+  const court = u => String(u || "?").replace(/^https?:\/\/[^/]+/, "").replace(/-[0-9a-f]{32}/, "").split("/").pop() || "/";
+  const lcp = (r?.audits?.["lcp-breakdown-insight"]?.details?.items || []).flatMap(x => (x.type === "node" ? [x.snippet] : x.items || [])).map(x => (typeof x === "string" ? x.slice(0, 160) : `${x.label || x.subpart || "?"} ${Math.round(x.duration || 0)} ms`));
+  return [
+    `fil principal : ${lignes("mainthread-work-breakdown", x => `${x.groupLabel} ${Math.round(x.duration)} ms`).join(", ")}`,
+    `scripts : ${lignes("bootup-time", x => `${court(x.url)} ${Math.round(x.total)} ms`).join(", ")}`,
+    `tâches longues : ${lignes("long-tasks", x => `${court(x.url)} ${Math.round(x.duration)} ms à ${Math.round(x.startTime)}`, 8).join(", ")}`,
+    `code non utilisé : ${lignes("unused-javascript", x => `${court(x.url)} ${Math.round(x.wastedBytes / 1024)} Ko`).join(", ")}`,
+    `plus gros fichiers : ${lignes("total-byte-weight", x => `${court(x.url)} ${Math.round(x.totalBytes / 1024)} Ko`, 8).join(", ")}`,
+    `plus grand élément : ${lcp.join(" ; ")}`,
+    `décalages : ${lignes("layout-shifts", x => `${(x.score || 0).toFixed(3)} ${String(x.node?.snippet || "").slice(0, 120)}`).join(" ; ")}`,
+  ];
+}
+/* Une commune choisie : posée dans le stockage local AVANT la mesure, comme le fait l'accueil ; jamais dans une adresse. */
+export const COMMUNE = { d: "77", c: "77288" };
+
+async function main() {
+  const [format = "mobile", n = "5", qui = "vide"] = process.argv.slice(2);
+  const base = process.env.LIGHTHOUSE_BASE || BASE;
+  const outil = createRequire(path.join(process.env.LIGHTHOUSE_DOSSIER || process.cwd(), "x.js"));
+  const charger = async nom => import(pathToFileURL(outil.resolve(nom)).href);
+  const { default: lighthouse, desktopConfig } = await charger("lighthouse");
+  const puppeteer = (await charger("puppeteer-core")).default;
+  const choix = process.env.LIGHTHOUSE_PAGES ? PAGES.filter(([, c]) => process.env.LIGHTHOUSE_PAGES.split(",").includes(c)) : PAGES;
+  const sortie = [`### ${format}, ${qui === "commune" ? "commune choisie" : "appareil vide"}, ${n} passes, ${new Date().toISOString()}`, "", entete()];
   let faites = 0;
-  for (const [nom, chemin] of PAGES) {
+  for (const [nom, chemin] of choix) {
     const rapports = [];
     for (let i = 0; i < Number(n); i++) {
-      const f = path.join(dossier, `${i}.json`); fs.rmSync(f, { force: true });
-      const r = spawnSync("lighthouse", [BASE + chemin, "--quiet", "--output=json", `--output-path=${f}`, "--only-categories=performance,accessibility,best-practices,seo", "--chrome-flags=--headless=new", ...(format === "ordinateur" ? ["--preset=desktop"] : [])], { encoding: "utf8", timeout: 180000 });
-      let j = null; try { j = JSON.parse(fs.readFileSync(f, "utf8")); } catch { console.log(`${nom} passe ${i + 1} : échec ${String(r.stderr || r.error || "").slice(0, 300)}`); }
-      if (j?.runtimeError) { console.log(`${nom} passe ${i + 1} : ${j.runtimeError.message}`); j = null; }
-      if (j) { faites++; const rates = Object.values(j.audits).filter(a => a.score === 0 && ["binary"].includes(a.scoreDisplayMode)).map(a => a.id); console.log(`${nom} passe ${i + 1} : ${Math.round(j.categories.performance.score * 100)} ; ratés : ${rates.join(", ") || "aucun"}`); }
+      let nav, j = null;
+      try {
+        nav = await puppeteer.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }), headless: true, args: process.env.LIGHTHOUSE_SANS_BAC ? ["--no-sandbox"] : [] });
+        if (qui === "commune") {
+          /* manifest.json : même origine, sans charger l'application ; le cache reste celui d'une première visite. */
+          const p = await nav.newPage(); await p.goto(base + "/manifest.json");
+          await p.evaluate(c => { localStorage.setItem("repere.departement", JSON.stringify(c)); localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true })); }, COMMUNE);
+          await p.close();
+        }
+        const r = await lighthouse(base + chemin, { port: Number(new URL(nav.wsEndpoint()).port), logLevel: "error", onlyCategories: NOTES.map(x => x[0]), disableStorageReset: qui === "commune" }, format === "ordinateur" ? desktopConfig : undefined);
+        j = r?.lhr || null;
+        if (j?.runtimeError) { console.log(`${nom} passe ${i + 1} : ${j.runtimeError.message}`); j = null; }
+      } catch (e) { console.log(`${nom} passe ${i + 1} : échec ${String(e.message || e).slice(0, 300)}`); }
+      finally { await nav?.close().catch(() => {}); }
+      if (j) {
+        faites++;
+        const rates = Object.values(j.audits).filter(a => a.score === 0 && a.scoreDisplayMode === "binary").map(a => a.id);
+        console.log(`${nom} passe ${i + 1} : ${Math.round((j.categories.performance.score ?? 0) * 100)} ; ratés : ${rates.join(", ") || "aucun"}`);
+        if (!rapports.some(Boolean)) for (const l of causes(j)) console.log("   " + l);
+      }
       rapports.push(j);
     }
     sortie.push(ligne(nom, rapports));
@@ -46,4 +84,4 @@ function main() {
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, sortie.join("\n") + "\n\n");
   if (!faites) { console.error("Aucune passe n'a abouti : rien n'est mesuré."); process.exit(1); }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

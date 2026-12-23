@@ -94,6 +94,10 @@ jobs:
         run: python3 outils/collecte.py
 
       - name: Executer la chaine (construire et eprouver, sans publier)
+        env:
+          # 22/12/2026 : seule difference voulue avec collecte.yml. Les flux des mairies ne sont ni publies ni enregistres
+          # ici ; 40 communes suffisent a eprouver le chemin (768 prenaient 3 a 4 min et faisaient depasser les 30 min).
+          REPERE_RSS_ECHANTILLON: "40"
         run: bash outils/pipeline.sh
 
       - name: Garder le site construit en artefact

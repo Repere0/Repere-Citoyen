@@ -480,6 +480,10 @@ rm -rf site_engendre
   # trimestriel. Reseau requis. Licence, colonnes et nombre relus : au moindre ecart, rien n'est ecrit.
   node scripts/collecte-demarches.mjs ./data \
     || avertir "demarches de l'Etat non collectees (DINUM, data.gouv.fr) - l'ecran dira que la liste n'est pas la"
+  # SITES DE L'ETAT (22/12/2026) - SIG, data.gouv.fr, Licence Ouverte 2.0 : liste d'utilite validee par le porteur, chaque
+  # adresse verifiee ici. Reseau requis. Au moindre doute, le site est exclu ; sous 5 sites, rien n'est ecrit.
+  node scripts/collecte-sites-etat.mjs ./data \
+    || avertir "sites de l'Etat non collectes (SIG, data.gouv.fr) - le bloc dira que la liste n'est pas la"
   # ETAT ANNONCE DANS LA CI (29/10/2026). Le banc ne montre sa sortie qu'en cas
   # d'echec : sans cette annotation, une CI verte ne disait pas si le teaser
   # etait present ou si sa note d'absence avait ete testee a sa place.

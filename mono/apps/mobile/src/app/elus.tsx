@@ -30,6 +30,7 @@ import { DatePublication } from "../ui/fraicheur";
 import { SquelettesListe } from "../ui/squelette";
 import type { Fiche } from "../types/annuaire";
 import { ScrollView } from "react-native";
+import { ReleveAncien } from "../ui/releve-ancien";
 import { groupeDe, useGroupes, type TableGroupes, GROUPE_INCONNU } from "../lib/groupes";
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { enfonce } from "../ui/mouvement";
@@ -131,6 +132,7 @@ export default function Elus() {
   const groupes = useGroupes();
   const [essai, setEssai] = useState(0);
   const [senatLu, setSenatLu] = useState(true);
+  const [senatReleve, setSenatReleve] = useState<string | null>(null);
 
   useEffect(() => {
     let vivant = true;
@@ -144,6 +146,7 @@ export default function Elus() {
       const liste: SenateurPublie[] = (sen && (sen.donnees as { senateurs?: SenateurPublie[] } | null)?.senateurs) || [];
       const senateurs = liste.map((x: SenateurPublie) => ficheDuSenateur(x)).filter((x: Fiche | null): x is Fiche => !!x);
       setSenatLu(senateurs.length > 0);
+      setSenatReleve((sen?.donnees as { genere_le?: string } | null)?.genere_le ?? null);
       setFiches([...f, ...senateurs]);
       setEtat(e);
     });
@@ -204,6 +207,7 @@ export default function Elus() {
             {/* 22/12/2026 (brief de reprise, point D) : la recherche et les filtres d'abord ; « Vos élus » vient
                 ensuite, et s'efface dès qu'on cherche ou qu'on filtre (mesuré avant : le champ commençait à 833 px). */}
             {!cherches.length && fonction === "tous" ? <VosElus fiches={fiches} /> : null}
+            {fonction === "senateurs" && !absent ? <ReleveAncien quoi="Liste des sénateurs" date={senatReleve} /> : null}
             {absent ? <Vide icone="people-outline" titre={absent as string} corps="Repère n'affiche que ce qu'il publie, avec sa source." /> : null}
             {etat === ETATS.SERVI && !absent ? (
               <View style={{ flexDirection: "row" }}>

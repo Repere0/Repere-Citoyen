@@ -163,6 +163,14 @@ export function preparer(complet, publie) {
   return { publie: { ...complet, publication: false, communes: {} }, brouillon: versBrouillon(complet) };
 }
 
+/* L'épreuve d'une PR jette ce relevé (publication désactivée, brouillon non enregistré) : 170 à 256 s mesurées le 22/12/2026
+   pour 768 sites, deux épreuves coupées à 30 min. Elle essaie donc le chemin sur quelques communes ; la collecte, sur toutes. */
+export function echantillon(communes, env = process.env) {
+  const n = Number(env.REPERE_RSS_ECHANTILLON);
+  if (publicationActive(env) || !Number.isInteger(n) || n <= 0) return communes;
+  return Object.fromEntries(Object.entries(communes || {}).slice(0, n));
+}
+
 async function main() {
   const dossier = process.argv[2] || "./data";
   const fichier = path.join(dossier, "mairies-idf.json");
@@ -171,7 +179,7 @@ async function main() {
     process.exit(1);
   }
   const mai = JSON.parse(fs.readFileSync(fichier, "utf8"));
-  const complet = await collecter(mai.communes, {});
+  const complet = await collecter(echantillon(mai.communes), {});
   const actif = publicationActive();
   const { publie, brouillon } = preparer(complet, actif);
   fs.writeFileSync(path.join(dossier, "actuelles-rss.json"), JSON.stringify(publie, null, 2) + "\n");

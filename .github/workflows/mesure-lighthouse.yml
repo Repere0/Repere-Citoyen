@@ -20,6 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         format: [mobile, ordinateur]
+        appareil: [vide, commune]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,9 +29,10 @@ jobs:
         with:
           node-version: "22"
       - name: Installer Lighthouse (version fixe)
-        run: npm install --global --ignore-scripts lighthouse@13.9.1
+        run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts lighthouse@13.9.1
       - name: Mesurer
         working-directory: mono
         env:
           FORMAT: ${{ matrix.format }}
-        run: node scripts/mesure-lighthouse.mjs "$FORMAT" 5
+          APPAREIL: ${{ matrix.appareil }}
+        run: LIGHTHOUSE_DOSSIER="$RUNNER_TEMP/lh" node scripts/mesure-lighthouse.mjs "$FORMAT" 5 "$APPAREIL"

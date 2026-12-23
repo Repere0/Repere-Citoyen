@@ -14,6 +14,8 @@ export const FICHIERS = [
   "actus-hebdo.json", "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 22/12/2026 : les démarches de l'État (DINUM), produites par la chaîne du matin. */
   "demarches-etat.json",
+  /* 22/12/2026 : quelques sites de l'État (SIG). */
+  "sites-etat.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
   /* 12/11/2026 : les photos des candidats (ADR 0008) sont produites par la chaine, pas versionnees : sans cette
@@ -32,7 +34,7 @@ export const FICHIERS = [
      photo par fichier, prise ensuite d'après l'index (photosDuSenat). */
   "senat/photos/index.json",
 ];
-const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites"];
+const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites", "questions-ecrites-tranches"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
    releves (maires.json, comptes-*.json, elus-locaux.json) n'existent pas : l'extraction y retombe sur le bloc fige.
    Ces fichiers-la doivent donc etre ceux de la collecte, conformes au manifeste de Git ; la garde `conformite`

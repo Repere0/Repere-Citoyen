@@ -11,6 +11,7 @@ import { couleurs, OMBRE, POLICE, type Echelon } from "../lib/theme";
 import { bordureGroupe, couleurGroupe, GROUPE_INCONNU, texteSur } from "../lib/groupes";
 import { REFLET_AVATAR } from "../lib/palette";
 import { enfonce } from "./mouvement";
+import { ReleveAncien } from "./releve-ancien";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -121,6 +122,7 @@ export function CreditPhoto({ photo }: { photo: PhotoElu }) {
         Photo : {photo.auteur} · {photo.licence} · Wikimedia Commons (recadrée)
       </Text>
     </Pressable>
+    <ReleveAncien quoi="Photo" date={photo.releve} />
     {CONTACT ? (
       <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Retrait d'une photo")}`)} accessibilityRole="link"
         accessibilityLabel={`Photo sous licence libre, but informatif. Demander le retrait par courriel à ${CONTACT}`}

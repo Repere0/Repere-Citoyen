@@ -6,6 +6,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { LienFleche } from "../../ui/liens-premium";
+import { SitesEtat } from "../../ui/sites-etat";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -279,7 +280,7 @@ export default function Outils() {
       {tete}
       {feuille}
       <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
-        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}</Panneau>
+        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
           {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
@@ -295,6 +296,7 @@ export default function Outils() {
       {champ}
       {parcours}
       {versDemarches}
+      <SitesEtat />
       {resultats}
       {pied}
       {feuille}

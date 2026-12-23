@@ -32,6 +32,7 @@ import { chargerSenateurs } from "../lib/donnees";
 import { COULEURS_GROUPES_SENAT, NEUTRES_PAR_MODE, rapportContraste } from "../lib/palette";
 import { CIBLE, couleurs, feuille, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { PastilleSource } from "./source";
+import { ReleveAncien } from "./releve-ancien";
 import { useApparition } from "./mouvement";
 import { Animated } from "react-native";
 import { niveauTitre } from "./titre";
@@ -138,6 +139,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
         <Text style={TYPO.micro} testID="senat-ordre">
           {total} sénateurs. Disposition indicative, groupes par ordre alphabétique du sigle : ce n'est pas le plan de la salle.
         </Text>
+        <ReleveAncien quoi="Liste des sénateurs" date={f.genere_le} />
         <PastilleSource source={{ producteur: f.source.producteur, licence: f.source.licence, url: f.source.url, releve: f.genere_le }} />
       </View>
   );
