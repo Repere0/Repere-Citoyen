@@ -95,9 +95,14 @@ export const AGE_RELEVE_NORMAL = 1;
    s'ecrit partout ou on le lit ; rien quand le releve est normal (invariant 9). */
 /** @param {string} institution @param {string | null | undefined} releve_le @param {Date} [maintenant] @returns {string | null} */
 export function phraseAgendaAncien(institution, releve_le, maintenant) {
+  return phraseReleveAncien(`Agenda ${institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"}`, releve_le, maintenant, "Il a pu changer depuis.");
+}
+/* Le même signal pour les autres familles relevées chaque matin (porteur, 22/12/2026) : questions, sénateurs, photos. */
+/** @param {string} quoi @param {string | null | undefined} releve_le @param {Date} [maintenant] @param {string} [suite] @returns {string | null} */
+export function phraseReleveAncien(quoi, releve_le, maintenant, suite = "Des changements plus récents peuvent manquer.") {
   const age = ageReleve(releve_le, maintenant);
   if (age === null || age <= AGE_RELEVE_NORMAL) return null;
-  return `Agenda ${institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"}, dernière mise à jour : ${dateFr(releve_le)} (il y a ${age} jours). Il a pu changer depuis.`;
+  return `${quoi}, dernière mise à jour : ${dateFr(releve_le)} (il y a ${age} jours). ${suite}`;
 }
 
 /* LE SUJET COURT D'UN RENDEZ-VOUS (porteur, 09/12/2026, calendrier simplifié). Une règle fixe, jamais une réécriture

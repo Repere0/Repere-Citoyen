@@ -153,7 +153,7 @@ function relevesQuestions(nom, etiquette) {
   const f = path.join(ICI, nom + "-index.json");
   const dir = path.join(ICI, nom);
   if (!fs.existsSync(f) || !fs.existsSync(dir)) {
-    console.warn("::warning::" + nom + " absent : aucune " + etiquette + " ne sera publiee");
+    console.warn("::warning::" + nom + " absent ici : aucune " + etiquette + " extraite. Normal hors de la collecte ; la construction Cloudflare les recopie ensuite depuis la publication du matin");
     return null;
   }
   let d;
