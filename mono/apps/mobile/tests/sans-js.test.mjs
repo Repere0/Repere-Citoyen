@@ -98,3 +98,11 @@ test("sénateurs : tous, par ordre alphabétique, sans nombre de travaux ; une f
   assert.equal(ecrireSenateurs(trou, { maintenant }), 0); assert.ok(!existsSync(join(trou, "senateur")) && !existsSync(join(trou, "senateurs.html")));
   assert.doesNotMatch(contenusSansJs(trou, { maintenant }).scrutins, /href="\/senateurs">Voir les/);
 });
+
+test("invariant 2 : chaque page écrite et chaque lien interne est dans une liste fermée, sans commune", () => {
+  const dist = site(); ecrireSenateurs(dist, { maintenant });
+  const textes = [...Object.values(contenusSansJs(dist, { maintenant })), readFileSync(join(dist, "senateurs.html"), "utf8"), ...readdirSync(join(dist, "senateur")).map(f => readFileSync(join(dist, "senateur", f), "utf8"))];
+  const internes = new Set(textes.flatMap(t => [...t.matchAll(/href="(\/[^"]*)"/g)].map(m => m[1])));
+  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
+  assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire"], "une page de plus se décide, elle ne s'ajoute pas");
+});
