@@ -13,8 +13,9 @@
  * (pointerEvents none) : il ne retarde ni un lecteur pressé, ni un lecteur d'écran, ni un lien ouvert sur une page
  * précise. Animations réduites (réglage du lecteur ou du système) : aucun voile. Une fois par lancement. */
 import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Platform, StyleSheet } from "react-native";
+import { Animated, Easing, StyleSheet } from "react-native";
 import { NEUTRES_PAR_MODE } from "../lib/palette";
+import { leverOuverture, ouvertureWeb } from "../lib/ouverture";
 import { Logo } from "./logo";
 import { useMouvementReduit } from "./mouvement";
 import { useProfil } from "../lib/profil";
@@ -25,7 +26,6 @@ export const MARGE_FILET = 250;
 export const PLAFOND_DEMARRAGE = DUREE_DEMARRAGE.entree + DUREE_DEMARRAGE.tenue + DUREE_DEMARRAGE.sortie + MARGE_FILET;
 /* WEB (23/12/2026) : l'écran d'ouverture est écrit dans la page (scripts/ouverture-web.mjs) et a déjà montré le logo pendant
    le chargement. Le voile animé ne le rejoue pas : il aurait caché 1,2 s de plus une application déjà dessinée. */
-const ouvertureWeb = () => (Platform.OS === "web" && typeof document !== "undefined" ? document.getElementById("ouverture") : null);
 let dejaJoue = !!ouvertureWeb();
 
 export function Demarrage() {
@@ -37,14 +37,7 @@ export function Demarrage() {
   const [fini, setFini] = useState(dejaJoue);
   const logo = useRef(new Animated.Value(0)).current;
   const voile = useRef(new Animated.Value(1)).current;
-  useEffect(() => {
-    const o = ouvertureWeb();
-    if (!o) return;
-    if (reduit) { o.remove(); return; }
-    o.style.opacity = "0"; o.style.pointerEvents = "none";
-    const t = setTimeout(() => o.remove(), 200);
-    return () => { clearTimeout(t); o.remove(); };
-  }, [reduit]);
+  useEffect(() => { leverOuverture(reduit); }, [reduit]);
   useEffect(() => {
     if (fini) return;
     dejaJoue = true;

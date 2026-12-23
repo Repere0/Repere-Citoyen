@@ -43,6 +43,15 @@ const ouvrir = async (commune, options = {}) => {
   ok(!vues.some(u => u.includes("77288")), "aucune adresse ne porte la commune (invariant 2)");
   await ctx.close();
 }
+{ /* L'application plante au démarrage : le filet se voit, l'écran d'ouverture ne le cache pas. */
+  const { ctx, page } = await ouvrir(true);
+  await page.addInitScript(() => { Object.defineProperty(Intl, "DateTimeFormat", { get() { throw new Error("panne provoquée"); } }); });
+  await page.goto(BASE + "/a-venir", { waitUntil: "domcontentloaded" });
+  const filet = page.getByTestId("filet-erreur");
+  await filet.waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
+  ok(await filet.count() > 0 && await filet.isVisible() && await page.locator("#ouverture").count() === 0, "panne au démarrage : le message d'erreur est visible");
+  await ctx.close();
+}
 await nav.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
 console.log("ouverture : zéro échec");
