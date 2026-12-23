@@ -28,6 +28,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5ec0901`](https://github.com/Repere0/Repere-Citoyen/commit/5ec0901c8d7c310f88073cff8caaf89ff2a56756) 2026-12-23 — Merge pull request #237 from Repere0/fix/canton-evry
+- [`c73ebd3`](https://github.com/Repere0/Repere-Citoyen/commit/c73ebd394151aeaefc4a89cb27d75a09cabd37ff) 2026-12-23 — fix(elus): le canton d'Evry-Courcouronnes est retrouve, l'Essonne a ses elus a jour
+- [`1d438e6`](https://github.com/Repere0/Repere-Citoyen/commit/1d438e644e75886990d5e0d337ab600cf767e429) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`119bc90`](https://github.com/Repere0/Repere-Citoyen/commit/119bc90ce8112780e3e4439880f3737668f61fe4) 2026-12-23 — Collecte du 23/12/2026
 - [`76b17af`](https://github.com/Repere0/Repere-Citoyen/commit/76b17af9fa1e306368810f4c743f644232b01751) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`a8d2af2`](https://github.com/Repere0/Repere-Citoyen/commit/a8d2af2f6f56559cdfcbe69ca749c142ecdf9273) 2026-12-23 — Merge pull request #235 from Repere0/data/sante-familles
@@ -40,7 +43,4 @@ genere: true
 - [`b5812ee`](https://github.com/Repere0/Repere-Citoyen/commit/b5812ee7dd3ce522a210250ec78e758c67f078dd) 2026-12-23 — Merge pull request #187 from Repere0/chore/nettoyage-mecanique
 - [`558072c`](https://github.com/Repere0/Repere-Citoyen/commit/558072c2d2f626c2be01639e2ecce7452e2646ce) 2026-12-23 — outil(donnees): l'etat de chaque famille, ecrit a chaque collecte
 - [`75c528a`](https://github.com/Repere0/Repere-Citoyen/commit/75c528a207da4a1d5f38bdc2e32bfaef4e50818e) 2026-12-23 — Merge remote-tracking branch 'origin/main' into chore/nettoyage-mecanique
-- [`42b71e6`](https://github.com/Repere0/Repere-Citoyen/commit/42b71e65aca415c754430282b831689bf44307e0) 2026-12-23 — outils(sites-etat): les prefectures d'Ile-de-France a part, l'absence de Paris expliquee
-- [`f8eabf6`](https://github.com/Repere0/Repere-Citoyen/commit/f8eabf621f04b5c5b6a8c9902964d8802881c7df) 2026-12-23 — Merge remote-tracking branch 'origin/main' into data/sites-etat-suite
-- [`e90d80a`](https://github.com/Repere0/Repere-Citoyen/commit/e90d80aa8a5dd633f65567fb4a87220d75be71cc) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 
