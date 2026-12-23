@@ -10,7 +10,7 @@
  * marquees « ESSAI », jamais publiees : les fichiers reels peuvent etre absents ou vides.
  * Pour chaque carte :
  *   - l'image fait 1080 x 1920 et pese plus de 10 Ko (elle n'est pas vide) ;
- *   - le logo est present (anneau de 40 px depuis le hotfix premium du 09/12/2026) ;
+ *   - le logo est present (anneau de 26 px depuis le 23/12/2026) ;
  *   - chaque texte a un contraste d'au moins 4,5:1 sur le fond de la carte ;
  *   - la derniere ligne dit la source.
  * CE QU'IL NE MESURE PAS : le PNG produit sur telephone par react-native-view-shot
@@ -80,10 +80,12 @@ async function controler(nom) {
   const m = await carte.evaluate(e => {
     const lum = c => { const v = (c.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number).map(x => x / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const fond = lum(getComputedStyle(e).backgroundColor);
-    const ratio = c => { const l = lum(c); return (Math.max(l, fond) + 0.05) / (Math.min(l, fond) + 0.05); };
-    const logo = [...e.querySelectorAll("div")].some(d => { const r = d.getBoundingClientRect(); return Math.round(r.width) === 40 && Math.round(r.height) === 40; });
+    /* 23/12/2026 : le bouton du pied est plein ; un texte se mesure sur le premier fond opaque sous lui. */
+    const fondDe = t => { for (let n = t; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor, v = c.match(/[\d.]+/g) || []; if (v.length === 3 || Number(v[3]) === 1) return lum(c); } return fond; };
+    const ratio = (c, f) => { const l = lum(c); return (Math.max(l, f) + 0.05) / (Math.min(l, f) + 0.05); };
+    const logo = [...e.querySelectorAll("div")].some(d => { const r = d.getBoundingClientRect(); return Math.round(r.width) === 26 && Math.round(r.height) === 26; });
     const textes = [...e.querySelectorAll("div[dir=auto]")].filter(t => t.textContent.trim() && !t.querySelector("div[dir=auto]"));
-    const faibles = textes.map(t => ({ t: t.textContent.trim().slice(0, 30), r: ratio(getComputedStyle(t).color) })).filter(x => x.r < 4.5)
+    const faibles = textes.map(t => ({ t: t.textContent.trim().slice(0, 30), r: ratio(getComputedStyle(t).color, fondDe(t)) })).filter(x => x.r < 4.5)
       /* le badge de groupe porte son propre fond : son texte se mesure sur ce fond (BadgeGroupe, ADR 0001) */
       .filter(x => !/^Groupe/.test(x.t));
     const mots = textes.map(t => t.textContent.trim()).join(" ").split(/\s+/).filter(Boolean).length;
@@ -136,7 +138,13 @@ await controler("actu");
 await p.getByRole("tab", { name: /Calendrier/i }).first().click();
 await p.getByText(/Les séances annoncées/).first().waitFor({ timeout: 10000 });
 await p.waitForTimeout(800);
+/* 23/12/2026 : la carte est celle du rendez-vous ouvert, plus « le premier point affiché ». */
+await p.getByTestId("cal-prochain").getByRole("link").first().click();
+await p.getByTestId("fiche-rdv").waitFor({ timeout: 10000 });
+verifier(await p.getByTestId("fiche-rdv").getByRole("button", { name: /^Partager : / }).count() === 1, "calendrier : un bouton de partage dans la fiche du rendez-vous");
 await controler("calendrier");
+verifier(await p.locator('[data-testid="carte-decor"]').count() === 0, "aucun décor derrière le texte");
+await p.getByRole("button", { name: "Fermer la fiche" }).click(); await p.waitForTimeout(500);
 await p.goBack();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 

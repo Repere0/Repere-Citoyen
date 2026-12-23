@@ -35,28 +35,24 @@ export function CarteStory({ refCarte, fond = "nuit", corps, source, invitation,
       style={{ width: LARGEUR_CARTE, height: HAUTEUR_CARTE, backgroundColor: P.sol, paddingTop: HAUT_SUR, paddingBottom: BAS_SUR, paddingHorizontal: 30, overflow: "hidden" }}>
       {/* Step Up (porteur, 25/11/2026) : la marque EN HAUT, juste sous la zone masquée par Instagram ; l'appel à
           l'action EN BAS, dans un bouton dessiné (contour, pas d'aplat : le texte garde 4,5:1 sur le fond de la carte). */}
-      {/* 09/12/2026 (porteur, hotfix premium, « plus Insta-friendly ») : en fond, les anneaux du logo, très grands et
-          à peine visibles (décor, rien d'écrit : hors des zones sûres sans dommage) ; la marque grandit. */}
-      <View testID="carte-decor" pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants"
-        style={{ position: "absolute", right: -150, top: 120, width: 420, height: 420, alignItems: "center", justifyContent: "center" }}>
-        {[420, 300, 180].map(d => <View key={d} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: 18, borderColor: P.trait, opacity: 0.55 }} />)}
-      </View>
-      <View testID="carte-marque" style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 12 }}>
-        <Logo size={40} c={P} />
-        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 24, lineHeight: 28, letterSpacing: -0.5 }}>Repère</Text>
+      {/* 23/12/2026 (porteur : « moche et pas clair ») : les anneaux de fond passaient sous le texte, presque noirs sur l'ivoire.
+          Plus aucun décor : la typographie seule. La marque se fait petite, le contenu parle. */}
+      <View testID="carte-marque" style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 14 }}>
+        <Logo size={26} c={P} />
+        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 }}>Repère</Text>
       </View>
       {etiquette ? (
-        <View testID="carte-etiquette" style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 2 : 0, borderBottomColor: P.encre }}>{etiquette}</View>
+        <View testID="carte-etiquette" style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 1 : 0, borderBottomColor: P.trait }}>{etiquette}</View>
       ) : null}
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>{corps}</View>
       <Text testID="carte-source" numberOfLines={2} style={{ color: P.sourd, fontSize: 12, lineHeight: 16, marginBottom: 12 }}>{source}</Text>
-      <View testID="carte-pied" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1.5, borderColor: P.encre }}>
+      <View testID="carte-pied" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 18, borderRadius: 999, backgroundColor: P.encre }}>
         <View style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ color: P.encre, fontFamily: POLICE.texteMoyen, fontSize: 14, lineHeight: 20 }}>{invitation}</Text>
+          <Text numberOfLines={1} style={{ color: P.sol, fontFamily: POLICE.texteMoyen, fontSize: 14, lineHeight: 20 }}>{invitation}</Text>
           {/* L'adresse a sa ligne : elle ne doit jamais être coupée (vu le 23/11 : « repere-cit… »). */}
-          <Text numberOfLines={1} style={{ color: P.encre, fontFamily: POLICE.donneeForte, fontSize: 12, lineHeight: 16 }}>{HOTE_PUBLIC}</Text>
+          <Text numberOfLines={1} style={{ color: P.sol, fontFamily: POLICE.donneeForte, fontSize: 12, lineHeight: 16 }}>{HOTE_PUBLIC}</Text>
         </View>
-        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 24 }} accessible={false}>→</Text>
+        <Text style={{ color: P.sol, fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 24 }} accessible={false}>→</Text>
       </View>
     </View>
   );

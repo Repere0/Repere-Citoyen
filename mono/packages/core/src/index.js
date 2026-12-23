@@ -45,6 +45,7 @@ export * from "./profil.js";
 export * from "./themes.js";
 export * from "./alertes.js";
 export * from "./themes-calendrier.js";
+export * from "./pourquoi.js";
 export * from "./repere-du-jour.js";
 export * from "./presidentielle.js";
 
