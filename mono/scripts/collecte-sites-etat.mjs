@@ -76,6 +76,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const L = lireCsv(await (await lire(r.url)).text()), { gardes, ecartes, absents } = trier(L);
     const { bons, exclus } = await verifier(gardes, async u => { const x = await fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) }); await x.body?.cancel(); return x; });
     console.log(`sites de l'État : ${L.length - 1} lignes lues ; écartés au tri : ${JSON.stringify(ecartes)}`);
+    /* LISTER=1 (essai seulement) : les sites visibles et decrits par la source, hors de la liste, pour choisir sans deviner. */
+    if (process.env.LISTER) for (const l of L.slice(1)) { const v = c => String(l[L[0].indexOf(c)] ?? "").replace(/\s+/g, " ").trim(); if (v("visibility") === "True" && v("parked") !== "True" && v("deleted") !== "True" && v("description") && !/^non disponible$/i.test(v("description")) && !UTILES.includes(v("label_site"))) console.log(`candidat ${v("label_site")} : ${v("description").slice(0, 110)}`); }
     if (absents.length) console.log(`sites de l'État, absents de la source sous ce nom : ${absents.join(", ")}`);
     for (const [s, c] of Object.entries(exclus)) console.log(`sites de l'État, adresse exclue : ${s} (${c})`);
     if (bons.length < MINIMUM) throw new Error(`${bons.length} sites vérifiés, ${MINIMUM} au moins attendus`);
