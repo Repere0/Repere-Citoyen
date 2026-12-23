@@ -22,6 +22,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
 import { chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
 import { Bouton, Carte, Texte, Vide } from "../lib/composants";
+import { useCommuneChoisie } from "../lib/useCommune";
 import { useSelection } from "../lib/selection";
 import { useProfil } from "../lib/profil";
 import { feuille, ACCENTS, CIBLE, couleurs, FILET_TUILE, JAUGE, OMBRE, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -229,7 +230,7 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
 ];
 /* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
-const HAUTEUR_CARTE_COMMUNE = 176;
+const HAUTEUR_CARTE_COMMUNE = 212;
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
 /* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
@@ -356,6 +357,9 @@ export default function Accueil() {
      (lib/memoire.ts). Son nom vient de la liste publiee : si elle n'y figure
      plus, on ne propose rien plutot qu'un code nu. */
   const nomRetenue = retenue && beta ? beta.communes[retenue.c] : undefined;
+  /* Le compte vient de la lecture partagée de la commune ouverte ; une autre commune ouverte ne prête pas le sien. */
+  const { r: ouverte } = useCommuneChoisie();
+  const nbProjets = retenue && choix && choix.insee === retenue.c && ouverte.pret && ouverte.projetsLus ? (ouverte.d.faits || []).filter((x: { type: string }) => x.type === "projet").length : 0;
 
   /* D18 : la commune retenue si le lecteur l'a demande, sinon l'exemple. Si les comptes
      ne donnent pas de depense par habitant, la carte n'est pas affichee. */
@@ -734,7 +738,8 @@ export default function Accueil() {
                         initiales, leur rôle écrit ; un toucher ouvre l'annuaire des élus. Aucune photo ici (la fiche porte la
                         photo libre, D27), aucun ordre de mérite. Sans élu publié pour la commune, la ligne ne s'affiche pas. */}
                     {/* Élus et budget dans un même bloc serré : deux lignes-liens, sans le grand écart de la carte. */}
-                    <View style={{ gap: PAS }}>
+                    {/* 23/12/2026 : la dernière ligne a déjà 14 px de blanc sous son texte ; à 360 px, l'accueil reste sous 1 280 px. */}
+                    <View style={{ marginBottom: -PAS * 3 }}>
                     {!exemple && (maire || depute) ? (() => {
                       const parts = [
                         maire ? { nom: nomPropre(maire) as string, role: "maire" } : null,
@@ -761,6 +766,15 @@ export default function Accueil() {
                     {/* 16/12/2026, 20 h 38 (porteur) : « sur la page d'accueil, juste les représentants et pas le budget ». Le
                         budget de la commune n'est plus sur l'accueil (remplace la décision du 10/12) ; il est dans Finances,
                         avec sa source, et « Voir ce qui se passe à … » y mène. */}
+                    {/* 23/12/2026 (porteur : plus de visibilité, « sans nouveau bloc », ADR 0026 inchangée) : une ligne. Toujours
+                        là : le compte s'ajoute quand il est lu, rien ne bouge. Zéro projet : Finances le dit avec sa source. */}
+                    <Pressable testID="projets-accueil" accessibilityRole="link" onPress={() => { choisir({ dep: departementDe(retenue.c) || retenue.d, insee: retenue.c, nom: nomRetenue }); router.push({ pathname: "/finances", params: nbProjets ? { detail: "1", liste: "projets" } : { detail: "1" } }); }}
+                      accessibilityLabel={`Projets aidés par l'État à ${nomRetenue}${nbProjets ? ` (${nbProjets})` : ""}. Ouvrir Finances`}
+                      style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+                      <View style={{ width: 32, alignItems: "center" }}><Ionicons name="construct-outline" size={20} color={D.encre} accessible={false} importantForAccessibility="no" /></View>
+                      <Text style={[TYPO.note, { flex: 1, color: D.encre }]}>{`Projets aidés par l'État${nbProjets ? ` (${nbProjets})` : ""}`}</Text>
+                      <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
+                    </Pressable>
                     </View>
                     <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}

@@ -47,8 +47,17 @@ for (const [d, c] of [["91", "91340"], ["77", "77288"]]) {
   const hPage = await page.evaluate(() => { const sc = [...document.querySelectorAll("*")].filter(e => e.scrollHeight > e.clientHeight + 10 && e.clientHeight > 400).sort((a, b) => b.scrollHeight - a.scrollHeight)[0]; return sc ? sc.scrollHeight : document.documentElement.scrollHeight; });
   verifier(hPage <= 1280, `${fiche.nom} : l'accueil tient en 1 280 px au plus (${hPage} px)`);
   if (CAP) await page.screenshot({ path: `${CAP}/accueil-elus-${c}.png` });
+  /* 23/12/2026 (porteur) : « Projets aidés par l'État (N) », une ligne ; N est le compte publié, l'écran s'ouvre sur la liste. */
+  const projets = page.getByTestId("projets-accueil"), servis = (await servi(`projets/${d}.json`))?.communes?.[c];
+  await page.waitForFunction(() => /\(\d+\)/.test(document.querySelector('[data-testid="projets-accueil"]')?.textContent || ""), null, { timeout: 8000 }).catch(() => {});
+  const compte = Number(((await projets.innerText()).match(/\((\d+)\)/) || [])[1]);
+  verifier(Array.isArray(servis) && compte === servis.length, `${fiche.nom} : le compte des projets est celui du fichier publié (${compte}, fichier : ${servis && servis.length})`);
+  verifier((await projets.boundingBox()).height >= 44, `${fiche.nom} : la ligne des projets se touche`);
   await ligne.click(); await page.waitForTimeout(1500);
   verifier(new URL(page.url()).pathname === "/elus", `toucher la ligne ouvre l'annuaire des élus (${new URL(page.url()).pathname})`);
+  await page.goBack(); await page.waitForTimeout(800);
+  await projets.click(); await page.waitForTimeout(1500);
+  verifier(new URL(page.url()).pathname === "/finances" && await page.getByRole("dialog", { name: "Projets aidés par l'État" }).count() > 0, "toucher « Projets aidés » ouvre leur liste dans Finances");
   await ctx.close();
 }
 { /* Une commune partagée entre deux circonscriptions : pas « un » député. */

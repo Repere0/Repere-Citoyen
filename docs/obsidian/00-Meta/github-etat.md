@@ -9,11 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#233](https://github.com/Repere0/Repere-Citoyen/pull/233) Perf : Ma commune, Calendrier et Outils bloquent moins longtemps
-- [#232](https://github.com/Repere0/Repere-Citoyen/pull/232) Mesure : profil du temps de blocage en production
-- [#231](https://github.com/Repere0/Repere-Citoyen/pull/231) Outils : seize sites de l'État de plus à vérifier (choix éditorial) (brouillon)
-- [#230](https://github.com/Repere0/Repere-Citoyen/pull/230) Calendrier : le test ne dépend plus de l'heure de lancement
-- [#226](https://github.com/Repere0/Repere-Citoyen/pull/226) feat(accueil) : « Projets aidés par l'État (N) » dans la carte de la commune
+- [#231](https://github.com/Repere0/Repere-Citoyen/pull/231) Outils : douze sites de l'État de plus, dont les préfectures d'Île-de-France
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
@@ -30,26 +26,23 @@ genere: true
 
 ### Issues ouvertes
 
-- [#212](https://github.com/Repere0/Repere-Citoyen/issues/212) Performance mobile : Assemblée d'abord, puis Outils et Ma commune
-- [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
-- [#151](https://github.com/Repere0/Repere-Citoyen/issues/151) Test non déterministe : calendrier-v3-web.mjs échoue entre 23 h 45 et minuit (Paris)
 - [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`7353eb7`](https://github.com/Repere0/Repere-Citoyen/commit/7353eb76dc90d1e20c37b446c2916b90a9262a88) 2026-12-23 — Merge pull request #234 from Repere0/ci/webkit-fige
+- [`d7ebc4f`](https://github.com/Repere0/Repere-Citoyen/commit/d7ebc4f8c1a7ef29efd3b9743726c9a844bec88b) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`8eaa3b2`](https://github.com/Repere0/Repere-Citoyen/commit/8eaa3b29252d3672124d87d68ac47058a7fbcc82) 2026-12-23 — Merge pull request #233 from Repere0/perf/fait-du-jour
+- [`c190ef7`](https://github.com/Repere0/Repere-Citoyen/commit/c190ef76cca07c14d8e09b9d60cb0133ecf27b55) 2026-12-23 — ci(mobile): entre deux essais, l'installation systeme est arretee (verrou apt garde, vu sur cette PR)
+- [`a098423`](https://github.com/Repere0/Repere-Citoyen/commit/a098423344c4e3b03b4494d822801bd0b94e0509) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`bbba137`](https://github.com/Repere0/Repere-Citoyen/commit/bbba1379f87f80b0bb0839eb78a1771b4d7c241e) 2026-12-23 — ci(mobile): le telechargement d'un navigateur de test est borne, avec un second essai
+- [`994117f`](https://github.com/Repere0/Repere-Citoyen/commit/994117f2b50ded4bafa411f0b156d29efc2d6c6a) 2026-12-23 — Merge pull request #226 from Repere0/feat/projets-lien-commune
+- [`e7c2804`](https://github.com/Repere0/Repere-Citoyen/commit/e7c28040107c64d4c835a6194dc723634da60af1) 2026-12-23 — test(filet): la lecture illisible se simule avec une vraie donnee abimee ; le navigateur defaillant a son propre cas
+- [`405a25e`](https://github.com/Repere0/Repere-Citoyen/commit/405a25e0f9c55ce448e82f6c8dbac2773174d372) 2026-12-23 — Fusion de main dans perf/fait-du-jour (listes de tests additionnees)
+- [`1a884a2`](https://github.com/Repere0/Repere-Citoyen/commit/1a884a25cc82116f3bff90fc2147da0ba97aa8ce) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`bc5c3c9`](https://github.com/Repere0/Repere-Citoyen/commit/bc5c3c91d06d6dd58a968b56189ac23fcf014af0) 2026-12-23 — Merge pull request #230 from Repere0/test/calendrier-horloge
+- [`49ae960`](https://github.com/Repere0/Repere-Citoyen/commit/49ae960e42a986401dc816920299079d5116e185) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`dc18a4c`](https://github.com/Repere0/Repere-Citoyen/commit/dc18a4c374971a8d90510aad3983c7b5b40caa58) 2026-12-23 — Merge pull request #228 from Repere0/feat/ai-workshop
-- [`476dbd7`](https://github.com/Repere0/Repere-Citoyen/commit/476dbd7744a65aa82a5ab624566f9b9a878fdbfd) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`b058529`](https://github.com/Repere0/Repere-Citoyen/commit/b058529b3b963184a3cfa6764bee89d974dbf363) 2026-12-23 — Fusion de main dans feat/ai-workshop (listes de tests additionnees)
-- [`cd9891d`](https://github.com/Repere0/Repere-Citoyen/commit/cd9891dc15bdbcd045d75529d04632425ed9179f) 2026-12-23 — Merge pull request #222 from Repere0/perf/accueil-elus
-- [`5987246`](https://github.com/Repere0/Repere-Citoyen/commit/5987246737b9b17cb98bac6a97ac6a961c403891) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`7a08fb3`](https://github.com/Repere0/Repere-Citoyen/commit/7a08fb3e36fece777e7319e13786210699b2dc89) 2026-12-23 — Merge pull request #229 from Repere0/test/quiz-hasard
-- [`609a825`](https://github.com/Repere0/Repere-Citoyen/commit/609a825b16527b3f5d630ecf6b2534f424ed8dc5) 2026-12-23 — test(quiz): un bon score au hasard ne fait plus tomber la CI
-- [`4dc8609`](https://github.com/Repere0/Repere-Citoyen/commit/4dc8609cda5373a62ed78767a9db5f16739584a5) 2026-12-23 — Fusion de main dans perf/accueil-elus (listes de tests additionnees)
-- [`00847f5`](https://github.com/Repere0/Repere-Citoyen/commit/00847f558691dbd02d3e7b22a4d5b42fb6842c7e) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`f402fed`](https://github.com/Repere0/Repere-Citoyen/commit/f402fed8c3246c69e42f9e7797ff86667bd5ec2b) 2026-12-23 — Merge pull request #227 from Repere0/test/troncature-derniers-ecrans
-- [`6542695`](https://github.com/Repere0/Repere-Citoyen/commit/65426950af9907b6fe9f0204af8d99edbc00fcbd) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`725d5e8`](https://github.com/Repere0/Repere-Citoyen/commit/725d5e8deda4420c44f4bf5256a5c568eeff09c3) 2026-12-23 — Merge pull request #225 from Repere0/docs/adr-29-30
-- [`7d95178`](https://github.com/Repere0/Repere-Citoyen/commit/7d951788141bc0ce2c421dc53e2ae047bd6da4a6) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`65fe85f`](https://github.com/Repere0/Repere-Citoyen/commit/65fe85f30b973831e4fa83debc226a4d01769e4a) 2026-12-23 — Merge pull request #224 from Repere0/perf/code-commun
-- [`fa6128e`](https://github.com/Repere0/Repere-Citoyen/commit/fa6128e76c9d86f91dfc82ee9157e81f37deba9c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`ebd7847`](https://github.com/Repere0/Repere-Citoyen/commit/ebd7847696c086ee7ab08579460ea6a03b414013) 2026-12-23 — perf: les regles de langue du navigateur ne se chargent qu'au besoin (ticket 212)
+- [`758cd37`](https://github.com/Repere0/Repere-Citoyen/commit/758cd37f6d50be9487a8e0a7ea39c4b1cf04bc6a) 2026-12-23 — test(calendrier): l'horloge du navigateur est figee a 10 h
 
