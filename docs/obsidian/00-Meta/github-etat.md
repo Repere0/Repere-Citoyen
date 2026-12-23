@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#220](https://github.com/Repere0/Repere-Citoyen/pull/220) perf : l'accueil et Ma commune ne se décalent plus au chargement (ticket 212)
 - [#219](https://github.com/Repere0/Repere-Citoyen/pull/219) fix(a11y) : un rôle à chaque libellé (ticket 210)
 - [#218](https://github.com/Repere0/Repere-Citoyen/pull/218) perf(scrutins) : les 200 derniers d'abord, le reste par tranches
 - [#217](https://github.com/Repere0/Repere-Citoyen/pull/217) feat(projets aidés) : une ligne, une fiche, une carte par projet (ADR 0029, à valider)
@@ -41,7 +40,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3626039`](https://github.com/Repere0/Repere-Citoyen/commit/36260391a9fcdceca03de9b1953d37262ac0d73c) 2026-12-23 — Merge pull request #220 from Repere0/perf/decalages
+- [`b4e041e`](https://github.com/Repere0/Repere-Citoyen/commit/b4e041e6865a01501ccf0af6fbf729ba6a659513) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`fdfc1cb`](https://github.com/Repere0/Repere-Citoyen/commit/fdfc1cb57bc9585475a2ca9f2d75db8d68ffb264) 2026-12-23 — Merge remote-tracking branch 'origin/main' into perf/decalages
 - [`5306a07`](https://github.com/Repere0/Repere-Citoyen/commit/5306a0713d6e94376710fef0c6e7d41ae401dc9e) 2026-12-23 — Merge pull request #213 from Repere0/perf/assemblee-ecran
+- [`4e63044`](https://github.com/Repere0/Repere-Citoyen/commit/4e630445c7c27ce198fbf33dd4dcb60128df3271) 2026-12-23 — perf(accueil, Ma commune) : la place des cartes est tenue pendant la lecture (ticket 212)
 - [`a417746`](https://github.com/Repere0/Repere-Citoyen/commit/a4177468593ea5362d4f41b69d9e4d203b814200) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`a8ddc5d`](https://github.com/Repere0/Repere-Citoyen/commit/a8ddc5de1538dd577615e92465d3ed20c6296877) 2026-12-23 — Merge pull request #209 from Repere0/mesure/lighthouse-production
 - [`e5168d8`](https://github.com/Repere0/Repere-Citoyen/commit/e5168d8c5e1655281bca4ffe627ef488dc239e5a) 2026-12-23 — Merge remote-tracking branch 'origin/main' into perf/assemblee-ecran
@@ -52,8 +55,4 @@ genere: true
 - [`134614e`](https://github.com/Repere0/Repere-Citoyen/commit/134614ee13df360356ec6d74fcca3c83b41ea42d) 2026-12-23 — CI en parts parallèles intégrée (211)
 - [`15d0257`](https://github.com/Repere0/Repere-Citoyen/commit/15d02571cf096e809e464e3969644996facff62e) 2026-12-23 — test(accueil) : l'horloge se cale sur la dernière publication, la date du jour faisait échouer toutes les PR
 - [`462f0a5`](https://github.com/Repere0/Repere-Citoyen/commit/462f0a5ffa83a6bfaaf650d3107f0a7b89baf24c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`0b83742`](https://github.com/Repere0/Repere-Citoyen/commit/0b83742e140ff5296475e9d2a05ef597522ea807) 2026-12-23 — Collecte du 23/12/2026
-- [`53a772e`](https://github.com/Repere0/Repere-Citoyen/commit/53a772ebaf8a4b5e8a78b1354bcc80ccfcddd4a2) 2026-12-23 — perf(assemblée) : questions chargées à leur onglet, un élément par siège, place de l'hémicycle réservée (#212)
-- [`c5555bc`](https://github.com/Repere0/Repere-Citoyen/commit/c5555bc03950265ec61c83556946ac3c51b01e27) 2026-12-23 — chore(mesure) : la commune est posée par la forme prévue pour les audits (garde de l'invariant 2 inchangée)
-- [`1be828e`](https://github.com/Repere0/Repere-Citoyen/commit/1be828ee3eecf2d3d253e4f5e59ec45ee8520e3c) 2026-12-23 — ci(mobile) : parcours en quatre parts parallèles, résultat unique « mobile » (#207) ; fusionner_pr.mjs contrôle le commit de tête
 
