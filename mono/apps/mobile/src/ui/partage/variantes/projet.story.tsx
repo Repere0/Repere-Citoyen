@@ -17,7 +17,7 @@ export function ProjetStory({ refCarte, commune, annee, montant, titre, part }: 
       etiquette={<Etiquette texte={commune} droite={String(annee)} />}
       corps={<View style={{ gap: 14 }}>
         <View>
-          <Text testID="carte-montant" numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: montant.length > 9 ? 44 : 58, lineHeight: 62, letterSpacing: -2, fontVariant: ["tabular-nums"] }}>{montant}</Text>
+          <Text testID="carte-montant" numberOfLines={1} style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: montant.length > 9 ? 44 : 58, lineHeight: 62, letterSpacing: -2, fontVariant: ["tabular-nums"] }}>{montant}</Text>
           <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 16, lineHeight: 22 }}>de l'État pour ce projet</Text>
         </View>
         <Text testID="carte-titre" numberOfLines={7} style={{ fontFamily: POLICE.affiche, fontSize: t, lineHeight: Math.round(t * 1.2), letterSpacing: -0.3, color: P.encre }}>{titre}</Text>

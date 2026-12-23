@@ -161,7 +161,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
           <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </Pressable>
       </View>
-      <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, paddingTop: PAS * 2, gap: PAS * 5 }}>
+      <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, paddingTop: PAS * 2, gap: PAS * 6 }}>
         <View style={{ gap: PAS * 2 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
             <Ionicons name={th.icone} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
@@ -169,7 +169,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
           </View>
           <Text testID="fiche-projet-titre" style={TYPO.question} {...niveauTitre(2)}>{titre}</Text>
         </View>
-        <View style={{ padding: PAS * 5, gap: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
+        <View style={{ padding: PAS * 6, gap: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
           <View>
             <Text style={[TYPO.stat, { fontVariant: ["tabular-nums"] }]}>{euros(p.subvention)}</Text>
             <Text style={TYPO.note}>apportés par l'État</Text>
@@ -293,7 +293,7 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
             const nouvelle = index === 0 || filtres[index - 1].p.annee !== p.annee;
             return (
               <View>
-                {nouvelle ? <Text style={[TYPO.etiquette, { paddingTop: index ? PAS * 5 : PAS * 3, paddingBottom: PAS }]} {...niveauTitre(3)}>{p.annee}</Text> : null}
+                {nouvelle ? <Text style={[TYPO.etiquette, { paddingTop: index ? PAS * 6 : PAS * 3, paddingBottom: PAS }]} {...niveauTitre(3)}>{p.annee}</Text> : null}
                 <LigneProjet p={p} ouvrir={() => setFiche(i)} premier={nouvelle} />
               </View>
             );
