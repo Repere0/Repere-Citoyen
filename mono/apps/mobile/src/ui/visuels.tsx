@@ -474,6 +474,22 @@ export function CarteElu({ nom, role, echelon, groupe, dep, cle, surPress, libel
   );
 }
 
+const RANG_NIVEAU: Record<string, number> = { ville: 0, agglo: 1, dept: 2, region: 3, france: 4 };
+/* LE REPÈRE D'UN NIVEAU (porteur, 23/12/2026 : « idée sympa, mais les couleurs, et le rond est difficilement cliquable »). Les cinq
+   anneaux du logo, en petit et en gris ; celui du niveau est en encre. L'idée reste (chez vous au centre, puis de plus en plus
+   loin), la cible devient la ligne entière. Même trait pour tous : la place dit la distance, jamais l'importance (invariant 3). */
+export function RepereNiveau({ rang }: { rang: number }) {
+  return (
+    <View testID="repere-niveau" style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.sol }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {[4, 3, 2, 1, 0].map(i => {
+        const d = 12 + i * 8, ici = i === rang;
+        return <View key={i} testID={ici ? "anneau-ici" : "anneau"} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: ici ? 2.5 : 1, borderColor: ici ? couleurs.encre : couleurs.trait }} />;
+      })}
+      <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: couleurs.encre }} />
+    </View>
+  );
+}
+
 export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt }: {
   niveaux: Niveau[]; compact?: boolean; surNom?: (n: Niveau) => void;
   ouverts?: ReadonlySet<Echelon>; basculer?: (e: Echelon) => void;
@@ -493,7 +509,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
             {/* Refonte « légère » (porteur, 09/11/2026) : une vraie frise verticale. Une pastille ronde,
                 l'icône de ce que le niveau gère, sur la teinte de l'échelon ; un trait gris fin relie
                 les niveaux. En mode compact, le petit maillon d'avant. */}
-            {compact ? <View style={[s.maillon, pointEchelon(n.echelon)]} /> : (
+            {compact ? <View style={[s.maillon, pointEchelon(n.echelon)]} /> : repliCourt ? <RepereNiveau rang={RANG_NIVEAU[n.echelon]} /> : (
               /* « Test des 3 secondes » (11/11/2026) : du plus proche au plus lointain, la pastille rapetisse
                  et le lien s'affine. Proche = gros et épais ; loin = petit et fin. */
               <View style={[s.pastilleNiveau, { width: taillePastille(i), height: taillePastille(i), borderRadius: taillePastille(i) / 2, backgroundColor: TEINTES[n.echelon], borderColor: couleurs[n.echelon] }]}
@@ -501,7 +517,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                 <Ionicons name={ICONE_NIVEAU[n.echelon]} size={Math.round(taillePastille(i) * 0.46)} color={couleurs.encre} />
               </View>
             )}
-            {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: Math.max(1, 5 - i) }]} /> : null}
+            {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: repliCourt ? 1 : Math.max(1, 5 - i) }]} /> : null}
           </View>
           <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
             {/* La couleur d'echelon est portee par le maillon, pas par le texte :
@@ -513,7 +529,8 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                 aria-controls={`niveau-${n.echelon}-detail`}
                 accessibilityLabel={`${n.niveau}${n.lieu ? ", " + n.lieu : ""} : ${deplie ? "replier" : "déplier"} ce que ce niveau décide`}
                 style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
-                <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>
+                {repliCourt ? <Text style={[TYPO.reponse, { flex: 1 }]}>{n.niveau}{n.lieu ? <Text style={TYPO.note}>{"  " + n.lieu}</Text> : null}</Text>
+                  : <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>}
                 <Ionicons name={deplie ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               </Pressable>
             ) : (

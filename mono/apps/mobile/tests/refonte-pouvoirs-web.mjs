@@ -40,39 +40,20 @@ const ouvrir = async chemin => {
 /* 1. Qui décide */
 {
   const { ctx, page, erreurs } = await ouvrir("/qui-decide");
-  const cercles = page.locator('[data-testid="cercles-pouvoirs"]:visible');
-  await cercles.first().waitFor({ timeout: 15000 }).catch(() => {});
-  verifier(await cercles.count() === 1, "qui décide : l'infographie « Autour de chez vous » est là");
-  const anneaux = page.locator('[data-testid="anneau"]:visible');
-  const n = await anneaux.count();
-  verifier(n === 5, `qui décide : cinq anneaux (${n})`);
-  const epaisseurs = await anneaux.evaluateAll(es => es.map(e => getComputedStyle(e).borderTopWidth));
-  verifier(epaisseurs.length === 5 && new Set(epaisseurs).size === 1, `qui décide : tous les anneaux ont la même épaisseur (${epaisseurs.join(", ")})`);
-  /* Le vrai pli est le haut de la barre d'onglets. */
-  const pli = await page.evaluate(() => { const t = [...document.querySelectorAll('[role="tablist"], [role="tab"]')].map(e => e.getBoundingClientRect().top).filter(y => y > 400); return t.length ? Math.round(Math.min(...t)) : 844; });
-  const b = await page.locator('[data-testid="dessin-anneaux"]:visible').first().boundingBox().catch(() => null);
-  verifier(b && b.y + b.height <= pli, `qui décide : le dessin des cercles tient dans le premier écran (bas à ${b && Math.round(b.y + b.height)} px, onglets à ${pli} px)`);
-  const l0 = await page.locator('[data-testid="legende-niveau"]:visible').first().boundingBox().catch(() => null);
-  verifier(l0 && l0.y < pli, `qui décide : la légende commence dans le premier écran (${l0 && Math.round(l0.y)} px)`);
+  /* 23/12/2026 (porteur, ADR 0030) : le grand dessin laisse la place à la liste ; chaque niveau porte ses anneaux en repère. */
+  await page.getByTestId("repere-niveau").first().waitFor({ timeout: 15000 }).catch(() => {});
+  verifier(await page.locator('[data-testid="cercles-pouvoirs"]:visible').count() === 0, "qui décide : plus de grand dessin sur téléphone");
+  const reperes = await page.locator('[data-testid="repere-niveau"]:visible').evaluateAll(l => l.map(e => { const a = [...e.children].filter(x => /anneau/.test(x.dataset.testid || "")); const ici = a.filter(x => x.dataset.testid === "anneau-ici"); return { n: a.length, ici: ici.map(x => Math.round(x.getBoundingClientRect().width)) }; }));
+  verifier(reperes.length === 5 && reperes.every(r => r.n === 5 && r.ici.length === 1) && reperes.every((r, i) => !i || r.ici[0] > reperes[i - 1].ici[0]), `qui décide : cinq niveaux, cinq anneaux chacun, l'anneau du niveau de plus en plus loin (${reperes.map(r => r.ici.join()).join(", ")})`);
+  const lignes = page.getByRole("button", { name: /(déplier|replier) ce que ce niveau décide$/ });
+  const tailles = await lignes.evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  verifier(tailles.length === 5 && tailles.every(([w, h]) => w >= 250 && h >= 44), `qui décide : chaque niveau s'ouvre sur toute sa ligne, 44 px au moins (${tailles.map(t => t.join("x")).join(", ")})`);
   verifier(/Aucun niveau ne commande aux autres/.test(await page.locator("body").innerText()), "qui décide : la phrase « Aucun niveau ne commande aux autres »");
-  /* V2 (02/12/2026) : chaque anneau porte son nom, lisible sans la légende. */
-  const noms = await page.locator('[data-testid="nom-anneau"]:visible').allInnerTexts();
-  verifier(noms.length === 5 && ["Commune", "Interco", "Département", "Région", "Parlement"].every(n => noms.includes(n)), `qui décide : chaque anneau porte son nom (${noms.join(", ")})`);
-  const boites = await page.locator('[data-testid="nom-anneau"]:visible').evaluateAll(es => es.map(e => e.getBoundingClientRect()).map(r => [r.top, r.bottom]));
-  const tri = boites.sort((a, b) => a[0] - b[0]);
-  verifier(tri.every((b, i) => i === 0 || b[0] >= tri[i - 1][1] - 0.5), "qui décide : les noms des anneaux ne se chevauchent pas");
-  const legende = page.locator('[data-testid="legende-niveau"]:visible');
-  verifier(await legende.count() === 5, `qui décide : une légende de cinq niveaux (${await legende.count()})`);
-  const hauteurs = await legende.evaluateAll(es => es.map(e => e.getBoundingClientRect().height));
-  verifier(hauteurs.every(h => h >= 44), `qui décide : légende, 44 px au moins (${hauteurs.map(Math.round).join(", ")})`);
   const hAvant = await page.evaluate(() => document.documentElement.scrollHeight);
   if (CAP) await page.screenshot({ path: `${CAP}/qui-decide.png` });
-  await legende.nth(2).click().catch(() => {});
-  await page.waitForTimeout(800);
-  verifier(await page.getByRole("button", { name: "Montrer tous les niveaux" }).isVisible().catch(() => false), "qui décide : un toucher sur un niveau montre sa carte, et « Montrer tous les niveaux » revient");
-  // 02/12/2026 : sur le web, accessibilityState n'émet aucun attribut ; l'état « choisi » d'un bouton passe par aria-pressed.
+  await lignes.nth(2).click(); await page.waitForTimeout(600);
+  verifier(await lignes.nth(2).getAttribute("aria-expanded") === "true" && await lignes.nth(0).getAttribute("aria-expanded") === "false", "qui décide : ouvrir un niveau replie les autres, et le dit au lecteur d'écran");
   const pressee = async l => await l.getAttribute("aria-pressed");
-  verifier(await pressee(legende.nth(2)) === "true" && await pressee(legende.nth(0)) === "false", `qui décide : le niveau choisi est annoncé au lecteur d'écran (aria-pressed ${await pressee(legende.nth(2))} / ${await pressee(legende.nth(0))})`);
   const puces = page.getByRole("button", { name: /: qui s'en occupe \?$/ });
   verifier(await puces.count() === 4, `qui décide : quatre puces de sujet (${await puces.count()})`);
   await puces.nth(0).click().catch(() => {});

@@ -3,7 +3,7 @@
  *   - « Qui décide » : la légende des niveaux était une pile de cinq lignes (~260 px), les anneaux ne réagissaient pas
  *     au toucher, et un choix filtrait la carte plus d'un écran plus bas, sans rien montrer ;
  *   - calendrier : toucher un jour de la semaine changeait la frise hors de l'écran.
- * Attendu : une rangée de puces compacte, un toucher sur un anneau choisit son niveau, et chaque choix fait défiler
+ * Attendu : une ligne par niveau (ADR 0030), un toucher l'ouvre, et chaque choix fait défiler
  * jusqu'à ce qu'il montre. Agenda d'ESSAI injecté, jamais une donnée réelle.
  * Usage : node apps/mobile/tests/interactions-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -42,42 +42,15 @@ const enHaut = async (page, testid) => { const b = await page.getByTestId(testid
 /* 1. Qui décide */
 {
   const { ctx, page, erreurs } = await ouvrir("/qui-decide");
-  const legende = page.getByTestId("legende-niveaux");
-  const bl = await legende.boundingBox().catch(() => null);
-  verifier(bl && bl.height <= 130, `qui décide : la légende est une rangée de puces compacte (${bl && Math.round(bl.height)} px, 260 avant)`);
-  const puces = page.locator('[data-testid="legende-niveau"]:visible');
-  const hauteurs = await puces.evaluateAll(es => es.map(e => e.getBoundingClientRect().height));
-  verifier(hauteurs.length === 5 && hauteurs.every(h => h >= 44), `qui décide : cinq puces de niveau, 44 px au moins (${hauteurs.map(Math.round).join(", ")})`);
+  /* 23/12/2026 (ADR 0030) : sur téléphone, le dessin et sa légende ont laissé la place à la liste ; un toucher sur la ligne
+     d'un niveau l'ouvre sur place, et son titre reste à l'écran. */
+  const lignes = page.getByRole("button", { name: /(déplier|replier) ce que ce niveau décide$/ });
+  verifier(await lignes.count() === 5, `qui décide : cinq lignes de niveau (${await lignes.count()})`);
+  await lignes.nth(2).click();
+  await page.waitForTimeout(900);
+  const bt = await lignes.nth(2).boundingBox();
+  verifier(await lignes.nth(2).getAttribute("aria-expanded") === "true" && bt && bt.y >= 0 && bt.y < 800, `qui décide : un niveau touché s'ouvre, son titre reste à l'écran (${bt && Math.round(bt.y)} px du haut)`);
   if (CAP) await page.screenshot({ path: `${CAP}/interactions-qui-1.png` });
-
-  /* Un niveau de la légende : défilement jusqu'à sa carte. */
-  const avant = await defile(page);
-  await puces.nth(2).click();
-  await page.waitForTimeout(1400);
-  const apres = await defile(page), yAncre = await enHaut(page, "ancre-niveaux");
-  verifier(apres > avant + 100 && yAncre !== null && yAncre >= -2 && yAncre < 160, `qui décide : un niveau choisi fait défiler jusqu'à sa carte (défilement ${avant} -> ${apres} px, carte à ${yAncre} px du haut)`);
-  if (CAP) await page.screenshot({ path: `${CAP}/interactions-qui-2.png` });
-
-  /* Un anneau du dessin : il choisit son niveau. */
-  await page.getByRole("button", { name: "Montrer tous les niveaux" }).click().catch(() => {});
-  await page.evaluate(() => { const m = document.querySelector('[role="main"]'); if (m) m.scrollTop = 0; });
-  await page.waitForTimeout(400);
-  const d = await page.getByTestId("dessin-anneaux").boundingBox();
-  /* Anneau du département (rang 2) : rayon = 28 + 3 x 20 px, moins la moitié du trait. */
-  await page.mouse.click(d.x + d.width / 2, d.y + d.height / 2 - (28 + 60 - 2));
-  await page.waitForTimeout(1400);
-  const dept = page.locator('[data-testid="legende-niveau"][aria-label^="Département"]');
-  verifier(await dept.getAttribute("aria-pressed") === "true", `qui décide : un toucher sur l'anneau du département le choisit (aria-pressed ${await dept.getAttribute("aria-pressed")})`);
-  const y2 = await enHaut(page, "ancre-niveaux");
-  verifier(y2 !== null && y2 < 160, `qui décide : et fait défiler jusqu'à sa carte (${y2} px du haut)`);
-  /* Au centre : la commune. */
-  await page.getByRole("button", { name: "Montrer tous les niveaux" }).click().catch(() => {});
-  await page.evaluate(() => { const m = document.querySelector('[role="main"]'); if (m) m.scrollTop = 0; });
-  await page.waitForTimeout(400);
-  await page.mouse.click(d.x + d.width / 2, d.y + d.height / 2);
-  await page.waitForTimeout(800);
-  const ville = page.locator('[data-testid="legende-niveau"][aria-label^="Commune"]');
-  verifier(await ville.getAttribute("aria-pressed") === "true", "qui décide : le centre du dessin choisit la commune");
 
   /* Une puce de sujet : défilement jusqu'à la réponse. */
   await page.getByRole("button", { name: "Montrer tous les niveaux" }).click().catch(() => {});
@@ -119,7 +92,7 @@ const enHaut = async (page, testid) => { const b = await page.getByTestId(testid
   });
   const page = await ctx.newPage();
   await page.goto(BASE + "/qui-decide", { waitUntil: "load" }); await page.waitForTimeout(2500);
-  await page.locator('[data-testid="legende-niveau"]:visible').nth(3).click();
+  await page.getByRole("button", { name: /: qui s'en occupe \?$/ }).nth(1).click();
   await page.waitForTimeout(400);
   const y = await enHaut(page, "ancre-niveaux");
   verifier(y !== null && y < 160, `animations réduites : le choix amène quand même à la carte, sans fondu (${y} px du haut)`);
