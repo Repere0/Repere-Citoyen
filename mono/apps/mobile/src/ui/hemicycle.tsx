@@ -31,7 +31,7 @@ import { Squelette } from "./squelette";
 type Part = { groupe: string; sieges: number };
 type Place = { x: number; y: number; groupe: string };
 
-/* 23/12/2026 (#212, Lighthouse mobile) : sur le web, le reflet est un dégradé du siège lui-même ; un élément par siège au
+/* 23/12/2026 (ticket 212, Lighthouse mobile) : sur le web, le reflet est un dégradé du siège lui-même ; un élément par siège au
    lieu de deux (577 au lieu de 1 154). Ailleurs, la vue du dessus. */
 const REFLET_WEB = Platform.OS === "web" ? ({ backgroundImage: `radial-gradient(circle at 35% 31%, ${REFLET_AVATAR.clair} 0 17%, transparent 18%)` } as unknown as ViewStyle) : null;
 

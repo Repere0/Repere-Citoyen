@@ -295,7 +295,7 @@ export default function Scrutins() {
     });
   }, []);
 
-  /* 23/12/2026 (#212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
+  /* 23/12/2026 (ticket 212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
   const veutQag = mode === "qag" && chambre === "an";
   useEffect(() => {
     if (!veutQag || qagCharge) return;
