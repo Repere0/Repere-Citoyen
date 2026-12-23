@@ -55,7 +55,7 @@ const PROFIL = { prenom: "Test", prenomRepondu: true, animationsReduites: true, 
   await ctx.close();
 }
 
-/* 6. Cosmétique (P3) à 390 x 844 : aucune puce coupée au bord droit ; libellés des anneaux espacés et jamais rognés. */
+/* 6. Cosmétique (P3) à 390 x 844 : aucune puce coupée au bord droit. */
 {
   const { ctx, page } = await ouvrir(390, 844, PROFIL);
   for (const chemin of ["/", "/qui-decide"]) {
@@ -68,14 +68,21 @@ const PROFIL = { prenom: "Test", prenomRepondu: true, animationsReduites: true, 
       .map(e => (e.innerText || "").trim()));
     verifier(coupees.length === 0, `${chemin} : aucune puce coupée au bord droit (${coupees.join(", ")})`);
   }
-  const anneaux = await page.evaluate(() => [...document.querySelectorAll('[data-testid="nom-anneau"]')].map(e => { const r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, lh: parseFloat(getComputedStyle(e).lineHeight), fs: parseFloat(getComputedStyle(e).fontSize) }; }).sort((a, b) => a.t - b.t));
-  const ecarts = anneaux.slice(1).map((a, i) => Math.round(a.t - anneaux[i].b));
-  verifier(anneaux.length >= 4 && ecarts.every(e => e >= 8) && anneaux.every(a => a.lh >= a.fs * 1.3), `Qui décide : libellés des anneaux espacés (écarts ${ecarts.join(", ")} px, ≥ 8) et non rognés (interligne ≥ 1,3 × taille)`);
+  verifier(await page.getByTestId("nom-anneau").count() === 0, "Qui décide, téléphone : plus de dessin à lire (ADR 0030)");
   if (CAP) await page.screenshot({ path: `${CAP}/qui-decide-390.png` });
   /* Zones tactiles des sources : 48 px (Android recommande 48 dp ; 44 suffisait sur iOS). */
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   const sources = await page.evaluate(() => [...document.querySelectorAll('[role="button"],[role="link"]')].filter(e => /source/i.test(e.getAttribute("aria-label") || e.innerText || "") && e.getBoundingClientRect().width > 0).map(e => Math.round(e.getBoundingClientRect().height)));
   verifier(sources.length > 0 && sources.every(h => h >= 48), `liens de source : 48 px de haut au moins (${sources.join(", ")})`);
+  await ctx.close();
+}
+/* 23/12/2026 (ADR 0030) : le dessin ne vit plus que sur ordinateur ; ses libellés s'y mesurent. */
+{
+  const { ctx, page } = await ouvrir(1440, 900, PROFIL);
+  await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const anneaux = await page.evaluate(() => [...document.querySelectorAll('[data-testid="nom-anneau"]')].map(e => { const r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, lh: parseFloat(getComputedStyle(e).lineHeight), fs: parseFloat(getComputedStyle(e).fontSize) }; }).sort((a, b) => a.t - b.t));
+  const ecarts = anneaux.slice(1).map((a, i) => Math.round(a.t - anneaux[i].b));
+  verifier(anneaux.length >= 4 && ecarts.every(e => e >= 8) && anneaux.every(a => a.lh >= a.fs * 1.3), `Qui décide : libellés des anneaux espacés (écarts ${ecarts.join(", ")} px, ≥ 8) et non rognés (interligne ≥ 1,3 × taille)`);
   await ctx.close();
 }
 
