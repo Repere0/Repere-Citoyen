@@ -8,7 +8,7 @@ import { couleurs, PAS, TYPO } from "../lib/theme";
 
 export function LigneIcone({ icone, titre }: { icone: keyof typeof Ionicons.glyphMap; titre: string }) {
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }} accessible accessibilityLabel={titre}>
+    <View role="group" style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }} accessible accessibilityLabel={titre}>
       <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
         <Ionicons name={icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
       </View>

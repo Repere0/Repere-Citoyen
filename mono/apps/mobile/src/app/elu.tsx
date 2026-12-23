@@ -86,7 +86,7 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
   const rep = repartitionVote(f.sc);
   const qui = f.qui;
   return (
-    <View style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
+    <View role="group" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
       accessibilityLabel={`${dateFr(f.sc.d)} : ${POSITION[pos]} sur ${titreLisible(f.sc.t)}`}>
       {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
@@ -259,7 +259,7 @@ export default function Elu() {
                       <Text style={TYPO.etiquette}>{recents.length > 1 ? `Ses ${recents.length} derniers votes publiés` : "Son dernier vote publié"}</Text>
                       {/* 07/11/2026 (maquette Stitch) : une pastille de la couleur de vote (D24, un fait)
                           devant chaque compte ; le mot reste écrit. */}
-                      <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS }} accessible
+                      <View role="group" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS }} accessible
                         accessibilityLabel={`${comptes.p} pour, ${comptes.c} contre, ${comptes.a} abstention${comptes.a > 1 ? "s" : ""}`}>
                         {([["p", "pour"], ["c", "contre"], ["a", comptes.a > 1 ? "abstentions" : "abstention"]] as const).map(([k, mot]) => (
                           <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>

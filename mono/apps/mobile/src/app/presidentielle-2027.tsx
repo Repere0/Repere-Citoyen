@@ -101,7 +101,7 @@ function CarteCandidat({ c, photo }: { c: PresidentialCandidate; photo?: PhotoEl
           <Text style={TYPO.reponse}>{nom}</Text>
           {c.parti ? (
             /* 12/11/2026 : le parti en pastille, NEUTRE (voile/encre). Pas de couleur de parti : l'invariant 7 la réserve à l'identification des élus. */
-            <View accessible accessibilityLabel={`Parti : ${c.parti}`} style={{ alignSelf: "flex-start", maxWidth: "100%", paddingHorizontal: PAS * 3, minHeight: 24, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
+            <View role="group" accessible accessibilityLabel={`Parti : ${c.parti}`} style={{ alignSelf: "flex-start", maxWidth: "100%", paddingHorizontal: PAS * 3, minHeight: 24, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
               <Text style={[TYPO.micro, { color: couleurs.encre }]} numberOfLines={2}>{c.parti}</Text>
             </View>
           ) : <Text style={TYPO.note}>Aucun parti indiqué par les sources</Text>}
@@ -260,7 +260,7 @@ export default function Presidentielle2027() {
               </View>
             ) : null}
             {/* Carrousel (12/11/2026, porteur) : on fait glisser de gauche à droite ; l'ordre reste alphabétique. */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={largeurCarte + PAS * 3}
+            <ScrollView role="group" horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={largeurCarte + PAS * 3}
               accessibilityLabel={`${d.candidats.length} candidat${d.candidats.length > 1 ? "s" : ""}, à faire défiler`}
               contentContainerStyle={{ gap: PAS * 3 }}>
               {d.candidats.map(c => <View key={c.id} style={{ width: largeurCarte }}><CarteCandidat c={c} photo={photos[c.id]} /></View>)}

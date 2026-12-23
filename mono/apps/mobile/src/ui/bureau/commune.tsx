@@ -80,7 +80,7 @@ function Evolution({ comptes }: { comptes: Record<string, unknown> | undefined }
       <Text style={TYPO.note}>Dépenses par habitant, exercice par exercice (comptes publiés).</Text>
       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: PAS * 3, height: 128 }}>
         {points.map((p, i) => (
-          <View key={p.an} style={{ flex: 1, alignItems: "center", gap: 4 }} accessible accessibilityLabel={`${p.an} : ${p.v.toLocaleString("fr-FR")} euros par habitant`}>
+          <View role="group" key={p.an} style={{ flex: 1, alignItems: "center", gap: 4 }} accessible accessibilityLabel={`${p.an} : ${p.v.toLocaleString("fr-FR")} euros par habitant`}>
             <Text style={[TYPO.micro, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{p.v.toLocaleString("fr-FR")} €</Text>
             {/* 09/12/2026 (porteur, mega-patch v3 : « des barres avec des couleurs visibles ») : la teinte de l'échelon
                 commune (ADR 0020), qui dit « ces dépenses sont celles de la commune », jamais un jugement ; même teinte
@@ -213,7 +213,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                    abrégé à la fin d'un mot (extraitIntitule) ; le lecteur d'écran entend l'intitulé entier. */
                 const entier = titreProjet(String(x.p?.intitule || ""));
                 const suite = `${x.p?.annee ? ` (${x.p.annee})` : ""}${(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}`;
-                return <Text key={i} testID="projet-bureau" style={TYPO.corps} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
+                return <Text role="group" key={i} testID="projet-bureau" style={TYPO.corps} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
               })}
             </View>
           ) : null}

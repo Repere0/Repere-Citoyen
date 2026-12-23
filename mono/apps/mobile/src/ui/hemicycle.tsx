@@ -129,7 +129,7 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>La composition de l'Assemblée</Text>
       {/* Refonte desktop (porteur, 03/12/2026) : le dessin plafonne à 640 px, centré, et ne déborde jamais (aucun
          défilement horizontal) ; la légende passe sur 3 colonnes sur ordinateur. */}
-      <View testID="hemicycle-dessin" onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
+      <View role="img" testID="hemicycle-dessin" onLayout={e => setLargeur(e.nativeEvent.layout.width)} accessible accessibilityLabel={phrase}
         style={{ width: "100%", maxWidth: largeurMax, alignSelf: "center", overflow: "hidden", ...(largeur ? { height: rayon + point } : { aspectRatio: PROPORTION }) }}>
         {largeur ? (
           <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition,

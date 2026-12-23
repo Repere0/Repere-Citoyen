@@ -2,6 +2,7 @@
  * 1. Un aria-label REMPLACE le contenu d'un bouton pour le lecteur d'écran : le fait du « Repère du jour », la définition
  *    du « Saviez-vous » et la description de chaque outil n'étaient jamais lus. Tout mot visible doit être dans le nom.
  * 2. Toute feuille ouverte (role=dialog) porte un nom.
+ * 3. Aucun libellé sur un élément sans rôle (ticket 210).
  * Tolérés : les initiales d'un avatar et d'un prénom (trois lettres au plus), les nombres d'une date (relue en toutes lettres).
  * Usage : node apps/mobile/tests/noms-accessibles-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
@@ -12,7 +13,7 @@ let echecs = 0;
 const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
 const nav = await chromium.launch();
 const SENAT = fichiers({});
-const PAGES = ["/", "/chez-vous", "/finances?detail=1", "/qui-decide", "/a-venir", "/outils", "/elus", "/scrutins", "/senat-travaux", "/recherche"];
+const PAGES = ["/", "/chez-vous", "/finances?detail=1", "/qui-decide", "/a-venir", "/outils", "/elus", "/scrutins", "/senat-travaux", "/recherche", "/repere-du-jour", "/presidentielle-2027", "/procedure", "/faq", "/quiz"];
 let lus = 0;
 for (const largeur of [390, 1440]) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: 900 }, serviceWorkers: "block" });
@@ -29,9 +30,13 @@ for (const largeur of [390, 1440]) {
       const tous = [...document.querySelectorAll('[role="button"][aria-label],[role="link"][aria-label],[role="tab"][aria-label],a[aria-label],button[aria-label]')].filter(e => e.getBoundingClientRect().height > 0 && (e.innerText || "").trim());
       const muets = tous.map(e => { const nom = new Set(mots(e.getAttribute("aria-label")));
         return { nom: e.getAttribute("aria-label").slice(0, 70), manque: [...new Set(mots(e.innerText))].filter(m => m.length > 3 && !/^\d+$/.test(m) && !nom.has(m)) }; }).filter(x => x.manque.length);
-      return { n: tous.length, muets };
+      /* 3. Un aria-label sur un élément sans rôle est interdit par la norme (ARIA 1.2) : bien des lecteurs l'ignorent (ticket 210). */
+      const NATIFS = "a,button,input,select,textarea,img,svg,main,nav,header,footer,aside,section,form,dialog,iframe,h1,h2,h3,h4,h5,h6,ul,ol,table";
+      const sansRole = [...document.querySelectorAll("[aria-label]")].filter(e => !e.hasAttribute("role") && !e.matches(NATIFS) && e.getBoundingClientRect().height > 0).map(e => e.getAttribute("aria-label").slice(0, 60));
+      return { n: tous.length, muets, sansRole };
     });
     lus += r.n;
+    ok(!r.sansRole.length, `${largeur} px, ${u} : aucun libellé posé sur un élément sans rôle${r.sansRole.length ? ` — ${r.sansRole.length}, ex. « ${r.sansRole.slice(0, 3).join(" | ")} »` : ""}`);
     ok(!r.muets.length, `${largeur} px, ${u} : ${r.n} élément(s), tout mot visible est lu${r.muets.length ? ` — ${r.muets.length} muet(s), ex. « ${r.muets[0].nom} » tait : ${r.muets[0].manque.slice(0, 6).join(", ")}` : ""}`);
   }
   const dialogue = async (quoi, attendu) => {

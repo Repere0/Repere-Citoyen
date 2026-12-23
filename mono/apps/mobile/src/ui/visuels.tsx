@@ -122,7 +122,7 @@ export function ChiffreQuiCompte({ valeur, style, suffixe, etiquette }: { valeur
   const n = useCompteur(valeur);
   const taille = (StyleSheet.flatten(style) as TextStyle | undefined)?.fontSize ?? 16;
   return (
-    <Text style={style} accessible accessibilityLabel={etiquette ?? valeur.toLocaleString("fr-FR")}>
+    <Text role="group" style={style} accessible accessibilityLabel={etiquette ?? valeur.toLocaleString("fr-FR")}>
       {espacesFines(n.toLocaleString("fr-FR"), taille)}{suffixe}
     </Text>
   );
@@ -343,9 +343,9 @@ export function DeuxAnnees({ libelle, an1, an2, m1, m2, texte1, texte2, diffText
 export type Jalon = { cle: string; titre: string; texte?: string; date?: string; actif?: boolean; echelon?: Echelon };
 export function Frise({ jalons, etiquette }: { jalons: Jalon[]; etiquette?: string }) {
   return (
-    <View accessibilityLabel={etiquette} style={{ gap: 0 }}>
+    <View role="group" accessibilityLabel={etiquette} style={{ gap: 0 }}>
       {jalons.map((j, i) => (
-        <View key={j.cle} style={s.jalon}
+        <View role="group" key={j.cle} style={s.jalon}
           accessible accessibilityLabel={`${j.date ? j.date + " : " : ""}${j.titre}${j.actif ? " (ce vote)" : ""}. ${j.texte || ""}`}>
           <View style={s.jalonAxe}>
             <View style={[s.jalonPoint, j.actif && s.jalonActif, { borderColor: couleurs[j.echelon || "france"] },
@@ -421,7 +421,7 @@ function Pastilles({ decide, compacte }: { decide: string; compacte?: boolean })
   const items = pastillesDecide(decide);
   if (!items.length) return null;
   return (
-    <View testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
       {compacte ? null : <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: compacte ? PAS : PAS * 2 }}>
         {items.map(x => {
@@ -502,7 +502,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
       {niveaux.map((n, i) => {
         const deplie = !ouverts || ouverts.has(n.echelon);
         return (
-        <View key={n.echelon} style={s.jalon}
+        <View role={compact ? "group" : undefined} key={n.echelon} style={s.jalon}
           accessible={compact}
           accessibilityLabel={compact ? `${n.niveau} : ${n.personne ? n.personne.nom + ", " + n.personne.role : n.institution}` : undefined}>
           <View style={compact ? s.jalonAxe : s.timelineAxe}>

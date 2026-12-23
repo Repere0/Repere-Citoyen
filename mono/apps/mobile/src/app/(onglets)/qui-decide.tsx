@@ -238,7 +238,7 @@ export default function QuiDecide() {
                   sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
                 <CerclesPouvoirs echelle={1.5} niveaux={visibles} actif={vu} choisir={e => { setSujet(null); setNiveauVu(e); }} />
                 <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
-                <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }} accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
+                <View role="group" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }} accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
                   {SUJETS.map(x => {
                     const on = sujet === x.cle;
                     return (
@@ -291,7 +291,7 @@ export default function QuiDecide() {
           <Text style={TYPO.etiquette}>Qui s'occupe de…</Text>
           {/* Bench du 08/12/2026 : « Transports » était coupé au bord droit ; les sujets passent à la ligne, centrés. */}
           {/* 09/12/2026 (porteur, « moins de scroll ») : les sujets aussi sur une seule ligne qu'on fait glisser. */}
-          <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="sujets-qui-decide" showsHorizontalScrollIndicator={false}
+          <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="sujets-qui-decide" role="group" showsHorizontalScrollIndicator={false}
             style={{ flexGrow: 0, marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 2, paddingHorizontal: PAS * 4 }}
             accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
             {SUJETS.map(x => {

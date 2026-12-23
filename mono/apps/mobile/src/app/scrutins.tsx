@@ -106,7 +106,7 @@ function CompteurQuestions({ questions, releve }: { questions: { d: string }[]; 
   const libelle = `${MOIS_FR[m - 1]} ${a}`;
   const enCours = releve ? releve.slice(0, 7) === mois : false;
   return (
-    <View accessible accessibilityLabel={`${n} question${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} au Gouvernement en ${libelle}${enCours ? ", mois en cours" : ""}. Calcul Repère sur le relevé de l'Assemblée nationale.`}
+    <View role="group" accessible accessibilityLabel={`${n} question${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} au Gouvernement en ${libelle}${enCours ? ", mois en cours" : ""}. Calcul Repère sur le relevé de l'Assemblée nationale.`}
       style={{ flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
       <Ionicons name="chatbubbles-outline" size={28} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
       <View style={{ flex: 1 }}>
@@ -123,7 +123,7 @@ function StatutVote({ detail }: { detail: Detail }) {
   const COULEUR = useCouleurVote();
   return (
     /* V10 (15/12/2026) : seules les parts réellement décomptées. Motion de censure : « pour » seulement (decompteLisible). */
-    <View style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={decompteLisible(detail).phrase}>
+    <View role="group" style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={decompteLisible(detail).phrase}>
       {decompteLisible(detail).parts.map(p => (
         <StatCard key={p.cle} valeur={p.valeur} libelle={p.cle === "pour" ? "Pour" : p.cle === "contre" ? "Contre" : "Abstention"}
           couleur={p.cle === "pour" ? COULEUR.p : p.cle === "contre" ? COULEUR.c : COULEUR.a} />
@@ -398,7 +398,7 @@ export default function Scrutins() {
               style={s.recherche}
             />
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
+            <ScrollView role="group" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
               accessibilityLabel="Filtrer par nature du vote">
               {NATURES_SCRUTIN.map(n => {
                 const actif = n.cle === nature;
