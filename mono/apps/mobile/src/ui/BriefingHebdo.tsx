@@ -94,7 +94,8 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
 export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: string | null }) {
   const elements = useBriefing(insee, dep);
   const { profil } = useProfil();
-  if (elements === null) return null;
+  /* 23/12/2026 (ticket 212) : la place du bandeau est tenue pendant la lecture ; la page ne descend plus d'un coup. */
+  if (elements === null) return <View style={{ minHeight: 51 }} />;
   const premier = elements[0];
   return (
     <Pressable testID="bandeau-semaine" onPress={() => router.push("/semaine")} accessibilityRole="button"
