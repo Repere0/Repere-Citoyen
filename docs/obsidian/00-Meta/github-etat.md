@@ -11,7 +11,6 @@ genere: true
 
 - [#228](https://github.com/Repere0/Repere-Citoyen/pull/228) Repère AI Workshop : renforts, garde et deuxième avis de Mistral
 - [#226](https://github.com/Repere0/Repere-Citoyen/pull/226) feat(accueil) : « Projets aidés par l'État (N) » dans la carte de la commune
-- [#222](https://github.com/Repere0/Repere-Citoyen/pull/222) perf(web) : la page parle dès l'ouverture, « Vos élus » plus tôt (ticket 212)
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
@@ -35,8 +34,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`cd9891d`](https://github.com/Repere0/Repere-Citoyen/commit/cd9891dc15bdbcd045d75529d04632425ed9179f) 2026-12-23 — Merge pull request #222 from Repere0/perf/accueil-elus
+- [`5987246`](https://github.com/Repere0/Repere-Citoyen/commit/5987246737b9b17cb98bac6a97ac6a961c403891) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`7a08fb3`](https://github.com/Repere0/Repere-Citoyen/commit/7a08fb3e36fece777e7319e13786210699b2dc89) 2026-12-23 — Merge pull request #229 from Repere0/test/quiz-hasard
 - [`609a825`](https://github.com/Repere0/Repere-Citoyen/commit/609a825b16527b3f5d630ecf6b2534f424ed8dc5) 2026-12-23 — test(quiz): un bon score au hasard ne fait plus tomber la CI
+- [`4dc8609`](https://github.com/Repere0/Repere-Citoyen/commit/4dc8609cda5373a62ed78767a9db5f16739584a5) 2026-12-23 — Fusion de main dans perf/accueil-elus (listes de tests additionnees)
 - [`00847f5`](https://github.com/Repere0/Repere-Citoyen/commit/00847f558691dbd02d3e7b22a4d5b42fb6842c7e) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`f402fed`](https://github.com/Repere0/Repere-Citoyen/commit/f402fed8c3246c69e42f9e7797ff86667bd5ec2b) 2026-12-23 — Merge pull request #227 from Repere0/test/troncature-derniers-ecrans
 - [`6542695`](https://github.com/Repere0/Repere-Citoyen/commit/65426950af9907b6fe9f0204af8d99edbc00fcbd) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
@@ -45,9 +47,6 @@ genere: true
 - [`65fe85f`](https://github.com/Repere0/Repere-Citoyen/commit/65fe85f30b973831e4fa83debc226a4d01769e4a) 2026-12-23 — Merge pull request #224 from Repere0/perf/code-commun
 - [`fa6128e`](https://github.com/Repere0/Repere-Citoyen/commit/fa6128e76c9d86f91dfc82ee9157e81f37deba9c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`cdddf51`](https://github.com/Repere0/Repere-Citoyen/commit/cdddf51039ce834b447dc06e97aa613ef28ab104) 2026-12-23 — Merge pull request #223 from Repere0/securite/codeql-186
-- [`d2e4c13`](https://github.com/Repere0/Repere-Citoyen/commit/d2e4c13e15602d2e745d2be2df58b11c09ccddf9) 2026-12-23 — test : le contrôle anti-coupe lit dix écrans de plus
-- [`5cb88a7`](https://github.com/Repere0/Repere-Citoyen/commit/5cb88a7a053bad5b114a1793d457e3df63587d59) 2026-12-23 — docs : [[0029-projets-aides-fiche-et-partage|ADR 0029]] et 0030 acceptées ; l'outil de fusion connaît les PR d'application seule
-- [`97781d7`](https://github.com/Repere0/Repere-Citoyen/commit/97781d74d9fb371060cdb19b6c216c5155df75d9) 2026-12-23 — perf(web) : 12,6 Ko de code commun en moins (table des pictogrammes, module de fichiers du téléphone)
-- [`e2d0ec3`](https://github.com/Repere0/Repere-Citoyen/commit/e2d0ec303ad05df68d69f3f53e20369514732d86) 2026-12-23 — fix(sécurité) : un seul contrôle de chemin pour les serveurs locaux (ticket 186, CodeQL 13 à 20)
-- [`b164bc7`](https://github.com/Repere0/Repere-Citoyen/commit/b164bc74f5185ee1a8fbba32a221c9326cc2e617) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
+- [`bd100ad`](https://github.com/Repere0/Repere-Citoyen/commit/bd100ad6eddf965735d147564ef0839b84598c14) 2026-12-23 — test(ouverture): palette lue comme un texte, l'epreuve n'installe pas l'application
+- [`f0ec8e3`](https://github.com/Repere0/Repere-Citoyen/commit/f0ec8e3878821425ce14b05b6f0d2fea108a1f99) 2026-12-23 — test(ouverture) : contrôlée sur le build complet ; l'export brut garde son voile
 
