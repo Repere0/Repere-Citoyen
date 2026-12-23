@@ -232,7 +232,7 @@ export default function Argent() {
             : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           {/* 23/12/2026 (porteur) : la date et la source des comptes passent dans une bulle, sur la ligne du titre. L'année reste écrite sur le chiffre. */}
-          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
+          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" citation={citationBudget} source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}

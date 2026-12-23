@@ -91,7 +91,7 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
 
 /* LA SOURCE DANS UNE BULLE (porteur, 23/12/2026 : « zone à faire disparaître, préserver l'info primordiale derrière un bouton ou
    une bulle »). Rien d'écrit à l'écran ; le nom lu dit le producteur, la date et l'âge, et la feuille les écrit. */
-export function BulleSource({ source, testID }: { source: InfoSource | null | undefined; testID?: string }) {
+export function BulleSource({ source, testID, citation }: { source: InfoSource | null | undefined; testID?: string; citation?: Citation }) {
   const [ouverte, setOuverte] = useState(false);
   if (!source || !source.producteur) return null;
   const date = dateDite(source);
@@ -102,7 +102,7 @@ export function BulleSource({ source, testID }: { source: InfoSource | null | un
         style={({ pressed }) => [{ minWidth: CIBLE, minHeight: CIBLE, alignItems: "center", justifyContent: "center", marginRight: -PAS * 2 }, pressed && enfonce(true)]}>
         <Ionicons name="information-circle-outline" size={24} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
-      <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} />
+      <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
     </>
   );
 }
