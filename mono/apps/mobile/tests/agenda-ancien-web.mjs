@@ -10,6 +10,8 @@ const src = (p, k) => ({ producteur: p, licence: "non précisée", url: "https:/
 const nav = await chromium.launch();
 for (const w of [390, 1440]) {
   const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+  /* Horloge à 10 h : les rendez-vous d'essai sont à 23 h 50, et la CI de #238 est passée à 23 h 51 (23/12/2026). */
+  await ctx.clock.setFixedTime(new Date(`${J(0)}T10:00:00+01:00`));
   await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "sombre", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
   await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
   await ctx.route("**/data/calendrier-senat.json", r => r.fulfill({ json: { source: src("Sénat (ESSAI)", -2), evenements: [{ debut: `${J(0)}T23:50`, titre: "ESSAI Séance du Sénat", categorie: "Séance publique" }] } }));

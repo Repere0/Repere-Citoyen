@@ -18,7 +18,7 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
 import { Avatar, CreditPhoto } from "../ui/avatar";
-import { lireSenateurs } from "../ui/senat";
+import { lireSenateurs } from "../lib/senateurs";
 import { CarteTravail, DetailTravail, SourceSenat, usePhotoSenateur } from "../ui/senat-travaux";
 import type { Entree, IndexSenat, SourceSenat as Src } from "../lib/senat-travaux";
 import { ouvrirLien } from "../lib/ouvrir-lien";
