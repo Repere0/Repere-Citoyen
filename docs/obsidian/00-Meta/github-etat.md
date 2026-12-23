@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#236](https://github.com/Repere0/Repere-Citoyen/pull/236) ADR 0031 (proposé) : des pages lisibles sans JavaScript (brouillon)
+- [#236](https://github.com/Repere0/Repere-Citoyen/pull/236) ADR 0031 : le calendrier se lit sans JavaScript, et chaque écran a enfin sa page
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
 - [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
 - [#122](https://github.com/Repere0/Repere-Citoyen/pull/122) Délibérations : les dates de Cachan sont lues (251 → 1 054 décisions, essai réel)
@@ -28,6 +28,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0a713fd`](https://github.com/Repere0/Repere-Citoyen/commit/0a713fdb1798699d1ff2825190650d0c3585d75c) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`51e1ea3`](https://github.com/Repere0/Repere-Citoyen/commit/51e1ea363a1bd9cfa16fd782d0c9ba8a06c705e8) 2026-12-23 — Collecte du 23/12/2026
 - [`a838ef9`](https://github.com/Repere0/Repere-Citoyen/commit/a838ef9ff1c0474c93dba248c9524a014e7d60d8) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`5ec0901`](https://github.com/Repere0/Repere-Citoyen/commit/5ec0901c8d7c310f88073cff8caaf89ff2a56756) 2026-12-23 — Merge pull request #237 from Repere0/fix/canton-evry
@@ -42,5 +43,4 @@ genere: true
 - [`6a42c3f`](https://github.com/Repere0/Repere-Citoyen/commit/6a42c3fc44b3ad69f96fee6e6e97f3afe45eaf72) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`4421e80`](https://github.com/Repere0/Repere-Citoyen/commit/4421e80d0afc54dcea30474c754d7a34ccd92454) 2026-12-23 — Merge pull request #231 from Repere0/data/sites-etat-suite
 - [`2cf1d35`](https://github.com/Repere0/Repere-Citoyen/commit/2cf1d35f63ccacb869c896fd12a0cf3f74523c01) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`b5812ee`](https://github.com/Repere0/Repere-Citoyen/commit/b5812ee7dd3ce522a210250ec78e758c67f078dd) 2026-12-23 — Merge pull request #187 from Repere0/chore/nettoyage-mecanique
 
