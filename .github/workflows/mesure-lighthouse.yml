@@ -1,0 +1,38 @@
+# LIGHTHOUSE EN PRODUCTION (issue #190, porteur, 22/12/2026). Lecture seule : charge le site public, n'écrit rien dans le
+# dépôt. Lancé par une PR qui touche ces fichiers, ou à la main.
+name: Mesure Lighthouse (production)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/mesure-lighthouse.mjs"
+      - ".github/workflows/mesure-lighthouse.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mesure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [mobile, ordinateur]
+        appareil: [vide, commune]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Installer Lighthouse (version fixe)
+        run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts lighthouse@13.9.1
+      - name: Mesurer
+        working-directory: mono
+        env:
+          FORMAT: ${{ matrix.format }}
+          APPAREIL: ${{ matrix.appareil }}
+        run: LIGHTHOUSE_DOSSIER="$RUNNER_TEMP/lh" node scripts/mesure-lighthouse.mjs "$FORMAT" 5 "$APPAREIL"
