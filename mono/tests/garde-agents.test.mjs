@@ -11,7 +11,7 @@ const sh = (command, agent) => juger({ tool_name: "Bash", tool_input: { command 
 test("refusé : fusion directe, main, force nue, secrets, déploiement, protections", () => {
   for (const c of [
     "gh pr merge 224 --merge", "cd /x && gh pr merge 224", "gh -R a/b pr merge 3",
-    "gh api -X PUT repos/a/b/pulls/3/merge", "gh api graphql -f query='mutation{mergePullRequest(input:{})}'",
+    "gh api -X PUT repos/a/b/pulls/3/merge", "gh api -X PUT repos/a/b/pulls/3/ccr/auto_merge", "gh api graphql -f query='mutation{mergePullRequest(input:{})}'",
     "git push origin main", "git push origin HEAD:main", "git push origin +feat:refs/heads/main", "git -C /tmp/aw push origin main",
     "git push -f origin feat/x", "git push --force", "git push -uf origin feat/x", "git push origin +feat/x",
     "git push --mirror", "git push --all origin",
@@ -22,7 +22,7 @@ test("refusé : fusion directe, main, force nue, secrets, déploiement, protecti
   ]) assert.equal(sh(c), "deny", c);
 });
 test("à confirmer par le porteur : pousser une branche, ouvrir une PR, fusionner par l'outil du projet", () => {
-  for (const c of ["git push origin feat/x", "git push", "git push --force-with-lease origin feat/x", "gh pr create --fill",
+  for (const c of ["git push origin feat/x", "git push", "gh api repos/a/b/pulls -f title=x -f head=y", "git push --force-with-lease origin feat/x", "gh pr create --fill",
     "node outils/fusionner_pr.mjs 222 --fusionner"]) assert.equal(sh(c), "ask", c);
 });
 test("laissé : lecture, tests, commit local, et ces mots cités dans un texte", () => {

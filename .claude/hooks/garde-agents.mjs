@@ -79,8 +79,9 @@ function jugerGh(a, renfort) {
   if (x === "workflow" && ["run", "enable", "disable"].includes(y)) return REFUS("Un agent ne lance pas un workflow à la main : il peut publier.");
   if (x === "api") {
     const ecrit = /(^| )(-X|--method)[ =]?(PUT|POST|PATCH|DELETE)/i.test(l) || /(^| )(-f|-F|--field|--raw-field|--input)\b/.test(l);
-    if (/mergePullRequest|enablePullRequestAutoMerge|\/merges?\b/.test(l) && ecrit) return REFUS(PRESCRIT);
+    if (/mergePullRequest|enablePullRequestAutoMerge|\/merges?\b|auto_merge/.test(l) && ecrit) return REFUS(PRESCRIT);
     if (ecrit && /\/(rulesets|secrets|variables|dispatches|deployments|branches\/[^ ]+\/protection|environments|collaborators|hooks|keys)\b/.test(l)) return REFUS("Réglages, secrets et déploiements du dépôt : réservés au porteur.");
+    if (ecrit && /\/pulls\b/.test(l)) return renfort ? REFUS("Un renfort ne touche pas aux PR.") : ACCORD("Modifier une pull request publique ?");
     if (ecrit && /\/git\/refs|\/contents\//.test(l)) return REFUS("Écrire dans le dépôt passe par une branche et une PR.");
   }
   return null;
