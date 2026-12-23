@@ -102,7 +102,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 
 ## Procédures — skills de `.claude/skills/`
 
-- `modifier-repere` : toute modification du code ou des données.
+- `mission` : chantier complet, renforts et avis de Mistral (`docs/AI-WORKSHOP.md`) ; `modifier-repere` : toute modification du code ou des données.
 - `prouver-une-garde` : écrire un contrôle et le voir échouer avant de s'y fier.
 - `ingerer-une-source` : brancher une donnée publique avec sa provenance.
 - `valider-un-fait` : préparer un fait du fil pour la validation du porteur.
