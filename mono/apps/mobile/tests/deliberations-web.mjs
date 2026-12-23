@@ -96,6 +96,38 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
   if (CAP) await page.screenshot({ path: `${CAP}/deliberations-absentes-${vue.width}.png` });
   await ctx.close();
 }
+/* 6. LE VOLUME DE CACHAN (porteur, 23/12/2026, #122) : 1 054 délibérations dans une commune. Cinq lignes à l'écran, pas 1 054 ;
+   la plus ancienne se trouve par la recherche ; processeur bridé par quatre, comme un téléphone lent. */
+{
+  const T = ["Subvention à une association sportive de la ville", "Modification du tableau des effectifs du personnel communal", "Acquisition d'une parcelle et déclassement du domaine public communal, autorisation donnée au maire de signer les actes", "Règlement intérieur de la restauration scolaire"];
+  const decisions = Array.from({ length: 1054 }, (_, i) => ({ id: String(i).padStart(16, "0"), insee: "94016", date: new Date(Date.UTC(2026, 11, 17) - i * 2 * 864e5).toISOString().slice(0, 10), numero: `ESSAI-${1054 - i}`,
+    sujet: i === 1053 ? "ESSAI Installation du premier conseil relevé" : `ESSAI ${T[i % 4]} (${i})`, matiere: null, lien_source: null, jeu: "https://www.data.gouv.fr/datasets/x/" }));
+  const corps = JSON.stringify({ ...JSON.parse(PAQUET), decisions });
+  for (const [nom, vue] of [["Cachan, mobile", { width: 360, height: 800 }], ["Cachan, ordinateur", { width: 1440, height: 900 }]]) {
+    const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
+    await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "94", c: "94016" })); });
+    await ctx.route(/\/data\/deliberations\/\d+\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: corps }));
+    const page = await ctx.newPage(), erreurs = []; page.on("pageerror", e => erreurs.push(e.message));
+    await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await page.goto(BASE + (vue.width < 1000 ? "/deliberations" : "/chez-vous"), { waitUntil: "networkidle" });
+    const items = page.getByTestId("deliberation"); await items.first().waitFor({ timeout: 20000 });
+    const section = page.getByTestId("deliberations"), t = await section.innerText(), h = (await section.boundingBox()).height;
+    verifier(await items.count() === 5 && /1\s054 délibérations/.test(t), `${nom} : cinq lignes affichées sur 1 054, et le total est dit`);
+    /* cinq titres longs : le plafond garde contre une hauteur qui suivrait le total */ verifier(h < 1300, `${nom} : la section tient en ${Math.round(h)} px`);
+    for (let i = 0; i < 6; i++) await page.getByRole("button", { name: "Voir 5 délibérations de plus" }).click();
+    verifier(await items.count() === 35, `${nom} : « Voir 5 de plus », six fois (${await items.count()})`);
+    const avant = Date.now(); await page.getByTestId("deliberations-recherche").fill("premier conseil");
+    await page.waitForFunction(() => document.querySelectorAll('[data-testid="deliberation"]').length === 1, null, { timeout: 10000 }).catch(() => {});
+    const ms = Date.now() - avant;
+    verifier(await items.count() === 1 && /ESSAI-1$|n° ESSAI-1\b/m.test(await items.first().innerText()), `${nom} : la plus ancienne se trouve par la recherche`);
+    verifier(ms < 1500, `${nom} : recherche dans 1 054 délibérations en ${ms} ms, processeur bridé par quatre`);
+    verifier(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${nom} : aucun débordement`);
+    verifier(erreurs.length === 0, `${nom} : aucune erreur JavaScript ${erreurs[0] || ""}`);
+    if (CAP) await page.screenshot({ path: `${CAP}/deliberations-cachan-${vue.width}.png` });
+    await ctx.close();
+  }
+  console.log(`paquet de 1 054 délibérations : ${Math.round(corps.length / 1024)} Ko bruts`);
+}
 await nav.close();
 console.log(echecs ? `délibérations : ${echecs} échec(s)` : "délibérations : zéro échec");
 process.exit(echecs ? 1 : 0);
