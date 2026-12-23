@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const { systemeMobile, lienApp, filtrerOutils, parCategorie, aUneApp, selectionner, besoinsPour, parSection } = await import("../src/lib/outils.ts");
+const { systemeMobile, lienApp, filtrerOutils, parCategorie, aUneApp, selectionner, besoinsPour, parNom, parSection } = await import("../src/lib/outils.ts");
 const { estIos } = await import("../src/lib/installation.ts");
 const LISTE = JSON.parse(fs.readFileSync(new URL("../src/lib/outils-citoyens.json", import.meta.url), "utf8"));
 
@@ -141,4 +141,9 @@ test("téléphone : chaque service professionnel est dans une famille et une seu
   assert.deepEqual(FAMILLES_PRO.flatMap(([, m]) => m).sort(), [...LISTE.metiers].sort(), "métiers des familles = métiers de la liste");
   const vus = parFamille(LISTE.outils).flatMap(g => g.outils.map(o => o.id));
   assert.deepEqual([...vus].sort(), LISTE.outils.filter(o => o.public === "pro").map(o => o.id).sort());
+});
+
+test("l'ordre alphabétique est celui du français, sans en charger les règles", () => {
+  const noms = LISTE.outils.map(o => ({ nom: o.nom }));
+  assert.deepEqual([...noms].sort(parNom), [...noms].sort((a, b) => a.nom.localeCompare(b.nom, "fr")));
 });
