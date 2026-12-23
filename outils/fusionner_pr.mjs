@@ -5,6 +5,10 @@
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
+/* L'épreuve ne se lance pas quand TOUS les fichiers sont dans l'application (epreuve : paths-ignore, « mono/apps/mobile/** ») :
+   son absence est alors normale (porteur, 23/12/2026, #214 et #219). Un seul fichier ailleurs, ou une liste vide : exigée. */
+export const epreuveSansObjet = fichiers => fichiers.length > 0 && fichiers.every(f => f.startsWith("mono/apps/mobile/"));
+
 /* Rend la liste de ce qui empêche la fusion ; vide = prêt. Une même tâche relancée : seule la dernière compte. */
 export function obstacles(pr, runs, { exiges = ["Épreuve", "Mobile"] } = {}) {
   const o = [];
@@ -33,7 +37,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!/^\d+$/.test(n || "")) { console.error("Usage : node outils/fusionner_pr.mjs <numéro> [--fusionner]"); process.exit(2); }
   let pr = gh(`${R}/pulls/${n}`);
   for (let i = 0; i < 6 && pr.mergeable_state === "unknown"; i++) { await new Promise(r => setTimeout(r, 5000)); pr = gh(`${R}/pulls/${n}`); }
-  const o = obstacles(pr, gh(`${R}/actions/runs?head_sha=${pr.head.sha}&per_page=100`).workflow_runs);
+  /* Au-delà de 100 fichiers, la liste est incomplète : l'épreuve reste exigée. */
+  const fichiers = pr.changed_files <= 100 ? gh(`${R}/pulls/${n}/files?per_page=100`).flatMap(f => [f.filename, f.previous_filename].filter(Boolean)) : [];
+  const exiges = epreuveSansObjet(fichiers) ? ["Mobile"] : ["Épreuve", "Mobile"];
+  const o = obstacles(pr, gh(`${R}/actions/runs?head_sha=${pr.head.sha}&per_page=100`).workflow_runs, { exiges });
   console.log(`#${n} ${pr.head.sha.slice(0, 8)} : ${o.length ? "PAS PRÊTE\n - " + o.join("\n - ") : "prête, tout est vert sur ce commit"}`);
   if (o.length) process.exit(1);
   if (process.argv.includes("--fusionner")) console.log("fusion " + gh("-X", "PUT", `${R}/pulls/${n}/merge`, "-f", "merge_method=merge", "-f", `sha=${pr.head.sha}`).sha.slice(0, 8));
