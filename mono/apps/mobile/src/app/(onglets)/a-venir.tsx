@@ -25,7 +25,7 @@ import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { router, Stack } from "expo-router";
 import {
-  ageReleve, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, phraseAgendaAncien, regrouperParJour, THEMES_CALENDRIER, themesDuRendezVous, titreEnClair,
+  ageReleve, cestQuoi, dateFr, ETAPES_LOI, heureFr, jourFr, jourParis, LIBELLES, phraseAgendaAncien, mentionResume, regrouperParJour, resumeAffichable, resumeDesDossiers, sujetDe, THEMES_CALENDRIER, themesDuRendezVous, titreEnClair,
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
@@ -41,7 +41,7 @@ import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
 import { Depli } from "../../ui/visuels";
 import { PartagerCarte } from "../../ui/partage/bouton-partage";
-import { AgendaStory } from "../../ui/partage/variantes/agenda.story";
+import { AgendaStory, type RendezVousPartage } from "../../ui/partage/variantes/agenda.story";
 import { messageAgenda } from "../../ui/partage/messages";
 import { BoutonPartageTexte, ligneSource } from "../../ui/partage/partager-texte";
 import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
@@ -162,6 +162,22 @@ function Ligne({ g, ouvrir, resumes }: { g: Groupe; ouvrir: (g: Groupe) => void;
   );
 }
 
+/* CE QUE LA CARTE PARTAGE (porteur, 23/12/2026) : ce rendez-vous-là, pas « le premier affiché ». L'explication relue du dossier
+   passe avant la phrase générale ; trop longue pour une carte, elle n'est pas coupée : la phrase générale reste. */
+const MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const guillemets = (t: string) => t.trim().replace(/\.\s*$/, "").replace(/"([^"]+)"/g, "«\u00a0$1\u00a0»");
+function pourPartage(g: Groupe, resumes: unknown): RendezVousPartage {
+  const relu = resumeAffichable(resumeDesDossiers(resumes, g.dossiers)) as { texte: string; producteur: string } | null;
+  const explication = relu && relu.texte.length <= 170 ? relu : null;
+  const sujet = sujetDe({ titre: g.titre }), debut = heureFr(g.debuts[0] || g.debut);
+  return {
+    titre: guillemets(g.titre), institution: g.institution, jourSemaine: (jourFr(g.jour) || "").split(" ")[0], numero: String(Number(g.jour.slice(8, 10))),
+    mois: `${MOIS_LONGS[Number(g.jour.slice(5, 7)) - 1]} ${g.jour.slice(0, 4)}`, heure: debut ? debut.replace(/ /g, "\u00a0") : null,
+    theme: sujet?.theme, couvre: sujet?.couvre, cestQuoi: cestQuoi(g), explication: explication?.texte, mention: explication ? mentionResume(explication.producteur) : null,
+    source: `Source : agenda ${g.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"}${g.source?.releve_le ? `, ${dateFr(g.source.releve_le)}` : ""}.`,
+  };
+}
+
 /* LA FICHE D'UN RENDEZ-VOUS (16/12/2026). Tout ce que la source publie, rien de plus : titre officiel entier, jour, heures,
    organe, type, lieu, ordre du jour, textes libres, explication relue du dossier s'il y en a une, lien officiel et source. */
 function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () => void; resumes: unknown }) {
@@ -177,6 +193,9 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
       <View testID="fiche-rdv" style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>
+          <PartagerCarte enTete etiquette={`Partager : ${g.titre}`}
+            repli={messageAgenda({ titre: g.titre, quand: [jourFr(g.jour), g.institution].filter(Boolean).join(", "), lien })}
+            rendu={ref => <AgendaStory refCarte={ref} {...pourPartage(g, resumes)} />} />
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
             style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
             <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -185,6 +204,7 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
         <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
           <Text style={TYPO.question} {...niveauTitre(1)} testID="fiche-rdv-titre">{g.titre}</Text>
           {phraseAgendaAncien(g.institution, g.source?.releve_le) ? <Text style={[TYPO.note, { color: couleurs.encre }]}>{phraseAgendaAncien(g.institution, g.source?.releve_le)}</Text> : null}
+          {cestQuoi(g) ? <Text testID="fiche-cest-quoi" style={TYPO.corps}>{cestQuoi(g)}</Text> : null}
           {champ("Jour", majuscule(jourFr(g.jour) || g.jour))}
           {champ("Heures", heures || "Heure non publiée par la source")}
           {champ("Organe", g.institution)}
@@ -325,8 +345,6 @@ export default function AVenir() {
       const finSemaine = decaler(aujourdhui, 7 - rangLundi(aujourdhui));
       const semaineEnCours = parJour(montres).filter(([iso]) => iso < finSemaine);
       const visiblesDefaut = semaineEnCours.length ? semaineEnCours : parJour(montres).slice(0, JOURS_OUVERTS);
-      const lue = suivant ? lues.find(x => x.institution === suivant.institution) : undefined;
-      const quand = suivant ? [jourFr(suivant.jour), suivant.institution].filter(Boolean).join(", ") : "";
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
@@ -483,13 +501,6 @@ export default function AVenir() {
               <DateDonnee quoi="Relevé de l'agenda" date={releveAncien} testID="maj-agenda" />
               {/* V34 bloc 7 (audit) : la mention passe sous la liste, pour que le premier rendez-vous ne soit pas repousse sous la barre d'onglets. */}
               <Text style={TYPO.note}>Sous réserve de modification : l'agenda peut changer, le site officiel fait foi.</Text>
-              {suivant && lue && lue.source.releve_le ? (
-                <PartagerCarte etiquette="Partager le premier point affiché"
-                  repli={messageAgenda({ titre: suivant.titre, quand, lien: lue.source.url || null })}
-                  rendu={ref => <AgendaStory refCarte={ref} titre={suivant.titre} date={quand}
-                    source={`Source : ${lue.source.producteur_affiche || lue.source.producteur}, relevé le ${dateFr(lue.source.releve_le)}.`} />} />
-              ) : null}
-
               {!aVenir.length && toutes.length ? (
                 <Pressable onPress={() => { setInstitution(null); setTheme(null); }} accessibilityRole="button" accessibilityLabel="Retirer les filtres"
                   style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
