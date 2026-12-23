@@ -228,6 +228,8 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
   { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
 ];
+/* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
+const HAUTEUR_CARTE_COMMUNE = 176;
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
 /* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
@@ -268,6 +270,8 @@ export default function Accueil() {
   /* 16/12/2026 (brief UI/UX, chantier 4) : le député de la commune, lu dans la même fiche (circonscription) et dans
      deputes.json ; une commune partagée entre plusieurs circonscriptions n'a pas « un » député : on le dit. */
   const [depute, setDepute] = useState<{ nom: string } | { partagee: number } | null>(null);
+  /* 23/12/2026 (ticket 212) : tant que les élus ne sont pas lus, leur place est tenue ; la page ne se décale plus. */
+  const [elusLus, setElusLus] = useState(false);
   const [voteVu, setVoteVu] = useState<VoteVu | null>(null);
   const [decExemple, setDecExemple] = useState<Record<string, string> | null>(null);
   /* V29 bloc 2a : la position de l'exemple, lue du relevé de l'Assemblée (null si non lisible). */
@@ -371,6 +375,7 @@ export default function Accueil() {
          de l'Assemblee se correspondent (positionsFiables). Sinon, l'exemple, dit comme tel. */
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const fv = r.donnees ? (r.donnees as any).communes?.[cible.insee] : null;
+      setElusLus(true);
       setMaire(fv && fv.maire && typeof fv.maire.nom === "string" ? fv.maire.nom : null);
       {
         const cs = fv ? (Array.isArray(fv.circo) ? fv.circo : fv.circo === null || fv.circo === undefined ? [] : [fv.circo]) : [];
@@ -750,7 +755,7 @@ export default function Accueil() {
                           <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
                         </Pressable>
                       );
-                    })() : null}
+                    })() : !exemple && !elusLus && index ? <View style={{ minHeight: 60 }} /> : null}
                     {/* 16/12/2026, 20 h 38 (porteur) : « sur la page d'accueil, juste les représentants et pas le budget ». Le
                         budget de la commune n'est plus sur l'accueil (remplace la décision du 10/12) ; il est dans Finances,
                         avec sa source, et « Voir ce qui se passe à … » y mène. */}
@@ -759,6 +764,8 @@ export default function Accueil() {
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
                 ) : null}
+                {/* La liste des communes n'est pas encore lue : la carte garde sa place, sans nom ni promesse. */}
+                {retenue && !nomRetenue && etat === ETATS.EN_COURS ? <Carte><View style={{ minHeight: HAUTEUR_CARTE_COMMUNE }} /></Carte> : null}
                 {/* 16/12/2026 (porteur) : 1. les institutions, en accès direct, avec ou sans commune. */}
                 <Animated.View testID="institutions" style={[s.institutions, { opacity: apparition, transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }] }]}>
                   {INSTITUTIONS.map(a => (
