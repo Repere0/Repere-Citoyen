@@ -6,7 +6,7 @@ const BASE = process.argv[2] || "http://localhost:8811", CAP = process.argv[3];
 let echecs = 0;
 const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
 const releve = { v: 1, genere_le: "2026-12-22", source: { producteur: "Service d'information du Gouvernement (SIG) (ESSAI)", licence: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/", maj: "2026-12-01" },
-  sites: ["a", "b", "c"].map(x => ({ site: `essai-${x}.gouv.fr`, url: `https://essai-${x}.gouv.fr`, description: `Site d'essai ${x}, avec une description assez longue pour passer sur plusieurs lignes au téléphone, comme les vraies` })) };
+  sites: ["essai-a", "essai-b", "seine-et-marne", "yvelines"].map(x => ({ site: `${x}.gouv.fr`, url: `https://${x}.gouv.fr`, description: `Site d'essai ${x}, avec une description assez longue pour passer sur plusieurs lignes au téléphone, comme les vraies` })) };
 const nav = await chromium.launch();
 for (const [w, present] of [[390, true], [1440, true], [390, false]]) {
   const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: "block" });
@@ -22,10 +22,14 @@ for (const [w, present] of [[390, true], [1440, true], [390, false]]) {
   await b.click(); await page.waitForTimeout(present ? 900 : 4000);
   const t = await bloc.innerText();
   if (!present) { ok(/n'est pas encore sur cet appareil/.test(t) && /data\.gouv\.fr/.test(t), "liste absente : une phrase vraie et la source"); await ctx.close(); continue; }
-  ok(demandes === 1 && await page.getByTestId("site-etat").count() === 3, `${w} px : l'ouverture charge la liste, une fois`);
+  ok(demandes === 1 && await page.getByTestId("site-etat").count() === 4, `${w} px : l'ouverture charge la liste, une fois`);
   ok(/SIG/.test(t) && /Licence Ouverte 2\.0/.test(t) && /mise à jour le 1er décembre 2026/.test(t), `${w} px : producteur, licence et date écrits`);
   const m = await page.getByTestId("site-etat").evaluateAll(L => ({ noms: L.map(e => e.innerText.split("\n")[0]), bas: Math.min(...L.map(e => e.getBoundingClientRect().height)), coupe: L.flatMap(e => [...e.querySelectorAll("*")]).filter(e => !e.children.length && e.clientWidth && e.scrollWidth > e.clientWidth + 1).length }));
-  ok(JSON.stringify(m.noms) === JSON.stringify([...m.noms].sort()) && m.bas >= 48 && !m.coupe, `${w} px : ordre alphabétique, cibles de 48 px, rien de coupé`);
+  /* 23/12/2026 : « Île-de-France » ne chapeaute que les préfectures ; un site national n'y est jamais rangé. */
+  const groupes = await page.getByTestId("groupe-sites-etat").evaluateAll(L => L.map(g => [g.querySelector("h3")?.textContent, [...g.querySelectorAll('[data-testid="site-etat"]')].map(e => e.innerText.split("\n")[0])]));
+  ok(JSON.stringify(groupes) === JSON.stringify([["Services Île-de-France (bêta)", ["seine-et-marne.gouv.fr", "yvelines.gouv.fr"]], ["Services pour toute la France", ["essai-a.gouv.fr", "essai-b.gouv.fr"]]]), `${w} px : les préfectures à part, les sites nationaux ailleurs (${JSON.stringify(groupes)})`);
+  ok(/Paris n'y est pas : la liste du SIG ne décrit pas/.test(t), `${w} px : l'absence de Paris est expliquée`);
+  ok(groupes.every(([, n]) => JSON.stringify(n) === JSON.stringify([...n].sort())) && m.bas >= 48 && !m.coupe, `${w} px : ordre alphabétique, cibles de 48 px, rien de coupé`);
   if (CAP) { await bloc.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${CAP}/sites-etat-${w}.png` }); }
   await b.click(); await b.click(); await page.waitForTimeout(300); ok(demandes === 1, `${w} px : rouvrir ne redemande rien`);
   await ctx.close();

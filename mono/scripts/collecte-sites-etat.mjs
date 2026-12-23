@@ -13,9 +13,14 @@ import { fileURLToPath } from "node:url";
 const SLUG = "observatoire-de-lecosysteme-numerique-de-letat-sites-internet";
 export const MINIMUM = 5;
 /* Aucun de ceux d'Outils (outils-citoyens.json) : le test le garde. */
-export const UTILES = ["cartes.gouv.fr", "devenirenseignant.gouv.fr", "france-services.gouv.fr", "france-visas.gouv.fr", "maprimerenov.gouv.fr", "maprocuration.gouv.fr",
-  "masecurite.interieur.gouv.fr", "prix-carburants.gouv.fr", "prix.conso.gouv.fr", "rdv-prefecture.interieur.gouv.fr", "registre-coproprietes.gouv.fr",
-  "securite-routiere.gouv.fr", "servicesalapersonne.gouv.fr", "tarifs-bancaires.gouv.fr"];
+export const UTILES = [
+  "arretonslesviolences.gouv.fr", "associations.gouv.fr", "cartes.gouv.fr", "complementaire-sante-solidaire.gouv.fr",
+  "devenirenseignant.gouv.fr", "essonne.gouv.fr", "france-services.gouv.fr",
+  "france-visas.gouv.fr", "hauts-de-seine.gouv.fr", "jeprotegemonenfant.gouv.fr",
+  "maprimerenov.gouv.fr", "maprocuration.gouv.fr", "masecurite.interieur.gouv.fr", "prix-carburants.gouv.fr",
+  "prix.conso.gouv.fr", "rdv-prefecture.interieur.gouv.fr", "registre-coproprietes.gouv.fr", "securite-routiere.gouv.fr",
+  "seine-et-marne.gouv.fr", "seine-saint-denis.gouv.fr", "servicesalapersonne.gouv.fr", "tarifs-bancaires.gouv.fr",
+  "vae.gouv.fr", "val-de-marne.gouv.fr", "val-doise.gouv.fr", "yvelines.gouv.fr"];
 const COLONNES = ["label_site", "description", "visibility", "parked", "deleted"];
 
 export function lireCsv(texte) {
@@ -40,8 +45,9 @@ export function trier(lignes) {
     if (raison) ecartes[raison] = (ecartes[raison] || 0) + 1;
     else gardes.push({ site, description: v("description"), url: `https://${site}` });
   }
+  const vus = new Set(lignes.slice(1).map(l => String(l[rang.label_site] ?? "").trim()));
   gardes.sort((a, b) => a.site.localeCompare(b.site, "fr"));
-  return { gardes, ecartes };
+  return { gardes, ecartes, absents: UTILES.filter(u => !vus.has(u)) };
 }
 
 /* L'adresse répond, en https, et n'emmène pas hors de .gouv.fr. */
@@ -66,9 +72,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (!["lov2", "fr-lo"].includes(j.license)) throw new Error(`licence inattendue : ${j.license}`);
     const r = j.resources.filter(x => /audience-liste-sites/i.test(x.title || "")).sort((a, b) => String(b.last_modified).localeCompare(String(a.last_modified)))[0];
     if (!r) throw new Error("fichier audience-liste-sites introuvable");
-    const L = lireCsv(await (await lire(r.url)).text()), { gardes, ecartes } = trier(L);
+    const L = lireCsv(await (await lire(r.url)).text()), { gardes, ecartes, absents } = trier(L);
     const { bons, exclus } = await verifier(gardes, async u => { const x = await fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) }); await x.body?.cancel(); return x; });
     console.log(`sites de l'État : ${L.length - 1} lignes lues ; écartés au tri : ${JSON.stringify(ecartes)}`);
+    /* LISTER=1 (essai seulement) : les sites visibles et decrits par la source, hors de la liste, pour choisir sans deviner. */
+    if (process.env.LISTER) for (const l of L.slice(1)) { const v = c => String(l[L[0].indexOf(c)] ?? "").replace(/\s+/g, " ").trim(); if (v("visibility") === "True" && v("parked") !== "True" && v("deleted") !== "True" && v("description") && !/^non disponible$/i.test(v("description")) && !UTILES.includes(v("label_site"))) console.log(`candidat ${v("label_site")} : ${v("description").slice(0, 110)}`); }
+    if (absents.length) console.log(`sites de l'État, absents de la source sous ce nom : ${absents.join(", ")}`);
     for (const [s, c] of Object.entries(exclus)) console.log(`sites de l'État, adresse exclue : ${s} (${c})`);
     if (bons.length < MINIMUM) throw new Error(`${bons.length} sites vérifiés, ${MINIMUM} au moins attendus`);
     const c = JSON.stringify({ v: 1, genere_le: new Date().toISOString().slice(0, 10),
