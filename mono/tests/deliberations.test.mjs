@@ -37,7 +37,9 @@ test("versDecision : le modèle « Décision publique », objet tronqué à 200 
 
 test("versDecision : date compacte JJMMAAAA (Cachan, essai réel du 11/12/2026), jamais devinée", () => {
   const [l] = lireCsv(fs.readFileSync(path.join(FIX, "pontault.csv"), "utf8"));
-  const date = v => versDecision({ ...l, delib_date: v }, {})?.date ?? null;
+  const date = (v, insee = "94016") => versDecision({ ...l, delib_date: v }, { insee })?.date ?? null;
+  for (const v of ["21032026", "12_12_24", "20_05_2020"]) for (const autre of ["77373", null]) assert.equal(date(v, autre), null, `${v} : lu à Cachan seulement`);
+  assert.equal(date("21032099"), null, "2099 : jamais une date de délibération");
   /* Cachan publie delib_date en nombre : 21032026. Le 11/12/2026, 811 délibérations sur 1 062 étaient rejetées. */
   assert.equal(date(21032026), "2026-03-21", "JJMMAAAA en nombre");
   assert.equal(date("21032026"), "2026-03-21", "JJMMAAAA en texte");

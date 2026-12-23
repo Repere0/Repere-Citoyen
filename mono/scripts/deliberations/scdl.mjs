@@ -53,12 +53,17 @@ export function colonnesScdl(noms) {
 
 const texte = v => (v === null || v === undefined ? "" : String(v).trim());
 const entier = v => { const n = Number(texte(v)); return texte(v) !== "" && Number.isInteger(n) && n >= 0 ? n : null; };
-function dateIso(v) {
+/* LES FORMATS DE DATE PARTICULIERS, COMMUNE PAR COMMUNE (porteur, 23/12/2026 : « rien d'autre que Cachan »). « 12_05_24 » se
+   lit 12 mai ici, mais serait 24 mai 2012 chez une commune qui écrit l'année d'abord : une autre commune ne s'ajoute
+   qu'après avoir lu ses vraies données. 94016 : Cachan, essais réels du 11/12/2026. */
+const DATES_JOUR_D_ABORD = new Set(["94016"]);
+function dateIso(v, jourDAbord = false) {
   const s = texte(v);
   let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
   m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  if (!jourDAbord) return null;
   /* JJ_MM_AA ou JJ_MM_AAAA, séparateur _ - . / (Cachan, essais réels du 11/12/2026 : « 12_12_24 », « 20_05_2020 »).
      Année à deux chiffres : siècle 2000 seulement,
      et jamais après l'année en cours (une délibération n'est pas datée du futur). */
@@ -72,7 +77,7 @@ function dateIso(v) {
   if (!/^\d{7,8}$/.test(s)) return null;
   const c = s.padStart(8, "0");
   const lectures = [[c.slice(4), c.slice(2, 4), c.slice(0, 2)], [c.slice(0, 4), c.slice(4, 6), c.slice(6)]]
-    .filter(([a, mo, j]) => +a >= 1990 && +a <= 2100 && dateReelle(+a, +mo, +j)).map(x => x.join("-"));
+    .filter(([a, mo, j]) => +a >= 1990 && +a <= new Date().getUTCFullYear() && dateReelle(+a, +mo, +j)).map(x => x.join("-"));
   return lectures.length === 1 ? lectures[0] : null;
 }
 function dateReelle(a, mo, j) {
@@ -81,7 +86,7 @@ function dateReelle(a, mo, j) {
 }
 
 export function versDecision(l, { insee = null, epci = null, source = null } = {}) {
-  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, ""), date = dateIso(l.delib_date), sujet = texte(l.delib_objet);
+  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, ""), date = dateIso(l.delib_date, DATES_JOUR_D_ABORD.has(insee)), sujet = texte(l.delib_objet);
   if (!numero || !date || !sujet) return null;
   const vote = [entier(l.vote_pour), entier(l.vote_contre), entier(l.vote_abstention)];
   const lien = /^https:\/\//.test(texte(l.delib_url)) ? texte(l.delib_url) : null;
