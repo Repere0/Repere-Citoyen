@@ -13,6 +13,7 @@ import http from "node:http";
 import { adresseFautive, MOTS_A_ACCENTS } from "../packages/data-utils/src/invariants.js";
 import { dernierExercice } from "../packages/core/src/comptes.js";
 import { manifeste } from "../scripts/empreintes.mjs";
+import { fichierServi } from "../scripts/chemin-servi.mjs";
 
 /* COPIE VOLONTAIRE DE dateFr (packages/ui/src/composants.jsx) — ce fichier de
    controle tourne en Node pur, sans transformation JSX, et composants.jsx en
@@ -132,7 +133,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript",
   ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 let servies = [];
 const serveur = http.createServer((req, rep) => {
-  const p0 = decodeURIComponent(req.url.split("?")[0]);
+  const p0 = String(req.url).split("?")[0];
   servies.push(req.url);
   /* 01/12/2026 (mega-patch securite) : ce banc PUBLIE lui-meme de nouvelles donnees en cours de route (fixtures,
      « nouvelle publication »). Comme la collecte en production, il publie donc le manifeste d'empreintes qui va
@@ -143,8 +144,8 @@ const serveur = http.createServer((req, rep) => {
     rep.writeHead(200, { "content-type": "application/json", "content-length": corps.length });
     return rep.end(corps);
   }
-  const f = path.join(DIST, p0 === "/" ? "index.html" : p0);
-  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+  const f = fichierServi(DIST, req.url);
+  if (!f) {
     rep.writeHead(404, { "content-type": "application/json" });
     return rep.end('{"erreur":"introuvable"}');
   }
