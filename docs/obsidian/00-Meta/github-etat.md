@@ -28,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`119bc90`](https://github.com/Repere0/Repere-Citoyen/commit/119bc90ce8112780e3e4439880f3737668f61fe4) 2026-12-23 — Collecte du 23/12/2026
+- [`76b17af`](https://github.com/Repere0/Repere-Citoyen/commit/76b17af9fa1e306368810f4c743f644232b01751) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`a8d2af2`](https://github.com/Repere0/Repere-Citoyen/commit/a8d2af2f6f56559cdfcbe69ca749c142ecdf9273) 2026-12-23 — Merge pull request #235 from Repere0/data/sante-familles
 - [`192edde`](https://github.com/Repere0/Repere-Citoyen/commit/192edde7a80b4716af8967085f542ad7600f3f57) 2026-12-23 — fix(donnees): la date d'en-tete HTTP du Senat se lit, au lieu de « Wed, 23 De »
 - [`e3300f4`](https://github.com/Repere0/Repere-Citoyen/commit/e3300f46dded569b81ab1d3883e9b771c3f643bb) 2026-12-23 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into data/sante-familles
@@ -41,6 +43,4 @@ genere: true
 - [`42b71e6`](https://github.com/Repere0/Repere-Citoyen/commit/42b71e65aca415c754430282b831689bf44307e0) 2026-12-23 — outils(sites-etat): les prefectures d'Ile-de-France a part, l'absence de Paris expliquee
 - [`f8eabf6`](https://github.com/Repere0/Repere-Citoyen/commit/f8eabf621f04b5c5b6a8c9902964d8802881c7df) 2026-12-23 — Merge remote-tracking branch 'origin/main' into data/sites-etat-suite
 - [`e90d80a`](https://github.com/Repere0/Repere-Citoyen/commit/e90d80aa8a5dd633f65567fb4a87220d75be71cc) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`7353eb7`](https://github.com/Repere0/Repere-Citoyen/commit/7353eb76dc90d1e20c37b446c2916b90a9262a88) 2026-12-23 — Merge pull request #234 from Repere0/ci/webkit-fige
-- [`d7ebc4f`](https://github.com/Repere0/Repere-Citoyen/commit/d7ebc4f8c1a7ef29efd3b9743726c9a844bec88b) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 
