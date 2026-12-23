@@ -61,3 +61,11 @@ test("les connecteurs : lire un déploiement passe, le lancer non", () => {
   for (const n of ["mcp__Vercel__get_deployment", "mcp__Vercel__list_deployments", "mcp__mistral__demander_avis"]) assert.equal(c(n), "laisse", n);
   for (const n of ["mcp__Vercel__create_deployment", "mcp__Vercel__request_promote", "mcp__github__push_files"]) assert.equal(c(n), "deny", n);
 });
+test("contournements trouvés à l'essai du 23/12 : options déplacées, enrobage, réglages réécrits par une commande", () => {
+  for (const c of ["gh pr -R a/b merge 3", "gh pr --repo=a/b merge 3", "gh --repo=a/b pr merge 3", "timeout 60 gh pr merge 3", "timeout -k 5 60 git push origin main",
+    "nice -n 5 gh pr merge 3", "env -i A=1 gh pr merge 3", "/usr/bin/gh pr merge 3", "stdbuf -oL gh pr merge 3", "if true; then gh pr merge 3; fi"]) assert.equal(sh(c), "deny", c);
+  for (const c of ["sed -i s/deny/allow/ .claude/settings.json", "sed -i.bak s/a/b/ CLAUDE.md", "perl -pi -e s/a/b/ .claude/hooks/garde-agents.mjs", "echo {} > .claude/settings.json", "echo {} >.mcp.json",
+    "cat x | tee .claude/settings.json", "cp /tmp/x .claude/settings.json", "mv .claude/hooks /tmp", "rm -rf .claude", "rm AGENTS.md", "git checkout main -- .claude/settings.json",
+    "python3 -c 'open(\".claude/settings.json\",\"w\")'"]) { assert.equal(sh(c), "ask", c); assert.equal(sh(c, "qa-independant"), "deny", c + " (renfort)"); }
+  for (const c of ["cat .claude/settings.json", "sed -n 1,20p CLAUDE.md", "grep -n deny .claude/settings.json > /tmp/x", "cp CLAUDE.md /tmp/copie.md", "timeout 60 pnpm test", "gh pr -R a/b view 3", "node outils/derive_contexte.mjs 2>&1"]) assert.equal(sh(c), "laisse", c);
+});

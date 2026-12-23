@@ -26,6 +26,11 @@ function commandes(texte) {
   return out;
 }
 
+/* Les fichiers qui portent les regles : jamais reecrits sans accord, ni par l'editeur ni par une commande. */
+const REGLES = /(^|[\/\s"'=>(])(CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.claude(\/[^\s"']*)?|(outils\/)?mistral\/tarifs\.json)(?=$|[\s"'),;])/;
+const ENROBAGES = ["timeout", "nice", "ionice", "stdbuf", "setsid", "env", "sudo", "doas", "watch", "strace", "caffeinate"];
+const SUIVIES = /^(gh|git|node|npx|pnpm|yarn|npm|bunx|wrangler|netlify|bash|sh|zsh|eval|xargs|sed|perl|tee|cp|mv|rm|python3?)$/;
+
 const REFUS = m => ({ decision: "deny", motif: m });
 const ACCORD = m => ({ decision: "ask", motif: m });
 const PRESCRIT = "Fusionner est une décision du porteur : node outils/fusionner_pr.mjs <numéro> --fusionner, qu'il confirme lui-même.";
@@ -33,12 +38,18 @@ const PRESCRIT = "Fusionner est une décision du porteur : node outils/fusionner
 function jugerMots(mots, renfort, prof) {
   mots = [...mots];
   let fusionForcee = false;
-  while (mots.length && (/^\w+=/.test(mots[0]) || ["sudo", "env", "command", "exec", "nohup", "time", "then", "do", "else", "!", "$"].includes(mots[0]))) {
+  while (mots.length && (/^\w+=/.test(mots[0]) || ["command", "exec", "nohup", "time", "then", "do", "else", "!", "$"].includes(mots[0]))) {
     if (mots[0] === "REPERE_FUSION=1") fusionForcee = true;
     mots.shift();
   }
   if (!mots.length) return null;
   const nom = mots[0].replace(/^.*[\\/]/, "").replace(/\.exe$/i, "").toLowerCase(), a = mots.slice(1);
+  if (ENROBAGES.includes(nom)) {
+    const i = a.findIndex(x => SUIVIES.test(x.replace(/^.*\//, "")));
+    return i >= 0 ? jugerMots(a.slice(i), renfort, prof) : null;
+  }
+  const regle = ecritUneRegle(nom, a, mots) && (renfort ? REFUS("Un renfort ne modifie pas les règles.") : ACCORD("Cette commande modifie un fichier qui porte les règles du produit ou des agents. La lancer ?"));
+  if (regle) return regle;
   if (["bash", "sh", "zsh", "eval", "xargs", "powershell", "pwsh", "cmd"].includes(nom) && prof < 3)
     return pire(a.filter(x => /\s/.test(x)).map(x => juger1(x, renfort, prof + 1)).concat(nom === "eval" || nom === "xargs" ? jugerMots(a.filter(x => !x.startsWith("-")), renfort, prof + 1) : []));
   if (["npx", "pnpm", "yarn", "npm", "bunx"].includes(nom)) {
@@ -57,6 +68,18 @@ function jugerMots(mots, renfort, prof) {
   return null;
 }
 
+function ecritUneRegle(nom, a, mots) {
+  const vise = x => REGLES.test(String(x).replace(/\\/g, "/"));
+  if (mots.some((x, i) => /^\d?>{1,2}\|?$/.test(x) ? vise(mots[i + 1] || "") : /^\d?>{1,2}\|?[^&]/.test(x) && vise(x))) return true;
+  if (nom === "cp" || nom === "ln" || nom === "install") return vise(a.at(-1) || "");
+  if (["mv", "rm", "tee", "truncate", "unlink", "shred", "chmod", "patch"].includes(nom)) return a.some(vise);
+  if (nom === "sed" || nom === "perl") return a.some(x => /^-[a-zA-Z]*i/.test(x) || x.startsWith("--in-place")) && a.some(vise);
+  if (nom === "git") return a.some(x => ["checkout", "restore", "rm", "mv"].includes(x)) && a.some(vise);
+  /* Un programme ecrit en ligne : on ne sait pas s'il lit ou s'il ecrit, on demande. */
+  if (/^(python3?|node|ruby)$/.test(nom)) return a.some(x => /^(-c|-e|--eval|-p)$/.test(x)) && a.some(vise);
+  return false;
+}
+
 function jugerGit(a, renfort, fusionForcee) {
   a = [...a];
   while (a[0]?.startsWith("-")) a.splice(0, ["-C", "-c", "--git-dir", "--work-tree"].includes(a[0]) ? 2 : 1);
@@ -70,9 +93,9 @@ function jugerGit(a, renfort, fusionForcee) {
 }
 
 function jugerGh(a, renfort) {
-  a = [...a];
-  while (a[0]?.startsWith("-")) a.splice(0, 2);
-  const [x, y] = a, l = a.join(" ");
+  /* -R / --repo se place n'importe ou : on l'ote avant de lire la sous-commande. */
+  a = a.flatMap((m, i) => /^(-R.*|--repo=.*|--repo)$/.test(m) || /^(-R|--repo)$/.test(a[i - 1] || "") ? [] : [m]);
+  const [x, y] = a.filter(m => !m.startsWith("-")), l = a.join(" ");
   if (x === "pr" && y === "merge") return REFUS(PRESCRIT);
   if (x === "pr" && ["create", "close", "reopen", "ready"].includes(y)) return renfort ? REFUS("Un renfort ne touche pas aux PR.") : ACCORD("Modifier une pull request publique ?");
   if (["secret", "variable"].includes(x) && !["list", "get", undefined].includes(y)) return REFUS("Aucun agent ne modifie les secrets ni les variables.");
