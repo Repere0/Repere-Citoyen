@@ -18,8 +18,8 @@ const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte
 const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2025": { mediane: 1407, n: 1258, total: 1258,
   strates: { "20000-49999": { mediane: 1891, n: 131, total: 131 } } } } } } };
 const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-const ouvrir = async (commune, agregats = false) => {
-  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+const ouvrir = async (commune, agregats = false, largeur = 390) => {
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block", timezoneId: "Europe/Paris" });
   await ctx.addInitScript(d => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, prenom: "Arthur", mode: "clair", animationsReduites: true, alertes: [] })); if (d) localStorage.setItem("repere.departement", JSON.stringify(d)); }, commune);
   await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
   if (agregats) await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
@@ -40,6 +40,13 @@ const mesure = page => page.evaluate(() => {
     && (e.textContent || "").trim().length > 3 && e.getBoundingClientRect().height > 1.6 * parseFloat(getComputedStyle(e).lineHeight || "0")).map(e => e.textContent.trim());
   return { h: sc ? sc.scrollHeight : document.documentElement.scrollHeight, coupes, petites, motsCoupes, carrousel: document.querySelectorAll('[data-testid="carte-carrousel"]').length };
 });
+/* 23/12/2026 (porteur) : le plafond tient aussi à 360 px, la largeur de beaucoup d'Android, et avec 40 projets aidés. */
+for (const [nom, commune] of [["Melun, 360 px", { d: "77", c: "77288" }], ["40 projets, 360 px", { d: "92", c: "92078" }]]) {
+  const { ctx, page } = await ouvrir(commune, false, 360);
+  const { h } = await mesure(page);
+  verifier(await page.getByTestId("elus-accueil").count() === 1 && h <= 1280, `${nom} : l'accueil, élus affichés, tient en 1 280 px au plus (${h} px)`);
+  await ctx.close();
+}
 for (const [nom, commune] of [["Melun retenue", { d: "77", c: "77288" }], ["sans commune", null]]) {
   const { ctx, page } = await ouvrir(commune);
   const m = await mesure(page);

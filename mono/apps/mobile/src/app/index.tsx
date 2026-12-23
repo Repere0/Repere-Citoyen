@@ -230,7 +230,7 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
 ];
 /* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
-const HAUTEUR_CARTE_COMMUNE = 228;
+const HAUTEUR_CARTE_COMMUNE = 212;
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
 /* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
@@ -736,7 +736,8 @@ export default function Accueil() {
                         initiales, leur rôle écrit ; un toucher ouvre l'annuaire des élus. Aucune photo ici (la fiche porte la
                         photo libre, D27), aucun ordre de mérite. Sans élu publié pour la commune, la ligne ne s'affiche pas. */}
                     {/* Élus et budget dans un même bloc serré : deux lignes-liens, sans le grand écart de la carte. */}
-                    <View style={{ gap: PAS }}>
+                    {/* 23/12/2026 : la dernière ligne a déjà 14 px de blanc sous son texte ; à 360 px, l'accueil reste sous 1 280 px. */}
+                    <View style={{ marginBottom: -PAS * 3 }}>
                     {!exemple && (maire || depute) ? (() => {
                       const parts = [
                         maire ? { nom: nomPropre(maire) as string, role: "maire" } : null,
