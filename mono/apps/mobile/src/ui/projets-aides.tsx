@@ -66,7 +66,7 @@ export function ApercuProjets({ liste, nom, ouvrir, source }: { liste: Projet[];
           {exemples.map((p, i) => {
             const f = financementProjet(p), m = montantCourt(p.subvention);
             return (
-              <Pressable key={i} testID="exemple-projet" onPress={() => ouvrir(liste.indexOf(p))} accessibilityRole="button" accessibilityLabel={`${titreProjet(p.intitule)}, ${euros(p.subvention)} de l'État en ${p.annee}. Ouvrir la fiche`}
+              <Pressable key={i} testID="exemple-projet" onPress={() => ouvrir(liste.indexOf(p))} accessibilityRole="button" accessibilityLabel={`${titreProjet(p.intitule)}, ${euros(p.subvention)} de l'État en ${p.annee}. ${f && f.partPct !== null ? `${f.partPct} % du coût` : "Coût total non exploitable"}. Ouvrir la fiche`}
                 style={({ pressed }) => ({ width: 250, padding: PAS * 3, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.sol, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
                   <Ionicons name={themeProjet(p.intitule).icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
