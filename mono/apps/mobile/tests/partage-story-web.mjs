@@ -173,6 +173,11 @@ await p.waitForTimeout(1500);
 if (await p.getByTestId("feuille-partage").count()) await controler("vote");
 else console.log("note  vote : pas de vote publié, pas de carte");
 
+/* 23/12/2026 (porteur) : chaque projet aidé a sa carte. */
+await p.goto(BASE + "/finances#meaux", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+if (await p.getByTestId("exemple-projet").count()) { await p.getByTestId("exemple-projet").first().click(); await p.getByTestId("fiche-projet").waitFor(); await p.waitForTimeout(500); await controler("projet"); }
+else console.log("note  projet : aucun projet publié pour Meaux, pas de carte");
+
 await b.close();
 console.log(echecs.length ? `${echecs.length} echec(s)` : "cartes de partage : zero echec");
 process.exit(echecs.length ? 1 : 0);
