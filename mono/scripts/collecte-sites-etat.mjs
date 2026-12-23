@@ -14,14 +14,13 @@ const SLUG = "observatoire-de-lecosysteme-numerique-de-letat-sites-internet";
 export const MINIMUM = 5;
 /* Aucun de ceux d'Outils (outils-citoyens.json) : le test le garde. */
 export const UTILES = [
-  "alternance.emploi.gouv.fr", "baignades.sante.gouv.fr", "bloctel.gouv.fr", "cadastre.gouv.fr", "cartes.gouv.fr",
-  "data.gouv.fr", "devenirenseignant.gouv.fr", "france-services.gouv.fr", "france-visas.gouv.fr", "georisques.gouv.fr",
-  "histovec.interieur.gouv.fr", "inserjeunes.education.gouv.fr", "jeveuxaider.gouv.fr", "maprimerenov.gouv.fr",
-  "maprocuration.gouv.fr", "masecurite.interieur.gouv.fr", "monmaster.gouv.fr", "monparcourshandicap.gouv.fr",
-  "pour-les-personnes-agees.gouv.fr", "prix-carburants.gouv.fr", "prix.conso.gouv.fr", "rappel.conso.gouv.fr",
-  "rdv-prefecture.interieur.gouv.fr", "registre-coproprietes.gouv.fr", "securite-routiere.gouv.fr",
-  "service-civique.gouv.fr", "servicesalapersonne.gouv.fr", "signal.conso.gouv.fr", "tarifs-bancaires.gouv.fr",
-  "vigicrues.gouv.fr"];
+  "arretonslesviolences.gouv.fr", "associations.gouv.fr", "cartes.gouv.fr", "complementaire-sante-solidaire.gouv.fr",
+  "culturecheznous.gouv.fr", "devenirenseignant.gouv.fr", "essonne.gouv.fr", "etudiant.gouv.fr", "france-services.gouv.fr",
+  "france-visas.gouv.fr", "geoportail.gouv.fr", "hauts-de-seine.gouv.fr", "jeprotegemonenfant.gouv.fr",
+  "maprimerenov.gouv.fr", "maprocuration.gouv.fr", "masecurite.interieur.gouv.fr", "prix-carburants.gouv.fr",
+  "prix.conso.gouv.fr", "rdv-prefecture.interieur.gouv.fr", "registre-coproprietes.gouv.fr", "securite-routiere.gouv.fr",
+  "seine-et-marne.gouv.fr", "seine-saint-denis.gouv.fr", "servicesalapersonne.gouv.fr", "tarifs-bancaires.gouv.fr",
+  "vae.gouv.fr", "val-de-marne.gouv.fr", "val-doise.gouv.fr", "yvelines.gouv.fr"];
 const COLONNES = ["label_site", "description", "visibility", "parked", "deleted"];
 
 export function lireCsv(texte) {
