@@ -7,6 +7,7 @@
  *   enfance) : aucune machine ne classe ni ne résume.
  * - Une commune qui ne publie pas ses délibérations en données ouvertes n'a pas de section (jamais une liste vide,
  *   invariant 5 ; et l'accueil du téléphone tient en 2 écrans). Portails ouverts seulement (D28, ADR 0005). */
+import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
@@ -115,7 +116,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: 
         <Text testID="deliberations-aucune" style={TYPO.note}>Aucune délibération ne correspond{saisie.trim() ? ` à « ${saisie.trim()} »` : ""}{theme ? " dans ce thème" : ""}.</Text>
       ) : visibles.map((d, i) => (
         <View key={d.id} testID="deliberation" style={{ gap: 0, paddingTop: i ? PAS * 2 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: couleurs.trait }}>
-          <Text style={TYPO.corps} numberOfLines={2}>{d.sujet}</Text>
+          <TitreDepliable texte={d.sujet} style={TYPO.corps} />
           {/* La date et le lien sur une même ligne (09/12/2026 : 1 092 px pour la section au téléphone, trop haut). */}
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 3 }}>
             <Text style={TYPO.micro}>{dateFr(d.date)}{d.numero ? ` · n° ${d.numero}` : ""}</Text>

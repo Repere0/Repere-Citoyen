@@ -98,11 +98,11 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 | histoire de l'ère mono-fichier (avant le 23/09) | `CONTEXTE_PROJET.md` § 4 à 8 et 12 |
 | carte produit, questions citoyennes | `docs/PRODUCT_MAP_V1_2026-09-23.md` |
 | retour arrière de la production, couche éditoriale | `docs/MONO_PRODUCTION_ROLLBACK.md`, `docs/COUCHE_EDITORIALE.md` |
-| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0028) ; `docs/MANIFESTE.md` |
+| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0030) ; `docs/MANIFESTE.md` |
 
 ## Procédures — skills de `.claude/skills/`
 
-- `modifier-repere` : toute modification du code ou des données.
+- `mission` : chantier complet, renforts et avis de Mistral (`docs/AI-WORKSHOP.md`) ; `modifier-repere` : toute modification du code ou des données.
 - `prouver-une-garde` : écrire un contrôle et le voir échouer avant de s'y fier.
 - `ingerer-une-source` : brancher une donnée publique avec sa provenance.
 - `valider-un-fait` : préparer un fait du fil pour la validation du porteur.

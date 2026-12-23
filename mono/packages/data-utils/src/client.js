@@ -21,7 +21,10 @@ export let BASE_DONNEES = "/data";
  * lecture restent ceux de ce fichier, la seule fabrique d'adresses du produit.
  * Une base qui porterait elle-meme un code de commune est refusee. */
 export function configurerBase(base) {
-  const b = String(base || "").replace(/\/+$/, "");
+  let b = String(base || "");
+  let fin = b.length;
+  while (fin > 0 && b[fin - 1] === "/") fin--;
+  b = b.slice(0, fin);
   if (!/^(https:\/\/[a-z0-9.-]+(:\d+)?)?(\/[A-Za-z0-9_-]+)*$/.test(b) || adresseFautive(b + "/")) {
     throw new Error("base de donnees refusee : " + base);
   }
@@ -161,6 +164,12 @@ export function adresseQuestionGouvernementLot(lot) {
 }
 /* 09/12/2026 (porteur) : les questions écrites, publiées comme les Questions au Gouvernement (index et lots de 64). */
 export function adresseQuestionsEcritesIndex() { return `${BASE_DONNEES}/questions-ecrites-index.json`; }
+export function adresseQuestionsEcritesTranche(tranche) {
+  const n = Number(tranche);
+  if (tranche === null || tranche === undefined || String(tranche).trim() === "" || !Number.isInteger(n) || n < 0 || n > 9999) throw new Error("tranche de questions écrites invalide : " + tranche);
+  const lotPadded = String(n).padStart(4, "0");
+  return `${BASE_DONNEES}/questions-ecrites-tranches/${lotPadded}.json`;
+}
 export function adresseQuestionEcriteLot(lot) {
   if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de questions écrites invalide : " + lot);
   const n = Number(lot);
@@ -169,6 +178,12 @@ export function adresseQuestionEcriteLot(lot) {
   return `${BASE_DONNEES}/questions-ecrites/${lotPadded}.json`;
 }
 export function adresseScrutinsIndex() { return `${BASE_DONNEES}/scrutins-index.json`; }
+export function adresseScrutinsTranche(tranche) {
+  const n = Number(tranche);
+  if (tranche === null || tranche === undefined || String(tranche).trim() === "" || !Number.isInteger(n) || n < 0 || n > 9999) throw new Error("tranche de scrutins invalide : " + tranche);
+  const lotPadded = String(n).padStart(4, "0");
+  return `${BASE_DONNEES}/scrutins-tranches/${lotPadded}.json`;
+}
 export function adresseScrutinLot(lot) {
   /* Number("") et Number(null) valent 0 : une absence ne doit JAMAIS tomber sur le lot 0000. */
   if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de scrutin invalide : " + lot);
@@ -186,6 +201,8 @@ export function adresseEvenements() { return `${BASE_DONNEES}/evenements.json`; 
 /* Agregats regionaux pre-calcules (30/10/2026) : un fichier pour toute la France, sans code de commune. */
 export function adresseAgregatsRegionaux() { return `${BASE_DONNEES}/agregats-regionaux.json`; }
 /* Sites des mairies d'Ile-de-France (D28, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
+export function adresseSitesEtat() { return `${BASE_DONNEES}/sites-etat.json`; }
+export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
 export function adresseMairies() { return `${BASE_DONNEES}/mairies-idf.json`; }
 /* L'actu locale hebdomadaire des communes pilotes (D29-D31, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
 export function adresseActusHebdo() { return `${BASE_DONNEES}/actus-hebdo.json`; }
@@ -307,6 +324,19 @@ export const PHRASES = Object.freeze({
    le fichier est servi comme avant (limite ecrite dans docs/SECURITY-AUDIT.md). Ce controle attrape une copie
    corrompue, partielle ou d'une autre generation ; il ne protege pas contre un attaquant maitre de l'origine,
    c'est le role du manifeste commite dans Git, verifie au build (apps/mobile/scripts/miroir-donnees.mjs). */
+/* L'AVANCE (23/12/2026, apps/mobile/scripts/ouverture-web.mjs) : la page web demande quelques fichiers avant l'arrivée du
+   code. Une réponse d'avance sert UNE fois, avec les mêmes contrôles ; en échec ou trop lente, la demande ordinaire part. */
+async function demander(url, options) {
+  const avance = globalThis.repereAvance;
+  const prise = avance && Object.hasOwn(avance, url) ? avance[url] : null;
+  if (prise) {
+    delete avance[url];
+    const coupe = new Promise((_, non) => options.signal.addEventListener("abort", () => non(new Error("délai dépassé")), { once: true }));
+    const rep = await Promise.race([prise.catch(() => null), coupe]);
+    if (rep && rep.ok) return rep;
+  }
+  return fetch(url, options);
+}
 let manifesteEnCours = null, manifesteRelu = false;
 function manifesteSession(forcer = false) {
   if (manifesteEnCours && !forcer) return manifesteEnCours;
@@ -314,7 +344,7 @@ function manifesteSession(forcer = false) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const rep = await fetch(`${BASE_DONNEES}/empreintes.json`, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
+      const rep = await demander(`${BASE_DONNEES}/empreintes.json`, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
       if (!rep.ok || (rep.headers.get("content-type") || "").indexOf("json") === -1) return null;
       const m = JSON.parse(await rep.text());
       return m && m.v === 1 && m.algorithme === "sha256" && m.fichiers && typeof m.fichiers === "object" ? m : null;
@@ -351,7 +381,7 @@ async function auReseau(url, delaiMs) {
   const minuteur = setTimeout(() => ctrl.abort(), delaiMs);
   let rep;
   try {
-    rep = await fetch(url, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
+    rep = await demander(url, { credentials: "omit", signal: ctrl.signal, cache: "no-cache" });
   } catch (e) {
     clearTimeout(minuteur);
     throw e;   /* reseau coupe, delai depasse : ECHEC */
@@ -716,14 +746,38 @@ export async function chargerQuestionsGouvernementIndex({ delaiMs = 20000 } = {}
 export async function chargerQuestionGouvernementLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QGL:" + String(lot), adresseQuestionGouvernementLot(lot), delaiMs);
 }
-export async function chargerQuestionsEcritesIndex({ delaiMs = 20000 } = {}) {
-  return chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+/* L'index des questions ecrites (22/12/2026) : la tete porte les plus recentes ; les tranches portent tout, demandees trois
+   par trois et seulement si `complet`. Une tranche manque : la liste n'est pas dite complete, elle est en echec. Un index
+   d'avant le decoupage (sans `tranches`) est deja entier. */
+async function reunirTranches(tete, liste, charger) {
+  const n = tete.donnees ? Number(tete.donnees.tranches) || 0 : 0;
+  if (!n) return tete;
+  const morceaux = [];
+  for (let i = 0; i < n; i += 3) {
+    const lot = await Promise.all([i, i + 1, i + 2].filter(k => k < n).map(charger));
+    const rate = lot.find(r => !r.donnees || !Array.isArray(r.donnees[liste]));
+    if (rate) return { etat: rate.etat === ETATS.SERVI ? ETATS.ECHEC : rate.etat, donnees: null, raison: "tranche manquante" };
+    morceaux.push(...lot.map(r => r.donnees[liste]));
+  }
+  return { ...tete, donnees: { ...tete.donnees, [liste]: morceaux.flat() } };
+}
+export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = true } = {}) {
+  const tete = await chargerSocle("socle:QEI", adresseQuestionsEcritesIndex(), delaiMs);
+  return complet ? reunirTranches(tete, "questions", k => chargerQuestionsEcritesTranche(k, { delaiMs })) : tete;
+}
+export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:QET:" + String(lot), adresseQuestionsEcritesTranche(lot), delaiMs);
 }
 export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);
 }
-export async function chargerScrutinsIndex({ delaiMs = 8000 } = {}) {
-  return chargerSocle("socle:SOI", adresseScrutinsIndex(), delaiMs);
+/* 23/12/2026 (#212) : meme decoupage que les questions ecrites. */
+export async function chargerScrutinsIndex({ delaiMs = 20000, complet = true } = {}) {
+  const tete = await chargerSocle("socle:SOI", adresseScrutinsIndex(), delaiMs);
+  return complet ? reunirTranches(tete, "scrutins", k => chargerScrutinsTranche(k, { delaiMs })) : tete;
+}
+export async function chargerScrutinsTranche(lot, { delaiMs = 20000 } = {}) {
+  return chargerSocle("socle:SOIT:" + String(lot), adresseScrutinsTranche(lot), delaiMs);
 }
 export async function chargerScrutinLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SOLT:" + String(lot), adresseScrutinLot(lot), delaiMs);
@@ -742,6 +796,14 @@ export async function chargerPresidentielle(fichier, { delaiMs = 8000 } = {}) {
 }
 export async function chargerActuellesRss({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:RSS", adresseActuellesRss(), delaiMs);
+}
+/* Les démarches de l'État (22/12/2026) : un fichier national, lu à l'ouverture de l'écran seulement. */
+export async function chargerDemarches({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:DEM", adresseDemarches(), delaiMs);
+}
+/* Quelques sites de l'État (SIG, 22/12/2026) : lus à l'ouverture du bloc seulement. */
+export async function chargerSitesEtat({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:SIG", adresseSitesEtat(), delaiMs);
 }
 export async function chargerMairies({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:MAI", adresseMairies(), delaiMs);

@@ -153,7 +153,7 @@ function relevesQuestions(nom, etiquette) {
   const f = path.join(ICI, nom + "-index.json");
   const dir = path.join(ICI, nom);
   if (!fs.existsSync(f) || !fs.existsSync(dir)) {
-    console.warn("::warning::" + nom + " absent : aucune " + etiquette + " ne sera publiee");
+    console.warn("::warning::" + nom + " absent ici : aucune " + etiquette + " extraite. Normal hors de la collecte ; la construction Cloudflare les recopie ensuite depuis la publication du matin");
     return null;
   }
   let d;
@@ -175,6 +175,19 @@ function relevesQuestions(nom, etiquette) {
   return d;
 }
 const relevesQuestionsGouvernement = () => relevesQuestions("questions-gouvernement", "QAG");
+
+/* L'index decoupe (22 et 23/12/2026) : ses tranches le suivent, toutes ou rien. */
+function copierTranches(nom, releve, liste, total, etiquette) {
+  const src = path.join(ICI, nom), dest = path.join(SORTIE, nom);
+  fs.rmSync(dest, { recursive: true, force: true });
+  if (!releve.tranches) return;
+  const t = fs.existsSync(src) ? fs.readdirSync(src).filter(x => /^\d{4}\.json$/.test(x)).sort() : [];
+  const lues = t.map(x => JSON.parse(fs.readFileSync(path.join(src, x), "utf8")));
+  if (t.length !== releve.tranches || lues.reduce((n, x) => n + x[liste].length, 0) !== Number(total)) throw new Error("tranches " + etiquette + " incompletes : " + t.length + "/" + releve.tranches);
+  fs.mkdirSync(dest, { recursive: true });
+  t.forEach((x, i) => ecrire(path.join(dest, x), lues[i]));
+  console.log(nom + " : " + t.length + " tranche(s) d'index");
+}
 
 function relevesScrutins() {
   const f = path.join(ICI, "scrutins.json");
@@ -1328,6 +1341,7 @@ async function extraire() {
       ecrire(path.join(destDir, nomLot), JSON.parse(fs.readFileSync(path.join(sourceDir, nomLot), "utf8")));
     }
     console.log(nom + " : " + lots.length + " lot(s)");
+    copierTranches(nom + "-tranches", releve, "questions", releve.total, etiquette);
   }
 
   if (scrutinsDetails) {
@@ -1337,7 +1351,9 @@ async function extraire() {
     fs.rmSync(destDir, { recursive: true, force: true });
     fs.mkdirSync(destDir, { recursive: true });
     const lots = fs.readdirSync(sourceDir).filter(x => /^\d{4}\.json$/.test(x)).sort();
-    const attendus = Math.ceil(Number(scrutinsDetails.scrutins.length) / Number(scrutinsDetails.taille_lot));
+    /* La tete ne porte plus que les derniers scrutins : le total publie dit combien de lots attendre. */
+    const attendus = Math.ceil(Number(scrutinsDetails.tranches ? scrutinsDetails.total_publics : scrutinsDetails.scrutins.length) / Number(scrutinsDetails.taille_lot));
+    copierTranches("scrutins-tranches", scrutinsDetails, "scrutins", scrutinsDetails.total_publics, "scrutins");
     if (lots.length !== attendus) {
       throw new Error("lots de scrutins incomplets : " + lots.length + "/" + attendus);
     }

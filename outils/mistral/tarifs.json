@@ -1,0 +1,9 @@
+{
+  "releve_le": "2026-12-23",
+  "unite": "dollars hors taxes par million de jetons",
+  "source": "Modèles et fins de vie : docs.mistral.ai/models (lu le 23/12/2026). Prix : relevés concordants citant les pages de Mistral ; page de prix officielle non lue pour Large 4. À confirmer dans la console Mistral.",
+  "modeles": {
+    "courant": { "id": "mistral-small-latest", "nom": "Mistral Small 4", "entree": 0.15, "sortie": 0.60 },
+    "audit": { "id": "mistral-large-4-0", "nom": "Mistral Large 4", "entree": 0.70, "sortie": 2.10 }
+  }
+}

@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
-import { dateFr, plusRecentEnPremier } from "@repere/core";
+import { dateFr, normaliserSautsDeLigne, plusRecentEnPremier } from "@repere/core";
 import { chargerEvenements, ETATS, PHRASES } from "../lib/donnees";
 import { Carte, LienSortant, Vide } from "../lib/composants";
 import { CIBLE, couleurs, PAS, POLICE, TYPO } from "../lib/theme";
@@ -75,7 +75,7 @@ const numeroScrutin = (id: string) => /^scrutin-\d{4}-\d{2}-\d{2}-(\d+)$/.exec(i
 
 function ActuCarte({ x }: { x: Evt }) {
   /* Les sauts de ligne du fichier coupent des phrases : le texte est un seul paragraphe. */
-  const texte = (x.axes || "").replace(/\s*\n\s*/g, " ").trim();
+  const texte = normaliserSautsDeLigne(x.axes || "").trim();
   const source = x.srcn ? `Source : ${x.srcn}.` : "";
   return (
     <Carte>

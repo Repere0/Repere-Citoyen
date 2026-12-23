@@ -3,11 +3,17 @@
  * n'envoie rien à ces services ; un lien n'ouvre le service que si le lecteur le touche. Pas de logo (marques de
  * l'État et des caisses, Repère ne leur est pas affilié) : un pictogramme décoratif par catégorie, et le nom écrit. */
 import { useMemo, useState, type ReactNode } from "react";
-import { Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { router } from "expo-router";
+import { LienFleche } from "../../ui/liens-premium";
+import { SitesEtat } from "../../ui/sites-etat";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import LISTE from "../../lib/outils-citoyens.json";
-import { aUneApp, besoinsPour, filtrerOutils, lienApp, parSection, selectionner, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { aUneApp, besoinsPour, filtrerOutils, lienApp, parCategorie, parFamille, parSection, selectionner, systemeMobile, type Outil, type Systeme } from "../../lib/outils";
+import { ChoixVue, ResultatsOutils, ThemesOutils, type Vue } from "../../ui/outils-telephone";
 import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
@@ -24,12 +30,15 @@ const OUTILS = LISTE.outils as Outil[];
 const PROFILS = LISTE.profils as [string, string][];
 const BESOINS = LISTE.besoins as [string, string][];
 const ORDRE_BESOINS = BESOINS.map(([k]) => k);
+const trier = (l: Outil[]) => [...l].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 const libelle = (liste: [string, string][], k: string | null) => (liste.find(([c]) => c === k) || [null, ""])[1];
 const PRO = "Professionnels / par métier";
 const ICONE: Record<string, keyof typeof Ionicons.glyphMap> = {
   "Identité et connexion": "id-card-outline", "Démarches et droits": "document-text-outline", "Impôts": "calculator-outline",
   "Santé": "medkit-outline", "Aides et famille": "people-outline", "Emploi et formation": "briefcase-outline",
   [PRO]: "construct-outline",
+  "Créer et gérer son activité": "storefront-outline", "Agriculture et artisanat": "leaf-outline", "Marchés publics": "receipt-outline",
+  "Agents publics et collectivités": "school-outline",
 };
 
 function systemeDeLAppareil(): Systeme {
@@ -50,7 +59,7 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
      fiche porte le lien. Sur téléphone, la carte reste le lien vers le site officiel. */
   if (bureau && choisir) return (
     <Pressable testID={`choix-${o.id}`} onPress={() => choisir(o)} accessibilityRole="button" accessibilityState={{ selected: !!choisi }} aria-pressed={!!choisi}
-      accessibilityLabel={`${o.nom} : afficher la fiche`}
+      accessibilityLabel={`${o.nom}, ${o.public === "pro" ? o.metier : o.categorie} : afficher la fiche`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ minHeight: CIBLE, gap: PAS, padding: PAS * 3, borderRadius: RAYON.bloc,
         backgroundColor: choisi ? couleurs.voile : hovered ? couleurs.voile : couleurs.carte, borderWidth: 1, borderColor: choisi ? couleurs.encre : couleurs.trait, ...enfonce(pressed) })}>
       <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{o.nom}</Text>
@@ -63,7 +72,8 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
     <View testID={`outil-${o.id}`} {...(bureau ? CARTE_SURVOL : {})} style={{ ...(bureau ? { flexGrow: 1, flexBasis: "23%", minWidth: 240 } : null), borderRadius: RAYON.carte, overflow: "hidden",
       backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, borderTopWidth: teinte ? 4 : 1, borderTopColor: teinte || couleurs.trait }}>
       <Pressable onPress={() => ouvrirLien(o.url_web)} accessibilityRole="link" testID={`lien-${o.id}`}
-        accessibilityLabel={`${o.nom}, site officiel, ouvre un site externe`}
+        /* 22/12/2026 : ce nom remplace le contenu de la carte à l'oreille ; sans la description, elle n'était jamais lue. */
+        accessibilityLabel={`${o.nom}, ${o.public === "pro" ? `Professionnels · ${o.metier}` : o.categorie}. ${o.description_simple} Site officiel, ouvre un site externe`}
         style={({ pressed }) => ({ ...(bureau ? { flexGrow: 1 } : null), minHeight: CIBLE, gap: PAS * 2, padding: PAS * 4, ...enfonce(pressed) })}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
           <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: teinte || couleurs.sol }}>
@@ -79,7 +89,7 @@ function CarteOutil({ o, systeme, bureau, teinte, choisir, choisi }: { o: Outil;
       </Pressable>
       {app ? (
         <Pressable onPress={() => ouvrirLien(app.url)} accessibilityRole="link" testID={`app-${o.id}`}
-          accessibilityLabel={`Télécharger l'application ${o.nom_app || o.nom}, ouvre ${app.vers}`}
+          accessibilityLabel={`Télécharger l'app ${o.nom_app || o.nom}, ouvre ${app.vers}`}
           style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, flexDirection: "row", alignItems: "center", gap: PAS * 2,
             borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
           <Ionicons name="download-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -115,6 +125,9 @@ export default function Outils() {
   const [besoin, setBesoin] = useState<string | null>(null);
   const [theme, setTheme] = useState<string | null>(null);
   const [choisi, setChoisi] = useState<Outil | null>(null);
+  /* 16/12/2026 (brief UI/UX, chantier 3) : « À propos de cette liste » dans une feuille ; « Je suis… / Je veux… » : une des trois entrées du téléphone (23/12/2026). */
+  const [aPropos, setAPropos] = useState(false);
+  const [vue, setVue] = useState<Vue>("citoyen");
   const { bureau } = useBureau();
   const systeme = useMemo(systemeDeLAppareil, []);
   const teinteDe = useTeinteOutil();
@@ -128,15 +141,17 @@ export default function Outils() {
   const toutEffacer = () => { setProfil(null); setBesoin(null); setTheme(null); setRecherche(""); };
   const THEMES = [...LISTE.categories, PRO];
 
+  /* 16/12/2026 (brief UI/UX, chantier 3) : la couverture tient sur une ligne, toujours visible (non-exhaustivité) ; le
+     détail (compte, ce qui manque, d'où viennent les adresses, non-affiliation) est dans « À propos de cette liste ». */
   const tete = (
-    <View style={{ gap: PAS * 3 }}>
-      <Question etiquette="Services publics" question="Les outils citoyens"
-        sous="Les sites officiels de l'administration, au même endroit. Repère ne vous connecte à rien : chaque lien ouvre le service lui-même." />
-      {/* 16/12/2026 (porteur) : la couverture, visible en haut, jamais en bas de page ; aucune promesse d'exhaustivité. */}
-      <View testID="couverture-outils" style={{ flexDirection: "row", gap: PAS * 2, padding: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}>
-        <Ionicons name="information-circle-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-        <Text style={[TYPO.note, { flex: 1, color: couleurs.encre }]}>{LISTE.couverture}</Text>
-      </View>
+    <View style={{ gap: PAS * 2 }}>
+      <Question etiquette="Services publics" question="Les outils citoyens" sous="Les sites officiels de l'administration, au même endroit." />
+      <Pressable testID="couverture-outils" onPress={() => setAPropos(true)} accessibilityRole="button"
+        accessibilityLabel={`${OUTILS.length} services publics, liste non exhaustive. À propos de cette liste`}
+        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", ...enfonce(pressed) })}>
+        <Text style={[TYPO.note, { color: couleurs.encre }]}>{OUTILS.length} services publics, liste non exhaustive</Text>
+        <Ionicons name="information-circle-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+      </Pressable>
     </View>
   );
   const champ = (
@@ -153,22 +168,10 @@ export default function Outils() {
       ) : null}
     </View>
   );
-  const parcours = (
-    <View style={{ gap: PAS * 3 }}>
-      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Je suis…</Text>
-      <Rangee bureau={bureau}>
-        {PROFILS.map(([k, t]) => <Puce key={k} texte={t} on={profil === k} testID={`profil-${k}`}
-          onPress={() => { setProfil(profil === k ? null : k); setBesoin(null); }} />)}
-      </Rangee>
-      {profil ? (
-        <>
-          <Text style={TYPO.etiquette} {...niveauTitre(2)}>Je veux…</Text>
-          <Rangee bureau={bureau}>
-            {besoins.map(k => <Puce key={k} texte={libelle(BESOINS, k)} on={besoin === k} testID={`besoin-${k}`} onPress={() => setBesoin(besoin === k ? null : k)} />)}
-          </Rangee>
-        </>
-      ) : null}
-      {/* La grille des thèmes : un toucher pour voir un domaine entier ; le nombre de services est un compte, pas un rang. */}
+  /* 16/12/2026 (brief UI/UX, chantier 3) : les tuiles par thème d'abord (couleur de la catégorie, nom écrit, ADR 0014) ;
+     « Je suis… / Je veux… » devient un accès secondaire, replié, au lieu de deux rangées de pastilles en tête. */
+  const grille = (
+    <View style={{ gap: PAS * 2 }}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>Par thème</Text>
       <View testID="grille-themes" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         {THEMES.map(t => {
@@ -187,12 +190,52 @@ export default function Outils() {
           );
         })}
       </View>
+    </View>
+  );
+  const profilRemplit = profil ? `${libelle(PROFILS, profil)}${besoin ? ` · ${libelle(BESOINS, besoin)}` : ""}` : null;
+  const choixProfil = (
+    <View testID="choix-profil" style={{ gap: PAS * 2 }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je suis…</Text>
+      <Rangee bureau={bureau}>
+        {PROFILS.map(([k, t]) => <Puce key={k} texte={t} on={profil === k} testID={`profil-${k}`}
+          onPress={() => { setProfil(profil === k ? null : k); setBesoin(null); }} />)}
+      </Rangee>
+      {profil ? (
+        <>
+          <Text style={TYPO.etiquette} {...niveauTitre(3)}>Je veux…</Text>
+          <Rangee bureau={bureau}>
+            {besoins.map(k => <Puce key={k} texte={libelle(BESOINS, k)} on={besoin === k} testID={`besoin-${k}`} onPress={() => setBesoin(besoin === k ? null : k)} />)}
+          </Rangee>
+        </>
+      ) : null}
+    </View>
+  );
+  const parcours = (
+    <View style={{ gap: PAS * 3 }}>
+      {grille}
+      <View testID="ouvrir-profil" style={{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3,
+        borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+        <Ionicons name="person-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{profilRemplit ? `Par profil : ${profilRemplit}` : "Par profil : je suis…, je veux…"}</Text>
+      </View>
+      {choixProfil}
       {actif ? (
         <Pressable onPress={toutEffacer} accessibilityRole="button" testID="effacer-choix"
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
           <Text style={TYPO.lien}>Tout effacer</Text>
         </Pressable>
       ) : null}
+    </View>
+  );
+  /* 22/12/2026 (brief du porteur) : au-delà de la sélection de Repère, la liste officielle de la DINUM, sur son écran ; le mot
+     déjà tapé la suit. */
+  const versDemarches = (
+    <View testID="bloc-demarches" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Démarches de l'État (DINUM)</Text>
+      <Text style={TYPO.note}>Une liste officielle, distincte des services choisis par Repère sur cette page.</Text>
+      <LienFleche testID="vers-demarches" icone="document-text-outline"
+        texte={recherche.trim() ? `Y chercher « ${recherche.trim()} »` : "Ouvrir la liste des démarches"}
+        onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
     </View>
   );
   const resultats = sections.length === 0 ? (
@@ -232,13 +275,14 @@ export default function Outils() {
       Liste établie par Repère, qui n'est affilié à aucun de ces services. Profils, besoins, thèmes et métiers : regroupement fait par Repère. Catégories dans un ordre fixe, services par ordre alphabétique. Adresses vérifiées le {dateFr(LISTE.verifie_le)}.
     </Text>
   );
-
+  const feuille = <AProposListe visible={aPropos} fermer={() => setAPropos(false)} pied={pied} />;
   /* Ordinateur : la page défile en entier ; panneaux sans défilement interne (porteur, 10/12/2026). */
   if (bureau) return (
     <EcranBureau testID="page-outils" defile>
       {tete}
+      {feuille}
       <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
-        <Panneau statique testID="panneau-parcours">{champ}{parcours}</Panneau>
+        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
           {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
@@ -248,13 +292,58 @@ export default function Outils() {
       </Colonnes>
     </EcranBureau>
   );
+  /* Téléphone (porteur, 23/12/2026) : la recherche porte sur tout ; sans mot tapé, l'entrée choisie. */
+  const vide = resultats;
   return (
     <Page sansDate>
       {tete}
       {champ}
-      {parcours}
-      {resultats}
-      {pied}
+      {recherche.trim() ? <ResultatsOutils outils={trier(filtrerOutils(OUTILS, recherche))} systeme={systeme} vide={vide} /> : (
+        <View style={{ gap: PAS * 4 }}>
+          <ChoixVue vue={vue} choisir={v => { setVue(v); if (v !== "profil") toutEffacer(); }} />
+          {vue === "profil" ? (
+            <>
+              {choixProfil}
+              {profil ? <ResultatsOutils outils={trier(retenus)} systeme={systeme} vide={vide} /> : <Text style={TYPO.note}>Choisissez ce qui vous ressemble : seuls les services utiles restent.</Text>}
+            </>
+          ) : <ThemesOutils key={vue} groupes={vue === "pro" ? parFamille(OUTILS) : parCategorie(OUTILS, LISTE.categories)} systeme={systeme} icone={c => ICONE[c] || "apps-outline"} teinte={c => vue === "pro" ? null : teinteDe(c)} />}
+        </View>
+      )}
+      {versDemarches}
+      <SitesEtat />
+      <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>
+      {feuille}
     </Page>
+  );
+}
+
+/* « À PROPOS DE CETTE LISTE » (16/12/2026, brief UI/UX, chantier 3) : le détail de la couverture, sorti de la page. Le
+   compte réel, ce qui n'y est pas, la confidentialité (Repère ne connecte à rien), la non-affiliation et la date de
+   vérification des adresses. */
+function AProposListe({ visible, fermer, pied }: { visible: boolean; fermer: () => void; pied: ReactNode }) {
+  const marges = useSafeAreaInsets();
+  if (!visible) return null;
+  return (
+    <Modal aria-label="À propos de cette liste" visible transparent animationType="slide" onRequestClose={fermer}>
+      {/* Le fond assombri : la page reste devinée derrière, un toucher ferme la feuille. */}
+      {/* 22/12/2026 : retour d'appui (garde appui.test.mjs) — le voile fonce un peu sous le doigt avant de fermer. */}
+      <Pressable onPress={fermer} accessibilityLabel="Fermer"
+        style={({ pressed }) => ({ flex: 1, backgroundColor: couleurs.encre, opacity: pressed ? 0.35 : 0.25 })} />
+      <View testID="a-propos-outils" style={{ maxHeight: "80%", backgroundColor: couleurs.sol, borderTopLeftRadius: RAYON.carte, borderTopRightRadius: RAYON.carte,
+        borderWidth: 1, borderColor: couleurs.trait, paddingBottom: marges.bottom + PAS * 4 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, paddingTop: PAS * 3 }}>
+          <Text style={[TYPO.section, { flex: 1 }]} {...niveauTitre(2)}>À propos de cette liste</Text>
+          <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer « À propos de cette liste »"
+            style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
+            <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        </View>
+        <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
+          <Text testID="couverture-detail" style={TYPO.corps}>{LISTE.couverture}</Text>
+          <Text style={TYPO.corps}>Repère ne vous connecte à rien : chaque lien ouvre le service lui-même, et Repère n'envoie rien à ces services.</Text>
+          {pied}
+        </ScrollView>
+      </View>
+    </Modal>
   );
 }

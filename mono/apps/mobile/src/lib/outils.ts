@@ -19,6 +19,10 @@ export type Systeme = "ios" | "android" | null;
 
 /* `ios` vient de estIos (lib/installation.ts, seule règle de l'iPhone et de l'iPad dans l'application) : l'écran
    le calcule et le passe ici, pour que ce module reste lisible par les tests de Node sans dépendance. */
+/* L'ordre alphabétique sans charger les règles de langue du navigateur (88 ms sur un téléphone lent, 23/12/2026) : même
+   ordre que localeCompare("fr") sur la liste publiée, gardé par tests/outils.test.mjs. */
+const cleTri = (nom: string) => nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const parNom = (a: { nom: string }, b: { nom: string }) => { const x = cleTri(a.nom), y = cleTri(b.nom); return x < y ? -1 : x > y ? 1 : 0; };
 export function systemeMobile(ua: string, ios: boolean): Systeme {
   if (ios) return "ios";
   if (/Android/i.test(ua)) return "android";
@@ -51,7 +55,7 @@ export function filtrerOutils(outils: Outil[], recherche: string): Outil[] {
    une catégorie vide après recherche n'est pas montrée. */
 export function parCategorie(outils: Outil[], ordre: string[]): { categorie: string; outils: Outil[] }[] {
   return ordre
-    .map(categorie => ({ categorie, outils: outils.filter(o => o.categorie === categorie).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }))
+    .map(categorie => ({ categorie, outils: outils.filter(o => o.categorie === categorie).sort(parNom) }))
     .filter(g => g.outils.length > 0);
 }
 
@@ -75,10 +79,24 @@ export function parSection(outils: Outil[], categories: string[], metiers: strin
   const citoyens = outils.filter(o => o.public !== "pro");
   const pros = outils.filter(o => o.public === "pro");
   const groupesPro = metiers
-    .map(m => ({ categorie: m, outils: pros.filter(o => o.metier === m).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }))
+    .map(m => ({ categorie: m, outils: pros.filter(o => o.metier === m).sort(parNom) }))
     .filter(g => g.outils.length > 0);
   return [
     { section: "citoyen" as const, groupes: parCategorie(citoyens, categories) },
     { section: "pro" as const, groupes: groupesPro },
   ].filter(s => s.groupes.length > 0);
+}
+
+/* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : sur téléphone, les métiers se lisent en quatre familles au
+   lieu de onze titres dont sept n'avaient qu'un service. Regroupement fait par Repère, ordre fixe ; le métier reste écrit
+   sur chaque ligne. Un métier oublié ici ferait disparaître ses services : tests/outils.test.mjs le garde. */
+export const FAMILLES_PRO: [string, string[]][] = [
+  ["Créer et gérer son activité", ["Tous métiers", "Indépendants et employeurs", "Micro-entrepreneurs", "Employeurs", "Entreprises", "Import, export, transport"]],
+  ["Agriculture et artisanat", ["Agriculture", "Artisanat"]],
+  ["Marchés publics", ["Marchés publics"]],
+  ["Agents publics et collectivités", ["Agents publics et concours", "Collectivités"]],
+];
+export function parFamille(outils: Outil[]): { categorie: string; outils: Outil[] }[] {
+  return FAMILLES_PRO.map(([categorie, metiers]) => ({ categorie, outils: outils.filter(o => o.public === "pro" && metiers.includes(o.metier || "")).sort(parNom) }))
+    .filter(g => g.outils.length > 0);
 }

@@ -476,6 +476,14 @@ rm -rf site_engendre
   # requis. Non bloquant : sans ce fichier, l'application n'affiche simplement pas le lien.
   node scripts/collecte-sites-mairies.mjs ./data \
     || avertir "sites des mairies non collectes (annuaire DILA) - aucun lien affiche"
+  # DEMARCHES DE L'ETAT (22/12/2026) - DINUM, « Vos demarches essentielles », data.gouv.fr, Licence Ouverte 2.0,
+  # trimestriel. Reseau requis. Licence, colonnes et nombre relus : au moindre ecart, rien n'est ecrit.
+  node scripts/collecte-demarches.mjs ./data \
+    || avertir "demarches de l'Etat non collectees (DINUM, data.gouv.fr) - l'ecran dira que la liste n'est pas la"
+  # SITES DE L'ETAT (22/12/2026) - SIG, data.gouv.fr, Licence Ouverte 2.0 : liste d'utilite validee par le porteur, chaque
+  # adresse verifiee ici. Reseau requis. Au moindre doute, le site est exclu ; sous 5 sites, rien n'est ecrit.
+  node scripts/collecte-sites-etat.mjs ./data \
+    || avertir "sites de l'Etat non collectes (SIG, data.gouv.fr) - le bloc dira que la liste n'est pas la"
   # ETAT ANNONCE DANS LA CI (29/10/2026). Le banc ne montre sa sortie qu'en cas
   # d'echec : sans cette annotation, une CI verte ne disait pas si le teaser
   # etait present ou si sa note d'absence avait ete testee a sa place.
@@ -547,6 +555,9 @@ echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichier
 # CONTEXTE DES AGENTS (29/09/2026) : CLAUDE.md, AGENTS.md, skills. Il n'entre
 # pas dans le site publie, donc il AVERTIT et ne bloque jamais la publication ;
 # sur une pull request, l'avertissement se lit dans l'epreuve.
+# POIDS DE LA COLLECTE (22/12/2026, porteur) : par famille, dans le journal et le resume du run. Mesure, ne bloque rien.
+node mono/scripts/poids-donnees.mjs mono/data || avertir "le poids des donnees n'a pas pu etre mesure"
+
 echo "== contexte des agents =="
 node outils/derive_contexte.mjs \
   || avertir "le contexte des agents a derive (voir outils/derive_contexte.mjs ci-dessus)"

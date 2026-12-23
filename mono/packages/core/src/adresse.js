@@ -110,7 +110,10 @@ const ECRANS = {
   "/confidentialite": () => "Confidentialité",
 };
 export function titreOnglet(chemin, nomCommune) {
-  const c = String(chemin || "/").replace(/\/+$/, "") || "/";
+  const brut = String(chemin || "/");
+  let fin = brut.length;
+  while (fin > 0 && brut[fin - 1] === "/") fin--;
+  const c = brut.slice(0, fin) || "/";
   const f = ECRANS[c];
   return f ? `${f(nomCommune || "")} - Repère` : "Repère";
 }

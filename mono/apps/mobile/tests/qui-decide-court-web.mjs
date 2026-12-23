@@ -1,8 +1,7 @@
 /* QUI DÉCIDE TIENT EN 2 ÉCRANS SUR TÉLÉPHONE (V10.1 P1-3, décision du porteur du 15/12/2026). Mesuré avant : 2 913 px
  * (3,5 écrans) à 390 x 844 pour Melun ; les cinq niveaux montraient leur carte d'élu, leurs pastilles et leur note,
  * repliés ou non. Propriétés gardées :
- *   - la page ne dépasse pas 2 400 px (mesuré 2 339 le 16/12 avec les pastilles D-3 ; plafond de l'ADR 0025, 2 110 px,
- *     NON tenu : écart documenté dans l'ADR) ;
+ *   - la page ne dépasse pas 1 950 px (mesuré 1 875 le 23/12, ADR 0030 ; plafond de l'ADR 0025 : 2 110 px) ;
  *   - replié : pastilles (trois au plus), nom de l'élu en lien direct, aucun interactif imbriqué, aucun texte coupé,
  *     chaque bouton d'accordéon désigne son panneau ; commune -> député en un geste, sans ouvrir l'accordéon ;
  *   - le préfet de région tient sur une ligne, la source à un geste ;
@@ -30,7 +29,8 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
        2 339 px après le retour des pastilles D-3 et du lien direct sur les niveaux repliés (porteur, 16/12/2026). C'est
        AU-DESSUS du plafond de l'ADR 0025 (2,5 écrans, 2 110 px) : écart documenté dans l'ADR, D-3 gardée. Cette garde
        empêche seulement de revenir en arrière ; elle ne dit PAS que le plafond est tenu. */
-    verifier(h <= 2400, `${plateforme} : Qui décide ne dépasse pas la mesure du 16/12 (${h} px pour 2 400 au plus ; plafond ADR 0025 de 2 110 px NON tenu, écart documenté)`);
+    /* 23/12/2026 (ADR 0030) : sans le grand dessin, 1 875 px ; le plafond de l'ADR 0025 est de nouveau tenu. */
+    verifier(h <= 1950, `${plateforme} : Qui décide tient sous 1 950 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
     /* Le préfet de région tient sur une ligne (porteur, 15/12/2026, 23 h 48) : la ligne qui ouvre sa fiche porte son nom
        et son titre, et ne dépasse pas une cible tactile ; du haut du bloc (étiquette comprise) au bas de « Source et
        contrôle », 150 px au plus (mesuré : 200 px avec la carte d'élu, 144 px sur une ligne). La source reste à un geste. */
@@ -70,7 +70,7 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     verifier(replie.controles >= 5 && replie.orphelins.length === 0, `${plateforme} : chaque bouton d'accordéon désigne son panneau (aria-controls : ${replie.controles}, orphelins : ${replie.orphelins.join(", ") || "aucun"})`);
     const noms = (await replies.allInnerTexts()).map(t => t.trim());
     verifier(noms.length === 4, `${plateforme} : quatre niveaux repliés, titre et élu (${noms.join(" | ")})`);
-    const titres = page.locator('[aria-expanded]').filter({ hasText: /·|Département|Région|État|Intercommunalité|Commune/ });
+    const titres = page.getByRole("button", { name: /(déplier|replier) ce que ce niveau décide$/ });
     const n = await titres.count();
     const etats = await titres.evaluateAll(es => es.map(e => e.getAttribute("aria-expanded")));
     verifier(n >= 5 && etats.filter(x => x === "true").length === 1, `${plateforme} : un seul niveau déplié (${etats.join(",")})`);

@@ -8,7 +8,7 @@ licence: "Licence ouverte"
 frequence: "quotidienne"
 statut: "Intégrée"
 cle_collecte: "scrutins_an"
-derniere_collecte: 2026-12-16
+derniere_collecte: 2026-12-23
 genere: true
 tags: [source]
 ---

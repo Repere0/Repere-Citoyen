@@ -7,6 +7,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { fichierServi } from "./chemin-servi.mjs";
 
 const DIST = path.resolve(process.argv[2] || "apps/web/dist");
 const PORT = Number(process.argv[3] || 4174);
@@ -16,11 +17,9 @@ const TYPES = {
 };
 
 const serveur = http.createServer((req, rep) => {
-  const p0 = decodeURIComponent(req.url.split("?")[0]);
-  let f = path.join(DIST, p0 === "/" ? "index.html" : p0);
-  if (!f.startsWith(DIST)) { rep.writeHead(403); return rep.end(); }
-  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
-  if (!fs.existsSync(f)) { rep.writeHead(404); return rep.end("introuvable"); }
+  /* Une adresse d'écran ouvre l'application, comme en production ; une adresse hors du dossier aussi, sans jamais le quitter. */
+  const f = fichierServi(DIST, req.url) || fichierServi(DIST, "/");
+  if (!f) { rep.writeHead(404); return rep.end("introuvable"); }
   const corps = fs.readFileSync(f);
   rep.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream",
     "content-length": corps.length });

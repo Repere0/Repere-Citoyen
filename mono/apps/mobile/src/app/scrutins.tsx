@@ -38,6 +38,8 @@ import { StatCard } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
+import { LienFleche } from "../ui/liens-premium";
+import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
@@ -80,7 +82,7 @@ type Index = {
   v: number;
   source: { producteur_affiche: string; licence: string; url: string; releve_le: string };
   total_source: number;
-  total_publics: number;
+  total_publics: number; tranches?: number;
   taille_lot: number;
   scrutins: Resume[];
 };
@@ -104,7 +106,7 @@ function CompteurQuestions({ questions, releve }: { questions: { d: string }[]; 
   const libelle = `${MOIS_FR[m - 1]} ${a}`;
   const enCours = releve ? releve.slice(0, 7) === mois : false;
   return (
-    <View accessible accessibilityLabel={`${n} question${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} au Gouvernement en ${libelle}${enCours ? ", mois en cours" : ""}. Calcul Repère sur le relevé de l'Assemblée nationale.`}
+    <View role="group" accessible accessibilityLabel={`${n} question${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} au Gouvernement en ${libelle}${enCours ? ", mois en cours" : ""}. Calcul Repère sur le relevé de l'Assemblée nationale.`}
       style={{ flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
       <Ionicons name="chatbubbles-outline" size={28} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
       <View style={{ flex: 1 }}>
@@ -121,7 +123,7 @@ function StatutVote({ detail }: { detail: Detail }) {
   const COULEUR = useCouleurVote();
   return (
     /* V10 (15/12/2026) : seules les parts réellement décomptées. Motion de censure : « pour » seulement (decompteLisible). */
-    <View style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={decompteLisible(detail).phrase}>
+    <View role="group" style={{ flexDirection: "row", gap: PAS * 3 }} accessible accessibilityLabel={decompteLisible(detail).phrase}>
       {decompteLisible(detail).parts.map(p => (
         <StatCard key={p.cle} valeur={p.valeur} libelle={p.cle === "pour" ? "Pour" : p.cle === "contre" ? "Contre" : "Abstention"}
           couleur={p.cle === "pour" ? COULEUR.p : p.cle === "contre" ? COULEUR.c : COULEUR.a} />
@@ -238,7 +240,7 @@ type Mode = "votes" | "qag" | "qe";
 function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   const ONGLETS = [
     { cle: "votes" as const, texte: "Votes publics", etiquette: "Votes publics" },
-    { cle: "qag" as const, texte: "Orales", etiquette: "Questions au Gouvernement" },
+    { cle: "qag" as const, texte: "Orales", etiquette: "Orales : questions au Gouvernement" },
     /* 09/12/2026 (porteur) : les questions écrites des députés, à côté des Questions au Gouvernement. */
     { cle: "qe" as const, texte: "Écrites", etiquette: "Questions écrites" },
   ];
@@ -286,7 +288,7 @@ export default function Scrutins() {
   const [qagOuverte, setQagOuverte] = useState<string | null>(null);
 
   useEffect(() => {
-    chargerScrutinsIndex().then(r => {
+    chargerScrutinsIndex({ complet: false }).then(r => {
       setEtat(r.etat);
       const d = r.donnees as Index | null;
       setIndex(d);
@@ -294,14 +296,17 @@ export default function Scrutins() {
     });
   }, []);
 
+  /* 23/12/2026 (ticket 212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
+  const veutQag = mode === "qag" && chambre === "an";
   useEffect(() => {
+    if (!veutQag || qagCharge) return;
     chargerQuestionsGouvernementIndex().then(r => {
       const d = r.donnees as QagIndex | null;
       setQagIndex(d);
       setQagCharge(true);
       if (d?.questions?.length) setQagSelection((params.question && d.questions.find(x => x.uid === params.question)?.uid) || d.questions[d.questions.length - 1].uid);
     });
-  }, []);
+  }, [veutQag, qagCharge]);
 
   useEffect(() => {
     if (!qagIndex || !qagSelection) return;
@@ -318,8 +323,22 @@ export default function Scrutins() {
     return () => { vivant = false; };
   }, [qagIndex, qagSelection]);
 
+  /* 23/12/2026 (ticket 212) : à l'arrivée, les 200 derniers scrutins (l'index entier : 4,4 Mo à lire). Il part quand on cherche,
+     qu'on filtre, ou qu'un lien ouvre un scrutin plus ancien. D'ici là, aucune absence n'est affirmée (invariant 5). */
+  const partiel = !!index && !!index.tranches && index.scrutins.length < index.total_publics;
+  const veutTout = !!recherche.trim() || nature !== "tous" || (!!index && !!selection && !index.scrutins.some(x => x.n === selection));
+  const [panneIndex, setPanneIndex] = useState(false);
+  const [essaiIndex, setEssaiIndex] = useState(0);
   useEffect(() => {
-    if (!index || !selection) return;
+    if (!partiel || !veutTout) return;
+    let vivant = true;
+    setPanneIndex(false);
+    chargerScrutinsIndex().then(r => { if (!vivant) return; if (r.donnees) setIndex(r.donnees as Index); else setPanneIndex(true); }, () => { if (vivant) setPanneIndex(true); });
+    return () => { vivant = false; };
+  }, [partiel, veutTout, essaiIndex]);
+
+  useEffect(() => {
+    if (!index || !selection || detail?.n === selection) return;
     const resume = index.scrutins.find(x => x.n === selection);
     if (!resume) return;
     let vivant = true;
@@ -379,7 +398,7 @@ export default function Scrutins() {
               style={s.recherche}
             />
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
+            <ScrollView role="group" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} testID="filtre-nature"
               accessibilityLabel="Filtrer par nature du vote">
               {NATURES_SCRUTIN.map(n => {
                 const actif = n.cle === nature;
@@ -394,7 +413,10 @@ export default function Scrutins() {
             </ScrollView>
 
             <Text style={TYPO.etiquette}>{recherche || nature !== "tous" ? `${visibles.length}${!recherche && visibles.length === 16 ? " derniers" : ""} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
-            {visibles.length === 0 ? (
+            {partiel && veutTout ? (panneIndex ? (
+              <LienFleche role="button" testID="scrutins-panne" texte="La liste complète n'est pas arrivée : seuls les plus récents sont cherchés. Réessayer" onPress={() => setEssaiIndex(n => n + 1)} />
+            ) : <Text testID="scrutins-attente" style={TYPO.note} accessibilityLiveRegion="polite">{`Recherche dans les plus récents ; la liste complète (${index.total_publics.toLocaleString("fr-FR")}) se charge…`}</Text>) : null}
+            {visibles.length === 0 && !partiel ? (
               <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
             ) : null}
             <ScrollView horizontal={!panneaux} showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
@@ -403,7 +425,7 @@ export default function Scrutins() {
                   key={x.n}
                   onPress={() => choisir(x.n)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)}`}
+                  accessibilityLabel={`Scrutin n°${x.n}, ${dateFr(x.d)} : ${titreLisible(x.t)}`}
                   style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
                   <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}{issueDuScrutin(x) ? ` · ${issueDuScrutin(x)!.libelle}` : ""}</Text>
@@ -478,6 +500,7 @@ export default function Scrutins() {
     ) : <SquelettesListe n={3} hauteur={88} />
   ) : (
     <View style={{ gap: PAS * 3 }}>
+      <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
       <TextInput value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
       <Text style={TYPO.etiquette}>{qagRecherche ? `${qagVisibles.length} résultat${qagVisibles.length > 1 ? "s" : ""}` : "Questions récentes"}</Text>
@@ -488,11 +511,11 @@ export default function Scrutins() {
           <View key={x.uid} style={{ borderRadius: RAYON.bloc, borderWidth: 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.sol, overflow: "hidden" }}>
             <Pressable testID="question-accordeon" onPress={() => { if (on) setQagOuverte(null); else { setQagOuverte(x.uid); if (x.uid !== qagSelection) choisirQag(x.uid); } }}
               accessibilityRole="button" accessibilityState={{ expanded: on }} aria-expanded={on}
-              accessibilityLabel={`Question de ${x.auteur.nom || "auteur non identifié"}, ${x.d ? dateFr(x.d) : "date non fournie"}`}
+              accessibilityLabel={`Question de ${x.auteur.nom || "auteur non identifié"}, ${x.ministere || "ministère non précisé"}, ${x.d ? dateFr(x.d) : "date non fournie"}, n° ${x.n}`}
               style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4 }, pressed && enfonce(true)]}>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} numberOfLines={1}>{x.auteur.nom || "Auteur non identifié"}</Text>
-                <Text style={TYPO.note} numberOfLines={1}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
+                <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{x.auteur.nom || "Auteur non identifié"}</Text>
+                <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
               </View>
               <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </Pressable>
@@ -643,6 +666,7 @@ export default function Scrutins() {
               <Text style={TYPO.etiquette}>À l'Assemblée</Text>
               <Text style={s.resumeNombre}>{qagIndex.total.toLocaleString("fr-FR")}</Text>
               <Text style={s.resumePhrase}>questions au Gouvernement dans le relevé officiel</Text>
+              <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
             </View>
 
             <TextInput
@@ -661,8 +685,8 @@ export default function Scrutins() {
                 <Pressable key={x.uid} onPress={() => choisirQag(x.uid)} accessibilityRole="button"
                   style={({ pressed }) => [s.selectionCard, x.uid === qagSelection && s.selectionCardActive, pressed && enfonce(true)]}>
                   <Text style={TYPO.micro}>{x.d ? dateFr(x.d) : "Date non fournie"} · n° {x.n}</Text>
-                  <Text numberOfLines={2} style={s.selectionTitre}>{x.auteur.nom || "Auteur non identifié"}</Text>
-                  <Text numberOfLines={1} style={TYPO.note}>{x.ministere || "Ministère non précisé"}</Text>
+                  <Text style={s.selectionTitre}>{x.auteur.nom || "Auteur non identifié"}</Text>
+                  <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"}</Text>
                 </Pressable>
               ))}
             </ScrollView>

@@ -15,7 +15,7 @@ export function ModaleExhaustif({ titre, sections, visible, onFermer }: {
 }) {
   const bas = useBasSur();
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
+    <Modal aria-label={titre} visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
       <View style={{ flex: 1, backgroundColor: couleurs.sol }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: PAS * 4, gap: PAS * 3 }}>
           <Text style={[TYPO.reponse, { flex: 1 }]} {...niveauTitre(2)}>{titre}</Text>

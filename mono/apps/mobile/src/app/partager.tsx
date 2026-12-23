@@ -29,7 +29,7 @@ type Vote = { sc: { t: string; d: string; n: string }; position?: string; qui?: 
 /* LA FRISE : les étapes de la loi, de haut en bas ; celle du scrutin en gras, avec son explication. */
 function Frise({ actuelle }: { actuelle: number }) {
   return (
-    <View testID="frise-loi" accessibilityLabel="Où en est le texte, selon la procédure">
+    <View role="group" testID="frise-loi" accessibilityLabel="Où en est le texte, selon la procédure">
       {ETAPES_LOI.map((e, i) => {
         const ici = i === actuelle, dernier = i === ETAPES_LOI.length - 1;
         return (

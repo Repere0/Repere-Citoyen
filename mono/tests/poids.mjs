@@ -12,15 +12,16 @@
  */
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib";
 import { chromium } from "playwright";
+import { fichierServi } from "../scripts/chemin-servi.mjs";
 const RAC=process.argv[2];
 const T={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json"};
 let total=0; const detail=[];
-const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split("?")[0]);if(u==="/")u="/index.html";const f=path.join(RAC,u);
- if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end("non");}
+const sv=http.createServer((q,r)=>{const f=fichierServi(RAC,q.url);
+ if(!f){r.writeHead(404);return r.end("non");}
  let d=fs.readFileSync(f); const t=T[path.extname(f)]||"application/octet-stream";
  const compressible=/text|json|javascript|svg|manifest/.test(t);
  if(compressible) d=zlib.gzipSync(d,{level:9});
- total+=d.length; detail.push([u,d.length]);
+ total+=d.length; detail.push(["/"+path.relative(RAC,f),d.length]);
  const h={"content-type":t,"content-length":d.length}; if(compressible)h["content-encoding"]="gzip";
  r.writeHead(200,h); r.end(d);});
 await new Promise(r=>sv.listen(0,"127.0.0.1",r));

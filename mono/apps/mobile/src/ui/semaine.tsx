@@ -18,7 +18,7 @@
  *
  * `testID="semaine-parlement"` : tests/parcours-web.mjs la mesure. */
 import { router } from "expo-router";
-import { AGE_RELEVE_NORMAL, ageReleve, dateFr, heureFr, jourCourt, jourFr, LIBELLES } from "@repere/core";
+import { dateFr, heureFr, jourCourt, jourFr, LIBELLES, phraseAgendaAncien } from "@repere/core";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { AGENDA_PAS_ARRIVE } from "../lib/absences";
 import { srcAgenda } from "../lib/sources";
@@ -101,22 +101,22 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
     !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null,
     /* Ordinateur : sans le nom de la commune (dont la longueur varie, jusqu'à « Saint-Germain-en-Laye ») : la ligne ne doit
        jamais se replier. Mesuré : à 98 % de la largeur en local, repliée sur la CI (17 px libres au lieu de 37). */
-    compact ? "Concerne tout le pays." : `Cela concerne tout le pays, pas seulement ${nom}.`,
+    /* 16/12/2026 (brief UI/UX, chantier 2) : dans le calendrier (`ici`), le titre de l'écran le dit déjà ; pas deux fois. */
+    ici ? null : compact ? "Concerne tout le pays." : `Cela concerne tout le pays, pas seulement ${nom}.`,
     votes.length && !compact ? "Lors d'un vote solennel, chaque député vote à son nom." : null,
     manquantes.length && compact ? `${manquantes[0] === "Sénat" ? "Sénat" : "Assemblée"} : calendrier pas encore arrivé, seul${lues[0] === "Sénat" ? " le Sénat est compté" : "e l'Assemblée est comptée"}.` : null,
     manquantes.length && !compact ? `Le calendrier ${manquantes[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} n'est pas arrivé : seules les séances ${lues[0] === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} sont comptées.` : null,
     /* Ordinateur : formulation courte (mesuré le 15/12/2026 : hors du fuseau de Paris, la note longue repliait la ligne). */
     horsParis() ? (compact ? "Heures de Paris." : "Jours et heures à l'heure de Paris, comme l'agenda publié.") : null,
     /* 08/10/2026 : l'age du releve, comme le site et le calendrier (invariant 9) */
-    ...sp.institutions.map(x => ({ x, age: ageReleve(x.source && x.source.releve_le) }))
-      .filter(({ age }) => age !== null && age > AGE_RELEVE_NORMAL)
-      .map(({ x, age }) => `Agenda ${x.institution === "Sénat" ? "du Sénat" : "de l'Assemblée nationale"} relevé le ${dateFr(x.source.releve_le)}, il y a ${age} jours : il a pu changer depuis.`),
+    ...sp.institutions.map(x => phraseAgendaAncien(x.institution, x.source && x.source.releve_le)),
   ].filter(Boolean) as string[];
 
   return (
     <View testID="semaine-parlement" style={[s.carte, style]}>
       <AvecPicto picto="parlement"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Cette semaine au Parlement</Text></AvecPicto>
-      <Text style={s.phrase}>{typo(phrase)}</Text>
+      {/* 22/12/2026 (porteur : compacter) : au calendrier, la phrase tient sur une ligne (« cette semaine » est déjà le titre de la carte) ; les prochains rendez-vous remontent. */}
+      <Text style={ici ? [TYPO.corps, { fontWeight: "600" }] : s.phrase}>{typo(ici ? phrase.replace(/ cette semaine\.$/, ".") : phrase)}</Text>
 
       {/* Sept colonnes egales : a 360 px, 44 px chacune. Le nombre est ecrit pour
           le lecteur d'ecran ; a l'oeil, des points (jamais plus de 4). */}
@@ -126,7 +126,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
             accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
             aria-pressed={choisirJour ? (jourChoisi ?? sp.jours[0].date) === j.date : undefined}
             accessibilityLabel={choisirJour ? `${libelleJour(j)} Afficher ce jour.` : libelleJour(j)}
-            style={({ pressed }) => [s.jour, compact && { paddingVertical: 2 }, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
+            style={({ pressed }) => [s.jour, (compact || ici) && { paddingVertical: 2 }, (jourChoisi ? jourChoisi === j.date : i === 0) && s.jourAujourdhui, pressed && choisirJour ? enfonce(true) : null]}>
             <Text style={[s.jourNom, i === 0 && s.encre]}>{i === 0 ? "Auj." : jourCourt(j.date)}</Text>
             <Text style={s.jourNum}>{Number(j.date.slice(8, 10))}</Text>
             <View style={s.points}>

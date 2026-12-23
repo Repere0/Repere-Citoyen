@@ -72,8 +72,8 @@ test("partage sur X et LinkedIn (porteur, 09/12/2026) : titre, description et im
 });
 
 test("la garde voit une balise manquante", () => {
-  assert.ok(manques(HTML, construireManifeste(app)).length > 0);
-  assert.ok(manques(HTML.replace("</head>", "</head>"), { display: "browser", icons: [] }).includes("display standalone"));
+  assert.ok(manques(HTML, construireManifeste(app)).includes('rel="manifest"'));
+  assert.ok(manques(HTML, { display: "browser", icons: [] }).includes("display standalone"));
 });
 
 test("vercel.json : tout va vers index.html sauf data/, _expo/, assets/ et les fichiers à la racine", () => {

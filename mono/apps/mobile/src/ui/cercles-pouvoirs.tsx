@@ -90,14 +90,15 @@ export function CerclesPouvoirs({ niveaux, actif, choisir, sansLegende = false, 
       <Text style={[TYPO.note, { textAlign: "center" }]}>Aucun niveau ne commande aux autres. Touchez un cercle.</Text>
       {/* 02/12/2026 (porteur) : une rangée de puces au lieu d'une pile de cinq lignes (~260 px mesurés) ; l'institution
           reste dans le nom lu par le lecteur d'écran et sur la carte du niveau. */}
+      {/* 22/12/2026 (audit) : un groupe de boutons, pas une liste (une liste n'admet que des éléments de liste ; axe, critique). */}
       {/* 09/12/2026 (porteur, « moins de scroll ») : une seule ligne de puces, qu'on fait glisser ; le contenu remonte. */}
-      <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="legende-niveaux" accessibilityRole="list" showsHorizontalScrollIndicator={false}
+      <ScrollView {...MARQUE_DEFILEMENT} horizontal testID="legende-niveaux" role="group" aria-label="Les niveaux de décision" showsHorizontalScrollIndicator={false}
         style={{ flexGrow: 0, marginHorizontal: -PAS * 4 }} contentContainerStyle={{ gap: PAS * 2, paddingHorizontal: PAS * 4 }}>
         {presents.map(n => {
           const on = actif === n.echelon;
           return (
             <Pressable key={n.echelon} testID="legende-niveau" onPress={() => choisir(n.echelon)} accessibilityRole="button"
-              accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${n.niveau} : ${n.institution}. Montrer sa carte`}
+              accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={`${[...new Set([NOMS[n.echelon], n.niveau, n.institution])].join(", ")}. Montrer sa carte`}
               style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 2,
                 borderRadius: RAYON.pastille, borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
               <View style={{ width: 14, height: 14, borderRadius: 7, borderWidth: EPAISSEUR, borderColor: couleurs[n.echelon] }} />

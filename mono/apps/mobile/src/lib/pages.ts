@@ -17,6 +17,7 @@ export const PAGES: Page[] = [
   { chemin: "/dictionnaire", titre: "Dictionnaire citoyen", detail: "Les mots de la vie publique", cles: "dictionnaire definition mots lexique", icone: "book-outline" },
   { chemin: "/quiz", titre: "Quiz", detail: "Culture civique", cles: "quiz culture civique", icone: "school-outline" },
   { chemin: "/outils", titre: "Outils citoyens", detail: "Les services publics officiels", cles: "outils services publics demarches", icone: "apps-outline" },
+  { chemin: "/demarches", titre: "Démarches de l'État", detail: "La liste de la DINUM, avec les adresses officielles", cles: "demarches passeport permis carte bourse formulaire administratif etat en ligne", icone: "document-text-outline" },
   { chemin: "/sources", titre: "Sources", detail: "D'où viennent les données", cles: "sources donnees licences", icone: "link-outline" },
   { chemin: "/reglages", titre: "Réglages", detail: "Lecture, thème, alertes", cles: "reglages parametres theme sombre clair texte", icone: "settings-outline" },
   { chemin: "/soutenir", titre: "Soutenir", detail: "Aider le projet", cles: "soutenir don aider", icone: "heart-outline" },

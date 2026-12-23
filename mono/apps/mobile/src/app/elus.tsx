@@ -1,7 +1,8 @@
 /* « ÉLUS » : l'annuaire des élus publiés par Repère (30/10/2026).
  *
- * CE QUI Y EST : les deputes (data/deputes.json, mandats ouverts, France entiere) et
- * l'executif de chaque region (data/elus-regions/, 14 regions).
+ * CE QUI Y EST : les deputes (data/deputes.json, mandats ouverts, France entiere),
+ * l'executif de chaque region (data/elus-regions/, 14 regions) et, depuis le 22/12/2026, les senateurs
+ * (data/senateurs.json, collecte du Senat : nom, groupe, commission ; la liste ne porte pas leur departement).
  * CE QUI N'Y EST PAS, ET L'ECRAN LE DIT :
  *   - les maires, adjoints et conseillers municipaux, et les conseillers departementaux
  *     et regionaux : leurs donnees sont rangees par departement, pas encore indexees ;
@@ -17,7 +18,8 @@ import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { Entree } from "../ui/entree";
 import { router, Stack } from "expo-router";
 import { correspondFlou, motsCible, motsRecherche } from "@repere/core";
-import { ETATS, PHRASES } from "../lib/donnees";
+import { chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
+import { Avatar } from "../ui/avatar";
 import { chargerFiches } from "../lib/annuaire";
 import { Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
@@ -28,6 +30,7 @@ import { DatePublication } from "../ui/fraicheur";
 import { SquelettesListe } from "../ui/squelette";
 import type { Fiche } from "../types/annuaire";
 import { ScrollView } from "react-native";
+import { ReleveAncien } from "../ui/releve-ancien";
 import { groupeDe, useGroupes, type TableGroupes, GROUPE_INCONNU } from "../lib/groupes";
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { enfonce } from "../ui/mouvement";
@@ -38,22 +41,43 @@ import { useSelection } from "../lib/selection";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { useTheme } from "../lib/themeChoix";
 
-/* LES FILTRES PAR FONCTION (porteur, 09/11/2026). L'annuaire porte les députés et les exécutifs
-   régionaux ; sénateurs et conseillers départementaux n'y sont pas encore : le filtre le dit. */
+/* LES FILTRES PAR FONCTION (porteur, 09/11/2026). L'annuaire porte les députés, les exécutifs régionaux et,
+   depuis le 22/12/2026, les sénateurs ; les conseillers départementaux n'y sont pas encore : le filtre le dit. */
 type Filtre = "tous" | "deputes" | "senateurs" | "regionaux" | "departementaux";
 const FILTRES: { cle: Filtre; texte: string }[] = [
   { cle: "tous", texte: "Tous" }, { cle: "deputes", texte: "Députés" }, { cle: "senateurs", texte: "Sénateurs" },
   { cle: "regionaux", texte: "Régionaux" }, { cle: "departementaux", texte: "Départementaux" },
 ];
 const ABSENTS: Partial<Record<Filtre, string>> = {
-  senateurs: "Les sénateurs ne sont pas encore dans l'annuaire de Repère : leurs données ne sont pas publiées dans l'application.",
   departementaux: "Les conseillers départementaux ne sont pas encore dans l'annuaire : leurs données sont rangées par département. Ils sont nommés sur l'écran « Qui décide » de chaque commune.",
 };
-const deFiltre = (f: Filtre, x: Fiche) => f === "tous" || (f === "deputes" && x.id.startsWith("dep-")) || (f === "regionaux" && x.id.startsWith("reg-"));
+const deFiltre = (f: Filtre, x: Fiche) => f === "tous" || (f === "deputes" && x.id.startsWith("dep-")) || (f === "regionaux" && x.id.startsWith("reg-"))
+  || (f === "senateurs" && x.id.startsWith("sen-"));
+
+/* LES SÉNATEURS DANS L'ANNUAIRE (brief de reprise du 22/12/2026, point D). Lus dans senateurs.json (collecte du Sénat,
+   source et licence dans le fichier). La liste publiée ne porte pas le département : le lieu écrit est le groupe, et la
+   fiche de Repère (/senateur) donne la circonscription. Rien n'est deviné : une entrée sans nom n'est pas reprise. */
+type SenateurPublie = { id: string; nom: string; prenom?: string; civilite?: string; groupe?: string; commission?: string };
+function ficheDuSenateur(x: SenateurPublie): Fiche | null {
+  if (!x || !x.id || !x.nom) return null;
+  return { id: `sen-${x.id}`, nom: [x.prenom, x.nom].filter(Boolean).join(" "), fonction: x.civilite === "Mme" ? "Sénatrice" : "Sénateur",
+    lieu: x.groupe ? `Sénat, groupe ${x.groupe}` : "Sénat", ref: undefined, dep: undefined } as unknown as Fiche;
+}
 
 /* Une ligne : la photo libre (D27) si elle existe, sinon les initiales ; le groupe politique du
    député en badge (couleur et sigle, invariant 7 : identification seulement). */
 function LigneElu({ item, groupes }: { item: Fiche; groupes: TableGroupes | null }) {
+  /* Un sénateur ouvre SA fiche (/senateur). Initiales neutres, sans couleur de groupe : la palette de l'Assemblée ne
+     vaut pas pour le Sénat, et la photo libre est sur la fiche seulement (ADR 0028). Le groupe est écrit. */
+  if (item.id.startsWith("sen-")) {
+    return (
+      <CarteListe onPress={() => router.push({ pathname: "/senateur", params: { m: item.id.slice(4) } })}
+        etiquette={`${nomPropre(item.nom)}, ${item.fonction}, ${item.lieu}`} titre={nomPropre(item.nom)}
+        gauche={<View testID="avatar-senateur"><Avatar nom={item.nom} taille={44} groupe={null} echelon="france" /></View>}>
+        <Text style={TYPO.note}>{item.fonction} · {item.lieu}</Text>
+      </CarteListe>
+    );
+  }
   const groupe = item.ref ? groupeDe(item.ref, groupes) : null;
   return (
     <CarteListe onPress={() => router.push({ pathname: "/annuaire-fiche", params: { ...item } })}
@@ -107,21 +131,32 @@ export default function Elus() {
   const [fonction, setFonction] = useState<Filtre>("tous");
   const groupes = useGroupes();
   const [essai, setEssai] = useState(0);
+  const [senatLu, setSenatLu] = useState(true);
+  const [senatReleve, setSenatReleve] = useState<string | null>(null);
 
   useEffect(() => {
     let vivant = true;
     setEtat(ETATS.EN_COURS);
     if (__DEV__) console.time("annuaire : chargement");
-    chargerFiches().then(({ etat: e, fiches: f }) => {
+    /* Les sénateurs s'ajoutent à l'annuaire quand leur fichier répond ; s'il ne répond pas, l'annuaire reste servi
+       et le filtre « Sénateurs » le dit (rien n'est inventé). */
+    Promise.all([chargerFiches(), chargerSenateurs().catch(() => ({ donnees: null }))]).then(([{ etat: e, fiches: f }, sen]) => {
       if (__DEV__) console.timeEnd("annuaire : chargement");
       if (!vivant) return;
-      setFiches(f);
+      const liste: SenateurPublie[] = (sen && (sen.donnees as { senateurs?: SenateurPublie[] } | null)?.senateurs) || [];
+      const senateurs = liste.map((x: SenateurPublie) => ficheDuSenateur(x)).filter((x: Fiche | null): x is Fiche => !!x);
+      setSenatLu(senateurs.length > 0);
+      setSenatReleve((sen?.donnees as { genere_le?: string } | null)?.genere_le ?? null);
+      setFiches([...f, ...senateurs]);
       setEtat(e);
     });
     return () => { vivant = false; };
   }, [essai]);
 
   const cherches = motsRecherche(filtre);
+  const absent = fonction === "senateurs" && !senatLu
+    ? "Les sénateurs n'ont pas pu être lus cette fois-ci. L'écran Sénat du Parlement les liste aussi."
+    : ABSENTS[fonction];
   const trouves = useMemo(
     () => (cherches.length ? fiches.filter(f => correspondFlou(cherches, motsCible(`${f.nom} ${f.fonction} ${f.lieu}`))) : fiches).filter(f => deFiltre(fonction, f)),
     [fiches, filtre, fonction],
@@ -134,7 +169,7 @@ export default function Elus() {
       <Stack.Screen options={{ title: "Élus", headerRight: () => <BoutonPartageTexte titre="Mes élus" chemin="elus" source="Sources officielles, indiquées sur chaque fiche." /> }} />
       <FlatList role="main"
         {...MARQUE_DEFILEMENT}
-        data={etat === ETATS.SERVI && !ABSENTS[fonction] ? trouves : []}
+        data={etat === ETATS.SERVI && !absent ? trouves : []}
         keyExtractor={f => f.id}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={20}
@@ -145,8 +180,7 @@ export default function Elus() {
           <View style={{ gap: PAS * 3 }}>
             <DatePublication />
             <Text style={TYPO.affiche} {...niveauTitre(1)}>Élus</Text>
-            <Text style={TYPO.note}>Les députés et les exécutifs régionaux publiés par Repère. Chaque nom porte sa source.</Text>
-            <VosElus fiches={fiches} />
+            <Text style={TYPO.note}>Les députés, les sénateurs et les exécutifs régionaux publiés par Repère. Chaque nom porte sa source.</Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
               borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
               <Loupe couleur={couleurs.sourd} />
@@ -170,8 +204,12 @@ export default function Elus() {
                 );
               })}
             </ScrollView>
-            {ABSENTS[fonction] ? <Vide icone="people-outline" titre={ABSENTS[fonction] as string} corps="Repère n'affiche que ce qu'il publie, avec sa source." /> : null}
-            {etat === ETATS.SERVI && !ABSENTS[fonction] ? (
+            {/* 22/12/2026 (brief de reprise, point D) : la recherche et les filtres d'abord ; « Vos élus » vient
+                ensuite, et s'efface dès qu'on cherche ou qu'on filtre (mesuré avant : le champ commençait à 833 px). */}
+            {!cherches.length && fonction === "tous" ? <VosElus fiches={fiches} /> : null}
+            {fonction === "senateurs" && !absent ? <ReleveAncien quoi="Liste des sénateurs" date={senatReleve} /> : null}
+            {absent ? <Vide icone="people-outline" titre={absent as string} corps="Repère n'affiche que ce qu'il publie, avec sa source." /> : null}
+            {etat === ETATS.SERVI && !absent ? (
               <View style={{ flexDirection: "row" }}>
                 {/* Variante A : le compteur n'est pas la réponse de l'écran ; une ligne discrète suffit. */}
                 <Text style={TYPO.note}>{trouves.length.toLocaleString("fr-FR")} élu{trouves.length > 1 ? "s" : ""} affiché{trouves.length > 1 ? "s" : ""}</Text>
@@ -190,12 +228,13 @@ export default function Elus() {
           </View>
         }
         ListFooterComponent={
-          etat === ETATS.SERVI && !ABSENTS[fonction] ? (
+          etat === ETATS.SERVI && !absent ? (
             <View style={{ gap: PAS * 2, marginTop: PAS * 4 }}>
               <Text style={TYPO.etiquette}>Ce qui n'est pas dans cet annuaire, et pourquoi</Text>
               <Puces items={[
                 { icone: "home-outline", texte: "Les maires, adjoints et conseillers municipaux, et les conseillers départementaux et régionaux : leurs données sont rangées par département et ne sont pas encore dans l'annuaire." },
-                { icone: "flag-outline", texte: "Le groupe politique est publié pour les députés (table de l'Assemblée nationale), pas pour les exécutifs régionaux." },
+                { icone: "flag-outline", texte: "Le groupe politique est publié pour les députés (table de l'Assemblée nationale) et les sénateurs (Sénat), pas pour les exécutifs régionaux." },
+                { icone: "location-outline", texte: "Sénateurs : la liste publiée par le Sénat ne donne pas leur département. On les trouve par leur nom ou leur groupe ; leur circonscription est écrite sur leur fiche." },
                 { icone: "image-outline", texte: "Photos : Wikimedia Commons, sous licence libre. L'auteur et la licence de chaque photo sont sur la fiche de l'élu. Sans photo libre, les initiales." },
               ]} />
             </View>

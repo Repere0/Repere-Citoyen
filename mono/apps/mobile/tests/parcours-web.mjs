@@ -300,7 +300,7 @@ for (const largeur of [360, 390, 430]) {
       if (await voirSuite.count()) { await voirSuite.first().click(); await page.waitForTimeout(400); }
       const lignes = await page.evaluate(() => document.querySelectorAll('[data-testid="cal-ligne"]').length);
       verifier(lignes === CAL.lignes, `${largeur}px · Le calendrier : une ligne par texte et par jour (${lignes} affichées, ${CAL.lignes} attendues)`);
-      verifier(CAL.vieux.every(x => new RegExp("Agenda " + x.de + " relevé le .+, il y a " + x.age + " jours").test(m.brut)),
+      verifier(CAL.vieux.every(x => new RegExp("Agenda " + x.de + ", dernière mise à jour\\s*: .+ \\(il y a " + x.age + " jours\\)").test(m.brut)),
         `${largeur}px · Le calendrier : un relevé ancien le dit, avec sa date ${JSON.stringify(CAL.vieux)}`);
     }
     if (action === "Qui décide") {

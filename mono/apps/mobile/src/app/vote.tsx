@@ -238,7 +238,7 @@ export default function Vote() {
             <Carte echelon="france" titre="Ses votes précédents">
               <View style={{ gap: PAS * 3 }}>
               {autres.map(a => (
-                <View key={a.cle} style={{ flexDirection: "row", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}
+                <View role="group" key={a.cle} style={{ flexDirection: "row", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}
                   accessible accessibilityLabel={`${dateFr(a.sc.d)} : ${titreLisible(a.sc.t)}. ${motPosition(a.position) ? "A voté " + motPosition(a.position) : "Position non portée par le relevé"}.`}>
                   <Ionicons name="document-text-outline" size={22} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
                   <View style={{ flex: 1, gap: PAS * 2 }}>

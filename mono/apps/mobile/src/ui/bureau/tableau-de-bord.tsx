@@ -26,10 +26,12 @@ import { de } from "@repere/core";
 
 /* ---------- briques ---------- */
 
-function Widget({ titre, source, children, testID, lien, interactif = false, style }: { titre: string; source?: string | null; children: ReactNode; testID?: string; lien?: { texte: string; aller: () => void };
+function Widget({ titre, source, children, testID, lien, lu, interactif = false, style }: { titre: string; source?: string | null; children: ReactNode; testID?: string; lien?: { texte: string; aller: () => void };
   /* La carte contient déjà des boutons (bulle « En clair »…) : elle n'est pas un lien en entier (pas de contrôle dans
      un contrôle) ; le lien est alors écrit en bas. */
-  interactif?: boolean; style?: object }) {
+  interactif?: boolean; style?: object;
+  /* Ce que la carte-lien dit, pour l'oreille : son nom remplace son contenu (22/12/2026). */
+  lu?: string }) {
   /* Refonte premium (porteur, 25/11/2026) : un filet fin, beaucoup d'air. 03/12/2026 (décisions 4 à 6) : ombre sur
      chaque carte ; une carte-lien monte de 2 px au survol, filet ambre ; liens et flèches à l'accent ambre. */
   const corps = (survol: boolean) => (
@@ -57,7 +59,7 @@ function Widget({ titre, source, children, testID, lien, interactif = false, sty
   const base = [{ flex: 1, gap: PAS * 3, padding: PAS * 6, borderRadius: RAYON.carte, borderWidth: 1, backgroundColor: couleurs.carte }, TRANSITION, style];
   if (!lien || interactif) return <View testID={testID} {...CARTE} style={[...base, { borderColor: couleurs.trait }]}>{corps(false)}</View>;
   return (
-    <Pressable testID={testID} {...CARTE_SURVOL} onPress={lien.aller} accessibilityRole="link" accessibilityLabel={`${titre}. ${lien.texte}`}
+    <Pressable testID={testID} {...CARTE_SURVOL} onPress={lien.aller} accessibilityRole="link" accessibilityLabel={[titre, lu, source, lien.texte].filter(Boolean).join(" ")}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [...base, { borderColor: hovered ? couleurs.sourd : couleurs.trait }, pressed && enfonce(true)]}>
       {st => corps(!!(st as { hovered?: boolean }).hovered)}
     </Pressable>
@@ -154,10 +156,11 @@ function MaCommune() {
   /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes, entière. */
   const source = src && src.producteur ? `Source : ${/\(([^)]+)\)/.exec(src.producteur)?.[1] || src.producteur}${src.maj ? `, mis à jour le ${dateFr(src.maj)}` : ""}. Parts : calcul Repère.` : null;
   if (!pret || !hab || hab.depenses === null) {
+    const phrase = pret ? `Les comptes ${de(pret.d.nomCommune)} ne sont pas publiés dans les données de Repère.` : "Tapez votre commune dans la recherche : ses dépenses par habitant s'afficheront ici, avec leur source.";
     return (
-      <Widget testID="widget-commune" titre={pret ? `Ma commune · ${pret.d.nomCommune}` : "Ma commune"}
+      <Widget testID="widget-commune" lu={phrase} titre={pret ? `Ma commune · ${pret.d.nomCommune}` : "Ma commune"}
         lien={pret ? { texte: "Tout sur ma commune", aller: () => router.navigate("/chez-vous") } : undefined}>
-        <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>{pret ? `Les comptes ${de(pret.d.nomCommune)} ne sont pas publiés dans les données de Repère.` : "Tapez votre commune dans la recherche : ses dépenses par habitant s'afficheront ici, avec leur source."}</Text>
+        <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>{phrase}</Text>
       </Widget>
     );
   }
@@ -243,7 +246,7 @@ function LeSaviezVous() {
   }, []);
   const def = definition(cle) as { titre: string; corps: string };
   return (
-    <Widget testID="widget-mot" titre="Le saviez-vous ?" source="Dictionnaire citoyen de Repère : un mot par jour."
+    <Widget testID="widget-mot" lu={`${def.titre} : ${def.corps}`} titre="Le saviez-vous ?" source="Dictionnaire citoyen de Repère : un mot par jour."
       lien={{ texte: "Tester ses connaissances au quiz", aller: () => router.push("/quiz") }}>
       <Text style={[TYPO.section, { fontFamily: POLICE.titre }]}>{def.titre}</Text>
       <Text style={[TYPO.corps, { color: couleurs.sourd }]} numberOfLines={3}>{def.corps}</Text>
@@ -364,7 +367,7 @@ const SUJETS_EXPLORER: { texte: string; chemin: string; icone: keyof typeof Ioni
 ];
 function Explorer() {
   return (
-    <View testID="explorer" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }} accessibilityLabel="Explorer">
+    <View role="group" testID="explorer" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }} accessibilityLabel="Explorer">
       <Text style={[TYPO.etiquette, { marginRight: PAS * 2 }]} {...niveauTitre(2)}>Explorer</Text>
       {SUJETS_EXPLORER.map(x => (
         <Pressable key={x.chemin} testID="explorer-sujet" {...CARTE_SURVOL} onPress={() => router.push(x.chemin as never)} accessibilityRole="link"

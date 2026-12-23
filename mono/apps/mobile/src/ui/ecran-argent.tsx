@@ -30,9 +30,8 @@ import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Onglets } from "../ui/stitch";
 import { AvecDonnees, Page, Question, insecable } from "../ui/page";
-import { DateDonnee } from "../ui/fraicheur";
 import { phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
-import { PastilleSource } from "../ui/source";
+import { BulleSource, PastilleSource } from "../ui/source";
 import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
 import { PartageBudget } from "./partage/partage-budget";
 import { Resume } from "../ui/resume";
@@ -170,6 +169,7 @@ export default function Argent() {
   /* `liste=projets` (16/12/2026) : venue de la ligne des projets de Ma commune (ordinateur), la liste s'ouvre d'emblée. */
   const { projets: projetsCherches, liste: listeDemandee } = useLocalSearchParams<{ projets?: string; liste?: string }>();
   const [tousProjets, setTousProjets] = useState(Boolean(projetsCherches) || listeDemandee === "projets");
+  const [projetOuvert, setProjetOuvert] = useState<number | null>(null);
   return (
     <AvecDonnees rendu={r => {
       const { d } = r;
@@ -204,7 +204,7 @@ export default function Argent() {
       /* 16/12/2026 (porteur, chantier 1) : l'aperçu des projets remonte sous le chiffre héros quand les comptes sont là ;
          sinon il reste à sa place, en bas. Les états vides (rien de publié, pas encore arrivé) restent en bas. */
       const projetsEnHaut = Boolean(ex && rr.length >= 2 && ch && r.projetsLus && listeProjets.length);
-      const apercu = <ApercuProjets liste={listeProjets} nom={nom} ouvrir={() => setTousProjets(true)} source={srcProjets(d, true)} />;
+      const apercu = <ApercuProjets liste={listeProjets} nom={nom} ouvrir={i => { setProjetOuvert(i ?? null); setTousProjets(true); }} source={srcProjets(d, true)} />;
       const dep = ch && ch.depenses !== null ? montantCourt(ch.depenses) : null;
       const rec = ch && ch.recettes !== null ? montantCourt(ch.recettes) : null;
       /* LE GRAND CHIFFRE DE CHAQUE VUE. Tout vient des comptes publiés ; l'évolution est un calcul, et
@@ -224,7 +224,7 @@ export default function Argent() {
           { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
       return (
-        /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
+        /* Audit 5 s (V15) : sansDate, la bulle du titre dit deja la date et la source. */
         <Page sansDate>
           {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
               jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
@@ -232,11 +232,11 @@ export default function Argent() {
             ? <PartageBudget nom={nom} exercice={ex} srcComptes={d.srcComptes} producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} />
             : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
-          <Question question={`Où va l'argent ${de(nom)} ?`} />
+          {/* 23/12/2026 (porteur) : la date et la source des comptes passent dans une bulle, sur la ligne du titre. L'année reste écrite sur le chiffre. */}
+          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" citation={citationBudget} source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
-          <DateDonnee quoi="Comptes de l'OFGL" date={r.index?.sources?.comptes?.maj} url={r.index?.sources?.comptes?.url} />
 
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
@@ -506,7 +506,7 @@ export default function Argent() {
               })()
             ) : projetsEnHaut ? null : apercu}
           </View>
-          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
+          <ToutesLesAides ouvert={tousProjets} fermer={() => setTousProjets(false)} projet={projetOuvert} liste={listeProjets} nom={nom} depart={projetsCherches ?? ""}
             nomDe={code => aideNommee(r.projets, code)} source={srcProjets(d)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}

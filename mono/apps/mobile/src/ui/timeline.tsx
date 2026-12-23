@@ -17,14 +17,14 @@ const quand = (e: Etape) => (e.fin ? `du ${dateFr(e.date)} au ${dateFr(e.fin)}` 
 export function Timeline({ etapes, etiquette }: { etapes: Etape[]; etiquette?: string }) {
   if (!etapes.length) return null;
   return (
-    <View accessibilityLabel={etiquette}>
+    <View role="group" accessibilityLabel={etiquette}>
       {etapes.map((e, i) => (
         <View key={e.date + e.libelle} style={{ flexDirection: "row", gap: PAS * 3 }}>
           <View style={{ width: 12, alignItems: "center" }} importantForAccessibility="no-hide-descendants">
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: POINT_ETAPE, marginTop: 6 /* alignement optique : centre du point sur la 1re ligne */ }} />
             {i < etapes.length - 1 ? <View style={{ flex: 1, width: 1, backgroundColor: couleurs.trait, marginTop: 4 }} /> : null}
           </View>
-          <View style={{ flex: 1, gap: 2, paddingBottom: PAS * 4 }} accessible={!e.lien}
+          <View role={e.lien ? undefined : "group"} style={{ flex: 1, gap: 2, paddingBottom: PAS * 4 }} accessible={!e.lien}
             accessibilityLabel={e.lien ? undefined : `${quand(e)} : ${e.libelle}`}>
             <Text style={TYPO.donnee}>{quand(e)}</Text>
             <Text style={[TYPO.corps, { color: couleurs.encre }]}>{e.libelle}</Text>

@@ -11,6 +11,7 @@
  * remplace par sa version habillee. */
 import { calculerFaits } from "./faits.js";
 import { rapports, dernierExercice } from "./comptes.js";
+import { partiesParis } from "./heure-paris.js";
 import { etatVoteVide, etatVotePersonne } from "./votesVides.js";
 
 /* LA SEMAINE AU PARLEMENT, JOUR PAR JOUR — 07/10/2026 (refonte « Aujourd'hui »).
@@ -24,7 +25,8 @@ import { etatVoteVide, etatVotePersonne } from "./votesVides.js";
    Une institution absente (fichier non arrive) n'est comptee nulle part : c'est
    `institutions` qui dit lesquelles ont ete lues. */
 export function jourParis(d) {
-  return new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  const p = partiesParis(d);
+  return `${p.year}-${p.month}-${p.day}`;
 }
 /* L'INSTANT PRESENT A L'HEURE DE PARIS, AU FORMAT DES AGENDAS — 07/10/2026.
    Les seances sont publiees a l'heure de Paris (« 2026-10-07T14:00 ») ; elles
@@ -34,9 +36,7 @@ export function jourParis(d) {
    Ici, l'heure de Paris, changement d'heure compris, sans dependre du fuseau
    de l'appareil. */
 export function minuteParis(d) {
-  const p = {};
-  for (const x of new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d)) p[x.type] = x.value;
+  const p = partiesParis(d);
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 export function semaineParlement({ cal, agendaAN, maintenant }) {
@@ -104,7 +104,10 @@ export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, po
   const srcProjets = (index && index.sources && index.sources.projets) || null;
   const srcScrutins = (cat && cat.source) || null;
   const exercice = dernierExercice(fiche, agregats);
-  const rr = exercice ? rapports(exercice.ex) : [];
+  /* Calcules a la premiere LECTURE (23/12/2026) : la plupart des ecrans ne les montrent pas, et la mise en forme des nombres
+     bloquait tous les ecrans des qu'une commune etait choisie. */
+  let lus = null;
+  const rapportsLus = () => (lus ||= exercice ? rapports(exercice.ex) : []);
   /* LE RAPPORT PORTE SON EXERCICE — 07/10/2026. « Son encours de dette : 16,0 mois
      de recettes » s'affichait sur Aujourd'hui sans l'annee des comptes, alors que
      « Ou va l'argent » dit « comptes 2025 ». L'annee est attachee ICI, a partir du
@@ -113,7 +116,6 @@ export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, po
      NB : malgre son nom, c'est le PREMIER rapport disponible — la dette quand dette
      et recettes existent, sinon le suivant (salaires...). Comportement inchange ;
      l'annee vaut pour lui quel qu'il soit. */
-  const rapportDette = rr[0] ? { ...rr[0], an: exercice.an } : undefined;
 
   /* CE QUI ARRIVE : SENAT ET ASSEMBLEE, PAS LE SENAT SEUL — 28/09/2026.
    * Mesure en production ce jour-la : « Qu'est-ce qui arrive ? » n'affichait
@@ -172,7 +174,9 @@ export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, po
 
   return {
     pret: true, fiche, nomCommune, dep, base, faits, nbCircos, nomDep, dernierProjet, etatVote, etatVotePour,
-    dernierVote, dernierFait, exercice, rapportsComptes: rr, rapportDette,
+    dernierVote, dernierFait, exercice, 
+    get rapportsComptes() { return rapportsLus(); },
+    get rapportDette() { const r = rapportsLus()[0]; return r ? { ...r, an: exercice.an } : undefined; },
     semaineParlement: semaineParlement({ cal, agendaAN, maintenant: now }),
     /* tous les rendez-vous a venir, fusionnes et tries : le calendrier mobile les
        regroupe par journee (regrouperParJour), comme celui du site. 07/10/2026. */

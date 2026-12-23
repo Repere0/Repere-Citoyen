@@ -73,28 +73,54 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   ok(petites.length === 0, "aucune cible tactile sous 44 px : " + petites.join(" / "));
   if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-textes.png`, fullPage: true });
 
-  /* Filtres : recherche, thème, période, sénateur. */
+  /* COMPACT (porteur, 16/12/2026) : moins de 200 px entre le haut du contenu de l'écran et la première carte, mesurés
+     sous la date de publication commune à tous les écrans (du titre de l'écran au haut de la première carte). */
+  const hauteurAvant = await page.evaluate(() => {
+    const h1 = document.querySelector('[data-testid="titre-senat-travaux"]');
+    const c = document.querySelector('[data-testid="carte-travail"]');
+    return h1 && c ? Math.round(c.getBoundingClientRect().top - h1.getBoundingClientRect().top) : 9999;
+  });
+  ok(hauteurAvant < 200, `moins de 200 px du titre à la première carte (${hauteurAvant} px)`);
+  const depuisHaut = await page.evaluate(() => Math.round(document.querySelector('[data-testid="carte-travail"]').getBoundingClientRect().top));
+  console.log(`info  haut de la première carte à ${depuisHaut} px du haut de la fenêtre (barre de navigation et date de publication comprises)`);
+  ok(/\b2026\b/.test(await page.getByTestId("ouvrir-filtres").innerText()), "le bouton des filtres dit la période affichée");
+  ok(await page.getByTestId("filtres-actifs").count() === 0, "aucune rangée de filtres actifs quand aucun filtre n'est choisi");
+
+  /* Filtres : recherche, puis la feuille (thème, période, sénateur). */
+  const filtres = async () => { await page.getByTestId("ouvrir-filtres").click(); await page.getByTestId("feuille-filtres").waitFor(); };
+  const fermer = async () => { await page.getByTestId("voir-resultats").click(); await page.waitForTimeout(500); };
   const avant = await page.getByTestId("carte-travail").count();
   await page.getByTestId("recherche-senat").fill("eau potable");
   await page.waitForTimeout(300);
   ok(await page.getByTestId("carte-travail").count() === 1, "la recherche réduit la liste au titre cherché");
   await page.getByTestId("recherche-senat").fill("");
+  await filtres();
+  await page.waitForTimeout(700);
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-filtres.png` });
   await page.getByRole("button", { name: "Thème Environnement" }).click();
-  await page.waitForTimeout(300);
+  await fermer();
   const apresTheme = await page.getByTestId("carte-travail").count();
   ok(apresTheme > 0 && apresTheme < avant, `le filtre de thème réduit la liste (${avant} -> ${apresTheme})`);
-  await page.getByRole("button", { name: "Tous les thèmes" }).click();
+  ok(/Environnement/.test(await page.getByTestId("filtres-actifs").innerText()), "le thème choisi revient en puce amovible");
+  await page.getByRole("button", { name: "Retirer le thème Environnement" }).click();
+  await page.waitForTimeout(300);
+  ok(await page.getByTestId("carte-travail").count() === avant, "retirer la puce rend toute la liste");
+  await filtres();
   await page.getByTestId("filtre-senateur").fill("Lamb");
   await page.getByRole("button", { name: "Filtrer sur Claire Lambert" }).click();
-  await page.waitForTimeout(300);
+  await fermer();
   const lambert = await page.getByTestId("carte-travail").count();
   ok(lambert > 0 && lambert < avant, `le filtre par sénateur réduit la liste (${lambert})`);
-  await page.getByRole("button", { name: "Retirer le filtre sur le sénateur" }).click();
+  ok(/· 1$/.test((await page.getByTestId("ouvrir-filtres").innerText()).trim()), "le bouton dit qu'un filtre de plus est actif");
+  await page.getByTestId("filtres-actifs").getByRole("button", { name: "Retirer le filtre sur le sénateur" }).click();
+  await filtres();
   await page.getByRole("button", { name: "Période : 2025" }).click();
-  await page.waitForTimeout(800);
+  await fermer();
+  await page.waitForTimeout(500);
   ok(demandes.includes("senat/travaux/textes-2025.json"), "l'année 2025 n'est demandée qu'au choix de la période");
+  await filtres();
   await page.getByRole("button", { name: "Période : 2026" }).click();
-  await page.waitForTimeout(600);
+  await fermer();
 
   /* La fiche détaillée d'un texte : auteurs rattachés (liens) et non rattachés (sans lien), source. */
   await page.getByTestId("carte-travail").filter({ hasText: COURT }).getByRole("link").first().click();
@@ -121,7 +147,11 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   await page.getByTestId("cat-questions").click();
   await page.getByTestId("carte-travail").first().waitFor();
   ok(demandes.includes("senat/travaux/questions-2026-12.json") && !demandes.includes("senat/travaux/questions-2026-11.json"), "les questions : le mois le plus récent seulement");
+  ok(/décembre 2026/.test(await page.getByTestId("ouvrir-filtres").innerText()), "le bouton dit le mois affiché");
+  await filtres();
   ok(await page.getByRole("button", { name: /Période : novembre 2026/ }).count() === 1, "les autres mois sont proposés par leur nom");
+  await page.getByRole("button", { name: "Fermer les filtres" }).click();
+  await page.waitForTimeout(500);
 
   /* Agenda : « agenda des prochaines semaines », sa licence telle qu'elle est. */
   await page.getByTestId("cat-auditions").click();
@@ -196,7 +226,7 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   if (CAP) await page.screenshot({ path: `${CAP}/senat-parcours-fiche.png` });
   await page.getByTestId("vers-travaux").click();
   await page.getByTestId("categories-senat").waitFor({ timeout: 20000 });
-  ok(/Sénateur : Claire Lambert/.test(await page.locator("body").innerText()), "« Tous les travaux du Sénat » s'ouvre filtré sur ce sénateur");
+  ok(/Claire Lambert/.test(await page.getByTestId("filtres-actifs").innerText()), "« Tous les travaux du Sénat » s'ouvre filtré sur ce sénateur");
   await ctx.close();
 }
 

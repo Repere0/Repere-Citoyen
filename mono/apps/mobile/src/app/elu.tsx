@@ -22,6 +22,7 @@
  *   - « Ce qu'il défend » : absent. Les scrutins publies ne portent ni theme ni
  *     dossier : rien a compter sans inventer (BLOCAGES.md, section 15).
  *   - Patrimoine, presence ou absence aux seances : jamais (invariant 8). */
+import { TitreDepliable } from "../ui/titre-depliable";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { BadgeGroupe } from "../ui/badge-groupe";
@@ -30,7 +31,7 @@ import { useEffect, useState } from "react";
 import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, repartitionVote, titreLisible } from "@repere/core";
+import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible } from "@repere/core";
 import { BarreSegments, Repartition } from "../ui/visuels";
 import { Carte, Vide } from "../lib/composants";
 import { chargerEvenements } from "../lib/donnees";
@@ -85,14 +86,14 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
   const rep = repartitionVote(f.sc);
   const qui = f.qui;
   return (
-    <View style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
+    <View role="group" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
       accessibilityLabel={`${dateFr(f.sc.d)} : ${POSITION[pos]} sur ${titreLisible(f.sc.t)}`}>
       {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <DataBadge texte={POSITION[pos]} couleur={COULEUR_VOTE[pos as keyof typeof COULEUR_VOTE]} />
         <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
       </View>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} numberOfLines={3}>{titreLisible(f.sc.t)}</Text>
+      <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} />
       {/* V13 bloc C : la micro-jauge du scrutin entier, et son decompte en toutes lettres. */}
       {rep ? (
         <View style={{ gap: PAS }}>
@@ -109,7 +110,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
   const lien = f && base ? lienScrutin(base, f.sc) : null;
   const bas = useBasSur(PAS * 6);
   return (
-    <Modal visible={!!f} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
+    <Modal aria-label="Comprendre ce vote" visible={!!f} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
       {f ? (
         <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 6, paddingBottom: bas, gap: PAS * 3, maxWidth: 640, width: "100%", alignSelf: "center" }}>
           <Text style={TYPO.question} {...niveauTitre(2)}>Comprendre ce vote</Text>
@@ -127,7 +128,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
           {resume && resume.axes ? (
             <View style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte }}>
               <Text style={[TYPO.corps, { fontWeight: "600" }]} {...niveauTitre(2)}>Ce que change ce texte</Text>
-              <Text style={TYPO.corps}>{resume.axes.replace(/\s*\n\s*/g, " ")}</Text>
+              <Text style={TYPO.corps}>{normaliserSautsDeLigne(resume.axes)}</Text>
               <Text style={TYPO.note}>Résumé de la rédaction Repère{resume.srcn ? `, d'après : ${resume.srcn}` : ""}.</Text>
               {resume.src ? <Lien texte="Lire la source officielle" etiquette="Lire la source officielle, ouvre un site externe" onPress={() => ouvrirLien(resume.src as string)} /> : null}
             </View>
@@ -258,7 +259,7 @@ export default function Elu() {
                       <Text style={TYPO.etiquette}>{recents.length > 1 ? `Ses ${recents.length} derniers votes publiés` : "Son dernier vote publié"}</Text>
                       {/* 07/11/2026 (maquette Stitch) : une pastille de la couleur de vote (D24, un fait)
                           devant chaque compte ; le mot reste écrit. */}
-                      <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS }} accessible
+                      <View role="group" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS }} accessible
                         accessibilityLabel={`${comptes.p} pour, ${comptes.c} contre, ${comptes.a} abstention${comptes.a > 1 ? "s" : ""}`}>
                         {([["p", "pour"], ["c", "contre"], ["a", comptes.a > 1 ? "abstentions" : "abstention"]] as const).map(([k, mot]) => (
                           <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>

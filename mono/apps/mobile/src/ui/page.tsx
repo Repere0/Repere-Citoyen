@@ -70,11 +70,17 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
    point d'interrogation ne tombe jamais seul a la ligne (vu sur capture). */
 export const insecable = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 
-export function Question({ etiquette, question, sous }: { etiquette?: string; question: string; sous?: string }) {
+/* `droite` (porteur, 23/12/2026) : un seul bouton discret sur la ligne du titre, par exemple la bulle de la source. */
+export function Question({ etiquette, question, sous, droite }: { etiquette?: string; question: string; sous?: string; droite?: ReactNode }) {
   return (
     <View style={{ gap: PAS * 2, marginBottom: PAS * 1 }}>
       {etiquette ? <Etiquette texte={etiquette} /> : null}
-      <Text style={TYPO.affiche} {...niveauTitre(1)}>{insecable(question)}</Text>
+      {droite ? (
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: PAS * 2 }}>
+          <Text style={[TYPO.affiche, { flex: 1 }]} {...niveauTitre(1)}>{insecable(question)}</Text>
+          {droite}
+        </View>
+      ) : <Text style={TYPO.affiche} {...niveauTitre(1)}>{insecable(question)}</Text>}
       {sous ? <Text style={TYPO.note}>{sous}</Text> : null}
     </View>
   );

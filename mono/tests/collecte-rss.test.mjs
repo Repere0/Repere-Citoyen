@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CANDIDATS, collecter, collecterCommune, deuxPhrases, lienDuDomaine, preparer, publicationActive, versBrouillon } from "../scripts/collecte-rss-mairies.mjs";
+import { CANDIDATS, collecter, collecterCommune, deuxPhrases, echantillon, lienDuDomaine, preparer, publicationActive, versBrouillon } from "../scripts/collecte-rss-mairies.mjs";
 import { actusFlux } from "../packages/data-utils/src/actus-rss.js";
 
 const AUJOURDHUI = "2026-10-31";
@@ -203,4 +203,15 @@ test("collecter : file continue, au plus N requêtes en vol, la lente ne bloque 
   assert.equal(sortie.bilan.communes_testees, 9);
   assert.ok(maxEnVol <= 2, `au plus 2 requêtes en vol (vu ${maxEnVol})`);
   assert.ok(duree < 1050, `une commune lente a immobilisé les autres : ${duree} ms`);
+});
+
+/* 22/12/2026 : l'épreuve d'une PR n'enregistre ni ne publie ce brouillon ; elle essaie le chemin sur quelques communes. */
+test("échantillon : réservé à l'épreuve, jamais dans la collecte ni quand la publication est active", () => {
+  const c = Object.fromEntries(Array.from({ length: 100 }, (_, i) => [String(77000 + i), { site: "https://exemple.invalid" }]));
+  assert.equal(Object.keys(echantillon(c, { REPERE_RSS_ECHANTILLON: "40" })).length, 40);
+  for (const env of [{}, { REPERE_RSS_ECHANTILLON: "" }, { REPERE_RSS_ECHANTILLON: "0" }, { REPERE_RSS_ECHANTILLON: "x" }, { REPERE_RSS_ECHANTILLON: "40", REPERE_PUBLICATION_ACTUS: "true" }])
+    assert.equal(Object.keys(echantillon(c, env)).length, 100, JSON.stringify(env));
+  const lire = f => fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.github/workflows", f), "utf8");
+  assert.match(lire("epreuve.yml"), /REPERE_RSS_ECHANTILLON: "40"/);
+  assert.doesNotMatch(lire("collecte.yml"), /REPERE_RSS_ECHANTILLON/);
 });

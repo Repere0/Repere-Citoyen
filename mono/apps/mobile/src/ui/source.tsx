@@ -17,13 +17,14 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { CALCUL_REPERE, citation as citationTexte, dateFr, datePublication, ligneSource } from "@repere/core";
+import { ageReleve, CALCUL_REPERE, citation as citationTexte, dateFr, datePublication, ligneSource } from "@repere/core";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { feuille, couleurs, BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Etiquette } from "./resume";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
+import { ilYa } from "./fraicheur";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 
 export type InfoSource = {
@@ -49,6 +50,8 @@ export function producteurCourt(p?: string): string {
   return nom.split(/\s+/).filter(w => w.length > 3).map(w => w[0].toUpperCase()).join("");
 }
 
+/* « · il y a 147 jours » : l'âge, là où la date s'écrit (invariant 9). */
+const ageDit = (s: InfoSource) => { const a = ageReleve(String(s.maj || s.releve || "").slice(0, 10)); return a === null || a < 0 ? "" : `\u00a0· ${ilYa(a)}`; };
 const dateDite = (s: InfoSource) =>
   s.maj ? `Données publiées le ${dateFr(s.maj)}` : s.releve ? `Données relevées le ${dateFr(s.releve)}` : null;
 
@@ -62,13 +65,15 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
   const [ouverte, setOuverte] = useState(false);
   if (!source || !source.producteur) return null;
   const date = dateDite(source);
+  /* 22/12/2026 : le mot affiché ouvre le nom lu (WCAG 2.5.3) ; dire « Budget » ou « Source » à voix haute touche la pastille. */
+  const libelle = `${source.methode ? (court ? "Calcul Repère" : "Calculé par Repère · source") : (nom || "Source")}${quoi ? " " + quoi : ""}`;
   return (
     <>
       {/* Zone tactile de 48 px, texte discret. */}
       <Pressable
         onPress={() => setOuverte(true)}
         accessibilityRole="button"
-        accessibilityLabel={`D'où vient cette information ? ${source.methode ? "Calcul de Repère à partir de données de " : ""}${source.producteur}${date ? ". " + date : ""}`}
+        accessibilityLabel={`${libelle} : D'où vient cette information ? ${source.methode ? "Calcul de Repère à partir de données de " : ""}${source.producteur}${date ? ". " + date : ""}`}
         style={({ pressed }) => [s.zone, pressed && enfonce(true)]}
       >
         {/* Invariant 4 : un calcul se dit calcul, a l'oeil aussi, pas seulement
@@ -76,8 +81,26 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
         {/* 07/11/2026 : une forme pour toutes les sources, petit texte gris et icône de lien. */}
         <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
           <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          <Text style={s.lien}>{source.methode ? (court ? "Calcul Repère" : "Calculé par Repère · source") : (nom || "Source")}{quoi ? " " + quoi : ""}</Text>
+          <Text style={s.lien}>{libelle}</Text>
         </View>
+      </Pressable>
+      <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
+    </>
+  );
+}
+
+/* LA SOURCE DANS UNE BULLE (porteur, 23/12/2026 : « zone à faire disparaître, préserver l'info primordiale derrière un bouton ou
+   une bulle »). Rien d'écrit à l'écran ; le nom lu dit le producteur, la date et l'âge, et la feuille les écrit. */
+export function BulleSource({ source, testID, citation }: { source: InfoSource | null | undefined; testID?: string; citation?: Citation }) {
+  const [ouverte, setOuverte] = useState(false);
+  if (!source || !source.producteur) return null;
+  const date = dateDite(source);
+  return (
+    <>
+      <Pressable testID={testID} onPress={() => setOuverte(true)} accessibilityRole="button"
+        accessibilityLabel={`D'où vient cette information ? ${source.producteur}${date ? `. ${date}` : ""}`}
+        style={({ pressed }) => [{ minWidth: CIBLE, minHeight: CIBLE, alignItems: "center", justifyContent: "center", marginRight: -PAS * 2 }, pressed && enfonce(true)]}>
+        <Ionicons name="information-circle-outline" size={24} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
       <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
     </>
@@ -93,11 +116,11 @@ export function FeuilleSource({ source, visible, onFermer, citation }: { source:
   const traite = r.pret ? datePublication(r.index) : null;
   const detail = ligneSource(source.releve && !source.mention ? { ...source, mention: "relevé le " + dateFr(source.releve) } : source);
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
+    <Modal aria-label="D'où vient cette information ?" visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
       <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.feuille, { paddingTop: (Platform.OS === "android" ? marges.top : 0) + PAS * 6, paddingBottom: marges.bottom + PAS * 8 }]}>
         <Etiquette texte="D'où vient cette information ?" />
         <Text style={TYPO.question} {...niveauTitre(1)}>{source.producteur}</Text>
-        {date ? <Text style={[TYPO.corps, { fontWeight: "500" }]}>{date}</Text> : null}
+        {date ? <Text style={[TYPO.corps, { fontWeight: "500" }]}>{date}{ageDit(source)}</Text> : null}
         {traite ? <Text style={TYPO.note}>Traitées par Repère le {dateFr(traite)}</Text> : null}
 
         <View style={s.bloc}>

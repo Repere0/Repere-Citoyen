@@ -17,7 +17,7 @@ import { phrasesDe } from "@repere/core";
    Les couleurs de vote Stitch descendent à 2,56:1 sur la carte claire : jamais en texte. */
 export function StatCard({ valeur, libelle, couleur }: { valeur: string; libelle: string; couleur?: string }) {
   return (
-    <View style={s.stat} accessible accessibilityLabel={`${libelle} : ${valeur}`}>
+    <View role="group" style={s.stat} accessible accessibilityLabel={`${libelle} : ${valeur}`}>
       {couleur ? <View style={{ height: 4, width: 28, borderRadius: 2, backgroundColor: couleur }} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       <Text style={TYPO.stat}>{espacesFines(valeur)}</Text>
       <Text style={TYPO.etiquette}>{libelle}</Text>
@@ -64,7 +64,7 @@ export function CarteListe({ icone, gauche, titre, sous, children, onPress, etiq
   );
   return onPress ? (
     <Pression onPress={onPress} etiquette={etiquette} style={[s.ligne, { ...OMBRE }]}>{corps}</Pression>
-  ) : <View style={[s.ligne, { ...OMBRE }]} accessible={!!etiquette} accessibilityLabel={etiquette}>{corps}</View>;
+  ) : <View role={etiquette ? "group" : undefined} style={[s.ligne, { ...OMBRE }]} accessible={!!etiquette} accessibilityLabel={etiquette}>{corps}</View>;
 }
 
 /* DES PUCES (règle des 3 lignes) : les phrases existantes, une par ligne, sans en changer un mot. */

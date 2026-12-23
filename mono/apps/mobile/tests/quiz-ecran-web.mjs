@@ -64,7 +64,9 @@ ok(apres.every(k => ["repere.departement", "repere.profil"].includes(k)), "aucun
 ok(await page.getByRole("button", { name: /^Partager mon score : \d sur 5/ }).count() === 1, "fin de manche : le partage du score (hotfix partage, 03/12/2026)");
 /* ─── 13/11/2026 (porteur) : la progression vers le rang suivant, et la liste des rangs ─── */
 const prog = (await page.getByTestId("quiz-progression").innerText()).replace(/\s+/g, " ").trim();
-ok(/^\d+ pts \/ 40 pts pour Apprenti \d+ %$/.test(prog), "fin de manche : la jauge vers le rang suivant (« " + prog + " »)");
+/* Quatre justes sur cinq (une manche sur 64 au hasard) font 40 points : le rang atteint est alors Apprenti (23/12/2026). */
+const [atteint, suivant] = justes >= 4 ? [1, "101 pts pour Citoyen"] : [0, "40 pts pour Apprenti"];
+ok(new RegExp(`^${justes * 10} pts / ${suivant} \\d+ %$`).test(prog), "fin de manche : la jauge vers le rang suivant (« " + prog + " »)");
 const barre = await page.getByTestId("quiz-progression").evaluate(e => {
   /* Le fond de la jauge : le seul div qui contient un div et fait 14 px de haut. */
   const fond = [...e.querySelectorAll("div")].find(d => d.querySelector("div") && Math.round(d.getBoundingClientRect().height) === 14);
@@ -86,7 +88,7 @@ const opacites = await page.getByTestId("rang-ligne").evaluateAll(n => n.map(e =
   const t = [...e.querySelectorAll("div")].find(d => parseFloat(getComputedStyle(d).opacity) < 1);
   return t ? parseFloat(getComputedStyle(t).opacity) : 1;
 }));
-ok(opacites[0] === 1 && opacites.slice(1).every(o => o < 1), "la roadmap grise les rangs à venir (" + opacites.join(", ") + ")");
+ok(opacites.every((o, i) => (i <= atteint ? o === 1 : o < 1)), "la roadmap grise les rangs à venir (" + opacites.join(", ") + ")");
 /* 14/11/2026 (porteur, iPhone) : les cercles et le trait de la frise se chevauchaient. Le trait est maintenant UN fil
    posé DERRIÈRE les jalons : il traverse chaque cercle, et c'est le cercle, opaque, qu'on voit au-dessus. */
 await page.waitForTimeout(600); /* la modale glisse : on mesure une fois posée, sinon le point visé est hors écran */

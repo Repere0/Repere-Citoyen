@@ -38,7 +38,7 @@ const FICHES: { cle: Fiche; texte: string }[] = [
 
 function Grand({ valeur, legende }: { valeur: string; legende: string }) {
   return (
-    <View accessible accessibilityLabel={`${valeur} : ${legende}`}>
+    <View role="group" accessible accessibilityLabel={`${valeur} : ${legende}`}>
       <Text style={[TYPO.chiffre, { color: ACCENTS.autorite }]}>{valeur}</Text>
       <Text style={TYPO.etiquette}>{legende}</Text>
     </View>
@@ -61,7 +61,7 @@ export function Regles2027() {
             <Grand valeur="500" legende="élus doivent présenter un candidat" />
             <LigneIcone icone="map-outline" titre="D'au moins 30 départements ou collectivités d'outre-mer" />
             <Depli titre="Le texte complet"><Text style={TYPO.corps}>Ces élus (maires, parlementaires, conseillers départementaux et régionaux, entre autres) doivent venir d'au moins 30 départements ou collectivités d'outre-mer.</Text></Depli>
-            <View style={{ gap: PAS }} accessible accessibilityLabel="Au plus 50 des 500 présentations, soit un dixième, peuvent venir d'un même département.">
+            <View role="group" style={{ gap: PAS }} accessible accessibilityLabel="Au plus 50 des 500 présentations, soit un dixième, peuvent venir d'un même département.">
               <View style={{ flexDirection: "row", height: 9, borderRadius: 5, overflow: "hidden", backgroundColor: couleurs.voile }}>
                 <View style={{ width: "10%", backgroundColor: JAUGE.salaires }} />
               </View>

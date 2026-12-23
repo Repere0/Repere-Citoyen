@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { chargerPhotosElus, chargerPresidentielle } from "./donnees";
 
-export type PhotoElu = { data: string; auteur: string; licence: string; licence_url?: string | null; page?: string | null };
+export type PhotoElu = { data: string; auteur: string; licence: string; licence_url?: string | null; page?: string | null; releve?: string | null };
 
 export function usePhotoElu(dep: string | null | undefined, cle: string | null | undefined): PhotoElu | null {
   const [p, setP] = useState<PhotoElu | null>(null);
@@ -16,7 +16,8 @@ export function usePhotoElu(dep: string | null | undefined, cle: string | null |
     try {
       chargerPhotosElus(dep).then(r => {
         const x = r.donnees ? (r.donnees as { photos?: Record<string, PhotoElu> }).photos?.[cle] : undefined;
-        if (vivant && x && /^data:image\//.test(x.data) && x.auteur && x.licence) setP(x);
+        const releve = (r.donnees as { genere_le?: string } | null)?.genere_le;
+        if (vivant && x && /^data:image\//.test(x.data) && x.auteur && x.licence) setP({ ...x, releve });
       }).catch(() => {});
     } catch { /* code de departement refuse par la fabrique d'adresses : pas de photo */ }
     return () => { vivant = false; };

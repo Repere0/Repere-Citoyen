@@ -30,21 +30,69 @@ export const MOTS = { p: "Pour", c: "Contre", a: "Abstention" };
 /* Deplace de QuiDecide.jsx le 28/09/2026 pour servir aussi a Aujourdhui.jsx : une seule regle d'ecriture des rangs. */
 export function ordinal(n) { return n === 1 ? "1re" : n + "e"; }
 
+const PROCEDURES = [
+  "texte de la commission mixte paritaire",
+  "première lecture",
+  "nouvelle lecture",
+  "seconde délibération",
+  "lecture définitive",
+];
+
+function suffixeProcedure(t) {
+  const texte = String(t || "");
+  let fin = texte.length;
+  while (fin > 0 && texte[fin - 1].trim() === "") fin--;
+  if (fin > 0 && texte[fin - 1] === ".") {
+    fin--;
+    while (fin > 0 && texte[fin - 1].trim() === "") fin--;
+  }
+  if (fin === 0 || texte[fin - 1] !== ")") return null;
+
+  const fermeture = fin - 1;
+  const precedente = texte.lastIndexOf(")", fermeture - 1);
+  for (let ouverture = precedente + 1; ouverture < fermeture; ouverture++) {
+    if (texte[ouverture] !== "(") continue;
+    const procedure = PROCEDURES.find(nom =>
+      texte.slice(ouverture + 1, ouverture + 1 + nom.length).toLowerCase() === nom
+    );
+    if (procedure) return { ouverture, procedure };
+  }
+  return null;
+}
+
 /* L'INTITULE OFFICIEL, ALLEGE DE SA PROCEDURE — ET DE RIEN D'AUTRE.
  * On retire deux choses, toutes deux redondantes une fois la ligne mise en forme :
  * l'amorce « l'ensemble de la / du », et la parenthese de lecture, qui est
  * REAFFICHEE a cote de la date plutot que supprimee. Aucune reformulation, aucun
  * mot ajoute : le lien vers le scrutin officiel donne le texte integral. */
+const AMORCES_INTITULE = [
+  "l'ensemble de la",
+  "l'ensemble du",
+  "l'ensemble des",
+  "l'ensemble de l'",
+];
+
+function retirerAmorceIntitule(titre) {
+  const amorce = AMORCES_INTITULE.find(texte =>
+    titre.slice(0, texte.length).toLowerCase() === texte
+  );
+  if (!amorce) return titre;
+  let debut = amorce.length;
+  while (debut < titre.length && titre[debut].trim() === "") debut++;
+  return titre.slice(debut);
+}
+
 export function titreLisible(t) {
   let x = String(t || "").trim();
-  x = x.replace(/^l'ensemble (?:de la|du|des|de l')\s*/i, "");
-  x = x.replace(/\s*\((?:texte de la commission mixte paritaire|première lecture|nouvelle lecture|seconde délibération|lecture définitive)[^)]*\)\s*\.?\s*$/i, "");
+  x = retirerAmorceIntitule(x);
+  const suffixe = suffixeProcedure(x);
+  if (suffixe) x = x.slice(0, suffixe.ouverture).trimEnd();
   x = x.replace(/\.\s*$/, "");
   return x.charAt(0).toUpperCase() + x.slice(1);
 }
 export function procedure(t) {
-  const m = /\((texte de la commission mixte paritaire|première lecture|nouvelle lecture|seconde délibération|lecture définitive)[^)]*\)\s*\.?\s*$/i.exec(String(t || ""));
-  return m ? m[1].toLowerCase() : "";
+  const suffixe = suffixeProcedure(t);
+  return suffixe ? suffixe.procedure : "";
 }
 export function decompte(d) {
   if (!d) return "";

@@ -27,7 +27,7 @@ import { enfonce } from "./mouvement";
 export function EnClair({ texte, enfants }: { texte?: string | null; enfants?: ReactNode }) {
   if (!texte && !enfants) return null;
   return (
-    <View style={s.enClair} accessible accessibilityLabel={`En clair : ${texte ?? ""}`}>
+    <View role="group" style={s.enClair} accessible accessibilityLabel={`En clair : ${texte ?? ""}`}>
       <View style={s.enClairTete}>
         {/* L'éclair dans la couleur du texte d'accent : en émeraude, il tombait à 2,72:1 sur le fond du
             cartouche (mesuré par parcours-web). L'émeraude reste au filet de gauche. */}
@@ -60,7 +60,7 @@ export function VoteBarTricolor({ pour, contre, abstention, position, qui }: {
   /* 26/11/2026 (porteur) : une barre fine et aérée, puis trois colonnes de même largeur (le nombre au-dessus de son
      mot et de sa part), alignées ; la position du député vient dessous, dans la carte, sans fond plein. */
   return (
-    <View style={{ gap: PAS * 4 }} accessible
+    <View role="group" style={{ gap: PAS * 4 }} accessible
       accessibilityLabel={`${p} pour, ${c} contre, ${a} abstentions${position && qui ? `. ${qui} : ${mot[position] ?? ""}` : ""}`}>
       <BarreSegments hauteur={12} etiquette={`${p} pour, ${c} contre, ${a} abstentions`}
         segments={parts.map(x => ({ cle: x.cle, valeur: x.n, couleur: C[x.cle] }))} />

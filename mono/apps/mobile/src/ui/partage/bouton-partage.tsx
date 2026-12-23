@@ -64,7 +64,7 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
             </View>
           </Pressable>
           )}
-          <Modal visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
+          <Modal aria-label="Partager" visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
             <Pressable onPress={() => setOuverte(false)} accessibilityLabel="Fermer le partage" accessibilityRole="button"
               style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 })}>
               {/* Le panneau garde le toucher (répondeur) : seul le fond ferme. */}
@@ -104,7 +104,7 @@ function Feuille({ rendu, repli, lien, partager, message }: {
   const liens = Object.fromEntries((liensDePartage(repli.split("\n")[0], lien) as { reseau: string; url: string }[]).map(x => [x.reseau, x.url]));
   return (
     <View testID="feuille-partage" style={{ gap: PAS * 5, alignItems: "center" }}>
-      <View accessible accessibilityLabel="Aperçu de la carte" style={{ width: largeur, height: largeur * HAUTEUR_CARTE / LARGEUR_CARTE, borderRadius: 16, overflow: "hidden" }}>
+      <View role="img" accessible accessibilityLabel="Aperçu de la carte" style={{ width: largeur, height: largeur * HAUTEUR_CARTE / LARGEUR_CARTE, borderRadius: 16, overflow: "hidden" }}>
         <View style={{ position: "absolute", width: LARGEUR_CARTE, height: HAUTEUR_CARTE,
           left: (largeur - LARGEUR_CARTE) / 2, top: (largeur * HAUTEUR_CARTE / LARGEUR_CARTE - HAUTEUR_CARTE) / 2, transform: [{ scale: echelle }] }}>
           {rendu(apercu)}

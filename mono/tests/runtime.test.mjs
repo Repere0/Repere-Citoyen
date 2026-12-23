@@ -13,6 +13,7 @@ import http from "node:http";
 import { adresseFautive, MOTS_A_ACCENTS } from "../packages/data-utils/src/invariants.js";
 import { dernierExercice } from "../packages/core/src/comptes.js";
 import { manifeste } from "../scripts/empreintes.mjs";
+import { fichierServi } from "../scripts/chemin-servi.mjs";
 
 /* COPIE VOLONTAIRE DE dateFr (packages/ui/src/composants.jsx) — ce fichier de
    controle tourne en Node pur, sans transformation JSX, et composants.jsx en
@@ -132,7 +133,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript",
   ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 let servies = [];
 const serveur = http.createServer((req, rep) => {
-  const p0 = decodeURIComponent(req.url.split("?")[0]);
+  const p0 = String(req.url).split("?")[0];
   servies.push(req.url);
   /* 01/12/2026 (mega-patch securite) : ce banc PUBLIE lui-meme de nouvelles donnees en cours de route (fixtures,
      « nouvelle publication »). Comme la collecte en production, il publie donc le manifeste d'empreintes qui va
@@ -143,8 +144,8 @@ const serveur = http.createServer((req, rep) => {
     rep.writeHead(200, { "content-type": "application/json", "content-length": corps.length });
     return rep.end(corps);
   }
-  const f = path.join(DIST, p0 === "/" ? "index.html" : p0);
-  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+  const f = fichierServi(DIST, req.url);
+  if (!f) {
     rep.writeHead(404, { "content-type": "application/json" });
     return rep.end('{"erreur":"introuvable"}');
   }
@@ -989,8 +990,34 @@ const cibles = await pageDirect.evaluate(() =>
 verif("parcours — le premier ecran ne pose plus qu'une question", cibles <= 4,
   cibles + " cibles visibles a l'ouverture (etaient 106)");
 
+/* LA LISTE DES COMMUNES ARRIVE APRES LA PREMIERE FRAPPE (22/12/2026). Tant qu'elle n'est pas la, l'ecran ne sait pas :
+   il disait « Aucune commune d'Ile-de-France ne correspond a « Bagnolet » », phrase fausse, vue deux fois sur un runner
+   lent. Le reseau est retenu ici expres. `reponse` attend la liste au lieu d'un delai fixe. */
+const reponse = p => p.locator(".entree .liste .puce, .entree .vide:not(.charge)").first().waitFor({ timeout: 10000 }).catch(() => {});
+{
+  const p = await (await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
+  let laisser; const barriere = new Promise(r => { laisser = r; });
+  await p.route("**/communes-beta.json", async r => { await barriere; await r.continue(); });
+  await p.goto(base, { waitUntil: "networkidle" });
+  await p.getByLabel(/Où habitez-vous/).fill("bagnolet"); await p.waitForTimeout(400);
+  const pendant = await p.evaluate(() => document.querySelector(".entree").innerText);
+  verif("invariant 5 — tant que la liste des communes charge, l'ecran le dit et n'affirme aucune absence",
+    !/Aucune commune/.test(pendant) && /charge/i.test(pendant), pendant.replace(/\n+/g, " / ").slice(0, 200));
+  laisser(); await reponse(p);
+  verif("parcours — la commune tapee avant l'arrivee de la liste est trouvee sans retaper",
+    /Bagnolet/.test(await p.evaluate(() => document.querySelector(".entree .liste")?.innerText || "")), "");
+  await p.context().close();
+  const q = await (await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
+  await q.route("**/communes-beta.json", r => r.abort());
+  await q.goto(base, { waitUntil: "networkidle" });
+  await q.getByLabel(/Où habitez-vous/).fill("bagnolet"); await q.waitForTimeout(1500);
+  const panne = await q.evaluate(() => document.querySelector(".entree").innerText);
+  verif("invariant 5 — liste des communes non arrivee : dit, et le chemin par departement est propose",
+    !/Aucune commune/.test(panne) && /pas arrivée/.test(panne) && /département/.test(panne), panne.replace(/\n+/g, " / ").slice(0, 200));
+  await q.context().close();
+}
 await pageDirect.getByLabel(/Où habitez-vous/).fill("bagnolet");
-await pageDirect.waitForTimeout(300);
+await reponse(pageDirect);
 const propositions = await pageDirect.evaluate(() =>
   [...document.querySelectorAll(".entree .liste .puce")].map(e => e.innerText.replace(/\n+/g, " ")));
 verif("parcours — une commune se trouve sans connaitre son departement",
@@ -2097,7 +2124,7 @@ const pageAbs1 = await (await nav.newContext()).newPage();
 await pageAbs1.goto(base, { waitUntil: "networkidle" });
 if (inseeManq) {
   await pageAbs1.getByLabel(/Où habitez-vous/).fill(nomManq);
-  await pageAbs1.waitForTimeout(300);
+  await reponse(pageAbs1);
   const texteEntree = await pageAbs1.evaluate(() => document.querySelector(".entree")?.innerText || "");
   verif("invariant 5 — le premier ecran distingue aussi une absence chez nous d'une commune inexistante",
     /existe bien en Île-de-France/.test(texteEntree) && !/ne correspond à/.test(texteEntree),

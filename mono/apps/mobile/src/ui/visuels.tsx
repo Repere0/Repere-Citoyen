@@ -122,7 +122,7 @@ export function ChiffreQuiCompte({ valeur, style, suffixe, etiquette }: { valeur
   const n = useCompteur(valeur);
   const taille = (StyleSheet.flatten(style) as TextStyle | undefined)?.fontSize ?? 16;
   return (
-    <Text style={style} accessible accessibilityLabel={etiquette ?? valeur.toLocaleString("fr-FR")}>
+    <Text role="group" style={style} accessible accessibilityLabel={etiquette ?? valeur.toLocaleString("fr-FR")}>
       {espacesFines(n.toLocaleString("fr-FR"), taille)}{suffixe}
     </Text>
   );
@@ -343,9 +343,9 @@ export function DeuxAnnees({ libelle, an1, an2, m1, m2, texte1, texte2, diffText
 export type Jalon = { cle: string; titre: string; texte?: string; date?: string; actif?: boolean; echelon?: Echelon };
 export function Frise({ jalons, etiquette }: { jalons: Jalon[]; etiquette?: string }) {
   return (
-    <View accessibilityLabel={etiquette} style={{ gap: 0 }}>
+    <View role="group" accessibilityLabel={etiquette} style={{ gap: 0 }}>
       {jalons.map((j, i) => (
-        <View key={j.cle} style={s.jalon}
+        <View role="group" key={j.cle} style={s.jalon}
           accessible accessibilityLabel={`${j.date ? j.date + " : " : ""}${j.titre}${j.actif ? " (ce vote)" : ""}. ${j.texte || ""}`}>
           <View style={s.jalonAxe}>
             <View style={[s.jalonPoint, j.actif && s.jalonActif, { borderColor: couleurs[j.echelon || "france"] },
@@ -421,7 +421,7 @@ function Pastilles({ decide, compacte }: { decide: string; compacte?: boolean })
   const items = pastillesDecide(decide);
   if (!items.length) return null;
   return (
-    <View testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
       {compacte ? null : <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: compacte ? PAS : PAS * 2 }}>
         {items.map(x => {
@@ -474,6 +474,22 @@ export function CarteElu({ nom, role, echelon, groupe, dep, cle, surPress, libel
   );
 }
 
+const RANG_NIVEAU: Record<string, number> = { ville: 0, agglo: 1, dept: 2, region: 3, france: 4 };
+/* LE REPÈRE D'UN NIVEAU (porteur, 23/12/2026 : « idée sympa, mais les couleurs, et le rond est difficilement cliquable »). Les cinq
+   anneaux du logo, en petit et en gris ; celui du niveau est en encre. L'idée reste (chez vous au centre, puis de plus en plus
+   loin), la cible devient la ligne entière. Même trait pour tous : la place dit la distance, jamais l'importance (invariant 3). */
+export function RepereNiveau({ rang }: { rang: number }) {
+  return (
+    <View testID="repere-niveau" style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.sol }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {[4, 3, 2, 1, 0].map(i => {
+        const d = 12 + i * 8, ici = i === rang;
+        return <View key={i} testID={ici ? "anneau-ici" : "anneau"} style={{ position: "absolute", width: d, height: d, borderRadius: d / 2, borderWidth: ici ? 2.5 : 1, borderColor: ici ? couleurs.encre : couleurs.trait }} />;
+      })}
+      <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: couleurs.encre }} />
+    </View>
+  );
+}
+
 export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt }: {
   niveaux: Niveau[]; compact?: boolean; surNom?: (n: Niveau) => void;
   ouverts?: ReadonlySet<Echelon>; basculer?: (e: Echelon) => void;
@@ -486,14 +502,14 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
       {niveaux.map((n, i) => {
         const deplie = !ouverts || ouverts.has(n.echelon);
         return (
-        <View key={n.echelon} style={s.jalon}
+        <View role={compact ? "group" : undefined} key={n.echelon} style={s.jalon}
           accessible={compact}
           accessibilityLabel={compact ? `${n.niveau} : ${n.personne ? n.personne.nom + ", " + n.personne.role : n.institution}` : undefined}>
           <View style={compact ? s.jalonAxe : s.timelineAxe}>
             {/* Refonte « légère » (porteur, 09/11/2026) : une vraie frise verticale. Une pastille ronde,
                 l'icône de ce que le niveau gère, sur la teinte de l'échelon ; un trait gris fin relie
                 les niveaux. En mode compact, le petit maillon d'avant. */}
-            {compact ? <View style={[s.maillon, pointEchelon(n.echelon)]} /> : (
+            {compact ? <View style={[s.maillon, pointEchelon(n.echelon)]} /> : repliCourt ? <RepereNiveau rang={RANG_NIVEAU[n.echelon]} /> : (
               /* « Test des 3 secondes » (11/11/2026) : du plus proche au plus lointain, la pastille rapetisse
                  et le lien s'affine. Proche = gros et épais ; loin = petit et fin. */
               <View style={[s.pastilleNiveau, { width: taillePastille(i), height: taillePastille(i), borderRadius: taillePastille(i) / 2, backgroundColor: TEINTES[n.echelon], borderColor: couleurs[n.echelon] }]}
@@ -501,7 +517,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                 <Ionicons name={ICONE_NIVEAU[n.echelon]} size={Math.round(taillePastille(i) * 0.46)} color={couleurs.encre} />
               </View>
             )}
-            {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: Math.max(1, 5 - i) }]} /> : null}
+            {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: repliCourt ? 1 : Math.max(1, 5 - i) }]} /> : null}
           </View>
           <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
             {/* La couleur d'echelon est portee par le maillon, pas par le texte :
@@ -513,7 +529,8 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                 aria-controls={`niveau-${n.echelon}-detail`}
                 accessibilityLabel={`${n.niveau}${n.lieu ? ", " + n.lieu : ""} : ${deplie ? "replier" : "déplier"} ce que ce niveau décide`}
                 style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
-                <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>
+                {repliCourt ? <Text style={[TYPO.reponse, { flex: 1 }]}>{n.niveau}{n.lieu ? <Text style={TYPO.note}>{"  " + n.lieu}</Text> : null}</Text>
+                  : <Text style={[TYPO.etiquette, { flex: 1 }]}>{n.niveau}{n.lieu ? " · " + n.lieu : ""}</Text>}
                 <Ionicons name={deplie ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               </Pressable>
             ) : (
