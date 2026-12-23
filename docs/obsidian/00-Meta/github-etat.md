@@ -28,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`51e1ea3`](https://github.com/Repere0/Repere-Citoyen/commit/51e1ea363a1bd9cfa16fd782d0c9ba8a06c705e8) 2026-12-23 — Collecte du 23/12/2026
+- [`a838ef9`](https://github.com/Repere0/Repere-Citoyen/commit/a838ef9ff1c0474c93dba248c9524a014e7d60d8) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`5ec0901`](https://github.com/Repere0/Repere-Citoyen/commit/5ec0901c8d7c310f88073cff8caaf89ff2a56756) 2026-12-23 — Merge pull request #237 from Repere0/fix/canton-evry
 - [`c73ebd3`](https://github.com/Repere0/Repere-Citoyen/commit/c73ebd394151aeaefc4a89cb27d75a09cabd37ff) 2026-12-23 — fix(elus): le canton d'Evry-Courcouronnes est retrouve, l'Essonne a ses elus a jour
 - [`1d438e6`](https://github.com/Repere0/Repere-Citoyen/commit/1d438e644e75886990d5e0d337ab600cf767e429) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
@@ -41,6 +43,4 @@ genere: true
 - [`4421e80`](https://github.com/Repere0/Repere-Citoyen/commit/4421e80d0afc54dcea30474c754d7a34ccd92454) 2026-12-23 — Merge pull request #231 from Repere0/data/sites-etat-suite
 - [`2cf1d35`](https://github.com/Repere0/Repere-Citoyen/commit/2cf1d35f63ccacb869c896fd12a0cf3f74523c01) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`b5812ee`](https://github.com/Repere0/Repere-Citoyen/commit/b5812ee7dd3ce522a210250ec78e758c67f078dd) 2026-12-23 — Merge pull request #187 from Repere0/chore/nettoyage-mecanique
-- [`558072c`](https://github.com/Repere0/Repere-Citoyen/commit/558072c2d2f626c2be01639e2ecce7452e2646ce) 2026-12-23 — outil(donnees): l'etat de chaque famille, ecrit a chaque collecte
-- [`75c528a`](https://github.com/Repere0/Repere-Citoyen/commit/75c528a207da4a1d5f38bdc2e32bfaef4e50818e) 2026-12-23 — Merge remote-tracking branch 'origin/main' into chore/nettoyage-mecanique
 
