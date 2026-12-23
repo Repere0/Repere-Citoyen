@@ -38,6 +38,7 @@ import { StatCard } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { Vide } from "../lib/composants";
 import { PastilleSource } from "../ui/source";
+import { LienFleche } from "../ui/liens-premium";
 import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
@@ -81,7 +82,7 @@ type Index = {
   v: number;
   source: { producteur_affiche: string; licence: string; url: string; releve_le: string };
   total_source: number;
-  total_publics: number;
+  total_publics: number; tranches?: number;
   taille_lot: number;
   scrutins: Resume[];
 };
@@ -287,7 +288,7 @@ export default function Scrutins() {
   const [qagOuverte, setQagOuverte] = useState<string | null>(null);
 
   useEffect(() => {
-    chargerScrutinsIndex().then(r => {
+    chargerScrutinsIndex({ complet: false }).then(r => {
       setEtat(r.etat);
       const d = r.donnees as Index | null;
       setIndex(d);
@@ -295,7 +296,7 @@ export default function Scrutins() {
     });
   }, []);
 
-  /* 23/12/2026 (#212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
+  /* 23/12/2026 (ticket 212) : 719 Ko lus sur téléphone alors qu'on regarde les votes ; demandés à l'ouverture de leur onglet. */
   const veutQag = mode === "qag" && chambre === "an";
   useEffect(() => {
     if (!veutQag || qagCharge) return;
@@ -322,8 +323,22 @@ export default function Scrutins() {
     return () => { vivant = false; };
   }, [qagIndex, qagSelection]);
 
+  /* 23/12/2026 (ticket 212) : à l'arrivée, les 200 derniers scrutins (l'index entier : 4,4 Mo à lire). Il part quand on cherche,
+     qu'on filtre, ou qu'un lien ouvre un scrutin plus ancien. D'ici là, aucune absence n'est affirmée (invariant 5). */
+  const partiel = !!index && !!index.tranches && index.scrutins.length < index.total_publics;
+  const veutTout = !!recherche.trim() || nature !== "tous" || (!!index && !!selection && !index.scrutins.some(x => x.n === selection));
+  const [panneIndex, setPanneIndex] = useState(false);
+  const [essaiIndex, setEssaiIndex] = useState(0);
   useEffect(() => {
-    if (!index || !selection) return;
+    if (!partiel || !veutTout) return;
+    let vivant = true;
+    setPanneIndex(false);
+    chargerScrutinsIndex().then(r => { if (!vivant) return; if (r.donnees) setIndex(r.donnees as Index); else setPanneIndex(true); }, () => { if (vivant) setPanneIndex(true); });
+    return () => { vivant = false; };
+  }, [partiel, veutTout, essaiIndex]);
+
+  useEffect(() => {
+    if (!index || !selection || detail?.n === selection) return;
     const resume = index.scrutins.find(x => x.n === selection);
     if (!resume) return;
     let vivant = true;
@@ -398,7 +413,10 @@ export default function Scrutins() {
             </ScrollView>
 
             <Text style={TYPO.etiquette}>{recherche || nature !== "tous" ? `${visibles.length}${!recherche && visibles.length === 16 ? " derniers" : ""} résultat${visibles.length > 1 ? "s" : ""}` : "Scrutins récents"}</Text>
-            {visibles.length === 0 ? (
+            {partiel && veutTout ? (panneIndex ? (
+              <LienFleche role="button" testID="scrutins-panne" texte="La liste complète n'est pas arrivée : seuls les plus récents sont cherchés. Réessayer" onPress={() => setEssaiIndex(n => n + 1)} />
+            ) : <Text testID="scrutins-attente" style={TYPO.note} accessibilityLiveRegion="polite">{`Recherche dans les plus récents ; la liste complète (${index.total_publics.toLocaleString("fr-FR")}) se charge…`}</Text>) : null}
+            {visibles.length === 0 && !partiel ? (
               <Text style={TYPO.note}>Aucun scrutin de cette nature{recherche ? " pour cette recherche" : ""} dans l'archive publiée.</Text>
             ) : null}
             <ScrollView horizontal={!panneaux} showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>

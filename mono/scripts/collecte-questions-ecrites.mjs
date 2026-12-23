@@ -11,6 +11,7 @@
  * Sans question exploitable, il échoue SANS rien écrire : la publication garde le relevé de la veille. */
 import fs from "node:fs";
 import path from "node:path";
+import { decouperIndex, ecrireTranches } from "./decouper-index.mjs";
 import { lireActeursAN, lireQuestions } from "./questions-an.mjs";
 
 const SORTIE = process.argv[2] || "./scripts";
@@ -39,15 +40,8 @@ fs.mkdirSync(SORTIE, { recursive: true });
 fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 for (let i = 0, l = 0; i < questions.length; i += LOT, l++)
   fs.writeFileSync(path.join(dir, String(l).padStart(4, "0") + ".json"), JSON.stringify({ v: 1, source, lot: l, questions: questions.slice(i, i + LOT) }));
-const dirT = path.join(SORTIE, "questions-ecrites-tranches");
-fs.rmSync(dirT, { recursive: true, force: true });
-let index = entier;
-if (entier.questions.length > RECENTES) {
-  fs.mkdirSync(dirT, { recursive: true });
-  let n = 0;
-  for (let i = 0; i < entier.questions.length; i += TRANCHE) fs.writeFileSync(path.join(dirT, String(n++).padStart(4, "0") + ".json"), JSON.stringify({ v: 1, source, tranche: n - 1, questions: entier.questions.slice(i, i + TRANCHE) }));
-  index = { ...entier, tranches: n, questions: entier.questions.slice(-RECENTES) };
-}
+const { tete: index, tranches } = decouperIndex(entier, "questions", { recentes: RECENTES, tranche: TRANCHE });
+ecrireTranches(path.join(SORTIE, "questions-ecrites-tranches"), tranches);
 fs.writeFileSync(path.join(SORTIE, "questions-ecrites-index.json"), JSON.stringify(index));
 console.log("questions écrites : " + questions.length + " question(s), " + Math.ceil(questions.length / LOT) + " lot(s), "
   + entier.questions.filter(q => q.rep).length + " avec réponse");
