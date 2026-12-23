@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#219](https://github.com/Repere0/Repere-Citoyen/pull/219) fix(a11y) : un rôle à chaque libellé (ticket 210)
 - [#187](https://github.com/Repere0/Repere-Citoyen/pull/187) Nettoie des imports et calculs devenus inutiles
 - [#173](https://github.com/Repere0/Repere-Citoyen/pull/173) Test calendrier : figer l’horloge du scénario web
 - [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
@@ -27,13 +26,14 @@ genere: true
 ### Issues ouvertes
 
 - [#212](https://github.com/Repere0/Repere-Citoyen/issues/212) Performance mobile : Assemblée d'abord, puis Outils et Ma commune
-- [#210](https://github.com/Repere0/Repere-Citoyen/issues/210) Accessibilité : des libellés posés sur des blocs sans rôle
 - [#186](https://github.com/Repere0/Repere-Citoyen/issues/186) Sécurité : arbitrer les alertes CodeQL à chemins partagés
 - [#151](https://github.com/Repere0/Repere-Citoyen/issues/151) Test non déterministe : calendrier-v3-web.mjs échoue entre 23 h 45 et minuit (Paris)
 - [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`1812fcb`](https://github.com/Repere0/Repere-Citoyen/commit/1812fcb04fba96202b48cdf454ccf82e0c3d0fee) 2026-12-23 — Merge pull request #219 from Repere0/fix/libelles-roles
+- [`6123493`](https://github.com/Repere0/Repere-Citoyen/commit/612349361d965446b43f181ca200cecf4670dfb5) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`a8978d8`](https://github.com/Repere0/Repere-Citoyen/commit/a8978d86338a7b51bbe31b8e0e3855319ea8b262) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`73eb16c`](https://github.com/Repere0/Repere-Citoyen/commit/73eb16ce9a70f6cc5b6efbe09c14bc93b5817e9d) 2026-12-23 — Merge pull request #217 from Repere0/feat/projets-aides-refonte
 - [`78a70c5`](https://github.com/Repere0/Repere-Citoyen/commit/78a70c5dfa6d5c214434a3b688d81fa383133641) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
@@ -47,6 +47,4 @@ genere: true
 - [`ad0b138`](https://github.com/Repere0/Repere-Citoyen/commit/ad0b1383ea200ba012204d546573732044b3838c) 2026-12-23 — mesure : le plus grand élément est nommé à chaque passe
 - [`8cacceb`](https://github.com/Repere0/Repere-Citoyen/commit/8cacceba6958d17a452d761f168b3a7df7075645) 2026-12-23 — Merge branch 'feat/carte-partage' into feat/projets-aides-refonte
 - [`e4733a2`](https://github.com/Repere0/Repere-Citoyen/commit/e4733a26a932f2f504d55da29669d02da62e6e48) 2026-12-23 — main intégrée
-- [`cbba311`](https://github.com/Repere0/Repere-Citoyen/commit/cbba311fb1cb6e178e9d4d7abe021268cc17d940) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`becf9d5`](https://github.com/Repere0/Repere-Citoyen/commit/becf9d52f96dce06d002cb0fe86cf9c867d42016) 2026-12-23 — Collecte du 23/12/2026
 
