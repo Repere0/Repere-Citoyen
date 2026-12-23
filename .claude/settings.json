@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": ["mcp__mistral__depense", "mcp__mistral__demander_avis"],
+    "ask": ["Bash(git push *)", "Bash(git push)", "Bash(gh pr create *)"],
+    "deny": ["Bash(gh pr merge *)", "Bash(gh secret set *)", "Bash(gh secret delete *)", "Bash(gh workflow run *)", "Read(./.env)", "Read(./.env.*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/garde-agents.mjs"], "timeout": 10, "onFailure": "block" }
+        ]
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@
  *        changement doit se voir dans la PR) ;
  *     E4 un chemin cite dans CLAUDE.md ou une skill n'existe pas ;
  *     E5 une skill sans en-tete name/description, ou dont le nom differe du dossier.
+ *     E6 un agent sans en-tete, sans liste d'outils, ou qui aurait le droit d'ecrire.
  *   AVERTISSEMENTS (n'echouent pas) :
  *     A1 un chemin cite dans CONTEXTE_PROJET.md n'existe pas (le document garde
  *        volontairement une partie historique ; a relire, pas a corriger en aveugle) ;
@@ -113,6 +114,16 @@ for (const s of skills) {
   const desc = fm && fm[1].match(/^description:\s*(.+)$/m);
   if (!fm || !nom || !desc) erreurs.push(`E5 .claude/skills/${s}/SKILL.md : en-tete name/description manquant`);
   else if (nom[1].trim() !== s) erreurs.push(`E5 .claude/skills/${s}/SKILL.md : name « ${nom[1].trim()} » differe du dossier « ${s} »`);
+}
+
+/* ---------- E6 : en-tete et outils des agents ---------- */
+const agentsDir = join(RACINE, ".claude", "agents");
+for (const f of existsSync(agentsDir) ? readdirSync(agentsDir).filter(x => x.endsWith(".md")) : []) {
+  const fm = (lire(`.claude/agents/${f}`).match(/^---\n([\s\S]*?)\n---/) || [])[1] || "";
+  const champ = k => (fm.match(new RegExp(`^${k}:\\s*(.+)$`, "m")) || [])[1]?.trim();
+  if (champ("name") !== f.slice(0, -3) || !champ("description")) erreurs.push(`E6 .claude/agents/${f} : name (identique au fichier) et description obligatoires`);
+  /* Sans liste d'outils, un agent herite de tous : un relecteur pourrait ecrire. */
+  if (!champ("tools") || /\b(Edit|Write|NotebookEdit|Agent)\b/.test(champ("tools"))) erreurs.push(`E6 .claude/agents/${f} : outils a declarer, sans droit d'ecriture`);
 }
 
 /* ---------- A2 / A3 : dates ---------- */
