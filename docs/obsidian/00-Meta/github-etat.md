@@ -39,6 +39,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`becf9d5`](https://github.com/Repere0/Repere-Citoyen/commit/becf9d52f96dce06d002cb0fe86cf9c867d42016) 2026-12-23 — Collecte du 23/12/2026
+- [`0fde7b5`](https://github.com/Repere0/Repere-Citoyen/commit/0fde7b53b3768ea727013fdf2b3fc338088cbecb) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`f2718b9`](https://github.com/Repere0/Repere-Citoyen/commit/f2718b9ecdbedb55526d423ea085d2e1f06e3560) 2026-12-23 — Merge pull request #218 from Repere0/perf/index-scrutins
 - [`d607a38`](https://github.com/Repere0/Repere-Citoyen/commit/d607a3843d4f472ffbf95ede331920e19e2222a7) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`3626039`](https://github.com/Repere0/Repere-Citoyen/commit/36260391a9fcdceca03de9b1953d37262ac0d73c) 2026-12-23 — Merge pull request #220 from Repere0/perf/decalages
@@ -52,6 +54,4 @@ genere: true
 - [`a417746`](https://github.com/Repere0/Repere-Citoyen/commit/a4177468593ea5362d4f41b69d9e4d203b814200) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 - [`a8ddc5d`](https://github.com/Repere0/Repere-Citoyen/commit/a8ddc5de1538dd577615e92465d3ed20c6296877) 2026-12-23 — Merge pull request #209 from Repere0/mesure/lighthouse-production
 - [`e5168d8`](https://github.com/Repere0/Repere-Citoyen/commit/e5168d8c5e1655281bca4ffe627ef488dc239e5a) 2026-12-23 — Merge remote-tracking branch 'origin/main' into perf/assemblee-ecran
-- [`e6485f6`](https://github.com/Repere0/Repere-Citoyen/commit/e6485f6a890ed8bbdd1213aff32fe645feab6dcc) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`05c0585`](https://github.com/Repere0/Repere-Citoyen/commit/05c0585b27cfe15aaf5ba7d45ab89c6dc3fb3540) 2026-12-23 — main intégré
 
