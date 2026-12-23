@@ -94,16 +94,15 @@ const lireProfil = page => page.evaluate(() => JSON.parse(localStorage.getItem("
   const cles = await page.evaluate(() => Object.keys(localStorage));
   verifier(cles.every(k => k === "repere.profil" || k === "repere.departement"), "aucune autre clé de stockage (" + cles.join(", ") + ")");
   verifier(!demandees.some(u => /marie|H%C3%A9l/i.test(u)), "le prénom n'apparaît dans aucune adresse demandée (" + demandees.length + " requêtes)");
-  /* AU LANCEMENT SUIVANT, le voile de démarrage : bref, et il ne capte aucun geste. */
+  /* AU LANCEMENT SUIVANT (23/12/2026) : l'écran d'ouverture est dans la page ; il s'efface dès que l'application est dessinée,
+     sans capter de geste, et le voile animé ne le rejoue pas (il cachait 1,2 s de plus une page prête). */
   await page.goto(BASE + "/", { waitUntil: "commit" });
-  const voile = page.getByTestId("demarrage");
-  await voile.waitFor({ state: "attached", timeout: 10000 });
-  const pointeur = await voile.evaluate(e => getComputedStyle(e).pointerEvents);
+  await page.locator("#ouverture").waitFor({ state: "attached", timeout: 10000 });
+  await page.getByTestId("application").waitFor({ state: "attached", timeout: 10000 });
   const vu = Date.now();
-  await voile.waitFor({ state: "detached", timeout: 5000 });
-  const duree = Date.now() - vu;
-  verifier(pointeur === "none", "lancement suivant : le voile ne capte aucun geste (pointer-events " + pointeur + ")");
-  verifier(duree <= 1500, "lancement suivant : le voile part en 1,5 s au plus (" + duree + " ms)");
+  await page.locator("#ouverture").waitFor({ state: "detached", timeout: 5000 });
+  verifier(Date.now() - vu <= 1500, "lancement suivant : l'écran d'ouverture part en 1,5 s au plus (" + (Date.now() - vu) + " ms)");
+  verifier(await page.getByTestId("demarrage").count() === 0, "lancement suivant : aucun second voile par-dessus une page prête");
   verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
   await contexte.close();
 }
