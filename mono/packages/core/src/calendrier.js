@@ -20,6 +20,7 @@
  * A ; B »). Ils sont listes mot pour mot, sans doublon (au sens du texte), et sans le texte du
  * groupe lui-meme. Une description d'une autre forme (Senat) reste un texte libre. */
 import { dateFr } from "./format.js";
+import { partiesParis } from "./heure-paris.js";
 
 const AMORCE = /^(suite de la discussion|discussion)\s+/i;
 const PREFIXE_POINTS = /^Également à l'ordre du jour\s*:\s*/;
@@ -83,8 +84,7 @@ export function ageReleve(releve_le, maintenant) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(releve_le || ""));
   if (!m) return null;
   const now = maintenant instanceof Date ? maintenant : new Date();
-  const p = {};
-  for (const x of new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now)) p[x.type] = x.value;
+  const p = partiesParis(now);
   const auj = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day));
   const rel = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return Math.round((auj - rel) / 864e5);
