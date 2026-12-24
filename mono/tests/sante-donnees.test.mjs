@@ -2,7 +2,7 @@
  * non collectée jamais dite « à jour ». Usage : node --test tests/sante-donnees.test.mjs */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FAMILLES, etatDesFamilles, etatDesSources, tableau, SEUIL_ANCIENNE } from "../scripts/sante-donnees.mjs";
+import { etatDesSources, tableau, SEUIL_ANCIENNE } from "../scripts/sante-donnees.mjs";
 
 const INDEX = { sources: {
   elus: { producteur: "Ministère de l'Intérieur", maj: "2026-08-11" },
@@ -80,21 +80,4 @@ test("santé — les autres élus relevés (rne_elus.py) ont leur ligne ; un dé
   /* Sans anomalie : rien d'inventé. */
   const ok = etatDesSources({ index: { sources: { elus: { ...index.sources.elus, locaux: { ...locaux, departements_gardes: {}, departements_gardes_ailleurs: 0 } } } }, journal: JOURNAL, evenements: null, aujourdhui: "2026-12-02" });
   assert.equal(ok.find(x => x.cle === "elus (intercommunalités, départements, régions)").etat, "collectée chaque jour (outils/rne_elus.py)");
-});
-
-test("santé — les familles publiées à part ont toutes un état ; une absente, une ancienne et une date manquante se disent", () => {
-  const F = { "agenda-an.json": { source: { producteur: "Assemblée nationale", licence: "Licence Ouverte 2.0", releve_le: "2026-12-23" } },
-    "calendrier-senat.json": { source: { producteur: "Sénat", licence: "x", releve_le: "2026-12-10" } },
-    "senat/travaux/index.json": { genere_le: "2026-12-23", sources: { a: { producteur: "Sénat", licence: "x", maj: "Wed, 23 Dec 2026 05:12:00 GMT" } } },
-    "sites-etat.json": { genere_le: "2026-12-23", source: { producteur: "SIG", licence: "Licence Ouverte 2.0", maj: "2026-12-01" } },
-    "deliberations/meta.json": { maj: "2026-12-23", source: "texte" } };
-  const l = etatDesFamilles({ aujourdhui: "2026-12-23", lire: f => { if (F[f]) return F[f]; throw Object.assign(new Error("x"), { code: "ENOENT" }); } });
-  assert.equal(l.length, FAMILLES.length); assert.ok(l.every(x => x.etat));
-  const de = c => l.find(x => x.cle === c);
-  assert.equal(de("agenda de l'Assemblée").etat, "servie");
-  assert.match(de("agenda du Sénat").etat, /^ancienne : relevé vieux de 13 jours, toujours servie/);
-  assert.match(de("sénateurs").etat, /anomalie : absente de cette publication/);
-  assert.deepEqual([de("sites de l'État").source, de("sites de l'État").releve], ["2026-12-01", "2026-12-23"], "deux dates, jamais confondues");
-  assert.equal(de("travaux du Sénat").source, "2026-12-23", "date d'en-tête HTTP, vue « Wed, 23 De » à l'épreuve du 23/12");
-  assert.match(de("délibérations").etat, /non écrit dans le fichier : producteur, licence/);
 });

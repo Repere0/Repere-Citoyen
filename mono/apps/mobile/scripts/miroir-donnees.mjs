@@ -16,6 +16,8 @@ export const FICHIERS = [
   "demarches-etat.json",
   /* 22/12/2026 : quelques sites de l'État (SIG). */
   "sites-etat.json",
+  /* 24/12/2026 : l'état de chaque famille de données (écran « Sources »). */
+  "etat-donnees.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
   /* 12/11/2026 : les photos des candidats (ADR 0008) sont produites par la chaine, pas versionnees : sans cette
