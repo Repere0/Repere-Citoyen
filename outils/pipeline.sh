@@ -535,6 +535,9 @@ rm -rf site_engendre
   # deux installations distinctes.
   # ETAT DES DONNEES (24/12/2026, porteur, P0) : statut de chaque famille (delai, source, releve, volume), publie avec les
   # donnees et montre par l'ecran « Sources ». Apres toutes les collectes, avant la construction. N'arrete jamais la chaine.
+  # COUVERTURE (24/12/2026, porteur, Bloc 3) : ce que Repere a pour chaque commune, relu dans les fichiers a publier.
+  node scripts/couverture-idf.mjs ./data \
+    || avertir "couverture des communes non refaite - la publication continue"
   node scripts/etat-donnees.mjs ./data \
     || avertir "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run"
   npx playwright install --with-deps chromium

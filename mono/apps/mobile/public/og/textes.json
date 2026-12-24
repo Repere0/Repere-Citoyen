@@ -43,6 +43,10 @@
   "Sources et dates",
   "Producteur, licence et date de chaque donnée"
  ],
+ "donnees-etat": [
+  "Couverture des données",
+  "Refait à chaque publication, à partir des données servies"
+ ],
  "soutenir": [
   "Soutenir Repère",
   "Projet indépendant, sans publicité ni traceur"

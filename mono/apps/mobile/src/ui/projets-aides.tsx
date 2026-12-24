@@ -24,6 +24,7 @@ import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { accentsAjoutes, apercuProjets, donneesIncompletes, filtrerProjets, themeProjet, themesPresents, titreProjet, totalAides, type Projet } from "../lib/projets";
+import { Puce, Rangee } from "./puces";
 import { LienFleche } from "./liens-premium";
 import { BulleSource, PastilleSource } from "./source";
 import { PartagerCarte } from "./partage/bouton-partage";
@@ -97,28 +98,6 @@ function BarrePart({ part }: { part: number | null }) {
         <View style={{ width: `${Math.max(2, part)}%`, height: 6, borderRadius: 3, backgroundColor: couleurs.encre }} />
       </View>
       <Text style={TYPO.micro}>{`${part} % du coût`}</Text>
-    </View>
-  );
-}
-
-/* ---------------------------------------------------------------- une puce de filtre */
-function Puce({ texte, on, onPress, etiquette }: { texte: string; on: boolean; onPress: () => void; etiquette?: string }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={etiquette ?? texte}
-      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille,
-        borderWidth: on ? 0 : 1, borderColor: couleurs.trait, backgroundColor: on ? couleurs.encre : couleurs.carte, ...enfonce(pressed) })}>
-      <Text style={{ fontSize: 14, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{texte}</Text>
-    </Pressable>
-  );
-}
-function Rangee({ titre, children }: { titre: string; children: ReactNode }) {
-  /* Téléphone : une rangée qui glisse ; écran large : les puces passent à la ligne, toutes visibles. */
-  const large = useWindowDimensions().width >= 700;
-  return (
-    <View style={{ gap: PAS }}>
-      <Text style={TYPO.micro}>{titre}</Text>
-      {large ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{children}</View>
-        : <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }}>{children}</ScrollView>}
     </View>
   );
 }

@@ -7,6 +7,8 @@ import { LIBELLE_STATUT, dateFr, jourParis, statutFamille } from "@repere/core";
 import { chargerEtatDonnees } from "../lib/donnees";
 import { Carte, LienSortant } from "../lib/composants";
 import { CIBLE, PAS, POLICE, TYPO, couleurs } from "../lib/theme";
+import { router } from "expo-router";
+import { LienFleche } from "./liens-premium";
 import { enfonce } from "./mouvement";
 
 type Famille = { cle: string; nom: string; producteur: string | null; licence: string | null; url: string | null; source: string | null; releve: string | null; delai: number; volume: { fichiers: number; octets: number } };
@@ -40,6 +42,7 @@ export function EtatDonnees() {
           {l.url && /^https:\/\//.test(l.url) ? <LienSortant url={l.url} texte="Voir la source" etiquette={`Voir la source : ${l.nom}`} /> : null}
         </View>
       ))}
+      <LienFleche role="link" texte="Voir ce que Repère a pour chaque commune" onPress={() => router.push("/donnees-etat")} />
       <Pressable testID="etat-donnees-toutes" onPress={() => setToutes(v => !v)} accessibilityRole="button" accessibilityState={{ expanded: toutes }} aria-expanded={toutes}
         style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start" }, pressed && enfonce(true)]}>
         <Text style={TYPO.lien}>{toutes ? "Replier la liste" : `Voir les ${lignes.length} familles`}</Text>

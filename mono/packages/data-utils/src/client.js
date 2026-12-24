@@ -203,6 +203,7 @@ export function adresseAgregatsRegionaux() { return `${BASE_DONNEES}/agregats-re
 /* Sites des mairies d'Ile-de-France (D28, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
 export function adresseSitesEtat() { return `${BASE_DONNEES}/sites-etat.json`; }
 export function adresseEtatDonnees() { return `${BASE_DONNEES}/etat-donnees.json`; }
+export function adresseCouverture() { return `${BASE_DONNEES}/couverture-idf.json`; }
 export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
 export function adresseMairies() { return `${BASE_DONNEES}/mairies-idf.json`; }
 /* L'actu locale hebdomadaire des communes pilotes (D29-D31, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
@@ -801,6 +802,10 @@ export async function chargerActuellesRss({ delaiMs = 8000 } = {}) {
 /* L'état de chaque famille de données (24/12/2026) : lu à l'ouverture de l'écran « Sources » seulement. */
 export async function chargerEtatDonnees({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:ETA", adresseEtatDonnees(), delaiMs);
+}
+/* La couverture de chaque commune (24/12/2026) : un fichier pour la région, lu à l'ouverture de son écran seulement. */
+export async function chargerCouverture({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:COU", adresseCouverture(), delaiMs);
 }
 /* Les démarches de l'État (22/12/2026) : un fichier national, lu à l'ouverture de l'écran seulement. */
 export async function chargerDemarches({ delaiMs = 8000 } = {}) {

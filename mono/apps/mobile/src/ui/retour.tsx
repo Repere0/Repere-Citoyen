@@ -18,7 +18,7 @@ const NOMS: Record<string, string> = {
   index: "Accueil", "chez-vous": LIBELLES.aujourdhui, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
   "a-venir": LIBELLES.calendrier, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
   vote: "Votre député", scrutins: "Le Parlement", demarches: "Démarches de l'État", dictionnaire: "Dictionnaire", procedure: "La procédure",
-  actus: "Actualités", "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources,
+  actus: "Actualités", "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources, "donnees-etat": "Couverture des données",
   faq: "Questions", "a-propos": "À propos", recherche: "Recherche", "repere-du-jour": "Repère du jour",
   quiz: "Quiz", partager: "Partager", soutenir: "Soutenir", confidentialite: "Confidentialité",
   "confort-lecture": "Confort de lecture",

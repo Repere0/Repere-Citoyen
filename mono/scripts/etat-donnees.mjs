@@ -45,6 +45,7 @@ export const REGISTRE = [
 /* Servis, mais sans délai de collecte : la raison est écrite. Un fichier servi qui n'est ni ici ni au registre fait échouer un test. */
 export const SANS_DELAI = {
   "index.json": "sommaire des autres familles", "empreintes.json": "contrôle technique des fichiers", "etat-donnees.json": "ce tableau",
+  "couverture-idf.json": "refait à chaque publication à partir des autres familles",
   "evenements.json": "fil éditorial, relu à la main", "resumes-clairs.json": "textes relus à la main",
   "presidentielle-2027/": "relevé et relu à la main, chaque fait porte sa date",
   "actuelles-rss.json": "flux des mairies, publication éteinte par défaut", "actus-hebdo.json": "flux des mairies, publication éteinte par défaut",
