@@ -74,3 +74,9 @@ test("en ligne de commande : le fichier est écrit, une famille bloquée avertit
   const chaine = fs.readFileSync("../outils/pipeline.sh", "utf8");
   assert.ok(chaine.indexOf("etat-donnees.mjs") > chaine.indexOf("collecte-rss-mairies.mjs") && chaine.indexOf("etat-donnees.mjs") < chaine.indexOf("  pnpm build\n"), "après les collectes, avant la construction");
 });
+
+test("plusieurs sources (délibérations) : l'adresse est sur chaque ligne, son absence d'en-tête n'est pas un défaut ; ailleurs, si", () => {
+  const sans = { source: { ...S, url: null } };
+  assert.deepEqual(de(base({ "deliberations/meta.json": sans }), "deliberations").raisons, []);
+  assert.match(de(base({ "senateurs.json": sans }), "senateurs").raisons[0], /adresse de la source/);
+});

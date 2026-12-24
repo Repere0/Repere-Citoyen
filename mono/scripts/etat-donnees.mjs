@@ -26,7 +26,7 @@ export const REGISTRE = [
   { cle: "circonscriptions", nom: "Circonscriptions législatives", de: index("circonscriptions"), delai: 30, ou: [] },
   { cle: "paris", nom: "Paris par arrondissement", de: fichier("paris-arrondissements.json"), delai: 14, ou: ["paris-arrondissements.json"] },
   { cle: "mairies", nom: "Sites des mairies", de: fichier("mairies-idf.json"), delai: 45, ou: ["mairies-idf.json"] },
-  { cle: "deliberations", nom: "Délibérations", de: fichier("deliberations/meta.json"), delai: 14, ou: ["deliberations/"] },
+  { cle: "deliberations", nom: "Délibérations", de: fichier("deliberations/meta.json"), delai: 14, sources_multiples: true, ou: ["deliberations/"] },
   { cle: "chomage", nom: "Chômage au sens du recensement", de: fichier("insee-idf.json"), delai: 45, ou: ["insee-idf.json"] },
   { cle: "deputes", nom: "Députés", de: index("deputes"), delai: 7, ou: ["deputes.json"] },
   { cle: "groupes", nom: "Groupes politiques des députés", de: fichier("deputes-groupes.json"), delai: 7, ou: ["deputes-groupes.json"] },
@@ -61,8 +61,8 @@ const JOURNAL = { circonscriptions: "circos_min", deputes: "organes_an", scrutin
 export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
   const essayer = f => { try { return { o: lire(f) }; } catch (e) { return { erreur: e.code === "ENOENT" ? "absente de cette publication" : "fichier illisible" }; } };
   const ix = essayer("index.json");
-  const familles = REGISTRE.map(({ cle, nom, de, delai, delai_source = null, ou }) => {
-    const base = { cle, nom, delai, delai_source, volume: volume(ou) };
+  const familles = REGISTRE.map(({ cle, nom, de, delai, delai_source = null, sources_multiples, ou }) => {
+    const base = { cle, nom, delai, delai_source, sources_multiples, volume: volume(ou) };
     const lu = de.index ? { o: ix.o?.sources?.[de.index] || null, erreur: ix.erreur || (ix.o?.sources?.[de.index] ? null : "absente de cette publication") } : essayer(de.fichier);
     if (lu.erreur || !lu.o) return { ...base, producteur: null, licence: null, url: null, source: null, releve: null, absente: lu.erreur || "fichier vide" };
     const o = lu.o;
