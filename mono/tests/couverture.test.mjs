@@ -43,3 +43,13 @@ test("le fichier : toutes les communes, celles absentes du répertoire comprises
   assert.deepEqual(o.departements["77"]["77288"], { nom: "Melun", maire: 1, exercices: [2024, 2025], projets: 2, delib: { n: 3, de: "2019-01-01", a: "2026-12-01", ecart: 275 } });
   assert.deepEqual(o.departements["77"]["77021"], { nom: "Barbey", maire: 0, exercices: [], projets: 1, delib: null });
 });
+
+test("une commune sans maire à la source garde ses comptes et son député (Villecresnes, 24/12/2026)", async () => {
+  const { fichesSansMaire } = await import("../scripts/extract-html.js");
+  const paquets = new Map([["94", { communes: { 94016: { nom: "Cachan" } } }], ["01", { communes: {} }]]);
+  const r = fichesSansMaire({ officiels: { noms: { 94016: "Cachan", 94075: "Villecresnes", 94999: "Sans rien", "01001": "Ailleurs" } }, paquets,
+    comptes: { 94075: { ex: { 2025: [1] } }, "01001": { ex: {} } }, circos: { 94075: 3 }, beta: ["94"], interco: () => null });
+  assert.deepEqual(r, ["94075"]);
+  assert.deepEqual(paquets.get("94").communes["94075"], { nom: "Villecresnes", maire: null, adjoints: null, circo: 3, comptes: { 2025: [1] }, agglo: null, canton: null });
+  assert.equal(paquets.get("94").communes["94016"].nom, "Cachan"); assert.ok(!paquets.get("94").communes["94999"] && !paquets.get("01").communes["01001"]);
+});

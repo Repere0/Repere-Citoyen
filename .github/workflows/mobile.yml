@@ -246,6 +246,7 @@ jobs:
           p apps/mobile/tests/sans-js-web.mjs http://localhost:8811
           p apps/mobile/tests/etat-donnees-web.mjs http://localhost:8811
           p apps/mobile/tests/donnees-etat-web.mjs http://localhost:8811
+          p apps/mobile/tests/commune-sans-maire-web.mjs http://localhost:8811
           p apps/mobile/tests/paris-unites-web.mjs http://localhost:8811
           # 16/12/2026 (brief UI/UX, chantier 1) : un titre court qui dépasse deux lignes (police 24 px, 320 px) a « Lire tout ».
           p apps/mobile/tests/titres-mesure-web.mjs http://localhost:8811
