@@ -50,7 +50,7 @@ for (const w of [390, 1440]) for (const age of [0, 3]) {
   };
   await voir(BASE + "/scrutins?mode=qe", "Questions écrites", "questions écrites");
   await voir(BASE + "/scrutins?mode=qag", "Questions au Gouvernement", "questions au Gouvernement");
-  await voir(fiche, "Questions écrites", "questions d'un député", () => page.getByRole("button", { name: /^Questions écrites posées/ }).click());
+  await voir(fiche, "Questions écrites", "questions d'un député", () => page.getByRole("button", { name: /^Questions écrites au Gouvernement/ }).click());
   await voir(BASE + "/elus", "Liste des sénateurs", "annuaire, filtre Sénateurs", () => page.getByRole("tab", { name: "Sénateurs" }).click());
   await voir(BASE + "/senateur?m=" + MAT.a, "Photo", "photo d'un sénateur");
   await voir(BASE + "/senateur?m=" + MAT.a, "Travaux du Sénat", "fiche d'un sénateur");

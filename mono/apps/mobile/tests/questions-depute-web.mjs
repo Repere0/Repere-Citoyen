@@ -42,23 +42,25 @@ for (const [vue, taille] of [["mobile", { width: 390, height: 844 }], ["ordinate
   const erreurs = []; page.on("pageerror", e => erreurs.push(e.message));
 
   await page.goto(fiche("Arnaud Saint-Martin"), { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  const bouton = page.getByRole("button", { name: /^Questions écrites posées/ });
-  verifier(await bouton.count() === 1, `${vue} : la fiche du député a une section « Questions écrites posées »`);
+  const bouton = page.getByRole("button", { name: /^Questions écrites au Gouvernement/ });
+  verifier(await bouton.count() === 1, `${vue} : la fiche du député a une section « Questions écrites au Gouvernement »`);
   verifier(demandes === 0 && await page.getByTestId("questions-depute").count() === 0, `${vue} : fermée, l'index n'est pas demandé (${demandes} demande)`);
   if (!await bouton.count()) { await ctx.close(); continue; }
   await bouton.click(); await page.waitForTimeout(1200);
   const items = page.getByTestId("question-depute");
-  verifier(await items.count() === 4, `${vue} : ouverte, ses 4 questions et seulement elles (${await items.count()})`);
+  verifier(await items.count() === 3, `${vue} : ouverte, ses 3 dernières questions et seulement elles (${await items.count()})`);
   const textes = await items.allInnerTexts();
   const analyses = attendues.map(q => q.analyse).filter(Boolean);
   verifier(textes.every(t => analyses.some(a => t.includes(a))), `${vue} : chaque ligne est une de ses questions (aucune d'un autre député)`);
   verifier(textes.every(t => /\d{1,2}(er)? \p{L}+ 20\d\d/u.test(t) && !/20\d\d-\d\d-\d\d/.test(t)), `${vue} : dates en toutes lettres`);
-  verifier(await page.getByTestId("questions-depute").getByRole("link", { name: /La question n° .*site externe/ }).count() === 4, `${vue} : chaque question renvoie à son texte officiel`);
+  verifier(await page.getByTestId("questions-depute").getByRole("link", { name: /La question n° .*site externe/ }).count() === 3, `${vue} : chaque question renvoie à son texte officiel`);
   verifier(/Source : Assemblée nationale/.test(await page.getByTestId("questions-depute").innerText()), `${vue} : la source est écrite`);
+  const bloc = await page.getByTestId("questions-depute").innerText();
+  verifier(!/\d+ questions?/.test(bloc) && /Toutes les questions écrites/.test(bloc), `${vue} : aucun nombre de questions, un lien vers toutes`);
   if (CAPTURES) { await page.getByTestId("questions-depute").scrollIntoViewIfNeeded(); await page.screenshot({ path: `${CAPTURES}/questions-depute-${vue}.png` }); }
 
   await page.goto(fiche("Sylvain Maillard"), { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByRole("button", { name: /^Questions écrites posées/ }).click(); await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: /^Questions écrites au Gouvernement/ }).click(); await page.waitForTimeout(1200);
   verifier(await page.getByTestId("question-depute").count() === 0 && /Aucune question écrite/.test(await page.getByTestId("questions-depute-aucune").innerText()),
     `${vue} : un député sans question : une phrase vraie, aucune ligne inventée`);
   verifier(erreurs.length === 0, `${vue} : aucune erreur JavaScript ${erreurs[0] || ""}`);
@@ -74,7 +76,7 @@ for (const [vue, taille] of [["mobile", { width: 390, height: 844 }], ["ordinate
   await ctx.route(/\/data\/questions-ecrites-index\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ancien) }));
   const page = await ctx.newPage();
   await page.goto(fiche("Arnaud Saint-Martin"), { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByRole("button", { name: /^Questions écrites posées/ }).click(); await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: /^Questions écrites au Gouvernement/ }).click(); await page.waitForTimeout(1200);
   const corps = await page.locator("body").innerText();
   verifier(!/Aucune question écrite/.test(corps) && await page.getByTestId("questions-depute-non-reliees").count() === 1,
     "index sans identifiant d'auteur : pas de « aucune question » (faux), une phrase qui dit pourquoi");
