@@ -8,8 +8,7 @@
  *   - 320 px de large, soit 400 % de zoom : un champ de saisie rétrécit au lieu de pousser la page. */
 const HAUT = 72, BARRE = 104;
 export const REGLES_ACCESSIBILITE = [
-  ":root{--focus:#FAFAFA}",
-  ":focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px!important}",
+  ":focus-visible{outline:2px solid var(--focus,currentColor)!important;outline-offset:2px!important}",
   /* Le conteneur que « Aller au contenu » reçoit n'est pas une commande : pas d'anneau autour de toute la page. */
   '[role="main"]:focus-visible{outline:none!important}',
   `[role="main"],[data-defilement]{scroll-padding:${HAUT}px 0 ${BARRE}px}`,
