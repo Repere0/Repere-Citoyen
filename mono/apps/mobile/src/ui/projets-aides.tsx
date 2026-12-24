@@ -18,12 +18,12 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { correspond, euros, financementProjet, montantCourt, motsCible, motsRecherche, NOTE_FINANCEMENT, noteRattachement, phraseProjetLocal } from "@repere/core";
+import { correspond, dateFr, euros, financementProjet, montantCourt, motsCible, motsRecherche, NOTE_FINANCEMENT, noteRattachement, phraseProjetLocal } from "@repere/core";
 import { Carte, Vide } from "../lib/composants";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { accentsAjoutes, apercuProjets, filtrerProjets, themeProjet, themesPresents, titreProjet, totalAides, type Projet } from "../lib/projets";
+import { accentsAjoutes, apercuProjets, donneesIncompletes, filtrerProjets, themeProjet, themesPresents, titreProjet, totalAides, type Projet } from "../lib/projets";
 import { LienFleche } from "./liens-premium";
 import { BulleSource, PastilleSource } from "./source";
 import { PartagerCarte } from "./partage/bouton-partage";
@@ -148,7 +148,9 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
   const f = financementProjet(p), th = themeProjet(p.intitule), titre = titreProjet(p.intitule), m = montantCourt(p.subvention);
   const rond = { minHeight: CIBLE, minWidth: CIBLE, alignItems: "center" as const, justifyContent: "center" as const };
   const carte = { etiquette: `Partager : ${titre}`, repli: `${titre}\n${phraseProjetLocal(p, nom)}`,
-    rendu: (ref: Parameters<typeof ProjetStory>[0]["refCarte"]) => <ProjetStory refCarte={ref} commune={nom} annee={p.annee} montant={m ? m.texte : euros(p.subvention)} titre={titre} part={f ? f.partPct : null} /> };
+    rendu: (ref: Parameters<typeof ProjetStory>[0]["refCarte"]) => <ProjetStory refCarte={ref} commune={nom} annee={p.annee} montant={euros(p.subvention)} titre={titre}
+      aide={nomDe(p.dispositif)} cout={f && f.cout ? euros(f.cout) : ""} part={f ? f.partPct : null} maj={source && source.maj ? dateFr(source.maj) : ""} /> };
+  const manque = donneesIncompletes(p, source);
   return (
     <View testID="fiche-projet" style={{ flex: 1, backgroundColor: couleurs.sol }}>
       <View style={{ width: "100%", maxWidth: 760, alignSelf: "center", flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 3 }}>
@@ -157,7 +159,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
           <Text style={[TYPO.corps, { color: couleurs.encre }]}>Tous les projets</Text>
         </Pressable>
         <View style={{ flex: 1 }} />
-        <PartagerCarte enTete {...carte} />
+        {manque ? null : <PartagerCarte enTete {...carte} />}
         <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer les projets" style={({ pressed }) => ({ ...rond, ...enfonce(pressed) })}>
           <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </Pressable>
@@ -189,6 +191,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
           {/* La phrase du site, mot pour mot (meme-verite.mjs). */}
           <Text style={TYPO.corps}>{phraseProjetLocal(p, nom)}</Text>
           <Text style={TYPO.note}>{`Aide : ${nomDe(p.dispositif)}.`}</Text>
+          {manque ? <Text testID="projet-incomplet" style={TYPO.note}>{`Données incomplètes : ${manque}. Repère ne propose pas de carte à partager pour ce projet.`}</Text> : null}
           {noteRattachement(p) ? <Text style={TYPO.note}>{noteRattachement(p)}</Text> : null}
           <Text style={TYPO.micro}>{"Intitulé officiel : "}<Text style={{ color: couleurs.encre }}>{`« ${p.intitule} »`}</Text>{accentsAjoutes(p.intitule) ? " (accents ajoutés par Repère dans le titre)." : "."}</Text>
           <Text style={TYPO.micro}>{`Thème « ${th.theme} » : attribué par Repère d'après l'intitulé.`}</Text>
