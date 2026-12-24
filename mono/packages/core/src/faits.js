@@ -33,6 +33,11 @@ export function ancienneCommune(p) {
   return p.ancienne_commune || `l'ancienne commune ${p.ancien_code}`;
 }
 export function noteRattachement(p) {
+  /* 24/12/2026 (#256) : le code publié n'existe pas ; outils/projets_etat.py a rattaché la ligne d'après le nom exact. */
+  if (p && typeof p.code_publie === "string") {
+    const code = p.code_publie ? `sous le code ${p.code_publie}, qui n'est celui d'aucune commune` : "sans code de commune";
+    return `La source publie ce projet ${code}. Repère l'a rattaché d'après le nom de la commune, écrit à côté.`;
+  }
   const a = ancienneCommune(p);
   return a ? `Engagé pour ${a}, commune aujourd'hui rattachée à celle-ci.` : null;
 }

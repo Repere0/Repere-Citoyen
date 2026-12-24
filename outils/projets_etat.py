@@ -37,6 +37,16 @@ QUATRE REFUS, ET ILS SONT LA RAISON D'ETRE DU SCRIPT :
      SIREN donnerait 75001, c'est-a-dire le 1er arrondissement, et il aurait
      donc ete faux. Toute autre ligne sans code INSEE reste refusee.
 
+     Un code qui n'existe pas, ou qui manque a cote d'un beneficiaire de type
+     « commune » (24/12/2026, #256), est un autre cas.
+     Mesure sur les exercices 2018 a 2025 : « 75000 », « 92300 », « 92420 »…
+     ne sont le code d'aucune commune, mais la source ecrit a cote le nom du
+     beneficiaire. On rattache si ce nom est EXACTEMENT (accents, casse et
+     tirets mis a part) celui d'une seule commune du departement annonce ; la
+     ligne garde le code publie, et l'ecran le dit. Un nom approchant, ou un
+     beneficiaire qui n'est pas une commune (« Office national des forets »),
+     est refuse et compte.
+
   4. On n'ecrit rien qui n'ait producteur, licence, adresse et date de relevé.
 
 CE QU'ON N'AJOUTE PAS. Aucun montant par habitant, aucun total par commune
@@ -47,7 +57,7 @@ Usage :  python3 outils/projets_etat.py [racine du depot]
          python3 outils/projets_etat.py --test     (autotest, sans reseau)
 Sortie : 0 si le releve est a jour, 1 sinon.
 """
-import io, os, sys, csv, json, datetime, urllib.request
+import io, os, re, sys, csv, json, datetime, unicodedata, urllib.request
 
 RACINE = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "."
 AUJ = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
@@ -103,6 +113,32 @@ def entier(v):
         return None
 
 
+def nu(nom):
+    """« Levallois-perret », « LEVALLOIS PERRET » : meme nom ; « Brosse-montceaux (la) » : « La Brosse-Montceaux »."""
+    nom = re.sub(r"^(.*\S)\s*\((la|le|les|l')\)$", r"\2 \1", (nom or "").strip(), flags=re.I)
+    t = unicodedata.normalize("NFD", nom or "").encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z]+", " ", t.lower()).strip()
+
+
+def referentiel():
+    """Le Code officiel geographique du depot : codes valides, et code par (departement, nom)."""
+    global _REF
+    if _REF is None:
+        chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mono", "scripts", "noms-communes.json")
+        d = json.load(io.open(chemin, encoding="utf-8"))
+        par_nom = {}
+        for code, nom in d["noms"].items():
+            par_nom.setdefault((code[:2], nu(nom)), []).append(code)
+        # Un ancien code dont le successeur a change de departement (« 78027 », Seine-et-Oise) n'est plus valide ici.
+        anciens = {c for c, s in d["successeurs"].items() if s["code"][:2] == c[:2]}
+        _REF = (set(d["noms"]) | anciens, par_nom)
+    return _REF
+
+
+_REF = None
+NON_RECONNUS = []                               # ecrits au journal : un refus se verifie
+
+
 def retenir(ligne, refus):
     """Une ligne de la source -> un projet rattache, ou None avec un motif compte.
 
@@ -114,12 +150,26 @@ def retenir(ligne, refus):
         return None                              # hors beta : ni retenu ni refuse
 
     insee = (ligne.get("beneficiaire_code_insee") or "").strip()
+    publie = None
+    connus, par_nom = referentiel()
+    genre = (ligne.get("beneficiaire_type") or "").strip()
+    memes = par_nom.get((dep[1:], nu(ligne.get("beneficiaire_nom"))), []) if genre == "commune" else []
+    # Vu a la source le 24/12/2026 : le code officiel ecrit dans la colonne du NOM (« 77083 »), celle du code ne portant
+    # pas un code (vide, ou autre chose : les deux colonnes ont l'air interverties sur ces lignes).
+    # Un arrondissement de Paris (75111) est une partie de la commune 75056 : ses projets sont ceux de la Ville.
+    ecrit = (ligne.get("beneficiaire_nom") or "").strip()
+    if not re.match(r"^\d[\dAB]\d{3}$", insee) and genre == "commune" and re.match(r"^\d{5}$", ecrit):
+        insee = "75056" if re.match(r"^751(0[1-9]|1\d|20)$", ecrit) else ecrit
     if len(insee) != 5 or not insee[:2].isdigit():
         cle = ((ligne.get("beneficiaire_siren") or "").strip(),
                (ligne.get("beneficiaire_type") or "").strip(),
                (ligne.get("beneficiaire_nom") or "").strip())
         insee = RATTACHEMENTS.get(cle, "")
+        if not insee and len(memes) == 1:        # refus 3, second cas : une commune nommee, sans code
+            publie, insee = "", memes[0]
         if not insee:
+            if genre == "commune":
+                NON_RECONNUS.append("%s, code « %s » (%s)" % (cle[2], ligne.get("beneficiaire_code_insee") or "", dep))
             refus.setdefault(cle[1] or "type absent", 0)
             refus[cle[1] or "type absent"] += 1
             return None
@@ -128,6 +178,14 @@ def retenir(ligne, refus):
         refus.setdefault("code INSEE hors de son departement", 0)
         refus["code INSEE hors de son departement"] += 1
         return None
+
+    if insee not in connus:                      # refus 3, second cas : voir en tete
+        if len(memes) != 1:
+            NON_RECONNUS.append("%s, code %s (%s)" % (ligne.get("beneficiaire_nom"), insee, dep))
+            refus.setdefault("code INSEE inexistant, nom non reconnu", 0)
+            refus["code INSEE inexistant, nom non reconnu"] += 1
+            return None
+        publie, insee = insee, memes[0]
 
     intitule = (ligne.get("intitule") or "").strip()
     subvention = entier(ligne.get("subvention"))
@@ -147,6 +205,8 @@ def retenir(ligne, refus):
     cout = entier(ligne.get("cout_ht") or ligne.get("cou_ht"))
     if cout:
         projet["cout"] = cout
+    if publie is not None:
+        projet["code_publie"] = publie
     return projet
 
 
@@ -258,6 +318,10 @@ def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees, lus_ex=EXERCICES
     print("lignes lues                %d sur %s" % (lus, " + ".join(lus_ex)))
     print("projets retenus            %d, repartis sur %d communes"
           % (total, len(par_commune)))
+    corriges = [p for v in par_commune.values() for p in v if "code_publie" in p]
+    if NON_RECONNUS:
+        print("communes non reconnues : " + " ; ".join(sorted(set(NON_RECONNUS))))
+    print("codes corriges d'apres le nom  %d" % len(corriges))
     if licence and "lov2" not in licence.lower() and "ouverte" not in licence.lower():
         print("::warning::la licence annoncee par le catalogue a change : %s" % licence)
     for motif, n in sorted(refus.items(), key=lambda x: -x[1]):
@@ -344,6 +408,64 @@ CAS = [
       "subvention": "150000"},
      {"insee": "95127", "annee": 2024, "dispositif": "DSIL",
       "intitule": "Renovation thermique du gymnase", "subvention": 150000}),
+
+    # 24/12/2026 (#256), lignes lues a la source par l'API tabulaire de data.gouv.fr.
+    ("75000 n'est le code d'aucune commune, le nom est « Paris » : rattache, et le code publie est garde",
+     {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "075",
+      "beneficiaire_nom": "Paris", "beneficiaire_code_insee": "75000",
+      "intitule": "Réaménagement de l'axe Marx-Dormoy", "cout_ht": 37961243, "subvention": 5773507},
+     {"insee": "75056", "annee": 2023, "dispositif": "DSIL",
+      "intitule": "Réaménagement de l'axe Marx-Dormoy", "subvention": 5773507, "cout": 37961243, "code_publie": "75000"}),
+    ("meme code, mais l'Office national des forêts : refuse, ce n'est pas la Ville",
+     {"exercice": 2022, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "075",
+      "beneficiaire_nom": "Office national des forêts", "beneficiaire_code_insee": "75000",
+      "intitule": "Rendre les forets accessibles", "subvention": 200000},
+     None),
+    ("code inconnu, nom ecrit autrement (« Levallois-perret ») : rattache",
+     {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "092",
+      "beneficiaire_nom": "Levallois-perret", "beneficiaire_code_insee": "92300",
+      "intitule": "Micro-folies", "subvention": 32000},
+     {"insee": "92044", "annee": 2023, "dispositif": "DSIL", "intitule": "Micro-folies",
+      "subvention": 32000, "code_publie": "92300"}),
+    ("commune nommee sans aucun code : rattachee, et l'absence de code est gardee",
+     {"exercice": 2025, "dispositif": "DETR", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "MELUN", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77288", "annee": 2025, "dispositif": "DETR", "intitule": "Ecole", "subvention": 1000, "code_publie": ""}),
+    ("article ecrit apres le nom, sans code : reconnu",
+     {"exercice": 2022, "dispositif": "DETR", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "Brosse-montceaux (la)", "beneficiaire_code_insee": "",
+      "intitule": "Fenetres", "subvention": 1000},
+     {"insee": "77054", "annee": 2022, "dispositif": "DETR", "intitule": "Fenetres", "subvention": 1000, "code_publie": ""}),
+    ("code officiel ecrit dans la colonne du nom : lu tel quel",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "77083", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77083", "annee": 2019, "dispositif": "DSIL", "intitule": "Ecole", "subvention": 1000}),
+    ("colonnes interverties, le nom a la place du code : lu aussi",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "77083", "beneficiaire_code_insee": "Champs-sur-Marne",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77083", "annee": 2019, "dispositif": "DSIL", "intitule": "Ecole", "subvention": 1000}),
+    ("« Non renseigné » : refuse",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "093",
+      "beneficiaire_nom": "Non renseigné", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     None),
+    ("code inconnu et nom approchant : refuse, on ne devine pas",
+     {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "092",
+      "beneficiaire_nom": "Levallois", "beneficiaire_code_insee": "92300",
+      "intitule": "Micro-folies", "subvention": 32000},
+     None),
 ]
 
 
