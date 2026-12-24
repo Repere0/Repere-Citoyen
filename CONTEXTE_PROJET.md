@@ -384,6 +384,8 @@ Ne pas reproposer sans argument neuf.
 - **Ingestion de flux de presse.** Reproduction d'œuvre protégée, et un produit qui
   promet « sources officielles uniquement » ne peut pas hériter de la ligne
   éditoriale d'un journal.
+- **Projection des budgets futurs** (PR #82, fermée par le porteur le 24/12/2026). Une projection est une interprétation, pas un
+  fait sourcé : elle contredit la neutralité et la traçabilité. Ne pas rouvrir.
 - **« Impact » écrit par un modèle de langage.** Un jugement sans source, sur un
   produit dont toute la valeur est de n'en porter aucun. Le résumé automatique reste
   possible **à l'étage brouillon seulement**, réécrit par un humain.
