@@ -12,7 +12,9 @@ test("1. partage : le texte partagé passe par texteDePartage (phrase, producteu
   assert.match(s, /texteDePartage\(/);
   assert.doesNotMatch(s, /`\$\{texte\}\\n\\nSource : \$\{sourceUrl\}`/, "l'ancien texte sans producteur ni date a disparu");
   const c = lire("src/app/(onglets)/chez-vous.tsx");
-  assert.equal((c.match(/source: src(ComptesPublies|Vote)\(/g) || []).length, 2, "les deux partages de Ma commune donnent leur source complète");
+  /* 24/12/2026 (porteur) : le vote ne se partage plus ; reste le partage des comptes, avec sa source complète. */
+  assert.equal((c.match(/partage=\{\{/g) || []).length, 1, "un seul partage dans Ma commune : les comptes");
+  assert.equal((c.match(/source: srcComptesPublies\(/g) || []).length, 1, "il donne sa source complète");
 });
 
 test("2. clavier : l'apparition du clavier fait défiler l'étape 1 jusqu'à « Commencer »", () => {

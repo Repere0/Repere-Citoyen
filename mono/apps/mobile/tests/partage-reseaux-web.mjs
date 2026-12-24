@@ -6,7 +6,7 @@
  *   - Instagram, TikTok, Snapchat : l'image PNG remise à la feuille de partage du téléphone quand il sait partager
  *     un fichier ; sinon (ordinateur) l'image est enregistrée et l'écran dit d'ouvrir l'application ;
  *   - Autres : la feuille de partage native.
- * Puis la page « Partager ce vote » : une seule carte (la carte 2 est remplacée par une frise), source courte.
+ * L'ancienne page « Partager ce vote » mène au vote, sans carte (24/12/2026).
  * Usage : node tests/partage-reseaux-web.mjs <url> */
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
@@ -83,23 +83,9 @@ for (const [nom, opts] of [["téléphone 390", { largeur: 390, telephone: true }
   }
   verifier(erreurs.length === 0, `${nom} : aucune erreur de page${erreurs.length ? " : " + erreurs[0] : ""}`);
 
-  /* La page « Partager ce vote » : une carte, la frise, la ville dans l'étiquette, une source courte. */
-  await page.goto(BASE + "/partager", { waitUntil: "networkidle" });
-  await page.waitForTimeout(1500);
-  /* L'aperçu est dans la feuille ; la carte de capture, hors écran, n'est pas visible au lecteur. */
-  const cartes = await page.locator('[data-testid="feuille-partage"] [data-testid="carte-story"]').count();
-  if (await page.getByText("Rien à partager pour l'instant").count()) {
-    console.log(`note  ${nom} : pas de vote publié pour le député de Meaux dans ces données, page vote non contrôlée`);
-  } else {
-    verifier(cartes === 1, `${nom}, vote : une seule carte visible (${cartes})`);
-    verifier(await page.getByText("Explication", { exact: true }).count() === 0, `${nom}, vote : l'ancienne carte « Explication » a disparu`);
-    verifier(await page.getByTestId("frise-loi").isVisible().catch(() => false), `${nom}, vote : la frise verticale de la procédure`);
-    const src = await page.locator('[data-testid="feuille-partage"] [data-testid="carte-source"]').innerText().catch(() => "");
-    verifier(src.length > 0 && src.length <= 60, `${nom}, vote : source courte (${src.length} signes : « ${src} »)`);
-    const ville = await page.locator('[data-testid="feuille-partage"] [data-testid="carte-etiquette"]').innerText().catch(() => "");
-    verifier(/MEAUX|Meaux/.test(ville), `${nom}, vote : la ville est dans l'étiquette du haut (« ${ville} »)`);
-    verifier(await page.getByLabel("Partager sur Instagram", { exact: false }).count() === 1, `${nom}, vote : la rangée d'icônes sous la carte`);
-  }
+  /* 24/12/2026 (porteur) : plus de page « Partager ce vote » ; un ancien lien mène au vote. */
+  await page.goto(BASE + "/partager", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  verifier(/\/vote/.test(page.url()) && await page.getByRole("button", { name: /^Partager/ }).count() === 0, `${nom} : l'ancien lien mène au vote, sans carte à partager`);
   await ctx.close();
 }
 

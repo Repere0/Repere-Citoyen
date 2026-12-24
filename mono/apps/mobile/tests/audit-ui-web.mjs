@@ -13,7 +13,7 @@ export const ECRANS = [
   ["scrutins", "/scrutins"], ["scrutin-detail", "@scrutin"], ["vote", "/vote"], ["presidentielle-2027", "/presidentielle-2027"], 
   ["calendrier", "/a-venir"], ["finances", "/finances"], ["pour-vous", "/pour-vous"], ["sources", "/sources"], ["confort-lecture", "/confort-lecture"],
   ["chez-vous", "/chez-vous"], ["actus", "/actus"], ["repere-du-jour", "/repere-du-jour"], ["dictionnaire", "/dictionnaire"], ["recherche", "/recherche"],
-  ["procedure", "/procedure"], ["elections", "/elections"], ["questions-gouvernement", "/scrutins?mode=qag"], ["partager", "/partager"], ["faq", "/faq"], ["a-propos", "/a-propos"],
+  ["procedure", "/procedure"], ["elections", "/elections"], ["questions-gouvernement", "/scrutins?mode=qag"], ["faq", "/faq"], ["a-propos", "/a-propos"],
   ["confidentialite", "/confidentialite"], ["soutenir", "/soutenir"],
 ];
 
@@ -94,7 +94,7 @@ if (BASE && OUT) {
   /* EXCEPTIONS DOCUMENTÉES (docs/historique/RAPPORT-AUDIT-UI.md) — tout autre écart fait échouer le script :
      - partager / petit : les cartes de partage sont des aperçus réduits d'une image de 1080 px ;
      - accueil / contraste : le point final du logotype « Repère. », décoratif. */
-  const EXCEPTIONS = { partager: ["petit"], accueil: ["contraste"] };
+  const EXCEPTIONS = { accueil: ["contraste"] };
   let ecarts = 0;
   for (const [nom, modes] of Object.entries(bilan)) for (const m of Object.values(modes)) {
     if (m.nonAtteint) continue;

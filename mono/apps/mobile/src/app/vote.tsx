@@ -161,11 +161,6 @@ export default function Vote() {
               <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>{`Voir la fiche ${de(parametresFiche.nom)} ›`}</Text>
             </Pressable>
           ) : null}
-          <Pressable onPress={() => router.push("/partager")} accessibilityRole="button"
-            accessibilityLabel="Partager ce vote en deux cartes"
-            style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-            <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>Partager ce vote ›</Text>
-          </Pressable>
 
           {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour ce texte. */}
           <ResumeClairDuVote dossier={dossier ? dossier.ref : null} scrutin={vote.sc.n} lienOfficiel={dossier && dossier.url && /^https:\/\//.test(dossier.url) ? dossier.url : undefined} />

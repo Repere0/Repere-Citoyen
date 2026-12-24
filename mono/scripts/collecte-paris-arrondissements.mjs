@@ -119,6 +119,28 @@ export function mairesParArrondissement({ entete, lignes }) {
   return { par, raison: null };
 }
 
+/* LES 17 CONSEILS D'ARRONDISSEMENT (porteur, 24/12/2026), même table. Nom, fonction telle que publiée, ordre alphabétique du nom de
+   famille. `conseil_de_paris` : la même personne (nom, prénom ET date de naissance) figure au Conseil de Paris dans la table des conseillers
+   municipaux ; un rapprochement de Repère, dit à l'écran. La date de naissance sert ici et n'est jamais gardée. */
+export function conseilsParSecteur({ entete, lignes }, municipaux) {
+  const cols = e => ({ nom: colonne(e, ["nom", "elu"], ["prenom"]), pre: colonne(e, ["prenom"]), nai: colonne(e, ["date", "naissance"]) });
+  const c = cols(entete), cSect = colonne(entete, ["secteur"]), cFon = colonne(entete, ["libelle", "fonction"]);
+  if (c.nom < 0 || c.pre < 0 || cSect < 0) return { par: null, raison: "colonnes non reconnues : " + JSON.stringify(entete) };
+  const cle = (l, k) => (k.nai >= 0 && l[k.nai] ? [l[k.nom], l[k.pre], l[k.nai]].map(x => String(x || "").trim().toUpperCase()).join("|") : null);
+  const paris = new Set();
+  if (municipaux) { const m = cols(municipaux.entete), cCom = colonne(municipaux.entete, ["code", "commune"]); for (const l of municipaux.lignes) if (String(l[cCom] || "").trim() === "75056") { const x = cle(l, m); if (x) paris.add(x); } }
+  const par = {};
+  for (const l of lignes) {
+    const arr = arrondissementsDe("", l[cSect]); if (!arr) continue;
+    const nom = String(l[c.nom] || "").trim(), x = cle(l, c), fonction = cFon >= 0 ? String(l[cFon] || "").trim() : "";
+    (par[arr[0]] ||= []).push({ tri: nom, v: { nom: `${String(l[c.pre] || "").trim()} ${nom}`.trim(), ...(fonction ? { fonction } : {}), ...(x && paris.has(x) ? { conseil_de_paris: true } : {}) } });
+  }
+  const n = Object.keys(par).length;
+  if (n !== 17) return { par: null, raison: `${n} conseil(s) lu(s) au lieu de 17` };
+  for (const k of Object.keys(par)) par[k] = par[k].sort((a, b) => a.tri.localeCompare(b.tri, "fr")).map(y => y.v);
+  return { par, raison: null, rapproches: paris.size };
+}
+
 /* DECRIRE AVANT DE DEVINER : les lignes de Paris d'une table du RNE, en comptes (secteurs, fonctions), sans
    aucun nom d'elu dans le journal. */
 export function resumeParis({ entete, lignes }) {
@@ -146,9 +168,10 @@ async function lireRne(fetchFn = fetch) {
      arrondissement avec un maire. Les maires d'arrondissement de Paris sont aussi conseillers de Paris : le
      fichier des conseillers municipaux est DECRIT ici (rien n'en est lu) pour choisir sur pieces. */
   const cm = ress.find(x => /municipaux/i.test(x.titre));
-  if (cm) { try { decrireParis(cm.titre, lireCsv(await (await fetchFn(cm.url, { headers: UA })).text())); } catch (e) { console.log(`::notice title=paris-rne::${cm.titre} illisible (${e.message})`); } }
-  const res = mairesParArrondissement(table);
-  return { ...res, source: { producteur: "Ministère de l'Intérieur — Répertoire national des élus", licence: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/fr/datasets/repertoire-national-des-elus-1/", ressource: r.titre, mis_a_jour_le: r.maj ? String(r.maj).slice(0, 10) : null } };
+  let municipaux = null;
+  if (cm) { try { municipaux = lireCsv(await (await fetchFn(cm.url, { headers: UA })).text()); decrireParis(cm.titre, municipaux); } catch (e) { console.log(`::notice title=paris-rne::${cm.titre} illisible (${e.message})`); } }
+  const res = mairesParArrondissement(table), conseils = conseilsParSecteur(table, municipaux);
+  return { ...res, conseils, source: { producteur: "Ministère de l'Intérieur — Répertoire national des élus", licence: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/fr/datasets/repertoire-national-des-elus-1/", ressource: r.titre, mis_a_jour_le: r.maj ? String(r.maj).slice(0, 10) : null } };
 }
 
 async function main() {
@@ -157,7 +180,7 @@ async function main() {
   const dest = path.join(sortie, "paris-arrondissements.json");
   const avant = fs.existsSync(dest) ? JSON.parse(fs.readFileSync(dest, "utf8")) : {};
   const jour = new Date().toISOString().slice(0, 10);
-  let circonscriptions = avant.circonscriptions || null, maires = avant.maires || null;
+  let circonscriptions = avant.circonscriptions || null, maires = avant.maires || null, conseils = avant.conseils || null;
 
   try {
     const r = circonscriptionsParArrondissement(lireCsv(fs.readFileSync(csvBureaux, "utf8")));
@@ -177,10 +200,14 @@ async function main() {
     const r = await lireRne();
     if (r.par) { maires = { source: { ...r.source, releve_le: jour }, par_arrondissement: r.par }; console.log(`paris-arrondissements : ${Object.keys(r.par).length} maire(s) d'arrondissement`); }
     else console.log(`::warning::paris-arrondissements : maires non écrits — ${r.raison}`);
+    if (r.conseils?.par) {
+      conseils = { source: { ...r.source, releve_le: jour }, methode: "Présence au Conseil de Paris : rapprochement fait par Repère entre deux tables du Répertoire national des élus, par nom, prénom et date de naissance.", par_unite: r.conseils.par };
+      const tous = Object.values(r.conseils.par).flat(); console.log(`paris-arrondissements : ${tous.length} conseillers dans 17 conseils, dont ${tous.filter(x => x.conseil_de_paris).length} aussi au Conseil de Paris (${r.conseils.rapproches} membres lus)`);
+    } else console.log(`::warning::paris-arrondissements : conseils non écrits — ${r.conseils?.raison || "table absente"}`);
   } catch (e) { console.log(`::warning::paris-arrondissements : RNE injoignable (${e.message})`); }
 
   if (!circonscriptions && !maires) { console.log("paris-arrondissements : rien de lu, aucun fichier écrit"); process.exitCode = 1; return; }
-  fs.writeFileSync(dest, JSON.stringify({ v: 1, genere_le: jour, circonscriptions, maires }));
+  fs.writeFileSync(dest, JSON.stringify({ v: 1, genere_le: jour, circonscriptions, maires, conseils }));
   console.log(`paris-arrondissements.json : circonscriptions ${circonscriptions ? "oui" : "non"}, maires ${maires ? "oui" : "non"}`);
 }
 

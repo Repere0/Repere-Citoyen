@@ -131,16 +131,16 @@ test("vides — elu.tsx : aucune phrase « aucun vote » fixe ; le vote est celu
   assert.match(src, /etatVotePour\(nom\)/, "les états viennent de la règle partagée, par personne");
 });
 
-/* Le partage d'un vote : pas d'affirmation « n'a pas de vote publié » pour tous les
-   replis, et le vote partagé est celui de la personne nommée, pas de la commune.
-   Garde statique : elle échoue sur la version d'avant. */
-test("vides — partager.tsx : le repli passe par la règle partagée ; le vote partagé est celui de la personne", async () => {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
-  const src = fs.readFileSync(path.join(import.meta.dirname, "..", "src", "app", "partager.tsx"), "utf8");
-  assert.doesNotMatch(src, /n'a pas de vote publié à partager/, "phrase fixe pour tous les replis");
-  assert.doesNotMatch(src, /d\.dernierVote/, "le vote partagé ne doit pas être le dernier vote de la commune");
-  assert.match(src, /copieVoteVide\(/, "le repli vient de la règle partagée");
+/* 24/12/2026 (porteur) : aucune carte ni bouton de partage par vote ou par élu. Remplace le contrôle de la page « Partager ce vote », retirée. */
+test("aucun partage par vote ni par élu : ni modèle de carte, ni bouton, et l'ancienne page mène au vote", async () => {
+  const fs = await import("node:fs"), path = await import("node:path"), SRC = path.join(import.meta.dirname, "..", "src");
+  const fichiers = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? fichiers(path.join(d, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []));
+  for (const f of fichiers(SRC)) {
+    const s = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(s, /VoteStory|ElusStory|Partager ce vote|Un vote concernant|push\("\/partager"\)/, path.relative(SRC, f));
+  }
+  assert.match(fs.readFileSync(path.join(SRC, "app", "partager.tsx"), "utf8"), /<Redirect href="\/vote" \/>/);
+  assert.match(fs.readFileSync(path.join(SRC, "app", "repere-du-jour.tsx"), "utf8"), /faits=\{partageables\.map/, "le Repère du jour partage ses faits de budget et d'histoire, pas ceux des élus");
 });
 
 /* ── D. Démarches en ligne de l'écran « Voter » (05/11/2026) ─────────────── */

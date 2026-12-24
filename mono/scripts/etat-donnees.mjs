@@ -25,6 +25,7 @@ export const REGISTRE = [
   { cle: "codes-postaux", nom: "Codes postaux", de: fichier("codes-postaux.json"), delai: 45, ou: ["codes-postaux.json"] },
   { cle: "circonscriptions", nom: "Circonscriptions législatives", de: index("circonscriptions"), delai: 30, ou: [] },
   { cle: "paris", nom: "Paris par arrondissement", de: fichier("paris-arrondissements.json"), delai: 14, ou: ["paris-arrondissements.json"] },
+  { cle: "paris-budgets", nom: "Budgets d'arrondissement (Paris)", de: fichier("paris-budgets.json"), delai: 14, ou: ["paris-budgets.json"] },
   { cle: "mairies", nom: "Sites des mairies", de: fichier("mairies-idf.json"), delai: 45, ou: ["mairies-idf.json"] },
   { cle: "deliberations", nom: "Délibérations", de: fichier("deliberations/meta.json"), delai: 14, sources_multiples: true, ou: ["deliberations/"] },
   { cle: "chomage", nom: "Chômage au sens du recensement", de: fichier("insee-idf.json"), delai: 45, ou: ["insee-idf.json"] },
@@ -70,6 +71,7 @@ export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
     let s = de.index ? o : [].concat(o.source || Object.values(o.sources || {}), o.circonscriptions?.source || [], o.maires?.source || []).find(x => x && typeof x === "object") || {};
     const f = { ...base, producteur: s.producteur_affiche || s.producteur || null, licence: s.licence || null, url: s.url || s.page || null,
       source: jourDe(s.maj || s.modifie || s.mis_a_jour_le), releve: jourDe(s.releve_le || (de.index ? null : o.releve_le || o.genere_le || o.maj)) };
+    if (cle === "paris-budgets" && o.exercice < Number(aujourdhui.slice(0, 4))) f.partiels = [`dernier budget voté en données ouvertes : ${o.exercice}`];
     if (cle === "maires") { f.source = jourDe(s.maires_maj); f.releve = jourDe(s.maires_releves_le); }
     if (cle === "elus-locaux") {
       const L = s.locaux || {};

@@ -38,6 +38,7 @@ test("le fichier : toutes les communes, celles absentes du répertoire comprises
     "deliberations/77.json": { decisions: [{ insee: "77288", date: "2026-12-01" }, { insee: "77288", date: "2026-03-01" }, { insee: "77288", date: "2019-01-01" }, { epci: "2", date: "2026-01-01" }] } };
   const lire = n => { if (!f[n]) throw Object.assign(new Error(n), { code: "ENOENT" }); return f[n]; };
   const o = construireCouverture({ lire, departements: ["77", "95"], aujourdhui: AUJ });
+  assert.equal(o.paris, null);
   assert.equal(o.exercice, 2025); assert.deepEqual(Object.keys(o.departements), ["77"]); assert.deepEqual(o.absents, ["95"]);
   assert.deepEqual(o.departements["77"]["77288"], { nom: "Melun", maire: 1, exercices: [2024, 2025], projets: 2, delib: { n: 3, de: "2019-01-01", a: "2026-12-01", ecart: 275 } });
   assert.deepEqual(o.departements["77"]["77021"], { nom: "Barbey", maire: 0, exercices: [], projets: 1, delib: null });

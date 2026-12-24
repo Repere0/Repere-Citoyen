@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SRC = path.join(import.meta.dirname, "..", "src");
-const EXCLUS = [/[\\/]ui[\\/]partage[\\/]/, /partage-repere-du-jour\.tsx$/, /[\\/]app[\\/]partager\.tsx$/];
+const EXCLUS = [/[\\/]ui[\\/]partage[\\/]/, /partage-repere-du-jour\.tsx$/];
 const fichiers = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? fichiers(path.join(d, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []);
 const theme = fs.readFileSync(path.join(SRC, "lib", "theme.ts"), "utf8");
 const ECHELLE = new Set(JSON.parse(theme.match(/ECHELLE_TYPO = (\[[^\]]+\])/)[1]));
