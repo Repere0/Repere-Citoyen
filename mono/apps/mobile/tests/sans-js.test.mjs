@@ -118,7 +118,7 @@ test("plan du site : les grandes familles y sont, toutes les fiches de sénateur
   for (const f of ["", "scrutins", "a-venir", "dictionnaire", "outils", "elus", "senateurs", ...SEN.map(s => `senateur/${s[0]}`)]) assert.ok(chemins.includes(f), `absente du plan : /${f}`);
   for (const c of chemins) assert.ok(existsSync(join(dist, c ? `${c}.html` : "index.html")), `/${c} : dans le plan, sans page`);
   for (const c of chemins.filter(c => c && !c.startsWith("senateur"))) assert.ok(["", "(onglets)"].some(d => existsSync(join(app, "src/app", d, `${c}.tsx`))), `/${c} : aucun écran`);
-  assert.doesNotMatch(plan, /commune\/|melun|\?/i, "invariant 2");
+  assert.doesNotMatch(chemins.join(" "), /commune|melun|[?#]/i, "invariant 2");
   /* Sénat non relevé : le plan ne promet pas des pages absentes, et le dit. */
   const trou = site({ sansFiche: "23456B" }); writeFileSync(join(trou, "index.html"), index);
   assert.deepEqual(ecrireSeo(trou, { adresse: "https://exemple.fr", jour: "2027-01-04" }).absentes, ["sénateurs"]);
