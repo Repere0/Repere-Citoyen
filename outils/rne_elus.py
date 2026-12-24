@@ -132,7 +132,7 @@ def produire():
     meta = json.loads(telecharger(JEU))
     ress = {(r.get("title") or "").lower(): r for r in meta.get("resources", [])}
     paquet = {"v": 1, "source": {
-        "producteur": "Ministère de l'Intérieur — Répertoire national des élus", "licence": "ODbL 1.0",
+        "producteur": "Ministère de l'Intérieur — Répertoire national des élus", "licence": "Licence Ouverte 2.0",
         "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
         "releve_le": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "tables": {}}}
     for cle, (motif, lire) in LECTEURS.items():

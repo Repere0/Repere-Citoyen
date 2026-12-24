@@ -138,7 +138,7 @@ def produire():
         "v": 1,
         "source": {
             "producteur": "Ministère de l'Intérieur — Répertoire national des élus",
-            "licence": "ODbL 1.0",
+            "licence": "Licence Ouverte 2.0",
             "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
             "table": r_mai.get("title"),
             "modifie": str(r_mai.get("last_modified") or "")[:10],

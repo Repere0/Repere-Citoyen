@@ -1,0 +1,40 @@
+/* CE QUE REPÈRE A POUR CHAQUE COMMUNE (porteur, 24/12/2026, Bloc 3). Une seule règle, refaite à l'écran avec la date du jour
+ * (invariant 9). Elle décrit la donnée publiée, jamais la commune : « partielle » ne dit rien de la mairie.
+ *   complète     : tout ce que la règle attend est publié ;
+ *   partielle    : publié, mais ancien, court ou avec un trou ;
+ *   anomalie     : la source devrait la porter, et ne la porte pas ;
+ *   indisponible : aucune donnée ouverte trouvée.
+ * Délibérations : 120 jours d'écart admis, et non 30. Un conseil municipal se réunit au moins une fois par trimestre
+ * (article L2121-7 du code général des collectivités territoriales) : 30 jours mettraient toutes les communes en défaut l'été. */
+import { dateFr } from "./format.js";
+export const STATUTS_COUVERTURE = { "complète": "Couverture complète", partielle: "Couverture partielle", anomalie: "Source en anomalie", indisponible: "Source indisponible" };
+export const FAMILLES_COUVERTURE = [{ cle: "elus", nom: "Élus" }, { cle: "budget", nom: "Budget" }, { cle: "projets", nom: "Projets aidés" }, { cle: "deliberations", nom: "Délibérations" }];
+export const ECART_MAX = 120;
+const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+function budget(ex, dernier) {
+  if (!ex.length) return ["indisponible", "aucun exercice publié"];
+  const l = [...ex].sort((a, b) => a - b), fin = l[l.length - 1], manque = [];
+  for (let a = l[0]; a < fin; a++) if (!l.includes(a)) manque.push(a);
+  if (dernier && fin < dernier) return ["partielle", `${dernier} pas encore publié, dernier exercice : ${fin}`];
+  if (l.length < 3) return ["partielle", `${l.length} exercice${l.length > 1 ? "s" : ""} seulement`];
+  return manque.length ? ["partielle", `il manque ${manque.join(", ")}`] : ["complète", null];
+}
+function deliberations(d, auj) {
+  if (!d || !d.n) return ["indisponible", "aucun jeu ouvert trouvé"];
+  if (jours(d.a, auj) > ECART_MAX) return ["partielle", `dernière publiée le ${dateFr(d.a)}`];
+  if (jours(d.de, auj) < 365) return ["partielle", "moins de 12 mois publiés"];
+  return d.ecart > ECART_MAX ? ["partielle", `${d.ecart} jours sans décision publiée depuis un an`] : ["complète", null];
+}
+/* `u` : { maire, exercices, projets, delib } de couverture-idf.json. */
+export function couvertureCommune(u, dernierExercice, aujourdhui) {
+  const r = [
+    u.maire ? ["complète", null] : ["anomalie", "absente du Répertoire national des élus"],
+    budget(u.exercices || [], dernierExercice),
+    typeof u.projets === "number" ? ["complète", null] : ["anomalie", "le fichier du département n'est pas arrivé"],
+    deliberations(u.delib, aujourdhui),
+  ];
+  const familles = FAMILLES_COUVERTURE.map((f, i) => ({ ...f, statut: r[i][0], raison: r[i][1] }));
+  const a = s => familles.filter(f => f.statut === s).length;
+  return { statut: a("anomalie") ? "anomalie" : a("complète") === 4 ? "complète" : a("indisponible") === 4 ? "indisponible" : "partielle", familles };
+}
