@@ -1,0 +1,31 @@
+# PARIS PAR ARRONDISSEMENT EN RÉSEAU RÉEL (porteur, 24/12/2026). Le conteneur de développement ne joint pas opendata.paris.fr.
+# Lecture seule : rien n'est publié.
+name: Essai Paris (réseau réel)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/*paris*"
+      - ".github/workflows/essai-paris.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Budgets votés et conseils d'arrondissement
+        working-directory: mono
+        run: |
+          node scripts/collecte-paris-budgets.mjs "$RUNNER_TEMP"
+          node scripts/collecte-paris-arrondissements.mjs "$RUNNER_TEMP" ./absent.csv
+          wc -c "$RUNNER_TEMP"/paris-*.json

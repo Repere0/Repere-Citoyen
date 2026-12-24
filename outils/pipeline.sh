@@ -517,6 +517,12 @@ rm -rf site_engendre
     || rm -f data/paris-arrondissements.json
   node scripts/collecte-paris-arrondissements.mjs ./data ../data/circos_bureaux_de_vote.csv \
     || avertir "Paris par arrondissement non publie - l'ecran garde ses phrases generales"
+  # BUDGETS VOTES DES ARRONDISSEMENTS (24/12/2026, ADR 0036, ODbL) : la version de la veille reste, avec son exercice.
+  curl -sf --max-time 30 https://repereapp.netlify.app/data/paris-budgets.json -o data/paris-budgets.json \
+    && node -e 'const j = JSON.parse(require("fs").readFileSync("data/paris-budgets.json", "utf8")); if (!j || j.v !== 1) process.exit(1);' 2>/dev/null \
+    || rm -f data/paris-budgets.json
+  node scripts/collecte-paris-budgets.mjs ./data \
+    || avertir "budgets d'arrondissement de Paris non rafraichis - la version precedente reste"
   # FLUX RSS DES MAIRIES (31/10/2026, D81, ADR 0007) - seulement les flux publies par la
   # mairie, jamais son HTML. Apres l'install (rss-parser). Reseau requis. Non bloquant :
   # sans ce fichier, l'application n'affiche pas d'actualite de flux.

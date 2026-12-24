@@ -2,6 +2,14 @@
 
 Date : 13/11/2026 (décision du porteur : voir Paris en entier ET choisir un arrondissement).
 
+## Depuis le 24/12/2026 : 17 unités (porteur)
+- Paris Centre (1er à 4e), puis le 5e au 20e, comme les 17 budgets votés par la Ville. Liens : `#paris-centre`, `#paris-5` à `#paris-20`,
+  après le « # » ; `#paris-3` et `#paris-11e` sont compris. Le choix vit toujours en mémoire seulement.
+- Conseil d'arrondissement : `paris-arrondissements.json`, partie `conseils` (503 personnes, 17 conseils le 24/12/2026). « Siège aussi au Conseil
+  de Paris » (123) : rapprochement de Repère par nom, prénom et date de naissance ; la date n'est pas gardée.
+- Budget voté : `paris-budgets.json`, sous ODbL, exercice 2023 (ADR 0036). La ligne « budget par arrondissement : aucune » plus bas n'est plus vraie.
+- Délibérations : PDF seulement sur paris.fr, dites « non publiées » (ADR 0005). Projets aidés : au niveau de la Ville.
+
 ## Ce qui est fait
 - Paris reste une seule commune (75056) : budget, maire, projets sont ceux de la Ville entière.
 - La page de Paris affiche une carte « Votre arrondissement » (`ui/arrondissement-paris.tsx`) : « Tout Paris » ou un

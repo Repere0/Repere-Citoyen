@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { couvertureCommune } from "../packages/core/src/couverture.js";
+import { nomUnite, UNITES_PARIS } from "../packages/core/src/paris.js";
 
 const DEPARTEMENTS = ["75", "77", "78", "91", "92", "93", "94", "95"];
 const ecartMax = (dates, auj) => {
@@ -32,8 +33,11 @@ export function construireCouverture({ lire, departements = DEPARTEMENTS, aujour
         projets: projets ? (projets[k] || []).length : null, delib: l.length ? { n: l.length, de: l[0], a: l[l.length - 1], ecart: ecartMax(l, aujourdhui) } : null }];
     }));
   }
+  /* Les 17 unités de Paris (24/12/2026) : à part, une commune et ses arrondissements ne s'additionnent pas. */
+  const pa = essai("paris-arrondissements.json"), pb = essai("paris-budgets.json");
+  const paris = pa || pb ? Object.fromEntries(UNITES_PARIS.map(u => [u, { nom: nomUnite(u), maire: pa?.maires?.par_arrondissement?.[u] ? 1 : 0, conseil: pa?.conseils?.par_unite?.[u]?.length || 0, budget: pb?.unites?.[u] ? pb.exercice : null }])) : null;
   const exercice = Math.max(0, ...Object.values(out).flatMap(c => Object.values(c).flatMap(u => u.exercices))) || null;
-  return { v: 1, genere_le: aujourdhui, exercice, departements: out, absents };
+  return { v: 1, genere_le: aujourdhui, exercice, departements: out, absents, paris };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

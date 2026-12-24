@@ -11,8 +11,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { usePathname } from "expo-router";
-import { ancreBloc, departementDe, inseeDepuisHash, tableSlugs, titreOnglet } from "@repere/core";
+import { ancreBloc, departementDe, estParis, inseeDepuisHash, PARIS, slugUnite, tableSlugs, titreOnglet, uniteDeLAncre } from "@repere/core";
 import { chargerCommunesBeta } from "./donnees";
+import { arrondissementCourant, choisirArrondissement } from "./arrondissement";
 import { useSelection } from "./selection";
 
 type Table = { parInsee: Record<string, string>; parSlug: Record<string, string> };
@@ -24,12 +25,15 @@ let tableCourante: Table | null = null;
    Sans commune choisie ou sans table, l'adresse reste celle de la page, sans « # ». Web seulement. */
 /* Le nom de la commune dans l'adresse (« melun »), ou null : jamais le code INSEE. */
 export function slugDe(insee: string | null | undefined): string | null {
+  /* 24/12/2026 : à Paris, l'unité choisie (« paris-11 »), toujours après le « # ». */
+  const u = estParis(insee) ? arrondissementCourant() : null;
+  if (u) return slugUnite(u);
   return insee && tableCourante ? tableCourante.parInsee[insee] || null : null;
 }
 
 export function lienDeLaPage(insee: string | null | undefined): string {
   const l = window.location;
-  const slug = insee && tableCourante ? tableCourante.parInsee[insee] : null;
+  const slug = slugDe(insee);
   return `${l.origin}${l.pathname}${l.search}${slug ? "#" + slug : ""}`;
 }
 
@@ -69,11 +73,13 @@ function Pont() {
   useEffect(() => {
     if (!table || !communes) return undefined;
     const lire = () => {
-      const insee = inseeDepuisHash(window.location.hash, table);
+      const unite = uniteDeLAncre(window.location.hash);
+      const insee = unite ? PARIS : inseeDepuisHash(window.location.hash, table);
       const dep = insee ? departementDe(insee) : null;
       if (!insee || !dep) { setRelance(n => n + 1); return; }
       attente.current = insee;
       choisir({ dep, insee, nom: communes[insee] });
+      choisirArrondissement(unite);
     };
     lire();
     window.addEventListener("hashchange", lire);

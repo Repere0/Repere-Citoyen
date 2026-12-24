@@ -100,6 +100,8 @@ export function adresseCommunesBeta() { return `${BASE_DONNEES}/communes-beta.js
    le fichier est absent et la recherche par code postal le dit (doctrine du vide). */
 export function adresseCodesPostaux() { return `${BASE_DONNEES}/codes-postaux.json`; }
 /* Paris par arrondissement (17/11/2026, scripts/collecte-paris-arrondissements.mjs) : circonscriptions et maires. */
+/* Les budgets votés des arrondissements (24/12/2026, ADR 0036) : un fichier à part, sous ODbL. */
+export function adresseParisBudgets() { return `${BASE_DONNEES}/paris-budgets.json`; }
 export function adresseParisArrondissements() { return `${BASE_DONNEES}/paris-arrondissements.json`; }
 /* Resumes « En clair » des textes votes (12/11/2026) : un seul fichier national, seulement les resumes VALIDES par le
    porteur (scripts/resumes-clairs.mjs --publier). Absent ou vide : l'ecran dit « Pas encore de resume pour ce texte ». */
@@ -643,6 +645,9 @@ export async function chargerCodesPostaux({ delaiMs = 8000 } = {}) {
 }
 export async function chargerParisArrondissements({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:PAR", adresseParisArrondissements(), delaiMs);
+}
+export async function chargerParisBudgets({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:PBU", adresseParisBudgets(), delaiMs);
 }
 export async function chargerResumesClairs({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:RCL", adresseResumesClairs(), delaiMs);

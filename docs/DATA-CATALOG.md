@@ -30,6 +30,7 @@ Règles de tenue :
 | Communes et cantons par circonscription | Ministère de l'Intérieur | https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4 | CSV | Licence ouverte | figée (découpage de 2010) | Intégrée | circos_min |
 | Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b | CSV | Licence ouverte | à chaque scrutin législatif | Intégrée | circos_bv |
 | Répertoire national des élus | Ministère de l'Intérieur | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ | CSV | Licence ouverte | mensuelle (à vérifier) | Intégrée | |
+| Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ | JSON (API Opendatasoft) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | |
 | Comptes des communes | OFGL | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ | JSON (API Opendatasoft) | Licence ouverte | annuelle | Intégrée | |
 | Base officielle des codes postaux | La Poste | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux | CSV | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | |
 | Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
