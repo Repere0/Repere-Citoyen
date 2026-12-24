@@ -42,8 +42,9 @@ ok(await page.getByTestId("arrondissement-paris").count() === 1, "Paris : la car
 await page.getByRole("radio", { name: "11e arrondissement", exact: true }).click(); await page.waitForTimeout(600);
 t = await page.locator("body").innerText();
 ok(/Paris 11e/.test(t) && /la mairie du 11e arrondissement/.test(t) && await page.locator('[aria-label*="a dépensé"][aria-label*="par habitant"]').count() > 0, "Paris : le 11e choisi, sa mairie de proximité, et toujours les chiffres de Paris entier (phrase au lecteur d'écran, 28/11)");
-await page.getByRole("radio", { name: "3e arrondissement", exact: true }).click(); await page.waitForTimeout(600);
-ok(/la mairie de Paris Centre/.test(await page.locator("body").innerText()), "Paris : le 3e dépend de la mairie de Paris Centre");
+/* 24/12/2026 (porteur) : 17 unités ; le 3e est dans Paris Centre. */
+await page.getByRole("radio", { name: /^Paris Centre/ }).click(); await page.waitForTimeout(600);
+ok(/la mairie de Paris Centre/.test(await page.locator("body").innerText()), "Paris : Paris Centre, une seule mairie pour les 1er à 4e");
 await aller("/chez-vous#meaux");
 ok(await page.getByTestId("arrondissement-paris").count() === 0, "hors Paris : pas de choix d'arrondissement");
 

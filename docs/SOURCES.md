@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-35 sources : 31 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+36 sources : 32 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -35,6 +35,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |
 | Délibérations de Cachan | Ville de Cachan (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cachan.opendatasoft.com |
 | Délibérations de Lisses | Ville de Lisses (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://lisses-grandparissud.opendatasoft.com |
+| Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ |
 | Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault |
 | Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-23 |
 | Délibérations du Pré-Saint-Gervais (2003-2021) | Ville du Pré-Saint-Gervais (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021 |

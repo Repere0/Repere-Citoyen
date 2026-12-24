@@ -35,3 +35,11 @@ test("conseils : par secteur, ordre alphabétique, fonction telle quelle, Consei
   assert.equal(Object.keys(r.par).length, 17); assert.ok(!/19[6-9]0/.test(JSON.stringify(r.par)));
   assert.equal(conseilsParSecteur(lireCsv(T + "\nParis 5Eme Secteur;A;B;01/01/1960;"), cp).par, null, "moins de 17 secteurs : rien");
 });
+test("couverture d'une unité : trois familles, jamais les projets ; un budget de 2023 lu en 2026 est partiel et le dit", () => {
+  const u = { nom: "Paris 11e", maire: 1, conseil: 33, budget: 2023 }, c = core.couvertureArrondissement(u, "2026-12-24");
+  assert.deepEqual(c.familles.map(f => [f.cle, f.statut]), [["elus", "complète"], ["budget", "partielle"], ["deliberations", "indisponible"]]);
+  assert.match(c.familles[1].raison, /dernier budget voté en données ouvertes : 2023/); assert.match(c.familles[2].raison, /PDF/); assert.equal(c.statut, "partielle");
+  assert.equal(core.couvertureArrondissement({ ...u, budget: 2026 }, "2026-12-24").familles[1].statut, "complète");
+  assert.match(core.couvertureArrondissement({ ...u, budget: null }, "2026-12-24").familles[1].raison, /non publiée/);
+  assert.equal(core.couvertureArrondissement({ ...u, maire: 0 }, "2026-12-24").statut, "anomalie");
+});

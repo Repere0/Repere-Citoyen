@@ -40,7 +40,7 @@ async function main() {
   if (!r) throw new Error(`aucun exercice complet sur ${results?.length ?? 0} lignes`);
   const jour = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(process.argv[2] || "./data", "paris-budgets.json"), JSON.stringify({ v: 1, releve_le: jour,
-    source: { producteur: "Ville de Paris", portail: "Open Data Paris", licence: "ODbL", licence_url: "https://opendatacommons.org/licenses/odbl/1-0/", url: `https://opendata.paris.fr/explore/dataset/${JEU}/`, maj: String(meta.modified || "").slice(0, 10) || null, releve_le: jour,
+    source: { producteur: "Ville de Paris", portail: "Open Data Paris", licence: "ODbL", licence_url: "https://opendatacommons.org/licenses/odbl/1-0/", url: `https://opendata.paris.fr/explore/dataset/${JEU}/`, releve_le: jour, /* pas de « maj » : le portail annonce le 25/11/2021 alors que le jeu porte l'exercice 2023 */
       methode: "Somme, par arrondissement et par section, des crédits votés au budget primitif. Ce fichier est une base dérivée, publiée sous ODbL." }, ...r }));
   console.log(`paris-budgets.json : exercice ${r.exercice}, 17 unites, ${Object.values(r.unites).reduce((a, x) => a + x.total, 0)} euros, source modifiee le ${meta.modified}${r.ecartees.length ? `, exercices incomplets ecartes : ${r.ecartees}` : ""}`);
   console.log(Object.entries(r.unites).map(([u, x]) => `${u}:${x.fonctionnement}+${x.investissement}`).join(" "));
