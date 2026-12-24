@@ -41,7 +41,7 @@ import { RappelElection } from "../ui/rappel-election";
 import { DatePublication } from "../ui/fraicheur";
 import { DernieresPublications } from "../ui/dernieres-publications";
 import { phrasesMoyenne, titreEcart, useMoyenneDepenses } from "../lib/moyenne";
-import { useCouleurVote } from "../lib/couleur-vote";
+import { contourFaible, SEGMENT_MIN, useCouleurVote } from "../lib/couleur-vote";
 import { AvecPicto } from "../ui/picto";
 import { libelleGroupe } from "../ui/badge-groupe";
 import { Details } from "../ui/details";
@@ -53,7 +53,7 @@ import { enfonce, useApparition } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BandeauDemo } from "../ui/demo";
 import { BandeauAlertes } from "../ui/alertes";
-import { OMBRE_INTERIEURE_CHAMP } from "../lib/palette";
+import { OMBRE_INTERIEURE_CHAMP, TRAIT_FORT } from "../lib/palette";
 import { TableauDeBord } from "../ui/bureau/tableau-de-bord";
 import { HeroBureau } from "../ui/bureau/hero";
 import { LARGEUR_TABLETTE, useBureau } from "../lib/bureau";
@@ -89,7 +89,7 @@ type VoteVu = { depute: string; acteur: string; circo: number; position: string;
 function Barre({ parts }: { parts: { cle: string; valeur: number; couleur: string }[] }) {
   return (
     <View style={s.barre} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {parts.filter(p => p.valeur > 0).map(p => <View key={p.cle} style={{ flex: p.valeur, backgroundColor: p.couleur }} />)}
+      {parts.filter(p => p.valeur > 0).map(p => <View key={p.cle} style={{ flex: p.valeur, minWidth: SEGMENT_MIN, backgroundColor: p.couleur, ...contourFaible(p.couleur) }} />)}
     </View>
   );
 }
@@ -997,7 +997,7 @@ const s = feuille(() => StyleSheet.create({
     /* Step Up (25/11/2026) : un champ calme (filet fin, rayon 16), plus le cadre noir épais de 2 px. */
     /* Polish (25/11/2026) : un champ qui se voit cliquable — filet, légère ombre intérieure sur le web, bord encré au
        focus (plus bas). */
-    flexDirection: "row", alignItems: "center", minHeight: 56, borderRadius: RAYON.carte, borderWidth: 1, borderColor: D.trait,
+    flexDirection: "row", alignItems: "center", minHeight: 56, borderRadius: RAYON.carte, borderWidth: 1, borderColor: TRAIT_FORT,
     backgroundColor: D.carte, paddingLeft: PAS * 4,
   },
   loupe: { width: 18, height: 18, marginRight: PAS * 2 },

@@ -12,6 +12,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { dateFr } from "@repere/core";
 import { chargerTravauxSenat } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { useTheme } from "../lib/themeChoix";
 import { Page } from "../ui/page";
 import { Vide } from "../lib/composants";
@@ -118,7 +119,7 @@ export default function TravauxSenat() {
       <View style={{ flexDirection: "row", gap: PAS * 2 }} testID="barre-filtres">
         <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd}
           accessibilityLabel="Rechercher dans les titres de cette catégorie" testID="recherche-senat"
-          style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
+          style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
         <Pressable onPress={() => setFeuille(true)} accessibilityRole="button" testID="ouvrir-filtres"
           accessibilityLabel={`Filtres${periode ? `, période ${periode}` : ""}${actifs ? `, ${actifs} filtre${actifs > 1 ? "s" : ""} en plus` : ""}. Ouvrir`}
           style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
@@ -177,7 +178,7 @@ export default function TravauxSenat() {
                 <>
                   <TextInput value={qSen} onChangeText={setQSen} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd}
                     accessibilityLabel="Filtrer par sénateur : tapez un nom" testID="filtre-senateur"
-                    style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
+                    style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
                   {suggestions.length ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{suggestions.map(([m, nom]) => <Puce key={m} texte={nom} on={false} onPress={() => { setMatricule(m); setQSen(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur ${nom}`} />)}</View> : null}
                 </>
               )}

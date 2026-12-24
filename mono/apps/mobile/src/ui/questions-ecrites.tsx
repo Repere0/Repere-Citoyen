@@ -11,6 +11,7 @@ import { dateFr, filtrerQuestions } from "@repere/core";
 import { chargerQuestionEcriteLot, chargerQuestionsEcritesIndex } from "../lib/donnees";
 import { Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
 import { PastilleSource } from "./source";
@@ -89,7 +90,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
       <TextInput testID="qe-recherche" value={saisie} onChangeText={setSaisie}
         placeholder="Député, ministère ou mot-clé" placeholderTextColor={couleurs.sourd}
         accessibilityLabel="Rechercher une question écrite par député, ministère ou mot-clé"
-        style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, color: couleurs.encre }]} />
+        style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, color: couleurs.encre }]} />
       <Text style={TYPO.etiquette} accessibilityLiveRegion="polite">
         {saisie.trim() ? `${visibles.length}${visibles.length === MAX ? " premiers" : ""} résultat${visibles.length > 1 ? "s" : ""}${visibles.length === MAX ? " : précisez la recherche" : ""}` : "Questions récentes"}
       </Text>

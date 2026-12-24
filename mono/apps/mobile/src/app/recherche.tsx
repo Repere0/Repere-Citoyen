@@ -25,6 +25,7 @@ import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
@@ -243,7 +244,7 @@ export default function Recherche() {
       {/* Audit UI, vague 2 : un titre d'écran pour les lecteurs d'écran, sans prendre de place (le champ dit déjà tout). */}
       <Text {...niveauTitre(1)} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Rechercher</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
-        borderColor: focus ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
+        borderColor: focus ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
         <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"

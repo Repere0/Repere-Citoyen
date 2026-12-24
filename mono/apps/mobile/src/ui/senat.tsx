@@ -25,6 +25,7 @@ import { useBureau } from "../lib/bureau";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Colonnes, Panneau } from "./bureau/panneaux";
 import { LARGEUR_HEMICYCLE_BUREAU } from "./hemicycle";
+import { forme, TableauGroupes } from "./marque-groupe";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { siegesHemicycle } from "@repere/core";
@@ -81,6 +82,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
   const rayon = largeur / 2;
   const point = Math.max(3, rayon * 0.042);
   const siegeDe = groupes.flatMap(g => Array(g.sieges).fill(g.sigle) as string[]);
+  const rangs = groupes.map(g => g.sigle);
   const faible = (fond: string) => rapportContraste(fond, couleurs.carte) < 3;
   const phrase = `${total} sénateurs, par groupe, dans l'ordre alphabétique du sigle : `
     + groupes.map(g => `${g.sigle}, ${g.sieges}`).join(" ; ") + ".";
@@ -98,11 +100,11 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
                 const g = siegeDe[i], fond = couleurGroupeSenat(g), actif = choisi === g;
                 return (
                   <View key={i} testID="siege-senat" style={{
-                    position: "absolute", width: point, height: point, borderRadius: point / 2, backgroundColor: fond,
+                    position: "absolute", width: point, height: point, backgroundColor: fond,
                     opacity: choisi && !actif ? 0.2 : 1,
                     borderWidth: faible(fond) ? 1 : 0.75, borderColor: faible(fond) ? couleurs.sourd : couleurs.trait,
                     shadowColor: OMBRE.shadowColor, shadowOpacity: 0.3, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
-                    transform: [{ scale: actif ? 1.35 : 1 }], zIndex: actif ? 2 : 1,
+                    ...forme(rangs.indexOf(g), point, actif ? 1.35 : 1), zIndex: actif ? 2 : 1,
                     left: rayon + p.x * (rayon - point / 2) - point / 2, top: rayon - p.y * (rayon - point / 2) - point / 2,
                   }} />
                 );
@@ -111,17 +113,18 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
           ) : null}
         </View>
         <View style={s.legende}>
-          {groupes.map(g => (
+          {groupes.map((g, i) => (
             <Pressable key={g.sigle} onPress={() => setChoisi(c => (c === g.sigle ? null : g.sigle))} accessibilityRole="button"
               accessibilityState={{ selected: choisi === g.sigle }} aria-pressed={choisi === g.sigle}
               accessibilityLabel={`${g.libelle || g.sigle}, ${g.sieges} sénateurs. ${choisi === g.sigle ? "Montrer tous les sénateurs" : "Ne montrer que ce groupe"}`}
               style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== g.sigle ? 0.4 : pressed ? 0.7 : 1 }]}>
-              <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle) }]} />
+              <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle) }, forme(i, 12)]} />
               <Text style={[TYPO.corps, { flexShrink: 1 }, choisi === g.sigle ? { fontFamily: POLICE.titre } : null]} numberOfLines={2}>{g.sigle}</Text>
               <Text style={TYPO.donnee}>{g.sieges}</Text>
             </Pressable>
           ))}
         </View>
+        <TableauGroupes qui="Sénateurs" lignes={groupes.map(g => ({ cle: g.sigle, nom: g.libelle ? `${g.libelle} (${g.sigle})` : g.sigle, sieges: g.sieges }))} />
         <Text style={TYPO.micro} testID="senat-ordre">
           {total} sénateurs. Disposition indicative, groupes par ordre alphabétique du sigle : ce n'est pas le plan de la salle.
         </Text>

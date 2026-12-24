@@ -23,6 +23,7 @@ import { Avatar } from "../ui/avatar";
 import { chargerFiches } from "../lib/annuaire";
 import { Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { AvatarElu } from "../ui/avatar";
 import { CarteListe, Puces } from "../ui/donnees";
 import { Loupe } from "../ui/loupe";
@@ -182,7 +183,7 @@ export default function Elus() {
             <Text style={TYPO.affiche} {...niveauTitre(1)}>Élus</Text>
             <Text style={TYPO.note}>Les députés, les sénateurs et les exécutifs régionaux publiés par Repère. Chaque nom porte sa source.</Text>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
-              borderColor: couleurs.trait, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
+              borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
               <Loupe couleur={couleurs.sourd} />
               <TextInput value={filtre} onChangeText={setFiltre} placeholder="Nom, département ou fonction"
                 placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" returnKeyType="search"

@@ -26,6 +26,7 @@ import { CIBLE, feuille, couleurs, OMBRE, PAS, POLICE, RAYON, TYPO } from "../li
 import { PastilleSource } from "./source";
 import { REFLET_AVATAR, rapportContraste } from "../lib/palette";
 import { niveauTitre } from "./titre";
+import { forme, TableauGroupes } from "./marque-groupe";
 import { Squelette } from "./squelette";
 
 type Part = { groupe: string; sieges: number };
@@ -36,17 +37,17 @@ type Place = { x: number; y: number; groupe: string };
 const REFLET_WEB = Platform.OS === "web" ? ({ backgroundImage: `radial-gradient(circle at 35% 31%, ${REFLET_AVATAR.clair} 0 17%, transparent 18%)` } as unknown as ViewStyle) : null;
 
 /* Les sièges, dessinés à part et retenus : la page se redessine à chaque donnée qui arrive, pas eux. */
-const Sieges = memo(function Sieges({ places, rayon, point, choisi, cernes, sombre }: { places: Place[]; rayon: number; point: number; choisi: string | null; cernes: Set<string>; sombre: boolean }) {
+const Sieges = memo(function Sieges({ places, rayon, point, choisi, cernes, rangs, sombre }: { rangs: string[]; places: Place[]; rayon: number; point: number; choisi: string | null; cernes: Set<string>; sombre: boolean }) {
   void sombre; // les couleurs du thème sont lues au rendu : changer de mode redessine
   return <>{places.map((p, i) => {
     const g = p.groupe, fond = couleurGroupe(g), actif = choisi === g;
     return (
       <View key={i} style={[{
-        position: "absolute", width: point, height: point, borderRadius: point / 2, backgroundColor: fond,
+        position: "absolute", width: point, height: point, backgroundColor: fond,
         opacity: choisi && !actif ? 0.2 : 1,
         ...(cernes.has(g) ? { borderWidth: 1.25, borderColor: couleurs.encre } : faible(fond) ? { borderWidth: 1, borderColor: couleurs.sourd } : { borderWidth: 0.75, borderColor: bordureGroupe(fond) }),
         shadowColor: OMBRE.shadowColor, shadowOpacity: choisi && !actif ? 0 : 0.35, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
-        transform: [{ scale: actif ? 1.35 : 1 }], zIndex: actif ? 2 : 1,
+        ...forme(rangs.indexOf(g), point, actif ? 1.35 : 1), zIndex: actif ? 2 : 1,
         left: rayon + p.x * (rayon - point / 2) - point / 2, top: rayon - p.y * (rayon - point / 2) - point / 2,
       }, REFLET_WEB]}>
         {REFLET_WEB ? null : <View style={{ position: "absolute", top: point * 0.14, left: point * 0.18, width: point * 0.34, height: point * 0.34,
@@ -108,6 +109,7 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
   /* Deux couleurs trop proches (DEM/EPR, LIOT/Inconnu…) : le second groupe est cerné de la couleur
      du texte (blanc en sombre, encre en clair), sans toucher à la palette (invariant 7). */
   const cernes: Set<string> = useMemo(() => groupesACerner(parts.map(p => p.groupe), couleurGroupe), [parts]);
+  const rangs = useMemo(() => parts.map(p => p.groupe), [parts]);
   /* Le vrai plan porte son groupe sur chaque siège ; l'arc, lui, range les groupes dans l'ordre affiché. */
   const places: Place[] = useMemo(() => {
     if (vraiPlan) return reels as Place[];
@@ -134,22 +136,23 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
         {largeur ? (
           <Animated.View style={{ width: "100%", height: rayon + point, opacity: apparition,
             transform: [{ scale: apparition.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>
-            <Sieges places={places} rayon={rayon} point={point} choisi={choisi} cernes={cernes} sombre={mode === "sombre"} />
+            <Sieges places={places} rayon={rayon} point={point} choisi={choisi} cernes={cernes} rangs={rangs} sombre={mode === "sombre"} />
           </Animated.View>
         ) : null}
       </View>
       <View style={s.legende}>
-        {parts.map(p => (
+        {parts.map((p, i) => (
           <Pressable key={p.groupe} onPress={() => setChoisi(c => (c === p.groupe ? null : p.groupe))} accessibilityRole="button"
             accessibilityState={{ selected: choisi === p.groupe }} aria-pressed={choisi === p.groupe}
             accessibilityLabel={`${p.groupe === GROUPE_INCONNU ? "Groupe non publié" : p.groupe}, ${p.sieges} députés. ${choisi === p.groupe ? "Retirer la mise en évidence" : "Mettre en évidence"}`}
             style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== p.groupe ? 0.4 : pressed ? 0.7 : 1 }]}>
-            <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe) }, cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
+            <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe) }, forme(i, 12), cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
             <Text style={[TYPO.corps, choisi === p.groupe ? { fontFamily: POLICE.titre } : null]}>{p.groupe === GROUPE_INCONNU ? "Non publié" : p.groupe}</Text>
             <Text style={TYPO.donnee}>{p.sieges}</Text>
           </Pressable>
         ))}
       </View>
+      <TableauGroupes qui="Députés" lignes={parts.map(p => ({ cle: p.groupe, nom: p.groupe === GROUPE_INCONNU ? "Non publié" : p.groupe, sieges: p.sieges }))} />
       {choisi ? (
         <Pressable onPress={() => router.push({ pathname: "/groupe", params: { g: choisi } })} accessibilityRole="link"
           accessibilityLabel={`Voir la liste des députés du groupe ${choisi === GROUPE_INCONNU ? "non publié" : choisi}`}

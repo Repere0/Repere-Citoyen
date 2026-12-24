@@ -15,6 +15,7 @@ import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune } from "@repere/c
 import { chargerDeliberations } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { LienFleche } from "./liens-premium";
 import { SquelettesListe } from "./squelette";
@@ -99,7 +100,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: 
       <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} du conseil municipal dans les données ouvertes de la commune.</Text>
       <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
-        style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
+        style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }} accessibilityRole="radiogroup" aria-label="Thème des délibérations">
         {[{ cle: null as string | null, libelle: "Tous" }, ...THEMES_DELIBERATION.map(t => ({ cle: t.cle as string | null, libelle: t.libelle }))].map(t => {
           const on = theme === t.cle;
