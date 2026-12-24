@@ -33,8 +33,8 @@ export function lireCsv(texte) {
    Table FERMÉE : une colonne n'y entre que vue dans une vraie source. La colonne SCDL officielle passe toujours avant. */
 export const VARIANTES = {
   coll_nom: ["collectivite"], coll_siret: ["ndeg_siret"],
-  delib_id: ["delib_num", "reference"], delib_date: ["date_seance"], delib_objet: ["titre"],
-  vote_abstention: ["vote_abst"], delib_url: ["fichier"],
+  delib_id: ["delib_num", "reference", "numero_de_registre"], delib_date: ["date_seance", "jour"],
+  delib_objet: ["titre", "intitule_de_la_deliberation"], vote_abstention: ["vote_abst"], delib_url: ["fichier", "fichier_pdf"],
 };
 export function normaliserLigne(l) {
   const n = { ...l };
@@ -86,7 +86,8 @@ function dateReelle(a, mo, j) {
 }
 
 export function versDecision(l, { insee = null, epci = null, source = null } = {}) {
-  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, ""), date = dateIso(l.delib_date, DATES_JOUR_D_ABORD.has(insee)), sujet = texte(l.delib_objet);
+  /* Sans SIRET dans la ligne (jeu de Grand Paris Sud), la clé unique prend le SIREN de l'intercommunalité. */
+  const numero = texte(l.delib_id), siret = texte(l.coll_siret).replace(/\s+/g, "") || (epci ? String(epci) : ""), date = dateIso(l.delib_date, DATES_JOUR_D_ABORD.has(insee)), sujet = texte(l.delib_objet);
   if (!numero || !date || !sujet) return null;
   const vote = [entier(l.vote_pour), entier(l.vote_contre), entier(l.vote_abstention)];
   const lien = /^https:\/\//.test(texte(l.delib_url)) ? texte(l.delib_url) : null;
@@ -107,24 +108,36 @@ const cleNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
    d'intercommunalité avec leur département le plus représenté. */
 /* `sirens` (15/12/2026) : { communes: { SIREN: code Insee } } (deliberations/siren-idf.json, paquet officiel). */
 export function communesIdf(decoupage, sirens = null) {
-  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map(), parSiren = new Map();
+  const parNom = new Map(), doublons = new Set(), epci = new Map(), parInsee = new Map(), parSiren = new Map(), epciNom = new Map(), epciCommunes = new Map();
   for (const c of decoupage.communes || []) {
     parInsee.set(c.codeInsee, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
     const k = cleNom(c.nom);
     if (parNom.has(k)) doublons.add(k); else parNom.set(k, { insee: c.codeInsee, dep: c.departement, nom: c.nom });
-    if (c.epci?.code) { const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e); }
+    if (c.epci?.code) {
+      const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e);
+      epciNom.set(c.epci.code, c.epci.nom); epciCommunes.set(c.epci.code, [...(epciCommunes.get(c.epci.code) || []), c.codeInsee]);
+    }
   }
   for (const k of doublons) parNom.delete(k);
   const epciDep = new Map([...epci].map(([code, deps]) => [code, Object.entries(deps).sort((a, b) => b[1] - a[1])[0][0]]));
   for (const [siren, insee] of Object.entries(sirens?.communes || {})) if (parInsee.has(insee)) parSiren.set(siren, parInsee.get(insee));
-  return { parNom, epciDep, parInsee, parSiren };
+  /* Une intercommunalité peut couvrir plusieurs départements (Grand Paris Sud : 77 et 91) : ses actes vont dans chacun. */
+  const epciDeps = new Map([...epci].map(([code, deps]) => [code, Object.keys(deps).sort()]));
+  return { parNom, epciDep, parInsee, parSiren, epciNom, epciCommunes, epciDeps };
 }
 
 /* `insee` : la commune de la source quand la source n'en couvre qu'une (registre, ou zone du jeu sur data.gouv.fr),
    en dernier recours seulement : le nom écrit dans la ligne, puis l'intercommunalité, passent d'abord. */
 /* 15/12/2026 (V8 1.5) : le SIREN de la commune (coll_siret) passe d'abord : exact, sans homonyme. `sirenSeul` (sources
    découvertes hors du registre et hors zone francilienne) : le nom ne rattache JAMAIS (Saint-Denis de La Réunion). */
-export function rattacher(l, { parNom, epciDep, parInsee, parSiren }, insee = null, { sirenSeul = false } = {}) {
+/* `epciDuJeu` : un jeu DÉCLARÉ d'une intercommunalité (registre « jeux_epci », ou sa zone) lui est rattaché, jamais à la commune
+   du portail qui le rediffuse. Découvert hors registre, le SIREN d'une intercommunalité ne suffit pas : le nom doit
+   concorder aussi, comme pour une commune (24/12/2026). */
+const nomEpci = s => cleNom(s).replace(/^(ca|cc|cu|metropole|communaute (d agglomeration|de communes|urbaine))\b ?(de la |de l |du |des |d |de )?/, "");
+const memeEpci = (ecrit, nom) => { const a = nomEpci(ecrit), b = nomEpci(nom); return a.length >= 8 && b.length >= 8 && (a.startsWith(b) || b.startsWith(a)); };
+export function rattacher(l, { parNom, epciDep, parInsee, parSiren, epciNom, epciDeps }, insee = null, { sirenSeul = false, epciDuJeu = null } = {}) {
+  const chezEpci = code => ({ insee: null, dep: epciDep.get(code), deps: epciDeps?.get(code) || [epciDep.get(code)], nom: texte(l.coll_nom), epci: code });
+  if (epciDuJeu && epciDep.has(epciDuJeu)) return chezEpci(epciDuJeu);
   const siren = texte(l.coll_siret).replace(/\s+/g, "").slice(0, 9);
   if (parSiren?.has(siren)) {
     const c = parSiren.get(siren);
@@ -134,7 +147,7 @@ export function rattacher(l, { parNom, epciDep, parInsee, parSiren }, insee = nu
     if (sirenSeul && !cleNom(l.coll_nom).startsWith(cleNom(c.nom))) return null;
     return { ...c };
   }
-  if (epciDep.has(siren)) return { insee: null, dep: epciDep.get(siren), nom: texte(l.coll_nom), epci: siren };
+  if (epciDep.has(siren)) return sirenSeul && !memeEpci(l.coll_nom, epciNom?.get(siren)) ? null : chezEpci(siren);
   if (sirenSeul) return null;
   const commune = parNom.get(cleNom(l.coll_nom));
   if (commune) return { ...commune };

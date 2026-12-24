@@ -102,10 +102,12 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
   const T = ["Subvention à une association sportive de la ville", "Modification du tableau des effectifs du personnel communal", "Acquisition d'une parcelle et déclassement du domaine public communal, autorisation donnée au maire de signer les actes", "Règlement intérieur de la restauration scolaire"];
   const decisions = Array.from({ length: 1054 }, (_, i) => ({ id: String(i).padStart(16, "0"), insee: "94016", date: new Date(Date.UTC(2026, 11, 17) - i * 2 * 864e5).toISOString().slice(0, 10), numero: `ESSAI-${1054 - i}`,
     sujet: i === 1053 ? "ESSAI Installation du premier conseil relevé" : `ESSAI ${T[i % 4]} (${i})`, matiere: null, lien_source: null, jeu: "https://www.data.gouv.fr/datasets/x/" }));
-  const corps = JSON.stringify({ ...JSON.parse(PAQUET), decisions });
-  for (const [nom, vue] of [["Cachan, mobile", { width: 360, height: 800 }], ["Cachan, ordinateur", { width: 1440, height: 900 }]]) {
+  const corpsCachan = JSON.stringify({ ...JSON.parse(PAQUET), decisions });
+  /* Même volume pour une intercommunalité (24/12/2026, #106) : même liste, même pagination. */
+  const EPCI = "200059228", corpsEpci = JSON.stringify({ ...JSON.parse(PAQUET), epci: { [EPCI]: { nom: "CA Grand Paris Sud Seine Essonne Sénart", communes: ["77251"] } }, decisions: decisions.map(x => ({ ...x, insee: null, epci: EPCI })) });
+  for (const [nom, vue, dep, insee, corps] of [["Cachan, mobile", { width: 360, height: 800 }, "94", "94016", corpsCachan], ["Cachan, ordinateur", { width: 1440, height: 900 }, "94", "94016", corpsCachan], ["Intercommunalité, mobile", { width: 360, height: 800 }, "77", "77251", corpsEpci]]) {
     const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
-    await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "94", c: "94016" })); });
+    await ctx.addInitScript(x => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify(x)); }, { d: dep, c: insee });
     await ctx.route(/\/data\/deliberations\/\d+\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: corps }));
     const page = await ctx.newPage(), erreurs = []; page.on("pageerror", e => erreurs.push(e.message));
     await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 4 });
@@ -113,7 +115,7 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
     const items = page.getByTestId("deliberation"); await items.first().waitFor({ timeout: 20000 });
     const section = page.getByTestId("deliberations"), t = await section.innerText(), h = (await section.boundingBox()).height;
     verifier(await items.count() === 5 && /1\s054 délibérations/.test(t), `${nom} : cinq lignes affichées sur 1 054, et le total est dit`);
-    /* cinq titres longs : le plafond garde contre une hauteur qui suivrait le total */ verifier(h < 1300, `${nom} : la section tient en ${Math.round(h)} px`);
+    /* cinq titres longs : le plafond garde contre une hauteur qui suivrait le total */ verifier(h < (dep === "77" ? 1400 : 1300) /* + la mention « votées par » */, `${nom} : la section tient en ${Math.round(h)} px`);
     for (let i = 0; i < 6; i++) await page.getByRole("button", { name: "Voir 5 délibérations de plus" }).click();
     verifier(await items.count() === 35, `${nom} : « Voir 5 de plus », six fois (${await items.count()})`);
     const avant = Date.now(); await page.getByTestId("deliberations-recherche").fill("premier conseil");
@@ -126,7 +128,31 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
     if (CAP) await page.screenshot({ path: `${CAP}/deliberations-cachan-${vue.width}.png` });
     await ctx.close();
   }
-  console.log(`paquet de 1 054 délibérations : ${Math.round(corps.length / 1024)} Ko bruts`);
+  console.log(`paquet de 1 054 délibérations : ${Math.round(corpsCachan.length / 1024)} Ko bruts`);
+}
+/* 7. Lieusaint : pas de délibérations ouvertes, mais son intercommunalité en a (porteur, 09/12/2026) : la section le dit */
+for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur", { width: 1440, height: 900 }]]) {
+  const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77251" })); });
+  await ctx.route(/\/data\/deliberations\/\d+\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: PAQUET }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + (nom === "mobile" ? "/deliberations" : "/chez-vous"), { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const s = page.getByTestId("deliberations");
+  await s.scrollIntoViewIfNeeded().catch(() => {});
+  const t = await s.innerText().catch(() => "");
+  verifier(/Délibérations de votre intercommunalité/.test(t) && /Plan local de mobilités/.test(t) && !/Budget primitif/.test(t), `${nom}, Lieusaint : les délibérations de l'intercommunalité, pas celles d'une autre commune`);
+  verifier(/Votées par CA Grand Paris Sud Seine Essonne Sénart/.test(t) && /ce ne sont pas des décisions du conseil municipal de Lieusaint/.test(t), `${nom}, Lieusaint : la mention « votées par l'intercommunalité, pas par la commune »`);
+  const adresse = new URL(page.url());
+  verifier(/^\/(deliberations|chez-vous)$/.test(adresse.pathname) && !/\d{5}/.test(adresse.pathname + adresse.search), `${nom}, Lieusaint : aucune commune dans l'adresse envoyée (${adresse.pathname}${adresse.search})`);
+  if (nom === "mobile") {
+    const ecran = await page.locator("body").innerText();
+    verifier(/Ce qu'a voté votre intercommunalité/.test(ecran) && !/Ce qu'a voté le conseil municipal/.test(ecran), "mobile, Lieusaint : le titre de l'écran ne parle pas du conseil municipal");
+    if (CAP) await page.screenshot({ path: `${CAP}/deliberations-epci-390.png`, fullPage: true });
+    await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+    const c = await page.getByTestId("carte-deliberations").innerText().catch(() => "");
+    verifier(/intercommunalité/i.test(c) && /pas par la commune/.test(c), `mobile, Lieusaint : la carte de l'accueil le dit aussi (${c.replace(/\n/g, " | ")})`);
+  }
+  await ctx.close();
 }
 await nav.close();
 console.log(echecs ? `délibérations : ${echecs} échec(s)` : "délibérations : zéro échec");
