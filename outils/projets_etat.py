@@ -114,7 +114,8 @@ def entier(v):
 
 
 def nu(nom):
-    """« Levallois-perret », « LEVALLOIS PERRET » : meme nom."""
+    """« Levallois-perret », « LEVALLOIS PERRET » : meme nom ; « Brosse-montceaux (la) » : « La Brosse-Montceaux »."""
+    nom = re.sub(r"^(.*\S)\s*\((la|le|les|l')\)$", r"\2 \1", (nom or "").strip(), flags=re.I)
     t = unicodedata.normalize("NFD", nom or "").encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z]+", " ", t.lower()).strip()
 
@@ -135,6 +136,7 @@ def referentiel():
 
 
 _REF = None
+NON_RECONNUS = []                               # ecrits au journal : un refus se verifie
 
 
 def retenir(ligne, refus):
@@ -160,6 +162,8 @@ def retenir(ligne, refus):
         if not insee and len(memes) == 1:        # refus 3, second cas : une commune nommee, sans code
             publie, insee = "", memes[0]
         if not insee:
+            if genre == "commune":
+                NON_RECONNUS.append("%s (%s)" % (cle[2], dep))
             refus.setdefault(cle[1] or "type absent", 0)
             refus[cle[1] or "type absent"] += 1
             return None
@@ -171,6 +175,7 @@ def retenir(ligne, refus):
 
     if insee not in connus:                      # refus 3, second cas : voir en tete
         if len(memes) != 1:
+            NON_RECONNUS.append("%s, code %s (%s)" % (ligne.get("beneficiaire_nom"), insee, dep))
             refus.setdefault("code INSEE inexistant, nom non reconnu", 0)
             refus["code INSEE inexistant, nom non reconnu"] += 1
             return None
@@ -308,6 +313,8 @@ def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees, lus_ex=EXERCICES
     print("projets retenus            %d, repartis sur %d communes"
           % (total, len(par_commune)))
     corriges = [p for v in par_commune.values() for p in v if "code_publie" in p]
+    if NON_RECONNUS:
+        print("communes non reconnues : " + " ; ".join(sorted(set(NON_RECONNUS))))
     print("codes corriges d'apres le nom  %d" % len(corriges))
     if licence and "lov2" not in licence.lower() and "ouverte" not in licence.lower():
         print("::warning::la licence annoncee par le catalogue a change : %s" % licence)
@@ -423,6 +430,12 @@ CAS = [
       "beneficiaire_nom": "MELUN", "beneficiaire_code_insee": "",
       "intitule": "Ecole", "subvention": 1000},
      {"insee": "77288", "annee": 2025, "dispositif": "DETR", "intitule": "Ecole", "subvention": 1000, "code_publie": ""}),
+    ("article ecrit apres le nom, sans code : reconnu",
+     {"exercice": 2022, "dispositif": "DETR", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "Brosse-montceaux (la)", "beneficiaire_code_insee": "",
+      "intitule": "Fenetres", "subvention": 1000},
+     {"insee": "77054", "annee": 2022, "dispositif": "DETR", "intitule": "Fenetres", "subvention": 1000, "code_publie": ""}),
     ("code inconnu et nom approchant : refuse, on ne devine pas",
      {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
       "beneficiaire_siren": None, "beneficiaire_dep": "092",
