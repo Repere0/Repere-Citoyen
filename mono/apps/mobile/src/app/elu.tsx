@@ -149,7 +149,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
 function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
   /* 09/11/2026 : l'avatar unique (ui/avatar), le même que dans les listes. */
-  return <AvatarElu nom={nom} taille={88} dep={dep} cle={cle} groupe={groupe} echelon={echelon} />;
+  return <AvatarElu nom={nom} taille={88} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
 }
 function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
   const photo = usePhotoElu(dep, cle);

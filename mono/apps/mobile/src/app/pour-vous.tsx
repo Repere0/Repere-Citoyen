@@ -168,13 +168,13 @@ export default function PourVous() {
           <Text style={TYPO.note}>Les publications sont rangées d'après les mots de leur titre. Ce rangement peut se tromper.</Text>
         </Details>
       </View>
-      {echec ? <Vide titre="Les publications ne sont pas disponibles pour le moment." /> : null}
+      {echec ? <Vide titre="Les publications ne sont pas disponibles pour le moment." corps="Le fichier du jour n'a pas pu être lu sur cet appareil. Vérifiez votre connexion, puis rouvrez cet écran." /> : null}
       {!echec && nationales === null ? <SquelettesListe n={3} hauteur={96} /> : null}
       {!echec && nationales !== null && zoneVisibles.length > 0 && visibles.length === 0 ? (
         <Vide titre="Aucune publication ne correspond à vos sujets." action="Voir tous les sujets" onAction={() => modifier({ themes: [] })} />
       ) : null}
       {!echec && nationales !== null && zoneVisibles.length === 0 ? (
-        <Vide titre="Rien à montrer pour le moment." />
+        <Vide titre="Aucune publication pour le moment." corps="Repère relève les publications officielles chaque matin." />
       ) : null}
       {!echec && nationales !== null && visibles.length > 0 ? (
         <View style={{ gap: PAS * 4 }}>

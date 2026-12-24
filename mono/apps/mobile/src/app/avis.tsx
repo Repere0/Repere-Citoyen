@@ -8,6 +8,7 @@ import Constants from "expo-constants";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { COURRIEL_AVIS, lienAvis, POINTS_AVIS, THEMES_AVIS } from "../lib/avis";
 import { CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
@@ -135,7 +136,7 @@ export default function Avis() {
             <Text style={TYPO.section} {...niveauTitre(1)}>Un mot de plus ?</Text>
             <TextInput value={texte} onChangeText={setTexte} multiline placeholder="Ce qui vous a plu, ce qui manque, ce qui est faux…"
               placeholderTextColor={couleurs.sourd} accessibilityLabel="Votre avis, en quelques mots" testID="avis-texte"
-              style={[TYPO.corps, { color: couleurs.encre, minHeight: 140, textAlignVertical: "top", padding: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.sol }]} />
+              style={[TYPO.corps, { color: couleurs.encre, minHeight: 140, textAlignVertical: "top", padding: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.sol }]} />
 
           </>
         )}

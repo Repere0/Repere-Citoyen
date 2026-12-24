@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { nettoyerPrenom, PRENOM_MAX, PROFIL_DEFAUT } from "@repere/core";
 import { MODE_INITIAL, useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { Logo } from "./logo";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
@@ -86,7 +87,7 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
     <TextInput value={saisie} onChangeText={setSaisie} maxLength={PRENOM_MAX} autoCapitalize="words" autoCorrect={false} autoComplete="given-name"
       returnKeyType="done" onSubmitEditing={() => terminer(prenom)} placeholder="Votre prénom (facultatif)" placeholderTextColor={couleurs.sourd}
       accessibilityLabel="Votre prénom, facultatif"
-      style={{ minHeight: CIBLE + 12, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: refuse ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte,
+      style={{ minHeight: CIBLE + 12, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: refuse ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte,
         paddingHorizontal: PAS * 6, fontSize: 20, fontFamily: POLICE.titre, color: couleurs.encre, textAlign: "center" }} />
   );
   const aide = (

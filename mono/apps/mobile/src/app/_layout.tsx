@@ -11,6 +11,8 @@
  * l'application : aucune requete vers un hote tiers. */
 import { lire as lireCommune } from "../lib/memoire";
 import { LienEvitement } from "../ui/reperes-web";
+import { poserImpressionWeb } from "../lib/impression-web";
+import { contrasteDemande, poserAccessibiliteWeb } from "../lib/accessibilite-web";
 import { AdresseCommune } from "../lib/adresse-web";
 import "../lib/donnees";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -80,7 +82,7 @@ export default function Coquille() {
   /* Le clair de l'ordinateur (porteur, 08/12/2026) : posé avant le dessin, comme le mode. */
   const { bureau } = useBureau();
   appliquerBureau(bureau);
-  appliquerLecture({ taille: lu.tailleTexte, espacement: lu.espacement, contraste: lu.contraste });
+  appliquerLecture({ taille: lu.tailleTexte, espacement: lu.espacement, contraste: lu.contraste === "normal" && Platform.OS === "web" && contrasteDemande() ? "systeme" : lu.contraste });
   /* setChoix change à chaque rendu (il lit le profil courant) : pas de mémoïsation qui le figerait. */
   const valeur = { choix, setChoix, mode, bureau };
   const tema = useMemo(() => themeDe(mode, bureau), [mode, bureau]);
@@ -99,13 +101,14 @@ export default function Coquille() {
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
      guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
-  useEffect(() => { poserStylesWeb(); poserClavierLiens(); }, []);
+  useEffect(() => { poserStylesWeb(); poserClavierLiens(); poserImpressionWeb(); }, []);
   /* 03/12/2026 (porteur, iPhone installé) : html et body prennent le fond du thème choisi ; sinon la zone de la barre
      d'accueil laissait voir du blanc sous l'application. Sans dépendance : couleurs change avec le thème, à chaque rendu. */
   useEffect(() => {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
     document.documentElement.style.backgroundColor = couleurs.sol;
     document.body.style.backgroundColor = couleurs.sol;
+    poserAccessibiliteWeb({ focus: couleurs.encre, reduit: !!etatProfil.profil?.animationsReduites });
     /* Les variables CSS du bureau (ombre des cartes, accent), une seule source : le thème courant. */
     document.documentElement.style.setProperty("--accent", couleurs.accent);
     /* 08/12/2026 : en clair sur ordinateur, la carte se détache par son filet (couleurs.trait), sans ombre. */

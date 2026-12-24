@@ -11,7 +11,7 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { couleurs, JAUGE, PAS, POLICE, TYPO } from "../lib/theme";
-import { rapportContraste } from "../lib/palette";
+import { TRAIT_FORT, rapportContraste } from "../lib/palette";
 import { PastilleSource, type InfoSource } from "./source";
 import { niveauTitre } from "./titre";
 import { Depli } from "./visuels";
@@ -64,7 +64,7 @@ export function CascadeBudget({ etapes, ecart }: { etapes: Etape[]; ecart: numbe
           <Text style={[TYPO.note, { width: 112, color: couleurs.encre }]} numberOfLines={2}>{l.libelle}</Text>
           <View style={{ flex: 1, height: 18, justifyContent: "center" }}>
             {/* Le zéro : un trait vertical fin, recessif. */}
-            <View style={{ position: "absolute", left: `${x(0)}%`, top: -4, bottom: -4, width: 1, backgroundColor: couleurs.trait }} />
+            <View style={{ position: "absolute", left: `${x(0)}%`, top: -4, bottom: -4, width: 1, backgroundColor: TRAIT_FORT }} />
             <View style={[{ position: "absolute", left: `${x(l.de)}%`, width: `${Math.max(0.8, x(l.a) - x(l.de))}%`, height: 14, borderRadius: 3, backgroundColor: l.fond }, trait(l.fond)]} />
           </View>
           <Text style={[TYPO.note, { width: 84, textAlign: "right", color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{l.texte}</Text>
@@ -76,7 +76,7 @@ export function CascadeBudget({ etapes, ecart }: { etapes: Etape[]; ecart: numbe
 
 /* L'ÉVOLUTION DU BUDGET (infographie 2) : une colonne par exercice publié, les dépenses par habitant empilées (salaires
    en bas, puis investissement, puis autres), le total écrit au-dessus, et la médiane de la strate de la commune pour
-   CET exercice, en trait pointillé sur la colonne. Une légende nomme les trois parts (jamais la couleur seule). */
+   CET exercice, en trait plein sur la colonne. Une légende nomme les trois parts (jamais la couleur seule). */
 type Barre = { an: string; salaires: number; investissement: number; autres: number; total: number; mediane: number | null };
 /* `absentes` (16/12/2026, porteur) : les exercices entre deux colonnes que Repère n'a pas. Plus de trou muet : une colonne
    vide, en pointillé, porte l'année et le mot « absent », et une ligne sous le dessin dit pourquoi. */
@@ -88,10 +88,11 @@ export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; a
   const large = colonnes.length > 4 ? 56 : 72;
   const max = Math.max(...barres.map(b => Math.max(b.total, b.mediane ?? 0))) || 1;
   const h = (v: number) => (v / max) * HAUT;
+  const derniere = [...barres].filter(b => b.mediane !== null).sort((x, y) => y.an.localeCompare(x.an))[0];
   const parts = [["salaires", "Salaires", JAUGE.salaires], ["investissement", "Investissement", JAUGE.investissement], ["autres", "Autres dépenses", JAUGE.autres]] as const;
   return (
     <View style={{ gap: PAS * 3 }}>
-      <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-around", height: HAUT + 28, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
+      <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-around", height: HAUT + 28, borderBottomWidth: 1, borderBottomColor: TRAIT_FORT }}>
         {colonnes.map(c => c.type === "absente" ? (
           <View key={c.an} testID={`evolution-absente-${c.an}`} style={{ alignItems: "center", justifyContent: "flex-end", width: large, height: HAUT + 28 }}>
             <Text style={[TYPO.micro, { marginBottom: PAS }]}>absent</Text>
@@ -106,8 +107,8 @@ export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; a
               ))}
             </View>
             {b.mediane !== null ? (
-              /* La médiane de sa strate : un trait pointillé à sa hauteur, plus large que la colonne. */
-              <View testID={`mediane-${b.an}`} style={{ position: "absolute", bottom: h(b.mediane), left: 4, right: 4, borderTopWidth: 2, borderStyle: "dashed", borderColor: couleurs.encre }} />
+              /* La médiane de sa strate : un trait plein à sa hauteur (24/12/2026 ; le pointillé reste à la colonne absente), plus large que la colonne. */
+              <View testID={`mediane-${b.an}`} style={{ position: "absolute", bottom: h(b.mediane), left: 4, right: 4, borderTopWidth: 2, borderColor: couleurs.encre }} />
             ) : null}
           </View>
         ))(c))}
@@ -126,9 +127,9 @@ export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; a
             <Text style={TYPO.micro}>{libelle}</Text>
           </View>
         ))}
-        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-          <View style={{ width: 14, borderTopWidth: 2, borderStyle: "dashed", borderColor: couleurs.encre }} />
-          <Text style={TYPO.micro}>Médiane des communes de sa taille</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS, maxWidth: "100%" }}>
+          <View style={{ width: 14, borderTopWidth: 2, borderColor: couleurs.encre }} />
+          <Text testID="mediane-valeur" style={[TYPO.micro, { flexShrink: 1 }]}>{derniere ? `Médiane des communes de sa taille : ${euros(derniere.mediane as number)} par habitant en ${derniere.an}` : "Médiane des communes de sa taille"}</Text>
         </View>
       </View>
     </View>

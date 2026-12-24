@@ -25,11 +25,11 @@ export function EtapeBudget({ n, titre, detail }: { n: number; titre: string; de
    reliées par une flèche ; elles passent à la ligne si l'écran est trop étroit. Les mots de la loi ne changent pas. */
 export function EtapesBudget({ maire }: { maire: string | null }) {
   const etape = (n: number, titre: string, detail?: string | null) => (
-    <View role="group" style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }} accessible accessibilityLabel={`Étape ${n} : ${titre}${detail ? `. ${detail}` : ""}`}>
+    <View role="group" style={{ flexDirection: "row", maxWidth: "100%", alignItems: "center", gap: PAS * 2 }} accessible accessibilityLabel={`Étape ${n} : ${titre}${detail ? `. ${detail}` : ""}`}>
       <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
         <Text style={[TYPO.micro, { fontFamily: POLICE.section, color: couleurs.encre }]}>{n}</Text>
       </View>
-      <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{titre}{detail ? <Text style={{ color: couleurs.sourd, fontFamily: POLICE.texte }}>{` (${detail})`}</Text> : null}</Text>
+      <Text style={[TYPO.note, { flexShrink: 1, color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{titre}{detail ? <Text style={{ color: couleurs.sourd, fontFamily: POLICE.texte }}>{` (${detail})`}</Text> : null}</Text>
     </View>
   );
   return (

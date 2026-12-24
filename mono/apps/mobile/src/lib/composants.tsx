@@ -160,6 +160,8 @@ export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-
       {corps ? <Text style={TYPO.note}>{corps}</Text> : null}
       {lien ? <LienSortant url={lien.url} texte={lien.texte} /> : null}
       {action && onAction ? <Bouton texte={action} onPress={onAction} /> : null}
+      {/* 24/12/2026 (P0) : un état vide finit toujours par une action. Sans geste propre, l'écran qui dit quand chaque donnée a été relevée. */}
+      {!lien && !(action && onAction) ? <Bouton texte="Voir quand les données ont été relevées" onPress={() => router.push("/sources")} discret /> : null}
     </View>
   );
 }

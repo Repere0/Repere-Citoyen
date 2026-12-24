@@ -21,7 +21,8 @@ La marque Repère s'exprime par sa structure (les anneaux), sa typographie et la
 | `carte` | `#FFFFFF` | `#18181B` (Zinc-900) | `#F4F4F5` |
 | `encre` (texte) | `#18181B` | `#FAFAFA` | `#000000` |
 | `sourd` (texte secondaire) | `#52525B` | `#A1A1AA` | `#52525B` |
-| `trait` (filets) | `#E4E4E7` | `#3F3F46` | `#E4E4E7` |
+| `trait` (filet qui sépare ou décore) | `#E4E4E7` | `#3F3F46` | `#E4E4E7` |
+| `TRAIT_FORT` (filet qui porte un sens : bord d'un champ, axe, en-tête de tableau) | `#71717A` | `#71717A` | `#71717A` |
 | bouton d'action (fond / texte) | `#18181B` / `#FFFFFF` | `#FAFAFA` / `#09090B` | idem téléphone clair |
 
 - **Zéro bleu dans l'interface** (porteur, 28/11/2026) : un fond bleu foncé peut se lire comme politique.
@@ -128,6 +129,16 @@ L'anneau partiel de la carte « Ma commune » de l'accueil a été remplacé par
 - Cible **WCAG 2.2 AA** : 4,5:1 pour le texte, 3:1 pour les composants et les contours.
 - Aucune information portée par la couleur seule : le mot est toujours écrit.
 - Variante daltonienne pour les votes et le Hub.
+- **Focus** (24/12/2026) : anneau plein de 2 px, décalé de 2 px, couleur de l'encre ; autour de la barre entière quand un champ a
+  sa loupe. Jamais caché par la barre d'onglets. Une seule feuille : `lib/accessibilite-web.ts`.
+- **Hémicycles** : trois formes alternées (rond, carré, losange) en plus de la couleur, et un tableau équivalent. La forme ne dit
+  rien du groupe : elle suit l'ordre affiché.
+- **Barres de vote** : 3 px au moins par position non nulle ; une couleur sous 3:1 sur la carte est cernée de gris.
+- **Trait plein** pour une valeur (la médiane), **pointillé** pour une absence. Sur le papier, la médiane passe en pointillé.
+- **État vide** : le fait, son explication, une action. Sans geste propre : « Voir quand les données ont été relevées ».
+- **Impression** : fond blanc, sans navigation, date d'extraction en tête, sources à la fin (`lib/impression-web.ts`).
+- « Plus de contraste » et « moins de mouvement » demandés au système valent le réglage du même nom.
+- Recette à la main : `docs/RECETTE-ACCESSIBILITE.md`.
 
 ## 9. Ce qui est interdit
 

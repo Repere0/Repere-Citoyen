@@ -119,6 +119,10 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     /* Survol d'une carte (03/12/2026, décisions 4 et 6) : la carte monte de 2 px, filet ambre, main, 150 ms. */
     const carte = td.getByTestId("widget-mot");
     await carte.hover(); await page.waitForTimeout(250);
+    /* 24/12/2026 (P0) : ce lecteur a demandé moins de mouvement ; la transition est alors coupée, et revient à 150 ms sans ce réglage. */
+    const coupee = await carte.evaluate(e => getComputedStyle(e).transitionDuration);
+    verifier(coupee.split(",").every(d => parseFloat(d) <= 0.001), `survol : aucune transition quand le lecteur demande moins de mouvement (${coupee})`);
+    await page.evaluate(() => { delete document.documentElement.dataset.mouvement; });
     const [tr, ombre, curseur, duree] = await carte.evaluate(e => { const c = getComputedStyle(e); return [c.transform, c.boxShadow, c.cursor, c.transitionDuration]; });
     verifier(/matrix\(1, 0, 0, 1, 0, -2\)/.test(tr), `survol : la carte monte de 2 px (${tr})`);
     verifier(/0px 0px 0px 1px/.test(ombre), `survol : filet d'accent autour de la carte (${ombre.slice(0, 60)})`);

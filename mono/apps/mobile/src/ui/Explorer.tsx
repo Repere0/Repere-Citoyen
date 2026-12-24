@@ -11,6 +11,7 @@ import { chargerAgregatsRegionaux, chargerCatalogueScrutins, chargerDeliberation
 import { phrasesMoyenne, type Moyenne } from "../lib/moyenne";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 import { useBureau } from "../lib/bureau";
@@ -116,7 +117,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
                 </View>
                 {p.mediane !== null ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-                    <View style={{ height: 14, width: `${Math.max(2, (p.mediane / max) * 70)}%`, backgroundColor: couleurs.trait, borderRadius: 3 }} />
+                    <View style={{ height: 14, width: `${Math.max(2, (p.mediane / max) * 70)}%`, backgroundColor: TRAIT_FORT, borderRadius: 3 }} />
                     <Text style={[TYPO.note, { color: couleurs.sourd }]}>médiane de sa strate {p.mediane.toLocaleString("fr-FR")} €</Text>
                   </View>
                 ) : null}
@@ -139,7 +140,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
         <Text style={TYPO.note}>Les délibérations {de(nom)} publiées en données ouvertes et les scrutins publics de l'Assemblée nationale. Par mots-clés, sans intelligence artificielle.</Text>
         <TextInput testID="explorer-saisie" value={saisie} onChangeText={setSaisie} placeholder="Budget, école, voirie..." placeholderTextColor={couleurs.sourd}
           accessibilityLabel="Chercher par mots-clés dans les délibérations et les votes" autoCorrect={false}
-          style={{ minHeight: CIBLE, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 999, paddingHorizontal: 16, color: couleurs.encre, backgroundColor: couleurs.sol, fontSize: 16 }} />
+          style={{ minHeight: CIBLE, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999, paddingHorizontal: 16, color: couleurs.encre, backgroundColor: couleurs.sol, fontSize: 16 }} />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
           <Puce texte="Tous les thèmes" choisie={theme === null} onPress={() => setTheme(null)} />
           {THEMES_EXPLORATEUR.map(t => <Puce key={t.cle} texte={t.libelle} choisie={theme === t.cle} onPress={() => setTheme(t.cle)} />)}

@@ -41,6 +41,7 @@ import { PastilleSource } from "../ui/source";
 import { LienFleche } from "../ui/liens-premium";
 import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
@@ -502,7 +503,7 @@ export default function Scrutins() {
     <View style={{ gap: PAS * 3 }}>
       <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
       <TextInput value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
-        placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
+        placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
       <Text style={TYPO.etiquette}>{qagRecherche ? `${qagVisibles.length} résultat${qagVisibles.length > 1 ? "s" : ""}` : "Questions récentes"}</Text>
       {qagVisibles.map(x => {
         const on = qagOuverte === x.uid;
@@ -765,7 +766,7 @@ const s = feuille(() => StyleSheet.create({
   },
   puceActive: { backgroundColor: couleurs.encre, borderColor: couleurs.encre },
   recherche: {
-    minHeight: CIBLE, backgroundColor: couleurs.carte,
+    minHeight: CIBLE, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: TRAIT_FORT,
     borderRadius: RAYON.bloc, paddingHorizontal: PAS * 4, color: couleurs.encre, fontSize: 16,
   },
   scroller: { gap: PAS * 2, paddingRight: PAS * 2 },
