@@ -4,6 +4,10 @@ La référence, tenue à la main (porteur, 09/12/2026). `scripts/sync-sources.mj
 Obsidian (`docs/obsidian/09-Sources/`) et y ajoute, pour les sources de la collecte du matin (clé renseignée), la date
 de la dernière collecte et « En erreur » quand elle a échoué (journal `data/journal_collecte.json`).
 
+Délais admis par famille (24/12/2026) : `REGISTRE` de `mono/scripts/etat-donnees.mjs`. Relevé plus vieux que son délai : la
+famille est « bloquée », le bilan de la collecte l'écrit, et l'écran « Sources » le dit. Une donnée servie hors du registre
+fait échouer un test.
+
 Règles de tenue :
 
 - une ligne par source, dans le tableau ci-dessous, huit colonnes ;

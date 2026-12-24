@@ -136,6 +136,10 @@ export const NEUTRES_CARTE: Record<FondCarte, Neutres> = {
   ivoire: { sol: "#F5F1E8", carte: "#FFFFFF", encre: "#171614", sourd: "#57544D", trait: "#171614", voile: "#EAE4D6", blanc: "#ffffff", lien: "#171614" },
 };
 
+/* DEUX FILETS (porteur, 24/12/2026, P0 ; WCAG 1.4.11). `trait` sépare et décore : il peut rester discret. TRAIT_FORT porte un sens (bord
+   d'un champ de saisie, axe d'un graphique, en-tête d'un tableau) : 3:1 au moins sur tous les fonds des deux thèmes (tests/theme.test.mjs). */
+export const TRAIT_FORT = "#71717A";
+
 /* Ombres : en sombre, l'ombre se voit par l'opacité du noir, pas par l'encre. */
 export const OMBRE_PAR_MODE = {
   /* Refonte « légère » (09/11/2026) : une ombre à peine visible. */

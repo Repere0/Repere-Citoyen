@@ -533,6 +533,10 @@ rm -rf site_engendre
   # trou en local. mono/package.json epingle playwright 1.56.0, different du
   # 1.49.0 installe plus haut pour test_repere.mjs — deux Chromium distincts,
   # deux installations distinctes.
+  # ETAT DES DONNEES (24/12/2026, porteur, P0) : statut de chaque famille (delai, source, releve, volume), publie avec les
+  # donnees et montre par l'ecran « Sources ». Apres toutes les collectes, avant la construction. N'arrete jamais la chaine.
+  node scripts/etat-donnees.mjs ./data \
+    || avertir "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run"
   npx playwright install --with-deps chromium
   pnpm build
 )

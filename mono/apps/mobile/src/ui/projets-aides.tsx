@@ -21,6 +21,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { correspond, euros, financementProjet, montantCourt, motsCible, motsRecherche, NOTE_FINANCEMENT, noteRattachement, phraseProjetLocal } from "@repere/core";
 import { Carte, Vide } from "../lib/composants";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { accentsAjoutes, apercuProjets, filtrerProjets, themeProjet, themesPresents, titreProjet, totalAides, type Projet } from "../lib/projets";
 import { LienFleche } from "./liens-premium";
@@ -242,7 +243,7 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
           <View style={{ flexDirection: "row", gap: PAS * 2 }}>
             <TextInput value={q} onChangeText={setQ} placeholder="Rechercher un projet" placeholderTextColor={couleurs.sourd}
               accessibilityLabel="Rechercher un projet par son intitulé" testID="recherche-projets"
-              style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte,
+              style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte,
                 paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
             {themes.length > 1 || annees.length > 1 || dispositifs.length > 1 ? (
               <Pressable testID="ouvrir-filtres" onPress={() => setReglages(x => !x)} accessibilityRole="button" accessibilityState={{ expanded: reglages }} aria-expanded={reglages}

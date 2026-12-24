@@ -1,0 +1,49 @@
+/* L'ÉTAT DE CHAQUE FAMILLE DE DONNÉES (porteur, 24/12/2026, P0) : à temps, dégradée, ou en retard ; dates, licence, volume.
+ * Le statut est REFAIT ici avec la date du jour (statutFamille) : un tableau gardé hors ligne ne se dit pas à jour
+ * (invariant 9). Le mot est toujours écrit ; aucune couleur ne le porte. */
+import { useEffect, useMemo, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { LIBELLE_STATUT, dateFr, jourParis, statutFamille } from "@repere/core";
+import { chargerEtatDonnees } from "../lib/donnees";
+import { Carte, LienSortant } from "../lib/composants";
+import { CIBLE, PAS, POLICE, TYPO, couleurs } from "../lib/theme";
+import { enfonce } from "./mouvement";
+
+type Famille = { cle: string; nom: string; producteur: string | null; licence: string | null; url: string | null; source: string | null; releve: string | null; delai: number; volume: { fichiers: number; octets: number } };
+type Etat = { genere_le: string; familles: Famille[] };
+type Statut = keyof typeof LIBELLE_STATUT;
+const taille = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} Mo` : `${Math.max(1, Math.round(n / 1e3))} Ko`);
+
+export function EtatDonnees() {
+  const [etat, setEtat] = useState<Etat | null>(null);
+  const [charge, setCharge] = useState(false);
+  const [toutes, setToutes] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    chargerEtatDonnees().then(r => { if (vivant) { const e = r.donnees as Etat | null; setEtat(e && Array.isArray(e.familles) ? e : null); setCharge(true); } }, () => { if (vivant) setCharge(true); });
+    return () => { vivant = false; };
+  }, []);
+  const lignes = useMemo(() => (etat?.familles || []).map(f => ({ ...f, ...(statutFamille(f, jourParis(new Date())) as { statut: Statut; raisons: string[] }) })), [etat]);
+  if (!charge) return null;
+  if (!etat) return <Carte titre="L'état de chaque donnée"><Text testID="etat-donnees-absent" style={TYPO.note}>Le tableau n'est pas arrivé sur cet appareil. Chaque source garde sa date, écrite plus haut.</Text></Carte>;
+  const ecarts = lignes.filter(l => l.statut !== "ok"), visibles = toutes ? lignes : ecarts;
+  return (
+    <Carte titre="L'état de chaque donnée">
+      <Text testID="etat-donnees-resume" style={TYPO.corps}>{lignes.length - ecarts.length} familles de données sur {lignes.length} ont été relevées à temps.{ecarts.length ? " Les autres sont écrites ici, avec la raison." : ""}</Text>
+      <Text style={TYPO.note}>Tableau publié le {dateFr(etat.genere_le)}, état calculé par Repère à la date d'aujourd'hui. « Relevée à temps » dit quand Repère a lu la source, pas que la donnée est complète.</Text>
+      {visibles.map(l => (
+        <View key={l.cle} testID="etat-famille" style={{ gap: PAS, paddingTop: PAS * 3, marginTop: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait }}>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{l.nom}</Text>
+          <Text style={TYPO.note}>{LIBELLE_STATUT[l.statut]}{l.raisons.length ? ` : ${l.raisons.join(" ; ")}` : ""}.</Text>
+          <Text style={TYPO.note}>{l.releve ? `Relevée le ${dateFr(l.releve)}` : "Date du relevé inconnue"}, délai de {l.delai} jours. {l.source ? `Édition de la source : ${dateFr(l.source)}.` : "La source ne publie pas de date d'édition que Repère lise."}</Text>
+          <Text style={TYPO.note}>{l.producteur || "Producteur non écrit"} · licence : {l.licence || "non écrite"}{l.volume.fichiers ? ` · ${l.volume.fichiers.toLocaleString("fr-FR")} fichier${l.volume.fichiers > 1 ? "s" : ""}, ${taille(l.volume.octets)}` : ""}</Text>
+          {l.url && /^https:\/\//.test(l.url) ? <LienSortant url={l.url} texte="Voir la source" etiquette={`Voir la source : ${l.nom}`} /> : null}
+        </View>
+      ))}
+      <Pressable testID="etat-donnees-toutes" onPress={() => setToutes(v => !v)} accessibilityRole="button" accessibilityState={{ expanded: toutes }} aria-expanded={toutes}
+        style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start" }, pressed && enfonce(true)]}>
+        <Text style={TYPO.lien}>{toutes ? "Replier la liste" : `Voir les ${lignes.length} familles`}</Text>
+      </Pressable>
+    </Carte>
+  );
+}

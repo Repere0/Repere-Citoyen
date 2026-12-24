@@ -20,6 +20,7 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { GLOSSAIRE, titreDuMot } from "@repere/core";
 import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { Page, Question } from "../ui/page";
 import { enfonce } from "../ui/mouvement";
 
@@ -83,7 +84,7 @@ export default function Dictionnaire() {
           placeholderTextColor={couleurs.sourd}
           accessibilityLabel="Rechercher un mot du dictionnaire"
           autoCorrect={false}
-          style={{ flex: 1, minHeight: 48, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 999,
+          style={{ flex: 1, minHeight: 48, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999,
             paddingHorizontal: 16, color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }}
         />
         {recherche.length > 0 ? (

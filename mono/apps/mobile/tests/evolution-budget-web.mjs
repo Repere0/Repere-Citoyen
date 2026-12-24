@@ -34,6 +34,10 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
   verifier(hauteurs[0] > 0 && hauteurs[0] < hauteurs[1], `${plateforme} : les colonnes montent avec le total (${hauteurs.join(" < ")} px)`);
   const medianes = await Promise.all(["2024", "2025"].map(an => page.getByTestId(`mediane-${an}`).count()));
   verifier(medianes.every(n => n === 1), `${plateforme} : la médiane de la strate tracée sur chaque colonne`);
+  /* 24/12/2026 (P0) : un trait plein, et sa valeur écrite avec l'exercice. */
+  verifier(await page.getByTestId("mediane-2025").evaluate(e => getComputedStyle(e).borderTopStyle) === "solid", `${plateforme} : la médiane en trait plein`);
+  const dite = await page.getByTestId("mediane-valeur").innerText().catch(() => "");
+  verifier(/^Médiane des communes de sa taille : [\d\s\u202f\u00a0]+€ par habitant en 2025$/.test(dite), `${plateforme} : la médiane écrite avec sa valeur (${dite})`);
   /* 16/12/2026 (porteur, chantier 2) : la méthode se déplie sous « Comprendre ce graphique » ; le test fait le geste du lecteur. */
   verifier(await page.getByTestId("evolution-budget-methode").count() === 0, `${plateforme} : la méthode n'est plus un pavé sous le dessin (repliée)`);
   const depli = page.getByTestId("evolution-budget").getByRole("button", { name: /Comprendre ce graphique/ });

@@ -11,6 +11,7 @@ import { chargerDemarches } from "../lib/donnees";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { TRAIT_FORT } from "../lib/palette";
 import { useTheme } from "../lib/themeChoix";
 import { LienFleche } from "../ui/liens-premium";
 import { enfonce } from "../ui/mouvement";
@@ -54,7 +55,7 @@ export default function Demarches() {
           <Text testID="demarches-provenance" style={TYPO.note}>{`Source : ${releve.source.producteur} · ${releve.source.licence} · mise à jour le ${dateFr(releve.source.maj)}.`}</Text>
           <TextInput testID="demarches-recherche" value={saisie} onChangeText={setSaisie} placeholder="Passeport, bourse, permis..." placeholderTextColor={couleurs.sourd}
             accessibilityLabel="Rechercher une démarche" autoCorrect={false}
-            style={{ width: "100%", minHeight: CIBLE, borderWidth: 1, borderColor: couleurs.trait, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 4, color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
+            style={{ width: "100%", minHeight: CIBLE, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 4, color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
           <Onglets testID="demarches-public" etiquette="Pour qui" actif={pour} choisir={setPour}
             valeurs={[{ cle: "tous" as Pour, texte: "Toutes" }, { cle: "particulier" as Pour, texte: "Particuliers" }, { cle: "pro" as Pour, texte: "Pros, assos" }]} />
           <Text testID="demarches-compte" style={TYPO.note} accessibilityLiveRegion="polite">{`${liste.length} démarche${liste.length > 1 ? "s" : ""}, par ordre alphabétique.`}</Text>

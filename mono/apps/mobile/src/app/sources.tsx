@@ -10,6 +10,7 @@ import { dateFr, datePublication, LIBELLES } from "@repere/core";
 import { Carte, LienSortant } from "../lib/composants";
 import { PAS, TYPO } from "../lib/theme";
 import { AvecDonnees, Page, Question } from "../ui/page";
+import { EtatDonnees } from "../ui/etat-donnees";
 import { useTheme } from "../lib/themeChoix";
 
 type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string; releve?: string; url?: string; usage: string };
@@ -48,6 +49,7 @@ export default function Sources() {
               {l.url ? <View style={{ marginTop: PAS }}><LienSortant url={l.url} texte="Voir la donnée originale" etiquette={`Voir la donnée originale : ${l.quoi}`} /></View> : null}
             </Carte>
           ))}
+          <EtatDonnees />
           <Text style={TYPO.note}>Aucune donnée n'est modifiée. Quand Repère calcule, il le dit, à côté du chiffre.</Text>
         </Page>
       );

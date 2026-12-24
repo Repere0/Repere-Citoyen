@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { dateFr } from "@repere/core";
+import { dateFr, de } from "@repere/core";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
@@ -67,6 +67,7 @@ export default function FicheSenateur() {
   if (!fiche) return (
     <Page>
       <Stack.Screen options={{ title: "Sénateur" }} />
+      <Text style={TYPO.question} {...niveauTitre(1)}>Fiche de sénateur</Text>
       <Vide icone="person-outline" titre="Cette fiche n'est pas disponible sur cet appareil."
         corps="Les fiches des sénateurs en fonction sont relevées chaque matin sur data.senat.fr. La fiche officielle se consulte sur le site du Sénat."
         lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr/senateurs/senatl.html" }} />
@@ -80,7 +81,7 @@ export default function FicheSenateur() {
     <Page>
       <Stack.Screen options={{ title: nom }} />
       <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
-        <Avatar nom={nom} taille={72} photo={photo} />
+        <Avatar nom={nom} taille={72} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
         <View style={{ flex: 1, gap: PAS }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{nom}</Text>
           <Text style={TYPO.note}>{[civilite === "Mme" ? "Sénatrice" : civilite ? "Sénateur" : null, s.circonscription, s.groupe].filter(Boolean).join(" · ")}</Text>

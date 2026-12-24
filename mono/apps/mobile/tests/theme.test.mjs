@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ECHELONS } from "@repere/data-utils";
-import { ACCENT_INTERFACE_PAR_MODE, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE, NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
+import { ACCENT_INTERFACE_PAR_MODE, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE, NEUTRES_BUREAU_CLAIR, NEUTRES_PAR_MODE, TEINTES_PAR_MODE, ECHELONS_PAR_MODE, OMBRE_PAR_MODE, TRAIT_FORT, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN, ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE } from "../src/lib/palette.ts";
 
 const RACINE = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(RACINE, "src");
@@ -442,4 +442,9 @@ test("accent d'interface (ADR 0018) : lisible et distinct de l'or de la jauge", 
     return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)]; };
   const dE = Math.hypot(...lab(ACCENT_INTERFACE_PAR_MODE.sombre).map((v, i) => v - lab(or)[i]));
   assert.ok(dE >= 20, `accent ${ACCENT_INTERFACE_PAR_MODE.sombre} contre salaires ${or} : ΔE ${dE.toFixed(1)} (teintes ${teinte(ACCENT_INTERFACE_PAR_MODE.sombre).toFixed(0)}° / ${teinte(or).toFixed(0)}°)`);
+});
+
+test("theme : TRAIT_FORT (bord d'un champ, axe, en-tête de tableau) tient 3:1 sur chaque fond des deux thèmes (WCAG 1.4.11)", () => {
+  for (const [m, n] of [...Object.entries(NEUTRES_PAR_MODE), ["bureau clair", NEUTRES_BUREAU_CLAIR]])
+    for (const fond of ["sol", "carte", "voile"]) assert.ok(contraste(TRAIT_FORT, n[fond]) >= 3, `${m}, ${fond} : ${contraste(TRAIT_FORT, n[fond]).toFixed(2)}`);
 });

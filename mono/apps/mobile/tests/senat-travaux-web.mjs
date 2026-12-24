@@ -192,6 +192,8 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   ok(/Commission des finances/.test(await page.getByTestId("appartenances").innerText()), "les organismes dont elle est membre");
   ok(/Photo : Photographe de laboratoire · CC BY-SA 4\.0 · Wikimedia Commons/.test(texte), "la photo libre porte son crédit (D27)");
   ok(images.some(u => /^data:image/.test(u)) || await page.locator('img[src^="data:image"]').count() >= 1, "la photo vient du fichier du sénateur");
+  { const dit = await page.locator('[data-testid="tete-senateur"] [role="img"][aria-label^="Portrait"], [data-testid="tete-senateur"] img[alt^="Portrait"]').first().evaluate(e => e.getAttribute("aria-label") || e.getAttribute("alt")).catch(() => null);
+    ok(/^Portrait d(e |')\S+ .+, sénat(eur|rice), \S+/.test(dit || ""), `le portrait se nomme : personne, fonction, circonscription (${dit})`); }
   ok(demandes.includes("senat/photos/" + MAT.a + ".json") && !demandes.some(d => /photos\.json$/.test(d)), "la fiche ne demande que SA photo, jamais un fichier de toutes les photos");
   ok(demandes.includes("senat/senateurs/" + MAT.a + ".json") && !demandes.some(d => /senat\/senateurs\/(?!19591F)/.test(d)), "la fiche ne demande que son fichier");
   ok(/Texte · .* · (premier signataire|cosignataire)/.test(await page.getByTestId("travaux-textes").innerText()), "chaque texte dit s'il est premier signataire ou cosignataire");

@@ -50,15 +50,17 @@ export function teinteAvatar(groupe: string | null | undefined, echelon: Echelon
   return couleurs.sourd;
 }
 
-export function Avatar({ nom, taille = 64, photo, groupe, echelon }: {
-  nom: string; taille?: number; photo?: PhotoElu | null; groupe?: string | null; echelon?: Echelon | null;
+/* `portrait` (24/12/2026) : sur une fiche, la photo se dit (« Portrait de …, sénatrice, Essonne »). Dans une liste, le nom écrit à
+   côté suffit : la nommer le ferait lire deux fois. Des initiales ne sont jamais un portrait. */
+export function Avatar({ nom, taille = 64, photo, groupe, echelon, portrait }: {
+  portrait?: string; nom: string; taille?: number; photo?: PhotoElu | null; groupe?: string | null; echelon?: Echelon | null;
 }) {
   const fond = teinteAvatar(groupe, echelon);
   const { profil } = useProfil();
   /* V26 bloc 3 : « Masquer les images » du confort de lecture garde les initiales. */
   if (photo && !profil?.masquerImages) {
     return (
-      <Image source={{ uri: photo.data }} accessible={false} resizeMode="cover"
+      <Image source={{ uri: photo.data }} accessible={!!portrait} accessibilityRole={portrait ? "image" : undefined} accessibilityLabel={portrait} alt={portrait} testID={portrait ? "portrait" : undefined} resizeMode="cover"
         style={{ width: taille, height: taille, borderRadius: taille / 2, borderWidth: 2, borderColor: bordureGroupe(fond), ...OMBRE }} />
     );
   }
@@ -80,11 +82,11 @@ export function Avatar({ nom, taille = 64, photo, groupe, echelon }: {
    RÈGLE (porteur, 09/11/2026) : la photo partout, et son crédit sur le même écran. Tout écran qui
    pose un AvatarElu pose un CreditPhotoElu à côté (ou, dans la longue liste « Élus », l'annonce en
    pied et le crédit sur la fiche, à un geste). Garde : tests/theme.test.mjs. */
-export function AvatarElu({ nom, taille, groupe, echelon, dep, cle }: {
-  nom: string; taille?: number; groupe?: string | null; echelon?: Echelon | null; dep?: string | null; cle?: string | null;
+export function AvatarElu({ nom, taille, groupe, echelon, dep, cle, portrait }: {
+  portrait?: string; nom: string; taille?: number; groupe?: string | null; echelon?: Echelon | null; dep?: string | null; cle?: string | null;
 }) {
   const photo = usePhotoElu(dep, cle);
-  return <Avatar nom={nom} taille={taille} photo={photo} groupe={groupe} echelon={echelon} />;
+  return <Avatar nom={nom} taille={taille} photo={photo} groupe={groupe} echelon={echelon} portrait={portrait} />;
 }
 
 /* LE CRÉDIT D'UNE PHOTO, SUR UNE LIGNE, là où l'avatar est petit (« Qui décide », décideurs, vote) :

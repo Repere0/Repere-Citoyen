@@ -9,36 +9,32 @@ genere: true
 
 ### PR ouvertes
 
-- [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
-- [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
-- [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
-- [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
+- [#249](https://github.com/Repere0/Repere-Citoyen/pull/249) Outils : deux colonnes de 1 024 à 1 280 px
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
-- [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
-- [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
-- [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
-- [#80](https://github.com/Repere0/Repere-Citoyen/pull/80) [Obsidian-Cerveau-Numerique] Vault et génération automatisée des reprises
-- [#76](https://github.com/Repere0/Repere-Citoyen/pull/76) [Core-Search-Export] Recherche globale et exports de données
 
 ### Issues ouvertes
 
+- [#247](https://github.com/Repere0/Repere-Citoyen/issues/247) Accessibilité P4 : documenter les composants du système de design
+- [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
+- [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Accessibilité P4 : déclaration d'accessibilité, volontaire
+- [#244](https://github.com/Repere0/Repere-Citoyen/issues/244) Accessibilité P4 : mode clair et couleurs forcées, décider par une ADR
 - [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
-- [`a41be2f`](https://github.com/Repere0/Repere-Citoyen/commit/a41be2fedaa2742c8bfcfef23f2cb08447a04983) 2026-12-24 — Merge pull request #240 from Repere0/fix/miroir-nouvelle-tentative
-- [`e1424e9`](https://github.com/Repere0/Repere-Citoyen/commit/e1424e91cbe90e8e7315024b761d696a9d949fde) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`ad515f0`](https://github.com/Repere0/Repere-Citoyen/commit/ad515f073b15875f48baa7812947e293fe94e27a) 2026-12-24 — Collecte du 24/12/2026
-- [`b6eec34`](https://github.com/Repere0/Repere-Citoyen/commit/b6eec3462abcbff6552cb4826fe82bfc1a2a0110) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
-- [`a432c94`](https://github.com/Repere0/Repere-Citoyen/commit/a432c949816c80b9400ede7348c347fa0e210b52) 2026-12-23 — Merge pull request #239 from Repere0/outil/poids-javascript
-- [`5aca905`](https://github.com/Repere0/Repere-Citoyen/commit/5aca90564b720be7a7e30017213c9bbc46455ac7) 2026-12-23 — test(deploiement): aucune attente reelle dans les tests du miroir
-- [`9478d64`](https://github.com/Repere0/Repere-Citoyen/commit/9478d6423154ecab05f0659f879fb434f34a2b3d) 2026-12-23 — fix(deploiement): une coupure reseau se retente avant de refuser la publication
-- [`9b74088`](https://github.com/Repere0/Repere-Citoyen/commit/9b740889e723004dd788f001456dc59120f4c4f6) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
-- [`537776d`](https://github.com/Repere0/Repere-Citoyen/commit/537776dcf63f83c44cf7618458346f1ffbeee3f3) 2026-12-23 — Merge pull request #122 from Repere0/fix/deliberations-dates-compactes
-- [`1e5828e`](https://github.com/Repere0/Repere-Citoyen/commit/1e5828ec01a8626cd150c18e5011c1611381db29) 2026-12-23 — perf(web): les hemicycles quittent le code commun (-4 Ko) ; le poids du JavaScript servi s'ecrit a chaque collecte
-- [`85d0f4c`](https://github.com/Repere0/Repere-Citoyen/commit/85d0f4c7c743a73e991c149573758188668f3ccf) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
-- [`939b0af`](https://github.com/Repere0/Repere-Citoyen/commit/939b0af34e6598cfb6e3cc7ce68a09b414e3821b) 2026-12-23 — Merge pull request #238 from Repere0/feat/pages-sans-js
-- [`21d7938`](https://github.com/Repere0/Repere-Citoyen/commit/21d793855059e50ede1bc449d50c735a5fb19ff7) 2026-12-23 — fix(deliberations): les formats de date particuliers ne valent que pour Cachan ; parcours a 1 054 deliberations
-- [`1e93670`](https://github.com/Repere0/Repere-Citoyen/commit/1e93670cc4969d208c78fe4cc7d130c263ba8277) 2026-12-11 — fix(délibérations) : JJ_MM_AAAA et séparateurs _ - . / (2e essai réel : 431 rejets restants)
-- [`2019866`](https://github.com/Repere0/Repere-Citoyen/commit/2019866d2cac9149e264a42d5fbb126c7a4dace0) 2026-12-11 — fix(délibérations) : le format JJ_MM_AA de Cachan est lu (464 rejets restants à l'essai réel)
+- [`970b8f3`](https://github.com/Repere0/Repere-Citoyen/commit/970b8f3d2d0ee996104219313e52342b9ab6cf30) 2026-12-24 — Merge pull request #248 from Repere0/docs/recette-accessibilite
+- [`dab4cdb`](https://github.com/Repere0/Repere-Citoyen/commit/dab4cdbf84e79569a13513e554cde9271e4e1803) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
+- [`a8b814f`](https://github.com/Repere0/Repere-Citoyen/commit/a8b814f65276d7e66971a4f162bcfb35538d527d) 2026-12-24 — Merge pull request #243 from Repere0/a11y/clavier-et-reperes
+- [`dd03cca`](https://github.com/Repere0/Repere-Citoyen/commit/dd03cca40162923516a7a5cb80d483abaef23e22) 2026-12-24 — Moins de mouvement : la transition est coupée, pas raccourcie (l'anneau de focus transitait en CI)
+- [`d42e6b2`](https://github.com/Repere0/Repere-Citoyen/commit/d42e6b2a83747a4440e3ebdeceb9add3a78770a0) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
+- [`86ddf94`](https://github.com/Repere0/Repere-Citoyen/commit/86ddf94ce3fc4fb2797747b38b7b7ad30e53fe42) 2026-12-24 — Collecte du 24/12/2026
+- [`080ddf6`](https://github.com/Repere0/Repere-Citoyen/commit/080ddf6f1aa68da43a176d69b7c25245255d200c) 2026-12-24 — Merge remote-tracking branch 'origin/main' into a11y/impression-et-vides
+- [`a7fae67`](https://github.com/Repere0/Repere-Citoyen/commit/a7fae67a2634511c02f789797b4acb0a1a2fa381) 2026-12-24 — Merge branch 'a11y/clavier-et-reperes' into a11y/impression-et-vides
+- [`04da1a2`](https://github.com/Repere0/Repere-Citoyen/commit/04da1a2dcc1e0ae22a99b8a36d9842508e307f92) 2026-12-24 — Contrôles alignés : logo WebKit lu sans rôle de titre ; transition coupée en mouvement réduit, 150 ms sinon
+- [`1b0b838`](https://github.com/Repere0/Repere-Citoyen/commit/1b0b83860f529092416bf1b416a2146b1c599ca8) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
+- [`0991ac3`](https://github.com/Repere0/Repere-Citoyen/commit/0991ac37197cae7525ddf905cf48b30e79eadf35) 2026-12-24 — Merge pull request #242 from Repere0/data/etat-public
+- [`6e5a5ea`](https://github.com/Repere0/Repere-Citoyen/commit/6e5a5eaa5a798d40fd1783affec3a05e2b101219) 2026-12-24 — DESIGN.md : filet fort, focus, formes, états vides, impression
+- [`5b1eb1a`](https://github.com/Repere0/Repere-Citoyen/commit/5b1eb1a287b998ca2350ffeae7ab9617fb519f67) 2026-12-24 — Recette d'accessibilité : ce qui est mesuré, le script des dix écrans, ce qui reste à essayer sur appareil
+- [`b8f5732`](https://github.com/Repere0/Repere-Citoyen/commit/b8f5732bf4cc58142a4785b6b40fe5546135f83f) 2026-12-24 — Merge branch 'a11y/dataviz' into a11y/impression-et-vides
+- [`f2665b0`](https://github.com/Repere0/Repere-Citoyen/commit/f2665b02e95b600989385d22664842818639619e) 2026-12-24 — Fusion de la première partie (clavier)
 

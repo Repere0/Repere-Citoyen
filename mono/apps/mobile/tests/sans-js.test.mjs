@@ -106,3 +106,21 @@ test("invariant 2 : chaque page écrite et chaque lien interne est dans une list
   for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
   assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire"], "une page de plus se décide, elle ne s'ajoute pas");
 });
+
+test("plan du site : les grandes familles y sont, toutes les fiches de sénateurs, et chaque adresse a sa page", () => {
+  const app = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const index = '<html><head><title>x</title><meta name="description" content="x" /><meta property="og:title" content="x" /><meta property="og:description" content="x" /></head><body><noscript>JS</noscript></body></html>';
+  const dist = site(); writeFileSync(join(dist, "index.html"), index);
+  const r = ecrireSeo(dist, { adresse: "https://exemple.fr", jour: "2027-01-04" }), plan = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  assert.deepEqual(r.absentes, []);
+  const chemins = [...plan.matchAll(/<loc>https:\/\/exemple\.fr\/([^<]*)<\/loc>/g)].map(m => m[1]);
+  assert.equal(chemins.length, new Set(chemins).size, "aucun doublon");
+  for (const f of ["", "scrutins", "a-venir", "dictionnaire", "outils", "elus", "senateurs", ...SEN.map(s => `senateur/${s[0]}`)]) assert.ok(chemins.includes(f), `absente du plan : /${f}`);
+  for (const c of chemins) assert.ok(existsSync(join(dist, c ? `${c}.html` : "index.html")), `/${c} : dans le plan, sans page`);
+  for (const c of chemins.filter(c => c && !c.startsWith("senateur"))) assert.ok(["", "(onglets)"].some(d => existsSync(join(app, "src/app", d, `${c}.tsx`))), `/${c} : aucun écran`);
+  assert.doesNotMatch(chemins.join(" "), /commune|melun|[?#]/i, "invariant 2");
+  /* Sénat non relevé : le plan ne promet pas des pages absentes, et le dit. */
+  const trou = site({ sansFiche: "23456B" }); writeFileSync(join(trou, "index.html"), index);
+  assert.deepEqual(ecrireSeo(trou, { adresse: "https://exemple.fr", jour: "2027-01-04" }).absentes, ["sénateurs"]);
+  assert.doesNotMatch(readFileSync(join(trou, "sitemap.xml"), "utf8"), /senateur/);
+});

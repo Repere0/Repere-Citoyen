@@ -19,6 +19,7 @@ import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
 import { useBureau, CARTE_SURVOL } from "../../lib/bureau";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
+import { TRAIT_FORT } from "../../lib/palette";
 import { useTeinteOutil } from "../../lib/couleur-outil";
 import { Page, Question } from "../../ui/page";
 import { enfonce } from "../../ui/mouvement";
@@ -158,7 +159,7 @@ export default function Outils() {
     <View style={{ justifyContent: "center", alignSelf: "stretch", width: "100%" }}>
       <TextInput value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher un service public" autoCorrect={false}
-        style={{ width: "100%", minHeight: 48, borderWidth: 1, borderColor: couleurs.trait, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
+        style={{ width: "100%", minHeight: 48, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
           color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
       {recherche.length > 0 ? (
         <Pressable onPress={() => setRecherche("")} accessibilityRole="button" accessibilityLabel="Effacer la recherche"

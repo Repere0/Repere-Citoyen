@@ -6,7 +6,7 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { ScrollView, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { dateFr } from "@repere/core";
+import { dateFr, de } from "@repere/core";
 import { Carte } from "../lib/composants";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Avatar, CreditPhoto } from "../ui/avatar";
@@ -50,7 +50,7 @@ export default function AnnuaireFiche() {
       <DatePublication />
       <Entree style={{ gap: PAS * 4 }}>
         <View style={{ alignItems: "center", gap: PAS * 3 }}>
-          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} />
+          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
           {p.fonction ? <Text style={[TYPO.corps, { textAlign: "center" }]}>{p.fonction}</Text> : null}
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}

@@ -16,6 +16,7 @@ import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs, TEINTES, type Echelon } from "../../lib/theme";
+import { TRAIT_FORT } from "../../lib/palette";
 import { CerclesPouvoirs } from "../cercles-pouvoirs";
 import { BarreBudget } from "../visuels";
 import { CARTE, CARTE_SURVOL, TRANSITION, useBureau } from "../../lib/bureau";
@@ -331,7 +332,7 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
           <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
             placeholder={dep ? `Une commune en ${NOMS_DEP[dep]}` : "Le nom de votre commune"} placeholderTextColor={couleurs.sourd}
             accessibilityLabel={dep ? `Chercher une commune en ${NOMS_DEP[dep]}` : "Chercher une commune d'Île-de-France"}
-            style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, color: couleurs.encre }]} />
+            style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
           {!communes.length ? <Text style={TYPO.corps}>La liste des communes n'est pas encore chargée sur cet appareil.</Text>
           : !dep && !actifRecherche ? <Text style={[TYPO.corps, { color: couleurs.sourd }]}>Choisissez un département, ou tapez le nom de votre commune.</Text>
           : !liste.length ? <Text style={TYPO.corps}>Aucune commune « {saisie.trim()} »{dep ? ` en ${NOMS_DEP[dep]}` : " en Île-de-France"}.</Text>
