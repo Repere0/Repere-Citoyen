@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Décrire les budgets d'arrondissement
+      - name: Budgets votés et conseils d'arrondissement
         working-directory: mono
-        run: node scripts/sonde-paris-budgets.mjs
+        run: |
+          node scripts/collecte-paris-budgets.mjs "$RUNNER_TEMP"
+          node scripts/collecte-paris-arrondissements.mjs "$RUNNER_TEMP" ./absent.csv
+          wc -c "$RUNNER_TEMP"/paris-*.json
