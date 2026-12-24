@@ -596,7 +596,7 @@ export default function Accueil() {
               <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, flexShrink: 1 }}>
                 <Logo size={40} />
                 <View style={{ flexShrink: 1, gap: 2 }}>
-                  <Text style={s.marque} accessibilityRole="header" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>Repère</Text>
+                  <Text style={s.marque} maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>Repère</Text>
                   <DatePublication badge />
                 </View>
               </View>

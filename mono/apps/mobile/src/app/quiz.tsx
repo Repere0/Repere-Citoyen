@@ -15,7 +15,7 @@ export default function QuizEcran() {
   const p = useLocalSearchParams<{ mot?: string | string[] }>();
   const mot = Array.isArray(p.mot) ? p.mot[0] : p.mot;
   return (
-    <View style={{ flex: 1, backgroundColor: couleurs.sol }}>
+    <View role="main" style={{ flex: 1, backgroundColor: couleurs.sol }}>
       <Stack.Screen options={{ title: "Quiz civique" }} />
       <Quiz categorieDe={categorieDuMot} premier={mot || null} />
     </View>

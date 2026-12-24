@@ -291,6 +291,8 @@ jobs:
           # 10/12/2026 (porteur) : l'accueil du téléphone tient en deux écrans (1 688 px à 390 x 844), cibles de 44 px.
           p apps/mobile/tests/accueil-mobile-hauteur-web.mjs http://localhost:8811 apps/mobile/captures
           p apps/mobile/tests/perf-decalages-web.mjs http://localhost:8811
+          # 24/12/2026 (porteur, accessibilité P0) : clavier, repères, 320 px et feuilles sur vingt-cinq écrans.
+          p apps/mobile/tests/clavier-et-reperes-web.mjs http://localhost:8811
           # 16/12/2026 (brief UI/UX, chantier 4) : « Vos élus » sur la carte de la commune, budget condensé, plafond de 1 280 px.
           p apps/mobile/tests/accueil-elus-web.mjs http://localhost:8811 apps/mobile/captures
           p apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811

@@ -96,6 +96,7 @@ export default function TravauxSenat() {
   if (ix === null) return (
     <Page>
       <Stack.Screen options={{ title: "Travaux du Sénat" }} />
+      <Text style={TYPO.question} {...niveauTitre(1)}>Les travaux du Sénat</Text>
       <Vide icone="business-outline" titre="Les travaux du Sénat ne sont pas encore sur cet appareil."
         corps="Repère les relève chaque matin sur data.senat.fr. Ils restent consultables sur le site officiel du Sénat."
         lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
