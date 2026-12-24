@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#257](https://github.com/Repere0/Repere-Citoyen/pull/257) Photo d'élu ronde sur iPhone, étapes d'un texte en quelques lignes
+- [#258](https://github.com/Repere0/Repere-Citoyen/pull/258) Trois parcours sans impasse : du scrutin au texte et au député
 
 ### Issues ouvertes
 
@@ -22,9 +22,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`733bdb8`](https://github.com/Repere0/Repere-Citoyen/commit/733bdb80b7c0cc79ef41667ea84890fe07f739be) 2026-12-24 — Merge pull request #257 from Repere0/fix/photo-et-etapes
+- [`7167b50`](https://github.com/Repere0/Repere-Citoyen/commit/7167b5034a4f2f9d8e2aa6bdd016f3900e5cf1a1) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`21ed403`](https://github.com/Repere0/Repere-Citoyen/commit/21ed403e208155b0f0b70d4be42689f8ed18e6ff) 2026-12-24 — Merge pull request #255 from Repere0/feat/cartes-projets
 - [`cefbeb1`](https://github.com/Repere0/Repere-Citoyen/commit/cefbeb12ce8ced9e81d9c859d7d93e73719d4a82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`48c8233`](https://github.com/Repere0/Repere-Citoyen/commit/48c8233a799f4e185dfdb802cf810dd18267084d) 2026-12-24 — Merge pull request #254 from Repere0/feat/questions-fiche-elu
+- [`18435c7`](https://github.com/Repere0/Repere-Citoyen/commit/18435c78601bd18f49ef5f082820faaea382af3c) 2026-12-24 — Photo d'élu ronde sur iPhone, et étapes d'un texte en quelques lignes
 - [`4bc0bf4`](https://github.com/Repere0/Repere-Citoyen/commit/4bc0bf452b9ebda86c16fd80a65855d725f57517) 2026-12-24 — Carte de projet : 55 mots au plus, comme les autres cartes
 - [`4f38f8e`](https://github.com/Repere0/Repere-Citoyen/commit/4f38f8e1896b5104d686a34ab83a0fc4395d87f6) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`406318d`](https://github.com/Repere0/Repere-Citoyen/commit/406318d9ada9f9d04dcd4b9cc477e39969f2f418) 2026-12-24 — Merge pull request #253 from Repere0/feat/apercus-par-ecran
@@ -34,7 +37,4 @@ genere: true
 - [`0725044`](https://github.com/Repere0/Repere-Citoyen/commit/0725044af128dc00d76a20ae8662e1f44a5e6c82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`7e609a7`](https://github.com/Repere0/Repere-Citoyen/commit/7e609a7f417e987c25831836fed48892c6cbc22b) 2026-12-24 — Merge pull request #252 from Repere0/feat/ma-commune-trois-chiffres
 - [`60bd5b1`](https://github.com/Repere0/Repere-Citoyen/commit/60bd5b15b76217c44a80383cf123d4cfffaab4a8) 2026-12-24 — Ma commune, ordinateur : trois chiffres, une tendance, un lien vers Finances
-- [`8782965`](https://github.com/Repere0/Repere-Citoyen/commit/8782965b9ca48e277f54a5a74598e61c929c1566) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`48f2130`](https://github.com/Repere0/Repere-Citoyen/commit/48f21303890832ef4eaea98338d1a467c876a28e) 2026-12-24 — Merge pull request #251 from Repere0/feat/squelettes-400ms
-- [`c4c61ad`](https://github.com/Repere0/Repere-Citoyen/commit/c4c61ad3760a725bfbc456c57dd79e63eff54f0c) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 
