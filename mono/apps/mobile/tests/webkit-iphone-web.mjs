@@ -49,7 +49,7 @@ const neuf = async (init) => {
   const vu = await page.evaluate(() => {
     /* 28/11/2026 (hotfix H2) : plus d'écran de bienvenue au premier lancement ; le logo se lit dans l'en-tête de l'accueil,
        à côté du titre « Repère » (même composant Logo, mêmes trois éléments). */
-    const h = [...document.querySelectorAll("h1,h2,[role=heading]")].find(e => (e.textContent || "").trim() === "Repère");
+    const h = [...document.querySelectorAll('[dir="auto"]')].find(e => (e.textContent || "").trim() === "Repère"); /* 24/12/2026 : la marque n'est plus un titre */
     const bloc = h && h.parentElement && h.parentElement.parentElement;
     if (!bloc) return null;
     const ronds = [...bloc.querySelectorAll("div")].map(e => {
