@@ -30,7 +30,7 @@ for (const u of ECRANS) {
   const fautes = [];
   for (let i = 0; i < 45; i++) {
     await p.keyboard.press("Tab");
-    const f = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const st = getComputedStyle(e), q = e.getBoundingClientRect(), nom = (e.getAttribute("aria-label") || e.textContent || e.tagName).slice(0, 40);
+    const f = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const st = getComputedStyle(e.closest("[data-champ]") || e), q = e.getBoundingClientRect(), nom = (e.getAttribute("aria-label") || e.textContent || e.tagName).slice(0, 40);
       /* Caché : aucun de ses points (haut, milieu, bas) n'est à l'écran, au-dessus du reste (2.4.11). */
       const x = (Math.max(0, q.left) + Math.min(innerWidth, q.right)) / 2; /* une carte d'une rangée qui défile peut n'être visible qu'en partie */
       const vu = q.right > 0 && q.left < innerWidth && [0.15, 0.5, 0.85].some(r => { const t = document.elementFromPoint(x, q.y + q.height * r); return t && (e.contains(t) || t.contains(e)); });
