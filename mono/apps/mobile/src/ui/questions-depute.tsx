@@ -17,7 +17,7 @@ import { PAS, TYPO } from "../lib/theme";
 type Question = { uid: string; n: string; d?: string; ministere?: string | null; analyse?: string | null; rep?: boolean; auteur?: { ref?: string | null } };
 type Index = { questions: Question[]; source?: { releve_le?: string; licence?: string } };
 
-const MAX = 5;
+const MAX = 3; /* porteur, 24/12/2026 : les trois dernières, la même règle pour chaque député */
 
 export function QuestionsDepute({ refDepute, nom }: { refDepute: string; nom: string }) {
   const [index, setIndex] = useState<Index | null>(null);
@@ -59,9 +59,8 @@ export function QuestionsDepute({ refDepute, nom }: { refDepute: string; nom: st
   }
   return (
     <View testID="questions-depute" style={{ gap: PAS * 3 }}>
-      <Text style={TYPO.corps}>
-        {total.toLocaleString("fr-FR")} question{total > 1 ? "s" : ""} écrite{total > 1 ? "s" : ""} posée{total > 1 ? "s" : ""} au Gouvernement{total > MAX ? `, dont les ${MAX} plus récentes` : ""} :
-      </Text>
+      {/* Aucun total (porteur, 24/12/2026) : le nombre de questions d'un élu serait un compteur (invariants 3 et 8). */}
+      <Text style={TYPO.corps}>{total > 1 ? "Ses questions les plus récentes :" : "Sa question la plus récente :"}</Text>
       <ReleveAncien quoi="Questions écrites" date={releve} />
       {questions.map(q => (
         <View key={q.uid} testID="question-depute" style={{ gap: PAS }}>

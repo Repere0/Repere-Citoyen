@@ -2,7 +2,7 @@
  *   - Accueil : une rangée de thèmes ; un thème ouvre la recherche filtrée (scrutins, questions au Gouvernement).
  *   - Quiz du dictionnaire : quatre propositions, une juste ; retour écrit (« Juste. » / « Pas tout à fait. ») ;
  *     la série monte puis retombe à la première erreur ; rien n'est enregistré ; l'ordre change d'une ouverture à l'autre.
- *   - Fiche d'élu : la barre des derniers votes ; sans position, le bouton « Demander à cet élu » (mailto sans destinataire).
+ *   - Fiche d'élu : la liste des derniers votes, sans barre ni décompte ; sans position, le bouton « Demander à cet élu » (mailto sans destinataire).
  *   - Questions au Gouvernement : le compteur du mois, calculé sur le relevé.
  * Les questions au Gouvernement sont des DONNÉES D'ESSAI injectées ici (page.route), jamais réelles.
  * Usage : node apps/mobile/tests/simplification-web.mjs http://localhost:8811 [dossier de captures] */
@@ -126,7 +126,7 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await contexte.close();
 }
 
-/* ───── 3. Fiche d'élu : la barre des derniers votes ───── */
+/* ───── 3. Fiche d'élu : ses derniers votes, sans barre ni décompte ───── */
 {
   const { contexte, page, erreurs } = await nouveau();
   await choisirCommune(page, "Melun");
@@ -134,8 +134,10 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
   await page.getByRole("link", { name: /^Voir la fiche (de |d').*, À l'Assemblée nationale/ }).first().click();
   await page.getByText("derniers votes publiés", { exact: false }).first().waitFor({ timeout: 15000 });
-  const barre = await page.getByLabel(/derniers votes publiés\. Calcul Repère/).count();
-  verifier(barre >= 1, "fiche d'élu : la barre des derniers votes est là, annoncée comme un calcul Repère");
+  /* Porteur, 15/12 puis 24/12/2026 : aucun compteur d'élu (invariants 3 et 8). */
+  const lus = await page.evaluate(() => [...document.querySelectorAll('[role="main"], [role="main"] [aria-label]')].map(e => (e.getAttribute("aria-label") || e.innerText)).join(" "));
+  const barre = await page.getByLabel(/^\d+ pour, \d+ contre, \d+ abstentions?( sur ses .*)?$/).count() + await page.getByLabel(/sur ses \d+ derniers votes/).count();
+  verifier(!barre && !/\d+ (derniers )?votes publiés/.test(lus), `fiche d'élu : ni barre, ni décompte, ni nombre de votes (${barre})`);
   verifier(await page.getByText("Repère ne retrouve pas", { exact: false }).count() === 0, "fiche d'élu : plus de « Repère ne retrouve pas »");
   await page.getByText("derniers votes publiés", { exact: false }).first().scrollIntoViewIfNeeded();
   await photo(page, "3-fiche-votes");

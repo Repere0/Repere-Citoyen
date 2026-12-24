@@ -32,14 +32,13 @@ import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible } from "@repere/core";
-import { BarreSegments, Repartition } from "../ui/visuels";
+import { Repartition } from "../ui/visuels";
 import { Carte, Vide } from "../lib/composants";
 import { chargerEvenements } from "../lib/donnees";
 import { srcElus, srcScrutins } from "../lib/sources";
 import { couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
 import { DataBadge } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
-import { PourquoiJeVois } from "../ui/pourquoi";
 import { AvecPicto } from "../ui/picto";
 import { ContacterElu, SignalerErreur } from "../ui/contact";
 import { Details } from "../ui/details";
@@ -68,7 +67,6 @@ const POSITION: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstentio
 /* Signes de texte (variante texte forcee, pas d'emoji), colores selon le sens du vote (D24). */
 /* Les cartes montrent les 3 derniers votes ; la synthèse (le compte et la barre) porte sur les 10 derniers. */
 const SYNTHESE = 3;
-const HISTO = 10;
 
 
 function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => void; etiquette?: string }) {
@@ -171,7 +169,6 @@ export default function Elu() {
   const [tout, setTout] = useState(false);
   /* V62 : la table des groupes, lue une fois ; le rendu ci-dessous la reçoit par fermeture. */
   const groupes = useGroupes();
-  const COULEURS_VOTE = useCouleurVote();
   /* Les resumes de la redaction : un fichier public ; s'il n'arrive pas, la feuille dit qu'il n'y a pas de resume. */
   useEffect(() => {
     let vivant = true;
@@ -216,9 +213,6 @@ export default function Elu() {
       const echelonAvatar = (["ville", "agglo", "dept", "region", "france"].includes(echelon) ? echelon : null) as Echelon | null;
       const resume = ouvert ? resumes.find(x => x.id === `scrutin-${ouvert.sc.d}-${ouvert.sc.n}`) || null : null;
       /* NIVEAU 1 (V28, bloc 5) : la phrase-conclusion, comptée sur les trois votes affichés (un calcul). */
-      const recents = votes.slice(0, HISTO);
-      const comptes: Record<string, number> = { p: 0, c: 0, a: 0 };
-      recents.forEach(f => { if (f.position) comptes[f.position] = (comptes[f.position] || 0) + 1; });
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
       const partager = () => Share.share({
@@ -251,40 +245,9 @@ export default function Elu() {
             {/* LA SYNTHESE : ses trois votes publies les plus recents. */}
             {depute ? (
               <View style={{ gap: PAS * 3 }}>
-                {/* 07/11/2026 : une ligne de compte au lieu de la phrase et du décompte (même calcul). */}
-                {recents.length ? (
-                  <>
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={TYPO.etiquette}>{recents.length > 1 ? `Ses ${recents.length} derniers votes publiés` : "Son dernier vote publié"}</Text>
-                      {/* 07/11/2026 (maquette Stitch) : une pastille de la couleur de vote (D24, un fait)
-                          devant chaque compte ; le mot reste écrit. */}
-                      <View role="group" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS }} accessible
-                        accessibilityLabel={`${comptes.p} pour, ${comptes.c} contre, ${comptes.a} abstention${comptes.a > 1 ? "s" : ""}`}>
-                        {([["p", "pour"], ["c", "contre"], ["a", comptes.a > 1 ? "abstentions" : "abstention"]] as const).map(([k, mot]) => (
-                          <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-                            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: COULEURS_VOTE[k] }} />
-                            <Text style={[TYPO.donnee, { fontSize: 16, lineHeight: 21, color: couleurs.encre }]}>{comptes[k]} {mot}</Text>
-                          </View>
-                        ))}
-                      </View>
-                    </View>
-                    <PourquoiJeVois etiquette={`le compte des votes ${de(nomVu)}`}
-                      p={{ source: { texte: `Assemblée nationale, ses ${recents.length} derniers votes publiés`, lien: null },
-                        calcul: "Repère compte les positions (pour, contre, abstention) de ces votes. Il n'y a pas d'autre calcul.",
-                        ici: "Affiché parce que ce sont les votes publiés les plus récents de cet élu, dans sa fiche." }} />
-                  </View>
-                  {/* 12/11/2026 : la barre des 10 derniers votes (un calcul Repère), aux couleurs des votes (un fait). */}
-                    {recents.length > 1 ? (
-                      <BarreSegments hauteur={8} etiquette={`${comptes.p} pour, ${comptes.c} contre, ${comptes.a} abstention${comptes.a > 1 ? "s" : ""} sur ses ${recents.length} derniers votes publiés. Calcul Repère.`}
-                        segments={([["p", "pour"], ["c", "contre"], ["a", "abstention"]] as const).filter(([k]) => comptes[k] > 0)
-                          .map(([k]) => ({ cle: k, valeur: comptes[k], couleur: COULEURS_VOTE[k] }))} />
-                    ) : null}
-                  </>
-                ) : null}
-                {/* 12/11/2026 (audit des doublons) : sous « Ses 10 derniers votes publiés », un second titre « Ses derniers votes »
-                    répétait le premier ; il ne reste que si le compte n'est pas affiché. */}
-                {recents.length ? null : <AvecPicto picto="vote"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Ses derniers votes</Text></AvecPicto>}
+                {/* Ni barre ni décompte (porteur, 15/12/2026, redit le 24/12) : compter les positions d'un élu le comparerait aux autres
+                    (invariants 3 et 8). Chaque vote garde sa position, écrite. */}
+                <AvecPicto picto="vote"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Ses derniers votes publiés</Text></AvecPicto>
                 {votes.length ? votes.slice(0, SYNTHESE).map(f => (
                   <CarteVote key={f.sc.n} f={f} onComprendre={() => setOuvert(f)} />
                 )) : videVote ? <Vide {...videVote} /> : null}
@@ -303,7 +266,7 @@ export default function Elu() {
                   </View>
                 ) : null}
                 {votes.length > SYNTHESE ? (
-                  <Lien texte={`Voir ses ${votes.length} votes publiés`} etiquette={`Voir les ${votes.length} votes publiés ${de(nomVu)}`} onPress={() => router.push("/vote")} />
+                  <Lien texte="Voir tous ses votes publiés" etiquette={`Voir tous les votes publiés ${de(nomVu)}`} onPress={() => router.push("/vote")} />
                 ) : null}
                 {votes.length ? (
                   <Text style={TYPO.micro}>Parmi les scrutins solennels publiés par l'Assemblée nationale et relevés par Repère.</Text>
@@ -316,7 +279,7 @@ export default function Elu() {
             {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
                 n'est demandé qu'à l'ouverture. */}
             {depute && refDepute ? (
-              <Details titre="Questions écrites posées">
+              <Details titre="Questions écrites au Gouvernement">
                 <QuestionsDepute refDepute={refDepute} nom={nomVu} />
               </Details>
             ) : null}

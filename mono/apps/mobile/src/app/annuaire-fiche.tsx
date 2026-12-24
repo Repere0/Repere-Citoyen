@@ -15,10 +15,7 @@ import { groupeDe, GROUPE_INCONNU, useGroupes } from "../lib/groupes";
 import { usePhotoElu } from "../lib/photos";
 import { PastilleSource } from "../ui/source";
 import { DatePublication } from "../ui/fraicheur";
-import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { Entree } from "../ui/entree";
-import { ElusStory } from "../ui/partage/variantes/elu.story";
-import { messageElu } from "../ui/partage/messages";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
 import { useTheme } from "../lib/themeChoix";
@@ -73,11 +70,7 @@ export default function AnnuaireFiche() {
         {photo ? <CreditPhoto photo={photo} /> : null}
         {p.producteur ? <PastilleSource source={{ producteur: p.producteur, licence: p.licence, maj: p.maj, url: p.url }} /> : null}
       </Entree>
-      {p.producteur ? (
-        <PartagerCarte etiquette="Partager cette fiche"
-          repli={messageElu({ nom, fonction, lieu, depuis, producteur: p.producteur, lien: p.url || null })}
-          rendu={ref => <ElusStory refCarte={ref} nom={nom} fonction={fonction} lieu={lieu} source={source} />} />
-      ) : null}
+      {/* Aucune carte à partager par élu (porteur, 24/12/2026) : elle servirait de tract. */}
     </ScrollView>
   );
 }
