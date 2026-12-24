@@ -22,6 +22,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`86ddf94`](https://github.com/Repere0/Repere-Citoyen/commit/86ddf94ce3fc4fb2797747b38b7b7ad30e53fe42) 2026-12-24 — Collecte du 24/12/2026
+- [`1b0b838`](https://github.com/Repere0/Repere-Citoyen/commit/1b0b83860f529092416bf1b416a2146b1c599ca8) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`0991ac3`](https://github.com/Repere0/Repere-Citoyen/commit/0991ac37197cae7525ddf905cf48b30e79eadf35) 2026-12-24 — Merge pull request #242 from Repere0/data/etat-public
 - [`5c834ad`](https://github.com/Repere0/Repere-Citoyen/commit/5c834ad34d1ef7ed06b0689bc611769b6a5de1aa) 2026-12-24 — État des données : une famille à plusieurs sources n'est pas « dégradée » faute d'adresse d'en-tête (vu dans l'épreuve : délibérations)
 - [`fbf083e`](https://github.com/Repere0/Repere-Citoyen/commit/fbf083e7b24c4fe76ecc1acc3214aac1e36c19b0) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
@@ -35,6 +37,4 @@ genere: true
 - [`ad515f0`](https://github.com/Repere0/Repere-Citoyen/commit/ad515f073b15875f48baa7812947e293fe94e27a) 2026-12-24 — Collecte du 24/12/2026
 - [`b6eec34`](https://github.com/Repere0/Repere-Citoyen/commit/b6eec3462abcbff6552cb4826fe82bfc1a2a0110) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
 - [`a432c94`](https://github.com/Repere0/Repere-Citoyen/commit/a432c949816c80b9400ede7348c347fa0e210b52) 2026-12-23 — Merge pull request #239 from Repere0/outil/poids-javascript
-- [`5aca905`](https://github.com/Repere0/Repere-Citoyen/commit/5aca90564b720be7a7e30017213c9bbc46455ac7) 2026-12-23 — test(deploiement): aucune attente reelle dans les tests du miroir
-- [`9478d64`](https://github.com/Repere0/Repere-Citoyen/commit/9478d6423154ecab05f0659f879fb434f34a2b3d) 2026-12-23 — fix(deploiement): une coupure reseau se retente avant de refuser la publication
 
