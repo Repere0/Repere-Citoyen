@@ -9,8 +9,8 @@ genere: true
 
 ### PR ouvertes
 
+- [#257](https://github.com/Repere0/Repere-Citoyen/pull/257) Photo d'élu ronde sur iPhone, étapes d'un texte en quelques lignes
 - [#255](https://github.com/Repere0/Repere-Citoyen/pull/255) Cartes de projets : aide et coût distingués, aucune carte si la donnée est ambiguë
-- [#254](https://github.com/Repere0/Repere-Citoyen/pull/254) Fiche élu : sans compteur ni carte à partager, trois dernières questions
 
 ### Issues ouvertes
 
@@ -23,7 +23,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`48c8233`](https://github.com/Repere0/Repere-Citoyen/commit/48c8233a799f4e185dfdb802cf810dd18267084d) 2026-12-24 — Merge pull request #254 from Repere0/feat/questions-fiche-elu
+- [`4f38f8e`](https://github.com/Repere0/Repere-Citoyen/commit/4f38f8e1896b5104d686a34ab83a0fc4395d87f6) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`406318d`](https://github.com/Repere0/Repere-Citoyen/commit/406318d9ada9f9d04dcd4b9cc477e39969f2f418) 2026-12-24 — Merge pull request #253 from Repere0/feat/apercus-par-ecran
+- [`16fb665`](https://github.com/Repere0/Repere-Citoyen/commit/16fb66504e12164529122b33038422dcbd071c9e) 2026-12-24 — Fiche élu : plus de compteur ni de carte à partager, les trois dernières questions écrites
 - [`44fe507`](https://github.com/Repere0/Repere-Citoyen/commit/44fe507d73f1e88c79944542e897da9cae3416a9) 2026-12-24 — Aperçus de lien : une image par écran principal, avec son titre et ses sources
 - [`0725044`](https://github.com/Repere0/Repere-Citoyen/commit/0725044af128dc00d76a20ae8662e1f44a5e6c82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`7e609a7`](https://github.com/Repere0/Repere-Citoyen/commit/7e609a7f417e987c25831836fed48892c6cbc22b) 2026-12-24 — Merge pull request #252 from Repere0/feat/ma-commune-trois-chiffres
@@ -35,7 +38,4 @@ genere: true
 - [`a05b82b`](https://github.com/Repere0/Repere-Citoyen/commit/a05b82b07d1dda8ab9b5956329456b2615c78225) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`56198c6`](https://github.com/Repere0/Repere-Citoyen/commit/56198c651615ab26f2657b467911ff5042f7419c) 2026-12-24 — Merge remote-tracking branch 'origin/main' into feat/squelettes-400ms
 - [`949e3a1`](https://github.com/Repere0/Repere-Citoyen/commit/949e3a12ca7ab09465047aac659e50ca22984139) 2026-12-24 — Merge pull request #250 from Repere0/feat/jetons-et-etats
-- [`532dac9`](https://github.com/Repere0/Repere-Citoyen/commit/532dac9b3fee2bfc662069b6eed7cddb620d0fe4) 2026-12-24 — DESIGN.md : feuille ou page, chargement, graphiques, voix, icônes
-- [`4b5e5a0`](https://github.com/Repere0/Repere-Citoyen/commit/4b5e5a07abad6c1da71651c41486f7322e908323) 2026-12-24 — Merge remote-tracking branch 'origin/main' into feat/deliberations-epci
-- [`81107ca`](https://github.com/Repere0/Repere-Citoyen/commit/81107cabed90aa6285856fca34478e4559085b50) 2026-12-24 — SOURCES.md et fiche du coffre régénérées pour le jeu du Val d'Essonne
 
