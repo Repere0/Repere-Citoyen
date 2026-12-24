@@ -9,16 +9,24 @@ genere: true
 
 ### PR ouvertes
 
-- [#242](https://github.com/Repere0/Repere-Citoyen/pull/242) État des données : un délai par famille, une alerte, un tableau public
+- [#243](https://github.com/Repere0/Repere-Citoyen/pull/243) Accessibilité P0 (1/3) : clavier, structure, 320 px
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
 
 ### Issues ouvertes
 
+- [#247](https://github.com/Repere0/Repere-Citoyen/issues/247) Accessibilité P4 : documenter les composants du système de design
+- [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
+- [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Accessibilité P4 : déclaration d'accessibilité, volontaire
+- [#244](https://github.com/Repere0/Repere-Citoyen/issues/244) Accessibilité P4 : mode clair et couleurs forcées, décider par une ADR
 - [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`0991ac3`](https://github.com/Repere0/Repere-Citoyen/commit/0991ac37197cae7525ddf905cf48b30e79eadf35) 2026-12-24 — Merge pull request #242 from Repere0/data/etat-public
+- [`5c834ad`](https://github.com/Repere0/Repere-Citoyen/commit/5c834ad34d1ef7ed06b0689bc611769b6a5de1aa) 2026-12-24 — État des données : une famille à plusieurs sources n'est pas « dégradée » faute d'adresse d'en-tête (vu dans l'épreuve : délibérations)
+- [`fbf083e`](https://github.com/Repere0/Repere-Citoyen/commit/fbf083e7b24c4fe76ecc1acc3214aac1e36c19b0) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`7c0a9ef`](https://github.com/Repere0/Repere-Citoyen/commit/7c0a9effc1f8ac45530136f0f9a82a111415c8ba) 2026-12-24 — Merge pull request #241 from Repere0/feat/sitemap-complet
+- [`e8952c0`](https://github.com/Repere0/Repere-Citoyen/commit/e8952c05557ccac76882b2eba8aae0e40ee39f78) 2026-12-24 — feat(donnees): l'etat de chaque famille, avec un delai, une alerte et un tableau public
 - [`e314f7a`](https://github.com/Repere0/Repere-Citoyen/commit/e314f7a03026ec3e970adf59fa057cb060f782ee) 2026-12-24 — test(web): l'invariant 2 se lit sur les adresses du plan
 - [`53fe18f`](https://github.com/Repere0/Repere-Citoyen/commit/53fe18fa4b3487f1fb5a9ff1882529b4ac473bf6) 2026-12-24 — feat(web): plan du site complet, avec les 348 fiches de senateurs, Outils, Elus et Sources
 - [`d819ccb`](https://github.com/Repere0/Repere-Citoyen/commit/d819ccb868501327bbd2ddcbaf08552c48076b08) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
@@ -29,8 +37,4 @@ genere: true
 - [`a432c94`](https://github.com/Repere0/Repere-Citoyen/commit/a432c949816c80b9400ede7348c347fa0e210b52) 2026-12-23 — Merge pull request #239 from Repere0/outil/poids-javascript
 - [`5aca905`](https://github.com/Repere0/Repere-Citoyen/commit/5aca90564b720be7a7e30017213c9bbc46455ac7) 2026-12-23 — test(deploiement): aucune attente reelle dans les tests du miroir
 - [`9478d64`](https://github.com/Repere0/Repere-Citoyen/commit/9478d6423154ecab05f0659f879fb434f34a2b3d) 2026-12-23 — fix(deploiement): une coupure reseau se retente avant de refuser la publication
-- [`9b74088`](https://github.com/Repere0/Repere-Citoyen/commit/9b740889e723004dd788f001456dc59120f4c4f6) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
-- [`537776d`](https://github.com/Repere0/Repere-Citoyen/commit/537776dcf63f83c44cf7618458346f1ffbeee3f3) 2026-12-23 — Merge pull request #122 from Repere0/fix/deliberations-dates-compactes
-- [`1e5828e`](https://github.com/Repere0/Repere-Citoyen/commit/1e5828ec01a8626cd150c18e5011c1611381db29) 2026-12-23 — perf(web): les hemicycles quittent le code commun (-4 Ko) ; le poids du JavaScript servi s'ecrit a chaque collecte
-- [`85d0f4c`](https://github.com/Repere0/Repere-Citoyen/commit/85d0f4c7c743a73e991c149573758188668f3ccf) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
 
