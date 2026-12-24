@@ -148,6 +148,16 @@ test("vides — partager.tsx : le repli passe par la règle partagée ; le vote 
 const elections = lire("src", "lib", "elections.ts");
 const voter = lire("src", "ui", "guide-vote.tsx");
 
+/* 24/12/2026 : le scrutin a été avancé d'une semaine et l'application gardait l'ancien second tour, écrit une deuxième fois dans l'écran. */
+test("les dates de la présidentielle n'existent qu'à un endroit, et se tiennent entre elles", () => {
+  const jour = s => Date.parse(s + "T00:00:00Z") / 86400000, tour1 = elections.match(/date: "(2027-\d\d-\d\d)"/)[1];
+  const tour2 = elections.match(/SECOND_TOUR = "([^"]+)"/)[1], limite = elections.match(/limite: "([^"]+)"/)[1];
+  assert.equal(tour1, "2027-04-11"); assert.equal(jour(tour2) - jour(tour1), 14, "second tour quatorze jours après");
+  assert.equal(jour(tour1) - jour(limite), 37, "inscription : le sixième vendredi avant le scrutin");
+  for (const f of [["src", "app", "presidentielle-2027.tsx"], ["src", "ui", "guide-vote.tsx"], ["src", "app", "(onglets)", "a-venir.tsx"]])
+    assert.doesNotMatch(lire(...f).replace(/\/\*[\s\S]*?\*\//g, ""), /2027-0[3-6]-\d\d|(avril|mai) 2027/, f.at(-1) + " : aucune date recopiée");
+});
+
 test("D — les trois démarches pointent vers service-public.gouv.fr, et nulle part ailleurs", () => {
   const urls = [...elections.matchAll(/url:\s*"([^"]+)"/g)].map(m => m[1]).filter(u => /\/R\d+$/.test(u));
   assert.equal(urls.length, 3, "trois liens de démarche attendus (vérifier, s'inscrire, procuration)");

@@ -58,7 +58,7 @@ Manques :
 
 ### 6. Se préparer aux élections — partiel
 
-Présent : « Voter » affiche le compte à rebours de la présidentielle (1er tour le 18 avril 2027, second tour le 2 mai 2027), un guide en quatre blocs et un lien vers service-public.fr.
+Présent : « Voter » affiche le compte à rebours de la présidentielle (1er tour le 11 avril 2027, second tour le 25 avril 2027), un guide en quatre blocs et un lien vers service-public.fr.
 
 Manques :
 - Deux entrées seulement. Les législatives sont affichées « Date non fixée », et aucune date n'est inventée.

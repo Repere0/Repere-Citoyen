@@ -8,7 +8,7 @@ const require = createRequire(process.cwd() + "/");
 const { chromium } = require("playwright");
 
 const BASE = (process.argv[2] || "http://localhost:8811").replace(/\/$/, "");
-const SCRUTIN = Date.UTC(2027, 3, 18); /* 18 avril 2027, premier tour (lib/elections.ts) */
+const SCRUTIN = Date.UTC(2027, 3, 11); /* 11 avril 2027, premier tour (lib/elections.ts) */
 const jours = (y, m, d) => Math.round((SCRUTIN - Date.UTC(y, m - 1, d)) / 86_400_000);
 let echecs = 0;
 const verifier = (ok, message) => {
@@ -43,25 +43,25 @@ async function accueilA(navigateur, [annee, mois, jour]) {
 
 const navigateur = await chromium.launch();
 try {
-  /* 31 octobre 2026 : 169 jours. */
+  /* 31 octobre 2026 : 162 jours. */
   const a = await accueilA(navigateur, [2026, 10, 31]);
   const n = jours(2026, 10, 31);
-  verifier(n === 169, `calcul attendu : ${n} jours entre le 31/10/2026 et le 18/04/2027`);
+  verifier(n === 162, `calcul attendu : ${n} jours entre le 31/10/2026 et le 11/04/2027`);
   /* 01/12/2026 (porteur, accueil en 2 écrans) : la carte du rappel a quitté l'accueil d'une commune ; le rappel vit dans
      le lien « Présidentielle 2027 » d'« Aller plus loin », sous la même règle (180 jours, lib/elections.ts). */
   verifier(a.texte.includes(`Présidentielle 2027 · dans ${n} jours`), `31/10/2026 : « Présidentielle 2027 · dans ${n} jours »`);
   verifier(a.erreurs.length === 0, "31/10/2026 : aucune erreur JavaScript");
   await a.contexte.close();
 
-  /* 1er octobre 2026 : 199 jours, au-delà des 180 : la carte est masquée. */
+  /* 1er octobre 2026 : 192 jours, au-delà des 180 : la carte est masquée. */
   const b = await accueilA(navigateur, [2026, 10, 1]);
   verifier(jours(2026, 10, 1) > 180, "calcul : 1er octobre 2026 est au-delà de 180 jours");
   verifier(b.texte.includes("Présidentielle 2027") && !/Présidentielle 2027 · dans/.test(b.texte), "01/10/2026 (au-delà de 180 jours) : le lien reste, sans compte à rebours");
   await b.contexte.close();
 
-  /* 18 avril 2027 : le jour du scrutin. */
-  const c = await accueilA(navigateur, [2027, 4, 18]);
-  verifier(c.texte.includes("Présidentielle 2027 · aujourd'hui"), "18/04/2027 : « Présidentielle 2027 · aujourd'hui »");
+  /* 11 avril 2027 : le jour du scrutin. */
+  const c = await accueilA(navigateur, [2027, 4, 11]);
+  verifier(c.texte.includes("Présidentielle 2027 · aujourd'hui"), "11/04/2027 : « Présidentielle 2027 · aujourd'hui »");
   await c.contexte.close();
 } catch (e) {
   verifier(false, "parcours interrompu : " + e.message.split("\n")[0]);
