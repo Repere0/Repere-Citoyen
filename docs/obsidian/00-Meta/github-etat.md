@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ad515f0`](https://github.com/Repere0/Repere-Citoyen/commit/ad515f073b15875f48baa7812947e293fe94e27a) 2026-12-24 — Collecte du 24/12/2026
+- [`b6eec34`](https://github.com/Repere0/Repere-Citoyen/commit/b6eec3462abcbff6552cb4826fe82bfc1a2a0110) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
 - [`a432c94`](https://github.com/Repere0/Repere-Citoyen/commit/a432c949816c80b9400ede7348c347fa0e210b52) 2026-12-23 — Merge pull request #239 from Repere0/outil/poids-javascript
 - [`9b74088`](https://github.com/Repere0/Repere-Citoyen/commit/9b740889e723004dd788f001456dc59120f4c4f6) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
 - [`537776d`](https://github.com/Repere0/Repere-Citoyen/commit/537776dcf63f83c44cf7618458346f1ffbeee3f3) 2026-12-23 — Merge pull request #122 from Repere0/fix/deliberations-dates-compactes
@@ -40,6 +42,4 @@ genere: true
 - [`bfc295e`](https://github.com/Repere0/Repere-Citoyen/commit/bfc295ed8e8aa9f50857c72f2c45cdeefc380462) 2026-12-23 — test(web): les adresses ecrites sont dans une liste fermee, sans commune (invariant 2)
 - [`5d2e7bc`](https://github.com/Repere0/Repere-Citoyen/commit/5d2e7bcbe0455515f0d858c1c5b6362416db8d37) 2026-12-23 — feat(web): accueil, Parlement, dictionnaire et fiches de senateurs lisibles sans JavaScript ([[0031-pages-lisibles-sans-javascript|ADR 0031]], 2e temps)
 - [`78d7145`](https://github.com/Repere0/Repere-Citoyen/commit/78d71458944d4d6ac9072d2ad8d18b4d2ce182a3) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
-- [`dcee3e2`](https://github.com/Repere0/Repere-Citoyen/commit/dcee3e234a41b43eb0d89c9e673108d20f26015e) 2026-12-23 — Merge pull request #236 from Repere0/docs/adr-0031-prerendu
-- [`fa55c62`](https://github.com/Repere0/Repere-Citoyen/commit/fa55c62a6a02996d5b7fba712f60feec8023c18f) 2026-12-23 — Coffre Obsidian : synchro du 23/12/2026
 
