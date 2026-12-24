@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#265](https://github.com/Repere0/Repere-Citoyen/pull/265) Page Élections : les dates et les démarches du vote, sans candidat
+- (rien)
 
 ### Issues ouvertes
 
@@ -21,7 +21,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ccd724c`](https://github.com/Repere0/Repere-Citoyen/commit/ccd724ccb31033937b212601061002d0941f9ec2) 2026-12-24 — Merge pull request #265 from Repere0/feat/page-elections
+- [`1bbf32d`](https://github.com/Repere0/Repere-Citoyen/commit/1bbf32d21c9ab55224158ea2e4b929b1753fb95c) 2026-12-24 — Coffre Obsidian : synchro du 25/12/2026
 - [`b95d142`](https://github.com/Repere0/Repere-Citoyen/commit/b95d142fc5f78838027bdfd3c7ec7a9fa607386c) 2026-12-24 — Merge pull request #262 from Repere0/fix/commune-sans-maire
+- [`5448849`](https://github.com/Repere0/Repere-Citoyen/commit/54488499848546812b606d507685dafd68dc05da) 2026-12-24 — Fusion de main
 - [`8f6a2a1`](https://github.com/Repere0/Repere-Citoyen/commit/8f6a2a19e13a201d82efee0460e88b7b2b93135e) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`ea79f69`](https://github.com/Repere0/Repere-Citoyen/commit/ea79f6901adac079719a07a393458e5efea5afcf) 2026-12-24 — Merge pull request #264 from Repere0/fix/dates-presidentielle
 - [`ff16f6c`](https://github.com/Repere0/Repere-Citoyen/commit/ff16f6cd5eaba9a664ce2278994098bf1288a804) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
@@ -31,9 +34,6 @@ genere: true
 - [`3308649`](https://github.com/Repere0/Repere-Citoyen/commit/3308649463b4cc244361375153b245a906ae1cbe) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`ad0bb6a`](https://github.com/Repere0/Repere-Citoyen/commit/ad0bb6a5f75ba704365b1f2048d4ab022a385a6e) 2026-12-24 — Fusion de main (Paris en 17 unités)
 - [`128e5d4`](https://github.com/Repere0/Repere-Citoyen/commit/128e5d494aa7c4cc290da820ec840d24760c7119) 2026-12-24 — Merge pull request #261 from Repere0/feat/paris-17
+- [`f7f5024`](https://github.com/Repere0/Repere-Citoyen/commit/f7f50246e7824cb7a034d7b19d32ae428698aa96) 2026-12-24 — Page Élections : les dates et les démarches du vote, sans candidat
 - [`bbca6af`](https://github.com/Repere0/Repere-Citoyen/commit/bbca6af9697e31ef432b2f8caee2939579af243e) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`ca44693`](https://github.com/Repere0/Repere-Citoyen/commit/ca446933d85120ef986b38c7dc81403556299584) 2026-12-24 — Présidentielle : les dates passent aux 11 et 25 avril 2027
-- [`9894a97`](https://github.com/Repere0/Repere-Citoyen/commit/9894a975a98154d5f4aef261cc86c9eb971e7664) 2026-12-24 — Le compte de contrôle inclut les communes publiées sans maire
-- [`3335bb5`](https://github.com/Repere0/Repere-Citoyen/commit/3335bb53814ace18b8bd16575a0c6bed2f94d88c) 2026-12-24 — Plus de carte à partager par vote ni par élu : la page « Partager ce vote » est retirée
-- [`17de6e7`](https://github.com/Repere0/Repere-Citoyen/commit/17de6e76c50895113d4d26470f7943dff859434d) 2026-12-24 — Une commune sans maire à la source garde ses comptes et son député (Villecresnes)
 
