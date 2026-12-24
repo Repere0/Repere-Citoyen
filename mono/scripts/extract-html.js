@@ -1568,7 +1568,7 @@ async function extraire() {
     const p = JSON.parse(fs.readFileSync(path.join(SORTIE, "departments", d + ".json"), "utf8"));
     relues += Object.keys(p.communes).length;
   }
-  const attendues = Object.keys(libelles).length + ajoutees.length;
+  const attendues = Object.keys(libelles).length + ajoutees.length + sansMaire.length;
   if (relues !== attendues) {
     console.error(`ECHEC : ${relues} communes reparties pour ${attendues} attendues`);
     process.exit(5);
