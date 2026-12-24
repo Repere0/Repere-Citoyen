@@ -3,7 +3,7 @@
  * n'envoie rien à ces services ; un lien n'ouvre le service que si le lecteur le touche. Pas de logo (marques de
  * l'État et des caisses, Repère ne leur est pas affilié) : un pictogramme décoratif par catégorie, et le nom écrit. */
 import { useMemo, useState, type ReactNode } from "react";
-import { Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { router } from "expo-router";
 import { LienFleche } from "../../ui/liens-premium";
 import { SitesEtat } from "../../ui/sites-etat";
@@ -17,7 +17,7 @@ import { ChoixVue, ResultatsOutils, ThemesOutils, type Vue } from "../../ui/outi
 import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
-import { useBureau, CARTE_SURVOL } from "../../lib/bureau";
+import { useBureau, CARTE_SURVOL, XL } from "../../lib/bureau";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { TRAIT_FORT } from "../../lib/palette";
 import { useTeinteOutil } from "../../lib/couleur-outil";
@@ -130,6 +130,10 @@ export default function Outils() {
   const [aPropos, setAPropos] = useState(false);
   const [vue, setVue] = useState<Vue>("citoyen");
   const { bureau } = useBureau();
+  /* De 1 024 à 1 280 px (porteur, 24/12/2026, P3) : deux colonnes. La troisième, la fiche, serrait les deux autres ; chaque service porte alors
+     sa fiche entière et son lien, comme sur téléphone. */
+  const { width } = useWindowDimensions();
+  const trois = bureau && width > XL;
   const systeme = useMemo(systemeDeLAppareil, []);
   const teinteDe = useTeinteOutil();
   /* Le thème « Professionnels / par métier » montre la seule section des pros ; un thème citoyen, sa catégorie. */
@@ -138,7 +142,7 @@ export default function Outils() {
   const sections = parSection(retenus, LISTE.categories, LISTE.metiers);
   const besoins = profil ? besoinsPour(OUTILS, profil, ORDRE_BESOINS) : [];
   const actif = Boolean(profil || besoin || theme || recherche.trim());
-  const fiche = bureau ? (choisi && retenus.some(o => o.id === choisi.id) ? choisi : retenus[0] || null) : null;
+  const fiche = trois ? (choisi && retenus.some(o => o.id === choisi.id) ? choisi : retenus[0] || null) : null;
   const toutEffacer = () => { setProfil(null); setBesoin(null); setTheme(null); setRecherche(""); };
   const THEMES = [...LISTE.categories, PRO];
 
@@ -260,8 +264,8 @@ export default function Outils() {
               <View style={{ flexDirection: bureau ? "row" : "column", flexWrap: "wrap", gap: PAS * 3 }}>
                 {g.outils.map(o => (
                   <View key={o.id} style={bureau ? { width: "48%", flexGrow: 1 } : undefined}>
-                    <CarteOutil o={o} systeme={systeme} bureau={bureau} teinte={o.public === "pro" ? null : teinteDe(o.categorie)}
-                      choisir={bureau ? setChoisi : undefined} choisi={fiche?.id === o.id} />
+                    <CarteOutil o={o} systeme={systeme} bureau={trois} teinte={o.public === "pro" ? null : teinteDe(o.categorie)}
+                      choisir={trois ? setChoisi : undefined} choisi={fiche?.id === o.id} />
                   </View>
                 ))}
               </View>
@@ -282,7 +286,12 @@ export default function Outils() {
     <EcranBureau testID="page-outils" defile>
       {tete}
       {feuille}
-      <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
+      {!trois ? (
+        <Colonnes parts={[1, 2]} testID="colonnes-outils">
+          <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
+          <Panneau statique testID="panneau-resultats">{resultats}{pied}</Panneau>
+        </Colonnes>
+      ) : <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
         <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
@@ -290,7 +299,7 @@ export default function Outils() {
           {fiche?.verification ? <Text style={TYPO.micro}>{`Adresse citée par : ${fiche.verification.page} (vérifié le ${dateFr(fiche.verification.le)}).`}</Text> : null}
           {pied}
         </Panneau>
-      </Colonnes>
+      </Colonnes>}
     </EcranBureau>
   );
   /* Téléphone (porteur, 23/12/2026) : la recherche porte sur tout ; sans mot tapé, l'entrée choisie. */
