@@ -66,7 +66,7 @@ const LONG = "Ministère d'essai de la transition écologique, de la biodiversit
 const SOURCE = { producteur: "Assemblée nationale (ESSAI)", producteur_affiche: "Assemblée nationale (ESSAI)", licence: "Licence Ouverte 2.0", url: "https://data.assemblee-nationale.fr/", releve_le: "2026-12-01" };
 const Q = [1, 2].map(i => ({ uid: "ESSAI" + i, n: String(i), d: "2026-12-01", auteur: { ref: null, nom: "Marie-Antoinette d'Essai de la Très Longue Circonscription du Nord" }, groupe: { nom: "Groupe d'essai", abrege: null, couleur: "#6B7280" }, ministere: LONG,
   rubrique: "énergie et carburants", analyse: "Conséquences de la hausse du prix de l'électricité pour les petites communes rurales et leurs équipements publics chauffés", rep: false, url: "https://www.assemblee-nationale.fr/", lot: 0 }));
-export const AUTRES = ["/recherche?q=budget", "/scrutins?mode=qag", "/scrutins?mode=qe", "/scrutins?chambre=senat", "/repere-du-jour", "/vote", "/quiz", "/dictionnaire", "/explorer", "/sources", "/pour-vous", "/demarches",
+export const AUTRES = ["/recherche?q=budget", "/elections", "/scrutins?mode=qag", "/scrutins?mode=qe", "/scrutins?chambre=senat", "/repere-du-jour", "/vote", "/quiz", "/dictionnaire", "/explorer", "/sources", "/pour-vous", "/demarches",
   /* 23/12/2026 : les fiches et les pages que le contrôle ne lisait pas encore. */
   "/groupe?g=GDR", "/groupe?g=EPR", "/elu?nom=Marie-Antoinette%20d%27Essai%20de%20la%20Tr%C3%A8s%20Longue%20Circonscription&role=D%C3%A9put%C3%A9e&echelon=france&niveau=Parlement&institution=Assembl%C3%A9e%20nationale", "/procedure", "/faq", "/a-propos", "/partager", "/soutenir", "/reglages"];
 let questionsVues = 0;

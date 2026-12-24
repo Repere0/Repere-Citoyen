@@ -46,11 +46,12 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   for (const c of ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"])
     ok(t.toLowerCase().includes(c.toLowerCase()), `catégorie « ${c} » affichée`);
   /* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : trois entrées, un thème par ligne qui nomme ses services,
-     un service par ligne. La page faisait plusieurs écrans ; elle tient sous deux. */
+     un service par ligne. La page faisait plusieurs écrans ; elle tient sous deux.
+     24/12/2026 : 1 600 au lieu de 1 500, pour la ligne « Élections » ; toujours sous deux écrans. */
   const visibles = async () => (await page.locator('[data-testid^="outil-"]').evaluateAll(es => es.map(e => e.dataset.testid.slice(6)))).sort();
   const citoyens = LISTE.outils.filter(o => o.public !== "pro"), pros = LISTE.outils.filter(o => o.public === "pro");
   const hauteur = await page.evaluate(() => { const z = document.querySelector('[data-testid="grille-themes"]'); let e = z, h = 0; while (e) { h = Math.max(h, e.scrollHeight); e = e.parentElement; } return h; });
-  ok(hauteur <= 1500, `390 px : la page tient en moins de deux écrans (${hauteur} px, 1 500 au plus)`);
+  ok(hauteur <= 1600, `390 px : la page tient en moins de deux écrans (${hauteur} px, 1 600 au plus ; deux écrans font 1 688)`);
   const manque = citoyens.filter(o => !t.includes(o.nom)).map(o => o.nom);
   ok(manque.length === 0, "chaque service pour tous est nommé avant même d'ouvrir un thème" + (manque.length ? " ; absents : " + manque.join(", ") : ""));
   const couv = await page.getByTestId("couverture-outils").boundingBox(), grilleB = await page.getByTestId("grille-themes").boundingBox();

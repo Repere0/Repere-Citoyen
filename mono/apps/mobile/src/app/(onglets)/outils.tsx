@@ -243,6 +243,14 @@ export default function Outils() {
         onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
     </View>
   );
+  /* 24/12/2026 (Bloc 4) : les dates et les démarches du vote, sans candidat ni programme. */
+  const versElections = (
+    <View testID="bloc-elections" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Élections</Text>
+      <Text style={TYPO.note}>Les dates, l'inscription, la procuration, le bureau de vote.</Text>
+      <LienFleche testID="vers-elections" icone="calendar-outline" texte="Quand voter, et comment ?" onPress={() => router.push("/elections")} />
+    </View>
+  );
   const resultats = sections.length === 0 ? (
     <Vide icone="search-outline" titre={recherche.trim() ? `Aucun service ne correspond à « ${recherche.trim()} ».` : "Aucun service pour ce choix."}
       corps="Essayez un autre mot ou un autre choix, ou cherchez votre démarche sur le site officiel de l'administration."
@@ -288,11 +296,11 @@ export default function Outils() {
       {feuille}
       {!trois ? (
         <Colonnes parts={[1, 2]} testID="colonnes-outils">
-          <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
+          <Panneau statique testID="panneau-parcours">{champ}{parcours}{versElections}{versDemarches}<SitesEtat /></Panneau>
           <Panneau statique testID="panneau-resultats">{resultats}{pied}</Panneau>
         </Colonnes>
       ) : <Colonnes parts={[3, 5, 4]} testID="colonnes-outils">
-        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versDemarches}<SitesEtat /></Panneau>
+        <Panneau statique testID="panneau-parcours">{champ}{parcours}{versElections}{versDemarches}<SitesEtat /></Panneau>
         <Panneau statique testID="panneau-resultats">{resultats}</Panneau>
         <Panneau statique testID="panneau-fiche">
           {fiche ? <CarteOutil o={fiche} systeme={systeme} bureau={false} teinte={fiche.public === "pro" ? null : teinteDe(fiche.categorie)} /> : <Text style={TYPO.note}>Choisissez un service pour voir sa fiche.</Text>}
@@ -319,6 +327,8 @@ export default function Outils() {
           ) : <ThemesOutils key={vue} groupes={vue === "pro" ? parFamille(OUTILS) : parCategorie(OUTILS, LISTE.categories)} systeme={systeme} icone={c => ICONE[c] || "apps-outline"} teinte={c => vue === "pro" ? null : teinteDe(c)} />}
         </View>
       )}
+      {/* Téléphone : une ligne, sans cadre ; la page reste sous deux écrans (porteur, 23/12/2026). */}
+      <LienFleche testID="vers-elections" icone="calendar-outline" texte="Élections : quand voter, et comment ?" onPress={() => router.push("/elections")} />
       {versDemarches}
       <SitesEtat />
       <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>

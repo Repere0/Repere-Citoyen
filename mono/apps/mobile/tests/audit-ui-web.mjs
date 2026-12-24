@@ -13,7 +13,7 @@ export const ECRANS = [
   ["scrutins", "/scrutins"], ["scrutin-detail", "@scrutin"], ["vote", "/vote"], ["presidentielle-2027", "/presidentielle-2027"], 
   ["calendrier", "/a-venir"], ["finances", "/finances"], ["pour-vous", "/pour-vous"], ["sources", "/sources"], ["confort-lecture", "/confort-lecture"],
   ["chez-vous", "/chez-vous"], ["actus", "/actus"], ["repere-du-jour", "/repere-du-jour"], ["dictionnaire", "/dictionnaire"], ["recherche", "/recherche"],
-  ["procedure", "/procedure"], ["questions-gouvernement", "/scrutins?mode=qag"], ["faq", "/faq"], ["a-propos", "/a-propos"],
+  ["procedure", "/procedure"], ["elections", "/elections"], ["questions-gouvernement", "/scrutins?mode=qag"], ["faq", "/faq"], ["a-propos", "/a-propos"],
   ["confidentialite", "/confidentialite"], ["soutenir", "/soutenir"],
 ];
 
