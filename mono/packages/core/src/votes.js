@@ -194,7 +194,30 @@ export function etapesDuScrutin(sc) {
   if (!sc || !Array.isArray(sc.et)) return [];
   return sc.et
     .filter(e => e && typeof e.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && typeof e.l === "string" && e.l.trim())
-    .map(e => ({ date: e.d, fin: typeof e.f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.f) && e.f > e.d ? e.f : null, libelle: e.l.trim(), lien: null }));
+    .map(e => ({ date: e.d, fin: typeof e.f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.f) && e.f > e.d ? e.f : null, libelle: e.l.trim(), lien: null, ...(typeof e.c === "string" && e.c ? { code: e.c } : {}) }));
+}
+/* « du 15 au 18 décembre 2026 » : le mois et l'année ne se répètent pas. */
+export function plageDates(debut, fin) {
+  if (!fin || fin === debut) return dateFr(debut);
+  const a = dateFr(debut).split(" "), b = dateFr(fin).split(" ");
+  const court = a[2] !== b[2] ? a : a[1] !== b[1] ? a.slice(0, 2) : a.slice(0, 1);
+  return `du ${court.join(" ")} au ${b.join(" ")}`;
+}
+/* Les etapes rangees par lecture et par chambre (porteur, 24/12/2026). Le libelle de la lecture est celui de l'Assemblee ;
+   la chambre vient du code de l'acte (AN…, SN…, CMP…), jamais devinee : sans code, le libelle seul. La declaration
+   d'urgence du Gouvernement (…-PROCACC) reste avec la lecture en cours : elle n'ouvre pas les travaux d'une chambre. */
+export function phasesDuTexte(etapes) {
+  const phases = [];
+  for (const e of etapes) {
+    const i = e.libelle.indexOf(" · "), code = e.code || "";
+    const lecture = i > 0 ? e.libelle.slice(0, i) : e.libelle;
+    const chambre = i > 0 ? (/^AN/.test(code) ? "Assemblée nationale · " : /^SN/.test(code) ? "Sénat · " : "") : "";
+    const derniere = phases[phases.length - 1];
+    let phase = /PROCACC$/.test(code) && derniere ? derniere : phases.find(p => p.titre === chambre + lecture);
+    if (!phase) phases.push(phase = { titre: chambre + lecture, etapes: [] });
+    phase.etapes.push({ ...e, libelle: i > 0 ? e.libelle.slice(i + 3) : e.libelle });
+  }
+  return phases.map(p => ({ ...p, quand: plageDates(p.etapes[0].date, p.etapes.reduce((m, e) => ((e.fin || e.date) > m ? e.fin || e.date : m), "")) }));
 }
 export function dossierDuScrutin(sc) {
   if (!sc || typeof sc.dl !== "string" || !sc.dl.trim()) return null;

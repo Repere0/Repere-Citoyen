@@ -30,7 +30,7 @@ import { ResumeClairDuVote } from "../ui/resume-clair";
 import MascotteRepere from "../ui/mascotte-repere";
 import { Frise } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
-import { Timeline } from "../ui/timeline";
+import { PhasesTexte } from "../ui/timeline";
 import { DataBadge } from "../ui/donnees";
 import { VoteBarTricolor } from "../ui/stitch";
 import { AvatarElu, CreditPhotoElu } from "../ui/avatar";
@@ -43,13 +43,10 @@ import { useTheme } from "../lib/themeChoix";
 
 type FaitVote = { cle: string; type: string; sc: { t: string; d: string; n: string; s: string; dec?: Record<string, string>; dl?: string; dr?: string; dm?: string; dq?: number; et?: { d: string; f?: string; l: string }[] }; position?: string; qui: string; circo: number; ref?: string };
 
-const ETAPES_VISIBLES = 6;
-
 export default function Vote() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const { reessayer } = useCommuneChoisie();
-  const [toutesEtapes, setToutesEtapes] = useState(false);
   const [titreEntier, setTitreEntier] = useState(false);
   const COULEUR = useCouleurVote();
   const groupes = useGroupes();
@@ -205,17 +202,8 @@ export default function Vote() {
               parcours général ci-dessous reste le repère. */}
           {etapes.length ? (
             <Carte echelon="france" titre="Les étapes de ce texte">
-              {/* Mesure (05/11/2026, 12 textes) : de 5 à 39 étapes. Les 6 plus récentes d'abord, le reste sur demande. */}
-              {!toutesEtapes && etapes.length > ETAPES_VISIBLES ? (
-                <Text style={TYPO.note}>{etapes.length - ETAPES_VISIBLES} étapes plus anciennes ne sont pas affichées.</Text>
-              ) : null}
-              <Timeline etapes={toutesEtapes ? etapes : etapes.slice(-ETAPES_VISIBLES)} etiquette="Les étapes de ce texte, de la plus ancienne à la plus récente" />
-              {etapes.length > ETAPES_VISIBLES ? (
-                <Pressable onPress={() => setToutesEtapes(v => !v)} accessibilityRole="button" accessibilityState={{ expanded: toutesEtapes }} aria-expanded={toutesEtapes}
-                  style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-                  <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "600" }]}>{toutesEtapes ? "Afficher seulement les plus récentes" : `Voir les ${etapes.length} étapes`}</Text>
-                </Pressable>
-              ) : null}
+              {/* 24/12/2026 (porteur) : rangées par lecture, à déplier ; avant, 6 étapes sur 18 remplissaient l'écran. */}
+              <PhasesTexte etapes={etapes} />
               <PastilleSource source={{ producteur: "Assemblée nationale — dossiers législatifs", court: "Assemblée nationale", url: dossier && dossier.url ? dossier.url : "https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs" }} />
             </Carte>
           ) : null}
