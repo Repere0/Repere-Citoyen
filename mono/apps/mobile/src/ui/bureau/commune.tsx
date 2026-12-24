@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, troisChiffres, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
+import { estParis, ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, troisChiffres, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
@@ -22,6 +22,7 @@ import type { Choix } from "../../lib/selection";
 import { srcComptes, srcComptesPublies, srcElus, srcVote } from "../../lib/sources";
 import { repereDuJourPour } from "../../lib/repere-jour";
 import { groupeDe, deputeParNom, useGroupes } from "../../lib/groupes";
+import { ArrondissementParis } from "../arrondissement-paris";
 import { CARTE, TRANSITION } from "../../lib/bureau";
 import { InfoBulle } from "./info-bulle";
 import { BandeauRepere } from "../bandeau-repere";
@@ -268,6 +269,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           <SignalerErreur contexte={`la fiche ${de(nom)}`} donnee={`Fiche commune : ${nom}`} />
         </Panneau>
       </Colonnes>
+      {/* 24/12/2026 (porteur) : les 17 unités de Paris, comme au téléphone. Paris seulement : ailleurs, l'écran reste sans défilement. */}
+      {choix && estParis(choix.insee) ? <ArrondissementParis /> : null}
     </EcranBureau>
   );
 }

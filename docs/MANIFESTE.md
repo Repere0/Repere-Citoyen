@@ -55,6 +55,12 @@ Seule exception : Repère peut recevoir des **dons**, qui ne donnent accès à r
 - Inventer une donnée pour combler un vide, ou calculer ce qu'une source publie déjà.
 - Faire payer l'accès à une information publique.
 
+## Deux données sous une licence de partage
+
+La plupart de nos sources sont sous Licence Ouverte. Deux sont sous ODbL : le taux de chômage au sens du recensement et les budgets
+d'arrondissement de Paris. Nos totaux par arrondissement en sont une base dérivée : Repère les publie sous la même licence, dans un fichier à
+part, avec la méthode. Chacun peut les reprendre aux mêmes conditions. *Contrôle : ADR 0036, à faire relire par un juriste.*
+
 ## Ce qui reste à faire (dit franchement)
 
 - **Le financement** : quand les dons seront ouverts, un relevé public des sommes reçues et de leur usage.

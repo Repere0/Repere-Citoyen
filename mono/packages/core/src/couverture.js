@@ -34,7 +34,19 @@ export function couvertureCommune(u, dernierExercice, aujourdhui) {
     typeof u.projets === "number" ? ["complète", null] : ["anomalie", "le fichier du département n'est pas arrivé"],
     deliberations(u.delib, aujourdhui),
   ];
-  const familles = FAMILLES_COUVERTURE.map((f, i) => ({ ...f, statut: r[i][0], raison: r[i][1] }));
-  const a = s => familles.filter(f => f.statut === s).length;
-  return { statut: a("anomalie") ? "anomalie" : a("complète") === 4 ? "complète" : a("indisponible") === 4 ? "indisponible" : "partielle", familles };
+  return bilan(FAMILLES_COUVERTURE.map((f, i) => ({ ...f, statut: r[i][0], raison: r[i][1] })));
+}
+function bilan(familles) {
+  const a = s => familles.filter(f => f.statut === s).length, n = familles.length;
+  return { statut: a("anomalie") ? "anomalie" : a("complète") === n ? "complète" : a("indisponible") === n ? "indisponible" : "partielle", familles };
+}
+/* Une des 17 unités de Paris : { nom, maire, conseil, budget }. Les projets aidés n'y sont pas : l'État les publie pour toute la Ville. */
+export function couvertureArrondissement(u, aujourdhui) {
+  const f = (cle, statut, raison) => ({ ...FAMILLES_COUVERTURE.find(x => x.cle === cle), statut, raison });
+  return bilan([
+    u.maire && u.conseil ? f("elus", "complète", null) : f("elus", "anomalie", "conseil ou maire absent du relevé"),
+    !u.budget ? f("budget", "indisponible", "dotation de la Ville non publiée dans le relevé")
+      : u.budget < Number(aujourdhui.slice(0, 4)) ? f("budget", "partielle", `dernier budget voté en données ouvertes : ${u.budget}`) : f("budget", "complète", null),
+    f("deliberations", "indisponible", "publiées en PDF seulement, que Repère ne lit pas"),
+  ]);
 }

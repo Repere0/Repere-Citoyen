@@ -22,6 +22,8 @@ export const FICHIERS = [
   "couverture-idf.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */
   "paris-arrondissements.json",
+  /* 24/12/2026 : budgets votés des arrondissements (ODbL, ADR 0036). */
+  "paris-budgets.json",
   /* 12/11/2026 : les photos des candidats (ADR 0008) sont produites par la chaine, pas versionnees : sans cette
      ligne, la version web de l'application ne les recevait jamais. */
   "presidentielle-2027/photos.json",
