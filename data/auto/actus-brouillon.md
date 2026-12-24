@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-23T20:37:43.744Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-24T00:15:18.283Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -1396,6 +1396,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Quincy-Voisins (77382)
 
+- **La Ville de Quincy-Voisins vous souhaite de très belles fêtes de fin d’année !**
+  - Date : 2026-12-23
+  - Lien : https://www.quincy-voisins.com/actualites/la-ville-de-quincy-voisins-vous-souhaite-de-tres-belles-fetes-de-fin-dannee/
+  - Résumé : La Ville de Quincy-Voisins vous souhaite de très belles fêtes de fin d’année ! La municipalité vous souhaite un bon réveillon et un joyeux Noël en ce 24 décembre 2026.
+
 - **TECO : vous n’avez pas encore reçu votre nouveau bac ?**
   - Date : 2026-12-23
   - Lien : https://www.quincy-voisins.com/actualites/teco-vous-navez-pas-encore-recu-votre-nouveau-bac/
@@ -1405,11 +1410,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-22
   - Lien : https://www.quincy-voisins.com/actualites/le-pere-noel-a-recu-son-autorisation-de-survol/
   - Résumé : C’est signé, tamponné, validé ! C’est signé, tamponné, validé !
-
-- **Le Père Noël a fait un saut dans les écoles !**
-  - Date : 2026-12-22
-  - Lien : https://www.quincy-voisins.com/actualites/le-pere-noel-a-fait-un-saut-dans-les-ecoles/
-  - Résumé : Ce jeudi 17 décembre, le Père Noël a rendu visite aux écoles de la commune pour la traditionnelle distribution de cadeaux. Il était accompagné de Laura Ferrer et d'Isabelle Marie, toutes deux agentes du service scolaire et du RAE.
 
 ## Roissy-en-Brie (77390)
 
@@ -2788,23 +2788,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.tessancourt.fr/le-petit-tessancourtois-decembre-2026/
   - Résumé : 
 
-## Thiverval-Grignon (78615)
-
-- **Survol en hélicoptère**
-  - Date : 2026-10-28
-  - Lien : https://thiverval-grignon.com/survol-en-helicoptere/
-  - Résumé : E.
-
-- **Maintien de l’alerte renforcée sur la zone Seine, alerte sur les zones Ouest et Centre, fin de l’alerte sur la zone Sud-Est**
-  - Date : 2026-10-09
-  - Lien : https://thiverval-grignon.com/maintien-de-lalerte-renforcee-sur-la-zone-seine-alerte-sur-les-zones-ouest-et-centre-fin-de-lalerte-sur-la-zone-sud-est/
-  - Résumé : Une légère hausse des débits des cours d’eau de la zone Sud-Est permet de lever la situation d’alerte sur le secteur Sud-Est.L’absence de précipitation significative dans les deux prochaines semaines… Continue Reading Maintien de l’alerte renforcée sur la zone Seine, alerte sur les zones Ouest…
-
-- **Responsable des services techniques (h/f)**
-  - Date : 2026-09-20
-  - Lien : https://thiverval-grignon.com/responsable-des-services-techniques-h-f/
-  - Résumé : 🌳 À la recherche de votre prochain défi managérial au cœur d’un territoire unique ?
-
 ## Trappes (78621)
 
 - **Parent’Aise : du répit pour les familles monoparentales**
@@ -3624,6 +3607,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-22
   - Lien : https://souzylabriche.fr/2026/11/22/suivez-la-commune-sur-facebook/
   - Résumé : La page Facebook se met en place. Suivez nous !
+
+## Le Val-Saint-Germain (91630)
+
+- **🗞️ La communication au Val Saint Germain**
+  - Date : 2025-10-04
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
+  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
+
+- **Affaire du Marais, suite !!!**
+  - Date : 2025-08-05
+  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
+  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
+
+- **🚨 Une partie du hameau du Marais en souffrance !**
+  - Date : 2025-07-06
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
+  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
 
 ## Varennes-Jarcy (91631)
 
@@ -4990,6 +4990,13 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairie-saintmartin95.fr/collecte-des-sapins/
   - Résumé : 
 
+## Sarcelles (95585)
+
+- **Bonjour tout le monde !**
+  - Date : 2020-10-19
+  - Lien : https://www.sarcelles.fr/bonjour-tout-le-monde/
+  - Résumé : Bienvenue sur WordPress. Ceci est votre premier article.
+
 ## Seraincourt (95592)
 
 - **Conservatoire du Vexin**
@@ -5091,23 +5098,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2022-07-01
   - Lien : https://villaines-sous-bois.fr/2022/07/01/le-magazine-ma-commune-edition-juin-vient-de-sortir/
   - Résumé : Retrouvez en téléchargement la nouvelle édition du magazine des villainois, Ma Comm’Une édition Juin 2022
-
-## Villeron (95675)
-
-- **Vivre à Villeron – Mai 2026**
-  - Date : 2026-05-08
-  - Lien : https://villeron.fr/vivre-a-villeron-mai-2026/
-  - Résumé : L’article Vivre à Villeron – Mai 2026 est apparu en premier sur Villeron Site Officiel.
-
-- **Nouveau – Enquête publique révision des zonages d’assainissement des eaux usées et des eaux pluviales du SIAH**
-  - Date : 2026-04-01
-  - Lien : https://villeron.fr/test-article/
-  - Résumé : Lien pour y accéder : Enquête publique : révision des zonages d’assainissement des eaux usées et des eaux pluviales du SIAH – SIAH L’article Nouveau – Enquête publique révision des zonages d’assainissement des eaux usées et des eaux pluviales du SIAH est apparu en premier sur Villeron Site Officiel.
-
-- **Vivre à Villeron – Février 2026**
-  - Date : 2026-02-08
-  - Lien : https://villeron.fr/vivre-a-villeron-fevrier-2026/
-  - Résumé : L’article Vivre à Villeron – Février 2026 est apparu en premier sur Villeron Site Officiel.
 
 ## Villers-en-Arthies (95676)
 
