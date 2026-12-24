@@ -338,7 +338,7 @@ function AProposListe({ visible, fermer, pied }: { visible: boolean; fermer: () 
       {/* Le fond assombri : la page reste devinée derrière, un toucher ferme la feuille. */}
       {/* 22/12/2026 : retour d'appui (garde appui.test.mjs) — le voile fonce un peu sous le doigt avant de fermer. */}
       <Pressable onPress={fermer} accessibilityLabel="Fermer"
-        style={({ pressed }) => ({ flex: 1, backgroundColor: couleurs.encre, opacity: pressed ? 0.35 : 0.25 })} />
+        style={({ pressed }) => ({ flex: 1, backgroundColor: couleurs.encre, opacity: pressed ? 0.35 : 0.25 /* voile de fond */ })} />
       <View testID="a-propos-outils" style={{ maxHeight: "80%", backgroundColor: couleurs.sol, borderTopLeftRadius: RAYON.carte, borderTopRightRadius: RAYON.carte,
         borderWidth: 1, borderColor: couleurs.trait, paddingBottom: marges.bottom + PAS * 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, paddingTop: PAS * 3 }}>

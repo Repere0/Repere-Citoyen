@@ -7,7 +7,7 @@
  * bibliotheque d'animation de plus. */
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing } from "react-native";
-import { DUREE } from "../lib/theme";
+import { DUREE, ETAT } from "../lib/theme";
 import { useProfil } from "../lib/profil";
 
 export function useMouvementReduit(): boolean {
@@ -61,5 +61,8 @@ export function useCompteur(cible: number): number {
    relâché, il revient. Instantané, donc rien à réduire : ce n'est pas une animation. Un seul endroit pour
    le réglage de tous les boutons. */
 export const enfonce = (pressed: boolean) => (pressed
-  ? { opacity: 0.85, transform: [{ scale: 0.97 }] }
+  ? { opacity: ETAT.enfonce, transform: [{ scale: ETAT.echelleEnfonce }] }
   : { opacity: 1, transform: [{ scale: 1 }] });
+
+/* Un bouton, éteint ou non. Éteint, il ne réagit pas au doigt. */
+export const etatBouton = (pressed: boolean, eteint: boolean) => (eteint ? { opacity: ETAT.eteint } : enfonce(pressed));

@@ -53,6 +53,13 @@ export const ECHELLE_TYPO = [12, 14, 16, 20, 28, 40] as const;
 /* docs/historique/DESIGN.md (09/11/2026) : cartes au rayon 16, blocs et champs au rayon 12. */
 /* Variante A (11/11/2026) : cartes au rayon 24, blocs et champs au rayon 16. */
 /* Step Up (25/11/2026) : 20 pour les cartes, 12 pour les contrôles et les champs. */
+/* LES ÉTATS, UNE SEULE FOIS (ADR 0032, 24/12/2026). Le focus est une feuille (lib/accessibilite-web.ts) ; le survol, un voile gris
+   (VOILE_SURVOL, lib/bureau.ts).
+   - enfonce, echelleEnfonce : sous le doigt ;
+   - eteint : un bouton qui ne répond pas, toujours dit aussi par aria-disabled ;
+   - attenue : ce qui passe au second plan et reste à lire, 4,5:1 au moins (tests/theme.test.mjs) ;
+   - retrait : un dessin écarté par un choix, jamais un texte. */
+export const ETAT = { enfonce: 0.85, echelleEnfonce: 0.97, eteint: 0.5, attenue: 0.85, retrait: 0.2 } as const;
 export const RAYON = { carte: 16, bloc: 12, pastille: 999 } as const; /* Polish (25/11/2026) : un seul arrondi de carte, 16 (rounded-2xl). */
 
 /* DA premium (07/11/2026, décision du porteur) : Manrope pour les titres, DM Sans pour le

@@ -27,7 +27,7 @@ import { useProfil } from "../lib/profil";
 import { PartagerCarte } from "./partage/bouton-partage";
 import { CartePartage } from "./partage/carte-partage";
 import { COULEURS_QUIZ } from "../lib/palette";
-import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { ACCENTS, CIBLE, ETAT, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
 import { useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
@@ -109,7 +109,7 @@ function ContenuRangs({ fermer, points, atteint, rangAtteint }: { fermer: () => 
                   <Ionicons name={JALONS[r.cle] || "ellipse-outline"} size={16} color={ici ? couleurs.sol : teinte}
                     accessible={false} importantForAccessibility="no" />
                 </View>
-                <View style={{ flex: 1, gap: 0, paddingBottom: PAS * 3, opacity: aVenir ? 0.55 : 1 }}>
+                <View style={{ flex: 1, gap: 0, paddingBottom: PAS * 3, opacity: aVenir ? ETAT.attenue : 1 }}>
                   <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: teinte }]}>
                     {r.nom}{ici ? " — votre rang" : ""}
                   </Text>
@@ -380,7 +380,7 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
                 accessibilityLabel={`${p.texte}${etat === "juste" ? (estChoix ? ". Juste." : ". C'était le mot juste.") : etat === "faux" ? ". Faux." : ""}`}
                 style={({ pressed }) => ({ minHeight: bureau ? 96 : CIBLE + 12, ...(bureau ? { width: "48.5%" } : null), flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, paddingHorizontal: PAS * 4,
                   borderRadius: RAYON.bloc, backgroundColor: fond, borderWidth: 1, borderColor: plein ? fond : couleurs.trait,
-                  opacity: etat === "autre" ? 0.5 : pressed ? 0.75 : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
+                  opacity: etat === "autre" ? ETAT.attenue : pressed ? ETAT.enfonce : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
                 {bureau ? (
                   <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: plein ? "transparent" : couleurs.voile }}>
                     <Text style={{ fontFamily: POLICE.titre, fontSize: 16, color: encre }}>{"ABCD"[i]}</Text>

@@ -85,7 +85,7 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 - **Une seule famille : Inter** (Step Up, porteur, 25/11/2026 ; SIL OFL, embarquée, jamais chargée d'un hôte tiers).
   Elle remplace Manrope, DM Sans et IBM Plex Mono.
 - Graisses : 400 (texte, données), 500 (texte moyen), 600 (sections, titres), 700 (affiche, gras).
-- **Six tailles** (`ECHELLE_TYPO`) : 12, 14, 16, 20, 28, 40. Toute autre taille en dur est refusée par `tests/echelle.test.mjs`.
+- **Six tailles** (`ECHELLE_TYPO`) : 12, 14, 16, 20, 28, 40. Confirmées par l'ADR 0032 (24/12/2026) : 16 px pour le texte courant, 14 pour les notes. Toute autre taille en dur est refusée par `tests/echelle.test.mjs`.
 
 | Style | Taille / interligne | Usage |
 |---|---|---|
@@ -105,6 +105,17 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 - Rayons : carte **16**, bloc et champ **12**, pastille **999**.
 - Ombres : très légères en clair (opacité 0,04), aucune en sombre (une ombre noire ne se voit pas sur `#09090B`).
 - Cibles tactiles : **44 px** au minimum.
+
+### États (ADR 0032)
+
+| État | Jeton | Effet |
+|---|---|---|
+| survol (souris seulement) | `VOILE_SURVOL` | voile gris à 10 %, 150 ms |
+| enfoncé | `ETAT.enfonce`, `ETAT.echelleEnfonce` | opacité 0,85, échelle 0,97 ; `enfonce()` |
+| éteint | `ETAT.eteint` | opacité 0,5, avec `aria-disabled` ; `etatBouton()` |
+| focus | `lib/accessibilite-web.ts` | anneau de 2 px, décalé de 2 px |
+| atténué (texte au second plan) | `ETAT.attenue` | 0,85, jamais sous 4,5:1 |
+| en retrait (dessin seulement) | `ETAT.retrait` | 0,2, jamais un texte |
 
 ## 6. Mouvement
 

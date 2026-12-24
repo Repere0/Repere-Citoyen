@@ -71,3 +71,14 @@ test("aucune transition de plus de 300 ms, hors boucle d'attente du squelette", 
   parcourir(racine);
   assert.deepEqual(trop, [], "transitions trop longues : " + trop.join(", "));
 });
+
+/* GARDE — UN SEUL TABLEAU D'ÉTATS (ADR 0032, 24/12/2026). Mesuré avant : dix opacités d'appui, trois d'un bouton éteint, et des textes
+   atténués jusqu'à 0,4, sous 4,5:1. Un état s'écrit avec ETAT (lib/theme.ts) ou enfonce / etatBouton (ui/mouvement.ts).
+   Exceptions : le filet d'erreurs (il s'affiche sans le thème) et un voile derrière une feuille (« voile de fond »). */
+const EN_DUR = /opacity: [^,}]*\b(?:pressed|hovered|desactive|disabled|aVenir|choisi|dernier|etape === 0|etat === "autre")\b[^,}]*\? 0\.\d|pressed && \{ opacity: 0\.\d/;
+test("aucun état (appui, survol, éteint, atténué) avec une opacité écrite en dur", () => {
+  const fautes = fichiers(SRC).filter(f => !/filet\.tsx$/.test(f)).flatMap(f => fs.readFileSync(f, "utf8").split("\n")
+    .map((l, i) => [l, i + 1]).filter(([l]) => EN_DUR.test(l) && !/voile de fond/i.test(l)).map(([, n]) => `${path.relative(SRC, f)} l.${n}`));
+  assert.deepEqual(fautes, []);
+  assert.ok(EN_DUR.test("opacity: pressed ? 0.7 : 1") && !EN_DUR.test("opacity: pressed ? ETAT.enfonce : 1"), "la garde voit bien un état en dur");
+});

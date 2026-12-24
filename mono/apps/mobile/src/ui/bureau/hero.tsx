@@ -9,7 +9,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import { CIBLE, ETAT, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { useProfil } from "../../lib/profil";
 import { TRANSITION } from "../../lib/bureau";
 import { DatePublication } from "../fraicheur";
@@ -83,7 +83,7 @@ export function HeroBureau({ actif, logo = false, compact = false, children }: {
         </View>
           <View style={{ alignItems: "flex-end" }}>
             <Pressable onPress={fermer} accessibilityRole="button" testID="tour-passer"
-              style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.bloc, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.encre, opacity: hovered ? 0.88 : 1 }, TRANSITION, pressed && enfonce(true)]}>
+              style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.bloc, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.encre, opacity: hovered ? ETAT.enfonce : 1 }, TRANSITION, pressed && enfonce(true)]}>
               <Text style={[TYPO.corps, { color: couleurs.sol, fontFamily: POLICE.texteMoyen }]}>J'ai compris</Text>
             </Pressable>
           </View>
