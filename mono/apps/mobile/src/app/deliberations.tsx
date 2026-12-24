@@ -4,7 +4,11 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useSelection } from "../lib/selection";
 import { useTheme } from "../lib/themeChoix";
 import { AvecDonnees, Page, Question } from "../ui/page";
-import { DeliberationsRecentes } from "../ui/deliberations";
+import { DeliberationsRecentes, useQuestionDeliberations } from "../ui/deliberations";
+
+function Titre({ insee, dep, nom }: { insee: string; dep: string; nom: string }) {
+  return <Question etiquette={nom} question={useQuestionDeliberations(insee, dep)} />;
+}
 
 export default function DeliberationsEcran() {
   useTheme();
@@ -14,7 +18,7 @@ export default function DeliberationsEcran() {
     <AvecDonnees rendu={r => (
       <Page>
         <Stack.Screen options={{ title: "Délibérations" }} />
-        <Question etiquette={r.d.nomCommune} question="Ce qu'a voté le conseil municipal" />
+        <Titre insee={choix?.insee ?? ""} dep={r.d.dep} nom={r.d.nomCommune} />
         {choix ? <DeliberationsRecentes insee={choix.insee} dep={r.d.dep} nom={r.d.nomCommune} saisieInitiale={q ?? ""} /> : null}
       </Page>
     )} />

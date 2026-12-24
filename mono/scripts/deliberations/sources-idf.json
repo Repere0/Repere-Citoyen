@@ -1,6 +1,17 @@
 {
  "_lisez_moi": "Portails OUVERTS publiant des délibérations au schéma SCDL (porteur, 09/12/2026). Aucune page de mairie (D28, ADR 0005). Opendatasoft : le collecteur prend sur chaque portail les jeux qui portent les colonnes delib_objet, delib_date, delib_id. data.gouv.fr : les jeux nommés ici, plus ceux que l'API trouve au schéma scdl/deliberations avec une zone en Île-de-France. Repérés par recherche le 09/12/2026, vérifiés par la collecte du runner (le conteneur de développement ne joint pas ces sites).",
+ "jeux_epci": {
+  "_note": "Jeux d'une intercommunalité rediffusés par des portails communaux : rattachés à l'EPCI (SIREN), jamais à la commune du portail (essai du 09/12/2026).",
+  "deliberation-de-grand-paris-sud": "200059228"
+ },
  "sources": [
+  {
+   "type": "datagouv",
+   "jeu": "liste-des-deliberations-du-conseil-communautaire-de-la-ccve-2021",
+   "epci": "249100546",
+   "licence": "Creative Commons Attribution",
+   "note": "Communauté de communes du Val d'Essonne, actes de 2021 ; licence lue sur la page du jeu le 24/12/2026. Inscrit ici parce que la découverte, plafonnée, ne le trouvait pas à chaque collecte."
+  },
   {
    "type": "opendatasoft",
    "domaine": "data.grandparissud.fr",

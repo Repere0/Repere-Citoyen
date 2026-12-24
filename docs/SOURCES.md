@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-34 sources : 30 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+35 sources : 31 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -15,6 +15,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Questions écrites | Assemblée nationale | Licence ouverte | quotidienne | Intégrée | https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip |
 | Réunions et agenda | Assemblée nationale | Licence ouverte | quotidienne | Intégrée | https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip |
 | Scrutins publics | Assemblée nationale | Licence ouverte | quotidienne | Intégrée | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip |
+| Délibérations de la CC du Val d'Essonne (2021) | Communauté de communes du Val d'Essonne (data.gouv.fr) | Creative Commons Attribution | jeu figé au 3 novembre 2021 | Intégrée | https://www.data.gouv.fr/datasets/liste-des-deliberations-du-conseil-communautaire-de-la-ccve-2021 |
 | Délibérations de Cesson | Commune de Cesson (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cesson-grandparissud.opendatasoft.com |
 | Délibérations de Nandy | Commune de Nandy (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://nandy-grandparissud.opendatasoft.com |
 | Annuaire de l'administration | DILA (Service-Public) | Licence ouverte | quotidienne | Intégrée | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration |
