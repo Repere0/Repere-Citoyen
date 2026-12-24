@@ -22,6 +22,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`cb69212`](https://github.com/Repere0/Repere-Citoyen/commit/cb6921226cd40fcd31610de2cb7e7db935b87814) 2026-12-24 — Collecte du 24/12/2026
+- [`22838cd`](https://github.com/Repere0/Repere-Citoyen/commit/22838cd63629b4eb2c6b7eac9695c6ecf5cf78b9) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`35ffed7`](https://github.com/Repere0/Repere-Citoyen/commit/35ffed74b0b4344727a17c11bf375f08a1eaf759) 2026-12-24 — Merge pull request #259 from Repere0/fix/projets-code-75000
 - [`0fec8ed`](https://github.com/Repere0/Repere-Citoyen/commit/0fec8edad7551f0401382e617588bae2bef9ab34) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`b6a3215`](https://github.com/Repere0/Repere-Citoyen/commit/b6a3215532f9f083dd87ab3093a01c6d35681728) 2026-12-24 — Merge pull request #260 from Repere0/feat/couverture-idf
@@ -35,6 +37,4 @@ genere: true
 - [`2cebf73`](https://github.com/Repere0/Repere-Citoyen/commit/2cebf735d79e59f04bc5c5806e8fa2597a92a014) 2026-12-24 — Merge pull request #258 from Repere0/test/trois-parcours
 - [`66c8b48`](https://github.com/Repere0/Repere-Citoyen/commit/66c8b4837fbd3ed1da719f4fd020020fa6ab3026) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`733bdb8`](https://github.com/Repere0/Repere-Citoyen/commit/733bdb80b7c0cc79ef41667ea84890fe07f739be) 2026-12-24 — Merge pull request #257 from Repere0/fix/photo-et-etapes
-- [`28c0f68`](https://github.com/Repere0/Repere-Citoyen/commit/28c0f684b395b292ddca74d1d2f196d3a701962f) 2026-12-24 — Trois parcours sans impasse : le scrutin mène au texte et aux fiches des députés
-- [`7167b50`](https://github.com/Repere0/Repere-Citoyen/commit/7167b5034a4f2f9d8e2aa6bdd016f3900e5cf1a1) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 
