@@ -156,7 +156,7 @@ function Hub({ fermer }: { fermer: () => void }) {
     <View testID="hub-cercles" role={Platform.OS === "web" ? "dialog" : undefined} aria-modal aria-label="Les échelons, du plus proche au plus lointain"
       style={{ position: Platform.OS === "web" ? ("fixed" as never) : "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 900, alignItems: "center", justifyContent: "center" }}>
       <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer les échelons" testID="hub-fermer-fond"
-        style={({ pressed }) => ({ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: couleurs.sol, opacity: pressed ? 0.9 : 0.94 })} />
+        style={({ pressed }) => ({ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: couleurs.sol, opacity: pressed ? 0.9 : 0.94 /* voile de fond */ })} />
       <Animated.View style={{ width: 560, height: 560, alignItems: "center", justifyContent: "center", opacity: v,
         transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>
         {ANNEAUX.map((a, i) => (

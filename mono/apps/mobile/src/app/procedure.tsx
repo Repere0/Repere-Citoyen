@@ -13,7 +13,7 @@ import { Carte, LienSortant } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
 import { Page, Question } from "../ui/page";
 import { useApparition } from "../ui/mouvement";
-import { enfonce } from "../ui/mouvement";
+import { enfonce, etatBouton } from "../ui/mouvement";
 import { useTheme } from "../lib/themeChoix";
 
 /* La navette : le texte passe d'une assemblee a l'autre, aller et retour. */
@@ -74,13 +74,13 @@ export default function Procedure() {
         <Pressable onPress={() => aller(etape - 1)} disabled={etape === 0} accessibilityRole="button"
           accessibilityLabel="Étape précédente" accessibilityState={{ disabled: etape === 0 }}
           style={({ pressed }) => ({ flex: 1, minHeight: CIBLE, borderRadius: 12, borderWidth: 1, borderColor: couleurs.trait,
-            backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", opacity: etape === 0 ? 0.4 : pressed ? 0.6 : 1 })}>
+            backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", ...etatBouton(pressed, etape === 0) })}>
           <Text style={{ fontWeight: "700", color: couleurs.encre }}>Précédente</Text>
         </Pressable>
         <Pressable onPress={() => aller(etape + 1)} disabled={etape === dernier} accessibilityRole="button"
           accessibilityLabel="Étape suivante" accessibilityState={{ disabled: etape === dernier }}
           style={({ pressed }) => ({ flex: 1, minHeight: CIBLE, borderRadius: 12, backgroundColor: couleurs.encre,
-            alignItems: "center", justifyContent: "center", opacity: etape === dernier ? 0.4 : pressed ? 0.7 : 1 })}>
+            alignItems: "center", justifyContent: "center", ...etatBouton(pressed, etape === dernier) })}>
           <Text style={{ fontWeight: "700", color: couleurs.sol }}>Suivante</Text>
         </Pressable>
       </View>

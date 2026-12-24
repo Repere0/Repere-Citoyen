@@ -4,7 +4,7 @@
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, PAS, TYPO, couleurs } from "../lib/theme";
-import { enfonce } from "./mouvement";
+import { etatBouton } from "./mouvement";
 
 export function Interrupteur({ texte, actif, onPress, icone, aide, desactive = false }: {
   texte: string; actif: boolean; onPress: () => void; icone?: keyof typeof Ionicons.glyphMap; aide?: string; desactive?: boolean;
@@ -13,7 +13,7 @@ export function Interrupteur({ texte, actif, onPress, icone, aide, desactive = f
     <Pressable onPress={desactive ? undefined : onPress} disabled={desactive} accessibilityRole="switch"
       accessibilityState={{ checked: actif, disabled: desactive }} aria-checked={actif}
       accessibilityLabel={`${texte} : ${actif ? "activé" : "désactivé"}`}
-      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, opacity: desactive ? 0.5 : 1 }, pressed && enfonce(true)]}>
+      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3 }, etatBouton(pressed, !!desactive)]}>
       {icone ? <Ionicons name={icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" /> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={TYPO.corps}>{texte}</Text>

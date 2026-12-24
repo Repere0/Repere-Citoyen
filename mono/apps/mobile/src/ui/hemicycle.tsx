@@ -22,7 +22,7 @@ import { router } from "expo-router";
 import { compositionGroupes, effectifsDansLaSalle, groupesACerner, siegesDuPlan, siegesHemicycle } from "@repere/core";
 import { bordureGroupe, couleurGroupe, groupeDe, GROUPE_INCONNU, useFichierGroupes, usePlanHemicycle } from "../lib/groupes";
 import { enfonce, useApparition } from "./mouvement";
-import { CIBLE, feuille, couleurs, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { CIBLE, ETAT, feuille, couleurs, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { PastilleSource } from "./source";
 import { REFLET_AVATAR, rapportContraste } from "../lib/palette";
 import { niveauTitre } from "./titre";
@@ -44,7 +44,7 @@ const Sieges = memo(function Sieges({ places, rayon, point, choisi, cernes, rang
     return (
       <View key={i} style={[{
         position: "absolute", width: point, height: point, backgroundColor: fond,
-        opacity: choisi && !actif ? 0.2 : 1,
+        opacity: choisi && !actif ? ETAT.retrait : 1,
         ...(cernes.has(g) ? { borderWidth: 1.25, borderColor: couleurs.encre } : faible(fond) ? { borderWidth: 1, borderColor: couleurs.sourd } : { borderWidth: 0.75, borderColor: bordureGroupe(fond) }),
         shadowColor: OMBRE.shadowColor, shadowOpacity: choisi && !actif ? 0 : 0.35, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
         ...forme(rangs.indexOf(g), point, actif ? 1.35 : 1), zIndex: actif ? 2 : 1,
@@ -145,8 +145,8 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
           <Pressable key={p.groupe} onPress={() => setChoisi(c => (c === p.groupe ? null : p.groupe))} accessibilityRole="button"
             accessibilityState={{ selected: choisi === p.groupe }} aria-pressed={choisi === p.groupe}
             accessibilityLabel={`${p.groupe === GROUPE_INCONNU ? "Groupe non publié" : p.groupe}, ${p.sieges} députés. ${choisi === p.groupe ? "Retirer la mise en évidence" : "Mettre en évidence"}`}
-            style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== p.groupe ? 0.4 : pressed ? 0.7 : 1 }]}>
-            <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe) }, forme(i, 12), cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
+            style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: pressed ? ETAT.enfonce : choisi && choisi !== p.groupe ? ETAT.attenue : 1 }]}>
+            <View style={[s.pastille, { backgroundColor: couleurGroupe(p.groupe), opacity: choisi && choisi !== p.groupe ? ETAT.retrait : 1 }, forme(i, 12), cernes.has(p.groupe) ? { borderWidth: 2, borderColor: couleurs.encre } : null]} />
             <Text style={[TYPO.corps, choisi === p.groupe ? { fontFamily: POLICE.titre } : null]}>{p.groupe === GROUPE_INCONNU ? "Non publié" : p.groupe}</Text>
             <Text style={TYPO.donnee}>{p.sieges}</Text>
           </Pressable>

@@ -31,7 +31,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { siegesHemicycle } from "@repere/core";
 import { lireSenateurs, type FichierSenat, type Senateur } from "../lib/senateurs";
 import { COULEURS_GROUPES_SENAT, NEUTRES_PAR_MODE, rapportContraste } from "../lib/palette";
-import { CIBLE, couleurs, feuille, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { CIBLE, ETAT, couleurs, feuille, OMBRE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { PastilleSource } from "./source";
 import { ReleveAncien } from "./releve-ancien";
 import { useApparition } from "./mouvement";
@@ -101,7 +101,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
                 return (
                   <View key={i} testID="siege-senat" style={{
                     position: "absolute", width: point, height: point, backgroundColor: fond,
-                    opacity: choisi && !actif ? 0.2 : 1,
+                    opacity: choisi && !actif ? ETAT.retrait : 1,
                     borderWidth: faible(fond) ? 1 : 0.75, borderColor: faible(fond) ? couleurs.sourd : couleurs.trait,
                     shadowColor: OMBRE.shadowColor, shadowOpacity: 0.3, shadowRadius: 1.5, shadowOffset: { width: 0, height: 1 },
                     ...forme(rangs.indexOf(g), point, actif ? 1.35 : 1), zIndex: actif ? 2 : 1,
@@ -117,8 +117,8 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
             <Pressable key={g.sigle} onPress={() => setChoisi(c => (c === g.sigle ? null : g.sigle))} accessibilityRole="button"
               accessibilityState={{ selected: choisi === g.sigle }} aria-pressed={choisi === g.sigle}
               accessibilityLabel={`${g.libelle || g.sigle}, ${g.sieges} sénateurs. ${choisi === g.sigle ? "Montrer tous les sénateurs" : "Ne montrer que ce groupe"}`}
-              style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: choisi && choisi !== g.sigle ? 0.4 : pressed ? 0.7 : 1 }]}>
-              <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle) }, forme(i, 12)]} />
+              style={({ pressed }) => [s.item, bureau && { width: "31%" }, { opacity: pressed ? ETAT.enfonce : choisi && choisi !== g.sigle ? ETAT.attenue : 1 }]}>
+              <View style={[s.pastille, { backgroundColor: couleurGroupeSenat(g.sigle), opacity: choisi && choisi !== g.sigle ? ETAT.retrait : 1 }, forme(i, 12)]} />
               <Text style={[TYPO.corps, { flexShrink: 1 }, choisi === g.sigle ? { fontFamily: POLICE.titre } : null]} numberOfLines={2}>{g.sigle}</Text>
               <Text style={TYPO.donnee}>{g.sieges}</Text>
             </Pressable>

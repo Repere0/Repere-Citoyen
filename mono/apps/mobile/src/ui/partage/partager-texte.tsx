@@ -47,7 +47,7 @@ export function BoutonCopierLien({ icone = false, compact = false }: { icone?: b
       {icone && !etat ? <Ionicons name="share-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" /> : (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           {compact ? <Ionicons name="link-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
-          <Text style={compact ? [TYPO.note, { color: couleurs.sourd, fontWeight: "500" }] : { fontSize: 17, color: couleurs.lien, fontWeight: "500" }} accessibilityLiveRegion="polite">
+          <Text style={compact ? [TYPO.note, { color: couleurs.sourd, fontWeight: "500" }] : { fontSize: 16, color: couleurs.lien, fontWeight: "500" }} accessibilityLiveRegion="polite">
             {etat === "ok" ? "Lien copié" : etat === "echec" ? "Copie impossible" : "Copier le lien"}
           </Text>
         </View>
@@ -81,7 +81,7 @@ function BoutonPartager({ titre, chemin, source }: { titre: string; chemin: stri
     >
       <Ionicons name="share-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
     </Pressable>
-    {message ? <Text style={{ fontSize: 13, color: couleurs.sourd }} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
+    {message ? <Text style={{ fontSize: 14, color: couleurs.sourd }} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
     </>
   );
 }

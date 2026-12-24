@@ -12,7 +12,7 @@ import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
-import { enfonce } from "../ui/mouvement";
+import { enfonce, etatBouton } from "../ui/mouvement";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { useTheme } from "../lib/themeChoix";
@@ -23,7 +23,7 @@ function Bouton({ texte, onPress, plein = false, testID, desactive = false }: { 
   return (
     <Pressable onPress={onPress} disabled={desactive} accessibilityRole="button" accessibilityState={{ disabled: desactive }} testID={testID}
       style={({ pressed }) => [{ flex: 1, minHeight: CIBLE, borderRadius: RAYON.bloc, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4,
-        backgroundColor: plein ? couleurs.encre : "transparent", borderWidth: plein ? 0 : 1, borderColor: couleurs.trait, opacity: desactive ? 0.4 : 1 }, pressed && enfonce(true)]}>
+        backgroundColor: plein ? couleurs.encre : "transparent", borderWidth: plein ? 0 : 1, borderColor: couleurs.trait }, etatBouton(pressed, !!desactive)]}>
       <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: plein ? couleurs.sol : couleurs.encre }]}>{texte}</Text>
     </Pressable>
   );

@@ -448,3 +448,10 @@ test("theme : TRAIT_FORT (bord d'un champ, axe, en-tête de tableau) tient 3:1 s
   for (const [m, n] of [...Object.entries(NEUTRES_PAR_MODE), ["bureau clair", NEUTRES_BUREAU_CLAIR]])
     for (const fond of ["sol", "carte", "voile"]) assert.ok(contraste(TRAIT_FORT, n[fond]) >= 3, `${m}, ${fond} : ${contraste(TRAIT_FORT, n[fond]).toFixed(2)}`);
 });
+
+test("ETAT.attenue : un texte atténué reste lisible, 4,5:1 au moins sur la carte des deux thèmes (ADR 0032)", () => {
+  const theme = fs.readFileSync(path.join(SRC, "lib", "theme.ts"), "utf8"), a = Number(/ETAT = \{[^}]*attenue: ([\d.]+)/.exec(theme)?.[1]);
+  const melange = (t, f) => "#" + [1, 3, 5].map(i => Math.round(parseInt(t.slice(i, i + 2), 16) * a + parseInt(f.slice(i, i + 2), 16) * (1 - a)).toString(16).padStart(2, "0")).join("");
+  for (const [m, n] of [...Object.entries(NEUTRES_PAR_MODE), ["bureau clair", NEUTRES_BUREAU_CLAIR]])
+    for (const t of ["encre", "sourd"]) assert.ok(contraste(melange(n[t], n.carte), n.carte) >= 4.5, `${m}, ${t} : ${contraste(melange(n[t], n.carte), n.carte).toFixed(2)}`);
+});

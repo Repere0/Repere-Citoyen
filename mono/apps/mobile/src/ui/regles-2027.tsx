@@ -20,7 +20,7 @@ import { ACCENTS, CIBLE, couleurs, JAUGE, PAS, POLICE, RAYON, TYPO } from "../li
 import { EnClair, Onglets } from "./stitch";
 import { LigneIcone } from "./ligne-icone";
 import { Depli } from "./visuels";
-import { enfonce } from "./mouvement";
+import { enfonce, etatBouton } from "./mouvement";
 
 export const REGLES_VERIFIEES_LE = "2026-11-09";
 const LOI_1962 = "https://www.cantal.gouv.fr/contenu/telechargement/11293/95797/file/loi_62-1292_du_6_nov_1962_modifiee_relative_a_l_election_du_pt_de_la_republique-2.pdf";
@@ -103,16 +103,16 @@ export function Regles2027() {
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
         <Pressable disabled={i === 0} onPress={() => setFiche(FICHES[i - 1].cle)} accessibilityRole="button" accessibilityLabel="Fiche précédente"
           accessibilityState={{ disabled: i === 0 }}
-          style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: i === 0 ? couleurs.sourd : couleurs.encre }]}>‹ Précédent</Text>
+          style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...etatBouton(pressed, i === 0) })}>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>‹ Précédent</Text>
         </Pressable>
         <View style={{ flexDirection: "row", gap: PAS * 2 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {FICHES.map((f, k) => <View key={f.cle} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: k === i ? ACCENTS.autorite : couleurs.trait }} />)}
         </View>
         <Pressable disabled={i === FICHES.length - 1} onPress={() => setFiche(FICHES[i + 1].cle)} accessibilityRole="button" accessibilityLabel="Fiche suivante"
           accessibilityState={{ disabled: i === FICHES.length - 1 }}
-          style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
-          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: i === FICHES.length - 1 ? couleurs.sourd : couleurs.encre }]}>Suivant ›</Text>
+          style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...etatBouton(pressed, i === FICHES.length - 1) })}>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Suivant ›</Text>
         </Pressable>
       </View>
       <Text style={TYPO.micro}>Règles vérifiées le {dateFr(REGLES_VERIFIEES_LE)}.</Text>

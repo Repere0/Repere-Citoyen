@@ -56,7 +56,7 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
             </Pressable>
           ) : (
           <Pressable onPress={() => setOuverte(true)} accessibilityRole="button" accessibilityLabel={etiquette}
-            style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: 14, borderWidth: 1, borderColor: couleurs.trait,
+            style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait,
               backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 4, ...enfonce(pressed) })}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
               <Ionicons name={icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -66,7 +66,7 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
           )}
           <Modal aria-label="Partager" visible={ouverte} transparent animationType="fade" onRequestClose={() => setOuverte(false)}>
             <Pressable onPress={() => setOuverte(false)} accessibilityLabel="Fermer le partage" accessibilityRole="button"
-              style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 })}>
+              style={({ pressed }) => ({ flex: 1, backgroundColor: VOILE_MODAL, justifyContent: centree ? "center" : "flex-end", alignItems: "center", opacity: pressed ? 0.96 : 1 /* voile de fond */ })}>
               {/* Le panneau garde le toucher (répondeur) : seul le fond ferme. */}
               <View onStartShouldSetResponder={() => true} style={{ width: "100%", maxWidth: 460, maxHeight: "94%", backgroundColor: couleurs.sol,
                 borderTopLeftRadius: RAYON.bloc, borderTopRightRadius: RAYON.bloc, ...(centree ? { borderRadius: RAYON.bloc } : null), overflow: "hidden" }}>

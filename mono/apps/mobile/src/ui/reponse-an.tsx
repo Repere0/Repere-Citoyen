@@ -6,6 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { resumeExtractif } from "../lib/resume-extractif";
 import { texteSansBalises } from "@repere/core";
 import { BOUTON, PAS, TYPO, couleurs, RAYON, POLICE } from "../lib/theme";
+import { enfonce } from "./mouvement";
 
 const boutonSecondaire = () => ({ minHeight: 48, borderRadius: RAYON.pastille, alignItems: "center" as const, justifyContent: "center" as const, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile });
 
@@ -26,7 +27,7 @@ export function ReponseResumee({ texte, plein = false }: { texte: string; plein?
       <View style={{ gap: PAS * 2 }}>
         <Text style={TYPO.corps}>{texte}</Text>
         {!r.complet ? <Pressable onPress={() => setEntiere(false)} accessibilityRole="button" accessibilityLabel="Revenir au résumé"
-          style={({ pressed }) => [boutonSecondaire(), bouton, pressed && { opacity: 0.7 }]}>
+          style={({ pressed }) => [boutonSecondaire(), bouton, pressed && enfonce(true)]}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Revenir au résumé</Text></Pressable> : null}
       </View>
     );
@@ -45,7 +46,7 @@ export function ReponseResumee({ texte, plein = false }: { texte: string; plein?
       ))}
       <Text style={TYPO.note}>Calcul Repère : {r.phrases.length} phrases de la réponse, recopiées telles quelles et choisies selon les mots qu'elles répètent. Aucune n'est reformulée.</Text>
       <Pressable onPress={() => setEntiere(true)} accessibilityRole="button" accessibilityLabel="Lire la réponse complète"
-        style={({ pressed }) => [boutonSecondaire(), bouton, pressed && { opacity: 0.7 }]}>
+        style={({ pressed }) => [boutonSecondaire(), bouton, pressed && enfonce(true)]}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }, texteBouton]}>Lire la réponse complète</Text>
       </Pressable>
     </View>
