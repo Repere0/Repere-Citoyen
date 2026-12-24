@@ -154,10 +154,11 @@ def retenir(ligne, refus):
     connus, par_nom = referentiel()
     genre = (ligne.get("beneficiaire_type") or "").strip()
     memes = par_nom.get((dep[1:], nu(ligne.get("beneficiaire_nom"))), []) if genre == "commune" else []
-    # Vu a la source le 24/12/2026 : le code officiel ecrit dans la colonne du NOM (« 77083 »), celle du code etant vide.
+    # Vu a la source le 24/12/2026 : le code officiel ecrit dans la colonne du NOM (« 77083 »), celle du code ne portant
+    # pas un code (vide, ou autre chose : les deux colonnes ont l'air interverties sur ces lignes).
     # Un arrondissement de Paris (75111) est une partie de la commune 75056 : ses projets sont ceux de la Ville.
     ecrit = (ligne.get("beneficiaire_nom") or "").strip()
-    if not insee and genre == "commune" and re.match(r"^\d{5}$", ecrit):
+    if not re.match(r"^\d[\dAB]\d{3}$", insee) and genre == "commune" and re.match(r"^\d{5}$", ecrit):
         insee = "75056" if re.match(r"^751(0[1-9]|1\d|20)$", ecrit) else ecrit
     if len(insee) != 5 or not insee[:2].isdigit():
         cle = ((ligne.get("beneficiaire_siren") or "").strip(),
@@ -168,7 +169,7 @@ def retenir(ligne, refus):
             publie, insee = "", memes[0]
         if not insee:
             if genre == "commune":
-                NON_RECONNUS.append("%s (%s)" % (cle[2], dep))
+                NON_RECONNUS.append("%s, code « %s » (%s)" % (cle[2], ligne.get("beneficiaire_code_insee") or "", dep))
             refus.setdefault(cle[1] or "type absent", 0)
             refus[cle[1] or "type absent"] += 1
             return None
@@ -445,6 +446,12 @@ CAS = [
      {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
       "beneficiaire_siren": None, "beneficiaire_dep": "077",
       "beneficiaire_nom": "77083", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77083", "annee": 2019, "dispositif": "DSIL", "intitule": "Ecole", "subvention": 1000}),
+    ("colonnes interverties, le nom a la place du code : lu aussi",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "77083", "beneficiaire_code_insee": "Champs-sur-Marne",
       "intitule": "Ecole", "subvention": 1000},
      {"insee": "77083", "annee": 2019, "dispositif": "DSIL", "intitule": "Ecole", "subvention": 1000}),
     ("« Non renseigné » : refuse",
