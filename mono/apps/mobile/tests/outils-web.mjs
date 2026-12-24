@@ -168,6 +168,19 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   ok(!debord, "aucun débordement horizontal à 1440 px");
   await ctx.close();
 }
+/* 24/12/2026 (porteur, P3) : de 1 024 à 1 280 px, deux colonnes ; chaque service porte sa fiche et son lien. */
+for (const largeur of [1024, 1280]) {
+  const { ctx, page } = await ouvrir({ largeur });
+  await page.goto(BASE + "/outils", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1200);
+  const [a, b2] = [await page.getByTestId("panneau-parcours").boundingBox(), await page.getByTestId("panneau-resultats").boundingBox()];
+  ok(a && b2 && a.x + a.width <= b2.x + 1 && b2.width > a.width && await page.getByTestId("panneau-fiche").count() === 0, `${largeur} px : deux colonnes, sans la fiche`);
+  const l = await page.getByTestId("lien-france-travail").first().boundingBox();
+  ok(l && l.width >= 200, `${largeur} px : le service porte son lien (${l && Math.round(l.width)} px)`);
+  const c = await coupes(page); ok(!c.length, `${largeur} px : aucun texte coupé${c.length ? " : " + c.join(" | ") : ""}`);
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${largeur} px : aucun débordement`);
+  if (process.argv[3]) await page.screenshot({ path: `${process.argv[3]}/outils-${largeur}.png` });
+  await ctx.close();
+}
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `outils : ${echecs} échec(s)` : "outils : zéro échec");
