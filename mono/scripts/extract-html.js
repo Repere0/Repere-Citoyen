@@ -333,6 +333,21 @@ function releveComptesCommunes() {
   return d;
 }
 
+/* UNE COMMUNE SANS MAIRE A LA SOURCE GARDE SES COMPTES (24/12/2026, Villecresnes, 94). Le Repertoire national des elus y donne 33
+ * conseillers et aucune fonction ; la fiche entiere disparaissait, comptes et depute compris. En Ile-de-France, une fiche existe des que
+ * les comptes ou la circonscription sont connus ; le maire reste null et l'ecran le dit (MAIRE_ABSENT). Rend les codes ajoutes. */
+export function fichesSansMaire({ officiels, paquets, comptes, circos, beta, interco }) {
+  const ajoutes = [];
+  for (const [insee, nomOfficiel] of Object.entries((officiels && officiels.noms) || {})) {
+    const paquet = beta.includes(departementDe(insee)) ? paquets.get(departementDe(insee)) : null;
+    if (!paquet || paquet.communes[insee] || (!comptes[insee] && circos[insee] === undefined)) continue;
+    paquet.communes[insee] = { nom: nomOfficiel, maire: null, adjoints: null, circo: circos[insee] !== undefined ? circos[insee] : null,
+      comptes: comptes[insee] ? comptes[insee].ex : null, agglo: interco(insee), canton: null };
+    ajoutes.push(insee);
+  }
+  return ajoutes;
+}
+
 /* LES COMPTES DES DEPARTEMENTS ET DES REGIONS, RELEVES A LA SOURCE (29/09/2026).
  * Meme regle que pour les communes : retenus seulement complets et sources.
  * Les exercices ou plusieurs collectivites partagent un code (Bas-Rhin et
@@ -775,6 +790,8 @@ async function extraire() {
       ajoutees.push(insee);
     }
   }
+  const sansMaire = fichesSansMaire({ officiels, paquets, comptes: communesOfgl, circos, beta: BETA, interco: insee => intercoDe(insee, null) });
+  if (sansMaire.length) console.log("::notice title=communes-sans-maire::" + sansMaire.join(", ") + " : fiche publiee sans maire (absent de la source)");
   if (maires) {
     console.log("maires du releve      : " + mairesChanges + " different(s) du bloc" + (exemplesChanges.length ? " (" + exemplesChanges.join(", ") + (mairesChanges > exemplesChanges.length ? ", ..." : "") + ")" : "")
       + ", " + ajoutees.length + " commune(s) retrouvee(s)" + (ajoutees.length ? " (" + ajoutees.slice(0, 8).join(", ") + (ajoutees.length > 8 ? ", ..." : "") + ")" : "")

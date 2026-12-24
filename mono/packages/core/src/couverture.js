@@ -29,7 +29,7 @@ function deliberations(d, auj) {
 /* `u` : { maire, exercices, projets, delib } de couverture-idf.json. */
 export function couvertureCommune(u, dernierExercice, aujourdhui) {
   const r = [
-    u.maire ? ["complète", null] : ["anomalie", "absente du Répertoire national des élus"],
+    u.maire ? ["complète", null] : ["anomalie", "maire absent du Répertoire national des élus"],
     budget(u.exercices || [], dernierExercice),
     typeof u.projets === "number" ? ["complète", null] : ["anomalie", "le fichier du département n'est pas arrivé"],
     deliberations(u.delib, aujourdhui),
