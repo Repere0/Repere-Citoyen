@@ -17,7 +17,7 @@ export function ProjetStory({ refCarte, commune, annee, montant, titre, aide, co
   const { texte, raccourci } = titreCarte(titre);
   const n = texte.length, t = n > 95 ? 15 : n > 60 ? 17 : n > 45 ? 21 : 25;
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : DGCL, données du ${maj}.${part !== null ? " Part : calcul Repère." : ""}${raccourci ? " Intitulé raccourci." : ""}`} invitation={"Et près de chez vous\u00a0?"}
+    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : DGCL, ${maj}.${part !== null ? " Part : calcul Repère." : ""}${raccourci ? " Intitulé raccourci." : ""}`} invitation={"Et près de chez vous\u00a0?"}
       etiquette={<Etiquette texte={commune} droite={String(annee)} />}
       corps={<View style={{ gap: 10 }}>
         <View>
@@ -30,7 +30,7 @@ export function ProjetStory({ refCarte, commune, annee, montant, titre, aide, co
             <View style={{ height: 10, borderRadius: 5, backgroundColor: P.trait, overflow: "hidden" }}>
               <View style={{ width: `${Math.max(2, part)}%`, height: 10, borderRadius: 5, backgroundColor: P.encre }} />
             </View>
-            <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 14, lineHeight: 19 }}><Text style={{ fontFamily: POLICE.texteGras, color: P.encre }}>{`${part} € sur 100 €`}</Text>{` du coût total déclaré, ${cout.replace(/\s/g, "\u00a0")}.`}</Text>
+            <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 14, lineHeight: 19 }}><Text style={{ fontFamily: POLICE.texteGras, color: P.encre }}>{`${part} € sur 100 €`}</Text>{` du coût total, ${cout.replace(/\s/g, "\u00a0")}.`}</Text>
           </View>
         ) : null}
       </View>} />

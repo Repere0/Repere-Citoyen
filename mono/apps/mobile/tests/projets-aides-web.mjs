@@ -68,7 +68,7 @@ const lignes = p => p.getByTestId("ligne-projet");
   verifier(tf.includes("Intitulé officiel : « Securisation et modernisation des espaces publics »") && /accents ajoutés par Repère/.test(tf), "téléphone, fiche : l'intitulé officiel reste mot pour mot, et l'ajout des accents est dit");
   verifier(await fiche.getByRole("button", { name: /^Partager : / }).count() === 1, "téléphone, fiche : ce projet se partage");
   const carte = (await fiche.getByTestId("carte-story").first().innerText()).replace(/[\u00a0\u202f]/g, " ");
-  verifier(/d'aide de l'État/.test(carte) && /du coût total déclaré, [\d ]+€/.test(carte) && /Dotation /.test(carte) && /données du \d/.test(carte), `téléphone, carte : aide, coût total, type d'aide et date de la source (« ${carte.replace(/\s+/g, " ").slice(0, 200)} »)`);
+  verifier(/d'aide de l'État/.test(carte) && /du coût total, [\d ]+€/.test(carte) && /Dotation /.test(carte) && /DGCL, \d/.test(carte), `téléphone, carte : aide, coût total, type d'aide et date de la source (« ${carte.replace(/\s+/g, " ").slice(0, 200)} »)`);
   const chevauche = await fiche.getByTestId("carte-story").first().evaluate(e => {
     const bas = Math.max(...["carte-titre", "carte-part", "carte-aide"].map(i => e.querySelector(`[data-testid="${i}"]`)?.getBoundingClientRect().bottom ?? 0));
     return Math.round(bas - e.querySelector('[data-testid="carte-source"]').getBoundingClientRect().top);
