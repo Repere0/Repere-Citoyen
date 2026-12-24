@@ -37,7 +37,8 @@ QUATRE REFUS, ET ILS SONT LA RAISON D'ETRE DU SCRIPT :
      SIREN donnerait 75001, c'est-a-dire le 1er arrondissement, et il aurait
      donc ete faux. Toute autre ligne sans code INSEE reste refusee.
 
-     Un code PRESENT mais qui n'existe pas (24/12/2026, #256) est un autre cas.
+     Un code qui n'existe pas, ou qui manque a cote d'un beneficiaire de type
+     « commune » (24/12/2026, #256), est un autre cas.
      Mesure sur les exercices 2018 a 2025 : « 75000 », « 92300 », « 92420 »…
      ne sont le code d'aucune commune, mais la source ecrit a cote le nom du
      beneficiaire. On rattache si ce nom est EXACTEMENT (accents, casse et
@@ -147,11 +148,17 @@ def retenir(ligne, refus):
         return None                              # hors beta : ni retenu ni refuse
 
     insee = (ligne.get("beneficiaire_code_insee") or "").strip()
+    publie = None
+    connus, par_nom = referentiel()
+    genre = (ligne.get("beneficiaire_type") or "").strip()
+    memes = par_nom.get((dep[1:], nu(ligne.get("beneficiaire_nom"))), []) if genre == "commune" else []
     if len(insee) != 5 or not insee[:2].isdigit():
         cle = ((ligne.get("beneficiaire_siren") or "").strip(),
                (ligne.get("beneficiaire_type") or "").strip(),
                (ligne.get("beneficiaire_nom") or "").strip())
         insee = RATTACHEMENTS.get(cle, "")
+        if not insee and len(memes) == 1:        # refus 3, second cas : une commune nommee, sans code
+            publie, insee = "", memes[0]
         if not insee:
             refus.setdefault(cle[1] or "type absent", 0)
             refus[cle[1] or "type absent"] += 1
@@ -162,11 +169,8 @@ def retenir(ligne, refus):
         refus["code INSEE hors de son departement"] += 1
         return None
 
-    publie = None
-    connus, par_nom = referentiel()
     if insee not in connus:                      # refus 3, second cas : voir en tete
-        memes = par_nom.get((dep[1:], nu(ligne.get("beneficiaire_nom"))), [])
-        if (ligne.get("beneficiaire_type") or "").strip() != "commune" or len(memes) != 1:
+        if len(memes) != 1:
             refus.setdefault("code INSEE inexistant, nom non reconnu", 0)
             refus["code INSEE inexistant, nom non reconnu"] += 1
             return None
@@ -190,7 +194,7 @@ def retenir(ligne, refus):
     cout = entier(ligne.get("cout_ht") or ligne.get("cou_ht"))
     if cout:
         projet["cout"] = cout
-    if publie:
+    if publie is not None:
         projet["code_publie"] = publie
     return projet
 
@@ -303,7 +307,7 @@ def ecrire(par_commune, refus, lus, licence, maj_jeu, trouvees, lus_ex=EXERCICES
     print("lignes lues                %d sur %s" % (lus, " + ".join(lus_ex)))
     print("projets retenus            %d, repartis sur %d communes"
           % (total, len(par_commune)))
-    corriges = [p for v in par_commune.values() for p in v if p.get("code_publie")]
+    corriges = [p for v in par_commune.values() for p in v if "code_publie" in p]
     print("codes corriges d'apres le nom  %d" % len(corriges))
     if licence and "lov2" not in licence.lower() and "ouverte" not in licence.lower():
         print("::warning::la licence annoncee par le catalogue a change : %s" % licence)
@@ -413,6 +417,12 @@ CAS = [
       "intitule": "Micro-folies", "subvention": 32000},
      {"insee": "92044", "annee": 2023, "dispositif": "DSIL", "intitule": "Micro-folies",
       "subvention": 32000, "code_publie": "92300"}),
+    ("commune nommee sans aucun code : rattachee, et l'absence de code est gardee",
+     {"exercice": 2025, "dispositif": "DETR", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "MELUN", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77288", "annee": 2025, "dispositif": "DETR", "intitule": "Ecole", "subvention": 1000, "code_publie": ""}),
     ("code inconnu et nom approchant : refuse, on ne devine pas",
      {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
       "beneficiaire_siren": None, "beneficiaire_dep": "092",

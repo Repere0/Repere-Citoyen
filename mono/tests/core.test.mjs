@@ -871,5 +871,6 @@ test("regrouperParJour : les dossiers des séances d'un même texte, réunis san
 test("projet au code corrigé (#256) : l'écran dit le code publié et la correction", async () => {
   const m = await import("../packages/core/src/index.js");
   assert.match(m.noteRattachement({ code_publie: "92300" }), /code 92300, qui n'est celui d'aucune commune.*d'après le nom/);
+  assert.match(m.noteRattachement({ code_publie: "" }), /sans code de commune/);
   assert.equal(m.noteRattachement({}), null);
 });
