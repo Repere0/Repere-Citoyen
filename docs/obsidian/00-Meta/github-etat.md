@@ -9,16 +9,8 @@ genere: true
 
 ### PR ouvertes
 
-- [#149](https://github.com/Repere0/Repere-Citoyen/pull/149) Audit V11 — phase 0 (docs seulement) (brouillon)
-- [#124](https://github.com/Repere0/Repere-Citoyen/pull/124) Audit de la donnée (11/12/2026) : docs/DATA-AUDIT.md
-- [#121](https://github.com/Repere0/Repere-Citoyen/pull/121) Collecte : le banc n'échoue plus sur un délai de 300 ms (échec du 11/12)
-- [#116](https://github.com/Repere0/Repere-Citoyen/pull/116) Ordinateur, P0 : plus de défilement dans les cartes, carte IDF en 3 x 3, introduction, menu
+- [#242](https://github.com/Repere0/Repere-Citoyen/pull/242) État des données : un délai par famille, une alerte, un tableau public
 - [#106](https://github.com/Repere0/Repere-Citoyen/pull/106) Délibérations de votre intercommunalité
-- [#83](https://github.com/Repere0/Repere-Citoyen/pull/83) [Infrastructure-Codex] Automatiser la reprise, l'extraction et les contrôles
-- [#82](https://github.com/Repere0/Repere-Citoyen/pull/82) [Data-Tendances-Resistance] Analyse des budgets et banc de fuzzing
-- [#81](https://github.com/Repere0/Repere-Citoyen/pull/81) [Automation-Sante-Projet] Tableau de santé dans Obsidian
-- [#80](https://github.com/Repere0/Repere-Citoyen/pull/80) [Obsidian-Cerveau-Numerique] Vault et génération automatisée des reprises
-- [#76](https://github.com/Repere0/Repere-Citoyen/pull/76) [Core-Search-Export] Recherche globale et exports de données
 
 ### Issues ouvertes
 
@@ -26,6 +18,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`7c0a9ef`](https://github.com/Repere0/Repere-Citoyen/commit/7c0a9effc1f8ac45530136f0f9a82a111415c8ba) 2026-12-24 — Merge pull request #241 from Repere0/feat/sitemap-complet
+- [`e314f7a`](https://github.com/Repere0/Repere-Citoyen/commit/e314f7a03026ec3e970adf59fa057cb060f782ee) 2026-12-24 — test(web): l'invariant 2 se lit sur les adresses du plan
+- [`53fe18f`](https://github.com/Repere0/Repere-Citoyen/commit/53fe18fa4b3487f1fb5a9ff1882529b4ac473bf6) 2026-12-24 — feat(web): plan du site complet, avec les 348 fiches de senateurs, Outils, Elus et Sources
+- [`d819ccb`](https://github.com/Repere0/Repere-Citoyen/commit/d819ccb868501327bbd2ddcbaf08552c48076b08) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`a41be2f`](https://github.com/Repere0/Repere-Citoyen/commit/a41be2fedaa2742c8bfcfef23f2cb08447a04983) 2026-12-24 — Merge pull request #240 from Repere0/fix/miroir-nouvelle-tentative
 - [`e1424e9`](https://github.com/Repere0/Repere-Citoyen/commit/e1424e91cbe90e8e7315024b761d696a9d949fde) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`ad515f0`](https://github.com/Repere0/Repere-Citoyen/commit/ad515f073b15875f48baa7812947e293fe94e27a) 2026-12-24 — Collecte du 24/12/2026
@@ -37,8 +33,4 @@ genere: true
 - [`537776d`](https://github.com/Repere0/Repere-Citoyen/commit/537776dcf63f83c44cf7618458346f1ffbeee3f3) 2026-12-23 — Merge pull request #122 from Repere0/fix/deliberations-dates-compactes
 - [`1e5828e`](https://github.com/Repere0/Repere-Citoyen/commit/1e5828ec01a8626cd150c18e5011c1611381db29) 2026-12-23 — perf(web): les hemicycles quittent le code commun (-4 Ko) ; le poids du JavaScript servi s'ecrit a chaque collecte
 - [`85d0f4c`](https://github.com/Repere0/Repere-Citoyen/commit/85d0f4c7c743a73e991c149573758188668f3ccf) 2026-12-23 — Coffre Obsidian : synchro du 24/12/2026
-- [`939b0af`](https://github.com/Repere0/Repere-Citoyen/commit/939b0af34e6598cfb6e3cc7ce68a09b414e3821b) 2026-12-23 — Merge pull request #238 from Repere0/feat/pages-sans-js
-- [`21d7938`](https://github.com/Repere0/Repere-Citoyen/commit/21d793855059e50ede1bc449d50c735a5fb19ff7) 2026-12-23 — fix(deliberations): les formats de date particuliers ne valent que pour Cachan ; parcours a 1 054 deliberations
-- [`1e93670`](https://github.com/Repere0/Repere-Citoyen/commit/1e93670cc4969d208c78fe4cc7d130c263ba8277) 2026-12-11 — fix(délibérations) : JJ_MM_AAAA et séparateurs _ - . / (2e essai réel : 431 rejets restants)
-- [`2019866`](https://github.com/Repere0/Repere-Citoyen/commit/2019866d2cac9149e264a42d5fbb126c7a4dace0) 2026-12-11 — fix(délibérations) : le format JJ_MM_AA de Cachan est lu (464 rejets restants à l'essai réel)
 

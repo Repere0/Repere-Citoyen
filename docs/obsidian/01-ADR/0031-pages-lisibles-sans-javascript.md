@@ -65,7 +65,7 @@ aucune**. En choisir trois serait mettre trois élus en avant (invariant 3).
   suivante.
 - Elles montrent le groupe, la circonscription, le début du mandat, les organismes, la source et la date. Jamais un nombre de
   travaux, une présence, un patrimoine (invariants 3 et 8), ni une photo.
-- Elles ne sont pas dans `sitemap.xml` : à décider par le porteur.
+- Elles sont toutes dans `sitemap.xml` (porteur, 24/12/2026).
 - Invariant 2 vérifié par un test : aucune adresse écrite ne porte une commune.
 
 ## Limite
