@@ -59,6 +59,8 @@ export default function RepereDuJourEcran() {
       /* 01/12/2026 (méga-bench UX v2, UX-33) : « mardi 1er décembre », jamais « mardi 1 décembre ». */
       const jourLong = maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }).replace(/ 1 /, " 1er ");
       const premier = affichables[0] || null;
+      /* 24/12/2026 (porteur) : aucune carte par vote ni par élu. Les faits « élus » se lisent ici, ils ne partent pas en image. */
+      const partageables = affichables.filter(x => x.f.categorie !== "elus");
       const suite = premier ? suiteDuFait(premier.f) as { contexte: string; action: string; chemin: "/argent" | "/vote" | "/qui-decide" } | null : null;
       const mot = motDuJour(maintenant) as { cle: string; titre: string; corps: string } | null;
       const prochaine = ELECTIONS.find(e => e.date && joursAvant(e.date) >= 0) || null;
@@ -112,11 +114,11 @@ export default function RepereDuJourEcran() {
             </Bloc>
           ) : null}
 
-          {premier ? (
+          {partageables.length ? (
             <Bloc etiquette="Partager le fait du jour">
               <PartagerCarte etiquette="Partager en image, pour une story" libelle="Partager"
-                repli={`Le Repère du jour à ${nom}, ${dateDuJour} :\n${affichables.map(({ f, src }) => `• ${f.texte} (${src.producteur})`).join("\n")}`}
-                rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={affichables.map(x => x.f)} sources={sources} />} />
+                repli={`Le Repère du jour à ${nom}, ${dateDuJour} :\n${partageables.map(({ f, src }) => `• ${f.texte} (${src.producteur})`).join("\n")}`}
+                rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={partageables.map(x => x.f)} sources={sources} />} />
               {/* Hotfix partage (03/12/2026) : X, WhatsApp, Instagram, TikTok, Snapchat sont dans la feuille du bouton. */}
             </Bloc>
           ) : null}

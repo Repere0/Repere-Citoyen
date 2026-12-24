@@ -1,8 +1,8 @@
 /* LE PARTAGE D'UNE CARTE (hotfix partage V1.2, porteur, 03/12/2026).
  *
  * Un bouton « Partager » par écran ; il ouvre une feuille : l'aperçu de la carte, puis une rangée d'icônes
- * (Instagram, TikTok, Snapchat, X, WhatsApp, Autres, ui/partage/reseaux.ts). « en ligne » : la même feuille posée
- * dans la page, sans bouton (page « Partager ce vote »).
+ * (Instagram, TikTok, Snapchat, X, WhatsApp, Autres, ui/partage/reseaux.ts).
+ *
  * La carte capturée reste hors écran, à sa taille réelle (360 x 640) : l'aperçu en est une copie réduite, qui ne
  * se capture jamais. Le lien est celui de la page ouverte, la commune après le « # » (23/11/2026). Le résultat est
  * dit à l'écran : jamais un clic muet. */
@@ -25,14 +25,12 @@ import { enfonce } from "../mouvement";
 
 type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
 
-export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enLigne = false, enTete = false }: {
+export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
   etiquette: string; repli: string; rendu: Rendu;
   libelle?: string;
   icone?: keyof typeof Ionicons.glyphMap;
   /* Le lien qui accompagne l'image ; par défaut, la page ouverte. */
   lien?: string;
-  /* La feuille posée dans la page, sans bouton ni fenêtre. */
-  enLigne?: boolean;
   /* Une icône seule, dans l'en-tête de l'écran (Finances) : n'ajoute aucune hauteur à la page. */
   enTete?: boolean;
 }) {
@@ -47,8 +45,6 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
   const feuille = <Feuille rendu={rendu} repli={repli} lien={adresse} partager={partager} message={message} />;
   return (
     <>
-      {enLigne ? feuille : (
-        <>
           {enTete ? (
             <Pressable onPress={() => setOuverte(true)} accessibilityRole="button" accessibilityLabel={etiquette}
               style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", paddingHorizontal: 8, ...enfonce(pressed) })}>
@@ -81,8 +77,6 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
               </View>
             </Pressable>
           </Modal>
-        </>
-      )}
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
         style={{ position: "absolute", left: -10000, top: 0 }}>
         {rendu(carte)}
