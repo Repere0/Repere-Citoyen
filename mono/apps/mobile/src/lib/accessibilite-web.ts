@@ -9,6 +9,10 @@
 const HAUT = 72, BARRE = 104;
 export const REGLES_ACCESSIBILITE = [
   ":focus-visible{outline:2px solid var(--focus,currentColor)!important;outline-offset:2px!important}",
+  /* Un champ avec sa loupe (accueil, recherche) : l'anneau entoure la barre entière, jamais le champ seul, qui laissait la loupe
+     dehors (Safari, porteur, 12/11/2026). */
+  "[data-champ] input:focus-visible{outline:none!important}",
+  "[data-champ]:focus-within{outline:2px solid var(--focus,currentColor);outline-offset:2px}",
   /* Le conteneur que « Aller au contenu » reçoit n'est pas une commande : pas d'anneau autour de toute la page. */
   '[role="main"]:focus-visible{outline:none!important}',
   `[role="main"],[data-defilement]{scroll-padding:${HAUT}px 0 ${BARRE}px}`,
