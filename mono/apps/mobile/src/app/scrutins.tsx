@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SquelettesListe } from "../ui/squelette";
 import { useCompteur } from "../ui/mouvement";
@@ -36,14 +36,16 @@ type Chambre = "an" | "senat";
 import { couleurGroupe, GROUPE_INCONNU, sigleDuNom, useFichierGroupes } from "../lib/groupes";
 import { StatCard } from "../ui/donnees";
 import { useCouleurVote } from "../lib/couleur-vote";
-import { Vide } from "../lib/composants";
+import { LienSortant, Vide } from "../lib/composants";
+import { ouvrirDepute, useDepartementParRef } from "../lib/fiche-depute";
+import { useSelection } from "../lib/selection";
 import { PastilleSource } from "../ui/source";
 import { LienFleche } from "../ui/liens-premium";
 import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
+import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
@@ -59,7 +61,7 @@ type Groupe = {
   pour: number | null; contre: number | null; abstentions: number | null;
   positions: Position[];
 };
-type Detail = Resume & { u: string; groupes: Groupe[] };
+type Detail = Resume & { u: string; dl?: string; dr?: string; groupes: Groupe[] };
 type Paquet = {
   v: number;
   source: { producteur_affiche: string; licence: string; url: string; releve_le: string };
@@ -215,6 +217,7 @@ function MicroBarre({ groupe }: { groupe: Groupe }) {
 
 /* Les positions individuelles du groupe ouvert, sous la grille, en pleine largeur. */
 function PositionsDuGroupe({ groupe, onFermer, censure = false }: { groupe: Groupe; onFermer: () => void; censure?: boolean }) {
+  const fichier = useFichierGroupes(), depParRef = useDepartementParRef(), { choix } = useSelection();
   return (
     <View style={s.positions}>
       <Pressable onPress={onFermer} accessibilityRole="button" accessibilityLabel={`Fermer les positions du groupe ${groupe.nom}`}
@@ -225,10 +228,14 @@ function PositionsDuGroupe({ groupe, onFermer, censure = false }: { groupe: Grou
       </Pressable>
       <Text style={[s.groupeStats, { paddingHorizontal: PAS * 4 }]}>{decompteDuGroupe(groupe, false, censure)}</Text>
       {groupe.positions.map((p, i) => (
-        <View key={p.a + i} style={s.positionLigne}>
+        /* 24/12/2026 : le nom ouvre la fiche. Avant, un nom lu ici était une impasse. Sans nom ou sans table des groupes, texte simple. */
+        <Pressable key={p.a + i} disabled={!p.n || !fichier} accessibilityRole={p.n && fichier ? "link" : "text"} accessibilityLabel={`${p.n || p.a}, ${position(p.p)}`}
+          onPress={() => { if (p.n && fichier) router.push(ouvrirDepute({ ref: p.a, nom: p.n }, depParRef[p.a], fichier, !!choix)); }}
+          style={({ pressed }) => [s.positionLigne, pressed && enfonce(true)]}>
           <Text style={s.positionNom}>{p.n || p.a}</Text>
           <Text style={s.positionValeur}>{position(p.p)}</Text>
-        </View>
+          {p.n && fichier ? <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
+        </Pressable>
       ))}
       {!groupe.positions.length ? <Text style={[TYPO.note, { paddingHorizontal: PAS * 4 }]}>Aucune position individuelle publiée pour ce groupe sur ce scrutin.</Text> : null}
     </View>
@@ -477,6 +484,14 @@ export default function Scrutins() {
                   ))}
                 </View>
                 {(() => { const g = detail.groupes.find(x => x.ref === ouvert); return g ? <PositionsDuGroupe groupe={g} censure={censureDe(detail)} onFermer={() => setOuvert(null)} /> : null; })()}
+
+                {(() => { const d = dossierDuScrutin(detail); return d && d.url ? (
+                  <View testID="texte-du-scrutin" style={{ gap: PAS }}>
+                    <Text style={TYPO.etiquette}>Le texte</Text>
+                    <Text style={TYPO.corps}>{d.intitule}</Text>
+                    <LienSortant url={d.url} texte="Le dossier complet : texte, rapports, étapes" />
+                  </View>
+                ) : null; })()}
 
                 <PastilleSource court source={{
                   producteur: index?.source.producteur_affiche,
@@ -802,7 +817,7 @@ const s = feuille(() => StyleSheet.create({
   chevron: { fontSize: 20, lineHeight: 28, color: couleurs.sourd, width: 24, textAlign: "center" },
   positions: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, paddingBottom: PAS * 2, overflow: "hidden" },
   positionsTete: { minHeight: 56, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, gap: PAS * 3 },
-  positionLigne: { minHeight: 46, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, gap: PAS * 3 },
+  positionLigne: { minHeight: CIBLE, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, gap: PAS * 3 },
   positionNom: { flex: 1, fontSize: 16, lineHeight: 20, color: couleurs.encre },
   positionValeur: { fontSize: 14, lineHeight: 19, fontWeight: "700", color: couleurs.sourd },
   absence: { backgroundColor: couleurs.voile, borderRadius: RAYON.bloc, padding: PAS * 4, gap: PAS, },
