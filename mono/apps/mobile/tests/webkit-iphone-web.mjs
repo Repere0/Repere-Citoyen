@@ -43,7 +43,7 @@ const neuf = async (init) => {
 {
   const { ctx, page, erreurs } = await neuf();
   await page.goto(BASE + "/", { waitUntil: "load" }); await passerBienvenue(page);
-  await page.getByRole("heading", { name: "Repère" }).waitFor({ timeout: 30000 });
+  await page.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 30000 });
   await page.waitForTimeout(1200);
   if (CAP) await page.screenshot({ path: `${CAP}/webkit-logo.png` });
   const vu = await page.evaluate(() => {

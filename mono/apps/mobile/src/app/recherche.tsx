@@ -243,7 +243,7 @@ export default function Recherche() {
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, width: "100%", maxWidth: 720, alignSelf: "center" }}>
       {/* Audit UI, vague 2 : un titre d'écran pour les lecteurs d'écran, sans prendre de place (le champ dit déjà tout). */}
       <Text {...niveauTitre(1)} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Rechercher</Text>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
+      <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
         <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
