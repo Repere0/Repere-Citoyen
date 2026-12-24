@@ -154,6 +154,11 @@ def retenir(ligne, refus):
     connus, par_nom = referentiel()
     genre = (ligne.get("beneficiaire_type") or "").strip()
     memes = par_nom.get((dep[1:], nu(ligne.get("beneficiaire_nom"))), []) if genre == "commune" else []
+    # Vu a la source le 24/12/2026 : le code officiel ecrit dans la colonne du NOM (« 77083 »), celle du code etant vide.
+    # Un arrondissement de Paris (75111) est une partie de la commune 75056 : ses projets sont ceux de la Ville.
+    ecrit = (ligne.get("beneficiaire_nom") or "").strip()
+    if not insee and genre == "commune" and re.match(r"^\d{5}$", ecrit):
+        insee = "75056" if re.match(r"^751(0[1-9]|1\d|20)$", ecrit) else ecrit
     if len(insee) != 5 or not insee[:2].isdigit():
         cle = ((ligne.get("beneficiaire_siren") or "").strip(),
                (ligne.get("beneficiaire_type") or "").strip(),
@@ -436,6 +441,18 @@ CAS = [
       "beneficiaire_nom": "Brosse-montceaux (la)", "beneficiaire_code_insee": "",
       "intitule": "Fenetres", "subvention": 1000},
      {"insee": "77054", "annee": 2022, "dispositif": "DETR", "intitule": "Fenetres", "subvention": 1000, "code_publie": ""}),
+    ("code officiel ecrit dans la colonne du nom : lu tel quel",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "077",
+      "beneficiaire_nom": "77083", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     {"insee": "77083", "annee": 2019, "dispositif": "DSIL", "intitule": "Ecole", "subvention": 1000}),
+    ("« Non renseigné » : refuse",
+     {"exercice": 2019, "dispositif": "DSIL", "beneficiaire_type": "commune",
+      "beneficiaire_siren": None, "beneficiaire_dep": "093",
+      "beneficiaire_nom": "Non renseigné", "beneficiaire_code_insee": "",
+      "intitule": "Ecole", "subvention": 1000},
+     None),
     ("code inconnu et nom approchant : refuse, on ne devine pas",
      {"exercice": 2023, "dispositif": "DSIL", "beneficiaire_type": "commune",
       "beneficiaire_siren": None, "beneficiaire_dep": "092",
