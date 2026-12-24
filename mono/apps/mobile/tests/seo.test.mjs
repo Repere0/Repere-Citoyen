@@ -43,3 +43,23 @@ test("une page par écran (09/12/2026) : les balises de X suivent le titre et la
   assert.match(h, /<meta name="twitter:description" content="Les séances" \/>/);
   assert.doesNotMatch(h, /Repère - Accueil/);
 });
+
+test("chaque écran a son image d'aperçu, à jour, et son adresse ; sans adresse publique, aucune image (24/12/2026)", async () => {
+  const { PAGES, pageEcran } = await import("../scripts/seo.mjs"), { injecterBalises } = await import("../scripts/pwa.mjs");
+  const fs = await import("node:fs"), lire = c => fs.readFileSync(new URL(`../public/og/${c}`, import.meta.url));
+  const textes = JSON.parse(lire("textes.json").toString());
+  const app = JSON.parse(fs.readFileSync(new URL("../app.json", import.meta.url), "utf8"));
+  const nu = '<html><head><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><title>Repère</title><meta name="description" content="x" /></head><body></body></html>';
+  const index = injecterBalises(nu, app);
+  for (const p of PAGES) {
+    assert.deepEqual(textes[p.chemin], [p.titre, p.pied], `${p.chemin} : refaire l'image (python3 outils/og_image.py --ecrans)`);
+    const img = lire(`${p.chemin}.jpg`); assert.ok(img[0] === 0xff && img[1] === 0xd8 && img.length < 300_000, `${p.chemin} : JPEG de moins de 300 Ko`);
+    const h = pageEcran(index, p), base = app.expo.extra.adressePublique.replace(/\/$/, "");
+    for (const b of [`property="og:image" content="${base}/og/${p.chemin}.jpg"`, `name="twitter:image" content="${base}/og/${p.chemin}.jpg"`, `property="og:url" content="${base}/${p.chemin}"`, `name="twitter:card" content="summary_large_image"`])
+      assert.ok(h.includes(b), `${p.chemin} : ${b}`);
+    assert.ok(!h.includes("/og-image.jpg"), `${p.chemin} : plus d'image commune`);
+  }
+  assert.equal(Object.keys(textes).length, PAGES.length, "aucune image orpheline");
+  const sans = pageEcran(index.replace(/<meta (property="og:(url|image)|name="twitter:image)[^>]*>/g, ""), PAGES[0]);
+  assert.ok(!/og:image"|og:url/.test(sans));
+});
