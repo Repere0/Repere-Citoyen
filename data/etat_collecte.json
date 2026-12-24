@@ -1,5 +1,12 @@
 {
  "v": 1,
  "maj": "2026-12-24",
- "etapes": {}
+ "etapes": {
+  "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus": {
+   "message": "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus",
+   "depuis": "2026-12-24",
+   "vu_le": "2026-12-24",
+   "jours": 1
+  }
+ }
 }
