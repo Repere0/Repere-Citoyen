@@ -21,12 +21,10 @@ import { SquelettesListe } from "../ui/squelette";
 import { dateFr, heureFr } from "@repere/core";
 import type { PresidentialCandidate, PresidentialDebate, PresidentialMeeting } from "@repere/core";
 import { Vide } from "../lib/composants";
-import { DEMARCHES } from "../lib/elections";
+import { DEMARCHES, ELECTIONS, joursAvant, SECOND_TOUR, STATUT_DATES } from "../lib/elections";
 import { GuideVote } from "../ui/guide-vote";
 import { Regles2027 } from "../ui/regles-2027";
-import { ELECTIONS } from "../lib/elections";
 import { usePresidentialData } from "../lib/presidentielle";
-import { joursAvant } from "../lib/elections";
 import { ACCENTS, BADGE_DECLARATION, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Attente } from "../ui/attente";
 import { Avatar, CreditPhoto } from "../ui/avatar";
@@ -171,7 +169,7 @@ export default function Presidentielle2027() {
   const tour1 = ELECTIONS.find(e => e.type === "presidentielle" && e.date);
   const dans = tour1 && tour1.date ? joursAvant(tour1.date) : null;
   const nomDe = (id: string) => { const c = d.candidats.find(x => x.id === id); return c ? `${c.prenom} ${c.nom}` : null; };
-  const second = "2027-05-02";
+  const second = SECOND_TOUR;
   return (
     <Page>
       <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" source="Sources indiquées sous chaque information." /> }} />
@@ -195,6 +193,7 @@ export default function Presidentielle2027() {
             ))}
           </View>
         ) : null}
+        <Text style={TYPO.note}>{STATUT_DATES}</Text>
         <Pressable onPress={() => ouvrirLien(DEMARCHES[0].url)} accessibilityRole="link"
           accessibilityLabel={`${DEMARCHES[0].texte}, ouvre le site officiel service-public`}
           style={({ pressed }) => ({ minHeight: CIBLE + 4, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 6, backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>

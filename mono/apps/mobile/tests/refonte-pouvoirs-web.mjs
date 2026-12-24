@@ -76,7 +76,7 @@ const ouvrir = async chemin => {
   const lignes = await page.locator('[data-testid="cal-ligne"]:visible').evaluateAll(es => es.map(e => e.innerText));
   verifier(lignes.length > 0 && lignes.every(t => /Assemblée nationale|Sénat/.test(t)), `calendrier : l'institution écrite sur chaque ligne (${lignes.length} lignes)`);
   const jalon = page.locator('[data-testid="jalon-election"]:visible');
-  verifier(await jalon.count() === 1 && /18 avril 2027/.test(await jalon.first().innerText().catch(() => "")), "calendrier : le jalon de la présidentielle, au 18 avril 2027 (lib/elections.ts)");
+  verifier(await jalon.count() === 1 && /11 avril 2027/.test(await jalon.first().innerText().catch(() => "")), "calendrier : le jalon de la présidentielle, au 11 avril 2027 (lib/elections.ts)");
   verifier(await page.getByTestId("maj-agenda").count() >= 1, "calendrier : la date du relevé de l'agenda reste");
   if (CAP) await page.screenshot({ path: `${CAP}/calendrier.png`, fullPage: true });
   verifier(erreurs.length === 0, "calendrier : aucune erreur JavaScript" + (erreurs[0] ? " (" + erreurs[0] + ")" : ""));

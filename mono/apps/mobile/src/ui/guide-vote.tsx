@@ -2,7 +2,7 @@
  * (11/11/2026, fusion des trois écrans d'élection). L'agenda des élections nationales et le guide civique (V30, bloc 2 ; « Ma voix » et
  * accordéons depuis le 05/11/2026). Accordéons natifs (Pressable + état), sans dépendance.
  *
- * Les dates viennent de lib/elections.ts, vérifiées sur service-public.gouv.fr le 30/10/2026.
+ * Les dates viennent de lib/elections.ts, vérifiées sur service-public.gouv.fr le 24/12/2026.
  * Les élections déjà passées (municipales de mars 2026, sénatoriales de 2026) ne sont pas listées.
  * Le guide ne donne que des règles générales et renvoie au site officiel pour les délais et démarches. */
 import { useState } from "react";
@@ -11,7 +11,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import { Carte, LienSortant } from "../lib/composants";
 import { Timeline } from "./timeline";
-import { DEMARCHES, DEMARCHES_VERIFIEES_LE, ELECTIONS, ELECTIONS_SOURCE, ELECTIONS_VERIFIEES_LE } from "../lib/elections";
+import { DEMARCHES, DEMARCHES_VERIFIEES_LE, ELECTIONS, ELECTIONS_SOURCE, ELECTIONS_VERIFIEES_LE, INSCRIPTION, STATUT_DATES } from "../lib/elections";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
@@ -33,7 +33,8 @@ const SOURCE_HAUTE_CORSE = "https://www.haute-corse.gouv.fr/contenu/telechargeme
 
 type Entree = { titre: string; icone: keyof typeof Ionicons.glyphMap; texte: string; source?: { texte: string; url: string } };
 const GUIDE: Entree[] = [
-  { titre: "Comment s'inscrire ?", icone: "person-add-outline", texte: "Vous devez être inscrit sur les listes électorales de votre commune. L'inscription se fait en mairie ou en ligne, avant la date limite fixée par la loi : vérifiez-la sur service-public.fr." },
+  { titre: "Comment s'inscrire ?", icone: "person-add-outline", texte: "Vous devez être inscrit sur les listes électorales de votre commune. L'inscription se fait en mairie ou en ligne. Pour voter à l'élection présidentielle, inscrivez-vous au plus tard le " + dateFr(INSCRIPTION.limite) + ". Une date plus tardive existe dans quelques cas, par exemple si vous avez 18 ans après cette date.",
+    source: { texte: "Dates limites et cas particuliers, sur service-public.fr", url: INSCRIPTION.url } },
   { titre: "Comment voter ?", icone: "checkbox-outline", texte: "Présentez-vous au bureau de vote indiqué sur votre carte électorale, avec une pièce d'identité en cours de validité." },
   { titre: "Faire une procuration", icone: "swap-horizontal-outline", texte: "Si vous ne pouvez pas vous déplacer, vous pouvez donner procuration à une personne inscrite sur les listes électorales, qui votera à votre place. La démarche est détaillée sur service-public.fr." },
   { titre: "Trouver mon bureau de vote", icone: "location-outline", texte: "Votre bureau de vote figure sur votre carte électorale. Le service officiel « Vérifier mon inscription et mon bureau de vote », plus bas, l'indique aussi." },
@@ -85,7 +86,7 @@ export function GuideVote() {
         ))}
         <LienSortant url={ELECTIONS_SOURCE.url} texte="Le détail des démarches, sur service-public.fr" />
         <Text style={TYPO.note}>
-          Source des dates : {ELECTIONS_SOURCE.producteur}, vérifié le {dateFr(ELECTIONS_VERIFIEES_LE)}. Les dates peuvent changer par décret : vérifiez avant de vous déplacer.
+          Source des dates : {ELECTIONS_SOURCE.producteur}, vérifié le {dateFr(ELECTIONS_VERIFIEES_LE)}. {STATUT_DATES} Vérifiez avant de vous déplacer.
         </Text>
       </Carte>
     </View>
