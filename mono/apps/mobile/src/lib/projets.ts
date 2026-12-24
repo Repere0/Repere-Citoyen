@@ -49,7 +49,8 @@ const A_DEVANT = new Set(["la", "l", "proximite", "destination", "usage", "vocat
 
 /* Le titre affiché : accents du dictionnaire, première lettre en capitale, le reste tel que publié. */
 export function titreProjet(intitule: string): string {
-  const mots = String(intitule || "").trim().split(/(\s+)/);
+  /* « _x000D_ » : la trace d'un retour à la ligne de tableur, laissée par la source ; ce n'est pas un mot de l'intitulé. */
+  const mots = String(intitule || "").replace(/_x000D_/g, " ").replace(/\s+/g, " ").trim().split(/(\s+)/);
   const sortie = mots.map((m, i) => {
     const elide = m.match(/^([dlDL]')(.+)$/);
     const prefixe = elide ? elide[1] : "", corps = elide ? elide[2] : m;
@@ -117,4 +118,23 @@ export function filtrerProjets(liste: Projet[], f: FiltreProjets): Projet[] {
 export function themesPresents(liste: Projet[]): string[] {
   const vus = new Set(liste.map(p => themeProjet(p.intitule).theme));
   return [...THEMES_PROJETS.map(t => t.theme), THEME_AUTRE.theme].filter(t => vus.has(t));
+}
+
+/* LA CARTE À PARTAGER (porteur, 24/12/2026) : une image voyage sans la page qui l'explique. Montant, type d'aide, intitulé
+   ou source manquants, ou aide supérieure au coût publié : pas de carte, et la raison est écrite à l'écran. */
+export function donneesIncompletes(p: Projet, source: { producteur?: string; maj?: string } | null): string | null {
+  if (!(p.subvention > 0)) return "le montant de l'aide n'est pas publié";
+  if (!p.cout || p.cout <= 0) return "le coût total n'est pas publié";
+  if (p.subvention > p.cout) return "l'aide publiée dépasse le coût total publié";
+  if (!p.dispositif) return "le type d'aide n'est pas publié";
+  if (!String(p.intitule || "").trim()) return "l'intitulé n'est pas publié";
+  if (!source || !source.producteur || !source.maj) return "la date de la source manque";
+  return null;
+}
+/* Certains intitulés publiés font près de mille caractères. Au-delà de la place de la carte : coupé entre deux mots, et dit. */
+export const MAX_TITRE_CARTE = 150;
+export function titreCarte(titre: string): { texte: string; raccourci: boolean } {
+  if (titre.length <= MAX_TITRE_CARTE) return { texte: titre, raccourci: false };
+  const place = titre.slice(0, MAX_TITRE_CARTE - 4 + 1);
+  return { texte: `${place.slice(0, place.lastIndexOf(" ")).replace(/[\s,;:.]+$/, "")} […]`, raccourci: true };
 }

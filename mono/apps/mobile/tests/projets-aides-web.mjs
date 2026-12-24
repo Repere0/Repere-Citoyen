@@ -32,6 +32,17 @@ const contexte = async (W, H, m) => {
 const compte = async p => Number(((await p.getByTestId("compte-projets").innerText().catch(() => "")).match(/^(\d+)/) || [])[1] ?? -1);
 const lignes = p => p.getByTestId("ligne-projet");
 
+{ /* Un projet sans coût total publié (porteur, 24/12/2026) : sa fiche s'ouvre, dit ce qui manque, et n'offre aucune carte. */
+  const ctx = await contexte(390, 844, true);
+  const faux = structuredClone(P77); faux.communes["77288"] = [{ ...MELUN[0], cout: undefined }];
+  await ctx.route("**/data/projets/77.json*", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(faux) }));
+  const p = await ctx.newPage(); await p.goto(BASE + "/finances", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
+  await p.getByTestId("exemple-projet").first().click(); const fiche = p.getByTestId("fiche-projet"); await fiche.waitFor();
+  const dit = await fiche.getByTestId("projet-incomplet").innerText().catch(() => "");
+  verifier(/^Données incomplètes : le coût total/.test(dit) && await fiche.getByRole("button", { name: /^Partager/ }).count() === 0, `projet sans coût : aucune carte, et la raison écrite (« ${dit} »)`);
+  await ctx.close();
+}
+
 { /* Téléphone */
   const ctx = await contexte(390, 844, true);
   const p = await ctx.newPage(); const erreurs = []; p.on("pageerror", e => erreurs.push(e.message));
@@ -56,6 +67,13 @@ const lignes = p => p.getByTestId("ligne-projet");
   verifier(/L'État a engagé [\d\s\u202f]+€ à Melun en \d{4}/.test(tf) && /\d+ € sur 100 €/.test(tf) && /calcul Repère/.test(tf), "téléphone, fiche : la phrase du site, et la part du coût annoncée comme un calcul");
   verifier(tf.includes("Intitulé officiel : « Securisation et modernisation des espaces publics »") && /accents ajoutés par Repère/.test(tf), "téléphone, fiche : l'intitulé officiel reste mot pour mot, et l'ajout des accents est dit");
   verifier(await fiche.getByRole("button", { name: /^Partager : / }).count() === 1, "téléphone, fiche : ce projet se partage");
+  const carte = (await fiche.getByTestId("carte-story").first().innerText()).replace(/[\u00a0\u202f]/g, " ");
+  verifier(/d'aide de l'État/.test(carte) && /du coût total, [\d ]+€/.test(carte) && /Dotation /.test(carte) && /DGCL, \d/.test(carte), `téléphone, carte : aide, coût total, type d'aide et date de la source (« ${carte.replace(/\s+/g, " ").slice(0, 200)} »)`);
+  const chevauche = await fiche.getByTestId("carte-story").first().evaluate(e => {
+    const bas = Math.max(...["carte-titre", "carte-part", "carte-aide"].map(i => e.querySelector(`[data-testid="${i}"]`)?.getBoundingClientRect().bottom ?? 0));
+    return Math.round(bas - e.querySelector('[data-testid="carte-source"]').getBoundingClientRect().top);
+  });
+  verifier(chevauche <= 0, `téléphone, carte : rien ne passe sur la source (${chevauche} px)`);
   if (CAP) await p.screenshot({ path: `${CAP}/projets-fiche-390.png` });
   await p.getByRole("button", { name: "Revenir à tous les projets" }).click(); await p.waitForTimeout(300);
   await p.getByTestId("ouvrir-filtres").click(); await p.waitForTimeout(300);
