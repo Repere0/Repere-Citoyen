@@ -151,7 +151,25 @@ L'anneau partiel de la carte « Ma commune » de l'accueil a été remplacé par
 - « Plus de contraste » et « moins de mouvement » demandés au système valent le réglage du même nom.
 - Recette à la main : `docs/RECETTE-ACCESSIBILITE.md`.
 
-## 9. Ce qui est interdit
+## 9. Règles d'usage
+
+**Feuille ou page.** Une feuille pour une consultation courte dont il faut garder le contexte : une source, un rendez-vous, des filtres.
+Une page pour ce qui est long, se partage ou se retrouve : la fiche d'un élu, un budget, un vote. Une fiche écrite à la construction
+est toujours une page.
+
+**Chargement.** Un squelette tient la place tout de suite et ne se voit qu'après 400 ms (`ui/squelette.tsx`). Jamais sur une page
+écrite à la construction.
+
+**Graphiques.** Une valeur a un trait plein et son nombre écrit ; une absence a un pointillé et sa raison. Une comparaison nomme son
+périmètre : « Médiane des communes de sa taille », jamais « nationale » quand le calcul porte sur l'Île-de-France. Un dessin a une
+phrase lue et, dès qu'il compte plus de trois séries, un tableau.
+
+**Voix.** Vouvoiement, présent, phrases courtes. Un bouton commence par un verbe. Un fait, sa date, sa source ; jamais un avis.
+
+**Icônes.** Un seul jeu, Ionicons. Tailles de référence : 20 dans une ligne, 24 seule. Les autres tailles en place restent à résorber,
+écran par écran.
+
+## 10. Ce qui est interdit
 
 Scores, classements, rouge automatique pour une hausse, emojis, couleur de parti sur un candidat, couleur nouvelle
 hors de `palette.ts`, bleu dans les surfaces, ambre sur un texte cliquable (garde : `tests/decisions-ux.test.mjs`), barre de défilement interne dans une carte sur ordinateur (porteur, 10/12/2026).
