@@ -10,7 +10,7 @@
  *
  * INDEXATION SEULEMENT EN PRODUCTION : sans ADRESSE_SITE (aperçus de branche, builds locaux), robots.txt interdit
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
@@ -23,6 +23,9 @@ export const PAGES = [
   { chemin: "presidentielle-2027", titre: "Présidentielle 2027", description: "Les dates, les règles et les étapes de l'élection présidentielle de 2027, d'après le service public et le Conseil constitutionnel." },
   { chemin: "dictionnaire", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
   { chemin: "quiz", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },
+  { chemin: "outils", titre: "Outils et démarches", description: "Les démarches et les services publics en ligne, avec le lien vers le site officiel de chacun." },
+  { chemin: "elus", titre: "Les élus", description: "L'annuaire des élus : maires d'Île-de-France, députés, sénateurs, avec leurs sources officielles." },
+  { chemin: "sources", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
   { chemin: "soutenir", titre: "Soutenir Repère", description: "Repère est indépendant, sans publicité ni traceur. Comment le faire connaître et y contribuer." },
 ];
 
@@ -48,10 +51,21 @@ export function robots(adresse) {
   return `User-agent: *\nAllow: /\nDisallow: /data/\n\nSitemap: ${adresse.replace(/\/$/, "")}/sitemap.xml\n`;
 }
 
-export function sitemap(adresse, jour) {
+/* LES FAMILLES QUE LE PLAN DOIT PORTER (porteur, 24/12/2026). Une fiche de député (/elu?…) et la page d'une commune n'y sont pas :
+   elles n'ont pas d'adresse à elles, et celle d'une commune est interdite (invariant 2). */
+export const FAMILLES_DU_PLAN = { accueil: /\/$/, Parlement: /\/scrutins$/, Calendrier: /\/a-venir$/, Dictionnaire: /\/dictionnaire$/, Outils: /\/outils$/, sénateurs: /\/senateur\/\d{5}[A-Z]$/ };
+export function famillesAbsentes(plan) {
+  const adresses = [...plan.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  return Object.entries(FAMILLES_DU_PLAN).filter(([, motif]) => !adresses.some(a => motif.test(a))).map(([nom]) => nom);
+}
+/* Seulement les pages réellement écrites : la liste et les fiches de sénateurs, toutes ou aucune (scripts/sans-js.mjs). */
+const pagesSenateurs = dist => !existsSync(join(dist, "senateurs.html")) ? []
+  : ["senateurs", ...readdirSync(join(dist, "senateur")).filter(f => /^\d{5}[A-Z]\.html$/.test(f)).sort().map(f => `senateur/${f.slice(0, -5)}`)];
+
+export function sitemap(adresse, jour, enPlus = []) {
   const base = adresse.replace(/\/$/, "");
   const url = c => `  <url><loc>${echapper(`${base}/${c}`)}</loc><lastmod>${jour}</lastmod></url>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...PAGES.map(p => p.chemin)].map(url).join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...PAGES.map(p => p.chemin), ...enPlus].map(url).join("\n")}\n</urlset>\n`;
 }
 
 /* Au build. `adresse` : process.env.ADRESSE_SITE (production seulement). `jour` : AAAA-MM-JJ, heure de Paris. */
@@ -66,6 +80,7 @@ export function ecrireSeo(dist, { adresse = process.env.ADRESSE_SITE || "", jour
   writeFileSync(join(dist, "index.html"), avecSansJs(index, sansJs[""]));
   const senateurs = ecrireSenateurs(dist);
   writeFileSync(join(dist, "robots.txt"), robots(adresse));
-  if (adresse) writeFileSync(join(dist, "sitemap.xml"), sitemap(adresse, jour));
-  return { pages: PAGES.length, senateurs, indexable: !!adresse };
+  const plan = adresse ? sitemap(adresse, jour, pagesSenateurs(dist)) : null;
+  if (plan) writeFileSync(join(dist, "sitemap.xml"), plan);
+  return { pages: PAGES.length, senateurs, indexable: !!adresse, ...(plan ? { adresses: plan.split("<loc>").length - 1, absentes: famillesAbsentes(plan) } : {}) };
 }
