@@ -23,6 +23,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`33d0b12`](https://github.com/Repere0/Repere-Citoyen/commit/33d0b12feae8564385d5cd401342508e1a3b22b5) 2026-12-24 — Collecte du 24/12/2026
+- [`4ffc5c7`](https://github.com/Repere0/Repere-Citoyen/commit/4ffc5c75f2012c9d128e5dd30260385dccb12d97) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`338173a`](https://github.com/Repere0/Repere-Citoyen/commit/338173a44cc12a04a14163d77b15face7d578595) 2026-12-24 — Merge pull request #263 from Repere0/fix/sans-partage-par-vote
 - [`3308649`](https://github.com/Repere0/Repere-Citoyen/commit/3308649463b4cc244361375153b245a906ae1cbe) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`128e5d4`](https://github.com/Repere0/Repere-Citoyen/commit/128e5d494aa7c4cc290da820ec840d24760c7119) 2026-12-24 — Merge pull request #261 from Repere0/feat/paris-17
@@ -36,6 +38,4 @@ genere: true
 - [`22838cd`](https://github.com/Repere0/Repere-Citoyen/commit/22838cd63629b4eb2c6b7eac9695c6ecf5cf78b9) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`35ffed7`](https://github.com/Repere0/Repere-Citoyen/commit/35ffed74b0b4344727a17c11bf375f08a1eaf759) 2026-12-24 — Merge pull request #259 from Repere0/fix/projets-code-75000
 - [`0fec8ed`](https://github.com/Repere0/Repere-Citoyen/commit/0fec8edad7551f0401382e617588bae2bef9ab34) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`b6a3215`](https://github.com/Repere0/Repere-Citoyen/commit/b6a3215532f9f083dd87ab3093a01c6d35681728) 2026-12-24 — Merge pull request #260 from Repere0/feat/couverture-idf
-- [`02b2828`](https://github.com/Repere0/Repere-Citoyen/commit/02b282873e2e9f38a23515153b173d9bf0265322) 2026-12-24 — Projets aidés : colonnes du code et du nom interverties à la source, lues aussi
 
