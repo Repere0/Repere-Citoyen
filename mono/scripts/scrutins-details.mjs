@@ -102,6 +102,13 @@ function lireGroupes() {
   return groupes;
 }
 
+/* Le dossier législatif que l'Assemblée rattache au scrutin (24/12/2026) : intitulé et référence, mêmes noms de champs que
+   outils/scrutins_an.py. Absent pour une partie des scrutins : rien n'est écrit. */
+function dossierDuBrut(d) {
+  const libelle = txt(d, "objet", "dossierLegislatif", "libelle"), ref = txt(d, "objet", "dossierLegislatif", "dossierRef");
+  return typeof libelle === "string" && libelle.trim() && typeof ref === "string" && ref.trim() ? { dl: libelle.trim(), dr: ref.trim() } : {};
+}
+
 function positionsDuBloc(g, noms) {
   const nomin = txt(g, "vote", "decompteNominatif");
   const res = [];
@@ -191,6 +198,7 @@ for (const f of fichiersJson(ENTREE)) {
     },
     nv: txt(d, "syntheseVote", "nombreVotants"),
     url: URL_SCRUTIN + numero,
+    ...dossierDuBrut(d),
     groupes,
   });
 }

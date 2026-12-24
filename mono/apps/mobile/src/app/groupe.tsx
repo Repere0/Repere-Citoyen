@@ -35,46 +35,11 @@ import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useEffect, useState } from "react";
-import { chargerDeputes } from "../lib/donnees";
+import { ouvrirDepute, useDepartementParRef } from "../lib/fiche-depute";
 import { useSelection } from "../lib/selection";
 import { useTheme } from "../lib/themeChoix";
 
 const famille = (nom: string) => nom.split(/\s+/).slice(1).join(" ") || nom;
-
-/* OU VA UNE LIGNE. Avec une commune choisie : /elu, qui ajoute les votes lus dans le paquet de la
-   commune. Sans commune : /annuaire-fiche, qui n'en depend pas. Jamais l'ecran qui dirait seulement
-   « Aucune commune n'est choisie » : ce n'est pas une reponse a « qui est ce depute ». */
-function ouvrir(m: { ref: string; nom: string }, dep: string | undefined, g: string, fichier: { source: { producteur: string; licence: string; url?: string }; genere_le: string }, avecCommune: boolean) {
-  if (avecCommune) {
-    return { pathname: "/elu" as const, params: { nom: m.nom, echelon: "france", niveau: "Assemblée nationale", role: "Député", institution: "Assemblée nationale" } };
-  }
-  return {
-    pathname: "/annuaire-fiche" as const,
-    params: {
-      id: m.ref, nom: m.nom, fonction: "Députée ou député", lieu: "Assemblée nationale", depuis: "",
-      ref: m.ref, dep: dep || "",
-      producteur: fichier.source.producteur, licence: fichier.source.licence, url: fichier.source.url || "", maj: fichier.genere_le,
-    },
-  };
-}
-
-/* ref d'acteur -> code de departement, depuis deputes.json (un seul fichier national). Sert a trouver
-   le bon fichier de photos ; sans entree, pas de photo, et des initiales. */
-function useDepartementParRef(): Record<string, string> {
-  const [t, setT] = useState<Record<string, string>>({});
-  useEffect(() => {
-    let vivant = true;
-    chargerDeputes().then(r => {
-      const table = (r.donnees as { deputes?: Record<string, { acteurRef?: string }> } | null)?.deputes || {};
-      const out: Record<string, string> = {};
-      for (const [cle, d] of Object.entries(table)) if (d && d.acteurRef) out[d.acteurRef] = String(cle).split("-")[0];
-      if (vivant) setT(out);
-    }).catch(() => {});
-    return () => { vivant = false; };
-  }, []);
-  return t;
-}
 
 export default function Groupe() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -144,7 +109,7 @@ export default function Groupe() {
         renderItem={({ item: m }) => (
           <CarteListe titre={m.nom} etiquette={`${m.nom}, ouvrir sa fiche`}
             gauche={<AvatarElu nom={m.nom} taille={40} groupe={g} echelon="france" dep={depParRef[m.ref]} cle={m.ref} />}
-            onPress={() => router.push(ouvrir(m, depParRef[m.ref], g, fichier, !!choix))}>
+            onPress={() => router.push(ouvrirDepute(m, depParRef[m.ref], fichier, !!choix))}>
             {/* D27 (ADR 0004) : une photo ne s'affiche jamais sans son credit. Sans photo publiee, rien. */}
             <CreditPhotoElu nom={m.nom} dep={depParRef[m.ref]} cle={m.ref} />
           </CarteListe>
