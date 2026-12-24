@@ -6,6 +6,13 @@
  },
  "sources": [
   {
+   "type": "datagouv",
+   "jeu": "liste-des-deliberations-du-conseil-communautaire-de-la-ccve-2021",
+   "epci": "249100546",
+   "licence": "Creative Commons Attribution",
+   "note": "Communauté de communes du Val d'Essonne, actes de 2021 ; licence lue sur la page du jeu le 24/12/2026. Inscrit ici parce que la découverte, plafonnée, ne le trouvait pas à chaque collecte."
+  },
+  {
    "type": "opendatasoft",
    "domaine": "data.grandparissud.fr",
    "note": "agglomération Grand Paris Sud (Essonne et Seine-et-Marne)"

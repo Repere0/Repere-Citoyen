@@ -36,5 +36,5 @@ export function deliberationsIntercommunalite(paquet, insee, options = {}) {
   if (!epci) return null;
   const [siren, e] = epci;
   const decisions = deliberationsCommune({ decisions: (paquet.decisions || []).filter(d => d && d.epci === siren).map(d => ({ ...d, insee: "epci" })) }, "epci", options);
-  return decisions.length ? { siren, nom: e.nom || "votre intercommunalité", decisions } : null;
+  return decisions.length ? { siren, nom: e.nom || "votre intercommunalité", licence: e.licence || null, decisions } : null;
 }

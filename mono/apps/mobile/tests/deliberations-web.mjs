@@ -104,7 +104,7 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
     sujet: i === 1053 ? "ESSAI Installation du premier conseil relevé" : `ESSAI ${T[i % 4]} (${i})`, matiere: null, lien_source: null, jeu: "https://www.data.gouv.fr/datasets/x/" }));
   const corpsCachan = JSON.stringify({ ...JSON.parse(PAQUET), decisions });
   /* Même volume pour une intercommunalité (24/12/2026, #106) : même liste, même pagination. */
-  const EPCI = "200059228", corpsEpci = JSON.stringify({ ...JSON.parse(PAQUET), epci: { [EPCI]: { nom: "CA Grand Paris Sud Seine Essonne Sénart", communes: ["77251"] } }, decisions: decisions.map(x => ({ ...x, insee: null, epci: EPCI })) });
+  const EPCI = "200059228", corpsEpci = JSON.stringify({ ...JSON.parse(PAQUET), epci: { [EPCI]: { nom: "CA Grand Paris Sud Seine Essonne Sénart", communes: ["77251"], licence: "Creative Commons Attribution" } }, decisions: decisions.map(x => ({ ...x, insee: null, epci: EPCI })) });
   for (const [nom, vue, dep, insee, corps] of [["Cachan, mobile", { width: 360, height: 800 }, "94", "94016", corpsCachan], ["Cachan, ordinateur", { width: 1440, height: 900 }, "94", "94016", corpsCachan], ["Intercommunalité, mobile", { width: 360, height: 800 }, "77", "77251", corpsEpci]]) {
     const ctx = await nav.newContext({ viewport: vue, serviceWorkers: "block" });
     await ctx.addInitScript(x => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify(x)); }, { d: dep, c: insee });
@@ -142,6 +142,7 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   const t = await s.innerText().catch(() => "");
   verifier(/Délibérations de votre intercommunalité/.test(t) && /Plan local de mobilités/.test(t) && !/Budget primitif/.test(t), `${nom}, Lieusaint : les délibérations de l'intercommunalité, pas celles d'une autre commune`);
   verifier(/Votées par CA Grand Paris Sud Seine Essonne Sénart/.test(t) && /ce ne sont pas des décisions du conseil municipal de Lieusaint/.test(t), `${nom}, Lieusaint : la mention « votées par l'intercommunalité, pas par la commune »`);
+  verifier(/publiées par CA Grand Paris Sud Seine Essonne Sénart en données ouvertes \(schéma SCDL, licence Creative Commons Attribution\)/.test(t), `${nom}, Lieusaint : la source nomme l'intercommunalité et la licence`);
   const adresse = new URL(page.url());
   verifier(/^\/(deliberations|chez-vous)$/.test(adresse.pathname) && !/\d{5}/.test(adresse.pathname + adresse.search), `${nom}, Lieusaint : aucune commune dans l'adresse envoyée (${adresse.pathname}${adresse.search})`);
   if (nom === "mobile") {

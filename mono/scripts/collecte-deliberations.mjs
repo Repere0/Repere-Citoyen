@@ -147,7 +147,7 @@ async function decouvrirHub(lire, max = 200) {
 
 export async function collecter({ registre, communes, lire = lireReseau, sortie, jour, decouvrirDatagouv = true, decouvrirHub: hub = false, decouvrirTexte: texte = false, maxDecouvertes = 200 }) {
   const sources = [...registre.sources];
-  const erreurs = [];
+  const erreurs = [], licencesEpci = new Map();
   if (decouvrirDatagouv) {
     try {
       for (const t of await decouvrir(lire, communes.epciDep, 20, maxDecouvertes)) if (!sources.some(s => s.jeu === t.jeu))
@@ -176,7 +176,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
       let gardees = 0; const communesSource = new Set(); const attente = new Map();
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       const jeuxEpci = registre.jeux_epci || {};
-      const ranger = ({ dep, deps, insee }, d) => { for (const x of deps || [dep]) parDep.get(x).set(d.id, d); gardees++; if (insee) communesSource.add(insee); };
+      const ranger = ({ dep, deps, insee, epci }, d) => { if (epci && s.licence) licencesEpci.set(epci, s.licence); for (const x of deps || [dep]) parDep.get(x).set(d.id, d); gardees++; if (insee) communesSource.add(insee); };
       for (const { lignes, page, jeu } of paquets) for (const brute of lignes) {
         const l = normaliserLigne(brute);
         if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
@@ -214,7 +214,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     decisions.forEach(d => d.insee && toutes.add(d.insee));
     /* Les intercommunalités de ce paquet : leur nom et leurs communes, pour l'écran d'une commune sans délibérations. */
     const epci = {};
-    for (const x of decisions) if (x.epci && !epci[x.epci]) epci[x.epci] = { nom: communes.epciNom?.get(x.epci) || null, communes: communes.epciCommunes?.get(x.epci) || [] };
+    for (const x of decisions) if (x.epci && !epci[x.epci]) epci[x.epci] = { nom: communes.epciNom?.get(x.epci) || null, communes: communes.epciCommunes?.get(x.epci) || [], licence: licencesEpci.get(x.epci) || null };
     fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci }));
   }
   const communesCouvertes = [...toutes].sort();

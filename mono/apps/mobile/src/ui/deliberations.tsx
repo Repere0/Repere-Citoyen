@@ -22,8 +22,8 @@ import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
 
 type Decision = { id: string; insee: string | null; date: string; numero: string; sujet: string; matiere: string | null; lien_source: string | null; jeu: string | null };
-type Paquet = { v: number; maj: string; source: { producteur: string; schema: string }; decisions: Decision[]; epci?: Record<string, { nom: string | null; communes: string[] }> };
-type Epci = { siren: string; nom: string; decisions: Decision[] } | null;
+type Paquet = { v: number; maj: string; source: { producteur: string; schema: string }; decisions: Decision[]; epci?: Record<string, { nom: string | null; communes: string[]; licence?: string | null }> };
+type Epci = { siren: string; nom: string; licence: string | null; decisions: Decision[] } | null;
 
 /* La commune d'abord ; sans délibérations ouvertes, celles de son intercommunalité (porteur, 09/12/2026), dites comme
    telles. Une seule règle pour la carte, la section et l'écran. */
@@ -156,7 +156,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: 
           <Text style={TYPO.lien}>Voir 5 de plus</Text>
         </Pressable>
       ) : null}
-      <Text style={TYPO.micro}>Source : délibérations publiées par {epci ? "l'intercommunalité" : "la commune"} en données ouvertes (schéma SCDL), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
+      <Text style={TYPO.micro}>Source : délibérations publiées par {epci ? epci.nom : "la commune"} en données ouvertes (schéma SCDL{epci?.licence ? `, licence ${epci.licence}` : ""}), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
     </View>
   );
 }

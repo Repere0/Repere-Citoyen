@@ -250,3 +250,17 @@ test("intercommunalité d'une source découverte : le SIREN seul ne suffit pas, 
   for (const nom of ["CA Grand Paris Sud Seine Essonne Sénart", "Communauté d'agglomération Grand Paris Sud", "GRAND PARIS SUD"]) assert.equal(rattacher({ coll_nom: nom, coll_siret: siret }, COMMUNES, null, { sirenSeul: true })?.epci, "200059228", nom);
   for (const nom of ["Commune de Bouloc", "", "Grand"]) assert.equal(rattacher({ coll_nom: nom, coll_siret: siret }, COMMUNES, null, { sirenSeul: true }), null, nom || "(vide)");
 });
+
+test("jeu d'une intercommunalité inscrit au registre : lu sans la découverte, avec sa licence (Val d'Essonne, 24/12/2026)", async () => {
+  const reel = JSON.parse(fs.readFileSync(new URL("../scripts/deliberations/sources-idf.json", import.meta.url), "utf8")).sources.find(s => s.epci);
+  assert.equal(reel.epci, "249100546"); assert.ok(reel.licence, "une source sans licence n'entre pas au registre");
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-registre-")), jeu = "jeu-de-l-agglomeration";
+  const lire = async u => {
+    if (u.includes(`/datasets/${jeu}/`)) return { resources: [{ format: "csv", url: "https://x.example/a.csv" }], page: "https://www.data.gouv.fr/datasets/jeu/" };
+    if (u.endsWith("a.csv")) return "COLL_NOM,COLL_SIRET,DELIB_ID,DELIB_DATE,DELIB_OBJET\nCC,,2021-01,2021-02-03,Budget\n,,,,\n";
+    throw new Error("404 " + u);
+  };
+  const b = await collecter({ registre: { sources: [{ type: "datagouv", jeu, epci: "200059228", licence: "Creative Commons Attribution" }] }, communes: COMMUNES, lire, sortie, jour: "2026-12-24", decouvrirDatagouv: false });
+  assert.deepEqual(b.epci, ["200059228"], JSON.stringify(b.parSource));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "91.json"), "utf8")).epci["200059228"].licence, "Creative Commons Attribution");
+});
