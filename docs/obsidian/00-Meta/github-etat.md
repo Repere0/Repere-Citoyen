@@ -9,10 +9,12 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#255](https://github.com/Repere0/Repere-Citoyen/pull/255) Cartes de projets : aide et coût distingués, aucune carte si la donnée est ambiguë
+- [#254](https://github.com/Repere0/Repere-Citoyen/pull/254) Fiche élu : sans compteur ni carte à partager, trois dernières questions
 
 ### Issues ouvertes
 
+- [#256](https://github.com/Repere0/Repere-Citoyen/issues/256) Projets aidés : 26 projets publiés sous le code 75000, affichés nulle part
 - [#247](https://github.com/Repere0/Repere-Citoyen/issues/247) Accessibilité P4 : documenter les composants du système de design
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
@@ -21,6 +23,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`406318d`](https://github.com/Repere0/Repere-Citoyen/commit/406318d9ada9f9d04dcd4b9cc477e39969f2f418) 2026-12-24 — Merge pull request #253 from Repere0/feat/apercus-par-ecran
+- [`44fe507`](https://github.com/Repere0/Repere-Citoyen/commit/44fe507d73f1e88c79944542e897da9cae3416a9) 2026-12-24 — Aperçus de lien : une image par écran principal, avec son titre et ses sources
+- [`0725044`](https://github.com/Repere0/Repere-Citoyen/commit/0725044af128dc00d76a20ae8662e1f44a5e6c82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`7e609a7`](https://github.com/Repere0/Repere-Citoyen/commit/7e609a7f417e987c25831836fed48892c6cbc22b) 2026-12-24 — Merge pull request #252 from Repere0/feat/ma-commune-trois-chiffres
 - [`60bd5b1`](https://github.com/Repere0/Repere-Citoyen/commit/60bd5b15b76217c44a80383cf123d4cfffaab4a8) 2026-12-24 — Ma commune, ordinateur : trois chiffres, une tendance, un lien vers Finances
 - [`8782965`](https://github.com/Repere0/Repere-Citoyen/commit/8782965b9ca48e277f54a5a74598e61c929c1566) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
@@ -33,7 +38,4 @@ genere: true
 - [`532dac9`](https://github.com/Repere0/Repere-Citoyen/commit/532dac9b3fee2bfc662069b6eed7cddb620d0fe4) 2026-12-24 — DESIGN.md : feuille ou page, chargement, graphiques, voix, icônes
 - [`4b5e5a0`](https://github.com/Repere0/Repere-Citoyen/commit/4b5e5a07abad6c1da71651c41486f7322e908323) 2026-12-24 — Merge remote-tracking branch 'origin/main' into feat/deliberations-epci
 - [`81107ca`](https://github.com/Repere0/Repere-Citoyen/commit/81107cabed90aa6285856fca34478e4559085b50) 2026-12-24 — SOURCES.md et fiche du coffre régénérées pour le jeu du Val d'Essonne
-- [`b95b6ba`](https://github.com/Repere0/Repere-Citoyen/commit/b95b6bab53edaf0cd9db0ed59bb3b33be12286c3) 2026-12-24 — Squelettes : la place est tenue tout de suite, le gris n'apparaît qu'après 400 ms (porteur, P3)
-- [`bf7a8db`](https://github.com/Repere0/Repere-Citoyen/commit/bf7a8db2c1acf5eed8fd2f310e6d0f3d59ea84db) 2026-12-24 — Merge remote-tracking branch 'origin/main' into feat/jetons-et-etats
-- [`602fa18`](https://github.com/Repere0/Repere-Citoyen/commit/602fa1809e47931070e684a2d9921274b37294f9) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 
