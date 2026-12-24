@@ -14,26 +14,27 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
+/* `pied` : ce qu'écrit le bas de l'image d'aperçu (public/og/<chemin>.jpg, outils/og_image.py). */
 export const PAGES = [
-  { chemin: "finances", titre: "Où va l'argent de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
-  { chemin: "qui-decide", titre: "Qui décide chez moi", description: "Maire, conseil municipal, intercommunalité, département, région, député : qui décide quoi pour votre commune d'Île-de-France." },
-  { chemin: "chez-vous", titre: "Ma commune", description: "Ce qui se passe chez vous : budget, élus, projets et votes, avec leurs sources officielles." },
-  { chemin: "scrutins", titre: "Les votes du Parlement", description: "Les scrutins de l'Assemblée nationale et du Sénat : ce qui a été voté, par qui, avec le lien vers le texte officiel." },
-  { chemin: "a-venir", titre: "Le calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
-  { chemin: "presidentielle-2027", titre: "Présidentielle 2027", description: "Les dates, les règles et les étapes de l'élection présidentielle de 2027, d'après le service public et le Conseil constitutionnel." },
-  { chemin: "dictionnaire", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
-  { chemin: "quiz", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },
-  { chemin: "outils", titre: "Outils et démarches", description: "Les démarches et les services publics en ligne, avec le lien vers le site officiel de chacun." },
-  { chemin: "elus", titre: "Les élus", description: "L'annuaire des élus : maires d'Île-de-France, députés, sénateurs, avec leurs sources officielles." },
-  { chemin: "sources", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
-  { chemin: "soutenir", titre: "Soutenir Repère", description: "Repère est indépendant, sans publicité ni traceur. Comment le faire connaître et y contribuer." },
+  { chemin: "finances", pied: "Sources : OFGL et DGCL", titre: "Où va l'argent de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
+  { chemin: "qui-decide", pied: "Sources : Répertoire national des élus, ministère de l'Intérieur", titre: "Qui décide chez moi", description: "Maire, conseil municipal, intercommunalité, département, région, député : qui décide quoi pour votre commune d'Île-de-France." },
+  { chemin: "chez-vous", pied: "Sources : OFGL, DGCL, ministère de l'Intérieur, Assemblée nationale", titre: "Ma commune", description: "Ce qui se passe chez vous : budget, élus, projets et votes, avec leurs sources officielles." },
+  { chemin: "scrutins", pied: "Sources : Assemblée nationale et Sénat", titre: "Les votes du Parlement", description: "Les scrutins de l'Assemblée nationale et du Sénat : ce qui a été voté, par qui, avec le lien vers le texte officiel." },
+  { chemin: "a-venir", pied: "Sources : Agendas de l'Assemblée nationale et du Sénat", titre: "Le calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
+  { chemin: "presidentielle-2027", pied: "Sources : Service public et Conseil constitutionnel", titre: "Présidentielle 2027", description: "Les dates, les règles et les étapes de l'élection présidentielle de 2027, d'après le service public et le Conseil constitutionnel." },
+  { chemin: "dictionnaire", pied: "Sources : Textes et sites officiels", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
+  { chemin: "quiz", pied: "Dictionnaire citoyen de Repère", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },
+  { chemin: "outils", pied: "Sources : Sites officiels de l'administration", titre: "Outils et démarches", description: "Les démarches et les services publics en ligne, avec le lien vers le site officiel de chacun." },
+  { chemin: "elus", pied: "Sources : Ministère de l'Intérieur, Assemblée nationale, Sénat", titre: "Les élus", description: "L'annuaire des élus : maires d'Île-de-France, députés, sénateurs, avec leurs sources officielles." },
+  { chemin: "sources", pied: "Producteur, licence et date de chaque donnée", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
+  { chemin: "soutenir", pied: "Projet indépendant, sans publicité ni traceur", titre: "Soutenir Repère", description: "Repère est indépendant, sans publicité ni traceur. Comment le faire connaître et y contribuer." },
 ];
 
 const echapper = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* index.html -> la page d'un écran : titre, description, og:title, og:description remplacés. Échoue si une balise manque :
    on ne publie pas une page qui garderait la description de l'accueil en croyant l'avoir changée. */
-export function pageEcran(html, { titre, description }, nomSite = "Repère") {
+export function pageEcran(html, { titre, description, chemin }, nomSite = "Repère") {
   const t = `${titre} - ${nomSite}`; /* même forme que titreOnglet (« Finances - Repère ») */
   const remplacer = (motif, par, quoi) => { if (!motif.test(html)) throw new Error(`seo : ${quoi} introuvable dans index.html`); html = html.replace(motif, par); };
   remplacer(/<title>[^<]*<\/title>/, `<title>${echapper(t)}</title>`, "<title>");
@@ -43,6 +44,10 @@ export function pageEcran(html, { titre, description }, nomSite = "Repère") {
   /* 09/12/2026 : les balises de X suivent, quand la page les porte (production : adresse publique connue). */
   html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${echapper(t)}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${echapper(description)}" />`);
+  /* 24/12/2026 (porteur, Bloc 1 P0) : chaque écran a son image et son adresse. Sans adresse publique, ces balises n'existent pas. */
+  if (chemin) html = html.replace(/(<meta property="og:url" content="[^"]*)\/"/, `$1/${chemin}"`)
+    .replace(/(<meta (?:property="og|name="twitter):image" content="[^"]*)\/og-image\.jpg"/g, `$1/og/${chemin}.jpg"`)
+    .replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/, `<meta property="og:image:alt" content="${echapper(t)}" />`);
   return html;
 }
 

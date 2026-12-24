@@ -1,0 +1,50 @@
+{
+ "finances": [
+  "Où va l'argent de ma commune",
+  "Sources : OFGL et DGCL"
+ ],
+ "qui-decide": [
+  "Qui décide chez moi",
+  "Sources : Répertoire national des élus, ministère de l'Intérieur"
+ ],
+ "chez-vous": [
+  "Ma commune",
+  "Sources : OFGL, DGCL, ministère de l'Intérieur, Assemblée nationale"
+ ],
+ "scrutins": [
+  "Les votes du Parlement",
+  "Sources : Assemblée nationale et Sénat"
+ ],
+ "a-venir": [
+  "Le calendrier",
+  "Sources : Agendas de l'Assemblée nationale et du Sénat"
+ ],
+ "presidentielle-2027": [
+  "Présidentielle 2027",
+  "Sources : Service public et Conseil constitutionnel"
+ ],
+ "dictionnaire": [
+  "Dictionnaire citoyen",
+  "Sources : Textes et sites officiels"
+ ],
+ "quiz": [
+  "Quiz civique",
+  "Dictionnaire citoyen de Repère"
+ ],
+ "outils": [
+  "Outils et démarches",
+  "Sources : Sites officiels de l'administration"
+ ],
+ "elus": [
+  "Les élus",
+  "Sources : Ministère de l'Intérieur, Assemblée nationale, Sénat"
+ ],
+ "sources": [
+  "Sources et dates",
+  "Producteur, licence et date de chaque donnée"
+ ],
+ "soutenir": [
+  "Soutenir Repère",
+  "Projet indépendant, sans publicité ni traceur"
+ ]
+}
