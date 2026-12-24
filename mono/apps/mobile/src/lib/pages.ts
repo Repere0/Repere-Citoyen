@@ -14,6 +14,7 @@ export const PAGES: Page[] = [
   { chemin: "/a-venir", titre: "Le calendrier", detail: "Les séances annoncées", cles: "calendrier agenda seances semaine", icone: "calendar-outline" },
   { chemin: "/semaine", titre: "Cette semaine", detail: "Ce qui a été publié ces 7 derniers jours", cles: "semaine briefing publications", icone: "newspaper-outline" },
   { chemin: "/presidentielle-2027", titre: "Présidentielle 2027", detail: "Le calendrier et les candidats", cles: "presidentielle election candidats 2027", icone: "flag-outline" },
+  { chemin: "/elections", titre: "Élections", detail: "Les dates, l'inscription, la procuration", cles: "elections voter vote inscription liste electorale procuration bureau carte electorale date", icone: "calendar-outline" },
   { chemin: "/dictionnaire", titre: "Dictionnaire citoyen", detail: "Les mots de la vie publique", cles: "dictionnaire definition mots lexique", icone: "book-outline" },
   { chemin: "/quiz", titre: "Quiz", detail: "Culture civique", cles: "quiz culture civique", icone: "school-outline" },
   { chemin: "/outils", titre: "Outils citoyens", detail: "Les services publics officiels", cles: "outils services publics demarches", icone: "apps-outline" },

@@ -68,7 +68,8 @@ function Accordeon({ e, premier }: { e: Entree; premier?: boolean }) {
   );
 }
 
-export function GuideVote() {
+/* sansDates : la page Élections (app/elections.tsx) montre déjà les dates en tête. */
+export function GuideVote({ sansDates = false }: { sansDates?: boolean }) {
   const datees = ELECTIONS.filter(e => e.date).sort((a, b) => (a.date as string).localeCompare(b.date as string));
   return (
     <View style={{ gap: PAS * 4 }}>
@@ -79,7 +80,7 @@ export function GuideVote() {
           Services officiels de l'État, sur service-public.fr. Repère n'envoie rien : vous saisissez vos informations sur le site officiel. Liens vérifiés le {dateFr(DEMARCHES_VERIFIEES_LE)}.
         </Text>
       </Carte>
-      <Carte titre="Les élections à venir">
+      {sansDates ? null : <Carte titre="Les élections à venir">
         <Timeline etapes={datees.filter(e => joursAvant(e.date as string) >= 0).map(e => ({ date: e.date as string, libelle: e.titre, lien: null }))} />
         {ELECTIONS.filter(e => !e.date).map(e => (
           <Text key={e.type} style={TYPO.note}>{e.titre} : date non fixée.</Text>
@@ -88,7 +89,7 @@ export function GuideVote() {
         <Text style={TYPO.note}>
           Source des dates : {ELECTIONS_SOURCE.producteur}, vérifié le {dateFr(ELECTIONS_VERIFIEES_LE)}. {STATUT_DATES} Vérifiez avant de vous déplacer.
         </Text>
-      </Carte>
+      </Carte>}
     </View>
   );
 }
