@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#258](https://github.com/Repere0/Repere-Citoyen/pull/258) Trois parcours sans impasse : du scrutin au texte et au député
+- (rien)
 
 ### Issues ouvertes
 
@@ -22,7 +22,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2cebf73`](https://github.com/Repere0/Repere-Citoyen/commit/2cebf735d79e59f04bc5c5806e8fa2597a92a014) 2026-12-24 — Merge pull request #258 from Repere0/test/trois-parcours
+- [`66c8b48`](https://github.com/Repere0/Repere-Citoyen/commit/66c8b4837fbd3ed1da719f4fd020020fa6ab3026) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`733bdb8`](https://github.com/Repere0/Repere-Citoyen/commit/733bdb80b7c0cc79ef41667ea84890fe07f739be) 2026-12-24 — Merge pull request #257 from Repere0/fix/photo-et-etapes
+- [`28c0f68`](https://github.com/Repere0/Repere-Citoyen/commit/28c0f684b395b292ddca74d1d2f196d3a701962f) 2026-12-24 — Trois parcours sans impasse : le scrutin mène au texte et aux fiches des députés
 - [`7167b50`](https://github.com/Repere0/Repere-Citoyen/commit/7167b5034a4f2f9d8e2aa6bdd016f3900e5cf1a1) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`21ed403`](https://github.com/Repere0/Repere-Citoyen/commit/21ed403e208155b0f0b70d4be42689f8ed18e6ff) 2026-12-24 — Merge pull request #255 from Repere0/feat/cartes-projets
 - [`cefbeb1`](https://github.com/Repere0/Repere-Citoyen/commit/cefbeb12ce8ced9e81d9c859d7d93e73719d4a82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
@@ -34,7 +37,4 @@ genere: true
 - [`5138be2`](https://github.com/Repere0/Repere-Citoyen/commit/5138be2c17dd17e24c3147c98c73bf776b383b0f) 2026-12-24 — Cartes de projets : aide et coût total distingués, aucune carte si la donnée est ambiguë
 - [`16fb665`](https://github.com/Repere0/Repere-Citoyen/commit/16fb66504e12164529122b33038422dcbd071c9e) 2026-12-24 — Fiche élu : plus de compteur ni de carte à partager, les trois dernières questions écrites
 - [`44fe507`](https://github.com/Repere0/Repere-Citoyen/commit/44fe507d73f1e88c79944542e897da9cae3416a9) 2026-12-24 — Aperçus de lien : une image par écran principal, avec son titre et ses sources
-- [`0725044`](https://github.com/Repere0/Repere-Citoyen/commit/0725044af128dc00d76a20ae8662e1f44a5e6c82) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`7e609a7`](https://github.com/Repere0/Repere-Citoyen/commit/7e609a7f417e987c25831836fed48892c6cbc22b) 2026-12-24 — Merge pull request #252 from Repere0/feat/ma-commune-trois-chiffres
-- [`60bd5b1`](https://github.com/Repere0/Repere-Citoyen/commit/60bd5b15b76217c44a80383cf123d4cfffaab4a8) 2026-12-24 — Ma commune, ordinateur : trois chiffres, une tendance, un lien vers Finances
 
