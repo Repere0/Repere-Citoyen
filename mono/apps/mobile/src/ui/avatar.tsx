@@ -60,8 +60,12 @@ export function Avatar({ nom, taille = 64, photo, groupe, echelon, portrait }: {
   /* V26 bloc 3 : « Masquer les images » du confort de lecture garde les initiales. */
   if (photo && !profil?.masquerImages) {
     return (
-      <Image source={{ uri: photo.data }} accessible={!!portrait} accessibilityRole={portrait ? "image" : undefined} accessibilityLabel={portrait} alt={portrait} testID={portrait ? "portrait" : undefined} resizeMode="cover"
-        style={{ width: taille, height: taille, borderRadius: taille / 2, borderWidth: 2, borderColor: bordureGroupe(fond), ...OMBRE }} />
+      /* 24/12/2026 (porteur, iPhone) : l'ombre était posée sur l'image. Sur le web elle devient un filtre, et Safari ne découpe plus
+         en rond une image filtrée : un carré sortait du cercle. L'ombre est sur l'enveloppe, la découpe sur l'image. */
+      <View style={{ width: taille, height: taille, borderRadius: taille / 2, ...OMBRE }}>
+        <Image source={{ uri: photo.data }} accessible={!!portrait} accessibilityRole={portrait ? "image" : undefined} accessibilityLabel={portrait} alt={portrait} testID={portrait ? "portrait" : undefined} resizeMode="cover"
+          style={{ width: taille, height: taille, borderRadius: taille / 2, borderWidth: 2, borderColor: bordureGroupe(fond), overflow: "hidden" }} />
+      </View>
     );
   }
   return (

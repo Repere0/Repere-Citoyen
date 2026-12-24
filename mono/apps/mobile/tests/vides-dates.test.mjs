@@ -198,3 +198,26 @@ test("G — la section n'existe que si le relevé porte des étapes ; sinon le p
   assert.match(v, /\{etapes\.length \? \(\s*<Carte echelon="france" titre="Les étapes de ce texte">/, "section conditionnée par etapes.length");
   assert.match(v, /\{!etapes\.length \? <Carte echelon="france" titre="Où en est ce texte \?">/, "parcours général seulement sans étapes");
 });
+
+/* 24/12/2026 (porteur, sur iPhone : « problème des étapes, trop de scrolling ») : une ligne par lecture, à déplier. */
+test("G — les étapes se rangent par lecture et par chambre, aucune ne se perd", async () => {
+  const { etapesDuScrutin, phasesDuTexte, plageDates } = await import("../../../packages/core/src/votes.js");
+  const e = (d, l, c, f) => ({ d, l, c, ...(f ? { f } : {}) });
+  const et = [e("2026-06-25", "1ère lecture · Renvoi en commission au fond", "SN1-COM-FOND-SAISIE"),
+    e("2026-06-25", "1ère lecture · Le gouvernement déclare l'urgence / engage la procédure accélérée", "AN1-PROCACC"),
+    e("2026-07-08", "1ère lecture · Décision", "SN1-DEBATS-DEC"), e("2026-07-09", "1ère lecture · Dépôt d'une initiative en navette", "AN1-DEPOT"),
+    e("2026-12-04", "Commission Mixte Paritaire · Décision de la CMP", "CMP-DEC"),
+    e("2026-12-15", "Nouvelle lecture · Discussion en séance publique", "ANNLEC-DEBATS-SEANCE", "2026-12-18"), e("2026-12-20", "Étape sans code")];
+  const p = phasesDuTexte(etapesDuScrutin({ et }));
+  assert.deepEqual(p.map(x => [x.titre, x.etapes.length]), [["Sénat · 1ère lecture", 3], ["Assemblée nationale · 1ère lecture", 1],
+    ["Commission Mixte Paritaire", 1], ["Assemblée nationale · Nouvelle lecture", 1], ["Étape sans code", 1]]);
+  assert.equal(p[0].quand, "du 25 juin au 8 juillet 2026"); assert.equal(p[3].quand, "du 15 au 18 décembre 2026");
+  assert.equal(p[3].etapes[0].libelle, "Discussion en séance publique");
+  assert.equal(p.flatMap(x => x.etapes).length, et.length, "aucune étape perdue");
+  assert.equal(plageDates("2025-12-30", "2026-01-02"), "du 30 décembre 2025 au 2 janvier 2026"); assert.equal(plageDates("2026-01-01", null), "1er janvier 2026");
+});
+
+test("photo d'élu : aucune ombre sur l'image (Safari d'iPhone ne la découpe plus en rond)", () => {
+  const image = lire("src", "ui", "avatar.tsx").match(/<Image[\s\S]*?\/>/)[0];
+  assert.doesNotMatch(image, /OMBRE|shadow/i); assert.match(image, /borderRadius/);
+});
