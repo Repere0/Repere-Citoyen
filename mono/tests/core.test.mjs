@@ -867,3 +867,9 @@ test("regrouperParJour : les dossiers des séances d'un même texte, réunis san
   ]);
   assert.deepEqual(gs.map(g => g.dossiers), [["DLR5L17N1", "DLR5L17N2"], []]);
 });
+
+test("projet au code corrigé (#256) : l'écran dit le code publié et la correction", async () => {
+  const m = await import("../packages/core/src/index.js");
+  assert.match(m.noteRattachement({ code_publie: "92300" }), /code 92300, qui n'est celui d'aucune commune.*d'après le nom/);
+  assert.equal(m.noteRattachement({}), null);
+});
