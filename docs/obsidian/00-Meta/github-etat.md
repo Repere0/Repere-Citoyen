@@ -21,6 +21,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`7e609a7`](https://github.com/Repere0/Repere-Citoyen/commit/7e609a7f417e987c25831836fed48892c6cbc22b) 2026-12-24 — Merge pull request #252 from Repere0/feat/ma-commune-trois-chiffres
+- [`60bd5b1`](https://github.com/Repere0/Repere-Citoyen/commit/60bd5b15b76217c44a80383cf123d4cfffaab4a8) 2026-12-24 — Ma commune, ordinateur : trois chiffres, une tendance, un lien vers Finances
+- [`8782965`](https://github.com/Repere0/Repere-Citoyen/commit/8782965b9ca48e277f54a5a74598e61c929c1566) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`48f2130`](https://github.com/Repere0/Repere-Citoyen/commit/48f21303890832ef4eaea98338d1a467c876a28e) 2026-12-24 — Merge pull request #251 from Repere0/feat/squelettes-400ms
 - [`c4c61ad`](https://github.com/Repere0/Repere-Citoyen/commit/c4c61ad3760a725bfbc456c57dd79e63eff54f0c) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`3df94e6`](https://github.com/Repere0/Repere-Citoyen/commit/3df94e6b0e1ed3c2ead18f531fa1e6a43f038f18) 2026-12-24 — Merge pull request #106 from Repere0/feat/deliberations-epci
@@ -33,7 +36,4 @@ genere: true
 - [`b95b6ba`](https://github.com/Repere0/Repere-Citoyen/commit/b95b6bab53edaf0cd9db0ed59bb3b33be12286c3) 2026-12-24 — Squelettes : la place est tenue tout de suite, le gris n'apparaît qu'après 400 ms (porteur, P3)
 - [`bf7a8db`](https://github.com/Repere0/Repere-Citoyen/commit/bf7a8db2c1acf5eed8fd2f310e6d0f3d59ea84db) 2026-12-24 — Merge remote-tracking branch 'origin/main' into feat/jetons-et-etats
 - [`602fa18`](https://github.com/Repere0/Repere-Citoyen/commit/602fa1809e47931070e684a2d9921274b37294f9) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
-- [`3aab288`](https://github.com/Repere0/Repere-Citoyen/commit/3aab2884bcc8c6a8d7120bb0968a44255120e6bc) 2026-12-24 — Merge pull request #249 from Repere0/feat/outils-deux-colonnes
-- [`af29bb8`](https://github.com/Repere0/Repere-Citoyen/commit/af29bb8641df34ef8772394da4c20e9591b7011f) 2026-12-24 — [[0032-echelle-et-etats|ADR 0032]] acceptée : l'échelle 16/14 confirmée, un seul tableau d'états
-- [`983ad76`](https://github.com/Repere0/Repere-Citoyen/commit/983ad76f3f5a252ba7b8e2049b6d849593c07c44) 2026-12-24 — Délibérations de l'intercommunalité : le jeu du Val d'Essonne inscrit au registre, licence affichée
 
