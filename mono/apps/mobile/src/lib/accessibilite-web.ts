@@ -10,8 +10,8 @@ const HAUT = 72, BARRE = 104;
 export const REGLES_ACCESSIBILITE = [
   ":focus-visible{outline:2px solid var(--focus,currentColor)!important;outline-offset:2px!important}",
   /* Le conteneur que « Aller au contenu » reçoit n'est pas une commande : pas d'anneau autour de toute la page. */
-  '[role="main"]:focus-visible{outline:none!important}',
-  `[role="main"],[data-defilement]{scroll-padding:${HAUT}px 0 ${BARRE}px}`,
+  'main:focus-visible,[role="main"]:focus-visible{outline:none!important}',
+  `main,[role="main"],[data-defilement]{scroll-padding:${HAUT}px 0 ${BARRE}px}`,
   "input,textarea{min-width:0}",
   '@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}',
   'html[data-mouvement="reduit"] *{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}',

@@ -11,6 +11,7 @@
  * l'application : aucune requete vers un hote tiers. */
 import { lire as lireCommune } from "../lib/memoire";
 import { LienEvitement } from "../ui/reperes-web";
+import { poserImpressionWeb } from "../lib/impression-web";
 import { contrasteDemande, poserAccessibiliteWeb } from "../lib/accessibilite-web";
 import { AdresseCommune } from "../lib/adresse-web";
 import "../lib/donnees";
@@ -100,7 +101,7 @@ export default function Coquille() {
   const [demandee, setDemandee] = useState(false);
   /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, l'accueil EST l'onboarding (recherche au centre, tour
      guidé en 3 étapes, ui/bureau/) ; 02/12/2026 (D-1) : la première ouverture passe aussi par l'étape 1. */
-  useEffect(() => { poserStylesWeb(); poserClavierLiens(); }, []);
+  useEffect(() => { poserStylesWeb(); poserClavierLiens(); poserImpressionWeb(); }, []);
   /* 03/12/2026 (porteur, iPhone installé) : html et body prennent le fond du thème choisi ; sinon la zone de la barre
      d'accueil laissait voir du blanc sous l'application. Sans dépendance : couleurs change avec le thème, à chaque rendu. */
   useEffect(() => {

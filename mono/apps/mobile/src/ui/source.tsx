@@ -55,6 +55,9 @@ const ageDit = (s: InfoSource) => { const a = ageReleve(String(s.maj || s.releve
 const dateDite = (s: InfoSource) =>
   s.maj ? `Données publiées le ${dateFr(s.maj)}` : s.releve ? `Données relevées le ${dateFr(s.releve)}` : null;
 
+/* Sur le papier, la feuille ne s'ouvre pas : la source, sa date et son adresse s'écrivent (lib/impression-web.ts, 24/12/2026). */
+const imprimer = (s: InfoSource) => ({ dataSet: { source: `${ligneSource({ ...s, maj: undefined, mention: undefined })}${dateDite(s) ? ` · ${dateDite(s)}` : ""}${s.url ? ` · ${s.url}` : ""}` } } as object);
+
 /* `quoi` : quand une reponse s'appuie sur deux sources (« des comptes », « des élus »). */
 /* `court` : sur l'accueil, ou la pastille partage une ligne avec la question suivante ;
    `nom` y remplace « Source » quand une reponse en a deux (« ⓘ Comptes », « ⓘ Élus »). */
@@ -79,7 +82,7 @@ export function PastilleSource({ source, quoi, court, nom, citation }: { source:
         {/* Invariant 4 : un calcul se dit calcul, a l'oeil aussi, pas seulement
             au lecteur d'ecran ni derriere un geste. */}
         {/* 07/11/2026 : une forme pour toutes les sources, petit texte gris et icône de lien. */}
-        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+        <View {...imprimer(source)} style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
           <Ionicons name="link-outline" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
           <Text style={s.lien}>{libelle}</Text>
         </View>
@@ -100,7 +103,7 @@ export function BulleSource({ source, testID, citation }: { source: InfoSource |
       <Pressable testID={testID} onPress={() => setOuverte(true)} accessibilityRole="button"
         accessibilityLabel={`D'où vient cette information ? ${source.producteur}${date ? `. ${date}` : ""}`}
         style={({ pressed }) => [{ minWidth: CIBLE, minHeight: CIBLE, alignItems: "center", justifyContent: "center", marginRight: -PAS * 2 }, pressed && enfonce(true)]}>
-        <Ionicons name="information-circle-outline" size={24} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        <View {...imprimer(source)}><Ionicons name="information-circle-outline" size={24} color={couleurs.sourd} accessible={false} importantForAccessibility="no" /></View>
       </Pressable>
       <FeuilleSource source={source} visible={ouverte} onFermer={() => setOuverte(false)} citation={citation} />
     </>

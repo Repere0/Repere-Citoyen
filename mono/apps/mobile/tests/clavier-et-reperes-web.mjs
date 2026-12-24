@@ -68,6 +68,15 @@ for (const [u, bouton, nom] of [["/finances", p => p.getByRole("button", { name:
   await p.close(); }
 await tel.close();
 
+/* 2 ter. Sur ordinateur aussi : un titre principal et un repère de contenu (quatre écrans n'en avaient pas : « Aller au contenu » n'y menait nulle part). */
+const large = await ouvrir(1440, 900, "sombre");
+for (const u of ["/", "/chez-vous", "/qui-decide", "/a-venir", "/outils", "/scrutins", "/elus", "/dictionnaire", "/sources", "/senat-travaux"]) {
+  const p = await large.newPage(); await p.goto(URL_ + u, { waitUntil: "networkidle" }); await p.waitForTimeout(700);
+  const s = await p.evaluate(() => { const vis = e => e.getClientRects().length > 0 && !e.closest('[aria-hidden="true"]'); return [[...document.querySelectorAll("h1")].filter(vis).length, [...document.querySelectorAll('[role="main"]')].filter(vis).length]; });
+  dire(s[0] === 1 && s[1] === 1, `${u}, ordinateur : un titre principal et un repère de contenu (${s})`); await p.close();
+}
+await large.close();
+
 /* 3. Mode clair : l'anneau suit le thème. Contraste demandé au système : le texte secondaire prend la couleur du texte. */
 const clair = await ouvrir(390, 844, "clair"); { const p = await clair.newPage(); await p.goto(URL_ + "/reglages", { waitUntil: "networkidle" }); await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
   await p.waitForTimeout(300); const o = await p.evaluate(() => [document.activeElement.textContent.slice(0, 30), getComputedStyle(document.activeElement).outlineColor]); dire(o[1] === "rgb(24, 24, 27)", `mode clair : anneau sombre sur fond clair ${JSON.stringify(o)}`); } await clair.close();

@@ -107,8 +107,8 @@ export function AvecDonnees({ rendu }: { rendu: (r: Extract<EtatCommune, { pret:
   if (!choix) {
     return (
       <View style={[s.page, { paddingTop: PAS * 6 }]}>
-        <Vide icone="location-outline" titre="Aucune commune n'est choisie." corps="Revenez à l'accueil et tapez le nom de votre commune." />
-        <Bouton texte="Revenir à l'accueil" onPress={() => router.replace("/")} />
+        <Vide icone="location-outline" titre="Aucune commune n'est choisie." corps="Revenez à l'accueil et tapez le nom de votre commune."
+          action="Revenir à l'accueil" onAction={() => router.replace("/")} />
       </View>
     );
   }

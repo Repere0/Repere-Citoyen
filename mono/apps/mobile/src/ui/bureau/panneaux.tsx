@@ -24,12 +24,12 @@ export function EcranBureau({ children, testID = "page-bureau", defile = false }
   useTheme();
   const contenu = { width: "100%" as const, maxWidth: LARGEUR_MAX_BUREAU, alignSelf: "center" as const, paddingHorizontal: PAS * 8, paddingTop: PAS * 4, paddingBottom: PAS * 6, gap: PAS * 4 };
   if (defile) return (
-    <ScrollView {...MARQUE_DEFILEMENT} testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
       <View style={contenu}>{children}</View>
     </ScrollView>
   );
   return (
-    <View testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
+    <View role="main" testID={testID} style={{ flex: 1, minHeight: 0, backgroundColor: couleurs.sol }}>
       <View style={[contenu, { flex: 1, minHeight: 0 }]}>
         {children}
       </View>
