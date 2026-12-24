@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-24T20:45:24.434Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-24T22:26:35.306Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -1423,6 +1423,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.valence-en-brie.fr/2026/10/16/information-aux-habitants-inspection-aerienne-de-la-lgv/
   - Résumé : Nous vous informons que la société HYLIGHT, pour le compte de SNCF Réseau, réalisera une mission d’inspection aérienne de la ligne ferroviaire LGV Paris-Marseille, entre le 19 octobre et le […] The post INFORMATION AUX HABITANTS – INSPECTION AÉRIENNE DE LA LGV first appeared on Valence-en-Brie.
 
+## Varennes-sur-Seine (77482)
+
+- **Interventions urgentes de SAUR en 2027 : réglementation de la circulation et du stationnement**
+  - Date : 2026-12-15
+  - Lien : https://varennes-sur-seine.fr/non-classe/interventions-urgentes-de-saur-en-2027-reglementation-de-la-circulation-et-du-stationnement/
+  - Résumé : 
+
+- **Arrêté municipal – obligation de ramasser les déjections canines**
+  - Date : 2026-12-15
+  - Lien : https://varennes-sur-seine.fr/non-classe/arrete-municipal-obligation-de-ramasser-les-dejections-canines/
+  - Résumé : 
+
+- **Mise à disposition du rapport du commissaire enquêteur – Pont-rail de Varennes-sur-Seine**
+  - Date : 2026-02-11
+  - Lien : https://varennes-sur-seine.fr/non-classe/mise-a-disposition-du-rapport-du-commissaire-enqueteur-pont-rail-de-varennes-sur-seine/
+  - Résumé : 
+
 ## Varreddes (77483)
 
 - **Programme hebdomadaire des activités associatives – 2026-2027**
@@ -1626,6 +1643,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2025-01-20
   - Lien : https://autouillet.fr/2025/01/actualites-2025/
   - Résumé : RECENSEMENT 2025 RÉCEPTION VŒUX DU MAIRE 2024 – 05 janvier 2024
+
+## Bazoches-sur-Guyonne (78050)
+
+- **Musée d’ART NAIF de VICQ**
+  - Date : 2026-12-04
+  - Lien : https://bazoches-sur-guyonne.fr/2026/12/04/musee-dart-naif-de-vicq/
+  - Résumé : Venez découvrir la nouvelle exposition temporaire du Musée d’Art Naïf de Vicq Couleurs de la Nature Nature de la Couleur, visible jusqu’au 28 avril 2027. Musée ouvert de 14 h à 18 h, les mercredis, samedis, dimanches.
+
+- **ENQUETE SUR LE RESEAU DE BUS EN IDF**
+  - Date : 2026-11-10
+  - Lien : https://bazoches-sur-guyonne.fr/2026/11/10/enquete-sur-le-reseau-de-bus-en-idf/
+  - Résumé : Le 9 juin dernier, lors des Assises des maires d’Île-de-France, Valérie Pécresse, Présidente d’Île-de-France Mobilités, a annoncé le lancement du Plan Bus 2, qui vise à améliorer la qualité de service et à faire évoluer le réseau de bus pour mieux répondre aux besoins et aux usages des Franciliens.
+
+- **FERMETURE A13 DU 16 NOVEMBRE 2026 À FIN AOÛT 2027**
+  - Date : 2026-11-04
+  - Lien : https://bazoches-sur-guyonne.fr/2026/11/04/fermeture-a13-du-16-novembre-2026-a-fin-aout-2027/
+  - Résumé : Les travaux de confortement du tube nord du tunnel de Saint-Cloud nécessitent la fermeture de l’A13 au niveau du tunnel dans le sens Paris-province du 16 novembre 2026 jusqu’à fin août 2027. Retrouvez toutes les informations en cliquant ICI.
 
 ## Boinville-le-Gaillard (78071)
 
@@ -2831,23 +2865,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.savigny.org/actualites/travaux-ligne-c-preparez-votre-voyage/
   - Résumé : En décembre, des travaux et des adaptations de l’offre de transport entraîneront des perturbations sur la ligne C du RER. Retrouvez les dates des interruptions de circulation et les solutions alternatives pour préparer vos déplacements, notamment pendant les fêtes de fin d’année.
 
-## Le Val-Saint-Germain (91630)
-
-- **🗞️ La communication au Val Saint Germain**
-  - Date : 2025-10-04
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
-  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
-
-- **Affaire du Marais, suite !!!**
-  - Date : 2025-08-05
-  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
-  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
-
-- **🚨 Une partie du hameau du Marais en souffrance !**
-  - Date : 2025-07-06
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
-  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
-
 ## Vert-le-Petit (91649)
 
 - **Entretien de la rivière Essonne : donnez votre avis**
@@ -3106,6 +3123,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-22
   - Lien : https://www.stains.fr/actualites/citoyennete-des-enfants-stanois-temoignent-a-lassemblee-nationale/
   - Résumé : Après un travail d’un an et demi mené par la députée avec les enfants du territoire, Soumya Bourouaha a reçu des délégations à l’Assemblée nationale,…
+
+## Créteil (94028)
+
+- **Bouger pour sa santé !**
+  - Date : 2026-12-24
+  - Lien : https://www.ville-creteil.fr/bouger-pour-sa-sante-a-tout-age
+  - Résumé : Le service Prévention santé et Handicap du CCAS de Créteil met en place deux programmes gratuits d’activité physique adaptée, soutenus par l’Agence régionale de santé d’Île-de-France, afin de reprendre une activité physique régulière ! Des programmes sur-mesure toute l’année.
+
+- **Vents violents et orages : le Val-de-Marne est placé en vigilance jaune**
+  - Date : 2026-12-18
+  - Lien : https://www.ville-creteil.fr/vents-violents-le-val-de-marne-est-place-en-vigilance-jaune
+  - Résumé : Météo France a placé le département du Val-de-Marne en vigilance jaune pour le phénomène de vents violents , demain samedi 19 décembre 2026 entre 7h et 17h. En effet, les fortes rafales et les pluies soutenues attendues sur l'ouest devraient s'étendre en Île-de-France.
+
+- **C.A. DANSE : Workshop modern jazz**
+  - Date : 2026-12-16
+  - Lien : https://www.ville-creteil.fr/ca-danse-workshop-modern-jazz
+  - Résumé : A. Danse vous propose des cours les 8 et 9 février de 19h à 21h, inscrivez-vous !
 
 ## Fresnes (94034)
 
