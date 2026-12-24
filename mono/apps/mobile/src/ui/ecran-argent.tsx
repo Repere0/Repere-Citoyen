@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien, lienBloc } from "../lib/adresse-web";
 import { Stack, useLocalSearchParams } from "expo-router";
-import {
+import { tendanceDepenses,
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
   evolution, exercicesEcartes, financementProjet, INTRO_EVOLUTION, introRapports, montantCourt, noteRattachement,
   NOTE_EVOLUTION, NOTE_FINANCEMENT, nomDispositif, parHabitant, partReperee, perimetreChange, phraseEcartes,
@@ -191,7 +191,9 @@ export default function Argent() {
       /* V54 : tendance par habitant d'un exercice a l'autre (calcul Repere, annonce comme tel).
          Absente si l'exercice precedent n'est pas publie (exercicePrecedent renvoie null). */
       const precedent = ex && d.fiche && d.fiche.comptes ? exercicePrecedent(d.fiche.comptes, ex.an) : null;
-      const tendancePct = hab && hab.depenses !== null && precedent && precedent.hab.depenses !== null && precedent.hab.depenses > 0
+      /* 24/12/2026 : même règle que « Ma commune » (tendanceDepenses) ; après une fusion de communes, aucun pourcentage. */
+      const comparable = !!ex && !!tendanceDepenses(d.fiche, (r.index && r.index.agregats) || [], ex.an)?.calcul;
+      const tendancePct = comparable && hab && hab.depenses !== null && precedent && precedent.hab.depenses !== null && precedent.hab.depenses > 0
         ? Math.round(((hab.depenses - precedent.hab.depenses) / precedent.hab.depenses) * 1000) / 10 : null;
       const rap = (re: RegExp) => rr.find(o => re.test(o.v));
       const ecartes = exercicesEcartes(d.fiche, ex);

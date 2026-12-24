@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
+import { ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, troisChiffres, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
@@ -30,6 +30,7 @@ import { Decideurs } from "../decideurs";
 import { DateDonnee } from "../fraicheur";
 import { PastilleSource } from "../source";
 import { BarreBudget } from "../visuels";
+import { useMoyenneDepenses } from "../../lib/moyenne";
 import { EnClair } from "./tableau-de-bord";
 import { Colonnes, EcranBureau, Panneau, useFiletCarte } from "./panneaux";
 import { niveauTitre } from "../titre";
@@ -55,12 +56,22 @@ function Bouton({ texte, aller }: { texte: string; aller: () => void }) {
   );
 }
 
-/* Une donnée sur une ligne : libellé à gauche, valeur à droite. Une valeur non publiée le dit (invariant 5), jamais 0. */
-function Tuile({ cle, valeur, testID, mot }: { cle: string; valeur: number | null; testID?: string; mot?: string }) {
+/* UN CHIFFRE ET SA PHRASE (24/12/2026). Le titre nomme, la phrase dit l'année, la commune et ce que le montant mesure. */
+const MOT: Record<string, string> = { investissement: "investissement", dette: "encours de dette" };
+function Chiffre({ cle, titre, valeur, phrase, heros, tendance }: { cle: string; titre: string; valeur: string; phrase: string; heros: boolean; tendance: { texte: string; lu: string; calcul: boolean } | null }) {
   return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 3, paddingVertical: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}><Text style={TYPO.corps}>{cle}</Text>{mot ? <InfoBulle mot={mot} /> : null}</View>
-      <Text style={[TYPO.section, { fontFamily: POLICE.donneeForte, fontVariant: ["tabular-nums"] }]}>{valeur === null ? "Non publié" : `${valeur.toLocaleString("fr-FR")} €`}</Text>
+    <View testID={`chiffre-${cle}`} style={{ gap: PAS }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+        <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{titre} par habitant</Text>
+        {MOT[cle] ? <InfoBulle mot={MOT[cle]} /> : null}
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: PAS * 4 }}>
+        <Text testID={heros ? "chiffre-heros" : undefined} style={heros
+          ? { fontFamily: POLICE.donneeForte, fontSize: 56 /* hors échelle : chiffre héros du bureau, porteur 03/12/2026 */, lineHeight: 62, letterSpacing: -1.8, color: couleurs.encre, fontVariant: ["tabular-nums"] }
+          : TYPO.stat}>{valeur}</Text>
+        {tendance ? <Text role="group" testID="tendance-depenses" accessibilityLabel={tendance.lu} style={[TYPO.note, { flexShrink: 1 }]}><Text style={{ color: couleurs.encre, fontFamily: POLICE.texteGras }}>{tendance.texte}</Text>{tendance.calcul ? " (calcul Repère)" : ""}</Text> : null}
+      </View>
+      <Text testID={`phrase-${cle}`} style={TYPO.note}>{phrase}</Text>
     </View>
   );
 }
@@ -120,6 +131,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   const depIndex = departementDeIndex(r.index, d.dep);
   const hab = d.exercice ? parHabitant(d.exercice.ex) : null;
   const parts = d.exercice ? repartitionDepenses(d.exercice.ex) : null;
+  const moyenne = useMoyenneDepenses(r.index as never, d.dep, d.exercice ? d.exercice.an : null);
+  const budget = troisChiffres(d.fiche, d.exercice, r.index?.agregats || [], nom, { insee: choix ? choix.insee : null, moyenne });
   const maire = d.fiche && d.fiche.maire && d.fiche.maire.nom ? d.fiche.maire.nom : null;
   const vote = d.dernierVote;
   const { faits, sources } = repereDuJourPour(r, nom, choix ? choix.insee : "", "france");
@@ -162,29 +175,24 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
         {/* 2. L'ARGENT */}
         <Panneau statique testID="panneau-budget">
           <Titre texte={d.exercice ? `Le budget ${de(nom)}, ${d.exercice.an}` : `Le budget ${de(nom)}`} />
-          {d.exercice && hab && hab.depenses !== null ? (
+          {budget && budget.chiffres.length ? (
             <>
-              <View>
-                <Text testID="chiffre-heros" style={{ fontFamily: POLICE.donneeForte, fontSize: 56 /* hors échelle : chiffre héros du bureau, porteur 03/12/2026 */, lineHeight: 62, letterSpacing: -1.8, color: couleurs.encre, fontVariant: ["tabular-nums"] }}>
-                  {hab.depenses.toLocaleString("fr-FR")}{" "}€
-                </Text>
-                <Text style={[TYPO.corps, { color: couleurs.sourd }]}>dépensés par habitant en {d.exercice.an}</Text>
-              </View>
-              {parts ? <BarreBudget parts={parts} /> : null}
-              {/* V10 P0-2 bis (15/12/2026, audit § 4.4 bis) : recettes et investissement sont des FLUX d'une année, la dette un
-                  STOCK. Trois lignes identiques « Par habitant, en 2025 » les faisaient comparer ; les libellés le disent
-                  désormais, sans ligne de plus (la carte tient à 1 440 x 900). Les deux flux d'abord, la dette ensuite. */}
-              <Text style={TYPO.note}>Par habitant, d'après les comptes {d.exercice.an} :</Text>
-              <View style={{ marginTop: -PAS * 3 }}>
-                <Tuile testID="tuile-recettes" cle="Recettes de l'année" valeur={hab.recettes} />
-                <Tuile cle="Investissement de l'année" mot="investissement" valeur={hab.investissement} />
-                <Tuile testID="tuile-dette" cle="Dette restant à rembourser" mot="encours de dette" valeur={hab.dette} />
-              </View>
+              {/* 24/12/2026 (porteur, P3) : trois chiffres, une tendance, un lien vers Finances. Chaque chiffre a sa phrase et son année
+                  (@repere/core, trois-chiffres.js) ; un chiffre non publié se dit, jamais « 0 € ». Les recettes et « Sur 100 € »
+                  sont dans Finances et dans l'accordéon. */}
+              {budget.chiffres.map((c, i) => <Chiffre key={c.cle} cle={c.cle} titre={c.titre} valeur={c.valeur} phrase={c.phrase} heros={i === 0 && c.cle === "depenses"}
+                tendance={c.cle === "depenses" ? budget.tendance : null} />)}
+              {budget.manque ? (
+                <Pressable testID="chiffre-manquant" onPress={() => router.push({ pathname: "/finances", params: { detail: "1" } })} accessibilityRole="link" accessibilityLabel={`${budget.manque} Voir Finances`}
+                  style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]}>
+                  <Text style={TYPO.corps}>{budget.manque} <Text style={TYPO.lien}>Voir Finances</Text></Text>
+                </Pressable>
+              ) : null}
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
               <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
-                {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
+                <PastilleSource court source={srcComptes(d)} />
               </View>
             </>
           ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
@@ -202,6 +210,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <Ionicons name="chevron-forward" size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </Pressable>
           ) : null}>
+          {parts ? <BarreBudget parts={parts} /> : null}
           {d.exercice && hab && hab.depenses !== null ? <Evolution comptes={d.fiche?.comptes} /> : null}
           {d.exercice && hab && hab.depenses !== null ? <EnClair mot="investissement" texte="Investir, ça veut dire quoi ?" /> : null}
           {projets.length ? (
@@ -218,7 +227,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
             </View>
           ) : null}
           </Details> : null}
-          <Bouton texte="Le budget en détail (évolution, recettes, médiane)" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
+          <Bouton texte="Le budget en détail" aller={() => router.push({ pathname: "/finances", params: { detail: "1" } })} />
         </Panneau>
 
         {/* 3. CE QUI SE PASSE (porteur, 08/12/2026 : l'actu à droite) : le Repère du jour d'abord, puis la ville, puis le Parlement. */}
