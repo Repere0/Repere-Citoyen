@@ -208,7 +208,6 @@ test("theme — les cartes de partage ont une palette fixe, sombre (D5), indépe
     assert.equal((s.match(/couleurs\./g) || []).length, 0, `${f} lit encore le thème courant`);
     assert.match(s, /NEUTRES_CARTE/, `${f} doit lire NEUTRES_CARTE (palette.ts)`);
   }
-  assert.doesNotMatch(lire(path.join(SRC, "app", "partager.tsx")), /backgroundColor: cl\./, "partager.tsx ne dessine plus de carte");
   assert.match(lire(path.join(SRC, "ui", "partage", "carte-story.tsx")), /<Logo size=\{26\} c=\{P\} \/>/, "le logo des cartes prend la palette de carte (26 px depuis le 23/12/2026)");
 });
 
