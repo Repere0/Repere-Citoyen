@@ -21,6 +21,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6ec452f`](https://github.com/Repere0/Repere-Citoyen/commit/6ec452f0e24489a8bbd739d7114786374237bb82) 2026-12-24 — Collecte du 24/12/2026
+- [`6df95dc`](https://github.com/Repere0/Repere-Citoyen/commit/6df95dc716d9b0d313ab2f4a8e211dae762a58f1) 2026-12-24 — Coffre Obsidian : synchro du 25/12/2026
 - [`ccd724c`](https://github.com/Repere0/Repere-Citoyen/commit/ccd724ccb31033937b212601061002d0941f9ec2) 2026-12-24 — Merge pull request #265 from Repere0/feat/page-elections
 - [`1bbf32d`](https://github.com/Repere0/Repere-Citoyen/commit/1bbf32d21c9ab55224158ea2e4b929b1753fb95c) 2026-12-24 — Coffre Obsidian : synchro du 25/12/2026
 - [`b95d142`](https://github.com/Repere0/Repere-Citoyen/commit/b95d142fc5f78838027bdfd3c7ec7a9fa607386c) 2026-12-24 — Merge pull request #262 from Repere0/fix/commune-sans-maire
@@ -34,6 +36,4 @@ genere: true
 - [`3308649`](https://github.com/Repere0/Repere-Citoyen/commit/3308649463b4cc244361375153b245a906ae1cbe) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 - [`ad0bb6a`](https://github.com/Repere0/Repere-Citoyen/commit/ad0bb6a5f75ba704365b1f2048d4ab022a385a6e) 2026-12-24 — Fusion de main (Paris en 17 unités)
 - [`128e5d4`](https://github.com/Repere0/Repere-Citoyen/commit/128e5d494aa7c4cc290da820ec840d24760c7119) 2026-12-24 — Merge pull request #261 from Repere0/feat/paris-17
-- [`f7f5024`](https://github.com/Repere0/Repere-Citoyen/commit/f7f50246e7824cb7a034d7b19d32ae428698aa96) 2026-12-24 — Page Élections : les dates et les démarches du vote, sans candidat
-- [`bbca6af`](https://github.com/Repere0/Repere-Citoyen/commit/bbca6af9697e31ef432b2f8caee2939579af243e) 2026-12-24 — Coffre Obsidian : synchro du 24/12/2026
 
