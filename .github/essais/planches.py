@@ -18,12 +18,7 @@ def planche(nom, T, W, H, C):
         except Exception as e: dr.text((x + 3, y + 40), "illisible", fill="red")
     b = io.BytesIO(); im.save(b, "JPEG", quality=74); t = base64.b32encode(b.getvalue()).decode()
     for q in range(0, len(t), 4000): print("IMG", nom, t[q:q + 4000])
-C = "https://commons.wikimedia.org/w/api.php?format=json&action=query&"
-V = json.load(open(".github/essais/choix.json")); T = []
-for k, t in V.items():
-    r = lire(C + "prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=330&titles=" + urllib.parse.quote("File:" + t))
-    for x in r["query"]["pages"].values():
-        if "imageinfo" not in x: print("ABSENT", k, t); continue
-        md = x["imageinfo"][0]["extmetadata"]; print("CHOIX", k, "|", md.get("LicenseShortName", {}).get("value"), "|", bool(md.get("Artist")), "|", x["title"], "|", re.sub("<[^>]+>", "", md.get("ImageDescription", {}).get("value", ""))[:160].replace("\n", " "))
-        T.append((k + " " + t[:30], brut(x["imageinfo"][0]["thumburl"])))
-for q in range(0, len(T), 6): planche(f"C{q//6}", T[q:q + 6], 330, 400, 3)
+T = []
+for k, p in sorted((lire(B + "photos-elus/46.json").get("photos") or {}).items()) + [("S:" + x, lire(B + f"senat/photos/{x}.json").get("photo")) for x in ("04008A", "14255U")]:
+    if p: print("INDEX", 0, k, "x |", p["page"]); T.append((k, base64.b64decode(p["data"].split(",", 1)[1])))
+planche("Z", T, 170, 215, 4)
