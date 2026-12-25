@@ -422,6 +422,11 @@ Ne pas reproposer sans argument neuf.
   « éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur » (LCEN,
   art. 1-1, II), sans quoi elles seraient inexactes. `conformite.test.mjs` garde les deux textes identiques et sans nom.
 
+- **Un fil d'actualité choisi à la main** (porteur, 26/12/2026). La page « Actualités » montrait huit textes retenus à la main, le dernier du
+  14 août : une sélection est déjà un point de vue. Retirés avec elle : l'actualité locale rédigée (fichier supprimé) et les faits de la rédaction
+  dans Pour vous, Dernières publications, la semaine et les alertes. Restent le flux RSS officiel des mairies (ADR 0007, automatique) et
+  l'explication relue jointe à un scrutin ouvert. Garde : `campagne-2027.test.mjs`. `/actus` mène au Parlement.
+
 ---
 
 ## 11. Ce qui dort

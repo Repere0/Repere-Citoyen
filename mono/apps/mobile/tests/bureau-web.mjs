@@ -224,7 +224,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
 {
   for (const [larg, mode] of [[1440, "sombre"], [1024, "clair"]]) {
     const { contexte, page, erreurs } = await ouvrir(larg, 900, { prenom: "Test", animationsReduites: true, mode, alertes: [] }, { d: "77", c: "77284" });
-    for (const chemin of ["/", "/chez-vous", "/qui-decide", "/scrutins", "/quiz", "/outils", "/elus", "/actus", "/a-venir", "/sources", "/presidentielle-2027"]) {
+    for (const chemin of ["/", "/chez-vous", "/qui-decide", "/scrutins", "/quiz", "/outils", "/elus", "/a-venir", "/sources", "/presidentielle-2027"]) {
       await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
       const [l, f] = await page.evaluate(() => [Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), window.innerWidth]);
       verifier(l <= f, `${larg} px, ${chemin} : aucun défilement horizontal (${l} px pour ${f})`);
@@ -235,7 +235,7 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     const attendu = mode === "sombre" ? "rgb(250, 250, 250)" : "rgb(0, 0, 0)";
     verifier(anneau === attendu, `${mode} : l'anneau du logo a la couleur du texte (${anneau}, attendu ${attendu})`);
     if (larg === 1440) {
-      verifier(await page.getByTestId("explorer-sujet").count() === 6, `Explorer : six sujets (${await page.getByTestId("explorer-sujet").count()})`);
+      verifier(await page.getByTestId("explorer-sujet").count() === 5, `Explorer : cinq sujets (${await page.getByTestId("explorer-sujet").count()})`);
       const ombres = await page.locator("[data-carte]").evaluateAll(es => es.filter(e => getComputedStyle(e).boxShadow !== "none").length);
       verifier(ombres >= 5, `les cartes du cockpit ont une ombre (${ombres})`);
       await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);

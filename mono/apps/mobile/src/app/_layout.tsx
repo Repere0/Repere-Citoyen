@@ -171,7 +171,7 @@ export default function Coquille() {
                 <Stack.Screen name="dictionnaire" options={{ title: "Dictionnaire citoyen" }} />
                 <Stack.Screen name="procedure" options={{ title: "La procédure" }} />
                 <Stack.Screen name="annuaire-fiche" options={{ title: "Élu" }} />
-                <Stack.Screen name="actus" options={{ title: "Actualités" }} />
+                <Stack.Screen name="actus" options={{ title: "Parlement" }} />
                 <Stack.Screen name="confort-lecture" options={{ title: "Confort de lecture" }} />
                 <Stack.Screen name="reglages" options={{ title: "Réglages" }} />
                 <Stack.Screen name="avis" options={{ title: "Donner mon avis" }} />

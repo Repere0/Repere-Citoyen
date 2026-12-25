@@ -1,6 +1,6 @@
 /* BRIEFING DE LA SEMAINE (porteur, 09/12/2026, lot 2 de la V2) : l'écran « Cette semaine », ouvert depuis le Calendrier.
- * Fichiers simulés aux dates de la semaine (heure de Paris) : 4 votes récents, une délibération de Melun, un budget du
- * fil, un vote trop ancien. La règle fixe garde 5 éléments, dont la délibération et le budget, et elle est écrite.
+ * Fichiers simulés aux dates de la semaine (heure de Paris) : 4 votes récents, une délibération de Melun, un
+ * vote trop ancien, un fait choisi à la main (qui ne doit pas paraître). La règle garde 5 éléments, dont la délibération, et elle est écrite.
  * Sans rien de récent : une phrase vraie, aucune liste vide (invariant 5).
  * Usage : node apps/mobile/tests/briefing-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
@@ -10,6 +10,7 @@ let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
 const jour = n => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(Date.now() - n * 864e5));
 const SCRUTINS = { scrutins: [1, 2, 3, 4].map(n => ({ n: String(4000 + n), d: jour(n % 2), t: `Scrutin public numéro ${n} sur le projet de loi` })).concat([{ n: "3990", d: jour(9), t: "Scrutin ancien" }]) };
+/* Un fil choisi à la main, servi exprès : il ne doit plus apparaître (porteur, 26/12/2026). */
 const EVENEMENTS = { r: [{ id: "budget-test", d: jour(3), t: "Le budget primitif du département est voté" }] };
 const DELIB = { v: 1, maj: jour(0), source: { producteur: "Test", schema: "scdl" }, decisions: [{ id: "d1", insee: "77288", date: jour(2), numero: "2026-120", sujet: "Approbation du plan local d'urbanisme", matiere: null, lien_source: null, jeu: null }] };
 const navigateur = await chromium.launch();
@@ -30,10 +31,10 @@ for (const avec of [true, false]) {
     await ctx.route(/\/data\/deliberations\/77\.json/, r => r.fulfill({ status: 404, body: "" }));
     await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
     const b = await page.getByTestId("bandeau-semaine").innerText().catch(() => "");
-    verifier(/^CETTE SEMAINE · 5 PUBLICATIONS\nVote à l'Assemblée, /.test(b), `accueil : le bandeau « Cette semaine » en tête (${b.replace(/\n/g, " | ")})`);
+    verifier(/^CETTE SEMAINE · 4 PUBLICATIONS\nVote à l'Assemblée, /.test(b), `accueil : le bandeau « Cette semaine » en tête (${b.replace(/\n/g, " | ")})`);
     verifier(await page.getByRole("button", { name: "Ouvrir le Repère du jour" }).count() === 0, "accueil du téléphone : plus de bandeau du Repère du jour");
     const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
-    verifier(h > 0 && h <= 2 * 844, `accueil de Melun avec 5 publications : 2 écrans au plus (${h} px)`);
+    verifier(h > 0 && h <= 2 * 844, `accueil de Melun avec 4 publications : 2 écrans au plus (${h} px)`);
     await page.getByTestId("bandeau-semaine").click(); await page.waitForTimeout(2000);
     verifier(/\/semaine$/.test(page.url()), "le bandeau ouvre « Cette semaine »");
     await ctx.unroute(/\/data\/deliberations\/77\.json/);
@@ -54,7 +55,7 @@ for (const avec of [true, false]) {
   if (avec) {
     verifier(n === 5, `5 éléments au plus (${n})`);
     verifier(textes.some(t => /^Délibération/.test(t) && /plan local d'urbanisme/.test(t)), "la délibération de la commune a sa place malgré 4 votes plus récents");
-    verifier(textes.some(t => /^Budget/.test(t)), "le budget du fil a sa place");
+    verifier(!textes.some(t => /budget primitif du département/.test(t)), "le fil choisi à la main n'apparaît pas");
     verifier(!textes.some(t => /Scrutin ancien/.test(t)), "rien d'avant les 7 derniers jours");
     verifier(textes.every(t => /\d{1,2}(er)? [a-zéû]+ 20\d\d/.test(t)), "chaque élément porte sa date en toutes lettres");
     verifier(/Rien n'est classé par importance/.test(await page.getByTestId("briefing-regle").innerText()), "la règle est écrite à l'écran");

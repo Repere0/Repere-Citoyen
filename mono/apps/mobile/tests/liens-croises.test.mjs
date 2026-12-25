@@ -17,8 +17,8 @@ test("chaque lien interne mène à un écran qui existe", () => {
   assert.deepEqual(morts, []);
 });
 test("aucune page orpheline : chaque écran reçoit au moins un lien d'un autre", () => {
-  /* Les onglets sont atteints par la barre ; /argent et /partager redirigent (liens déjà partagés) ; /dev-impact est un banc d'essai interne. */
-  const HORS = ["/", "/chez-vous", "/qui-decide", "/finances", "/a-venir", "/outils", "/argent", "/partager", "/dev-impact"];
+  /* Les onglets sont atteints par la barre ; /argent, /partager et /actus redirigent (liens déjà partagés) ; /dev-impact est un banc d'essai interne. */
+  const HORS = ["/", "/chez-vous", "/qui-decide", "/finances", "/a-venir", "/outils", "/argent", "/partager", "/actus", "/dev-impact"];
   const orphelins = ECRANS.filter(e => !HORS.includes(e) && !textes.some(([p, t]) => !p.endsWith(`app${e}.tsx`) && !/app\/_layout\.tsx$|lib\/pages\.ts$|ui\/retour\.tsx$/.test(p) && new RegExp(`["'\`]${e}["'\`?#]`).test(t)));
   assert.deepEqual(orphelins, []);
 });

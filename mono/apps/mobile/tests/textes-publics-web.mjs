@@ -16,7 +16,7 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
   await a("/neutralite-2027"); const n = await page.getByTestId("texte-neutralite-2027").innerText();
   ok(/Ce que Repère fait[\s\S]*Ce que Repère refuse[\s\S]*Comment Repère corrige[\s\S]*Si un candidat cite Repère/.test(n), `${t} : l'engagement de neutralité, en entier`);
   await a("/charte-de-refus"); const c = await page.getByTestId("texte-charte-de-refus").innerText();
-  ok(/9\./.test(c) && !/10\./.test(c) && /juriste avant sa publication définitive/.test(c), `${t} : neuf refus, le dixième à part`);
+  ok(/10\./.test(c) && !/11\./.test(c) && /juriste avant sa publication définitive/.test(c), `${t} : dix refus, le onzième à part`);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${t} : rien ne déborde`);
   for (const u of ["/chez-vous", "/scrutins", "/sources", "/faq", "/reglages", "/confidentialite", "/outils", "/finances"]) {
     await a(u); const l = page.locator('[data-testid="liens-textes"]:visible').last();

@@ -362,7 +362,6 @@ const SUJETS_EXPLORER: { texte: string; chemin: string; icone: keyof typeof Ioni
   { texte: "Mon budget", chemin: "/chez-vous", icone: "wallet-outline" },
   { texte: "Les votes", chemin: "/scrutins", icone: "megaphone-outline" },
   { texte: "Les élus", chemin: "/elus", icone: "people-outline" },
-  { texte: "Les lois en cours", chemin: "/actus", icone: "document-text-outline" },
   { texte: "Qui décide", chemin: "/qui-decide", icone: "git-network-outline" },
   { texte: "Présidentielle 2027", chemin: "/presidentielle-2027", icone: "flag-outline" },
 ];
