@@ -240,7 +240,7 @@ export default function Elus() {
                 { icone: "home-outline", texte: "Les maires, adjoints et conseillers municipaux, et les conseillers départementaux et régionaux : leurs données sont rangées par département et ne sont pas encore dans l'annuaire." },
                 { icone: "flag-outline", texte: "Le groupe politique est publié pour les députés (table de l'Assemblée nationale) et les sénateurs (Sénat), pas pour les exécutifs régionaux." },
                 { icone: "location-outline", texte: "Sénateurs : la liste publiée par le Sénat ne donne pas leur département. On les trouve par leur nom ou leur groupe ; leur circonscription est écrite sur leur fiche." },
-                { icone: "image-outline", texte: "Photos : Wikimedia Commons, sous licence libre. L'auteur et la licence de chaque photo sont sur la fiche de l'élu. Sans photo libre, les initiales." },
+                { icone: "image-outline", texte: "Photos : Wikimedia Commons, sous licence libre, relues, sans logo ni scène de parti. L'auteur et la licence de chaque photo sont sur la fiche de l'élu. Sans photo libre, les initiales." },
               ]} />
             </View>
           ) : undefined
