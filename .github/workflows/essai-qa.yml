@@ -16,6 +16,8 @@ jobs:
         with: { node-version: "22" }
       - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56.1 && npx playwright install --with-deps chromium >/dev/null
       - run: cp .github/essais/qa.mjs /tmp/pw/ && cp mono/scripts/photos-relues.json /tmp/pw/ && cd /tmp/pw && mkdir cap && node qa.mjs
+      - if: always()
+        run: pip install --quiet --break-system-packages pillow && python3 .github/essais/planches.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: captures, path: /tmp/pw/cap }
