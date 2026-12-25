@@ -9,10 +9,16 @@ genere: true
 
 ### PR ouvertes
 
-- [#277](https://github.com/Repere0/Repere-Citoyen/pull/277) Collecte quotidienne : 60 minutes au lieu de 30
+- [#279](https://github.com/Repere0/Repere-Citoyen/pull/279) Fiches en quatre temps, qui décide par sujet, état des données, liens entre pages
+- [#278](https://github.com/Repere0/Repere-Citoyen/pull/278) Aides de la Région et consultations nationales
 
 ### Issues ouvertes
 
+- [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
+- [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
+- [#282](https://github.com/Repere0/Repere-Citoyen/issues/282) Janvier 2027 : accessibilité, contrôle manuel
+- [#281](https://github.com/Repere0/Repere-Citoyen/issues/281) Janvier 2027 : deux catégories de retour, sans traceur
+- [#280](https://github.com/Repere0/Repere-Citoyen/issues/280) Janvier 2027 : tests avec cinq personnes, six tâches
 - [#247](https://github.com/Repere0/Repere-Citoyen/issues/247) Accessibilité P4 : documenter les composants du système de design
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
@@ -21,7 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2f023b8`](https://github.com/Repere0/Repere-Citoyen/commit/2f023b86ca774fe220acfb58a1b83f45786fb24f) 2026-12-25 — Merge pull request #277 from Repere0/fix/collecte-duree
+- [`1022316`](https://github.com/Repere0/Repere-Citoyen/commit/1022316b01d81e949ce8a78271b46bf2cce7cb85) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`b7de95c`](https://github.com/Repere0/Repere-Citoyen/commit/b7de95c3948b3579c1dbebde05b577bb0e3164ab) 2026-12-25 — Merge pull request #276 from Repere0/fix/votes-de-chaque-depute
+- [`485ee6d`](https://github.com/Repere0/Repere-Citoyen/commit/485ee6d85d2be0a314ca99d62b690cda178c1f5f) 2026-12-25 — Collecte quotidienne : 60 minutes au lieu de 30 ; trois des six dernières ont été coupées
 - [`312cd9c`](https://github.com/Repere0/Repere-Citoyen/commit/312cd9c331cc2291e4a3359aeea738e24e9ecb08) 2026-12-25 — Fil d'Ariane : chaque étape fait au moins 48 px de large
 - [`ba08f2e`](https://github.com/Repere0/Repere-Citoyen/commit/ba08f2e49c25904ef8af7856c1f3641bba8da42c) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`7c1f3fa`](https://github.com/Repere0/Repere-Citoyen/commit/7c1f3fa139732daeb1133c0638c51a7f9c63abd1) 2026-12-25 — Fiche d'élu : pourquoi il n'y a pas de photo, dit exactement
@@ -33,7 +42,4 @@ genere: true
 - [`cdecc5a`](https://github.com/Repere0/Repere-Citoyen/commit/cdecc5ac5a3c927dbbc98a89ac1a381daafec722) 2026-12-25 — Merge branch 'docs/adr-0037' into feat/candidats-dates-histoire
 - [`5f36fdb`](https://github.com/Repere0/Repere-Citoyen/commit/5f36fdb17d80d1362bf09a5e45e9b90154cd4c70) 2026-12-25 — [[0038-liste-des-candidats-declares|ADR 0038]] (proposée) : la liste des candidats déclarés, cadrage de neutralité
 - [`6d9dc7e`](https://github.com/Repere0/Repere-Citoyen/commit/6d9dc7eeca683ed7bdf1f43c1f3e45741e4d543c) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`6f1a93a`](https://github.com/Repere0/Repere-Citoyen/commit/6f1a93aff1d893aeda25e2c7789e33f1970c354b) 2026-12-25 — Merge pull request #269 from Repere0/feat/hub-2027
-- [`5e54390`](https://github.com/Repere0/Repere-Citoyen/commit/5e5439002f8d20b0da27b5096c362c12ec7a3d96) 2026-12-25 — Contrôle de fraîcheur : la phrase des candidats se lit sur sa page ; l'illustration d'attente, sans usage, est retirée
-- [`bacf946`](https://github.com/Repere0/Repere-Citoyen/commit/bacf9463801d78b82f14f582f606291de01abbac) 2026-12-25 — Hub 2027 : « Pouvoirs » au lieu d'« Institutions », pour tenir sur une ligne dès 360 px
 
