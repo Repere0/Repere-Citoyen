@@ -16,7 +16,7 @@ import { useBasSur } from "../ui/page";
 import { useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { Entree } from "../ui/entree";
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { correspondFlou, motsCible, motsRecherche } from "@repere/core";
 import { chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
 import { Avatar } from "../ui/avatar";
@@ -129,7 +129,11 @@ export default function Elus() {
   const [etat, setEtat] = useState<string>(ETATS.EN_COURS);
   const [fiches, setFiches] = useState<Fiche[]>([]);
   const [filtre, setFiltre] = useState("");
-  const [fonction, setFonction] = useState<Filtre>("tous");
+  /* 25/12/2026 : « Tous les députés » (Parlement, fil d'Ariane) ouvre la liste déjà filtrée. */
+  const { f: demande } = useLocalSearchParams<{ f?: string }>();
+  const initial = FILTRES.find(x => x.cle === demande)?.cle ?? "tous";
+  const [fonction, setFonction] = useState<Filtre>(initial);
+  useEffect(() => { setFonction(initial); }, [initial]);
   const groupes = useGroupes();
   const [essai, setEssai] = useState(0);
   const [senatLu, setSenatLu] = useState(true);
@@ -236,7 +240,7 @@ export default function Elus() {
                 { icone: "home-outline", texte: "Les maires, adjoints et conseillers municipaux, et les conseillers départementaux et régionaux : leurs données sont rangées par département et ne sont pas encore dans l'annuaire." },
                 { icone: "flag-outline", texte: "Le groupe politique est publié pour les députés (table de l'Assemblée nationale) et les sénateurs (Sénat), pas pour les exécutifs régionaux." },
                 { icone: "location-outline", texte: "Sénateurs : la liste publiée par le Sénat ne donne pas leur département. On les trouve par leur nom ou leur groupe ; leur circonscription est écrite sur leur fiche." },
-                { icone: "image-outline", texte: "Photos : Wikimedia Commons, sous licence libre. L'auteur et la licence de chaque photo sont sur la fiche de l'élu. Sans photo libre, les initiales." },
+                { icone: "image-outline", texte: "Photos : Wikimedia Commons, sous licence libre, relues, sans logo ni scène de parti. L'auteur et la licence de chaque photo sont sur la fiche de l'élu. Sans photo libre, les initiales." },
               ]} />
             </View>
           ) : undefined

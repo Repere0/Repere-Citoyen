@@ -122,3 +122,15 @@ test("photos des sénateurs : un fichier par matricule et un index", () => {
   assert.deepEqual(f["index.json"].matricules, ["19591F"]);
   assert.equal(f["19591F.json"].photo.auteur, "A");
 });
+
+/* D27 v2 (ADR 0039, porteur, 25/12/2026) : une photo au logo d'un parti n'est jamais publiée, une photo non relue non plus. */
+test("photos relues : seule une photo relue passe ; l'écartée est remplacée ou retirée ; la nouvelle attend", async () => {
+  const { photosRelues } = await import("../scripts/collecte-photos-elus.mjs"), fs = await import("node:fs");
+  const im = t => "http://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(t), c = (cle, t) => ({ cle, famille: "X", image: im(t) });
+  const r = photosRelues([c("PA1", "Bonne photo.jpg"), c("PA2", "Meeting.jpg"), c("PA3", "Affiche.jpg"), c("PA4", "Nouvelle.jpg"), c("PA1", "bonne_photo.jpg")],
+    { retenues: ["Bonne photo.jpg"], remplacees: { PA2: "Neutre (cropped).jpg" }, ecartees: { "Meeting.jpg": "m", "Affiche.jpg": "a" } });
+  assert.deepEqual(r.gardes.map(x => decodeURIComponent(x.image.split("/").pop())), ["Bonne photo.jpg", "Neutre (cropped).jpg", "bonne_photo.jpg"]);
+  assert.deepEqual([r.remplacees, r.ecartees, r.aRelire.map(x => x.cle)], [1, 1, ["PA4"]]);
+  const l = JSON.parse(fs.readFileSync(new URL("../scripts/photos-relues.json", import.meta.url), "utf8")), e = new Set(Object.keys(l.ecartees));
+  assert.ok(l.retenues.length > 600); assert.deepEqual([...l.retenues, ...Object.values(l.remplacees)].filter(x => e.has(x)), [], "aucun fichier à la fois retenu et écarté");
+});

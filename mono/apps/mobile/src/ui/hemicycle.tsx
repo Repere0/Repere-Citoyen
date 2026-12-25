@@ -13,6 +13,7 @@
  * à gauche et une ombre portée ; l'arc apparaît d'un souffle, et le groupe touché grossit (les autres à 20 %).
  * Couleurs trop proches : contour sur le second groupe (groupesACerner).
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
+import { LienFleche } from "./liens-premium";
 import { useTheme } from "../lib/themeChoix";
 import { useBureau } from "../lib/bureau";
 import { memo, useMemo, useState } from "react";
@@ -162,6 +163,8 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
           </Text>
         </Pressable>
       ) : null}
+      {/* 25/12/2026 (porteur) : la liste entière en un geste, sans passer par un groupe. Même lien au Sénat. */}
+      <LienFleche testID="tous-les-deputes" icone="list-outline" texte="Tous les députés" onPress={() => router.push({ pathname: "/elus", params: { f: "deputes" } })} />
       {/* D'où vient la place de chaque point : le lecteur ne doit jamais avoir a le deviner (invariant 4). */}
       <Text style={TYPO.micro} testID="hemicycle-ordre">
         {vraiPlan
