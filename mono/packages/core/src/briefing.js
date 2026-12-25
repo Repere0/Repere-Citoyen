@@ -4,7 +4,7 @@
  * aucune machine ne juge de l'importance, rien n'est trié par importance (invariant 3), aucune note, aucun score.
  *
  * Trois sortes, chacune venue d'un fichier public daté :
- * - « vote » : les scrutins publics de l'Assemblée nationale (catalogue des scrutins) ;
+ * - « vote » : les scrutins SOLENNELS de l'Assemblée nationale (catalogue relevé par Repère), pas tous les scrutins publics ;
  * - « deliberation » : les délibérations du conseil municipal de la commune (données ouvertes, schéma SCDL) ;
  * - « budget » : les faits du fil éditorial validés par le porteur dont le thème est « Budget ».
  *
@@ -24,7 +24,7 @@ export const BRIEFING_JOURS = 7;
 export const BRIEFING_MAX = 5;
 export const BRIEFING_MIN = 3;
 export const BRIEFING_PAR_SORTE = 2;
-export const REGLE_BRIEFING = "Ce qui a été publié ces 7 derniers jours : 2 places au plus récent de chaque sorte (votes à l'Assemblée, délibérations de la commune, budgets), puis les plus récents, 5 au plus. Rien n'est classé par importance.";
+export const REGLE_BRIEFING = "Ce qui a été publié ces 7 derniers jours : 2 places au plus récent de chaque sorte (votes solennels de l'Assemblée, délibérations de la commune, budgets), puis les plus récents, 5 au plus. Rien n'est classé par importance.";
 
 const parDate = (a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)
   || SORTES_BRIEFING.indexOf(a.sorte) - SORTES_BRIEFING.indexOf(b.sorte)
@@ -52,7 +52,7 @@ export function briefingHebdo({ aujourdhui, scrutins = [], deliberations = [], e
 
 /* La phrase de tête, vraie dans les trois cas (aucune, moins de 3, 3 à 5). */
 export function phraseBriefing(n) {
-  if (!n) return "Rien n'a été publié ces 7 derniers jours parmi les votes à l'Assemblée, les délibérations de la commune et les budgets.";
+  if (!n) return "Repère n'a rien à montrer pour ces 7 derniers jours parmi les votes solennels de l'Assemblée, les délibérations en données ouvertes et les budgets. Cela ne signifie pas qu'aucune décision n'a été prise.";
   if (n < BRIEFING_MIN) return `Seulement ${n === 1 ? "une publication" : "deux publications"} ces 7 derniers jours.`;
   return `${n} publications ces 7 derniers jours.`;
 }

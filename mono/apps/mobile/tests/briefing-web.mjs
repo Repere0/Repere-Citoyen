@@ -71,7 +71,7 @@ for (const avec of [true, false]) {
     verifier(await methode.count() === 1 && await methode.getAttribute("aria-expanded") === "false", "la méthode et les sources se déplient (aria-expanded)");
     await page.screenshot({ path: "/tmp/briefing.png" });
   } else {
-    verifier(n === 0 && /^Rien n'a été publié ces 7 derniers jours/.test(phrase), `sans rien de récent : une phrase vraie, aucune liste (${phrase})`);
+    verifier(n === 0 && /^Repère n'a rien à montrer pour ces 7 derniers jours[^]*Cela ne signifie pas/.test(phrase), `sans rien de récent : une phrase vraie, aucune liste (${phrase})`);
   }
   verifier(!erreurs.length, `aucune erreur de page (${erreurs.join(" | ")})`);
   await ctx.close();
