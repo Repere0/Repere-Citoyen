@@ -34,7 +34,10 @@ for (const [vue, W, budget] of [["téléphone", 390, true], ["ordinateur", 1440,
   if (CAP) await carte.screenshot({ path: `${CAP}/paris-${W}.png` });
   await carte.getByRole("radio", { name: /^Paris Centre/ }).click();
   dire(/partagé entre 2 circonscriptions/.test(await carte.innerText()) && await p.getByTestId("unite-nom").innerText() === "Paris Centre", `${vue} : Paris Centre réunit les circonscriptions des quatre arrondissements`);
-  dire(!demandes.some(x => /paris-11|paris-centre|75111|751\d\d/.test(x)), `${vue} : aucune adresse demandée ne dit l'arrondissement`);
+  /* 25/12/2026 : le nom d'un fichier de l'application porte une empreinte hexadécimale (/_expo/, /assets/), qui peut contenir « 751xx » par hasard.
+     Fixée à la construction, elle ne dit rien du lecteur : seules les autres adresses sont jugées, et la fautive est nommée. */
+  const dites = demandes.filter(x => !/^\/(_expo|assets)\//.test(new URL(x).pathname) && /paris-11|paris-centre|751\d\d/.test(x));
+  dire(!dites.length, `${vue} : aucune adresse demandée ne dit l'arrondissement ${dites[0] || ""}`);
   dire(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${vue} : aucun débordement`); dire(!erreurs.length, `${vue} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }
