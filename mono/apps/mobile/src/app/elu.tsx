@@ -24,7 +24,7 @@
  *   - Patrimoine, presence ou absence aux seances : jamais (invariant 8). */
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Pressable, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -47,6 +47,8 @@ import { useApparition } from "../ui/mouvement";
 import { AvatarElu, CreditPhoto } from "../ui/avatar";
 import { usePhotoElu } from "../lib/photos";
 import { useSelection } from "../lib/selection";
+import { chargerDeputes } from "../lib/donnees";
+import { ouvrirDepute } from "../lib/fiche-depute";
 import { enfonce } from "../ui/mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
@@ -85,7 +87,19 @@ export default function Elu() {
   const nomVu = nomPropre(nom);
   const echelon = p.echelon || "";
   const apparition = useApparition(0);
-  const { choix } = useSelection();
+  const { choix, restauration } = useSelection();
+  /* 25/12/2026 (QA de la production) : un lien vers la fiche d'un député, ouvert sans commune choisie, tombait sur « Aucune commune
+     n'est choisie ». Il ouvre maintenant la fiche de l'annuaire, qui n'en dépend pas : la règle déjà suivie par les listes. */
+  const sansCommune = !choix && restauration === "aucune" && echelon === "france";
+  useEffect(() => {
+    if (!sansCommune) return;
+    let vivant = true;
+    chargerDeputes().then(r => {
+      const f = r.donnees as { deputes: Record<string, unknown>; source: { producteur: string; licence: string; url?: string; releve_le: string } } | null, d = f ? deputeParNom(f as never, nom) : null;
+      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
+    }, () => {});
+    return () => { vivant = false; };
+  }, [sansCommune, nom]);
   const [tout, setTout] = useState(false);
   /* V62 : la table des groupes, lue une fois ; le rendu ci-dessous la reçoit par fermeture. */
   const groupes = useGroupes();

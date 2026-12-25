@@ -52,4 +52,8 @@ ok(new RegExp(`${table.length} élus affichés`).test(await page.locator("body")
 await ctx.close();
 { const { ctx, page } = await ouvrir(null); await page.goto(BASE + "/elus?f=deputes", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   await page.getByRole("button", { name: /, .*,/ }).first().click(); await page.getByTestId("votes-depute").waitFor({ timeout: 15000 }).then(() => ok(true, "sans commune choisie : la fiche de l'annuaire montre aussi les votes"), () => ok(false, "sans commune choisie : pas de votes sur la fiche")); await ctx.close(); }
+/* 25/12/2026 : un lien partagé vers /elu, reçu sans commune choisie, montre le député, jamais « Aucune commune n'est choisie ». */
+{ const { ctx, page } = await ouvrir(null), [, d] = table[7], nom = `${d.prenom} ${d.nom}`;
+  await page.goto(BASE + "/elu?" + new URLSearchParams({ nom, echelon: "france", role: "Député", niveau: "Assemblée nationale" }), { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  const t = await page.locator("body").innerText(); ok(await page.getByTestId("votes-depute").count() === 1 && t.includes(nom) && !/Aucune commune n'est choisie/.test(t), `lien direct sans commune : la fiche de ${nom} s'ouvre`); await ctx.close(); }
 await nav.close(); console.log(echecs ? `${echecs} échec(s)` : "députés : zéro échec"); process.exit(echecs ? 1 : 0);
