@@ -1,0 +1,15 @@
+# Lecture seule : rien n'est publié (porteur, 25/12/2026, D27 v2).
+name: Essai photos (réseau réel)
+on:
+  pull_request:
+    paths: [".github/essais/**", ".github/workflows/essai-photos.yml"]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: pip install --quiet pillow && python3 .github/essais/planches.py
