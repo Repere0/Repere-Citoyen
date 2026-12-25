@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-24T23:37:29.510Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-25T14:58:39.008Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -547,6 +547,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coulommes (77130)
 
+- **✨Cérémonie des Vœux ✨**
+  - Date : 2026-12-25
+  - Lien : https://coulommes.fr/%e2%9c%a8ceremonie-des-voeux-%e2%9c%a8/
+  - Résumé : Nous vous souhaitons de passer un joyeux Noël et de bonnes fêtes de fin d’année, et surtout de profiter de tous ceux qui vous sont chers. Nous vous donnons rendez-vous le vendredi 8 janvier à partir de 19H pour la cérémonie des vœux.
+
 - **➡️ Compte-rendu du comité syndical du 7 décembre 2026**
   - Date : 2026-12-21
   - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-compte-rendu-du-comite-syndical-du-7-decembre-2026/
@@ -556,11 +561,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-18
   - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-n40-2026-places-de-stationnement-reservees/
   - Résumé : 
-
-- **🚧 Réouverture du pont de l’A4 – D33**
-  - Date : 2026-12-17
-  - Lien : https://coulommes.fr/%f0%9f%9a%a7-reouverture-du-pont-de-la4-d33/
-  - Résumé : Les travaux concernant le pont de l’autoroute A4 franchissant la route départementale D33 sont désormais terminés. Le pont est à nouveau accessible et la circulation est rétablie.
 
 ## Coulommiers (77131)
 
@@ -2495,23 +2495,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://osmoy78.eu/limitation-de-la-vitesse-a-30km-h-pour-notre-village/
   - Résumé : A compter du 1er novembre 2026, la vitesse sera limitée à 30km/h sur l’ensemble de la commune.
 
-## Le Pecq (78481)
-
-- **L’animal dans la ville**
-  - Date : 2026-10-14
-  - Lien : https://www.ville-lepecq.fr/temps-libre/lanimal-dans-la-ville/
-  - Résumé : De la zone d’ébats au futur caniparc, des distributeurs de sacs aux points d’eau, la Ville agit pour faciliter le quotidien des propriétaires de chiens et le confort de leurs compagnons. Nous soutenons également les associations engagées auprès des chats errants et veillons au bien-être des…
-
-- **Restauration municipale**
-  - Date : 2025-12-22
-  - Lien : https://www.ville-lepecq.fr/accueil/restauration-municipale/
-  - Résumé : Menus des crèches du 30 novembre au 24 décembre 2026 (pdf - 250 ko) Menus des crèches du 4 au 29 janvier 2027 (pdf - 206 ko) Menus de la restauration scolaire du 7 décembre 2026 au 15 janvier 2027 (pdf - 199 ko) Menus Portage du 7 décembre au 16 janvier 2027 (pdf - 486 ko) > Tout savoir sur le…
-
-- **Budget**
-  - Date : 2025-02-07
-  - Lien : https://www.ville-lepecq.fr/citoyennete/vie-municipale/budget-et-fiscalite-locale/budget/
-  - Résumé : Le budget prévisionnel : objectifs Le budget prévisionnel d’une commune a deux objectifs essentiels : fixer les plafonds de dépenses et définir une prévision de recettes. La section de fonctionnement retrace les charges et les recettes courantes.
-
 ## Le Perray-en-Yvelines (78486)
 
 - **Fermeture exceptionnelle de la mairie**
@@ -2822,6 +2805,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.mairie-villiers-saint-frederic.fr/2026/10/27/a-vos-crayons-pour-halloween/
   - Résumé : Concours de dessin d'Halloween à Villiers-Saint-Frédéric : les enfants ont jusqu'au 31 octobre pour déposer leur dessin. L’article À vos crayons pour Halloween est apparu en premier sur Mairie de Villiers Saint Frédéric.
 
+## Viroflay (78686)
+
+- **Cérémonie des voeux 2027**
+  - Date : 2026-12-14
+  - Lien : https://www.ville-viroflay.fr/actualites/ceremonie-des-voeux-lundi-13-janvier-a-19h/
+  - Résumé : Lundi 18 janvier à 19h : Olivier Lebrun, Maire de Viroflay, et l’équipe municipale vous invitent à la traditionnelle cérémonie des vœux. Au programme : discours de Monsieur le Maire, rencontre avec les élus puis moment convivial autour d’un verre.
+
+- **Avis de publicité**
+  - Date : 2026-12-08
+  - Lien : https://www.ville-viroflay.fr/actualites/avis-de-publicite-3/
+  - Résumé : 2122-1-4 du code général de la propriété des personnes publiques (CGPPP) et d’informer les candidats potentiels sur les caractéristiques essentielles du titre d’occupation temporaire du domaine public que la Ville de Viroflay entend délivrer, celle-ci procède par la présente, à une publicité…
+
+- **Inscription sur les listes électorales**
+  - Date : 2026-11-30
+  - Lien : https://www.ville-viroflay.fr/actualites/inscription-sur-les-listes-electorales/
+  - Résumé : Pour voter à l'élection présidentielle des 18 avril et 2 mai prochain, vous pouvez vous inscrire sur les listes électorales jusqu'au 12 mars 2027. Pour participer au scrutin, il est nécessaire : d’être inscrit sur les listes électorales ; de posséder la nationalité française d’être majeur au…
+
 ## Angerville (91016)
 
 - **Collecte de sang le 29 octobre**
@@ -3130,6 +3130,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.etiolles.fr/actualite/magazine-municipal-sortie-du-petit-etiollais-n148/
   - Résumé : Le numéro 148 du Petit Étiollais est sorti ! Au sommaire : EDITO RETOUR EN IMAGES Actualités territoires le dossier sécurité travaux Enfance & jeunesse Vie locale & associations développement éco Tribunes Agenda & état civil The post Magazine municipal : sortie du Petit Etiollais n°148 appeared…
 
+## Fontenay-lès-Briis (91243)
+
+- **Conseil municipal du 14 décembre 2026**
+  - Date : 2026-12-15
+  - Lien : https://www.fontenay-les-briis.fr/conseils-municipaux/conseil-municipal-du-14-decembre-2026/
+  - Résumé : La liste des délibérations et décisions : La décision : Les délibérations :
+
+- **Séance du Conseil municipal le lundi 14 décembre à 19h**
+  - Date : 2026-12-08
+  - Lien : https://www.fontenay-les-briis.fr/actualites/vie-locale/seance-du-conseil-municipal-le-lundi-21-septembre-a-19h/
+  - Résumé : Une séance du Conseil municipal se tiendra le lundi 14 décembre à 19h en mairie salle Georges Blanc.
+
+- **L’ESSONNE de demain, à vous de l’écrire !**
+  - Date : 2026-11-21
+  - Lien : https://www.fontenay-les-briis.fr/actualites/vie-locale/lessonne-de-demain-a-vous-de-lecrire/
+  - Résumé : Et si nous imaginions ensemble l’Essonne dans vingt ou trente ans ? Comment habiterons-nous nos villes et nos villages ?
+
 ## La Forêt-le-Roi (91247)
 
 - **Inscriptions à l’école maternelle pour la rentrée scolaire de septembre 2027**
@@ -3217,6 +3234,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Milly-la-Forêt (91405)
 
+- **10/01/27 – Stage de Zumba – Club Mill’ Danses**
+  - Date : 2026-12-25
+  - Lien : https://www.milly-la-foret.fr/2026/12/25/10-01-27-stage-de-zumba-club-mill-danses/
+  - Résumé : Le Club Mill’ Danses vous propose un stage de Zumba animé par Oriane. Dimanche 10 Janvier De 10h30 à 12h30 Salle Odile Tarif : 10 € Inscription en ligne L’article 10/01/27 – Stage de Zumba – Club Mill’ Danses est apparu en premier sur Milly-la-Forêt.
+
 - **Fermeture médiathèque – Fêtes fin d’année**
   - Date : 2026-12-05
   - Lien : https://www.milly-la-foret.fr/2026/12/05/fermeture-mediatheque-fetes-fin-dannee/
@@ -3226,11 +3248,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.milly-la-foret.fr/2026/11/30/coupures-electricite-30-octobre-2026-milly-la-foret-2/
   - Résumé : 👉 la classe des petites et moyennes section de l’école Jean de la Fontaine sera concernée. ✅ Aucun enseignant gréviste n’est annoncé dans l’ école Jean Cocteau.
-
-- **Informations du SEMEA – Préservons nos cours d’eau**
-  - Date : 2026-11-22
-  - Lien : https://www.milly-la-foret.fr/2026/11/22/informations-du-semea-preservons-nos-cours-deau/
-  - Résumé : Le SEMEA (Syndicat mixte des bassins versants de la rivière École, du ru de la Mare-aux-Évées et de leurs affluents) agit pour préserver les milieux aquatiques, entretenir les cours d’eau et prévenir les risques d’inondation. 🌿 Pour mieux comprendre ses actions et adopter les bons gestes, deux…
 
 ## Moigny-sur-École (91408)
 
@@ -3300,24 +3317,12 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.montlhery.fr/actualites/travaux-chemin-justice-fevrier-2027/
   - Résumé : 🚧 Travaux au 23 Chemin de la Justice : circulation alternée en février 2027 Dans le cadre de la réalisation d’un raccordement électrique individuel au 23 Chemin de la Justice (lot 4 – M. ARDON), l’entreprise DKTP, pour le compte d’ENEDIS, interviendra sur la chaussée et le trottoir.
 
-## Morsang-sur-Orge (91434)
-
-- **CPTS Val d’Orge – Enquete Territoriale sur les besoins des parents**
-  - Date : 2026-11-25
-  - Lien : https://www.morsang.fr/actualites/cpts-val-dorge-enquete-territoriale-sur-les-besoins-des-parents/
-  - Résumé : La CPTS du Val d’Orge lance une enquête territoriale afin de mieux connaître les besoins des parents en matière de santé périnatale et de soutien à la parentalité. À travers un questionnaire anonyme, les familles du Val d’Orge sont invitées à partager leurs expériences et leurs besoins.
-
-- **Sécheresse 2026 : déclaration de catastrophes naturelles**
-  - Date : 2026-10-19
-  - Lien : https://www.morsang.fr/actualites/secheresse-2026-declaration-de-catastrophes-naturelles/
-  - Résumé : La sécheresse de cet été a pu provoquer un phénomène de retrait-gonflement des sols argileux. Ce mouvement du sol peut fissurer les murs, les façades, les dallages ou les cloisons.
-
-- **Travaux : Extension du lycée André-Marie Ampère**
-  - Date : 2026-09-10
-  - Lien : https://www.morsang.fr/actualites/%f0%9d%97%a7%f0%9d%97%a5%f0%9d%97%94%f0%9d%97%a9%f0%9d%97%94%f0%9d%97%a8%f0%9d%97%ab-%f0%9d%97%98%f0%9d%97%ab%f0%9d%97%a7%f0%9d%97%98%f0%9d%97%a1%f0%9d%97%a6%f0%9d%97%9c%f0%9d%97%a2%f0%9d%97%a1/
-  - Résumé : La Région Île-de-France engagera prochainement les travaux d’extension du lycée André-Marie Ampère. Début du chantier : semaine du 14 septembre 2026 Durée prévisionnelle : 2 ans 𝗡𝗼𝘂𝘃𝗲𝗹𝗹𝗲 𝗼𝗿𝗴𝗮𝗻𝗶𝘀𝗮𝘁𝗶𝗼𝗻 𝗱𝘂 𝘀𝘁𝗮𝘁𝗶𝗼𝗻𝗻𝗲𝗺𝗲𝗻𝘁 Le chantier nécessitera…
-
 ## Ollainville (91461)
+
+- **Vœux du maire à la population**
+  - Date : 2026-12-25
+  - Lien : https://www.mairie-ollainville91.fr/voeux-du-maire-a-la-population/
+  - Résumé : Samedi 23 janvier 2027 à partir de 19h Lire la suite... The post Vœux du maire à la population first appeared on Ollainville.
 
 - **Fêtes de fin d’année : ne jetez plus vos coquilles d’huîtres, recyclez-les !**
   - Date : 2026-12-24
@@ -3328,11 +3333,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-18
   - Lien : https://www.mairie-ollainville91.fr/fermeture-du-parc-de-la-butte-aux-gres/
   - Résumé : Le parc de la Butte aux Grès sera exceptionnellement fermé au public du lundi 28 décembre 2026 au lundi 4 janvier 2027 matin. Merci de votre compréhension et bonnes fêtes Lire la suite...
-
-- **Fermetures exceptionnelles de la mairie**
-  - Date : 2026-12-17
-  - Lien : https://www.mairie-ollainville91.fr/fermetures-exceptionnelles-de-la-mairie/
-  - Résumé : Nous vous informons que la mairie sera exceptionnellement fermée les jours suivants : Samedi 19 décembre 2026 Samedi 26 décembre 2026 Samedi 2 janvier 2027 Réouverture le samedi 9 janvier Lire la suite... The post Fermetures exceptionnelles de la mairie first appeared on Ollainville.
 
 ## Oncy-sur-École (91463)
 
@@ -3452,6 +3452,18 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-14
   - Lien : https://www.saintmichelsurorge.fr/inscriptions-scolaires/
   - Résumé : Votre enfant est né en 2024 ? C’est le moment de procéder à sa première inscription à l’école, entre le 4 janvier […] L’article Inscriptions scolaires 2026-2027 est apparu en premier sur Ville de Saint-Michel-sur-Orge.
+
+## Saint-Sulpice-de-Favières (91578)
+
+- **A compter du 1er janvier 2023, les conditions d’accès aux déchèteries évoluent !**
+  - Date : 2022-12-20
+  - Lien : https://saint-sulpice-de-favieres.fr/a-compter-du-1er-janvier-2023-les-conditions-dacces-aux-decheteries-evoluent-pour-les-entreprises/
+  - Résumé : Nouvelles conditions d’accès aux déchèteries en 2023 POUR LES ENTREPRISES La loi dispose que les déchèteries publiques sont à l’usage des particuliers résidant sur le territoire d’une collectivité et, exceptionnellement, à l’usage des entreprises en respectant des règles strictes vis-à-vis des…
+
+- **Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir !**
+  - Date : 2022-08-09
+  - Lien : https://saint-sulpice-de-favieres.fr/notre-village-a-ete-classe-7eme-sur-14-au-concours-2022-le-village-prefere-des-francais-et-ses-habitants-souhaitent-la-bienvenue-a-ceux-qui-viennent-le-decouvrir/
+  - Résumé : L’article Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir ! est apparu en premier sur Mairie de Saint-Sulpice.
 
 ## Saulx-les-Chartreux (91587)
 
@@ -3867,6 +3879,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Stains (93072)
 
+- **Un Noël sous le signe du partage et de la solidarité**
+  - Date : 2026-12-25
+  - Lien : https://www.stains.fr/actualites/un-noel-sous-le-signe-du-partage-et-de-la-solidarite/
+  - Résumé : Chères Stanoises, chers Stanois, Nous vous souhaitons un très joyeux Noël, entourés de vos familles et de vos proches.
+
 - **Bande-Dessinée – Séance dédicace à l’école Joliot-Curie**
   - Date : 2026-12-23
   - Lien : https://www.stains.fr/actualites/bande-dessinee-seance-dedicace-a-lecole-joliot-curie/
@@ -3876,11 +3893,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-22
   - Lien : https://www.stains.fr/actualites/adjoint-au-maire-honoraire-francis-morin-18-ans-dengagement-au-service-des-stanois/
   - Résumé : Jeudi 10 décembre une surprise se préparait à l’hôtel de ville.
-
-- **Citoyenneté – Des enfants stanois témoignent à l’Assemblée nationale**
-  - Date : 2026-12-22
-  - Lien : https://www.stains.fr/actualites/citoyennete-des-enfants-stanois-temoignent-a-lassemblee-nationale/
-  - Résumé : Après un travail d’un an et demi mené par la députée avec les enfants du territoire, Soumya Bourouaha a reçu des délégations à l’Assemblée nationale,…
 
 ## Arcueil (94003)
 
@@ -4505,10 +4517,10 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.frepillon.fr/actualites/conseil-municipal/
   - Résumé : Retrouvez ci-dessous la liste des délibérations
 
-- **Enquête publique centrale photovoltaïque**
-  - Date : 2026-12-07
-  - Lien : https://www.frepillon.fr/actualites/enquete-publique-centrale-photovoltaique/
-  - Résumé : Transformation d'une ancienne carrière de gypse en centrale solaire Dans le cadre du projet de centrale photovoltaïque sur la Commune de Frépillon, une enquête publique est ouverte du 23 novembre au 23 décembre 2026. Vous trouverez toutes les informations sur le projet en cliquant sur le lien…
+- **Recrutement d’un agent de maintenance bâtiment H/F**
+  - Date : 2026-10-30
+  - Lien : https://www.frepillon.fr/actualites/recrutement-dun-agent-de-maintenance-batiment-h-f/
+  - Résumé : Vous êtes à la recherche d'un emploi ? N'hésitez pas !
 
 ## Frouville (95258)
 
