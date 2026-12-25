@@ -150,7 +150,8 @@ export default function Faq() {
         </Question>
       </View>
       {CONTACT ? <Bouton texte="Signaler un bug" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} /> : null}
-      <LiensTextes />
+      {/* Le lien a déjà sa marge (48 px de haut) : l'écart de la page en trop poussait la FAQ fermée au-delà d'un écran. */}
+      <View style={{ marginTop: -PAS * 3 }}><LiensTextes /></View>
     </ScrollView>
   );
 }

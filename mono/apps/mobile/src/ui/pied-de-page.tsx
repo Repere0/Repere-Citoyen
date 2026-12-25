@@ -18,7 +18,7 @@ export const TEXTES_PIED = [
 export function LiensTextes() {
   const ici = usePathname();
   return (
-    <View role="navigation" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 6 }}>
+    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 6 }}>
       {TEXTES_PIED.map(l => (
         <Pressable key={l.chemin} onPress={l.ouvrir} accessibilityRole="link" accessibilityLabel={l.texte} aria-current={ici === l.chemin ? "page" : undefined}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
