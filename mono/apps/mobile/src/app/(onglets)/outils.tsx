@@ -329,7 +329,11 @@ export default function Outils() {
       )}
       {/* Téléphone : une ligne, sans cadre ; la page reste sous deux écrans (porteur, 23/12/2026). */}
       <LienFleche testID="vers-elections" icone="calendar-outline" texte="Élections : quand voter, et comment ?" onPress={() => router.push("/elections")} />
-      {versDemarches}
+      <LienFleche testID="vers-aides" icone="chatbox-ellipses-outline" texte="Aides et consultations" onPress={() => router.push("/aides-consultations")} />
+      {/* 25/12/2026 : les démarches passent du cadre à la ligne, pour que la nouvelle ligne n'allonge pas la page. */}
+      <LienFleche testID="vers-demarches" icone="document-text-outline"
+        texte={recherche.trim() ? `Chercher « ${recherche.trim()} » dans les démarches de l'État (DINUM)` : "Démarches de l'État : la liste officielle (DINUM)"}
+        onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
       <SitesEtat />
       <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>
       {feuille}

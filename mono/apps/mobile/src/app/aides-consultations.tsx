@@ -74,7 +74,7 @@ export default function AidesConsultations() {
         <View style={{ gap: PAS * 2 }}>
           <Titre texte="Enquêtes publiques près de chez vous" />
           <Text style={TYPO.note}>Avant un grand projet local, une enquête publique permet de lire le dossier et de donner son avis. Repère ne les liste pas : elles sont publiées par les préfectures.</Text>
-          <LienSortant url="https://www.prefectures-regions.gouv.fr/ile-de-france/Documents-publications/Consultations/Enquetes-publiques" texte="Les enquêtes publiques, sur le site de la préfecture de région" />
+          <LienSortant url="https://www.prefectures-regions.gouv.fr/ile-de-france/tags/view/Ile-de-France/Documents+et+publications/Consultations" texte="Les enquêtes publiques et consultations, sur le site de la préfecture de région" />
         </View>
       </View>
     </Page>
