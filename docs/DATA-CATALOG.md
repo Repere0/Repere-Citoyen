@@ -35,6 +35,8 @@ Règles de tenue :
 | Base officielle des codes postaux | La Poste | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux | CSV | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | |
 | Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
 | Annuaire de l'administration | DILA (Service-Public) | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration | JSON (API Opendatasoft) | Licence ouverte | quotidienne | Intégrée | |
+| Aides de la Région (sept aides aux particuliers) | Région Île-de-France | https://data.iledefrance.fr/explore/dataset/aides-appels-a-projets/ | JSON | Licence ouverte 2.0 | quotidienne | Intégrée | |
+| Consultations publiques nationales (vie-publique.fr) | Direction de l'information légale et administrative (DILA) | https://www.data.gouv.fr/datasets/repertoire-des-debats-et-consultations-publics-vie-publique-fr | XML | Licence ouverte | quotidienne | Intégrée | |
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne | ODS | Licence ouverte 2.0 | trimestrielle | Intégrée | |
 | Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet | CSV | Licence ouverte 2.0 | mensuelle | Intégrée | |
 | Photos d'élus et de candidats | Wikimedia Commons | https://commons.wikimedia.org | Images sous licence libre | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | |
