@@ -36,6 +36,7 @@ import { srcAgenda } from "../../lib/sources";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { ACCENTS, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { DateDonnee } from "../../ui/fraicheur";
+import { EcheancesCiviques } from "../../ui/echeances-civiques";
 import { Onglets } from "../../ui/stitch";
 import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
@@ -510,6 +511,8 @@ export default function AVenir() {
           )}
 
           <FicheRendezVous g={fiche} fermer={() => setFiche(null)} resumes={resumes} />
+          {/* 25/12/2026 : hors de la condition de l'agenda ; un agenda du Parlement vide ne cache pas ces dates. */}
+          <EcheancesCiviques />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
           <View style={{ gap: 0 }}>
             <LienFleche testID="lien-semaine" icone="newspaper-outline" texte="Ce qui a été publié cette semaine" etiquette="Ouvrir ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
