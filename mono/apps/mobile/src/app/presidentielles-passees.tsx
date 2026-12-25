@@ -1,0 +1,36 @@
+/* LES PRÉSIDENTIELLES DEPUIS 1965 (porteur, 25/12/2026) : la participation, tour par tour, d'après les décisions du Conseil constitutionnel. Aucun candidat
+ * ni résultat ici (reporté à 2027). Les pourcentages et les blancs et nuls sont des calculs, annoncés comme tels. */
+import { Text, View } from "react-native";
+import { Stack } from "expo-router";
+import { LienSortant } from "../lib/composants";
+import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, TITRE_PASSEES } from "../lib/presidentielles-passees";
+import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { useTheme } from "../lib/themeChoix";
+import { Page, Question } from "../ui/page";
+import { niveauTitre } from "../ui/titre";
+
+export default function PresidentiellesPassees() {
+  useTheme();
+  return (
+    <Page sansDate colonnes={false}>
+      <Stack.Screen options={{ title: "Depuis 1965" }} />
+      <View testID="presidentielles-passees" style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
+        <Question etiquette="Présidentielles" question={TITRE_PASSEES} sous={INTRO_PASSEES} />
+        <Text style={TYPO.corps}>{MODE_PASSEES}</Text>
+        {ANNEES.map(({ annee, tours }) => (
+          <View key={annee} testID="annee" style={{ gap: PAS * 3 }}>
+            <Text style={TYPO.section} {...niveauTitre(2)}>{annee}</Text>
+            {tours.map(t => (
+              <View key={t.tour} testID="tour" style={{ padding: PAS * 4, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+                <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "Premier tour" : "Second tour"}</Text>
+                {faitsDuTour(t).map(f => <Text key={f} style={TYPO.corps}>{f}</Text>)}
+                <LienSortant url={t.url} texte={`Décision ${t.decision}`} />
+              </View>
+            ))}
+          </View>
+        ))}
+        <Text style={TYPO.note}>{METHODE_PASSEES}</Text>
+      </View>
+    </Page>
+  );
+}

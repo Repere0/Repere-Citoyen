@@ -49,7 +49,7 @@ export default function MentionsLegales() {
 
       <Carte titre="Les données affichées">
         <Text style={TYPO.note}>Les chiffres, les votes et les informations sur les élus viennent de sources publiques. Chacun porte, à l'écran, son producteur, sa licence et sa date. Repère ne les modifie pas ; un calcul de Repère est annoncé comme tel.</Text>
-        <Text style={TYPO.note}>Les photos d'élus et de candidats viennent de Wikimedia Commons, sous licence libre, avec le nom de leur auteur et leur licence sous chaque photo.</Text>
+        <Text style={TYPO.note}>Les photos d'élus viennent de Wikimedia Commons, sous licence libre, avec le nom de leur auteur et leur licence sous chaque photo.</Text>
         <Text style={TYPO.note}>Une erreur ? Chaque écran propose de la signaler, ou écrivez à {CONTACT}.</Text>
       </Carte>
 

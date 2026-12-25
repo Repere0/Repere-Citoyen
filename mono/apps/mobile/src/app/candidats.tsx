@@ -1,32 +1,34 @@
-/* CANDIDATS ET PARRAINAGES (porteur, 25/12/2026) : strictement administratif. Un nom, le nombre de parrainages validés tel que publié, le
- * texte officiel. Ni programme, ni biographie, ni photo, ni parti, ni site de campagne ; la même ligne pour chacun, dans l'ordre de la
- * liste officielle. Avant sa publication, la page le dit et ne nomme personne (@repere/core, candidatOfficiel). */
+/* LES CANDIDATS (porteur, 25/12/2026, ADR 0038). Avant la liste officielle : les candidatures déclarées, liste non officielle, même ligne pour tous.
+ * Dès que la liste du Conseil constitutionnel est saisie et complète (@repere/core, lireCandidatsOfficiels), la page montre la liste officielle et
+ * ses parrainages ; les déclarations restent derrière un bouton. Ni programme, ni biographie, ni photo, ni site de campagne. */
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { lireCandidatsOfficiels } from "@repere/core";
-import { LienSortant, Vide } from "../lib/composants";
+import { LienSortant } from "../lib/composants";
 import { chargerPresidentielle } from "../lib/donnees";
 import { couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
+import { CandidatsDeclares } from "../ui/candidats-declares";
+import { LienFleche } from "../ui/liens-premium";
 import { Page, Question } from "../ui/page";
 
 type Candidat = { id: string; prenom: string; nom: string; parrainages: number; url: string };
-const OFFICIEL = "https://www.conseil-constitutionnel.fr/";
 
 export default function Candidats() {
   useTheme();
   const [liste, setListe] = useState<Candidat[]>([]);
+  const [archives, setArchives] = useState(false);
   useEffect(() => {
     let vivant = true;
     chargerPresidentielle("candidats").then((r: { donnees: unknown }) => { if (vivant) setListe(lireCandidatsOfficiels(r.donnees) as Candidat[]); }).catch(() => undefined);
     return () => { vivant = false; };
   }, []);
   return (
-    <Page colonnes={false}>
-      <Stack.Screen options={{ title: "Candidats et parrainages" }} />
+    <Page colonnes={false} sansDate>
+      <Stack.Screen options={{ title: "Candidats" }} />
       <View testID="candidats" style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
-        <Question etiquette="Présidentielle 2027" question="Candidats et parrainages" />
+        <Question etiquette="Présidentielle 2027" question={liste.length ? "Candidats officiels (Conseil constitutionnel)" : "Candidats déclarés"} />
         {liste.length ? (
           <View>
             <Text style={TYPO.note}>Dans l'ordre de la liste officielle. Nombre de parrainages validés, tel que publié.</Text>
@@ -37,12 +39,14 @@ export default function Candidats() {
                 <LienSortant url={c.url} texte="Le texte officiel" />
               </View>
             ))}
+            {archives ? null : <LienFleche testID="voir-declarations" role="button" icone="archive-outline" texte="Voir les déclarations initiales" onPress={() => setArchives(true)} />}
           </View>
-        ) : (
-          <Vide icone="hourglass-outline" titre="Liste officielle non encore publiée."
-            corps="Elle sera mise en ligne dès la publication par le Conseil constitutionnel (attendu mars 2027)." lien={{ texte: "Le site du Conseil constitutionnel", url: OFFICIEL }} />
-        )}
-        <Text style={TYPO.note}>Un candidat doit être présenté par au moins 500 élus. Le Conseil constitutionnel vérifie ces parrainages, puis arrête la liste. Repère n'ajoute ni programme, ni biographie, ni commentaire.</Text>
+        ) : null}
+        {!liste.length || archives ? <CandidatsDeclares /> : null}
+        <View style={{ gap: PAS * 2 }}>
+          <Text style={TYPO.note}>Se déclarer ne suffit pas : un candidat doit être présenté par au moins 500 élus. Le Conseil constitutionnel vérifie ces parrainages, puis arrête la liste. Repère n'ajoute ni programme, ni biographie, ni commentaire.</Text>
+          <LienSortant url="https://www.conseil-constitutionnel.fr/" texte="Le site du Conseil constitutionnel" />
+        </View>
       </View>
     </Page>
   );

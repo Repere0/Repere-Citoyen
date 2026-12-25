@@ -120,6 +120,7 @@
         "titre": "Ce que Repère fait",
         "puces": [
           "publier des données officielles, avec leur source et leur date ;",
+          "avant la liste officielle, donner le nom des candidats déclarés, avec la même ligne et une source datée pour chacun ;",
           "expliquer comment, quand et où voter ;",
           "montrer sa méthode : le code et les règles sont publics ;",
           "corriger ses erreurs, et garder la trace de chaque correction dans l'historique public du code."
