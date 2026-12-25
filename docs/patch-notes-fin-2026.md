@@ -8,8 +8,8 @@
 
 - [ ] Une collecte verte le 30 décembre.
 - [ ] Production stable : ni désynchronisation, ni écran en erreur, ni retour arrière.
-- [ ] #288 et #289 fusionnées et vérifiées en production.
-- [ ] Les six photos passées en initiales en production : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
+- [x] #288 et #289 fusionnées et vérifiées en production (25 décembre).
+- [x] Les six photos passées en initiales en production (25 décembre, à revérifier le 26) : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
 - [ ] Les chiffres du tableau ci-dessous relus.
 
 ## Ce qui a été livré du 25 au 30 décembre
@@ -22,10 +22,10 @@
 - **Qui décide** : neuf sujets de la vie courante, et l'échelon responsable.
 - **Aides et consultations** : une sélection d'aides de la Région Île-de-France et les consultations nationales ouvertes.
 - **Paris** : 17 unités (Paris Centre et les 16 autres arrondissements), leurs élus et leurs budgets votés de 2023.
-- **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289, à confirmer en production). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré : Repère ne fabrique pas de tract.
+- **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré : Repère ne fabrique pas de tract.
 - **Couverture des données** : pour chaque commune, ce que Repère a trouvé et ce qui manque.
 - **Dernière visite** : ce qui a été publié depuis, seulement si un sujet d'alerte est choisi. La date reste sur l'appareil.
-- **Fraîcheur de Repère lui-même** : la date de la dernière collecte réussie est affichée, et signalée au-delà de 24 heures (#288, à confirmer en production).
+- **Fraîcheur de Repère lui-même** : la date de la dernière collecte réussie est affichée, et signalée au-delà de 24 heures (#288).
 
 ## Chiffres, avant et après
 
