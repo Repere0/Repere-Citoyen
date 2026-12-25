@@ -12,6 +12,8 @@
    "licence": "Creative Commons Attribution",
    "note": "Communauté de communes du Val d'Essonne, actes de 2021 ; licence lue sur la page du jeu le 24/12/2026. Inscrit ici parce que la découverte, plafonnée, ne le trouvait pas à chaque collecte."
   },
+    { "type": "datagouv", "jeu": "deliberations-du-conseil-de-territoire", "epci": "200057974", "licence": "Licence Ouverte", "note": "Grand Paris Seine Ouest, conseil de territoire (huit communes des Hauts-de-Seine) ; colonnes et licence lues par la sonde du 26/12/2026." },
+    { "type": "datagouv", "jeu": "deliberations-2018-du-conseil-municipal-de-longjumeau", "insee": "91345", "note": "Longjumeau, actes de 2018 ; Licence Ouverte ; en-têtes accentués, fichier en Windows-1252 (sonde du 26/12/2026)." },
   {
    "type": "opendatasoft",
    "domaine": "data.grandparissud.fr",
