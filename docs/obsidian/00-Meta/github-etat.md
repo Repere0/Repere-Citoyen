@@ -10,7 +10,6 @@ genere: true
 ### PR ouvertes
 
 - [#279](https://github.com/Repere0/Repere-Citoyen/pull/279) Fiches en quatre temps, qui décide par sujet, état des données, liens entre pages
-- [#278](https://github.com/Repere0/Repere-Citoyen/pull/278) Aides de la Région et consultations nationales
 
 ### Issues ouvertes
 
@@ -27,8 +26,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9607c45`](https://github.com/Repere0/Repere-Citoyen/commit/9607c45532cf744df035f32edcc176116c9c81b6) 2026-12-25 — Merge pull request #278 from Repere0/feat/aides-consultations
+- [`b68ea2d`](https://github.com/Repere0/Repere-Citoyen/commit/b68ea2def7b0dcfc409a313e9511d5c28fa54709) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`2f023b8`](https://github.com/Repere0/Repere-Citoyen/commit/2f023b86ca774fe220acfb58a1b83f45786fb24f) 2026-12-25 — Merge pull request #277 from Repere0/fix/collecte-duree
 - [`1022316`](https://github.com/Repere0/Repere-Citoyen/commit/1022316b01d81e949ce8a78271b46bf2cce7cb85) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`6433bc7`](https://github.com/Repere0/Repere-Citoyen/commit/6433bc7a9cb0d42c954ad5dcbdaca6f7f32e1659) 2026-12-25 — Outils au téléphone : aides et consultations, démarches sur une ligne ; lien vers les consultations de la préfecture
+- [`c60bfeb`](https://github.com/Repere0/Repere-Citoyen/commit/c60bfeb3023459123376fad68cb89988e1a1b9f9) 2026-12-25 — Bloc 4 : aides de la Région et consultations nationales, sans tri ni montant ; lien vers les enquêtes publiques
 - [`b7de95c`](https://github.com/Repere0/Repere-Citoyen/commit/b7de95c3948b3579c1dbebde05b577bb0e3164ab) 2026-12-25 — Merge pull request #276 from Repere0/fix/votes-de-chaque-depute
 - [`485ee6d`](https://github.com/Repere0/Repere-Citoyen/commit/485ee6d85d2be0a314ca99d62b690cda178c1f5f) 2026-12-25 — Collecte quotidienne : 60 minutes au lieu de 30 ; trois des six dernières ont été coupées
 - [`312cd9c`](https://github.com/Repere0/Repere-Citoyen/commit/312cd9c331cc2291e4a3359aeea738e24e9ecb08) 2026-12-25 — Fil d'Ariane : chaque étape fait au moins 48 px de large
@@ -38,8 +41,4 @@ genere: true
 - [`643e6a8`](https://github.com/Repere0/Repere-Citoyen/commit/643e6a8916a0e4eb1dbab1120f0ee1f6a05b3be5) 2026-12-25 — Fiche d'un député : ses votes par son identifiant et son département, d'où qu'on l'ouvre ; quatre états d'erreur ; « Tous les députés » en un geste
 - [`c997437`](https://github.com/Repere0/Repere-Citoyen/commit/c997437df02cbe1f8b6fe6db51ea6b4a8b1c52d7) 2026-12-25 — Merge pull request #273 from Repere0/feat/candidats-dates-histoire
 - [`2ab4318`](https://github.com/Repere0/Repere-Citoyen/commit/2ab4318f7742e5848b762cb956c9eccc1b071a53) 2026-12-25 — Contrôle de fraîcheur : la page des candidats dit que sa liste n'est pas officielle
-- [`101897a`](https://github.com/Repere0/Repere-Citoyen/commit/101897a509331d8e38d50b48d6e3209adbd40520) 2026-12-25 — Candidats déclarés, participation depuis 1965, trois cartes de dates, date de dernière visite ([[0037-date-de-derniere-consultation|ADR 0037]] et 0038)
-- [`cdecc5a`](https://github.com/Repere0/Repere-Citoyen/commit/cdecc5ac5a3c927dbbc98a89ac1a381daafec722) 2026-12-25 — Merge branch 'docs/adr-0037' into feat/candidats-dates-histoire
-- [`5f36fdb`](https://github.com/Repere0/Repere-Citoyen/commit/5f36fdb17d80d1362bf09a5e45e9b90154cd4c70) 2026-12-25 — [[0038-liste-des-candidats-declares|ADR 0038]] (proposée) : la liste des candidats déclarés, cadrage de neutralité
-- [`6d9dc7e`](https://github.com/Repere0/Repere-Citoyen/commit/6d9dc7eeca683ed7bdf1f43c1f3e45741e4d543c) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 
