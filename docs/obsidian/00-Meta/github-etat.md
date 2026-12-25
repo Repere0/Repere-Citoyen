@@ -26,6 +26,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`28db254`](https://github.com/Repere0/Repere-Citoyen/commit/28db25430879c54f4b72fe7e9291ce5569b11309) 2026-12-25 — Collecte du 25/12/2026
+- [`2231a1c`](https://github.com/Repere0/Repere-Citoyen/commit/2231a1c08b5340e081a1553171ce524cbb06cd78) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`f83b268`](https://github.com/Repere0/Repere-Citoyen/commit/f83b2687cf900a25eb68ba2b91897c20ec558014) 2026-12-25 — Merge pull request #289 from Repere0/feat/chronologie-deputes
 - [`b41f6c9`](https://github.com/Repere0/Repere-Citoyen/commit/b41f6c90883c37b1576629074622ec7c7d48aa33) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`5dcb619`](https://github.com/Repere0/Repere-Citoyen/commit/5dcb61991394fe28af6bcec99a24ba0a73da3ca8) 2026-12-25 — Collecte du 25/12/2026
@@ -39,6 +41,4 @@ genere: true
 - [`3d120d7`](https://github.com/Repere0/Repere-Citoyen/commit/3d120d762df329291a54890d1ca3c08fbd16af88) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
 - [`8c8123d`](https://github.com/Repere0/Repere-Citoyen/commit/8c8123d071c15b8b4a8e9a53a657a4ca62fce3ba) 2026-12-25 — Désynchronisation jouée en petit par un test ; Netlify injoignable n'est plus annoncé comme un désaccord
 - [`9300a9d`](https://github.com/Repere0/Repere-Citoyen/commit/9300a9ddb6d9d3f1dd17c85db205d309aa788f9c) 2026-12-25 — Un lien vers la fiche d'un député, ouvert sans commune choisie, montre le député au lieu de renvoyer à l'accueil
-- [`ceb5935`](https://github.com/Repere0/Repere-Citoyen/commit/ceb5935550d661c2702bec2d40a65fdcab69666e) 2026-12-25 — Fusion de feat/garde-synchro
-- [`b9d6834`](https://github.com/Repere0/Repere-Citoyen/commit/b9d6834562d2ac880e6575e2461e06d3e0634aec) 2026-12-25 — publication.json : fichier produit à la mise en ligne, déclaré aux deux registres
 
