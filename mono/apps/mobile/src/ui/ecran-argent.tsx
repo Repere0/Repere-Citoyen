@@ -513,9 +513,9 @@ export default function Argent() {
             nomDe={code => aideNommee(r.projets, code)} source={srcProjets(d)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
-          <VoirAussi suites={[
-            { cle: "vers-deliberations", icone: "document-text-outline", texte: `Les délibérations ${de(nom)}`, aller: () => router.push("/deliberations") },
-            { cle: "vers-elus-budget", icone: "people-outline", texte: "Les élus qui votent ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
+          <VoirAussi ligne suites={[
+            { cle: "vers-deliberations", icone: "document-text-outline", texte: "Délibérations", aller: () => router.push("/deliberations") },
+            { cle: "vers-elus-budget", icone: "people-outline", texte: "Qui vote ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
           ]} />
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>

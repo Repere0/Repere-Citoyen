@@ -8,9 +8,15 @@ import { LienFleche } from "./liens-premium";
 import { niveauTitre } from "./titre";
 
 export type Suite = { texte: string; aller: () => void; icone?: ComponentProps<typeof LienFleche>["icone"]; cle?: string };
-export function VoirAussi({ suites }: { suites: (Suite | null | false | undefined)[] }) {
+/* `ligne` : sans titre ni icône, côte à côte, sur un écran dont la hauteur est comptée (Finances, ADR 0027 : 1 900 px au plus). */
+export function VoirAussi({ suites, ligne = false }: { suites: (Suite | null | false | undefined)[]; ligne?: boolean }) {
   const l = suites.filter(Boolean) as Suite[];
   if (!l.length) return null;
+  if (ligne) return (
+    <View testID="voir-aussi" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4 }}>
+      {l.map(s => <LienFleche key={s.texte} testID={s.cle} texte={s.texte} onPress={s.aller} />)}
+    </View>
+  );
   return (
     <View testID="voir-aussi" style={{ gap: PAS }}>
       <Text style={TYPO.section} {...niveauTitre(2)}>Voir aussi</Text>
