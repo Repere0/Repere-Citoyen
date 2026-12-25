@@ -101,7 +101,7 @@ export function Regles2027() {
       </View>
 
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
-        <Pressable disabled={i === 0} onPress={() => setFiche(FICHES[i - 1].cle)} accessibilityRole="button" accessibilityLabel="Fiche précédente"
+        <Pressable disabled={i === 0} onPress={() => setFiche(FICHES[i - 1].cle)} accessibilityRole="button" accessibilityLabel="Précédent : fiche précédente"
           accessibilityState={{ disabled: i === 0 }}
           style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...etatBouton(pressed, i === 0) })}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>‹ Précédent</Text>
@@ -109,7 +109,7 @@ export function Regles2027() {
         <View style={{ flexDirection: "row", gap: PAS * 2 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {FICHES.map((f, k) => <View key={f.cle} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: k === i ? ACCENTS.autorite : couleurs.trait }} />)}
         </View>
-        <Pressable disabled={i === FICHES.length - 1} onPress={() => setFiche(FICHES[i + 1].cle)} accessibilityRole="button" accessibilityLabel="Fiche suivante"
+        <Pressable disabled={i === FICHES.length - 1} onPress={() => setFiche(FICHES[i + 1].cle)} accessibilityRole="button" accessibilityLabel="Suivant : fiche suivante"
           accessibilityState={{ disabled: i === FICHES.length - 1 }}
           style={({ pressed }) => ({ minHeight: CIBLE, paddingHorizontal: PAS * 4, justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.voile, ...etatBouton(pressed, i === FICHES.length - 1) })}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Suivant ›</Text>

@@ -13,7 +13,9 @@ export const PAGES: Page[] = [
   { chemin: "/scrutins", titre: "Le Parlement", detail: "Les votes de l'Assemblée nationale", cles: "parlement assemblee scrutins votes deputes", icone: "megaphone-outline" },
   { chemin: "/a-venir", titre: "Le calendrier", detail: "Les séances annoncées", cles: "calendrier agenda seances semaine", icone: "calendar-outline" },
   { chemin: "/semaine", titre: "Cette semaine", detail: "Ce qui a été publié ces 7 derniers jours", cles: "semaine briefing publications", icone: "newspaper-outline" },
-  { chemin: "/presidentielle-2027", titre: "Présidentielle 2027", detail: "Le calendrier et les candidats", cles: "presidentielle election candidats 2027", icone: "flag-outline" },
+  { chemin: "/presidentielle-2027", titre: "Présidentielle 2027", detail: "Comprendre, voter, vérifier", cles: "presidentielle election 2027 president voter institutions", icone: "flag-outline" },
+  { chemin: "/candidats", titre: "Candidats et parrainages", detail: "La liste officielle, quand elle sera publiée", cles: "candidats parrainages liste officielle conseil constitutionnel 2027", icone: "people-outline" },
+  { chemin: "/neutralite-2027", titre: "Neutralité 2027", detail: "Nos règles pendant l'élection", cles: "neutralite engagement campagne presidentielle 2027", icone: "shield-checkmark-outline" },
   { chemin: "/elections", titre: "Élections", detail: "Les dates, l'inscription, la procuration", cles: "elections voter vote inscription liste electorale procuration bureau carte electorale date", icone: "calendar-outline" },
   { chemin: "/dictionnaire", titre: "Dictionnaire citoyen", detail: "Les mots de la vie publique", cles: "dictionnaire definition mots lexique", icone: "book-outline" },
   { chemin: "/quiz", titre: "Quiz", detail: "Culture civique", cles: "quiz culture civique", icone: "school-outline" },
@@ -22,6 +24,8 @@ export const PAGES: Page[] = [
   { chemin: "/sources", titre: "Sources", detail: "D'où viennent les données", cles: "sources donnees licences", icone: "link-outline" },
   { chemin: "/donnees-etat", titre: "Couverture des données", detail: "Ce que Repère a pour chaque commune", cles: "couverture etat sante donnees communes departement manque partielle", icone: "grid-outline" },
   { chemin: "/reglages", titre: "Réglages", detail: "Lecture, thème, alertes", cles: "reglages parametres theme sombre clair texte", icone: "settings-outline" },
+  { chemin: "/manifeste", titre: "Manifeste", detail: "Les huit principes de Repère", cles: "manifeste principes neutralite gratuit valeurs", icone: "reader-outline" },
+  { chemin: "/charte-de-refus", titre: "Ce que Repère refuse", detail: "La charte de refus", cles: "refus charte neutralite traceur", icone: "hand-left-outline" },
   { chemin: "/soutenir", titre: "Soutenir", detail: "Aider le projet", cles: "soutenir don aider", icone: "heart-outline" },
 ];
 

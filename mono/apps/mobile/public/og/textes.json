@@ -21,7 +21,11 @@
  ],
  "presidentielle-2027": [
   "Présidentielle 2027",
-  "Sources : Service public et Conseil constitutionnel"
+  "Sources : Constitution, Service public et Conseil constitutionnel"
+ ],
+ "candidats": [
+  "Candidats et parrainages",
+  "Source : Conseil constitutionnel, après publication"
  ],
  "elections": [
   "Quand voter, et comment",
@@ -54,5 +58,17 @@
  "soutenir": [
   "Soutenir Repère",
   "Projet indépendant, sans publicité ni traceur"
+ ],
+ "manifeste": [
+  "Le manifeste de Repère",
+  "Huit principes, une règle pour chacun"
+ ],
+ "charte-de-refus": [
+  "Ce que Repère refuse",
+  "Les mêmes refus pour tout le monde"
+ ],
+ "neutralite-2027": [
+  "Notre engagement de neutralité pour 2027",
+  "Les mêmes règles pour tous les candidats"
  ]
 }

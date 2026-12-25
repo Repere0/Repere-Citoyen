@@ -3,6 +3,24 @@
 Adopté par le porteur le 28/11/2026. Chaque promesse renvoie à la règle qui la rend vérifiable : une promesse sans
 contrôle s'oublie. Éditeur : L'équipe Repère.
 
+## La vision et les huit principes (porteur, 25/12/2026)
+
+Repère est un décodeur de données publiques : gratuit, neutre, ouvert à tous les âges, sans étiquette politique. Sa mission est de
+rendre la vie publique compréhensible. Le local est le terrain le plus difficile, et le plus important.
+
+1. **La donnée publique est un droit.** Ce que l'État et les collectivités publient appartient à tous. Repère le rend facile à trouver.
+2. **Le droit de comprendre, pas seulement de savoir.** Un tableau de chiffres ne suffit pas. Repère explique les mots, donne l'ordre de grandeur et dit ce qu'un chiffre ne dit pas.
+3. **Neutre, sans étiquette.** Repère montre des faits. Il ne note, ne classe et ne recommande aucun élu, aucun parti, aucune commune.
+4. **Comprendre en moins de 60 secondes.** C'est notre but pour chaque écran : la réponse d'abord, le détail ensuite. Une page trop longue ou trop compliquée se corrige.
+5. **Le local d'abord.** Votre commune, votre intercommunalité, votre département : c'est là que se décide une grande part de la vie quotidienne. Repère commence par l'Île-de-France.
+6. **Gratuit, sans condition.** Ni abonnement, ni compte, ni publicité, ni traceur. Un don ne donnera jamais accès à quelque chose de plus.
+7. **Traçable jusqu'à la source.** Chaque chiffre porte son producteur, sa date et un lien. Quand une donnée manque, Repère l'écrit.
+8. **Utile tous les jours, pas seulement en campagne.** Une délibération, un budget ou un vote compte toute l'année, élection ou non.
+
+Le texte public est à l'adresse `/manifeste` (`mono/apps/mobile/src/lib/textes-publics.json`). Les refus qui en découlent sont dans
+[`charte-de-refus.md`](charte-de-refus.md). « Moins de 60 secondes » est un but, pas une mesure : aucun test avec des lecteurs ne l'a encore établi.
+Les sept promesses ci-dessous sont ce qui rend ces principes vérifiables.
+
 ## Ce que Repère est
 
 Repère est une application citoyenne, **neutre, gratuite et ouverte à tous**. Elle répond à des questions simples sur

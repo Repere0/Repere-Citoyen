@@ -15,6 +15,7 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce, etatBouton } from "../ui/mouvement";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 const NOMS_NOTE = ["", "Pas du tout", "Un peu", "Moyennement", "Beaucoup", "Énormément"];
@@ -156,6 +157,7 @@ export default function Avis() {
           <Text style={TYPO.micro} selectable testID="avis-adresse">Rien ne s'ouvre ? Écrivez à {COURRIEL_AVIS}.</Text>
         </View>
       ) : null}
+      <LiensTextes />
     </ScrollView>
   );
 }

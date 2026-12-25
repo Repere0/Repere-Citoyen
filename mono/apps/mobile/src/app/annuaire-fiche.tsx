@@ -18,6 +18,7 @@ import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 type Params = Partial<Fiche>;
@@ -71,6 +72,7 @@ export default function AnnuaireFiche() {
         {p.producteur ? <PastilleSource source={{ producteur: p.producteur, licence: p.licence, maj: p.maj, url: p.url }} /> : null}
       </Entree>
       {/* Aucune carte à partager par élu (porteur, 24/12/2026) : elle servirait de tract. */}
+      <LiensTextes />
     </ScrollView>
   );
 }

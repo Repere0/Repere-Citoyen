@@ -16,6 +16,7 @@ import { ResumeClair } from "../ui/resume-clair";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 /* Exemple fourni par le porteur (12/11/2026), limité à ce que dit sa source : « Projet de loi de finances pour 2027. Première
@@ -149,6 +150,8 @@ export default function Faq() {
         </Question>
       </View>
       {CONTACT ? <Bouton texte="Signaler un bug" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} /> : null}
+      {/* Le lien a déjà sa marge (48 px de haut) : l'écart de la page en trop poussait la FAQ fermée au-delà d'un écran. */}
+      <View style={{ marginTop: -PAS * 3 }}><LiensTextes /></View>
     </ScrollView>
   );
 }

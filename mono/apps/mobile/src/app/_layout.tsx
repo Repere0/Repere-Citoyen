@@ -160,6 +160,10 @@ export default function Coquille() {
                 <Stack.Screen name="scrutins" options={{ title: "Le Parlement" }} />
                 <Stack.Screen name="sources" options={{ title: LIBELLES.sources }} />
                 <Stack.Screen name="donnees-etat" options={{ title: "Couverture des données" }} />
+                <Stack.Screen name="manifeste" options={{ title: "Manifeste" }} />
+                <Stack.Screen name="neutralite-2027" options={{ title: "Neutralité 2027" }} />
+                <Stack.Screen name="candidats" options={{ title: "Candidats et parrainages" }} />
+                <Stack.Screen name="charte-de-refus" options={{ title: "Charte de refus" }} />
                 <Stack.Screen name="elections" options={{ title: "Élections" }} />
                 <Stack.Screen name="demarches" options={{ title: "Démarches de l'État" }} />
                 <Stack.Screen name="dictionnaire" options={{ title: "Dictionnaire citoyen" }} />

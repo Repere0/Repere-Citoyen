@@ -12,6 +12,8 @@
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import HUB from "../src/lib/hub-2027.json" with { type: "json" };
+import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
 /* `pied` : ce qu'écrit le bas de l'image d'aperçu (public/og/<chemin>.jpg, outils/og_image.py). */
@@ -21,7 +23,8 @@ export const PAGES = [
   { chemin: "chez-vous", pied: "Sources : OFGL, DGCL, ministère de l'Intérieur, Assemblée nationale", titre: "Ma commune", description: "Ce qui se passe chez vous : budget, élus, projets et votes, avec leurs sources officielles." },
   { chemin: "scrutins", pied: "Sources : Assemblée nationale et Sénat", titre: "Les votes du Parlement", description: "Les scrutins de l'Assemblée nationale et du Sénat : ce qui a été voté, par qui, avec le lien vers le texte officiel." },
   { chemin: "a-venir", pied: "Sources : Agendas de l'Assemblée nationale et du Sénat", titre: "Le calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
-  { chemin: "presidentielle-2027", pied: "Sources : Service public et Conseil constitutionnel", titre: "Présidentielle 2027", description: "Les dates, les règles et les étapes de l'élection présidentielle de 2027, d'après le service public et le Conseil constitutionnel." },
+  { chemin: "presidentielle-2027", pied: HUB.pied, titre: HUB.titre, description: HUB.description },
+  { chemin: "candidats", pied: "Source : Conseil constitutionnel, après publication", titre: "Candidats et parrainages", description: "La liste officielle des candidats à la présidentielle de 2027, dès sa publication par le Conseil constitutionnel. Aucun programme, aucun commentaire." },
   { chemin: "elections", pied: "Source : Service public", titre: "Quand voter, et comment", description: "Les dates des élections, l'inscription sur les listes, la procuration et le bureau de vote, d'après le service public. Aucun candidat, aucune opinion." },
   { chemin: "dictionnaire", pied: "Sources : Textes et sites officiels", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
   { chemin: "quiz", pied: "Dictionnaire citoyen de Repère", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },
@@ -30,6 +33,8 @@ export const PAGES = [
   { chemin: "sources", pied: "Producteur, licence et date de chaque donnée", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
   { chemin: "donnees-etat", pied: "Refait à chaque publication, à partir des données servies", titre: "Couverture des données", description: "Ce que Repère a, et ce qui manque, pour chaque commune d'Île-de-France : élus, budget, projets aidés, délibérations." },
   { chemin: "soutenir", pied: "Projet indépendant, sans publicité ni traceur", titre: "Soutenir Repère", description: "Repère est indépendant, sans publicité ni traceur. Comment le faire connaître et y contribuer." },
+  /* 25/12/2026 : les textes publics (manifeste, charte de refus) portent leur titre et leur description dans leur propre fichier. */
+  ...Object.entries(TEXTES).map(([chemin, t]) => ({ chemin, pied: t.pied, titre: t.titre, description: t.description })),
 ];
 
 const echapper = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

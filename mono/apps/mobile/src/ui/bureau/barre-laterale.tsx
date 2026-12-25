@@ -35,6 +35,9 @@ export const ENTREES: { chemin: string; texte: string; court: string; icone: Ico
 const BAS: { chemin: string; texte: string; icone: Icone }[] = [
   { chemin: "/reglages", texte: "Réglages", icone: "settings-outline" },
   { chemin: "/soutenir", texte: "Soutenir", icone: "heart-outline" },
+  { chemin: "/manifeste", texte: "Manifeste", icone: "reader-outline" },
+  { chemin: "/charte-de-refus", texte: "Nos refus", icone: "hand-left-outline" },
+  { chemin: "/neutralite-2027", texte: "Neutralité 2027", icone: "shield-checkmark-outline" },
 ];
 export const HAUTEUR_BARRE = 56; /* 64 au départ : l'accueil de 1 440 x 900 défilait de 20 px (bureau-web.mjs) */
 const LARGE_NAV = 1440;

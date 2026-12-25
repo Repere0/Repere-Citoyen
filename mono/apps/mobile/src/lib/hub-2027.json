@@ -1,0 +1,46 @@
+{
+  "titre": "Présidentielle 2027",
+  "etiquette": "Présidentielle 2027",
+  "description": "Comprendre l'élection présidentielle, savoir quand et comment voter, et où vérifier. Aucun candidat mis en avant, aucune opinion.",
+  "pied": "Sources : Constitution, Service public et Conseil constitutionnel",
+  "maj": "2026-12-25",
+  "intro": ["Quand voter, comment voter, et à quoi sert cette élection. Repère n'y parle d'aucun candidat."],
+  "parties": [
+    { "cle": "comprendre", "titre": "Élection", "sections": [
+      { "titre": "Qui élit le président ?", "paragraphes": ["Les électeurs, directement : chaque voix compte pareil. C'est le suffrage universel direct.", "Le président est élu pour cinq ans. Il ne peut pas faire plus de deux mandats à la suite."],
+        "liens": [{ "texte": "Constitution, article 6", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }] },
+      { "titre": "Pourquoi deux tours ?", "paragraphes": ["Pour être élu au premier tour, il faut plus de la moitié des suffrages exprimés, c'est-à-dire des votes valables, sans les blancs ni les nuls.", "Sinon, un second tour a lieu quatorze jours plus tard, entre deux candidats : les deux premiers, sauf retrait."],
+        "liens": [{ "texte": "Constitution, article 7", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }] },
+      { "titre": "Ce que le président peut faire", "puces": ["nommer le Premier ministre ;", "dissoudre l'Assemblée nationale, ce qui provoque de nouvelles élections législatives ;", "soumettre certains projets de loi à un référendum, sur proposition du gouvernement ou des deux assemblées ;", "promulguer les lois votées par le Parlement."],
+        "liens": [{ "texte": "Ses pouvoirs, sur vie-publique.fr", "url": "https://www.vie-publique.fr/fiches/19414-quel-est-le-role-du-president-de-la-republique-dans-les-institutions" }] },
+      { "titre": "Ce qu'il ne peut pas faire seul", "puces": ["voter la loi : c'est le rôle du Parlement ;", "prendre la plupart de ses décisions sans la signature du Premier ministre ;", "dissoudre l'Assemblée deux fois de suite : il faut attendre un an après les élections."],
+        "paragraphes": ["Le Parlement peut le destituer dans un seul cas : un manquement à ses devoirs manifestement incompatible avec son mandat, à la majorité des deux tiers."],
+        "liens": [{ "texte": "Constitution, articles 12, 19, 24 et 68", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }] }
+    ] },
+    { "cle": "voter", "titre": "Voter", "sections": [
+      { "titre": "Les dates", "puces": ["{inscription} : dernier jour pour s'inscrire sur les listes électorales, sauf cas particuliers ;", "{tour1} : premier tour ;", "{tour2} : second tour."],
+        "paragraphes": ["Dates provisoires, à confirmer après publication du décret de convocation (attendu fin janvier 2027).", "Dans plusieurs territoires d'outre-mer, on vote la veille, le samedi."],
+        "liens": [{ "texte": "Les dates, sur service-public.fr", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr" }, { "texte": "Les cas particuliers d'inscription", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" }] },
+      { "titre": "En France", "paragraphes": ["On vote dans le bureau écrit sur sa carte électorale, avec une pièce d'identité."],
+        "liens": [{ "texte": "Vérifier mon inscription et mon bureau de vote", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R51788" }, { "texte": "M'inscrire sur les listes électorales", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R16396" }] },
+      { "titre": "À l'étranger", "paragraphes": ["Il faut être inscrit sur la liste électorale de son consulat. On vote au bureau ouvert par l'ambassade ou le consulat, ou par procuration. Le vote par internet n'existe pas pour cette élection."],
+        "liens": [{ "texte": "Voter depuis l'étranger, sur service-public.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34852/0_5" }] },
+      { "titre": "Absent ce jour-là : la procuration", "paragraphes": ["Vous pouvez confier votre vote à un autre électeur. La demande commence en ligne, puis se confirme le plus souvent devant un policier ou un gendarme. Faites-la dès que possible."],
+        "liens": [{ "texte": "Faire une procuration", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R58939" }] }
+    ] },
+    { "cle": "institutions", "titre": "Pouvoirs", "sections": [
+      { "titre": "Le président de la République", "paragraphes": ["Il veille au respect de la Constitution et nomme le Premier ministre."] },
+      { "titre": "Le gouvernement", "paragraphes": ["Dirigé par le Premier ministre, il conduit la politique du pays. L'Assemblée nationale peut le renverser."] },
+      { "titre": "L'Assemblée nationale", "paragraphes": ["Au plus 577 députés, élus directement. Elle vote la loi et contrôle le gouvernement."] },
+      { "titre": "Le Sénat", "paragraphes": ["Au plus 348 sénateurs, élus surtout par des élus locaux. Il vote la loi, contrôle le gouvernement et représente les collectivités."] },
+      { "titre": "Le Conseil constitutionnel", "paragraphes": ["Il vérifie que les lois respectent la Constitution. Pour cette élection, il arrête la liste des candidats, veille à la régularité du vote et proclame le résultat."],
+        "liens": [{ "texte": "Constitution, articles 5 à 68", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }] }
+    ] },
+    { "cle": "verifier", "titre": "Vérifier", "sections": [
+      { "titre": "Le Conseil constitutionnel", "paragraphes": ["Pour savoir qui est officiellement candidat, combien de parrainages sont validés, et le résultat proclamé."], "liens": [{ "texte": "conseil-constitutionnel.fr", "url": "https://www.conseil-constitutionnel.fr/" }] },
+      { "titre": "Le ministère de l'Intérieur", "paragraphes": ["Pour l'organisation du vote, les chiffres de participation et les résultats publiés le soir du scrutin, avant leur proclamation."], "liens": [{ "texte": "elections.interieur.gouv.fr", "url": "https://www.elections.interieur.gouv.fr/" }] },
+      { "titre": "Service-public.fr", "paragraphes": ["Pour vos démarches : inscription, procuration, bureau de vote, délais."], "liens": [{ "texte": "service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/" }] },
+      { "titre": "Vie-publique.fr", "paragraphes": ["Pour comprendre les institutions, avec des fiches écrites par les services du Premier ministre. Ce site explique ; il ne proclame rien."], "liens": [{ "texte": "vie-publique.fr", "url": "https://www.vie-publique.fr/" }] }
+    ] }
+  ]
+}

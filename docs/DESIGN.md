@@ -6,6 +6,13 @@ Les valeurs font foi dans le code : `mono/apps/mobile/src/lib/palette.ts` (coule
 Si ce document et le code divergent, le code a raison et ce document est à corriger.
 L'ancien document de design (« Dark Luxury », 09/11/2026) est archivé dans `docs/historique/DESIGN.md` : il ne fait plus foi.
 
+## 0. Le Manifeste, cadre de décision
+
+Les huit principes de [`MANIFESTE.md`](MANIFESTE.md) tranchent avant le goût. Deux questions pour chaque écran, reprises dans le modèle de PR :
+
+- **Neutralité** : un directeur de campagne pourrait-il se servir de cette page pour soutenir un candidat ? Si oui, on reformule.
+- **Pédagogie** : un adolescent de 15 ans et une personne de 75 ans comprennent-ils cette page ? Si non, on simplifie.
+
 ## 1. Principe
 
 L'interface est **monochrome** (famille Zinc : noir, blanc, gris). La couleur est réservée au **sens** : votes,

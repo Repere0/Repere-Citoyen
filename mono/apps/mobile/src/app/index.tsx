@@ -218,7 +218,7 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
    plein mot ; le Sénat, nom court, cède sa place. */
 const INSTITUTIONS: { ouvrir: () => void; texte: string; badge?: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap; testID: string; part: number }[] = [
   /* 09/11/2026 (porteur) : la tuile ouvre la page de la présidentielle ; le guide « Ma voix » y est à un geste. */
-  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle", badge: "2027", etiquette: "Présidentielle 2027 : candidats, débats, réunions publiques, comment voter", icone: "flag", testID: "acces-presidentielle", part: 1.25 },
+  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle", badge: "2027", etiquette: "Présidentielle 2027 : comprendre, voter, vérifier", icone: "flag", testID: "acces-presidentielle", part: 1.25 },
   { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "an" } }), texte: "Assemblée nationale", etiquette: "Assemblée nationale : les députés et les votes publics", icone: "business", testID: "acces-an", part: 1.25 },
   { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "senat" } }), texte: "Sénat", etiquette: "Sénat : les sénateurs, leurs groupes et leurs commissions", icone: "library", testID: "acces-senat", part: 0.8 },
 ];

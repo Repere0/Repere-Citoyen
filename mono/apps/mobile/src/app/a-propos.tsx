@@ -10,6 +10,7 @@ import { Bouton, Carte } from "../lib/composants";
 import { Logo } from "../ui/logo";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL;
@@ -39,6 +40,7 @@ export default function APropos() {
         <Text style={TYPO.note}>Contact : bientôt disponible dans la bêta.</Text>
       )}
       <Bouton texte="Politique de confidentialité" onPress={() => router.push("/confidentialite")} discret />
+      <LiensTextes />
     </ScrollView>
   );
 }

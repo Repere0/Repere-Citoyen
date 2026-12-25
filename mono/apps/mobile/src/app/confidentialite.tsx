@@ -8,6 +8,7 @@ import { Stack } from "expo-router";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Carte } from "../lib/composants";
 import { niveauTitre } from "../ui/titre";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 const Puce = ({ children }: { children: string }) => (
@@ -57,6 +58,7 @@ export default function Confidentialite() {
       <Carte titre="Vos droits">
         <Text style={TYPO.note}>Repère ne détient aucune donnée qui vous concerne : il n'y a rien à demander, rectifier ou supprimer chez Repère. Pour effacer ce qui est gardé sur votre appareil, utilisez « Oublier » dans Réglages pour la commune, ou supprimez l'application (sur le web : effacez les données du site).</Text>
       </Carte>
+      <LiensTextes />
     </ScrollView>
   );
 }

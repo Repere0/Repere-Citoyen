@@ -12,6 +12,7 @@ import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { niveauTitre } from "../ui/titre";
 import { Carte } from "../lib/composants";
 import { enfonce } from "../ui/mouvement";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 const ETIQUETTE_CONTRASTE: Record<string, string> = { normal: "Normal", eleve: "Élevé" };
@@ -64,6 +65,7 @@ export default function ConfortLecture() {
         <Interrupteur texte="Animations réduites" actif={p.animationsReduites} onPress={() => modifier({ animationsReduites: !p.animationsReduites })} />
         <Interrupteur texte="Masquer les images" actif={p.masquerImages} onPress={() => modifier({ masquerImages: !p.masquerImages })} />
       </Carte>
+      <LiensTextes />
     </ScrollView>
   );
 }

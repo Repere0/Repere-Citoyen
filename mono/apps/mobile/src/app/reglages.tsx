@@ -8,6 +8,7 @@ import { router, Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { CIBLE, PAS, RAYON, TYPO, OMBRE, couleurs, feuille } from "../lib/theme";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { useProfil } from "../lib/profil";
 import { useBienvenue } from "../lib/bienvenue";
@@ -135,6 +136,7 @@ export default function Reglages() {
         {/* 17/11/2026 : obligatoires (LCEN, art. 1-1, et magasins d'applications). */}
         <Ligne icone="document-text-outline" texte="Mentions légales" onPress={() => router.push("/mentions-legales")} />
       </Groupe>
+      <LiensTextes />
     </ScrollView>
   );
 }
