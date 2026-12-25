@@ -41,7 +41,8 @@ test("pied de page : un composant, une bordure fine au-dessus ; « Site officiel
   const p = lire("src/ui/pied-de-page.tsx");
   assert.match(p, /borderTopWidth: StyleSheet\.hairlineWidth/);
   assert.match(lire("src/ui/page.tsx"), /<PiedDePage\b/);
-  assert.match(lire("src/app/(onglets)/chez-vous.tsx"), /<LienFleche texte="Site officiel de la mairie"/);
+  assert.match(lire("src/ui/site-mairie.tsx"), /<LienFleche texte="Site officiel de la mairie"/);
+  assert.match(lire("src/app/(onglets)/chez-vous.tsx"), /<SiteMairie insee=/);
 });
 
 /* ── 4. Finances, 5. bulle ── */
