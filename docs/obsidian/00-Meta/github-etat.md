@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#290](https://github.com/Repere0/Repere-Citoyen/pull/290) Essai (à ne pas fusionner) : QA de la production (brouillon)
+- [#291](https://github.com/Repere0/Repere-Citoyen/pull/291) OFGL : réessayer avant d'abandonner le relevé des comptes
 
 ### Issues ouvertes
 
@@ -26,6 +26,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`a35217c`](https://github.com/Repere0/Repere-Citoyen/commit/a35217caeed5826af4f854df3459c11f2f8d6196) 2026-12-25 — Merge pull request #292 from Repere0/fix/textes-pre-ecrits
+- [`1b6015b`](https://github.com/Repere0/Repere-Citoyen/commit/1b6015b546581aeb58f167c755ad2780837d064c) 2026-12-25 — Repère ne prépare plus aucun texte pré-écrit (décision du porteur, 25/12/2026)
+- [`7544697`](https://github.com/Repere0/Repere-Citoyen/commit/754469788c3e0b3a4f7acc16576d932d60c5c97b) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`28db254`](https://github.com/Repere0/Repere-Citoyen/commit/28db25430879c54f4b72fe7e9291ce5569b11309) 2026-12-25 — Collecte du 25/12/2026
 - [`2231a1c`](https://github.com/Repere0/Repere-Citoyen/commit/2231a1c08b5340e081a1553171ce524cbb06cd78) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`f83b268`](https://github.com/Repere0/Repere-Citoyen/commit/f83b2687cf900a25eb68ba2b91897c20ec558014) 2026-12-25 — Merge pull request #289 from Repere0/feat/chronologie-deputes
@@ -38,7 +41,4 @@ genere: true
 - [`dffb33f`](https://github.com/Repere0/Repere-Citoyen/commit/dffb33f19a921720dff5dbc2ecc814c11031f533) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
 - [`f2c5b6d`](https://github.com/Repere0/Repere-Citoyen/commit/f2c5b6d9d8df3cf5270e272440fbb150a189d7c0) 2026-12-25 — Banc de l'ancien site : attendre la réponse, pas 300 ms (collecte 51812575725 bloquée à tort)
 - [`b4c07c8`](https://github.com/Repere0/Repere-Citoyen/commit/b4c07c8c2eddd153433aa52d81b2a086419a3f25) 2026-12-25 — Fiche d'un élu : plus de bouton « Partager la fiche » (décision du porteur, 25/12/2026) ; un test l'interdit sur douze écrans
-- [`3d120d7`](https://github.com/Repere0/Repere-Citoyen/commit/3d120d762df329291a54890d1ca3c08fbd16af88) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
-- [`8c8123d`](https://github.com/Repere0/Repere-Citoyen/commit/8c8123d071c15b8b4a8e9a53a657a4ca62fce3ba) 2026-12-25 — Désynchronisation jouée en petit par un test ; Netlify injoignable n'est plus annoncé comme un désaccord
-- [`9300a9d`](https://github.com/Repere0/Repere-Citoyen/commit/9300a9ddb6d9d3f1dd17c85db205d309aa788f9c) 2026-12-25 — Un lien vers la fiche d'un député, ouvert sans commune choisie, montre le député au lieu de renvoyer à l'accueil
 
