@@ -174,14 +174,14 @@ export default function PourVous() {
         <Vide titre="Aucune publication ne correspond à vos sujets." action="Voir tous les sujets" onAction={() => modifier({ themes: [] })} />
       ) : null}
       {!echec && nationales !== null && zoneVisibles.length === 0 ? (
-        <Vide titre="Aucune publication pour le moment." corps="Repère relève les publications officielles chaque matin." />
+        <Vide titre="Repère n'a rien à montrer pour le moment." corps="Repère relève les publications officielles chaque matin." />
       ) : null}
       {!echec && nationales !== null && visibles.length > 0 ? (
         <View style={{ gap: PAS * 4 }}>
           <View style={{ gap: PAS * 3 }}>
             <Text style={[TYPO.corps, { fontWeight: "700", color: couleurs.encre }]} {...niveauTitre(2)}>Cette semaine</Text>
             {recentes.length === 0 ? (
-              <Vide titre="Rien de nouveau cette semaine." action="Voir les archives" onAction={() => router.push("/actus")} />
+              <Vide titre="Repère n'a rien relevé de nouveau cette semaine." action="Voir les archives" onAction={() => router.push("/actus")} />
             ) : recentes.map(e => <Ligne key={e.cle} e={e} />)}
           </View>
           {anciennes.length > 0 ? (

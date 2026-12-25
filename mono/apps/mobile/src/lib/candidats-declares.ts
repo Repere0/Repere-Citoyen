@@ -3,8 +3,9 @@
 import RELEVE from "./candidats-declares.json";
 import { joursAvant } from "./elections";
 
+/* `autres` : quand LCP range la personne parmi les candidatures potentielles, deux autres médias au moins la disent déclarée (ADR 0038). */
 export type SourceDatee = { nom: string; url: string; date: string };
-export type Declaration = { prenom: string; nom: string; etiquette: string | null; date: string | null; condition: boolean; source: SourceDatee };
+export type Declaration = { prenom: string; nom: string; etiquette: string | null; date: string | null; condition: boolean; source: SourceDatee; autres?: SourceDatee[] };
 export type Retrait = { prenom: string; nom: string; date: string; source: SourceDatee };
 export const { relueLe: RELUE_LE, reference: REFERENCE, retraitsDepuis: RETRAITS_DEPUIS } = RELEVE;
 /* Au-delà, la page dit en tête que la liste n'a pas été relue (invariant 9). */

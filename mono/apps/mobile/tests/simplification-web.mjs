@@ -145,18 +145,16 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await contexte.close();
 }
 
-/* ───── 4. Fiche d'élu sans position : l'action citoyenne ───── */
+/* ───── 4. Fiche d'élu sans position ───── */
 {
   const { contexte, page, erreurs } = await nouveau(true);
   await choisirCommune(page, "Melun");
   await page.getByText("Qui décide", { exact: true }).last().click();
   await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
   await page.getByRole("link", { name: /^Voir la fiche (de |d').*, À l'Assemblée nationale/ }).first().click();
-  const bouton = page.getByRole("button", { name: /^Demander à .* de publier ses votes/ });
-  await bouton.waitFor({ timeout: 15000 });
-  verifier(await bouton.count() === 1, "fiche d'élu sans position : le bouton « Demander à cet élu de publier ses votes »");
-  verifier(await page.getByText("Repère n'envoie rien et ne garde rien", { exact: false }).count() === 1, "fiche d'élu sans position : le bouton dit que Repère n'envoie rien");
-  await bouton.scrollIntoViewIfNeeded();
+  /* 25/12/2026 (porteur) : plus de bouton « Demander à cet élu de publier ses votes » : c'est l'Assemblée qui les publie. */
+  await page.getByTestId("votes-depute").waitFor({ timeout: 15000 }); await page.waitForTimeout(800);
+  verifier(await page.getByText(/publier ses votes/).count() === 0 && /Assemblée nationale/.test(await page.getByTestId("votes-depute").innerText()), "fiche d'élu sans position : la source est nommée, rien n'est demandé à l'élu");
   await photo(page, "4-fiche-demande");
   await contexte.close();
   verifier(erreurs.length === 0, "action citoyenne : aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));

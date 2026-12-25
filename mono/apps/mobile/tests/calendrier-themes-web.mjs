@@ -60,7 +60,7 @@ verifier((await Promise.all(TOUS.map(voit))).every(Boolean), "un second toucher 
 await page.getByRole("button", { name: "Thème Écologie" }).click();
 await page.waitForTimeout(500);
 await deplierCalendrier(page, { officiels: true });
-verifier(await page.getByText("Rien de publié", { exact: false }).count() >= 1, "un thème sans rendez-vous le dit, sans rien inventer");
+verifier(await page.getByText("Rien dans les agendas relevés", { exact: false }).count() >= 1, "un thème sans rendez-vous le dit, sans rien inventer");
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `calendrier thèmes : ${echecs} échec(s)` : "calendrier thèmes : zéro échec");
