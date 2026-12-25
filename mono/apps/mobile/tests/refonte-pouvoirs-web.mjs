@@ -55,7 +55,7 @@ const ouvrir = async chemin => {
   verifier(await lignes.nth(2).getAttribute("aria-expanded") === "true" && await lignes.nth(0).getAttribute("aria-expanded") === "false", "qui décide : ouvrir un niveau replie les autres, et le dit au lecteur d'écran");
   const pressee = async l => await l.getAttribute("aria-pressed");
   const puces = page.getByRole("button", { name: /: qui s'en occupe \?$/ });
-  verifier(await puces.count() === 4, `qui décide : quatre puces de sujet (${await puces.count()})`);
+  verifier(await puces.count() === 9, `qui décide : neuf puces de sujet (${await puces.count()})`);
   await puces.nth(0).click().catch(() => {});
   await page.waitForTimeout(400);
   verifier(await pressee(puces.nth(0)) === "true" && await pressee(puces.nth(1)) === "false", `qui décide : la puce de sujet choisie est annoncée au lecteur d'écran (aria-pressed ${await pressee(puces.nth(0))} / ${await pressee(puces.nth(1))})`);

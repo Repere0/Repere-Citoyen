@@ -95,6 +95,13 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
   } else {
     verifier(await replies.count() === 0, `${plateforme} : rien ne change (aucun niveau en forme repliée courte)`);
   }
+  /* 25/12/2026 (porteur) : « Qui décide pour mon collège ? » : la réponse, sa source et le niveau concerné, dès l'arrivée par ?sujet=college. */
+  await page.goto(BASE + "/qui-decide?sujet=college", { waitUntil: "networkidle" }); await page.getByTestId("reponse-sujet").waitFor({ timeout: 15000 });
+  const rep = await page.getByTestId("reponse-sujet").innerText();
+  verifier(/Le collège : le département/.test(rep) && /DGCL/.test(rep) && await page.getByRole("button", { name: "Collège : qui s'en occupe ?" }).getAttribute("aria-pressed") === "true", `${plateforme} : le collège, sa réponse et sa source`);
+  await page.getByRole("button", { name: "École : qui s'en occupe ?" }).click(); await page.waitForTimeout(500);
+  await page.getByTestId("sujet-vers").click(); await page.waitForTimeout(1500);
+  verifier(/finances/.test(page.url()), `${plateforme} : l'école mène au budget de la commune`);
   await ctx.close();
 }
 await nav.close();

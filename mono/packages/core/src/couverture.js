@@ -7,7 +7,20 @@
  * Délibérations : 120 jours d'écart admis, et non 30. Un conseil municipal se réunit au moins une fois par trimestre
  * (article L2121-7 du code général des collectivités territoriales) : 30 jours mettraient toutes les communes en défaut l'été. */
 import { dateFr } from "./format.js";
+import { de } from "./phrases.js";
 export const STATUTS_COUVERTURE = { "complète": "Couverture complète", partielle: "Couverture partielle", anomalie: "Source en anomalie", indisponible: "Source indisponible" };
+/* Les trois mots lus par un habitant sur sa commune (porteur, 25/12/2026) : « Partiel » décrit la donnée, jamais la mairie. */
+export const ETATS_COMMUNE = { "complète": "Disponible", partielle: "Partiel", anomalie: "Non disponible", indisponible: "Non disponible" };
+/* L'absence de délibérations, en quatre temps : le fait, la raison, le démenti, la suite (l'appelant donne le lien).
+ * `lu` : le fichier du département est arrivé ; sinon la raison reste ouverte. */
+export function deliberationsNonDisponibles(nom, lu) {
+  return {
+    fait: `Les délibérations ${de(nom)} ne sont pas disponibles dans Repère.`,
+    raison: lu ? "La commune n'en publie pas en données ouvertes dans les sources que Repère consulte." : "La commune n'en publie pas en données ouvertes, ou le fichier n'est pas arrivé sur cet appareil.",
+    dementi: "Cela ne signifie pas qu'aucune décision n'a été prise.",
+    suite: "À partir de 3 500 habitants, une commune publie ses actes sur son site ; en dessous, elle peut choisir l'affichage (code général des collectivités territoriales, article L. 2131-1).",
+  };
+}
 export const FAMILLES_COUVERTURE = [{ cle: "elus", nom: "Élus" }, { cle: "budget", nom: "Budget" }, { cle: "projets", nom: "Projets aidés" }, { cle: "deliberations", nom: "Délibérations" }];
 export const ECART_MAX = 120;
 const jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);

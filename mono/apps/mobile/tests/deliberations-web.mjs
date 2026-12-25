@@ -90,7 +90,7 @@ for (const [nom, vue, chemin] of [["ordinateur, Ma commune", { width: 1440, heig
   await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   const absent = page.getByTestId("deliberations-absentes");
   const texte = await absent.innerText().catch(() => "");
-  verifier(/Melun ne publie pas ses délibérations en données ouvertes/.test(texte) && /site de la mairie/.test(texte),
+  verifier(/Les délibérations de Melun ne sont pas disponibles dans Repère/.test(texte) && /Cela ne signifie pas qu'aucune décision/.test(texte) && (chemin === "/chez-vous" ? /Pourquoi, et où les trouver/.test(texte) : /n'en publie pas en données ouvertes/.test(texte) && /publie ses actes sur son site/.test(texte)),
     `${nom} : Melun, sans délibérations publiées, une phrase vraie le dit (« ${texte.replace(/\n/g, " ").slice(0, 90)} »)`);
   verifier(await page.getByTestId("deliberation").count() === 0, `${nom} : aucune liste vide`);
   if (CAP) await page.screenshot({ path: `${CAP}/deliberations-absentes-${vue.width}.png` });

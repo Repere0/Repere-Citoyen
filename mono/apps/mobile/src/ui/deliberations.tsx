@@ -11,13 +11,14 @@ import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
-import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune, deliberationsIntercommunalite } from "@repere/core";
+import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune, deliberationsIntercommunalite, deliberationsNonDisponibles } from "@repere/core";
 import { chargerDeliberations } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { LienFleche } from "./liens-premium";
+import { SiteMairie } from "./site-mairie";
 import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
 
@@ -87,7 +88,7 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
   );
 }
 
-export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: { insee: string; dep: string; nom: string; saisieInitiale?: string }) {
+export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", court = false }: { insee: string; dep: string; nom: string; saisieInitiale?: string; court?: boolean }) {
   const { paquet, etat } = usePaquet(dep);
   /* 15/12/2026 (audit V4, R2) : ouverte depuis la recherche générale, la liste arrive déjà filtrée par le mot cherché. */
   const [saisie, setSaisie] = useState(saisieInitiale);
@@ -109,10 +110,19 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "" }: 
      1 266, mesuré le 15/12). La carte de l'accueil du téléphone garde sa règle des 2 écrans (CarteDeliberations). Même
      phrase que la recherche ; aucune page de mairie n'est lue (ADR 0005). */
   if (etat === "absent" || !toutes.length) {
+    /* 25/12/2026 (porteur) : quatre temps — le fait, la raison, le démenti, la suite. Jamais « aucune délibération ». */
+    const v = deliberationsNonDisponibles(nom, etat === "pret");
     return (
       <View testID="deliberations-absentes" style={{ gap: PAS * 2 }}>
         {titre}
-        <Text style={TYPO.note}>{nom} ne publie pas ses délibérations en données ouvertes : Repère ne peut pas les afficher. Le site de la mairie les publie peut-être.</Text>
+        {/* Dans « Ma commune » à l'ordinateur (écran sans défilement) : le fait, le démenti, et la suite à un geste. */}
+        {court ? <><Text style={TYPO.note}>{v.fait} {v.dementi}</Text><LienFleche gras testID="vers-deliberations" texte="Pourquoi, et où les trouver" onPress={() => router.push("/deliberations")} /></> : <>
+        <Text style={TYPO.corps}>{v.fait}</Text>
+        <Text style={TYPO.note}>{v.raison} {v.dementi}</Text>
+        <Text style={TYPO.note}>{v.suite}</Text>
+        <SiteMairie insee={insee} toujours />
+        <LienFleche testID="vers-couverture" icone="grid-outline" texte={`Ce que Repère a pour ${nom}`} onPress={() => router.push("/donnees-etat")} />
+        </>}
       </View>
     );
   }

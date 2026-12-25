@@ -40,4 +40,19 @@ for (const [vue, W, jour, present] of [["téléphone", 360, "2026-12-24", true],
   dire(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${vue} : aucun débordement à ${W} px`); dire(!erreurs.length, `${vue} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }
+/* 25/12/2026 (porteur) : « concevoir pour le pire état ». Melun, tout vide, puis tout publié : la commune choisie d'abord, en trois mots, sans note d'ensemble. */
+for (const [cas, melun, attendu] of [["tout manque", u("Melun", { maire: 0, exercices: [], projets: null }), ["Non disponible", "Non disponible", "Non disponible", "Non disponible"]],
+  ["presque tout", u("Melun", { exercices: [2024, 2025] }), ["Disponible", "Partiel", "Disponible", "Non disponible"]]]) {
+  const ctx = await nav.newContext({ viewport: { width: 360, height: 844 }, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+  await ctx.clock.setFixedTime(new Date("2026-12-24T10:00:00+01:00"));
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", alertes: [], animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288", v: "77288" })); });
+  await ctx.route("**/data/couverture-idf.json*", r => r.fulfill({ json: { ...F, departements: { ...F.departements, 77: { ...F.departements[77], 77288: melun } } } }));
+  const p = await ctx.newPage(); await p.goto(BASE + "/donnees-etat", { waitUntil: "networkidle" });
+  const bloc = p.getByTestId("etat-commune"); await bloc.waitFor({ timeout: 20000 });
+  const etats = (await p.getByTestId("etat-famille").allInnerTexts()).map(t => t.split("\n")[1]), texte = await p.locator("body").innerText();
+  dire(JSON.stringify(etats) === JSON.stringify(attendu), `${cas} : ${etats.join(", ")}`);
+  dire(/État des données pour Melun/.test(texte) && /Cela ne dit rien de l'activité de la commune/.test(texte) && !/%|score|santé/i.test(await bloc.innerText()), `${cas} : ni score, ni jugement sur la commune`);
+  if (CAP) await p.screenshot({ path: `${CAP}/etat-${cas.replace(/ /g, "-")}.png` });
+  await ctx.close();
+}
 await nav.close(); console.log(echecs ? `${echecs} échec(s)` : "couverture des données : zéro échec"); process.exit(echecs ? 1 : 0);
