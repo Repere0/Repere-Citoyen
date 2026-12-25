@@ -133,13 +133,13 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   await page.getByText("Qui décide", { exact: true }).last().click();
   await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
   await page.getByRole("link", { name: /^Voir la fiche (de |d').*, À l'Assemblée nationale/ }).first().click();
-  await page.getByText("derniers votes publiés", { exact: false }).first().waitFor({ timeout: 15000 });
+  await page.getByText("Publié récemment", { exact: false }).first().waitFor({ timeout: 15000 });
   /* Porteur, 15/12 puis 24/12/2026 : aucun compteur d'élu (invariants 3 et 8). */
   const lus = await page.evaluate(() => [...document.querySelectorAll('[role="main"], [role="main"] [aria-label]')].map(e => (e.getAttribute("aria-label") || e.innerText)).join(" "));
   const barre = await page.getByLabel(/^\d+ pour, \d+ contre, \d+ abstentions?( sur ses .*)?$/).count() + await page.getByLabel(/sur ses \d+ derniers votes/).count();
   verifier(!barre && !/\d+ (derniers )?votes publiés/.test(lus), `fiche d'élu : ni barre, ni décompte, ni nombre de votes (${barre})`);
   verifier(await page.getByText("Repère ne retrouve pas", { exact: false }).count() === 0, "fiche d'élu : plus de « Repère ne retrouve pas »");
-  await page.getByText("derniers votes publiés", { exact: false }).first().scrollIntoViewIfNeeded();
+  await page.getByText("Publié récemment", { exact: false }).first().scrollIntoViewIfNeeded();
   await photo(page, "3-fiche-votes");
   verifier(erreurs.length === 0, "fiche d'élu : aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
   await contexte.close();

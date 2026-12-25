@@ -7,11 +7,13 @@
  *   questions-ecrites/NNNN.json   les textes, par lots de 64 ;
  *   questions-ecrites-tranches/NNNN.json   (22/12/2026) l'index entier, par tranches de 2 000 : à 20 845 questions, il pesait
  *                                 1,1 Mo compressé d'un coup. L'index garde alors les 200 dernières et `tranches`.
+ *   questions-recentes/NNNN.json   (25/12/2026) les cinq dernières de chaque député, pour la chronologie de sa fiche ;
  * Usage : node scripts/collecte-questions-ecrites.mjs <sortie> <archive dépilée> <acteurs AMO30>
  * Sans question exploitable, il échoue SANS rien écrire : la publication garde le relevé de la veille. */
 import fs from "node:fs";
 import path from "node:path";
 import { decouperIndex, ecrireTranches } from "./decouper-index.mjs";
+import { questionsRecentes } from "../packages/core/src/questions.js";
 import { lireActeursAN, lireQuestions } from "./questions-an.mjs";
 
 const SORTIE = process.argv[2] || "./scripts";
@@ -42,6 +44,7 @@ for (let i = 0, l = 0; i < questions.length; i += LOT, l++)
   fs.writeFileSync(path.join(dir, String(l).padStart(4, "0") + ".json"), JSON.stringify({ v: 1, source, lot: l, questions: questions.slice(i, i + LOT) }));
 const { tete: index, tranches } = decouperIndex(entier, "questions", { recentes: RECENTES, tranche: TRANCHE });
 ecrireTranches(path.join(SORTIE, "questions-ecrites-tranches"), tranches);
+ecrireTranches(path.join(SORTIE, "questions-recentes"), questionsRecentes(entier.questions).map(deputes => ({ v: 1, source, deputes })));
 fs.writeFileSync(path.join(SORTIE, "questions-ecrites-index.json"), JSON.stringify(index));
 console.log("questions écrites : " + questions.length + " question(s), " + Math.ceil(questions.length / LOT) + " lot(s), "
   + entier.questions.filter(q => q.rep).length + " avec réponse");

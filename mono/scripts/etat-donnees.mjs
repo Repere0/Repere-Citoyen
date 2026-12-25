@@ -34,7 +34,7 @@ export const REGISTRE = [
   { cle: "hemicycle", nom: "Plan de l'hémicycle", de: fichier("hemicycle-plan.json"), delai: 14, ou: ["hemicycle-plan.json"] },
   { cle: "scrutins", nom: "Votes de l'Assemblée", de: index("scrutins"), delai: 3, ou: ["scrutins.json", "scrutins/", "scrutins-index.json", "scrutins-details/", "scrutins-tranches/", "scrutins-solennels.json", "scrutins-solennels-recents.json"] },
   { cle: "questions-gouvernement", nom: "Questions au Gouvernement", de: fichier("questions-gouvernement-index.json"), delai: 7, ou: ["questions-gouvernement-index.json", "questions-gouvernement/"] },
-  { cle: "questions-ecrites", nom: "Questions écrites", de: fichier("questions-ecrites-index.json"), delai: 7, ou: ["questions-ecrites-index.json", "questions-ecrites/", "questions-ecrites-tranches/"] },
+  { cle: "questions-ecrites", nom: "Questions écrites", de: fichier("questions-ecrites-index.json"), delai: 7, ou: ["questions-ecrites-index.json", "questions-ecrites/", "questions-ecrites-tranches/", "questions-recentes/"] },
   { cle: "agenda-an", nom: "Agenda de l'Assemblée", de: fichier("agenda-an.json"), delai: 3, ou: ["agenda-an.json"] },
   { cle: "agenda-senat", nom: "Agenda du Sénat", de: fichier("calendrier-senat.json"), delai: 3, ou: ["calendrier-senat.json"] },
   { cle: "senateurs", nom: "Sénateurs", de: fichier("senateurs.json"), delai: 7, ou: ["senateurs.json"] },
