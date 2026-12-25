@@ -5,11 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { correspond, couvertureArrondissement, couvertureCommune, dateFr, FAMILLES_COUVERTURE, jourParis, motsCible, motsRecherche, STATUTS_COUVERTURE } from "@repere/core";
+import { correspond, couvertureArrondissement, couvertureCommune, dateFr, ETATS_COMMUNE, FAMILLES_COUVERTURE, jourParis, motsCible, motsRecherche, STATUTS_COUVERTURE } from "@repere/core";
 import { chargerCouverture } from "../lib/donnees";
 import { Carte, Vide } from "../lib/composants";
 import { TRAIT_FORT } from "../lib/palette";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { useSelection } from "../lib/selection";
 import { useTheme } from "../lib/themeChoix";
 import { enfonce } from "../ui/mouvement";
 import { Page, Question } from "../ui/page";
@@ -37,6 +38,7 @@ function contenu(cle: string, l: Ligne): string {
 
 export default function DonneesEtat() {
   useTheme();
+  const { choix } = useSelection();
   const [f, setF] = useState<Fichier | null | undefined>(undefined);
   const [dep, setDep] = useState<string | null>(null), [arrondissements, setArrondissements] = useState(false), [statut, setStatut] = useState<Statut | null>(null), [q, setQ] = useState("");
   const [vus, setVus] = useState(PAR_PAGE), [ouverte, setOuverte] = useState<string | null>(null);
@@ -58,6 +60,7 @@ export default function DonneesEtat() {
   }, [f]);
   const duDep = toutes.filter(x => (arrondissements ? x.genre === "arrondissement" : !dep || x.d === dep)), communes = duDep.filter(x => x.genre === (arrondissements ? "arrondissement" : "commune")), cherches = motsRecherche(q);
   const liste = duDep.filter(x => (!statut || x.statut === statut) && (!cherches.length || correspond(cherches, x.mots)));
+  const mienne = choix ? toutes.find(x => x.cle === choix.insee) || null : null;
   const choisir = (fn: () => void) => { fn(); setVus(PAR_PAGE); setOuverte(null); };
   return (
     <Page sansDate>
@@ -67,6 +70,23 @@ export default function DonneesEtat() {
       {f === null ? <Vide icone="grid-outline" titre="Le tableau n'est pas arrivé sur cet appareil." corps="Il est refait à chaque publication. Chaque écran garde la date de ses propres données." /> : null}
       {f ? (
         <>
+          {/* 25/12/2026 (porteur) : la commune choisie d'abord, en trois mots, sans note d'ensemble. */}
+          {mienne ? (
+            <Carte titre={`État des données pour ${mienne.nom}`}>
+              <View testID="etat-commune" style={{ gap: PAS * 3 }}>
+                {mienne.familles.map(x => (
+                  <View key={x.cle} testID="etat-famille" style={{ gap: 2 }}>
+                    <View style={{ flexDirection: "row", justifyContent: "space-between", gap: PAS * 3 }}>
+                      <Text style={[TYPO.corps, { flex: 1 }]}>{x.nom}</Text>
+                      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{ETATS_COMMUNE[x.statut]}</Text>
+                    </View>
+                    {contenu(x.cle, mienne) || x.raison ? <Text style={TYPO.note}>{[contenu(x.cle, mienne), x.raison].filter(Boolean).join(" · ")}</Text> : null}
+                  </View>
+                ))}
+              </View>
+              <Text style={TYPO.note}>« Non disponible » décrit les données ouvertes que Repère consulte. Cela ne dit rien de l'activité de la commune.</Text>
+            </Carte>
+          ) : null}
           <Carte titre={arrondissements ? "Arrondissements de Paris" : dep ? `Département ${dep}` : "Île-de-France"}>
             <Text testID="couverture-resume" style={TYPO.corps}>{`${N(communes.length)} ${arrondissements ? "unités, dont Paris Centre (1er à 4e)" : `commune${communes.length > 1 ? "s" : ""}`}. Couverture complète pour :`}</Text>
             {FAMILLES_COUVERTURE.filter(fam => communes.some(x => x.familles.some(y => y.cle === fam.cle))).map(fam => (

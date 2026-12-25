@@ -31,9 +31,7 @@ import { ContexteCommune } from "../../ui/contexte-commune";
 import { CarteDeliberations } from "../../ui/deliberations";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pression } from "../../ui/pression";
-import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { actusFlux, chargerActuellesRss, chargerMairies } from "../../lib/donnees";
 import { router, Stack } from "expo-router";
 import {
   dateFr, decompte, euros, financementProjet, montantCourt, ordinal, parHabitant, phrasePosition,
@@ -58,7 +56,7 @@ import { Etiquette } from "../../ui/resume";
 import { Reponse, typo } from "../../ui/reponse";
 import { BarrePart, Repartition } from "../../ui/visuels";
 import { DatePublication } from "../../ui/fraicheur";
-import { CetteSemaineCommune, aujourdhui } from "../../ui/cette-semaine-commune";
+import { CetteSemaineCommune } from "../../ui/cette-semaine-commune";
 import { SignalerErreur } from "../../ui/contact";
 
 /* VOS DÉCIDEURS (maquette Stitch, 09/11/2026) : composant partagé avec l'accueil (ui/decideurs). */
@@ -70,37 +68,14 @@ import { DataBadge } from "../../ui/donnees";
 import { useCouleurVote } from "../../lib/couleur-vote";
 import { niveauTitre } from "../../ui/titre";
 import { BandeauAlertes } from "../../ui/alertes";
-import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { de } from "@repere/core";
 import { useBureau } from "../../lib/bureau";
 import { CommuneBureau } from "../../ui/bureau/commune";
-import { useTheme } from "../../lib/themeChoix";
 import { LienFleche } from "../../ui/liens-premium";
+import { SiteMairie } from "../../ui/site-mairie";
+import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
-/* LE SITE OFFICIEL DE LA MAIRIE (D28, ADR 0005) : un lien externe, lu dans l'annuaire DILA
-   (data/mairies-idf.json). Sans adresse declaree, pas de ligne : rien n'est devine.
-   D84 : pas de ligne quand la commune a des actualites de flux publiees (la carte les
-   montre, avec son propre lien vers le site). Le libelle reste celui de l'ADR 0005 : ce
-   n'est pas une page d'actualites, rien ne dit qu'elle en a. */
-function SiteMairie({ insee }: { insee: string }) {
-  const [site, setSite] = useState<string | null>(null);
-  const [avecFlux, setAvecFlux] = useState(false);
-  useEffect(() => {
-    let vivant = true;
-    chargerMairies().then(r => {
-      const c = r.donnees ? (r.donnees as { communes?: Record<string, { site?: string }> }).communes?.[insee] : undefined;
-      if (vivant) setSite(c && typeof c.site === "string" && /^https?:\/\//.test(c.site) ? c.site : null);
-    }).catch(() => {});
-    chargerActuellesRss().then(r => {
-      if (vivant) setAvecFlux(actusFlux(r.donnees, insee, aujourdhui()).length > 0);
-    }).catch(() => {});
-    return () => { vivant = false; };
-  }, [insee]);
-  if (!site || avecFlux) return null;
-  /* 09/12/2026 (porteur, hotfix premium) : un lien discret avec une flèche, plus un bouton massif. */
-  return <LienFleche texte="Site officiel de la mairie" icone="globe-outline" onPress={() => ouvrirLien(site)} />;
-}
 
 export default function ChezVous() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -222,6 +197,7 @@ export default function ChezVous() {
                   se déplie. Ouverte, elle garde sa mention ODbL visible à côté du chômage (décision V8 du 15/12/2026). */}
               <Depli titre={`Données et sources ${de(nom)}`}>
                 <ContexteCommune court code={choix.insee} populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} />
+                <LienFleche testID="vers-etat-donnees" icone="grid-outline" texte={`État des données pour ${nom}`} onPress={() => router.push("/donnees-etat")} />
               </Depli>
             </View>
           ) : null}

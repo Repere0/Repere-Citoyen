@@ -46,7 +46,7 @@ test("doctrine du vide : aucune, une, deux publications sont dites, jamais compl
   const b = briefingHebdo({ aujourdhui: J, deliberations: [delib("a", J)] });
   assert.equal(b.elements.length, 1);
   assert.equal(b.complet, false);
-  assert.match(phraseBriefing(0), /^Rien n'a été publié ces 7 derniers jours/);
+  assert.match(phraseBriefing(0), /^Repère n'a rien à montrer pour ces 7 derniers jours[^]*Cela ne signifie pas/);
   assert.equal(phraseBriefing(1), "Seulement une publication ces 7 derniers jours.");
   assert.equal(phraseBriefing(4), "4 publications ces 7 derniers jours.");
 });

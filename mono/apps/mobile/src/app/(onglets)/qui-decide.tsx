@@ -18,7 +18,9 @@ import { Definitions, LienSortant, Segments } from "../../lib/composants";
 import { REGION_PAS_ARRIVEE } from "../../lib/absences";
 import { srcElus } from "../../lib/sources";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO, type Echelon } from "../../lib/theme";
-import { SOURCE_EPT, SOURCE_TRANSPORTS_IDF, estMetropoleGrandParis } from "@repere/core";
+import { estMetropoleGrandParis } from "@repere/core";
+import { SUJETS, trouverSujet, type Sujet, type Vers } from "../../lib/qui-decide-sujets";
+import { LienFleche } from "../../ui/liens-premium";
 import { EnClair } from "../../ui/stitch";
 import { deputeParNom, groupeDe, useGroupes } from "../../lib/groupes";
 import { AvecDonnees, Page, Question } from "../../ui/page";
@@ -42,25 +44,23 @@ import { ouvrirLien } from "../../lib/ouvrir-lien";
 import { useTheme } from "../../lib/themeChoix";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 
-/* L'AIGUILLEUR EN UN GESTE (maquette Stitch, 09/11/2026) : un sujet de la vie courante ouvre le
-   niveau qui en décide. Les phrases reprennent celles de la chaîne (COMPETENCES, @repere/core) et
-   les précisions franciliennes déjà sourcées (SOURCE_TRANSPORTS_IDF, SOURCE_EPT) : rien de neuf
-   n'est affirmé ici. La bêta couvre l'Île-de-France. */
-type Sujet = { cle: string; texte: string; icone: keyof typeof Ionicons.glyphMap; echelon: Echelon; reponse: (mgp: boolean, dep: string) => string; source?: (mgp: boolean, dep: string) => { producteur: string; url: string } | null };
-const SUJETS: Sujet[] = [
-  { cle: "ecoles", texte: "Écoles", icone: "school-outline", echelon: "ville",
-    reponse: () => "L'école primaire et la cantine : la commune. Le collège : le département. Le lycée : la région." },
-  { cle: "dechets", texte: "Déchets", icone: "trash-outline", echelon: "agglo",
-    reponse: (mgp, dep) => mgp && dep !== "75"
-      ? "Les déchets ménagers : l'établissement public territorial dont fait partie votre commune (Repère n'a pas encore son nom)."
-      : "Les déchets : l'intercommunalité.",
-    source: (mgp, dep) => (mgp && dep !== "75" ? SOURCE_EPT : null) },
-  { cle: "transports", texte: "Transports", icone: "bus-outline", echelon: "region",
-    reponse: () => "En Île-de-France, les transports en commun sont organisés par Île-de-France Mobilités. Les lycées et les trains du quotidien relèvent de la région.",
-    source: () => SOURCE_TRANSPORTS_IDF },
-  { cle: "lois", texte: "Lois", icone: "document-text-outline", echelon: "france",
-    reponse: () => "Les lois et le budget de l'État : le Parlement, l'Assemblée nationale avec le Sénat. Votre député en est membre." },
-];
+/* L'AIGUILLEUR EN UN GESTE (maquette Stitch, 09/11/2026) : un sujet de la vie courante ouvre le niveau qui en décide
+   (lib/qui-decide-sujets.ts, une source par réponse). `?sujet=college` ouvre directement la réponse. */
+const VERS: Record<Vers, { icone: "wallet-outline" | "document-text-outline" | "business-outline"; texte: (nom: string) => string; aller: () => void }> = {
+  budget: { icone: "wallet-outline", texte: nom => `Le budget ${de(nom)}`, aller: () => router.push({ pathname: "/finances", params: { detail: "1" } }) },
+  deliberations: { icone: "document-text-outline", texte: nom => `Les délibérations ${de(nom)}`, aller: () => router.push("/deliberations") },
+  votes: { icone: "business-outline", texte: () => "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+};
+function ReponseSujet({ x, mgp, dep, nom }: { x: Sujet; mgp: boolean; dep: string; nom: string }) {
+  const src = x.source(mgp, dep), v = x.vers ? VERS[x.vers] : null;
+  return (
+    <View testID="reponse-sujet" style={{ gap: PAS }}>
+      <EnClair texte={x.reponse(mgp, dep)} />
+      <LienSortant url={src.url} texte={`Source : ${src.producteur}`} />
+      {v ? <LienFleche testID="sujet-vers" icone={v.icone} texte={v.texte(nom)} onPress={v.aller} /> : null}
+    </View>
+  );
+}
 
 export default function QuiDecide() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -69,11 +69,11 @@ export default function QuiDecide() {
   useMeta(choix && `Qui décide quoi pour ${choix.nom} : maire, conseil municipal, intercommunalité, département, région et député, avec leurs sources.`);
   const groupes = useGroupes();
   /* Accordéon : seul l'échelon le plus proche est ouvert au départ (maquette Stitch). */
-  const [ouverts, setOuverts] = useState<Set<Echelon>>(() => new Set<Echelon>(["ville"]));
-  const [sujet, setSujet] = useState<string | null>(null);
   /* 02/12/2026 (refonte) : le niveau touché dans la légende des cercles ; null = tous. */
   /* Refonte desktop (03/12/2026) : le cercle touché dans le cockpit arrive en paramètre (« ?niveau=dept »). */
-  const params = useLocalSearchParams<{ niveau?: string }>();
+  const params = useLocalSearchParams<{ niveau?: string; sujet?: string }>();
+  const [sujet, setSujet] = useState<string | null>(trouverSujet(params.sujet)?.cle ?? null);
+  const [ouverts, setOuverts] = useState<Set<Echelon>>(() => new Set<Echelon>([trouverSujet(params.sujet)?.echelon ?? "ville"]));
   const NIVEAUX_CONNUS: Echelon[] = ["ville", "agglo", "dept", "region", "france"];
   const [niveauVu, setNiveauVu] = useState<Echelon | null>(NIVEAUX_CONNUS.includes(params.niveau as Echelon) ? params.niveau as Echelon : null);
   const { bureau } = useBureau();
@@ -228,7 +228,6 @@ export default function QuiDecide() {
         const sujetChoisi = SUJETS.find(y => y.cle === sujet);
         const vu: Echelon = niveauVu ?? (sujetChoisi ? sujetChoisi.echelon : "ville");
         const mgp = estMetropoleGrandParis(f && f.agglo);
-        const srcSujet = sujetChoisi && sujetChoisi.source ? sujetChoisi.source(mgp, d.dep) : null;
         return (
           <EcranBureau testID="page-qui-decide">
             <Stack.Screen options={{ title: LIBELLES.qui }} />
@@ -247,7 +246,7 @@ export default function QuiDecide() {
                         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                           borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
                           backgroundColor: on ? ACCENTS.autorite : couleurs.carte, ...enfonce(pressed) })}>
-                        <Ionicons name={x.icone} size={18} color={on ? ACCENTS.surAutorite : ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
+                        <Ionicons name={x.icone as keyof typeof Ionicons.glyphMap} size={18} color={on ? ACCENTS.surAutorite : ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
                         <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: on ? ACCENTS.surAutorite : couleurs.encre }]}>{x.texte}</Text>
                       </Pressable>
                     );
@@ -264,12 +263,7 @@ export default function QuiDecide() {
                     </View>
                   );
                 })() : null}
-                {sujetChoisi ? (
-                  <View style={{ gap: PAS }}>
-                    <EnClair texte={sujetChoisi.reponse(mgp, d.dep)} />
-                    {srcSujet ? <LienSortant url={srcSujet.url} texte={`Source : ${srcSujet.producteur}`} /> : null}
-                  </View>
-                ) : null}
+                {sujetChoisi ? <ReponseSujet x={sujetChoisi} mgp={mgp} dep={d.dep} nom={d.nomCommune} /> : null}
                 <Chaine niveaux={visibles.filter(n => n.echelon === vu)} ouverts={new Set<Echelon>([vu])} basculer={() => {}} surNom={n => router.push({ pathname: "/elu", params: {
                   nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
                   niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
@@ -302,7 +296,7 @@ export default function QuiDecide() {
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4,
                     borderRadius: RAYON.pastille, borderWidth: 1, borderColor: on ? ACCENTS.autorite : couleurs.trait,
                     backgroundColor: on ? ACCENTS.autorite : couleurs.carte, ...enfonce(pressed) })}>
-                  <Ionicons name={x.icone} size={18} color={on ? ACCENTS.surAutorite : ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
+                  <Ionicons name={x.icone as keyof typeof Ionicons.glyphMap} size={18} color={on ? ACCENTS.surAutorite : ACCENTS.autorite} accessible={false} importantForAccessibility="no" />
                   <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: on ? ACCENTS.surAutorite : couleurs.encre }]}>{x.texte}</Text>
                 </Pressable>
               );
@@ -313,14 +307,7 @@ export default function QuiDecide() {
           {(() => {
             const x = SUJETS.find(y => y.cle === sujet);
             if (!x) return null;
-            const mgp = estMetropoleGrandParis(f && f.agglo);
-            const src = x.source ? x.source(mgp, d.dep) : null;
-            return (
-              <View style={{ gap: PAS }}>
-                <EnClair texte={x.reponse(mgp, d.dep)} />
-                {src ? <LienSortant url={src.url} texte={`Source : ${src.producteur}`} /> : null}
-              </View>
-            );
+            return <ReponseSujet x={x} mgp={estMetropoleGrandParis(f && f.agglo)} dep={d.dep} nom={d.nomCommune} />;
           })()}
           {/* Refonte (porteur, 09/11/2026) : un sujet choisi filtre la frise sur son niveau ; le toucher
               à nouveau montre de nouveau tous les niveaux. */}

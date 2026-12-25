@@ -26,7 +26,7 @@ for (const [cle, d] of panel) {
   const bloc = page.getByTestId("votes-depute"); await bloc.waitFor({ timeout: 15000 }); await page.waitForTimeout(400);
   const t = await bloc.innerText(), cartes = await bloc.getByText("Comprendre ce vote").count();
   ok(!/ne retrouve pas|pu être associés/.test(await page.locator("body").innerText()) && cartes === Math.min(3, n) && (n > 0 || /Aucun vote nominatif n'est disponible/.test(t)), `${cle} ${nom} : ${n} vote(s) publié(s), ${cartes} carte(s)`);
-  if (n > 3) { await bloc.getByText(/Voir le vote précédent|Voir les \d+ votes précédents/).click(); ok(await bloc.getByText("Comprendre ce vote").count() === n, `${nom} : les votes précédents se déplient sur place`); }
+  if (n > 3) { await bloc.getByText("Voir ses votes précédents").click(); ok(await bloc.getByText("Comprendre ce vote").count() === n, `${nom} : les votes précédents se déplient sur place`); }
   if (CAP && panel.indexOf(panel.find(x => x[0] === cle)) < 2) await page.screenshot({ path: `${CAP}/depute-${cle}.png` });
 }
 /* Le fil d'Ariane, puis « Tous les députés » depuis le Parlement, en un geste. */

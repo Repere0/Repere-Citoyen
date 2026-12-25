@@ -6,7 +6,7 @@
  *   - Scrutins : titre et date, comme l'écran « Scrutins publics ».
  *   - Délibérations de la commune choisie et questions écrites (audit V4, R2, 15/12/2026) : chargées à la première
  *     saisie seulement (le paquet du département, l'index des questions), cherchées par les règles de core
- *     (deliberationsCommune, filtrerQuestions), les mêmes que leurs écrans.
+ *     (deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions), les mêmes que leurs écrans.
  * Chaque résultat ouvre sa fiche. Aucune donnée nouvelle : chaque lecture est celle d'un écran existant,
  * mise en mémoire pour la session (lib/donnees). Ce qui n'est pas cherché ici : les maires et les
  * conseillers, rangés par département (l'onglet « Élus » le dit). */
@@ -19,7 +19,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
+import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
 import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
 import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
@@ -363,7 +363,7 @@ export default function Recherche() {
             ))}
           </Section>
         ) : !resultats.delibCommune ? (
-          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{choix.nom} ne publie pas ses délibérations en données ouvertes : Repère ne peut pas y chercher. Le site de la mairie les publie peut-être.</Text>
+          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{(v => `${v.fait} ${v.raison} ${v.dementi}`)(deliberationsNonDisponibles(choix.nom, true))}</Text>
         ) : null
       ) : null}
 

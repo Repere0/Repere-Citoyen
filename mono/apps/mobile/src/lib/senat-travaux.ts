@@ -66,3 +66,61 @@ export function ordonner(es: Entree[], agenda: boolean): Entree[] {
   const cle = (e: Entree) => `${e.date || ""} ${e.heure || ""}`;
   return [...es].sort((a, b) => (agenda ? cle(a).localeCompare(cle(b)) : cle(b).localeCompare(cle(a))));
 }
+
+/* UN DOSSIER, SES DOCUMENTS (porteur, 25/12/2026) : le Sénat dépose un même rapport en plusieurs documents (« … - Rapport »,
+ * « … - Comptes rendus »), publiés chacun avec le même numéro et la même date. Deux cartes presque pareilles se lisaient comme
+ * un doublon : les documents d'un même numéro ET d'un même titre se rangent sous une seule carte. Rien n'est rapproché
+ * autrement. La date est celle du DÉPÔT du rapport, jamais celle de l'ouverture de la commission, que la source ne donne pas. */
+export type Dossier = { cle: string; titre: string; docs: { nature: string; e: Entree }[] };
+const NATURE = /^(?:recueil de |liste des )?(?:rapports?|annexes?|comptes?[ -]rendus?|tome|volume|documents?|auditions?)\b/i;
+/* « Titre - Comptes rendus » : on coupe au premier « - » suivi d'une nature connue. Un découpage, pas une seule grande expression :
+   celle-ci ralentissait sur un titre fait de nombreux espaces (CodeQL, 25/12/2026). */
+function couper(texte: string): { titre: string; nature: string } | null {
+  const m = String(texte || "").split(" - ");
+  for (let i = 1; i < m.length; i++) if (NATURE.test(m[i].trim())) return { titre: m.slice(0, i).join(" - ").trim(), nature: m.slice(i).join(" - ").trim() };
+  return null;
+}
+const ordreNature = (n: string) => (/^rapport/i.test(n) ? 0 : /^annexe/i.test(n) ? 1 : 2);
+export function regrouper(es: Entree[]): (Entree | Dossier)[] {
+  const lire = (e: Entree) => {
+    const n = e.cat === "rapports" || e.cat === "enquetes" ? /\/(r\d{2}-\d+)-\d+(?:-notice)?\.html$/.exec(e.url || "") : null, t = n && couper(e.titre);
+    return n && t && t.titre ? { cle: `${n[1]}|${t.titre}`, ...t } : null;
+  };
+  const par = new Map<string, Dossier>(), sortie: (Entree | Dossier)[] = [];
+  for (const e of es) {
+    const l = lire(e);
+    if (!l) { sortie.push(e); continue; }
+    const deja = par.get(l.cle);
+    if (deja) { deja.docs.push({ nature: l.nature, e }); continue; }
+    const d: Dossier = { cle: l.cle, titre: l.titre, docs: [{ nature: l.nature, e }] };
+    par.set(l.cle, d); sortie.push(d);
+  }
+  for (const d of par.values()) {
+    d.docs.sort((a, b) => ordreNature(a.nature) - ordreNature(b.nature) || (a.e.url || "").localeCompare(b.e.url || "", "fr", { numeric: true }));
+    /* Deux documents du même nom : on les distingue par leur place, sans inventer un numéro de tome. */
+    const noms = d.docs.map(x => x.nature);
+    d.docs = d.docs.map((x, i) => noms.filter(n => n === x.nature).length > 1
+      ? { ...x, nature: `${x.nature}, document ${noms.slice(0, i + 1).filter(n => n === x.nature).length}` } : x);
+  }
+  return sortie.map(x => ("docs" in x && x.docs.length === 1 ? x.docs[0].e : x));
+}
+export const estDossier = (x: Entree | Dossier): x is Dossier => "docs" in x;
+/* « CE Universités » : l'abréviation du Sénat, écrite en entier. */
+export const organismeLisible = (o?: string | null) => (o ? o.replace(/^CE\s+/, "Commission d'enquête : ") : null);
+
+/* LES RESPONSABILITÉS, PAR NATURE (porteur, 25/12/2026) : la nature publiée par le Sénat ; la commission permanente d'abord,
+ * chaque sénateur en ayant une, puis l'ordre alphabétique des natures et des organismes. Aucun compte. */
+export type Appartenance = { organisme: string; type?: string | null; depuis?: string | null; fonction?: string | null };
+const PLURIEL: Record<string, string> = { "Délégation": "Délégations", "Commission d'enquête": "Commissions d'enquête", "Mission": "Missions" };
+export function parNature(as: Appartenance[]): { nature: string; organismes: Appartenance[] }[] {
+  const g = new Map<string, Appartenance[]>();
+  for (const a of as) {
+    const t = /^mission/i.test(a.type || "") ? "Mission" : a.type || "Autres organismes";
+    g.set(t, [...(g.get(t) || []), a]);
+  }
+  return [...g].map(([t, o]) => ({ nature: o.length > 1 ? PLURIEL[t] || t : t, organismes: o.sort((a, b) => a.organisme.localeCompare(b.organisme, "fr")) }))
+    .sort((a, b) => Number(/^Commission permanente/.test(b.nature)) - Number(/^Commission permanente/.test(a.nature)) || a.nature.localeCompare(b.nature, "fr"));
+}
+/* Les faits datés les plus récents, tous types mêlés ; un document à venir n'en est pas un. */
+export const faitsRecents = (es: Entree[], jour: string, n = 5): (Entree | Dossier)[] =>
+  regrouper([...es].filter(e => e.date && e.date <= jour).sort((a, b) => b.date.localeCompare(a.date))).slice(0, n);

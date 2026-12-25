@@ -10,12 +10,13 @@
  * (et non « exercice 2025 »). Les phrases partagees avec le site (rapports,
  * sous-titre, calcul) restent intactes au niveau 3, pour que les deux supports
  * disent la meme chose. */
+import { VoirAussi } from "./voir-aussi";
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useEffect, useState } from "react";
 import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien, lienBloc } from "../lib/adresse-web";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { tendanceDepenses,
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
   evolution, exercicesEcartes, financementProjet, INTRO_EVOLUTION, introRapports, montantCourt, noteRattachement,
@@ -512,6 +513,10 @@ export default function Argent() {
             nomDe={code => aideNommee(r.projets, code)} source={srcProjets(d)} />
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
+          <VoirAussi ligne suites={[
+            { cle: "vers-deliberations", icone: "document-text-outline", texte: "Délibérations", aller: () => router.push("/deliberations") },
+            { cle: "vers-elus-budget", icone: "people-outline", texte: "Qui vote ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
+          ]} />
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>
       );

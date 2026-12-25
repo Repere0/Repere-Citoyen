@@ -106,7 +106,7 @@ export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: stri
       <View style={{ minHeight: 32, paddingVertical: PAS, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[TYPO.micro, { letterSpacing: 0.6, color: couleurs.sourd }]}>
-            CETTE SEMAINE · {elements.length ? `${elements.length} PUBLICATION${elements.length > 1 ? "S" : ""}` : "RIEN DE PUBLIÉ"}
+            CETTE SEMAINE · {elements.length ? `${elements.length} PUBLICATION${elements.length > 1 ? "S" : ""}` : "RIEN À MONTRER"}
           </Text>
           {/* Une ligne à 16 px (l'accueil tient en 2 écrans) ; aux grands caractères, aucune coupe (règle UX-12 du bandeau). */}
           <Text numberOfLines={(profil?.tailleTexte ?? 16) >= 22 ? undefined : 1} style={[TYPO.note, { color: couleurs.encre }]}>

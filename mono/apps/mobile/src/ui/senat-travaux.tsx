@@ -11,7 +11,7 @@ import { dateFr } from "@repere/core";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { chargerPhotoSenateur } from "../lib/donnees";
 import type { PhotoElu } from "../lib/photos";
-import { lireAuteur, ligneSourceSenat, natureLisible, type Entree, type SourceSenat } from "../lib/senat-travaux";
+import { estDossier, lireAuteur, ligneSourceSenat, natureLisible, organismeLisible, type Dossier, type Entree, type SourceSenat } from "../lib/senat-travaux";
 import { TitreDepliable } from "./titre-depliable";
 import { Depli } from "./visuels";
 import { enfonce } from "./mouvement";
@@ -47,7 +47,7 @@ function meta(e: Entree): string {
   const morceaux = [LIBELLES[e.cat] || e.cat, e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null];
   if (e.cat === "questions") morceaux.push(natureLisible(e.nature));
   if (e.cat === "textes" && e.role) morceaux.push(e.role);
-  if ((e.cat === "rapports" || e.cat === "enquetes") && e.organisme) morceaux.push(e.organisme);
+  if ((e.cat === "rapports" || e.cat === "enquetes") && e.organisme && !/^CE\s/.test(e.organisme)) morceaux.push(e.organisme);
   return morceaux.filter(Boolean).join(" · ");
 }
 
@@ -67,6 +67,35 @@ export function CarteTravail({ e, ouvrir }: { e: Entree; ouvrir: (e: Entree) => 
     </View>
   );
 }
+
+/* Un dossier (25/12/2026) : le titre une seule fois, ce qu'est ce dossier et sa date de dépôt, puis une ligne par document. */
+export function CarteDossier({ d, ouvrir }: { d: Dossier; ouvrir: (e: Entree) => void }) {
+  const e = d.docs[0].e;
+  const quoi = [LIBELLES[e.cat] || e.cat, e.date ? `déposé le ${dateFr(e.date)}` : null, organismeLisible(e.organisme)].filter(Boolean);
+  return (
+    <View testID="carte-dossier" role="group" accessibilityLabel={`${LIBELLES[e.cat]} : ${d.titre}`}
+      {...({ dataSet: { date: e.date || "" } } as object)} style={{ padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
+        <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.voile }}>
+          <Ionicons name={ICONES[e.cat] || "ellipse-outline"} size={15} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        </View>
+        <Text style={[TYPO.note, { flex: 1 }]}>{e.cat === "enquetes" && /^CE\s/.test(e.organisme || "") ? `${quoi[2]} · rapport ${quoi[1]}` : quoi.join(" · ")}</Text>
+      </View>
+      <Text style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }} testID="titre-dossier">{d.titre}</Text>
+      <View>
+        {d.docs.map((x, i) => (
+          <Pressable key={x.e.url || i} testID="document-dossier" onPress={() => ouvrir(x.e)} accessibilityRole="link" accessibilityLabel={`${x.nature}, du dossier ${d.titre}. Ouvrir la fiche`}
+            style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
+            <Text style={[TYPO.corps, { flex: 1 }]}>{x.nature}</Text>
+            <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
+/* Une ligne d'une liste de travaux : une entrée, ou un dossier et ses documents. */
+export const LigneTravail = ({ x, ouvrir }: { x: Entree | Dossier; ouvrir: (e: Entree) => void }) => (estDossier(x) ? <CarteDossier d={x} ouvrir={ouvrir} /> : <CarteTravail e={x} ouvrir={ouvrir} />);
 
 /* La fiche détaillée d'une entrée. Les sénateurs rattachés ouvrent leur fiche ; les autres noms restent tels que publiés. */
 export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree | null; fermer: () => void; noms: Record<string, string>; source?: SourceSenat | null; enquete?: boolean }) {
@@ -89,9 +118,9 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
         <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{e.titre}</Text>
           {e.titre_long && e.titre_long !== e.titre ? <Text style={TYPO.note}>{e.titre_long}</Text> : null}
-          {champ("Date", e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null)}
+          {champ(e.cat === "rapports" || e.cat === "enquetes" ? "Date de dépôt" : "Date", e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null)}
           {champ("Type", e.type || natureLisible(e.nature) || e.categorie_agenda)}
-          {champ("Organisme", e.organisme)}
+          {champ("Organisme", organismeLisible(e.organisme))}
           {champ("Lieu", e.lieu)}
           {champ("État publié", e.etat || e.sort)}
           {champ("Ministère", e.ministere)}
