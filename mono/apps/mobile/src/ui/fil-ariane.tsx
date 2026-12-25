@@ -6,7 +6,7 @@ import { enfonce } from "./mouvement";
 
 function Etape({ texte, vers }: { texte: string; vers: () => void }) {
   return (
-    <Pressable onPress={vers} accessibilityRole="link" accessibilityLabel={`Aller à : ${texte}`} style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingRight: PAS * 2, ...enfonce(pressed) })}>
+    <Pressable onPress={vers} accessibilityRole="link" accessibilityLabel={`Aller à : ${texte}`} style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, justifyContent: "center", paddingRight: PAS * 2, ...enfonce(pressed) })}>
       <Text style={[TYPO.note, { color: couleurs.lien }]}>{`${texte} ›`}</Text>
     </Pressable>
   );
