@@ -187,6 +187,21 @@ export const vignettePlusPetite = url => {
 const echapper = s => String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 const fichier = url => decodeURIComponent(String(url).split("/").pop()).replace(/_/g, " ");
 
+/* Le tri D27 v2. Un nom de fichier Commons se compare sans ses « _ » et sans la casse de sa première lettre. */
+export function photosRelues(candidats, { retenues = [], remplacees = {}, ecartees = {} }) {
+  const cle = t => { const x = String(t).normalize("NFC").replace(/_/g, " ").trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const oui = new Set([...retenues, ...Object.values(remplacees)].map(cle)), non = new Set(Object.keys(ecartees).map(cle)), r = { gardes: [], aRelire: [], remplacees: 0, ecartees: 0 };
+  for (const c of candidats) {
+    /* Le remplacement ne vaut que si l'image proposée est encore l'écartée : une photo nouvelle et relue passe devant. */
+    const f = cle(fichier(c.image));
+    if (oui.has(f)) r.gardes.push(c);
+    else if (remplacees[c.cle]) { r.gardes.push({ ...c, image: "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(remplacees[c.cle]) }); r.remplacees++; }
+    else if (non.has(f)) r.ecartees++;
+    else r.aRelire.push(c);
+  }
+  return r;
+}
+
 async function main() {
   const deputes = JSON.parse(fs.readFileSync(path.join(SORTIE, "deputes.json"), "utf8")).deputes || {};
   const candidats = [];   /* { cle, dep, famille, image, libelle } */
@@ -281,6 +296,11 @@ async function main() {
   /* 3. Licence et vignette, par lots de 40 fichiers Commons. */
   const parDep = {};
   let refusees = 0, lotsEchoues = 0;
+  /* D27 v2 (ADR 0039, porteur, 25/12/2026) : seule une photo relue est publiée ; une photo écartée cède la place à celle qui la remplace. */
+  const relues = JSON.parse(fs.readFileSync(new URL("./photos-relues.json", import.meta.url), "utf8")), tri = photosRelues(candidats, relues);
+  candidats.splice(0, candidats.length, ...tri.gardes);
+  console.log(`photos-elus : ${tri.remplacees} remplacee(s), ${tri.ecartees} ecartee(s) (D27 v2), ${tri.aRelire.length} a relire`);
+  for (const c of tri.aRelire) console.log(`::notice title=photo a relire::${c.cle} ${c.famille} : ${fichier(c.image)}`);
   const avantRetrait = candidats.length;
   for (let i = candidats.length - 1; i >= 0; i--) if (retirees.has(candidats[i].cle)) candidats.splice(i, 1);
   if (avantRetrait !== candidats.length) console.log(`photos-elus : ${avantRetrait - candidats.length} photo(s) retiree(s) sur demande, non reprises`);
