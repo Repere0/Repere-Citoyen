@@ -39,7 +39,7 @@ export default function AnnuaireFiche() {
   const manque = [
     !p.ref ? "Ni photo, ni groupe : les données publiées pour cette fonction ne les contiennent pas." : null,
     p.ref && groupe === GROUPE_INCONNU ? "Groupe politique : non publié dans la table de l'Assemblée relevée par Repère." : null,
-    p.ref && !photo ? "Pas de photo : aucune image sous licence libre n'est rattachée à cet élu sur Wikimedia Commons." : null,
+    p.ref && !photo ? "Pas de photo : Repère n'en publie que sous licence libre, relues, et sans logo ni scène de parti." : null,
   ].filter(Boolean) as string[];
   const source = p.producteur ? `Source : ${p.producteur}${p.maj ? `, relevé le ${dateFr(p.maj)}` : ""}.` : "";
   const bas = useBasSur();
