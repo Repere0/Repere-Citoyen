@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#293](https://github.com/Repere0/Repere-Citoyen/pull/293) Cartes en image : source, dates, ni élu ni parti ni vote ; plus de carte Actualités
 
 ### Issues ouvertes
 
@@ -26,6 +26,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`dfe90c6`](https://github.com/Repere0/Repere-Citoyen/commit/dfe90c69ac0e149b40f781bbf79f431c15bc8065) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`0748740`](https://github.com/Repere0/Repere-Citoyen/commit/0748740e9a5db9a1b558f7dbd59fe0ec1b402a2b) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`ab23806`](https://github.com/Repere0/Repere-Citoyen/commit/ab23806c900758e65a4629ea69501fddb58eb412) 2026-12-25 — Merge pull request #291 from Repere0/fix/ofgl-reprise
 - [`a35217c`](https://github.com/Repere0/Repere-Citoyen/commit/a35217caeed5826af4f854df3459c11f2f8d6196) 2026-12-25 — Merge pull request #292 from Repere0/fix/textes-pre-ecrits
@@ -40,5 +41,4 @@ genere: true
 - [`5dcb619`](https://github.com/Repere0/Repere-Citoyen/commit/5dcb61991394fe28af6bcec99a24ba0a73da3ca8) 2026-12-25 — Collecte du 25/12/2026
 - [`436461b`](https://github.com/Repere0/Repere-Citoyen/commit/436461b9d0dba051d7b385e6a6ecce75bd959ea4) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`3ff7751`](https://github.com/Repere0/Repere-Citoyen/commit/3ff77514802cb6bbb4fcff8d5d75475a7d29067d) 2026-12-25 — Merge pull request #288 from Repere0/feat/garde-synchro
-- [`062efb5`](https://github.com/Repere0/Repere-Citoyen/commit/062efb5456c1277cc1249b523d9b1d4248bb52e1) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
 
