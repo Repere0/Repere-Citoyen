@@ -30,7 +30,8 @@ Jamais : photo, logo, couleur, site de campagne, programme, biographie, sondage,
 d'élu. Aucune ligne n'est commentée.
 
 **« Sous condition »** (décision du porteur) : écrit sur la ligne quand la personne a elle-même lié sa candidature à une condition qui n'est pas
-tombée. Une procédure de justice n'est jamais écrite. Au 25/12 : une ligne. Les quatre candidatures liées à une primaire de la droite et du centre ne
+tombée. Une procédure de justice n'est jamais écrite. La règle
+est la même pour tous ; rien n'oblige à ce que plusieurs personnes portent la mention. Au 25/12 : une ligne. Les quatre candidatures liées à une primaire de la droite et du centre ne
 portent plus la mention : refus d'un participant le 17/11, abandon constaté par un autre le 14/12, candidatures maintenues.
 
 En tête : « Liste non officielle — déclarations publiques. Liste officielle attendue mars 2027. »
@@ -44,8 +45,10 @@ Le Conseil constitutionnel ne publie rien avant le décret de convocation, et au
 - **référence** : la liste de LCP-Assemblée nationale, chaîne parlementaire, qui range à part les candidatures potentielles ;
 - **preuve** : pour chaque ligne, une source datée. Avec une date : l'article qui la rapporte. Sans date : la liste de LCP.
 
-**Limite connue, soumise au porteur** : LCP range parmi les candidats potentiels des personnes que d'autres médias disent déclarées. La page écrit
-donc que d'autres personnes ont pu se déclarer.
+**Divergence de sources (décision du porteur, 25/12/2026, après-midi)** : un nom que LCP range parmi les candidatures potentielles entre dans la liste
+si au moins deux autres médias, indépendants l'un de l'autre, le disent déclaré ; ils sont nommés sur la ligne. La règle vaut pour tous. Au 25/12, elle
+fait entrer Delphine Batho et Olivier Becht (Public Sénat, Toute l'Europe). Elle ne fait entrer ni Xavier Bertrand (Toute l'Europe : intention, pas
+déclaration) ni Gilles Platret (une seule des deux sources). La page écrit toujours que d'autres personnes ont pu se déclarer.
 
 Écartés : les sites de comparaison, de sondage ou de test, même quand leur fichier est sous licence ouverte.
 
