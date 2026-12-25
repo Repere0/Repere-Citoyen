@@ -37,7 +37,8 @@ concurrency:
 
 jobs:
   deployer:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # 25/12/2026 : aussi apres une collecte en ECHEC : c'est la qu'un desaccord entre Netlify et Git se constate et s'affiche.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # SECRETS PAR ETAPE (01/12/2026, mega-patch securite, lot A) : plus au niveau du job, ou `npm ci` et les scripts
@@ -81,7 +82,9 @@ jobs:
       # Actions > Variables), pas des secrets : elles finissent dans le code servi. Par defaut : demo, et l'adresse
       # deja publiee du projet. FEEDBACK_EMAIL ne doit nommer qu'une adresse dont le porteur detient le domaine.
       - name: Construire (export web, donnees publiees, PWA, regles de routage)
+        id: construire
         if: steps.secrets.outputs.pret == 'oui'
+        continue-on-error: true
         env:
           EXPO_PUBLIC_APP_MODE: ${{ vars.APP_MODE || 'demo' }}
           # Référencement (26/11/2026) : robots.txt et sitemap.xml ouverts en PRODUCTION seulement ; un aperçu de branche
@@ -90,6 +93,33 @@ jobs:
           EXPO_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'repere0@protonmail.com' }}
           EXPO_PUBLIC_FEEDBACK_EMAIL: ${{ vars.FEEDBACK_EMAIL || vars.CONTACT_EMAIL || 'repere0@protonmail.com' }}
         run: npm run build:cloudflare
+
+      # DESYNCHRO (porteur, 25/12/2026). Netlify et le manifeste de Git ne disent plus la meme chose : la nouvelle version reste BLOQUEE. La derniere
+      # version coherente est remise en ligne a l'identique, avec un seul fichier d'etat change (scripts/publication.mjs) : « Couverture des
+      # donnees » le dit au lecteur. Le job finit rouge. Toute autre panne de construction : rien n'est remis en ligne.
+      - name: Construction bloquee par un desaccord ?
+        id: desaccord
+        if: steps.secrets.outputs.pret == 'oui' && steps.construire.outcome == 'failure'
+        run: |
+          [ -f .desynchro ] || { echo "::error::La construction a echoue, sans desaccord de donnees : lire l'etape Construire."; exit 1; }
+          # Un push tombe parfois entre l'enregistrement et la publication d'une collecte en cours : desaccord de quelques minutes, que la
+          # construction de fin de collecte tranche. On bloque, sans l'annoncer au lecteur.
+          if [ "${{ github.event_name }}" = "push" ]; then echo "::error::Netlify et Git different (collecte en cours ?). Rien n'est mis en ligne ; la fin de la collecte tranchera."; exit 1; fi
+          echo "oui=1" >> "$GITHUB_OUTPUT"
+          rm -rf dist
+      - name: Reprendre la derniere version coherente
+        id: reprise
+        if: steps.desaccord.outputs.oui == '1'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: mono/apps/mobile/dist
+          key: site-coherent-aucune
+          restore-keys: site-coherent-
+      - name: La marquer « desynchro »
+        if: steps.desaccord.outputs.oui == '1'
+        run: |
+          [ -f dist/index.html ] || { echo "::error::Netlify et Git different, et aucune version coherente n'est gardee : le site en ligne reste tel quel."; exit 1; }
+          node scripts/publication.mjs --desynchro dist
 
       # Le projet est cree au premier passage s'il n'existe pas (type « envoi direct »). Les fois suivantes, la
       # commande repond que le projet existe deja : ce n'est pas une erreur.
@@ -112,3 +142,16 @@ jobs:
           npx --yes wrangler@4.161.0 pages deploy dist --project-name=repere --branch="$BRANCHE" \
             --commit-hash="${{ github.event.workflow_run.head_sha || github.sha }}" --commit-dirty=true
           echo "- Cloudflare Pages : deploye ($(date -u +%d/%m/%Y\ %H:%M) UTC)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Garder cette version coherente
+        if: steps.secrets.outputs.pret == 'oui' && steps.construire.outcome == 'success' && github.ref_name == 'main'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: mono/apps/mobile/dist
+          key: site-coherent-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Rouge si la nouvelle version est bloquee
+        if: steps.construire.outcome == 'failure'
+        run: |
+          echo "::error::DESYNCHRO : Netlify et le manifeste de Git different. La nouvelle version n'est PAS en ligne. Relancer la collecte depuis main."
+          exit 1

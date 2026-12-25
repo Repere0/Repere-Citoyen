@@ -2132,7 +2132,9 @@ if (inseeManq) {
 }
 
 await pageAbs1.getByLabel(/Où habitez-vous/).fill("Zzznexistepas");
-await pageAbs1.waitForTimeout(300);
+/* 25/12/2026 : on attend la reponse, pas une duree. A 17 h 38, la liste des communes n'etait pas arrivee en 300 ms sur le runner : ce controle a
+   lu « se charge… » et a bloque une collecte saine. Une liste qui n'arrive jamais echoue toujours, au bout de 15 s. */
+await pageAbs1.waitForFunction(() => { const t = document.querySelector(".entree")?.innerText || ""; return /Aucune commune d.Île-de-France ne correspond/.test(t); }, null, { timeout: 15000 }).catch(() => {});
 const texteEntreeFaux = await pageAbs1.evaluate(() => document.querySelector(".entree")?.innerText || "");
 verif("invariant 5 — et garde la vraie phrase d'absence pour une vraie faute de frappe",
   /Aucune commune d'Île-de-France ne correspond/.test(texteEntreeFaux) && !/existe bien en Île-de-France/.test(texteEntreeFaux),
