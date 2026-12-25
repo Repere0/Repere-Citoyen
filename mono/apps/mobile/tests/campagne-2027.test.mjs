@@ -48,3 +48,10 @@ test("dernière visite : un jour, seulement avec un sujet choisi ; illisible ou 
   assert.deepEqual(n("2026-12-23"), ["2026-12-24"]);
   for (const d of [null, "2027-01-01", "hier"]) assert.deepEqual(n(d), ["2026-12-24"], String(d));
 });
+
+/* 25/12/2026 (porteur) : « interdit : bouton partager dans l'interface, carte de partage dessinée pour circuler, bouton Tweeter le vote de X ». */
+test("aucun écran d'un élu, d'un groupe, d'un vote ou d'un candidat ne propose de partager", () => {
+  const ECRANS = ["app/elu.tsx", "app/senateur.tsx", "app/annuaire-fiche.tsx", "app/vote.tsx", "app/groupe.tsx", "app/scrutins.tsx", "app/candidats.tsx", "app/elus.tsx", "ui/votes-depute.tsx", "ui/questions-depute.tsx", "ui/candidats-declares.tsx", "ui/senat-travaux.tsx"];
+  const fautes = ECRANS.filter(f => /Share\.share|PartagerCarte|BoutonPartager|PartagerTexte|usePartageStory|navigator\.share|(twitter|x)\.com\/intent|wa\.me/.test(readFileSync(new URL("../src/" + f, import.meta.url), "utf8")));
+  assert.deepEqual(fautes, []);
+});

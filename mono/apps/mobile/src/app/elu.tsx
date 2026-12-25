@@ -25,7 +25,7 @@
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useEffect, useState } from "react";
-import { Animated, Pressable, Share, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, LIBELLES, memeNom, nomPropre } from "@repere/core";
@@ -58,15 +58,6 @@ type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; 
 
 const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le déduit pas.";
 
-
-function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => void; etiquette?: string }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiquette ?? texte}
-      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-      <Text style={{ color: couleurs.lien, fontWeight: "500", fontSize: 16 }}>{texte}</Text>
-    </Pressable>
-  );
-}
 
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
 function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
@@ -130,9 +121,6 @@ export default function Elu() {
       const echelonAvatar = (["ville", "agglo", "dept", "region", "france"].includes(echelon) ? echelon : null) as Echelon | null;
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
-      const partager = () => Share.share({
-        message: `${nomVu}${libelleRole ? `, ${libelleRole}` : ""}.${p.institution ? ` ${p.institution}.` : ""}\nRésumé Repère, à partir des données publiées. Le détail est dans l'application.`,
-      });
 
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
@@ -248,12 +236,11 @@ export default function Elu() {
               <PastilleSource source={srcElus(r.srcElus ?? null)} />
             </Carte>
 
-            {/* PIED : le parti en petit, un partage discret. */}
+            {/* PIED : le parti en petit. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
             <View style={{ gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, paddingTop: PAS * 3 }}>
               {!depute || groupe === GROUPE_INCONNU ? <Text style={TYPO.micro}>{PARTI_NON_PUBLIE}</Text> : null}
               <Text style={TYPO.micro}>Repère n'affiche que les faits de mandat publiés. Le patrimoine des élus, et leur présence ou absence aux séances, ne figurent jamais.</Text>
               {/* 12/11/2026 (porteur) : plus de carte du dernier vote, elle répétait la première carte de vote. */}
-              <Lien texte="Partager la fiche" onPress={partager} />
             </View>
           </Animated.View>
         </Page>
