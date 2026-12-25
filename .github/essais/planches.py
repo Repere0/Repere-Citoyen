@@ -7,4 +7,4 @@ def pl(fs, w, nom):
         b = io.BytesIO(); o.save(b, "JPEG", quality=72); t = base64.b64encode(b.getvalue()).decode()
         for a in range(0, len(t), 4000): print(f"@@{nom}{k//6} {t[a:a+4000]}")
 g = lambda p: sorted(glob.glob("/tmp/pw/cap/" + p))
-pl(g("carte-*.png"), 330, "cartes"); pl(g("Montreuil-*.png") + g("sans*.png") + g("depute*.png") + g("Paris-argent*"), 330, "ecrans")
+pl(g("depute*.png"), 420, "depute")
