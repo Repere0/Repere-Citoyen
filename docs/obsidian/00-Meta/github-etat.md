@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5dcb619`](https://github.com/Repere0/Repere-Citoyen/commit/5dcb61991394fe28af6bcec99a24ba0a73da3ca8) 2026-12-25 — Collecte du 25/12/2026
+- [`436461b`](https://github.com/Repere0/Repere-Citoyen/commit/436461b9d0dba051d7b385e6a6ecce75bd959ea4) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`3ff7751`](https://github.com/Repere0/Repere-Citoyen/commit/3ff77514802cb6bbb4fcff8d5d75475a7d29067d) 2026-12-25 — Merge pull request #288 from Repere0/feat/garde-synchro
 - [`03006c2`](https://github.com/Repere0/Repere-Citoyen/commit/03006c214fa3d599bf24de3abc005aa2d8baa7d1) 2026-12-25 — Paris : le contrôle des adresses ne confond plus l'empreinte d'un fichier avec un code d'arrondissement
 - [`f2c5b6d`](https://github.com/Repere0/Repere-Citoyen/commit/f2c5b6d9d8df3cf5270e272440fbb150a189d7c0) 2026-12-25 — Banc de l'ancien site : attendre la réponse, pas 300 ms (collecte 51812575725 bloquée à tort)
@@ -40,6 +42,4 @@ genere: true
 - [`f8e66f0`](https://github.com/Repere0/Repere-Citoyen/commit/f8e66f081e94d326c94f6525a3d0dd6c91e69c58) 2026-12-25 — Merge pull request #287 from Repere0/fix/collecte-tete-de-main
 - [`6d3f8cd`](https://github.com/Repere0/Repere-Citoyen/commit/6d3f8cde6c0646896a39e56c9c31d1aa67dd29d0) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`750fd97`](https://github.com/Repere0/Repere-Citoyen/commit/750fd97827d3e00b089f7aa2c9e87eb2d24cfd09) 2026-12-25 — Collecte du 25/12/2026
-- [`69c691a`](https://github.com/Repere0/Repere-Citoyen/commit/69c691a6ebfc8e2928b2d639091d43823d747a19) 2026-12-25 — Collecte en attente : elle repart de la tête de main ; provenance des aides et consultations dans l'état des données
-- [`c779c93`](https://github.com/Repere0/Repere-Citoyen/commit/c779c933023f95a7874829779385b4e90b17e526) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 
