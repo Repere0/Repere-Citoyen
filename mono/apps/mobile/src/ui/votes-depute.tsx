@@ -3,8 +3,7 @@
  * faisait dire « Repère ne retrouve pas… » de tout député élu ailleurs. L'adresse demandée porte un département, jamais un député. */
 import { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { copieVoteVide, dateCourte, dateFr, decompte, demandeVotesElu, ETAT_VOTE, lienScrutin, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible, votesDuDepute } from "@repere/core";
+import { copieVoteVide, dateCourte, dateFr, decompte, ETAT_VOTE, lienScrutin, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible, votesDuDepute } from "@repere/core";
 import { Vide } from "../lib/composants";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
@@ -107,7 +106,7 @@ function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; no
 }
 
 
-export function VotesDepute({ nom, demander = false }: { nom: string; demander?: boolean }) {
+export function VotesDepute({ nom }: { nom: string }) {
   const [lu, setLu] = useState<Lu | null>(null);
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [ouvert, setOuvert] = useState<FaitElu | null>(null);
@@ -135,19 +134,6 @@ export function VotesDepute({ nom, demander = false }: { nom: string; demander?:
           (invariants 3 et 8). Chaque vote garde sa position, écrite. */}
       <AvecPicto picto="vote"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Ses derniers votes publiés</Text></AvecPicto>
       {!lu ? <SquelettesListe n={2} /> : vide ? <Vide {...vide} /> : lu.votes.slice(0, tous ? undefined : SYNTHESE).map(f => <CarteVote key={f.sc.n} f={f} onComprendre={() => setOuvert(f)} />)}
-      {/* 12/11/2026 (porteur) : message neutre, sans destinataire deviné ; Repère n'envoie rien. */}
-      {demander && lu?.etat === ETAT_VOTE.POSITION_ABSENTE ? (
-        <View style={{ gap: PAS * 2 }}>
-          <Pressable onPress={() => ouvrirLien(demandeVotesElu(nom).url)} accessibilityRole="button"
-            accessibilityLabel={`Demander à ${nomVu} de publier ses votes : ouvre un message pré-rempli dans votre messagerie`}
-            style={({ pressed }) => ({ minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
-              borderRadius: 999, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
-            <Ionicons name="mail-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-            <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Demander à cet élu de publier ses votes</Text>
-          </Pressable>
-          <Text style={TYPO.note}>Le message s'ouvre dans votre messagerie, sans destinataire : l'adresse du député est sur sa fiche officielle. Repère n'envoie rien et ne garde rien.</Text>
-        </View>
-      ) : null}
       {!tous && reste > 0 ? <Lien texte="Voir ses votes précédents" onPress={() => setTous(true)} /> : null}
       {lu?.votes.length ? <Text style={TYPO.micro}>Parmi les scrutins solennels publiés par l'Assemblée nationale et relevés par Repère.</Text> : null}
       <FeuilleVote f={ouvert} nom={nomVu} base={lu?.cat?.url_scrutin || null} onFermer={() => setOuvert(null)}

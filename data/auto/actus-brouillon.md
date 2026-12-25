@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-25T14:58:39.008Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-25T16:01:30.997Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -2495,6 +2495,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://osmoy78.eu/limitation-de-la-vitesse-a-30km-h-pour-notre-village/
   - Résumé : A compter du 1er novembre 2026, la vitesse sera limitée à 30km/h sur l’ensemble de la commune.
 
+## Le Pecq (78481)
+
+- **L’animal dans la ville**
+  - Date : 2026-10-14
+  - Lien : https://www.ville-lepecq.fr/temps-libre/lanimal-dans-la-ville/
+  - Résumé : De la zone d’ébats au futur caniparc, des distributeurs de sacs aux points d’eau, la Ville agit pour faciliter le quotidien des propriétaires de chiens et le confort de leurs compagnons. Nous soutenons également les associations engagées auprès des chats errants et veillons au bien-être des…
+
+- **Restauration municipale**
+  - Date : 2025-12-22
+  - Lien : https://www.ville-lepecq.fr/accueil/restauration-municipale/
+  - Résumé : Menus des crèches du 30 novembre au 24 décembre 2026 (pdf - 250 ko) Menus des crèches du 4 au 29 janvier 2027 (pdf - 206 ko) Menus de la restauration scolaire du 7 décembre 2026 au 15 janvier 2027 (pdf - 199 ko) Menus Portage du 7 décembre au 16 janvier 2027 (pdf - 486 ko) > Tout savoir sur le…
+
+- **Budget**
+  - Date : 2025-02-07
+  - Lien : https://www.ville-lepecq.fr/citoyennete/vie-municipale/budget-et-fiscalite-locale/budget/
+  - Résumé : Le budget prévisionnel : objectifs Le budget prévisionnel d’une commune a deux objectifs essentiels : fixer les plafonds de dépenses et définir une prévision de recettes. La section de fonctionnement retrace les charges et les recettes courantes.
+
 ## Le Perray-en-Yvelines (78486)
 
 - **Fermeture exceptionnelle de la mairie**
@@ -3316,6 +3333,23 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-14
   - Lien : https://www.montlhery.fr/actualites/travaux-chemin-justice-fevrier-2027/
   - Résumé : 🚧 Travaux au 23 Chemin de la Justice : circulation alternée en février 2027 Dans le cadre de la réalisation d’un raccordement électrique individuel au 23 Chemin de la Justice (lot 4 – M. ARDON), l’entreprise DKTP, pour le compte d’ENEDIS, interviendra sur la chaussée et le trottoir.
+
+## Morsang-sur-Orge (91434)
+
+- **CPTS Val d’Orge – Enquete Territoriale sur les besoins des parents**
+  - Date : 2026-11-25
+  - Lien : https://www.morsang.fr/actualites/cpts-val-dorge-enquete-territoriale-sur-les-besoins-des-parents/
+  - Résumé : La CPTS du Val d’Orge lance une enquête territoriale afin de mieux connaître les besoins des parents en matière de santé périnatale et de soutien à la parentalité. À travers un questionnaire anonyme, les familles du Val d’Orge sont invitées à partager leurs expériences et leurs besoins.
+
+- **Sécheresse 2026 : déclaration de catastrophes naturelles**
+  - Date : 2026-10-19
+  - Lien : https://www.morsang.fr/actualites/secheresse-2026-declaration-de-catastrophes-naturelles/
+  - Résumé : La sécheresse de cet été a pu provoquer un phénomène de retrait-gonflement des sols argileux. Ce mouvement du sol peut fissurer les murs, les façades, les dallages ou les cloisons.
+
+- **Travaux : Extension du lycée André-Marie Ampère**
+  - Date : 2026-09-10
+  - Lien : https://www.morsang.fr/actualites/%f0%9d%97%a7%f0%9d%97%a5%f0%9d%97%94%f0%9d%97%a9%f0%9d%97%94%f0%9d%97%a8%f0%9d%97%ab-%f0%9d%97%98%f0%9d%97%ab%f0%9d%97%a7%f0%9d%97%98%f0%9d%97%a1%f0%9d%97%a6%f0%9d%97%9c%f0%9d%97%a2%f0%9d%97%a1/
+  - Résumé : La Région Île-de-France engagera prochainement les travaux d’extension du lycée André-Marie Ampère. Début du chantier : semaine du 14 septembre 2026 Durée prévisionnelle : 2 ans 𝗡𝗼𝘂𝘃𝗲𝗹𝗹𝗲 𝗼𝗿𝗴𝗮𝗻𝗶𝘀𝗮𝘁𝗶𝗼𝗻 𝗱𝘂 𝘀𝘁𝗮𝘁𝗶𝗼𝗻𝗻𝗲𝗺𝗲𝗻𝘁 Le chantier nécessitera…
 
 ## Ollainville (91461)
 

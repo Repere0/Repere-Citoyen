@@ -57,7 +57,7 @@ export function calendrier({ agendaAN = null, cal = null, maintenant = new Date(
       + (clair ? `<p>${echapper(clair)}</p><small>${echapper(g.titre)}</small>` : `<p>${echapper(g.titre)}</p>`)
       + (n ? `<small>${n} ${n > 1 ? "autres points" : "autre point"} à l'ordre du jour, sur l'agenda officiel.</small>` : "") + "</li>";
   };
-  const vide = recus.length ? "<p>Aucun rendez-vous publié pour les quatorze jours qui suivent cette date.</p>" : "";
+  const vide = recus.length ? "<p>Les agendas relevés ne portent aucun rendez-vous pour les quatorze jours qui suivent cette date.</p>" : "";
   return `<main><h1>Le calendrier du Parlement</h1>`
     + ecrite(maintenant, "un rendez-vous a pu changer depuis")
     + (jours.map(j => `<h2>${echapper(majuscule(jourFr(j)))}</h2><ul>${groupes.filter(g => g.jour === j).map(rdv).join("")}</ul>`).join("") || vide)

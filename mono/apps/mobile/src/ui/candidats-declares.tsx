@@ -9,8 +9,9 @@ import { CIBLE, couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
-function Ligne({ id, nom, faits, source }: { id: string; nom: string; faits: string[]; source: SourceDatee }) {
+function Ligne({ id, nom, faits, source, autres = [] }: { id: string; nom: string; faits: string[]; source: SourceDatee; autres?: SourceDatee[] }) {
   return (
+    <View>
     <Pressable testID={id} onPress={() => ouvrirLien(source.url)} accessibilityRole="link"
       accessibilityLabel={`${nom}. ${faits.join(". ")}. Source : ${source.nom}, ${dateFr(source.date)}, ouvre un site externe`}
       style={({ pressed }) => ({ minHeight: CIBLE, paddingVertical: PAS * 3, gap: 2, borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
@@ -18,6 +19,13 @@ function Ligne({ id, nom, faits, source }: { id: string; nom: string; faits: str
       {faits.map(f => <Text key={f} style={TYPO.note}>{f}</Text>)}
       <Text style={[TYPO.note, { color: couleurs.lien }]}>{`Source : ${source.nom}, ${dateFr(source.date)} ↗`}</Text>
     </Pressable>
+    {autres.map(s => (
+      <Pressable key={s.url} testID="autre-source" onPress={() => ouvrirLien(s.url)} accessibilityRole="link" accessibilityLabel={`${nom}. Autre source : ${s.nom}, ${dateFr(s.date)}, ouvre un site externe`}
+        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+        <Text style={[TYPO.note, { color: couleurs.lien }]}>{`Autre source : ${s.nom}, ${dateFr(s.date)} ↗`}</Text>
+      </Pressable>
+    ))}
+    </View>
   );
 }
 
@@ -33,7 +41,7 @@ function Groupe({ titre, regle, children }: { titre: string; regle: string; chil
 
 export function CandidatsDeclares() {
   const ligne = (c: (typeof DATEES)[number]) => (
-    <Ligne key={c.nom} id="candidat-declare" nom={`${c.prenom} ${c.nom}`} source={c.source} faits={[
+    <Ligne key={c.nom} id="candidat-declare" nom={`${c.prenom} ${c.nom}`} source={c.source} autres={c.autres} faits={[
       c.date ? `Déclaration : ${dateFr(c.date)}` : "Date non établie",
       c.etiquette ? `Se présente sous l'étiquette : ${c.etiquette}` : "Aucune étiquette indiquée",
       ...(c.condition ? ["Sous condition, d'après sa déclaration"] : []),
@@ -44,7 +52,7 @@ export function CandidatsDeclares() {
       <View testID="candidats-bandeau" style={{ gap: PAS * 2 }}>
         <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>Liste non officielle — déclarations publiques. Liste officielle attendue mars 2027.</Text>
         {enRetard() ? <Text testID="candidats-retard" style={TYPO.corps}>{`Cette liste n'a pas été relue depuis le ${dateFr(RELUE_LE)}. Des candidatures ont pu être déclarées ou retirées depuis.`}</Text> : null}
-        <Text style={TYPO.note}>{`Liste relue le ${dateFr(RELUE_LE)}. Repère reprend les noms que LCP, la chaîne de l'Assemblée nationale, range parmi les candidatures annoncées. D'autres personnes ont pu se déclarer.`}</Text>
+        <Text style={TYPO.note}>{`Liste relue le ${dateFr(RELUE_LE)}. Repère reprend les noms que LCP, la chaîne de l'Assemblée nationale, range parmi les candidatures annoncées, et ceux qu'au moins deux autres médias disent déclarés. D'autres personnes ont pu se déclarer.`}</Text>
         <LienSortant url={REFERENCE.url} texte={`La liste de LCP, ${dateFr(REFERENCE.date)}`} />
       </View>
       <Groupe titre="Par date de déclaration" regle="De la plus ancienne à la plus récente. La date est celle où la personne s'est elle-même déclarée.">{DATEES.map(ligne)}</Groupe>

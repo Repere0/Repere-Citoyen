@@ -324,12 +324,12 @@ export default function AVenir() {
       const phrase = choisi
         ? (duJour.length
           ? `${duJour.length} rendez-vous ${duJour.length > 1 ? "publiés" : "publié"} ce jour-là.`
-          : "Rien de publié pour ce jour et ce filtre. Repère n'affiche que ce qui est annoncé ou publié.")
+          : "Rien dans les agendas relevés pour ce jour et ce filtre. Repère n'affiche que ce qui est annoncé ou publié.")
         : (deuxSemaines.length
           ? `${deuxSemaines.length} rendez-vous ${deuxSemaines.length > 1 ? "publiés" : "publié"} dans les deux prochaines semaines.`
           : dernierPasse
             ? `Pas d'événement à venir. Dernier événement : ${dateFr(dernierPasse.debut.slice(0, 10))}.`
-            : "Rien de publié dans les deux prochaines semaines pour ce filtre. Repère n'affiche que ce qui est annoncé ou publié.");
+            : "Rien dans les agendas relevés pour les deux prochaines semaines et ce filtre. Repère n'affiche que ce qui est annoncé ou publié.");
       /* Un seul repere de fraicheur, pour l'ecran : le plus ancien des agendas lus. */
       const ages = lues.map(x => ageReleve(x.source && x.source.releve_le)).filter((a): a is number => a !== null);
       const plusAncien = ages.length ? Math.max(...ages) : null;
@@ -503,7 +503,7 @@ export default function AVenir() {
               {!aVenir.length && toutes.length ? (
                 <Pressable onPress={() => { setInstitution(null); setTheme(null); }} accessibilityRole="button" accessibilityLabel="Retirer les filtres"
                   style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-                  <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Rien de publié pour ce filtre. Retirer les filtres</Text>
+                  <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Rien dans les agendas relevés pour ce filtre. Retirer les filtres</Text>
                 </Pressable>
               ) : null}
               {!toutes.length && !dernierBrut ? <Vide {...AGENDA_VIDE} /> : null}

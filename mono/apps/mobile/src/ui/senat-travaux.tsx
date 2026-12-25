@@ -42,9 +42,13 @@ export function SourceSenat({ source, releveLe, testID = "source-senat" }: { sou
   );
 }
 
+/* Ce que veut dire la date, par catégorie (porteur, 25/12/2026) : le Sénat publie le DÉPÔT d'un texte ou d'un rapport, la PUBLICATION d'une
+   question au Journal officiel, le jour d'une réunion. La date de création d'une commission d'enquête n'est pas dans ces fichiers : jamais écrite. */
+const DATE_DE: Record<string, [string, string]> = { textes: ["déposé le ", "Date de dépôt"], rapports: ["déposé le ", "Date de dépôt"], enquetes: ["rapport déposé le ", "Date de dépôt du rapport"],
+  questions: ["publiée le ", "Publication au Journal officiel"] };
 /* Sous-titre d'une entrée : la catégorie écrite, la date, et ce que la source publie de plus utile. */
 function meta(e: Entree): string {
-  const morceaux = [LIBELLES[e.cat] || e.cat, e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null];
+  const morceaux = [LIBELLES[e.cat] || e.cat, e.date ? (DATE_DE[e.cat]?.[0] || "") + dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null];
   if (e.cat === "questions") morceaux.push(natureLisible(e.nature));
   if (e.cat === "textes" && e.role) morceaux.push(e.role);
   if ((e.cat === "rapports" || e.cat === "enquetes") && e.organisme && !/^CE\s/.test(e.organisme)) morceaux.push(e.organisme);
@@ -118,7 +122,7 @@ export function DetailTravail({ e, fermer, noms, source, enquete }: { e: Entree 
         <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 4 }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{e.titre}</Text>
           {e.titre_long && e.titre_long !== e.titre ? <Text style={TYPO.note}>{e.titre_long}</Text> : null}
-          {champ(e.cat === "rapports" || e.cat === "enquetes" ? "Date de dépôt" : "Date", e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null)}
+          {champ(DATE_DE[e.cat]?.[1] || "Date", e.date ? dateFr(e.date) + (e.heure ? `, ${e.heure.replace(":", " h ")}` : "") : null)}
           {champ("Type", e.type || natureLisible(e.nature) || e.categorie_agenda)}
           {champ("Organisme", organismeLisible(e.organisme))}
           {champ("Lieu", e.lieu)}

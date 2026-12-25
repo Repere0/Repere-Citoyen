@@ -180,7 +180,7 @@ export default function TravauxSenat() {
         <Vide icone="cloud-offline-outline" titre="Cette partie des travaux n'est pas encore sur cet appareil."
           corps="Elle se consulte sur le site officiel du Sénat." lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
       ) : !visibles.length ? (
-        <Vide icone="search-outline" titre={entrees.length ? "Aucune entrée ne correspond à ces choix." : "Rien n'est publié dans cette catégorie pour cette période."}
+        <Vide icone="search-outline" titre={entrees.length ? "Aucune entrée ne correspond à ces choix." : "Le relevé de Repère ne porte rien dans cette catégorie pour cette période."}
           corps={entrees.length ? "Changez la recherche ou les filtres." : "Une autre période, ou le site officiel du Sénat."} lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
       ) : (
         <View style={{ gap: PAS * 3 }} testID="liste-travaux">
