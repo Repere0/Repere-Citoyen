@@ -39,3 +39,20 @@ Une seule issue, titre fixe « [ALERTE] veille : la collecte ne donne plus signe
 
 Un arrêt de GitHub Actions pour tout le dépôt : la veille vit au même endroit que la collecte. Aucun service tiers
 pour la V1 (décision du porteur) ; on réagit à la main.
+
+## Désynchronisation entre Netlify et Git (25/12/2026)
+
+La collecte écrit le même manifeste d'empreintes à deux endroits : dans Git et sur Netlify. L'application refuse de se construire s'ils diffèrent.
+
+| Situation | Ce qui est mis en ligne | Ce que voit le lecteur (Couverture des données) | Alerte |
+|---|---|---|---|
+| Tout est d'accord | la nouvelle version | « Dernière collecte réussie : … » | aucune |
+| L'enregistrement Git échoue | rien, Netlify n'est pas publié non plus | la date de la collecte précédente, dans un cadre au-delà de 24 h | issue de la collecte |
+| Netlify et Git diffèrent après une collecte | la dernière version cohérente, à l'identique | « Désynchronisation », dans un cadre | job rouge, puis issue de la veille |
+| Netlify et Git diffèrent lors d'un push | rien | rien de nouveau | job rouge |
+| Netlify injoignable | rien | la date précédente | job rouge |
+| Désaccord, et aucune version gardée | rien | rien de nouveau | job rouge |
+
+**Que faire :** relancer « Collecte quotidienne » depuis `main`, puis vérifier que l'étape « Committer ce qui a change » est verte.
+
+**Prouvé :** `mono/apps/mobile/tests/desynchro.test.mjs` joue ces cas avec le vrai script de construction et les vraies commandes de `cloudflare.yml`, sur un dépôt miniature. **Non prouvé :** le cache de GitHub (la version gardée) et l'envoi à Cloudflare, qui n'existent qu'en ligne. À observer au premier cas réel.

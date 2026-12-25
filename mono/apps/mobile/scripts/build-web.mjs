@@ -62,9 +62,10 @@ console.log(`Donnees de la collecte : ${m.remplaces.length} fichier(s) extrait(s
       + v.alteres.slice(0, 8).map(a => `${a.chemin} (${a.raison})`).join(", ") + ". Rien n'est deploye.");
     noterDesynchro(app); process.exit(1);
   }
+  /* Le témoin de désynchronisation n'est posé que si une empreinte DIFFÈRE : Netlify injoignable bloque aussi, mais n'est pas un désaccord. */
   if (v.perimes.length) {
     const msg = `${v.perimes.length} fichier(s) produit(s) avec les releves de la nuit n'ont pas pu etre pris de ${BASE_PUBLIQUE} (${v.perimes.slice(0, 5).join(", ")}) : la production partirait avec les donnees du bloc fige.`;
-    if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); noterDesynchro(app); process.exit(1); }
+    if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); if (v.perimes.some(x => /empreinte differente/.test(x))) noterDesynchro(app); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   }
   if (v.bloquant && !v.perimes.length) {
@@ -79,7 +80,7 @@ if (manifesteGit) {
   const c = conformite(join(dist, "data"), manifesteGit);
   if (c.erreurs.length) {
     const msg = `${c.erreurs.length} ecart(s) avec la collecte : ${c.erreurs.slice(0, 6).join(" ; ")}`;
-    if (process.env.CI) { console.error("ECHEC : " + msg + ". Rien n'est deploye."); noterDesynchro(app); process.exit(1); }
+    if (process.env.CI) { console.error("ECHEC : " + msg + ". Rien n'est deploye."); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   } else console.log("Conformite a la collecte : index, departements et regions identiques au manifeste de Git, maires releves dates");
 }
