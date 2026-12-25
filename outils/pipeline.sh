@@ -480,6 +480,9 @@ rm -rf site_engendre
   # trimestriel. Reseau requis. Licence, colonnes et nombre relus : au moindre ecart, rien n'est ecrit.
   node scripts/collecte-demarches.mjs ./data \
     || avertir "demarches de l'Etat non collectees (DINUM, data.gouv.fr) - l'ecran dira que la liste n'est pas la"
+  # AIDES DE LA REGION ET CONSULTATIONS (25/12/2026, Bloc 4) - perimetres valides par le porteur, Licence Ouverte.
+  node scripts/collecte-aides-consultations.mjs ./data \
+    || avertir "aides de la Region ou consultations non collectees - l'ecran dira ce qui manque"
   # SITES DE L'ETAT (22/12/2026) - SIG, data.gouv.fr, Licence Ouverte 2.0 : liste d'utilite validee par le porteur, chaque
   # adresse verifiee ici. Reseau requis. Au moindre doute, le site est exclu ; sous 5 sites, rien n'est ecrit.
   node scripts/collecte-sites-etat.mjs ./data \

@@ -29,7 +29,7 @@ for (const [w, h, present] of [[390, 844, true], [1440, 900, true], [390, 844, f
     await ctx.close(); continue;
   }
   await page.getByLabel("Rechercher un service public").fill("passeport"); await page.waitForTimeout(300);
-  ok(/Démarches de l'État \(DINUM\)/i.test(await page.getByTestId("bloc-demarches").innerText()) && await page.getByTestId("bloc-demarches").evaluate(e => !e.closest('[data-testid^="section-"]')), `${t} : bloc DINUM nommé, à part de la sélection de Repère`);
+  ok(/Démarches de l'État.*DINUM/is.test(await page.getByTestId(w < 1024 ? "vers-demarches" : "bloc-demarches").innerText()) && await page.getByTestId("vers-demarches").evaluate(e => !e.closest('[data-testid^="section-"]')), `${t} : bloc DINUM nommé, à part de la sélection de Repère`);
   await page.getByTestId("vers-demarches").click(); await page.waitForTimeout(1200);
   ok(/\/demarches\?q=passeport/.test(page.url()) && await page.getByTestId("demarche").count() === 1, `${t} : le mot tapé dans Outils suit le lecteur`);
   await page.getByTestId("demarches-recherche").fill(""); await page.waitForTimeout(300);

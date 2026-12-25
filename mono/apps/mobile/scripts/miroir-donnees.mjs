@@ -13,6 +13,7 @@ export const FICHIERS = [
   "questions-gouvernement-index.json", "questions-ecrites-index.json", "insee-idf.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
   "actus-hebdo.json", "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 22/12/2026 : les démarches de l'État (DINUM), produites par la chaîne du matin. */
+  "aides-consultations.json",
   "demarches-etat.json",
   /* 22/12/2026 : quelques sites de l'État (SIG). */
   "sites-etat.json",
