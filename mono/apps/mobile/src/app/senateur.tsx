@@ -12,6 +12,7 @@ import { dateFr, de } from "@repere/core";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
+import { FilAriane } from "../ui/fil-ariane";
 import { Page } from "../ui/page";
 import { Vide } from "../lib/composants";
 import { niveauTitre } from "../ui/titre";
@@ -80,6 +81,7 @@ export default function FicheSenateur() {
   return (
     <Page>
       <Stack.Screen options={{ title: nom }} />
+      <FilAriane chambre="senateurs" nom={nom} />
       <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
         <Avatar nom={nom} taille={72} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
         <View style={{ flex: 1, gap: PAS }}>

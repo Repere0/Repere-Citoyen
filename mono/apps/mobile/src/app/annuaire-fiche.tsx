@@ -1,7 +1,6 @@
 /* FICHE D'UN ELU DE L'ANNUAIRE : identite, fonction, lieu, debut de fonction, source.
  * Ouverte depuis l'onglet « Élus ». Député : groupe (table AMO30) et photo libre (D27),
- * joints par son identifiant de l'Assemblée. Pas de vote ici : les votes sont dans la fiche
- * « Qui décide », par commune. */
+ * joints par son identifiant de l'Assemblée ; ses derniers votes, par le même identifiant (25/12/2026), sans commune choisie. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { ScrollView, Text, View } from "react-native";
@@ -13,6 +12,8 @@ import { Avatar, CreditPhoto } from "../ui/avatar";
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { groupeDe, GROUPE_INCONNU, useGroupes } from "../lib/groupes";
 import { usePhotoElu } from "../lib/photos";
+import { FilAriane } from "../ui/fil-ariane";
+import { VotesDepute } from "../ui/votes-depute";
 import { PastilleSource } from "../ui/source";
 import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
@@ -47,6 +48,7 @@ export default function AnnuaireFiche() {
       <Stack.Screen options={{ title: "Élu" }} />
       <DatePublication />
       <Entree style={{ gap: PAS * 4 }}>
+        {p.ref ? <FilAriane chambre="deputes" nom={nom} /> : null}
         <View style={{ alignItems: "center", gap: PAS * 3 }}>
           <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
@@ -54,6 +56,7 @@ export default function AnnuaireFiche() {
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}
           {p.ref ? <BadgeGroupe groupe={groupe} /> : null}
         </View>
+        {p.ref ? <VotesDepute nom={nom} /> : null}
         <Carte titre="En fonction depuis">
           {p.depuis ? (
             <Text style={TYPO.corps}>Le {dateDebut}.</Text>

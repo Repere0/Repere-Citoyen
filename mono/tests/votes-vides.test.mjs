@@ -154,8 +154,7 @@ test("copie — la circonscription inconnue n'invente aucune cause que la source
    avant correction. */
 test("copie — position absente d'un élu : le titre nomme la personne et le périmètre consulté", () => {
   const c = copieVoteVide(ETAT_VOTE.POSITION_ABSENTE, { elu: true, nom: "Ada Test", releve: "2026-10-28", portee: "P" });
-  assert.equal(c.titre, "Aucune position d'Ada Test n'est enregistrée dans les scrutins consultés.");
-  assert.doesNotMatch(c.titre, /Aucun vote/);
+  assert.equal(c.titre, "Aucun vote nominatif n'est disponible pour Ada Test dans les scrutins consultés.");
 });
 
 test("copie — position absente au niveau commune : jamais le nom de la commune comme nom de député", () => {
@@ -291,4 +290,41 @@ test("phrasesDe : coupe aux fins de phrase, jamais après une abréviation, sans
   assert.equal(p.join(" "), t, "aucun mot ajouté ni retiré");
   assert.deepEqual(phrasesDe("Voir l'art. L2121-18. Puis le décret."), ["Voir l'art. L2121-18.", "Puis le décret."]);
   assert.deepEqual(phrasesDe(""), []);
+});
+
+/* 25/12/2026 (porteur) : « ne retrouve pas » s'affichait pour tout député hors de la circonscription du lecteur. Un identifiant, jamais un nom. */
+test("député — ses votes par identifiant, dans le fichier de son département ; quatre états jamais confondus", async () => {
+  const { votesDuDepute } = await import("../packages/core/src/votesVides.js");
+  const c = { source: { releve_le: "2026-12-24" }, scrutins: [{ n: "1", d: "2026-12-01", t: "A" }, { n: "2", d: "2026-12-15", t: "B" }] };
+  const p = { releve_le: "2026-12-24", positions: { 1: { PA1: "p", PA3: "x" }, 2: { PA1: "c" } } };
+  const v = votesDuDepute({ cat: c, pos: p, ref: "PA1" });
+  assert.equal(v.etat, null); assert.deepEqual(v.votes.map(x => [x.sc.n, x.position]), [["2", "c"], ["1", "p"]]);
+  assert.equal(votesDuDepute({ cat: c, pos: p, ref: "PA2" }).etat, ETAT_VOTE.POSITION_ABSENTE);
+  assert.equal(votesDuDepute({ cat: c, pos: p, ref: "PA3" }).etat, ETAT_VOTE.DONNEE_ILLISIBLE);
+  assert.equal(votesDuDepute({ cat: c, pos: p, ref: null }).etat, ETAT_VOTE.ELU_NON_IDENTIFIE);
+  assert.equal(votesDuDepute({ cat: null, pos: p, ref: "PA1" }).etat, ETAT_VOTE.RELEVE_NON_LU);
+  assert.equal(votesDuDepute({ cat: c, pos: { ...p, releve_le: "2026-12-23" }, ref: "PA1" }).etat, ETAT_VOTE.RELEVE_INCOHERENT);
+});
+
+test("copie — aucun état ne dit qu'une personne est introuvable ou inconnue", () => {
+  for (const e of Object.values(ETAT_VOTE)) for (const nom of ["Ada Test", ""]) {
+    const x = copieVoteVide(e, { nom, elu: true, portee: "P", releve: "2026-12-24" });
+    assert.doesNotMatch(x.titre + x.corps, /ne retrouve pas|inconnu|ne porte ce nom|introuvable/i, e); assert.ok(x.lien?.url, `${e} : une suite est toujours proposée`);
+  }
+});
+
+/* L'AUDIT DE TOUTES LES FICHES, sur les fichiers publiés (absents d'un dépôt nu, présents dans l'épreuve et la collecte). */
+test("députés publiés — chacun a un identifiant unique, un nom unique, son fichier de votes, et jamais « non associé »", async t => {
+  const fs = await import("node:fs"), { adresseVotes } = await import("../packages/data-utils/src/client.js"), { votesDuDepute } = await import("../packages/core/src/votesVides.js"), { cleNom } = await import("../packages/core/src/noms.js");
+  const d = new URL("../data/", import.meta.url), lire = f => JSON.parse(fs.readFileSync(new URL(f, d), "utf8"));
+  if (!fs.existsSync(new URL("deputes.json", d)) || !fs.existsSync(new URL("scrutins.json", d))) return t.skip("données non construites");
+  const tous = Object.entries(lire("deputes.json").deputes), cat = lire("scrutins.json"), fichiers = {};
+  assert.ok(tous.length >= 540, `${tous.length} députés`);
+  assert.equal(new Set(tous.map(([, x]) => x.acteurRef)).size, tous.length, "identifiants uniques");
+  assert.equal(new Set(tous.map(([, x]) => cleNom(`${x.prenom} ${x.nom}`))).size, tous.length, "deux députés de même nom : la fiche ouverte par le nom ne saurait pas lequel montrer");
+  const rates = tous.filter(([k, x]) => {
+    const dep = k.split("-")[0]; adresseVotes(dep); fichiers[dep] ??= lire(`scrutins/${dep}.json`);
+    return ![null, ETAT_VOTE.POSITION_ABSENTE].includes(votesDuDepute({ cat, pos: fichiers[dep], ref: x.acteurRef }).etat);
+  });
+  assert.deepEqual(rates.map(([k, x]) => `${k} ${x.nom}`), []);
 });

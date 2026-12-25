@@ -127,8 +127,8 @@ test("vides — elu.tsx : aucune phrase « aucun vote » fixe ; le vote est celu
   const src = fs.readFileSync(path.join(import.meta.dirname, "..", "src", "app", "elu.tsx"), "utf8");
   assert.doesNotMatch(src, /Aucun vote publié à montrer/, "phrase fixe : elle ne distingue ni l'échec ni les données non appariées");
   assert.doesNotMatch(src, /r\.d\.dernierVote/, "la fiche ne doit pas lire le dernier vote de la commune");
-  assert.match(src, /memeNom\(f\.qui, nom\)/, "le vote affiché doit être filtré sur le nom de l'élu (comparaison normalisée, 12/11/2026)");
-  assert.match(src, /etatVotePour\(nom\)/, "les états viennent de la règle partagée, par personne");
+  assert.doesNotMatch(src, /d\.faits|etatVotePour/, "ni les faits ni l'état du vote de la commune du lecteur (25/12/2026)");
+  assert.match(src, /<VotesDepute nom=\{nom\}/); assert.match(fs.readFileSync(path.join(import.meta.dirname, "..", "src", "ui", "votes-depute.tsx"), "utf8"), /votesDuDepute\(/, "la règle partagée, par identifiant");
 });
 
 /* 24/12/2026 (porteur) : aucune carte ni bouton de partage par vote ou par élu. Remplace le contrôle de la page « Partager ce vote », retirée. */
