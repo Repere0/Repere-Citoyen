@@ -9,10 +9,15 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#286](https://github.com/Repere0/Repere-Citoyen/pull/286) Décisions du 25/12 : candidatures, portraits, dictionnaire, dates du Sénat, plafonds
 
 ### Issues ouvertes
 
+- [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
+- [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
+- [#282](https://github.com/Repere0/Repere-Citoyen/issues/282) Janvier 2027 : accessibilité, contrôle manuel
+- [#281](https://github.com/Repere0/Repere-Citoyen/issues/281) Janvier 2027 : deux catégories de retour, sans traceur
+- [#280](https://github.com/Repere0/Repere-Citoyen/issues/280) Janvier 2027 : tests avec cinq personnes, six tâches
 - [#247](https://github.com/Repere0/Repere-Citoyen/issues/247) Accessibilité P4 : documenter les composants du système de design
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
@@ -21,19 +26,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`c997437`](https://github.com/Repere0/Repere-Citoyen/commit/c997437df02cbe1f8b6fe6db51ea6b4a8b1c52d7) 2026-12-25 — Merge pull request #273 from Repere0/feat/candidats-dates-histoire
-- [`2ab4318`](https://github.com/Repere0/Repere-Citoyen/commit/2ab4318f7742e5848b762cb956c9eccc1b071a53) 2026-12-25 — Contrôle de fraîcheur : la page des candidats dit que sa liste n'est pas officielle
-- [`101897a`](https://github.com/Repere0/Repere-Citoyen/commit/101897a509331d8e38d50b48d6e3209adbd40520) 2026-12-25 — Candidats déclarés, participation depuis 1965, trois cartes de dates, date de dernière visite ([[0037-date-de-derniere-consultation|ADR 0037]] et 0038)
-- [`cdecc5a`](https://github.com/Repere0/Repere-Citoyen/commit/cdecc5ac5a3c927dbbc98a89ac1a381daafec722) 2026-12-25 — Merge branch 'docs/adr-0037' into feat/candidats-dates-histoire
-- [`5f36fdb`](https://github.com/Repere0/Repere-Citoyen/commit/5f36fdb17d80d1362bf09a5e45e9b90154cd4c70) 2026-12-25 — [[0038-liste-des-candidats-declares|ADR 0038]] (proposée) : la liste des candidats déclarés, cadrage de neutralité
-- [`6d9dc7e`](https://github.com/Repere0/Repere-Citoyen/commit/6d9dc7eeca683ed7bdf1f43c1f3e45741e4d543c) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`6f1a93a`](https://github.com/Repere0/Repere-Citoyen/commit/6f1a93aff1d893aeda25e2c7789e33f1970c354b) 2026-12-25 — Merge pull request #269 from Repere0/feat/hub-2027
-- [`5e54390`](https://github.com/Repere0/Repere-Citoyen/commit/5e5439002f8d20b0da27b5096c362c12ec7a3d96) 2026-12-25 — Contrôle de fraîcheur : la phrase des candidats se lit sur sa page ; l'illustration d'attente, sans usage, est retirée
-- [`bacf946`](https://github.com/Repere0/Repere-Citoyen/commit/bacf9463801d78b82f14f582f606291de01abbac) 2026-12-25 — Hub 2027 : « Pouvoirs » au lieu d'« Institutions », pour tenir sur une ligne dès 360 px
-- [`3344aa2`](https://github.com/Repere0/Repere-Citoyen/commit/3344aa23ddd60a7289a42ce665d3a4ef0b62c0ec) 2026-12-25 — [[0037-date-de-derniere-consultation|ADR 0037]] (proposée) : la date de dernière consultation, gardée sur l'appareil
-- [`7f9b437`](https://github.com/Repere0/Repere-Citoyen/commit/7f9b437a174bdec9876f5a90e412a765e92d7837) 2026-12-25 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/hub-2027
-- [`471a858`](https://github.com/Repere0/Repere-Citoyen/commit/471a85877184cc20c178dc40b526bab0d5a857ae) 2026-12-25 — Fusion du Manifeste corrigé
-- [`61b2c60`](https://github.com/Repere0/Repere-Citoyen/commit/61b2c602a8078d836e8d97ae49bb15d3bb9ecc5c) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`c2f119a`](https://github.com/Repere0/Repere-Citoyen/commit/c2f119a86c266f20afaf54b749bb1573ede1640d) 2026-12-25 — Merge pull request #267 from Repere0/feat/echeances-calendrier
-- [`fba2eec`](https://github.com/Repere0/Repere-Citoyen/commit/fba2eece03990d6bfcc6cb1636f3169929d18350) 2026-12-25 — Pied de page : pas un repère de navigation de plus ; FAQ sous un écran ; listes avant les phrases
+- [`f8e66f0`](https://github.com/Repere0/Repere-Citoyen/commit/f8e66f081e94d326c94f6525a3d0dd6c91e69c58) 2026-12-25 — Merge pull request #287 from Repere0/fix/collecte-tete-de-main
+- [`6d3f8cd`](https://github.com/Repere0/Repere-Citoyen/commit/6d3f8cde6c0646896a39e56c9c31d1aa67dd29d0) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`750fd97`](https://github.com/Repere0/Repere-Citoyen/commit/750fd97827d3e00b089f7aa2c9e87eb2d24cfd09) 2026-12-25 — Collecte du 25/12/2026
+- [`69c691a`](https://github.com/Repere0/Repere-Citoyen/commit/69c691a6ebfc8e2928b2d639091d43823d747a19) 2026-12-25 — Collecte en attente : elle repart de la tête de main ; provenance des aides et consultations dans l'état des données
+- [`c779c93`](https://github.com/Repere0/Repere-Citoyen/commit/c779c933023f95a7874829779385b4e90b17e526) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`c5fbf30`](https://github.com/Repere0/Repere-Citoyen/commit/c5fbf30a30b845aa0cdce564ceea0df8992f4264) 2026-12-25 — Merge pull request #279 from Repere0/feat/territoire
+- [`a0bed6b`](https://github.com/Repere0/Repere-Citoyen/commit/a0bed6be3e1664d38c92d2746715bee0e90d63bd) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`cd06ed6`](https://github.com/Repere0/Repere-Citoyen/commit/cd06ed607709716d318327de76f334599ff0f605) 2026-12-25 — Collecte du 25/12/2026
+- [`5a2804d`](https://github.com/Repere0/Repere-Citoyen/commit/5a2804d6abb5edd6aa6cd7c50500081417aee02c) 2026-12-25 — Dossiers du Sénat : découpage du titre au lieu d'une expression lente (alerte CodeQL), et contrôle
+- [`5c59012`](https://github.com/Repere0/Repere-Citoyen/commit/5c59012d3c2d45a588f7241d2c4bda7bc34e9cf1) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`9607c45`](https://github.com/Repere0/Repere-Citoyen/commit/9607c45532cf744df035f32edcc176116c9c81b6) 2026-12-25 — Merge pull request #278 from Repere0/feat/aides-consultations
+- [`b68ea2d`](https://github.com/Repere0/Repere-Citoyen/commit/b68ea2def7b0dcfc409a313e9511d5c28fa54709) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`2f023b8`](https://github.com/Repere0/Repere-Citoyen/commit/2f023b86ca774fe220acfb58a1b83f45786fb24f) 2026-12-25 — Merge pull request #277 from Repere0/fix/collecte-duree
+- [`ab6e0b1`](https://github.com/Repere0/Repere-Citoyen/commit/ab6e0b1d076e12237f24d1cca376a06486a1e242) 2026-12-25 — Finances : les deux suites sur une ligne, sous 1 900 px ; « rien à montrer » au lieu de « rien de publié »
+- [`0a5b79f`](https://github.com/Repere0/Repere-Citoyen/commit/0a5b79fdfae9977fda37bcf2c7c0b6c1e32c8cba) 2026-12-25 — Contrôle du lien vers la mairie : suit le composant déplacé
 

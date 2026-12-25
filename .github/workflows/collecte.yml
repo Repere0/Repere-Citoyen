@@ -92,7 +92,9 @@ jobs:
     needs: deja
     if: needs.deja.outputs.faite != 'oui'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 25/12/2026 : 60 au lieu de 30. Une collecte normale dure 25 à 27 min ; trois des six dernières ont été coupées à 30 min
+    # (site du Sénat injoignable, sites de mairies et photos lents) et rien n'a été publié ce jour-là.
+    timeout-minutes: 60
 
     # SECRETS PAR ETAPE (01/12/2026, mega-patch securite, lot A). Ils etaient poses ici, au niveau du job, parce
     # que le if: d'une etape ne lit pas l'env: de cette meme etape. Mais un secret de job est lisible par CHAQUE
@@ -129,6 +131,10 @@ jobs:
         # aucune etape n'a besoin du jeton dans git : on ne le pose pas.
         with:
           persist-credentials: false
+          # 25/12/2026 : la TETE de la branche au moment ou la collecte demarre, pas le commit qui l'a declenchee. Une collecte
+          # en attente derriere une autre partait d'un main depasse : publiee sur Netlify, son manifeste refuse par Git
+          # (conflit de rebase), et Cloudflare aurait refuse la construction suivante.
+          ref: ${{ github.ref }}
 
       - name: Installer Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -280,8 +286,7 @@ jobs:
           # que des sorties generees. Liste etablie sur les 26 commits de collecte de
           # l'historique (tous les chemins jamais ecrits). Jamais data/evenements/ :
           # un fait n'est publie que par un humain. Un chemin hors liste : rien n'est
-          # enregistre, le fichier est nomme, et la publication (etape suivante,
-          # independante) n'est pas bloquee. Un nouvel artefact legitime s'ajoute ici,
+          # enregistre, le fichier est nomme, et rien n'est publie (25/12/2026). Un nouvel artefact legitime s'ajoute ici,
           # par une PR eprouvee.
           # LISTE BLANCHE (01/12/2026, mega-patch securite) : dans un script teste, plus en ligne ici.
           # mono/scripts/garde-commit-bot.mjs, prouve par mono/tests/garde-commit-bot.test.mjs.
@@ -306,13 +311,21 @@ jobs:
             # Se rebaser avant de pousser : si quelqu'un a pousse pendant l'execution,
             # le push est refuse et le job tombe en rouge pour une raison etrangere
             # a la collecte. C'est arrive le 19/08/2026.
-            git pull --rebase --autostash origin main
-            git push
+            # 25/12/2026 : trois essais, quelqu'un peut pousser entre le rebase et le push. Un conflit, lui, arrete tout de suite.
+            for essai in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push; then break; fi
+              [ "$essai" = 3 ] && exit 1
+              sleep 5
+            done
           fi
 
       - name: Publier sur Netlify
         id: deploy
-        if: steps.secrets.outputs.netlify == 'oui' && env.HORS_MAIN != 'true'
+        # 25/12/2026 (porteur) : JAMAIS sans l'enregistrement. Depuis Cloudflare, la production exige que Netlify et le manifeste de Git
+        # disent la meme chose : publier apres un commit refuse les desaccordait, et bloquait la mise en ligne suivante. L'ancienne
+        # independance (20/08) datait du temps ou Netlify ETAIT la production.
+        if: steps.secrets.outputs.netlify == 'oui' && env.HORS_MAIN != 'true' && steps.commit.outcome == 'success'
         # continue-on-error : on veut que l'etape suivante puisse LIRE le resultat et
         # le dire. Le job est quand meme mis au rouge, plus bas, si la publication a
         # echoue — mais apres avoir explique pourquoi.
@@ -347,7 +360,7 @@ jobs:
           #  1. --auth et --site en clair plutot que par variables d'environnement. Quand
           #     netlify-cli ne parvient pas a determiner le site, il POSE UNE QUESTION —
           #     et sur un runner sans terminal, il attend une reponse qui ne viendra
-          #     jamais, jusqu'au delai de 30 minutes. Passer les valeurs en arguments
+          #     jamais, jusqu'au delai du job. Passer les valeurs en arguments
           #     supprime la question.
           #  2. --no-build : sans lui, la CLI cherche a deviner un outil de construction
           #     dans le dossier, ce qui n'a aucun sens ici — le site est deja fabrique.
@@ -407,7 +420,7 @@ jobs:
           elif [ "${{ steps.commit.outcome }}" = "skipped" ]; then
             echo "::warning::Rien n'a ete enregistre dans le depot : l'etape n'a pas ete tentee, une etape precedente a echoue (voir la croix rouge plus haut)."
           else
-            echo "::warning::L'enregistrement dans le depot a echoue : chemin hors liste blanche ou push refuse, l'erreur de l'etape « Committer » dit lequel. La publication, elle, n'en depend pas."
+            echo "::warning::L'enregistrement dans le depot a echoue : chemin hors liste blanche ou push refuse, l'erreur de l'etape « Committer » dit lequel. Rien n'est publie sur Netlify : les deux doivent rester d'accord."
           fi
 
       - name: Dire ce qui a ete publie, ou pourquoi rien ne l'a ete
@@ -460,7 +473,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.chaine.outcome }}" = "success" ] && [ "${{ steps.deploy.outcome }}" != "failure" ] && [ "${{ steps.collecte.outcome }}" != "failure" ]; then ETAT=succes; else ETAT=echec; fi
+          if [ "${{ steps.chaine.outcome }}" = "success" ] && [ "${{ steps.commit.outcome }}" != "failure" ] && [ "${{ steps.deploy.outcome }}" != "failure" ] && [ "${{ steps.collecte.outcome }}" != "failure" ]; then ETAT=succes; else ETAT=echec; fi
           node outils/alerte_collecte.mjs --run "$ETAT" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Mettre le job au rouge si quelque chose a echoue

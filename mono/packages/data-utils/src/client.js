@@ -211,6 +211,7 @@ export function adresseAgregatsRegionaux() { return `${BASE_DONNEES}/agregats-re
 /* Sites des mairies d'Ile-de-France (D28, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
 export function adresseSitesEtat() { return `${BASE_DONNEES}/sites-etat.json`; }
 export function adresseEtatDonnees() { return `${BASE_DONNEES}/etat-donnees.json`; }
+export function adressePublication() { return `${BASE_DONNEES}/publication.json`; }
 export function adresseCouverture() { return `${BASE_DONNEES}/couverture-idf.json`; }
 export function adresseAidesConsultations() { return `${BASE_DONNEES}/aides-consultations.json`; }
 export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
@@ -817,6 +818,12 @@ export async function chargerActuellesRss({ delaiMs = 8000 } = {}) {
 /* L'état de chaque famille de données (24/12/2026) : lu à l'ouverture de l'écran « Sources » seulement. */
 export async function chargerEtatDonnees({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:ETA", adresseEtatDonnees(), delaiMs);
+}
+/* L'état de la publication (25/12/2026). JAMAIS gardé dans le magasin : une version remise en ligne « désynchro » a la même génération que la
+   précédente, une copie gardée dirait donc « tout va bien ». Absent ou hors ligne : null, et l'écran écrit qu'il ne peut pas vérifier. */
+export async function chargerPublication({ delaiMs = 8000 } = {}) {
+  if (horsLigne()) return null;
+  try { return (await auReseau(adressePublication(), delaiMs)).donnees; } catch { return null; }
 }
 /* La couverture de chaque commune (24/12/2026) : un fichier pour la région, lu à l'ouverture de son écran seulement. */
 export async function chargerCouverture({ delaiMs = 8000 } = {}) {

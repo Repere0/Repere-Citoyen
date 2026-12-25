@@ -55,4 +55,18 @@ for (const [cas, melun, attendu] of [["tout manque", u("Melun", { maire: 0, exer
   if (CAP) await p.screenshot({ path: `${CAP}/etat-${cas.replace(/ /g, "-")}.png` });
   await ctx.close();
 }
+/* 25/12/2026 (porteur) : la dernière collecte réussie, visible au-delà de 24 h, en désynchronisation, et si le fichier manque. */
+for (const [cas, rep, attendu] of [["récente", { collecte: "2026-12-24T01:00:00Z", statut: "ok" }, /24 décembre 2026 à 2 h 00\nRepère relit/], ["ancienne", { collecte: "2026-12-22T09:00:00Z", statut: "ok" }, /22 décembre 2026 à 10 h 00\nAucune collecte n'a réussi depuis plus de 24 heures/],
+  ["désynchro", { collecte: "2026-12-24T01:00:00Z", statut: "desynchro" }, /Désynchronisation/], ["absente", null, /impossible à vérifier/]]) {
+  const ctx = await nav.newContext({ viewport: { width: 360, height: 844 }, serviceWorkers: "block", timezoneId: "Europe/Paris" });
+  await ctx.clock.setFixedTime(new Date("2026-12-24T10:00:00+01:00"));
+  await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", alertes: [], animationsReduites: true })));
+  await ctx.route("**/data/empreintes.json*", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/publication.json*", r => (rep ? r.fulfill({ json: rep }) : r.fulfill({ status: 404, body: "" })));
+  const p = await ctx.newPage(); await p.goto(BASE + "/donnees-etat", { waitUntil: "networkidle" });
+  const b = p.getByTestId("derniere-collecte"); await b.waitFor({ timeout: 20000 });
+  dire(attendu.test(await b.innerText()), `collecte ${cas} : ${(await b.innerText()).split("\n")[0]}`);
+  if (CAP) await p.screenshot({ path: `${CAP}/collecte-${cas}.png` });
+  await ctx.close();
+}
 await nav.close(); console.log(echecs ? `${echecs} échec(s)` : "couverture des données : zéro échec"); process.exit(echecs ? 1 : 0);

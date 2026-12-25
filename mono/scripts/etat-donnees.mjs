@@ -47,6 +47,7 @@ export const REGISTRE = [
 /* Servis, mais sans délai de collecte : la raison est écrite. Un fichier servi qui n'est ni ici ni au registre fait échouer un test. */
 export const SANS_DELAI = {
   "index.json": "sommaire des autres familles", "empreintes.json": "contrôle technique des fichiers", "etat-donnees.json": "ce tableau",
+  "publication.json": "heure de la dernière collecte, écrite à la mise en ligne",
   "couverture-idf.json": "refait à chaque publication à partir des autres familles",
   "evenements.json": "fil éditorial, relu à la main", "resumes-clairs.json": "textes relus à la main",
   "presidentielle-2027/": "relevé et relu à la main, chaque fait porte sa date",
@@ -69,7 +70,7 @@ export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
     const lu = de.index ? { o: ix.o?.sources?.[de.index] || null, erreur: ix.erreur || (ix.o?.sources?.[de.index] ? null : "absente de cette publication") } : essayer(de.fichier);
     if (lu.erreur || !lu.o) return { ...base, producteur: null, licence: null, url: null, source: null, releve: null, absente: lu.erreur || "fichier vide" };
     const o = lu.o;
-    let s = de.index ? o : [].concat(o.source || Object.values(o.sources || {}), o.circonscriptions?.source || [], o.maires?.source || []).find(x => x && typeof x === "object") || {};
+    let s = de.index ? o : [].concat(o.source || Object.values(o.sources || {}), o.circonscriptions?.source || [], o.maires?.source || [], o.aides?.source || [], o.consultations?.source || []).find(x => x && typeof x === "object") || {};
     const f = { ...base, producteur: s.producteur_affiche || s.producteur || null, licence: s.licence || null, url: s.url || s.page || null,
       source: jourDe(s.maj || s.modifie || s.mis_a_jour_le), releve: jourDe(s.releve_le || (de.index ? null : o.releve_le || o.genere_le || o.maj)) };
     if (cle === "paris-budgets" && o.exercice < Number(aujourdhui.slice(0, 4))) f.partiels = [`dernier budget voté en données ouvertes : ${o.exercice}`];
