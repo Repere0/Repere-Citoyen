@@ -1,0 +1,15 @@
+# Lecture seule : rien n'est publié (porteur, 25/12/2026).
+name: Essai historique (réseau réel)
+on:
+  pull_request:
+    paths: [".github/essais/**", ".github/workflows/essai-historique.yml"]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: node .github/essais/historique.mjs
