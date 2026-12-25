@@ -1,0 +1,21 @@
+# QA DE LA PRODUCTION DEPUIS LE RUNNER (porteur, 25/12/2026). Lecture seule, à ne pas fusionner.
+name: Essai QA production
+on:
+  pull_request:
+    paths: [".github/essais/**", ".github/workflows/essai-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "22" }
+      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56.1 && npx playwright install --with-deps chromium >/dev/null
+      - run: cp .github/essais/qa.mjs /tmp/pw/ && cp mono/scripts/photos-relues.json /tmp/pw/ && cd /tmp/pw && mkdir cap && node qa.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: captures, path: /tmp/pw/cap }
