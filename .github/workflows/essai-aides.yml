@@ -1,0 +1,18 @@
+# Lecture seule : rien n'est publié (porteur, 25/12/2026).
+name: Essai aides (réseau réel)
+on:
+  pull_request:
+    paths: [".github/workflows/essai-aides.yml"]
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: |
+          mkdir -p /tmp/d; node mono/scripts/collecte-aides-consultations.mjs /tmp/d || true
+          echo "JSON $(cat /tmp/d/aides-consultations.json)"
+          curl -sL -o /tmp/p.html -w "PREF %{http_code} %{url_effective}\n" https://www.prefectures-regions.gouv.fr/ile-de-france/Documents-publications/Consultations/Enquetes-publiques; grep -o "<title>[^<]*" /tmp/p.html | head -1; grep -oc "nqu.te publique" /tmp/p.html || true
