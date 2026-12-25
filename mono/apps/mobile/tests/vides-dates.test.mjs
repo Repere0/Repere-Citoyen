@@ -154,8 +154,16 @@ test("les dates de la présidentielle n'existent qu'à un endroit, et se tiennen
   const tour2 = elections.match(/SECOND_TOUR = "([^"]+)"/)[1], limite = elections.match(/limite: "([^"]+)"/)[1];
   assert.equal(tour1, "2027-04-11"); assert.equal(jour(tour2) - jour(tour1), 14, "second tour quatorze jours après");
   assert.equal(jour(tour1) - jour(limite), 37, "inscription : le sixième vendredi avant le scrutin");
-  for (const f of [["src", "app", "presidentielle-2027.tsx"], ["src", "ui", "guide-vote.tsx"], ["src", "app", "(onglets)", "a-venir.tsx"]])
+  for (const f of [["src", "app", "presidentielle-2027.tsx"], ["src", "ui", "guide-vote.tsx"], ["src", "ui", "echeances-civiques.tsx"], ["src", "app", "(onglets)", "a-venir.tsx"]])
     assert.doesNotMatch(lire(...f).replace(/\/\*[\s\S]*?\*\//g, ""), /2027-0[3-6]-\d\d|(avril|mai) 2027/, f.at(-1) + " : aucune date recopiée");
+});
+
+test("échéances civiques : les dates du scrutin ne sont pas recopiées ; ce que l'État n'a pas fixé reste sans date", () => {
+  const s = lire("src", "lib", "echeances.ts"), code = s.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(code, /2027-03-05|2027-04-11|2027-04-25/, "une seule adresse : lib/elections.ts");
+  for (const f of ["Clôture des parrainages des candidats", "Publication de la liste officielle des candidats"]) assert.match(code, new RegExp(`date: null, fait: "${f}"`));
+  assert.match(code, /Dates provisoires, à confirmer après publication du décret de convocation \(attendu fin janvier 2027\)\./);
+  for (const u of code.matchAll(/https:\/\/([^/"]+)/g)) assert.match(u[1], /\.gouv\.fr$/, u[1] + " : une source officielle");
 });
 
 test("D — les trois démarches pointent vers service-public.gouv.fr, et nulle part ailleurs", () => {
