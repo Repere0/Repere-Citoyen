@@ -75,7 +75,7 @@ verifier(await page.getByTestId("fraicheur").count() >= 1, "fraîcheur : l'écra
 verifier(await page.getByTestId("repere-frais").count() === 0, "aucune bordure « fraîche » en publication précédente");
 await contexte.unroute("**/data/index.json");
 
-/* Présidentielle : illustration d'attente, phrase vraie conservée.
+/* Candidats : liste vide, phrase vraie.
    Les quatre fichiers sont servis par le test, tels que publiés (listes vides) : en CI les données
    viennent du fichier autonome, sans ces fichiers, et l'écran afficherait « pas arrivé ». */
 const publie = { candidats: { candidats: [] }, debats: { debats: [] }, meetings: { meetings: [] },
@@ -84,11 +84,10 @@ await contexte.route("**/data/presidentielle-2027/*.json", r => {
   const nom = r.request().url().split("/").pop().replace(".json", "").split("?")[0];
   return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(publie[nom] ?? {}) });
 });
-await page.goto(BASE + "/presidentielle-2027", { waitUntil: "networkidle" });
-await page.getByRole("tab", { name: "Candidats", exact: true }).click();   /* 13/11/2026 : la page est rangée en onglets */
-await page.getByText("Bientôt", { exact: true }).first().waitFor({ timeout: 15000 }).catch(() => {});
-verifier(await page.getByText("Bientôt", { exact: true }).count() >= 1, "présidentielle : l'illustration d'attente est là");
-verifier(await page.getByText("Aucun nom n'est affiché avant la liste officielle", { exact: false }).count() >= 1, "présidentielle : la phrase vraie reste sous l'illustration");
+/* 25/12/2026 (porteur) : l'onglet des candidats a sa page ; la phrase vraie y reste, sans aucun nom. */
+await page.goto(BASE + "/candidats", { waitUntil: "networkidle" });
+await page.getByText("Liste officielle non encore publiée.", { exact: true }).first().waitFor({ timeout: 15000 }).catch(() => {});
+verifier(await page.getByText("Liste officielle non encore publiée.", { exact: true }).count() === 1 && await page.getByTestId("candidat-officiel").count() === 0, "candidats : liste vide, une phrase vraie et aucun nom");
 
 /* Repère du jour (ordinateur, page Commune) : bordure fraîche seulement si la publication est la courante. */
 {
