@@ -72,12 +72,19 @@ export function ordonner(es: Entree[], agenda: boolean): Entree[] {
  * un doublon : les documents d'un même numéro ET d'un même titre se rangent sous une seule carte. Rien n'est rapproché
  * autrement. La date est celle du DÉPÔT du rapport, jamais celle de l'ouverture de la commission, que la source ne donne pas. */
 export type Dossier = { cle: string; titre: string; docs: { nature: string; e: Entree }[] };
-const NATURE = /^(.+?)\s+-\s+((?:recueil de |liste des )?(?:rapports?|annexes?|comptes?[ -]rendus?|tome|volume|documents?|auditions?)\b.*)$/i;
+const NATURE = /^(?:recueil de |liste des )?(?:rapports?|annexes?|comptes?[ -]rendus?|tome|volume|documents?|auditions?)\b/i;
+/* « Titre - Comptes rendus » : on coupe au premier « - » suivi d'une nature connue. Un découpage, pas une seule grande expression :
+   celle-ci ralentissait sur un titre fait de nombreux espaces (CodeQL, 25/12/2026). */
+function couper(texte: string): { titre: string; nature: string } | null {
+  const m = String(texte || "").split(" - ");
+  for (let i = 1; i < m.length; i++) if (NATURE.test(m[i].trim())) return { titre: m.slice(0, i).join(" - ").trim(), nature: m.slice(i).join(" - ").trim() };
+  return null;
+}
 const ordreNature = (n: string) => (/^rapport/i.test(n) ? 0 : /^annexe/i.test(n) ? 1 : 2);
 export function regrouper(es: Entree[]): (Entree | Dossier)[] {
   const lire = (e: Entree) => {
-    const n = e.cat === "rapports" || e.cat === "enquetes" ? /\/(r\d{2}-\d+)-\d+(?:-notice)?\.html$/.exec(e.url || "") : null, t = n && NATURE.exec(e.titre);
-    return n && t ? { cle: `${n[1]}|${t[1]}`, titre: t[1], nature: t[2] } : null;
+    const n = e.cat === "rapports" || e.cat === "enquetes" ? /\/(r\d{2}-\d+)-\d+(?:-notice)?\.html$/.exec(e.url || "") : null, t = n && couper(e.titre);
+    return n && t && t.titre ? { cle: `${n[1]}|${t.titre}`, ...t } : null;
   };
   const par = new Map<string, Dossier>(), sortie: (Entree | Dossier)[] = [];
   for (const e of es) {

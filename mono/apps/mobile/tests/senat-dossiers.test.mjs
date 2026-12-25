@@ -17,6 +17,11 @@ test("deux documents du même nom se distinguent, sans numéro de tome inventé"
   assert.deepEqual(d.docs.map(x => x.nature), ["Rapport", "Comptes rendus, document 1", "Comptes rendus, document 2"]);
   assert.match(d.docs[1].e.url, /632-2/);
 });
+test("un titre fait de milliers d'espaces ne ralentit pas la lecture", () => {
+  const debut = performance.now();
+  regrouper([e("1-1", "a" + " ".repeat(60000) + "b")]);
+  assert.ok(performance.now() - debut < 200);
+});
 test("le reste n'est jamais rapproché, et rien ne se perd", () => {
   const seul = { ...e("834", "Libre administration des collectivités : une urgence démocratique et écologique") };
   const orphelin = e("757-1", "Ces dizaines de milliards qui gangrènent la société - Rapport");

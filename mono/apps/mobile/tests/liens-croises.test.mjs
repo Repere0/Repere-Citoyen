@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 const SRC = new URL("../src/", import.meta.url).pathname;
 const lister = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? lister(p) : /\.(tsx?|json)$/.test(n) ? [p] : []; });
-const ECRANS = lister(join(SRC, "app")).map(p => p.replace(join(SRC, "app"), "").replace(/\/\(onglets\)/, "").replace(/\.tsx$/, "")).filter(p => !/_layout/.test(p)).map(p => p.replace(/\/index$/, "") || "/");
+const ECRANS = lister(join(SRC, "app")).map(p => p.replace(join(SRC, "app"), "").split("/").filter(x => x !== "(onglets)").join("/").replace(/\.tsx$/, "")).filter(p => !/_layout/.test(p)).map(p => p.replace(/\/index$/, "") || "/");
 const textes = lister(SRC).map(p => [p, readFileSync(p, "utf8")]);
 const NAV = /(?:push|navigate|replace)\(\s*"(\/[a-z0-9-]*)|pathname: "(\/[a-z0-9-]*)"|(?:chemin|href|vers|route|adresse)(?:=|:\s*)"(\/[a-z0-9-]*)["?#]/g;
 const cites = textes.flatMap(([p, t]) => [...t.matchAll(NAV)].map(m => [m[1] || m[2] || m[3], p.replace(SRC, "")]));
