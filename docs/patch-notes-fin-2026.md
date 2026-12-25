@@ -25,6 +25,7 @@
 - **Paris** : 17 unités (Paris Centre et les 16 autres arrondissements), leurs élus et leurs budgets votés de 2023.
 - **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré.
 - **Partage** : Repère ne prépare plus aucun texte à envoyer. On copie le lien, on écrit ses propres mots (#292).
+- **Cartes en image** : six sujets, les mêmes règles pour tous. Chaque carte porte sa source et ses dates, et ne nomme ni élu, ni parti, ni vote (#293, à confirmer en production).
 - **Couverture des données** : pour chaque commune, ce que Repère a trouvé et ce qui manque.
 - **Dernière visite** : ce qui a été publié depuis, seulement si un sujet d'alerte est choisi. La date reste sur l'appareil.
 - **Fraîcheur de Repère lui-même** : la date de la dernière collecte réussie est affichée, et signalée au-delà de 24 heures (#288).
