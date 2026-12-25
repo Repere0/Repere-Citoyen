@@ -4,7 +4,7 @@
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { ScrollView, Text, View } from "react-native";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { dateFr, de } from "@repere/core";
 import { Carte } from "../lib/composants";
 import { couleurs, PAS, TYPO } from "../lib/theme";
@@ -14,6 +14,7 @@ import { groupeDe, GROUPE_INCONNU, useGroupes } from "../lib/groupes";
 import { usePhotoElu } from "../lib/photos";
 import { FilAriane } from "../ui/fil-ariane";
 import { VotesDepute } from "../ui/votes-depute";
+import { VoirAussi } from "../ui/voir-aussi";
 import { PastilleSource } from "../ui/source";
 import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
@@ -54,16 +55,20 @@ export default function AnnuaireFiche() {
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
           {p.fonction ? <Text style={[TYPO.corps, { textAlign: "center" }]}>{p.fonction}</Text> : null}
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}
+          {depuis ? <Text style={[TYPO.note, { textAlign: "center" }]}>{depuis}</Text> : null}
           {p.ref ? <BadgeGroupe groupe={groupe} /> : null}
         </View>
+        {p.ref ? <Text style={TYPO.corps} testID="role-depute">Membre de l'Assemblée nationale : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
         {p.ref ? <VotesDepute nom={nom} /> : null}
-        <Carte titre="En fonction depuis">
-          {p.depuis ? (
-            <Text style={TYPO.corps}>Le {dateDebut}.</Text>
-          ) : (
-            <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>
-          )}
-        </Carte>
+        {depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>}
+        <VoirAussi suites={p.ref ? [
+          groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
+          { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
+          { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+        ] : [
+          { icone: "people-outline", texte: "Tous les élus", aller: () => router.push("/elus") },
+          { icone: "git-branch-outline", texte: "Qui décide quoi chez vous", aller: () => router.push("/qui-decide") },
+        ]} />
         {/* 07/11/2026 : la phrase dit ce qui manque VRAIMENT pour cet élu (avant : « ni photo, ni
             parti » pour tous, faux depuis la table des groupes et les photos libres). */}
         {manque.length ? (

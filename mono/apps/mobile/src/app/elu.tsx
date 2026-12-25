@@ -27,7 +27,7 @@ import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/group
 import { useState } from "react";
 import { Animated, Pressable, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, LIBELLES, memeNom, nomPropre } from "@repere/core";
 import { Carte } from "../lib/composants";
 import { srcElus } from "../lib/sources";
@@ -36,6 +36,8 @@ import { ContacterElu, SignalerErreur } from "../ui/contact";
 import { Details } from "../ui/details";
 import { FilAriane } from "../ui/fil-ariane";
 import { VotesDepute } from "../ui/votes-depute";
+import { VoirAussi } from "../ui/voir-aussi";
+import { niveauTitre } from "../ui/titre";
 import { QuestionsDepute } from "../ui/questions-depute";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { AvecDonnees, Page, Question } from "../ui/page";
@@ -136,6 +138,8 @@ export default function Elu() {
             </View>
             {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
             {depute ? <BadgeGroupe groupe={groupe} /> : null}
+            {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
+            {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée/.test(p.role || "") ? "Députée" : "Député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
             {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
                le repertoire des elus sinon), avec la source. */}
             {depute
@@ -208,6 +212,17 @@ export default function Elu() {
             {/* 07/11/2026 : le contact et le crédit de la photo, en bas. Le crédit reste VISIBLE
                 (D27 et licence CC BY-SA : auteur, licence et source affichés) ; le contact passe
                 dans l'accordéon. */}
+            <VoirAussi suites={depute ? [
+              groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
+              { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
+              { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+            ] : [
+              estMaire && { icone: "wallet-outline", texte: `Le budget ${de(r.d.nomCommune)}`, aller: () => router.push({ pathname: "/finances", params: { detail: "1" } }) },
+              estMaire && { icone: "document-text-outline", texte: `Les délibérations ${de(r.d.nomCommune)}`, aller: () => router.push("/deliberations") },
+              { icone: "git-branch-outline", texte: `Qui décide quoi pour ${r.d.nomCommune}`, aller: () => router.push({ pathname: "/qui-decide", params: echelon ? { niveau: echelon } : {} }) },
+            ]} />
+
+            <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
             <CreditDe dep={depPhoto} cle={clePhoto} />
             <Details titre="Informations sur les données">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}

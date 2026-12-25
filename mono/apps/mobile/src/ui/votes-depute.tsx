@@ -148,7 +148,7 @@ export function VotesDepute({ nom, demander = false }: { nom: string; demander?:
           <Text style={TYPO.note}>Le message s'ouvre dans votre messagerie, sans destinataire : l'adresse du député est sur sa fiche officielle. Repère n'envoie rien et ne garde rien.</Text>
         </View>
       ) : null}
-      {!tous && reste > 0 ? <Lien texte={reste > 1 ? `Voir les ${reste} votes précédents` : "Voir le vote précédent"} onPress={() => setTous(true)} /> : null}
+      {!tous && reste > 0 ? <Lien texte="Voir ses votes précédents" onPress={() => setTous(true)} /> : null}
       {lu?.votes.length ? <Text style={TYPO.micro}>Parmi les scrutins solennels publiés par l'Assemblée nationale et relevés par Repère.</Text> : null}
       <FeuilleVote f={ouvert} nom={nomVu} base={lu?.cat?.url_scrutin || null} onFermer={() => setOuvert(null)}
         resume={ouvert ? resumes.find(x => x.id === `scrutin-${ouvert.sc.d}-${ouvert.sc.n}`) || null : null} />

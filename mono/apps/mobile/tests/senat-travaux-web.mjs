@@ -135,6 +135,16 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
 
   /* Commission d'enquête : résumé, lien vers le rapport, composition non disponible. */
   await page.getByTestId("cat-enquetes").click();
+  /* 25/12/2026 : deux documents du même rapport, UNE carte ; la date est celle du dépôt, jamais celle d'une « ouverture ». */
+  const dossier = page.getByTestId("carte-dossier"); await dossier.waitFor();
+  const td = await dossier.innerText();
+  ok(await dossier.count() === 1 && td.split("L'eau de laboratoire").length === 2, "un même rapport en deux documents : une seule carte, le titre une fois");
+  ok(/Commission d'enquête : Laboratoire · rapport déposé le 7 septembre 2026/.test(td) && !/ouverte/.test(td), "la carte dit la commission et la date de dépôt : " + td.split("\n")[0]);
+  ok(JSON.stringify((await page.getByTestId("document-dossier").allInnerTexts()).map(t => t.split("\n")[0].replace(/[\uE000-\uF8FF]/g, "").trim())) === JSON.stringify(["Rapport et annexes", "Comptes rendus"]), "ses documents, le rapport d'abord");
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-dossier.png` });
+  await page.getByTestId("document-dossier").nth(1).click(); await detail.waitFor();
+  ok(/mieux la protéger - Comptes rendus/.test(await detail.innerText()) && /Date de dépôt/.test(await detail.innerText()), "un document ouvre sa fiche, qui rappelle son dossier");
+  await page.getByRole("button", { name: "Fermer la fiche" }).click();
   await page.getByTestId("carte-travail").first().waitFor();
   await page.getByTestId("carte-travail").first().getByRole("link").first().click();
   await detail.waitFor();
@@ -185,9 +195,19 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
 {
   const { ctx, page, demandes, images } = await ouvrir("/senateur?m=" + MAT.a);
   await page.getByTestId("tete-senateur").waitFor({ timeout: 20000 });
-  await page.getByTestId("travaux-textes").waitFor({ timeout: 15000 });
+  await page.getByTestId("faits-recents").waitFor({ timeout: 15000 });
+  /* 25/12/2026 : quatre temps. Deux responsabilités visibles, les autres à un geste ; cinq faits datés, tous types mêlés. */
+  ok(await page.getByTestId("responsabilite").count() === 2, "téléphone : deux responsabilités visibles");
+  if (CAP) await page.screenshot({ path: `${CAP}/senateur-haut.png` });
+  await page.getByTestId("autres-responsabilites").click();
+  ok(await page.getByTestId("responsabilite").count() === 3 && /Commission permanente[\s\S]*Délégation[\s\S]*Mission/i.test(await page.getByTestId("appartenances").innerText()), "les autres se déplient, rangées par nature");
+  const recents = await page.getByTestId("faits-recents").locator('[data-testid="carte-travail"],[data-testid="carte-dossier"]').evaluateAll(cs => cs.map(c => c.getAttribute("data-date").trim()));
+  ok(recents.length === 5 && recents.every((d, i) => !i || recents[i - 1] >= d), "cinq faits récents, du plus récent au plus ancien : " + recents.join(", "));
+  const types = new Set((await page.getByTestId("faits-recents").getByTestId("carte-travail").allInnerTexts()).map(t => t.split(" · ")[0].trim()));
+  ok(types.size >= 1 && await page.getByTestId("voir-aussi").getByRole("link").count() >= 2, "des suites nommées au bas de la fiche");
+  await page.getByRole("button", { name: /^Ses travaux par type/ }).click(); await page.getByTestId("travaux-textes").waitFor({ timeout: 5000 });
   const texte = await page.locator("body").innerText();
-  ok(/Claire Lambert/.test(texte) && /Sénatrice · Essonne · Groupe de laboratoire A/.test(texte), "nom, civilité, circonscription et groupe");
+  ok(/Claire Lambert/.test(texte) && /Sénatrice · Essonne/.test(texte) && /Groupe : Groupe de laboratoire A/.test(texte) && /Sénatrice : participe au vote des lois/.test(texte), "nom, civilité, circonscription et groupe");
   ok(/Mandat en cours depuis le 2 octobre 2023/.test(texte), "début du mandat en cours");
   ok(/Commission des finances/.test(await page.getByTestId("appartenances").innerText()), "les organismes dont elle est membre");
   ok(/Photo : Photographe de laboratoire · CC BY-SA 4\.0 · Wikimedia Commons/.test(texte), "la photo libre porte son crédit (D27)");
@@ -208,6 +228,20 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   const petites = await ciblesPetites(page);
   ok(petites.length === 0, "fiche : aucune cible tactile sous 44 px : " + petites.join(" / "));
   if (CAP) await page.screenshot({ path: `${CAP}/senateur-fiche.png`, fullPage: true });
+  await ctx.close();
+}
+/* Ordinateur (25/12/2026) : les responsabilités en colonne, toutes visibles ; les filtres des travaux en colonne, sans feuille. */
+{
+  const { ctx, page } = await ouvrir("/senateur?m=" + MAT.a, { largeur: 1440 });
+  await page.getByTestId("colonne-responsabilites").waitFor({ timeout: 20000 });
+  const [c, f] = await Promise.all(["colonne-responsabilites", "faits-recents"].map(t => page.getByTestId(t).boundingBox()));
+  ok(await page.getByTestId("responsabilite").count() === 3 && c.x > f.x + f.width - 5 && Math.abs(c.y - f.y) < 40, "1440 px : les responsabilités à droite des faits récents");
+  if (CAP) await page.screenshot({ path: `${CAP}/senateur-pc.png` });
+  await page.getByTestId("vers-travaux").click(); await page.getByTestId("filtres-colonne").waitFor({ timeout: 15000 }); await page.waitForTimeout(600);
+  ok(await page.getByTestId("ouvrir-filtres").count() === 0 && await page.getByTestId("filtres-colonne").getByTestId("periodes-senat").count() === 1, "1440 px : les filtres en colonne, pas de feuille à ouvrir");
+  const [k, l] = await Promise.all(["filtres-colonne", "liste-travaux"].map(t => page.getByTestId(t).boundingBox()));
+  ok(l.x > k.x + k.width - 1, "1440 px : la liste à droite des filtres");
+  if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-pc.png` });
   await ctx.close();
 }
 {

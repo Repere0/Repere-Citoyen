@@ -1,4 +1,5 @@
-/* LA FICHE D'UN SÉNATEUR (porteur, 16/12/2026, chantier Sénat).
+/* LA FICHE D'UN SÉNATEUR (porteur, 16/12/2026, chantier Sénat ; quatre temps le 25/12/2026 : qui, ses responsabilités
+ * aujourd'hui, ce qui a été publié récemment, où vérifier ; à l'ordinateur, les responsabilités passent en colonne).
  * Ce qu'elle montre : photo Wikimedia Commons sous licence libre et son crédit (D27), sinon les initiales ; nom,
  * groupe, circonscription, début du mandat en cours ; les organismes dont il est membre (tels que publiés) ; ses
  * travaux rattachés, par catégorie dans un ordre fixe, les plus récents d'abord ; le lien vers sa fiche officielle.
@@ -7,8 +8,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { dateFr, de } from "@repere/core";
+import { dateFr, de, jourParis } from "@repere/core";
+import { useBureau } from "../lib/bureau";
+import { Definitions } from "../lib/composants";
+import { Details } from "../ui/details";
+import { VoirAussi } from "../ui/voir-aussi";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
@@ -20,11 +24,10 @@ import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
 import { Avatar, CreditPhoto } from "../ui/avatar";
 import { lireSenateurs } from "../lib/senateurs";
-import { CarteTravail, DetailTravail, SourceSenat, usePhotoSenateur } from "../ui/senat-travaux";
-import type { Entree, IndexSenat, SourceSenat as Src } from "../lib/senat-travaux";
+import { DetailTravail, LigneTravail, SourceSenat, usePhotoSenateur } from "../ui/senat-travaux";
+import { estDossier, faitsRecents, parNature, regrouper, type Appartenance, type Entree, type IndexSenat, type SourceSenat as Src } from "../lib/senat-travaux";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 
-type Appartenance = { organisme: string; type?: string | null; depuis?: string | null; fonction?: string | null };
 type Fiche = { v: number; matricule: string; senateur: { nom: string; prenom: string; circonscription?: string | null; groupe?: string | null; debut_mandat?: string | null; appartenances?: Appartenance[] }; entrees: Entree[] };
 const PAR_CAT = 5;
 const SOURCE_DE: Record<string, string> = { textes: "ppl", rapports: "rapports", enquetes: "rapports", questions: "questions" };
@@ -38,6 +41,8 @@ export default function FicheSenateur() {
   const [officielle, setOfficielle] = useState<string | null>(null);
   const [civilite, setCivilite] = useState<string | null>(null);
   const [ouverts, setOuverts] = useState<Record<string, number>>({});
+  const [toutesFonctions, setToutesFonctions] = useState(false);
+  const { bureau } = useBureau();
   const [detail, setDetail] = useState<Entree | null>(null);
   const photo = usePhotoSenateur(mat);
 
@@ -78,65 +83,99 @@ export default function FicheSenateur() {
   const nom = `${s.prenom} ${s.nom}`;
   const libelle = (c: string) => ix?.categories.find(x => x.cat === c)?.libelle || c;
   const srcSen: Src | null = ix ? ix.sources.general || null : null;
+  const titre = civilite === "Mme" ? "Sénatrice" : civilite ? "Sénateur" : "Membre du Sénat";
+  const natures = parNature(s.appartenances || []);
+  const fonctions = natures.flatMap(g => g.organismes.map((a, i) => ({ a, nature: i ? null : g.nature })));
+  /* Deux visibles au téléphone, les autres à un geste ; toutes dans la colonne de l'ordinateur. */
+  const montrees = bureau || toutesFonctions ? fonctions : fonctions.slice(0, 2);
+  const recents = faitsRecents(fiche.entrees || [], jourParis(new Date()));
+  /* 2. CE QU'IL OU ELLE FAIT AUJOURD'HUI : la phrase, puis les responsabilités rangées par nature, telles que le Sénat les publie. */
+  const aujourdhui = (
+    <View style={{ gap: PAS * 2 }} testID="appartenances">
+      <Text style={TYPO.section} {...niveauTitre(2)}>Ses responsabilités</Text>
+      {montrees.map(({ a, nature }, i) => (
+        <View key={`${a.organisme}-${i}`} testID="responsabilite" style={{ gap: PAS }}>
+          {nature ? <Text style={[TYPO.etiquette, { marginTop: i ? PAS * 2 : 0 }]} {...niveauTitre(3)}>{nature}</Text> : null}
+          <Text style={TYPO.corps}>{a.organisme.charAt(0).toUpperCase() + a.organisme.slice(1)}</Text>
+          <Text style={TYPO.note}>{[a.fonction, a.depuis ? `depuis le ${dateFr(a.depuis)}` : null].filter(Boolean).join(" · ")}</Text>
+        </View>
+      ))}
+      {fonctions.length > montrees.length ? (
+        <Pressable onPress={() => setToutesFonctions(true)} accessibilityRole="button" testID="autres-responsabilites"
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+          <Text style={TYPO.lien}>{fonctions.length - montrees.length > 1 ? "Voir ses autres responsabilités" : "Voir son autre responsabilité"}</Text>
+        </Pressable>
+      ) : null}
+      {!fonctions.length ? <Text style={TYPO.note}>Ses commissions ne figurent pas dans le relevé dont dispose Repère. Sa fiche officielle les indique.</Text> : null}
+      {natures.some(g => g.nature === "Commission permanente") ? <Definitions s={[{ t: "commission permanente", mot: "commission permanente" }]} /> : null}
+    </View>
+  );
   return (
-    <Page>
+    <Page colonnes={false}>
       <Stack.Screen options={{ title: nom }} />
       <FilAriane chambre="senateurs" nom={nom} />
+      {/* 1. QUI : une ligne par fait, rien de replié. */}
       <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
-        <Avatar nom={nom} taille={72} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
+        <Avatar nom={nom} taille={88} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
         <View style={{ flex: 1, gap: PAS }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{nom}</Text>
-          <Text style={TYPO.note}>{[civilite === "Mme" ? "Sénatrice" : civilite ? "Sénateur" : null, s.circonscription, s.groupe].filter(Boolean).join(" · ")}</Text>
+          <Text style={TYPO.corps}>{[civilite ? titre : null, s.circonscription].filter(Boolean).join(" · ")}</Text>
+          {s.groupe ? <Text style={TYPO.note}>Groupe : {s.groupe}</Text> : null}
           {s.debut_mandat ? <Text style={TYPO.note}>Mandat en cours depuis le {dateFr(s.debut_mandat)}</Text> : null}
         </View>
       </View>
-      {photo ? <CreditPhoto photo={photo} /> : null}
-      <Pressable onPress={() => ouvrirLien(officielle || "https://www.senat.fr/senateurs/senatl.html")} accessibilityRole="link"
-        accessibilityLabel={`Fiche officielle de ${nom} sur senat.fr, ouvre un site externe`} testID="fiche-officielle"
-        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-        <Text style={TYPO.lien}>{officielle ? "Sa fiche officielle sur senat.fr ↗" : "La liste des sénateurs sur senat.fr ↗"}</Text>
-      </Pressable>
-
-      {s.appartenances && s.appartenances.length ? (
-        <View style={{ gap: PAS * 2 }} testID="appartenances">
-          <Text style={TYPO.etiquette} {...niveauTitre(2)}>Membre de</Text>
-          {[...s.appartenances].sort((a, b) => a.organisme.localeCompare(b.organisme, "fr")).map((a, i) => (
-            <View key={i} style={{ padding: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
-              <Text style={TYPO.corps}>{a.organisme}</Text>
-              <Text style={TYPO.note}>{[a.fonction, a.depuis ? `depuis le ${dateFr(a.depuis)}` : null].filter(Boolean).join(" · ")}</Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
-
-      <View style={{ gap: PAS * 2 }}>
-        <Text style={TYPO.etiquette} {...niveauTitre(2)}>Ses travaux rattachés</Text>
-        <Text style={TYPO.note}>Textes déposés ou cosignés, rapports et questions publiés depuis le début de son mandat en cours, rattachés par son nom quand il est unique parmi les sénateurs en fonction. Le calendrier des séances et des réunions est dans « Travaux du Sénat ».</Text>
-      </View>
-      {!parCat.length ? (
-        <Vide icone="document-text-outline" titre="Aucun travail rattaché à ce nom dans les données ouvertes du Sénat pour ce mandat."
-          corps="Un nom publié autrement (homonyme, orthographe) n'est pas rattaché : la fiche officielle fait foi." lien={{ texte: "Ouvrir senat.fr", url: officielle || "https://www.senat.fr" }} />
-      ) : parCat.map(([c, es]) => {
-        const n = ouverts[c] || PAR_CAT;
-        return (
-          <View key={c} style={{ gap: PAS * 3 }} testID={`travaux-${c}`}>
-            <Text style={[TYPO.corps, { fontWeight: "700" }]} {...niveauTitre(3)}>{libelle(c)}</Text>
-            {es.slice(0, n).map((e, i) => <CarteTravail key={`${e.date}-${i}`} e={e} ouvrir={setDetail} />)}
-            {es.length > n ? (
-              <Pressable onPress={() => setOuverts(o => ({ ...o, [c]: n + PAR_CAT * 2 }))} accessibilityRole="button" accessibilityLabel={`Voir plus : ${libelle(c)}`}
-                style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
-                <Text style={TYPO.lien}>Voir plus</Text>
-              </Pressable>
-            ) : null}
+      <Text style={TYPO.corps} testID="role-senateur">{titre} : participe au vote des lois et au contrôle du Gouvernement.</Text>
+      <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 10 } : { gap: PAS * 8 }}>
+        {bureau ? null : aujourdhui}
+        <View style={[{ gap: PAS * 8 }, bureau && { flex: 2, minWidth: 0 }]}>
+          {/* 3. CE QU'IL OU ELLE A FAIT RÉCEMMENT : cinq faits datés, tous types mêlés, la même règle pour chacun ; aucun compte. */}
+          <View style={{ gap: PAS * 3 }} testID="faits-recents">
+            <Text style={TYPO.section} {...niveauTitre(2)}>Publié récemment</Text>
+            {recents.length ? recents.map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />) : (
+              <Vide icone="document-text-outline" titre="Ses travaux ne sont pas disponibles dans Repère."
+                corps={`Les données ouvertes du Sénat ne portent pas de document rattaché de façon sûre à ce nom. Cela ne dit rien de son activité : sa fiche officielle fait foi.`} lien={{ texte: "Ouvrir senat.fr", url: officielle || "https://www.senat.fr" }} />
+            )}
           </View>
-        );
-      })}
-      <Pressable onPress={() => router.push({ pathname: "/senat-travaux", params: { m: fiche.matricule } })} accessibilityRole="link" testID="vers-travaux"
-        style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
-        <Ionicons name="business-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-        <Text style={TYPO.lien}>Tous les travaux du Sénat</Text>
-      </Pressable>
-      <SourceSenat source={srcSen} releveLe={ix?.genere_le} />
+          {parCat.length ? (
+            <Details titre="Ses travaux par type">
+              <Text style={TYPO.note}>Textes déposés ou cosignés, rapports et questions publiés depuis le début de son mandat en cours, rattachés par son nom quand il est unique parmi les sénateurs en fonction.</Text>
+              {parCat.map(([c, es]) => {
+                const n = ouverts[c] || PAR_CAT, lignes = regrouper(es);
+                return (
+                  <View key={c} style={{ gap: PAS * 3, marginTop: PAS * 3 }} testID={`travaux-${c}`}>
+                    <Text style={[TYPO.corps, { fontWeight: "700" }]} {...niveauTitre(3)}>{libelle(c)}</Text>
+                    {lignes.slice(0, n).map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />)}
+                    {lignes.length > n ? (
+                      <Pressable onPress={() => setOuverts(o => ({ ...o, [c]: n + PAR_CAT * 2 }))} accessibilityRole="button" accessibilityLabel={`Voir plus : ${libelle(c)}`}
+                        style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
+                        <Text style={TYPO.lien}>Voir plus</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                );
+              })}
+            </Details>
+          ) : null}
+          {/* 4. OÙ VÉRIFIER. */}
+          <View style={{ gap: PAS }} testID="ou-verifier">
+            <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
+            <Pressable onPress={() => ouvrirLien(officielle || "https://www.senat.fr/senateurs/senatl.html")} accessibilityRole="link"
+              accessibilityLabel={`Fiche officielle de ${nom} sur senat.fr, ouvre un site externe`} testID="fiche-officielle"
+              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+              <Text style={TYPO.lien}>{officielle ? "Sa fiche officielle sur senat.fr ↗" : "La liste des sénateurs sur senat.fr ↗"}</Text>
+            </Pressable>
+            <SourceSenat source={srcSen} releveLe={ix?.genere_le} />
+            {photo ? <CreditPhoto photo={photo} /> : null}
+          </View>
+          {/* VOIR AUSSI : deux suites nommées, dans le même sujet. */}
+          <VoirAussi suites={[
+            { cle: "vers-travaux", icone: "business-outline", texte: `Les travaux du Sénat ${de(nom)}`, aller: () => router.push({ pathname: "/senat-travaux", params: { m: fiche.matricule } }) },
+            { cle: "vers-senateurs", icone: "people-outline", texte: "Tous les sénateurs", aller: () => router.push({ pathname: "/elus", params: { f: "senateurs" } }) },
+            { cle: "vers-procedure", icone: "git-network-outline", texte: "Comment une loi devient loi", aller: () => router.push("/procedure") },
+          ]} />
+        </View>
+        {bureau ? <View testID="colonne-responsabilites" role="complementary" aria-label="Ses responsabilités" style={{ flex: 1, minWidth: 0, padding: PAS * 6, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>{aujourdhui}</View> : null}
+      </View>
       <DetailTravail e={detail} fermer={() => setDetail(null)} noms={ix?.noms || {}} source={detail && ix ? ix.sources[SOURCE_DE[detail.cat]] : null} enquete={detail?.cat === "enquetes"} />
     </Page>
   );

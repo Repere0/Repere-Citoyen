@@ -26,6 +26,7 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { couleurGroupe, groupeDe, GROUPE_INCONNU, useFichierGroupes } from "../lib/groupes";
 import { Vide } from "../lib/composants";
 import { Page, Question } from "../ui/page";
+import { VoirAussi } from "../ui/voir-aussi";
 import { AvatarElu, CreditPhotoElu } from "../ui/avatar";
 import { CarteListe, StatCard } from "../ui/donnees";
 import { PastilleSource } from "../ui/source";
@@ -104,7 +105,10 @@ export default function Groupe() {
             <Text style={TYPO.micro}>Ordre alphabétique des noms de famille.</Text>
           </View>
         }
-        ListFooterComponent={<View style={{ marginTop: PAS * 4, gap: PAS * 3 }}>{source}<View style={{ alignSelf: "flex-start" }}><BoutonCopierLien /></View></View>}
+        ListFooterComponent={<View style={{ marginTop: PAS * 4, gap: PAS * 3 }}><VoirAussi suites={[
+          { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
+          { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+        ]} />{source}<View style={{ alignSelf: "flex-start" }}><BoutonCopierLien /></View></View>}
         ItemSeparatorComponent={() => <View style={{ height: PAS * 2 }} />}
         renderItem={({ item: m }) => (
           <CarteListe titre={m.nom} etiquette={`${m.nom}, ouvrir sa fiche`}

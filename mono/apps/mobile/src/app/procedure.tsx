@@ -7,7 +7,8 @@
  * reglage « moins d'animations » (ui/mouvement.ts). */
 import { useState } from "react";
 import { Animated, Pressable, Text, View } from "react-native";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
+import { VoirAussi } from "../ui/voir-aussi";
 import { CONSTITUTION_45_URL, ETAPES_LOI } from "@repere/core";
 import { Carte, LienSortant } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
@@ -89,6 +90,11 @@ export default function Procedure() {
         Ce qui est écrit ici est le résumé de Repère. Le texte de la Constitution (articles 45 et 61) fait foi.
       </Text>
       <LienSortant url={CONSTITUTION_45_URL} texte="La Constitution, texte intégral" etiquette="Ouvrir le texte intégral de la Constitution" />
+      <VoirAussi suites={[
+        { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+        { icone: "document-text-outline", texte: "Les textes déposés au Sénat", aller: () => router.push({ pathname: "/senat-travaux", params: { cat: "textes" } }) },
+        { icone: "book-outline", texte: "La navette, dans le dictionnaire", aller: () => router.push({ pathname: "/dictionnaire", params: { mot: "navette parlementaire" } }) },
+      ]} />
     </Page>
   );
 }

@@ -8,7 +8,8 @@ export const MAT = { a: "19591F", b: "20032A", c: "21011C" };
 const SEN = {
   [MAT.a]: { nom: "Lambert", prenom: "Claire", circonscription: "Essonne", groupe: "Groupe de laboratoire A", debut_mandat: "2023-10-02",
     appartenances: [{ organisme: "Commission des finances", type: "Commission permanente", depuis: "2023-10-04", fonction: "Membre" },
-      { organisme: "Délégation aux collectivités territoriales", type: "Délégation", depuis: "2023-10-10", fonction: "Vice-présidente" }] },
+      { organisme: "Délégation aux collectivités territoriales", type: "Délégation", depuis: "2023-10-10", fonction: "Vice-présidente" },
+      { organisme: "Mission d'évaluation de laboratoire", type: "Mission d'évaluation et de contrôle", depuis: "2024-01-10", fonction: "Membre" }] },
   [MAT.b]: { nom: "Moreau", prenom: "Paul", circonscription: "Val-de-Marne", groupe: "Groupe de laboratoire B", debut_mandat: "2020-10-01", appartenances: [] },
   [MAT.c]: { nom: "Petit", prenom: "Luc", circonscription: "Yvelines", groupe: null, debut_mandat: "2023-10-02", appartenances: [] },
 };
@@ -29,6 +30,9 @@ entrees.push({ cat: "rapports", date: "2026-11-20", titre: "Rapport d'informatio
   organisme: "Commission des finances", type: "Rapport d'information", resume: "Le rapport publié par le Sénat examine l'évolution des dotations aux communes.", auteurs: [a(MAT.a)] });
 entrees.push({ cat: "enquetes", date: "2026-07-08", titre: "Rapport de la commission d'enquête sur la qualité de l'eau", url: "https://www.senat.fr/rap/r25-200.html",
   organisme: "Commission d'enquête sur la qualité de l'eau", type: "Rapport de commission d'enquête", resume: "Résumé publié par le Sénat : la commission formule des recommandations.", auteurs: [a(MAT.b), libre("Anne Martin")] });
+/* 25/12/2026 : un même rapport en deux documents (forme réelle des titres et des adresses du Sénat), à ranger sous une carte. */
+for (const [n, nature] of [[2, "Comptes rendus"], [1, "Rapport et annexes"]]) entrees.push({ cat: "enquetes", date: "2026-09-07", titre: `L'eau de laboratoire : mieux la protéger - ${nature}`,
+  url: `https://www.senat.fr/notice-rapport/2025/r25-943-${n}-notice.html`, organisme: "CE Laboratoire", type: "Rapport de commission d'enquête", auteurs: [a(MAT.b)] });
 for (let i = 0; i < 12; i++) entrees.push({ cat: "questions", date: `2026-12-${String(1 + i).padStart(2, "0")}`, titre: `Question sur le transport scolaire ${i}`,
   url: "https://www.senat.fr/questions/q" + i, nature: "QE", ministere: "Ministère de l'éducation nationale", auteurs: [a(i % 2 ? MAT.a : MAT.c)] });
 entrees.push({ cat: "questions", date: "2026-11-05", titre: "Question de novembre", url: "https://www.senat.fr/questions/qn", nature: "QG", auteurs: [a(MAT.a)] });
