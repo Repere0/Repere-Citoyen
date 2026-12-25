@@ -52,9 +52,33 @@ await essai("partage", async () => { const p = await ouvrir({ d: "93", c: "93048
   for (const u of ["/elus", "/scrutins", "/vote", "/argent", "/chez-vous", `/elu?${new URLSearchParams({ nom: `${d.prenom} ${d.nom}`, echelon: "france", role: "Député", niveau: "Assemblée nationale" })}`]) { const n = u.split("?")[0]; await p.goto(B + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
     const boutons = await p.getByRole("button").evaluateAll(l => l.map(e => e.getAttribute("aria-label") || e.innerText)); const mauvais = boutons.filter(x => /citation|tweet|copier le texte/i.test(x) || (n !== "/argent" && /^Partager/.test(x)));
     const lien = p.getByRole("button", { name: "Copier le lien de cette page" }).first(); if (await lien.count()) await lien.click(); const c = await p.evaluate(() => window.__copiesQa.pop() || "");
-    dire(!mauvais.length && c.startsWith(B + n) && !/\s/.test(c), `partage ${n} : aucun texte prêt ${mauvais.join(";").slice(0, 100)}, « Copier le lien » donne ${c.slice(0, 60)}`);
+    dire(!mauvais.length && c.startsWith(B + (n === "/argent" ? "/finances" : n)) && !/\s/.test(c), `partage ${n} : aucun texte prêt ${mauvais.join(";").slice(0, 100)}, « Copier le lien » donne ${c.slice(0, 60)}`);
     const src = p.getByRole("button", { name: /D'où vient cette information/ }).first(); if (await src.count()) { await src.click(); await p.waitForTimeout(500); dire(!/copier la citation|partager la citation/i.test(await p.locator("body").innerText()), `partage ${n} : la feuille de source n'offre aucune citation`); } }
   await p.context().close(); });
+/* 26/12 : le parcours complet, en cliquant, sur le vrai site */
+for (const W of [390, 1440]) await essai(`parcours ${W}`, async () => { const p = await ouvrir({ d: "93", c: "93048" }, W), clic = async (n, l, vu) => { try { await l().filter({ visible: true }).first().click({ timeout: 9000 }); await p.waitForTimeout(1500); if (vu) await vu().filter({ visible: true }).first().waitFor({ timeout: 9000 }); dire(!p.err.length, `parcours ${W} · ${n} (${p.url().slice(B.length, B.length + 50)}) ${p.err.splice(0).join(";").slice(0, 160)}`); } catch (e) { dire(false, `parcours ${W} · ${n} : ${String(e.message).split("\n")[0].slice(0, 120)}`); } };
+  await p.goto(B + "/chez-vous", { waitUntil: "networkidle" });
+  await clic("commune → qui décide", () => p.getByRole(W >= 1024 ? "link" : "tab", { name: /Qui décide/ }));
+  await p.goto(B + "/elus", { waitUntil: "networkidle" }); await clic("élus → fiche", () => p.getByRole("button", { name: /, .*,/ }), () => p.getByRole("heading", { level: 1 }));
+  await p.goto(B + "/scrutins", { waitUntil: "networkidle" }); await clic("Parlement → scrutin", () => p.getByRole("button", { name: /^Scrutin n°/ }), () => p.getByTestId("decompte-scrutin"));
+  await p.goto(B + "/scrutins", { waitUntil: "networkidle" }); await clic("Parlement → tous les députés", () => p.getByTestId("tous-les-deputes"));
+  await p.goto(B + "/senat-travaux", { waitUntil: "networkidle" }); dire((await p.locator("body").innerText()).length > 800, `parcours ${W} · travaux du Sénat`);
+  await p.goto(B + "/presidentielle-2027", { waitUntil: "networkidle" });
+  if (await p.getByRole("tab", { name: "Vérifier", exact: true }).count()) for (const o of ["Voter", "Pouvoirs", "Vérifier", "Élection"]) await clic(`2027 → ${o}`, () => p.getByRole("tab", { name: o, exact: true }));
+  await clic("2027 → candidats", () => p.getByTestId("vers-candidats"), () => p.getByText("Candidats déclarés")); await p.context().close(); });
+/* Les états d'erreur, provoqués ici seulement (requêtes coupées dans ce navigateur). */
+const FICHE = d => `/elu?${new URLSearchParams({ nom: `${d.prenom} ${d.nom}`, echelon: "france", role: "Député", niveau: "Assemblée nationale" })}`;
+await essai("états d'erreur", async () => { const l = Object.values((await json("deputes.json")).deputes).filter(x => x.acteurRef);
+  for (const [nom, preparer, url, attendu] of [
+    ["source indisponible", async p => p.context().route(/\/data\/scrutins(\/|\.json)/, r => r.abort()), FICHE(l[200]), /momentanément indisponibles/],
+    ["correspondance impossible", async () => {}, FICHE({ prenom: "Essai", nom: "Introuvable" }), /limite vient de Repère|n'a pas pu être associ|pas pu/i],
+    ["aucun vote publié", async () => {}, FICHE(l.find(x => x.acteurRef === "PA793134") || l[3]), /Aucun vote nominatif|Question écrite|Pour|Contre|Abstention/],
+    ["donnée non publiée (délibérations)", async () => {}, "/deliberations", /ne publie|non publi|aucun jeu|pas dans nos données|n'a pas trouvé|format ouvert/i]]) {
+    const p = await ouvrir({ d: "93", c: "93048" }); await preparer(p); await p.goto(B + url, { waitUntil: "load" }); await p.waitForTimeout(6000); const t = (await p.locator("body").innerText()).replace(/\s+/g, " ");
+    dire(attendu.test(t) && !/undefined|NaN|\[object/.test(t), `état « ${nom} » : ${(attendu.exec(t) || ["phrase absente : " + t.slice(0, 260)])[0]}`); await p.context().close(); } });
+/* Cartes en image : règles du 25/12 */
+await essai("cartes", async () => { const p = await ouvrir({ d: "93", c: "93048" }); for (const [u, n] of [["/actus", 0], ["/argent", 1], ["/elections", 3], ["/repere-du-jour", 1]]) { await p.goto(B + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1500); const c = await p.getByTestId("carte-story").allTextContents(), src = await p.getByTestId("carte-source").allTextContents();
+    dire(c.length === n && src.every(x => /^Source : .*\d{1,2}(er)? \S+ 20\d\d/.test(x)), `cartes ${u} : ${c.length}, sources « ${src.join(" | ").slice(0, 160)} »`); } await p.context().close(); });
 /* 5. Cinq cartes 9:16 de projets */
 for (const [nom, c] of Object.entries(COMMUNES)) await essai(`carte ${nom}`, async () => { const p = await ouvrir(c); await p.goto(B + "/argent", { waitUntil: "networkidle" }); const ex = p.getByTestId("exemple-projet").first(); await ex.waitFor({ timeout: 20000 }); await ex.click();
   const f = p.getByTestId("fiche-projet"); await f.waitFor({ timeout: 10000 }); await f.getByRole("button", { name: /artager/ }).first().click(); await p.waitForTimeout(600);
