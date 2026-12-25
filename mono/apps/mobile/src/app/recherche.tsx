@@ -30,6 +30,7 @@ import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { pagesPour } from "../lib/pages";
 
@@ -385,6 +386,7 @@ export default function Recherche() {
           ))}
         </Section>
       ) : null}
+      <LiensTextes />
     </ScrollView>
   );
 }

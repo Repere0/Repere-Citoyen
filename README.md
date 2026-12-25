@@ -13,7 +13,7 @@ Application civique française et neutre : pour une commune, **qui décide chez 
 - **Essayer la bêta** : https://repere-enq.pages.dev (Cloudflare Pages). Mode démonstration : « Laisser un avis » ouvre votre messagerie avec un message pré-rempli, rien n'est envoyé ailleurs.
 - Après le premier chargement, l'application fonctionne hors ligne et peut s'installer sur l'écran d'accueil (PWA).
 - La bêta couvre les 1 264 communes d'Île-de-France. L'application n'est pas encore publiée sur les magasins.
-- Les promesses publiques sont dans [`docs/MANIFESTE.md`](docs/MANIFESTE.md), les règles qui ne bougent pas dans [`CLAUDE.md`](CLAUDE.md), les décisions dans [`docs/adr/`](docs/adr/).
+- **Le Manifeste** (huit principes, sept promesses vérifiables) : [`docs/MANIFESTE.md`](docs/MANIFESTE.md) ; ce que Repère refuse : [`docs/charte-de-refus.md`](docs/charte-de-refus.md), les règles qui ne bougent pas dans [`CLAUDE.md`](CLAUDE.md), les décisions dans [`docs/adr/`](docs/adr/).
 
 ## Architecture : deux hébergeurs, deux rôles
 

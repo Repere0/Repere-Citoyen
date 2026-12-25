@@ -12,6 +12,7 @@
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
 /* `pied` : ce qu'écrit le bas de l'image d'aperçu (public/og/<chemin>.jpg, outils/og_image.py). */
@@ -30,6 +31,8 @@ export const PAGES = [
   { chemin: "sources", pied: "Producteur, licence et date de chaque donnée", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
   { chemin: "donnees-etat", pied: "Refait à chaque publication, à partir des données servies", titre: "Couverture des données", description: "Ce que Repère a, et ce qui manque, pour chaque commune d'Île-de-France : élus, budget, projets aidés, délibérations." },
   { chemin: "soutenir", pied: "Projet indépendant, sans publicité ni traceur", titre: "Soutenir Repère", description: "Repère est indépendant, sans publicité ni traceur. Comment le faire connaître et y contribuer." },
+  /* 25/12/2026 : les textes publics (manifeste, charte de refus) portent leur titre et leur description dans leur propre fichier. */
+  ...Object.entries(TEXTES).map(([chemin, t]) => ({ chemin, pied: t.pied, titre: t.titre, description: t.description })),
 ];
 
 const echapper = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

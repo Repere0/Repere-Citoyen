@@ -10,6 +10,7 @@ import { Stack } from "expo-router";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { Carte, LienSortant } from "../lib/composants";
 import { niveauTitre } from "../ui/titre";
+import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 
 
@@ -60,6 +61,7 @@ export default function MentionsLegales() {
       <Carte titre="Vos données">
         <Text style={TYPO.note}>Repère ne crée aucun compte et ne détient aucune donnée qui vous concerne. Le détail est dans la page « Confidentialité ».</Text>
       </Carte>
+      <LiensTextes />
     </ScrollView>
   );
 }

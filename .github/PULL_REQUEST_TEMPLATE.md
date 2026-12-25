@@ -10,6 +10,11 @@
 
 <!-- Écrire « rien » si tout l'est. Ne pas arrondir. -->
 
+## Les deux tests du Manifeste (obligatoires)
+
+- [ ] **Neutralité** : un directeur de campagne pourrait-il utiliser cette page pour soutenir un candidat ? Si oui, reformuler. Réponse :
+- [ ] **Pédagogie** : un adolescent de 15 ans ou une personne de 75 ans comprend-elle cette page ? Si non, simplifier. Réponse :
+
 ## Liste de contrôle
 
 - [ ] `npm test` passe depuis `mono/`
