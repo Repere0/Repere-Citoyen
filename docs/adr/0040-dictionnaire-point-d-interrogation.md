@@ -18,5 +18,5 @@ tranche : celle du 9/11 prime.
 
 ## Portée
 
-Posé d'abord sur les responsabilités d'un sénateur et sur la catégorie « Commissions d'enquête ». Les boutons « Définition : … » déjà en place sous une phrase
+Posé d'abord sur la fiche d'un sénateur, après « Commission permanente » et « Commission d'enquête ». Les boutons « Définition : … » déjà en place sous une phrase
 (Qui décide, Finances) ne sont pas soulignés et restent ; les remplacer est un choix à faire en janvier.
