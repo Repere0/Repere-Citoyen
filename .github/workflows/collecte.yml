@@ -92,7 +92,9 @@ jobs:
     needs: deja
     if: needs.deja.outputs.faite != 'oui'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 25/12/2026 : 60 au lieu de 30. Une collecte normale dure 25 à 27 min ; trois des six dernières ont été coupées à 30 min
+    # (site du Sénat injoignable, sites de mairies et photos lents) et rien n'a été publié ce jour-là.
+    timeout-minutes: 60
 
     # SECRETS PAR ETAPE (01/12/2026, mega-patch securite, lot A). Ils etaient poses ici, au niveau du job, parce
     # que le if: d'une etape ne lit pas l'env: de cette meme etape. Mais un secret de job est lisible par CHAQUE
@@ -347,7 +349,7 @@ jobs:
           #  1. --auth et --site en clair plutot que par variables d'environnement. Quand
           #     netlify-cli ne parvient pas a determiner le site, il POSE UNE QUESTION —
           #     et sur un runner sans terminal, il attend une reponse qui ne viendra
-          #     jamais, jusqu'au delai de 30 minutes. Passer les valeurs en arguments
+          #     jamais, jusqu'au delai du job. Passer les valeurs en arguments
           #     supprime la question.
           #  2. --no-build : sans lui, la CLI cherche a deviner un outil de construction
           #     dans le dossier, ce qui n'a aucun sens ici — le site est deja fabrique.
