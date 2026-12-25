@@ -48,9 +48,11 @@ await ctx.route("**/data/actus-hebdo.json", r => r.fulfill({ status: 200, conten
 const p = await ctx.newPage();
 await p.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
 
-async function controler(nom) {
-  const carte = p.locator('[data-testid="carte-story"]').last();
-  await carte.waitFor({ state: "attached", timeout: 10000 });
+async function controler(nom, rang = -1) {
+  /* Marquée d'abord : le contrôle la déplace sous <body>, son rang dans la page change. */
+  const visee = p.locator('[data-testid="carte-story"]').nth(rang); await visee.waitFor({ state: "attached", timeout: 10000 });
+  await visee.evaluate(e => { document.querySelectorAll("[data-essai]").forEach(x => x.removeAttribute("data-essai")); e.setAttribute("data-essai", ""); });
+  const carte = p.locator("[data-essai]");
   /* La carte est hors ecran (left: -10000) : on la ramene dans la fenetre pour la
      photographier. Seul le style de son conteneur change, dans ce navigateur d'essai. */
   /* On la deplace sous <body>, en position fixe, au-dessus de tout : sinon le contenu de
@@ -172,6 +174,14 @@ else console.log("note  budget : pas de comptes publiés pour Meaux, pas de cart
 await p.goto(BASE + "/finances#meaux", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
 if (await p.getByTestId("exemple-projet").count()) { await p.getByTestId("exemple-projet").first().click(); await p.getByTestId("fiche-projet").waitFor(); await p.waitForTimeout(500); await controler("projet"); }
 else console.log("note  projet : aucun projet publié pour Meaux, pas de carte");
+
+/* 25/12/2026 (porteur) : les trois dates de la présidentielle, une carte chacune ; passées, elles n'existent plus. */
+await p.clock.setFixedTime(new Date("2026-12-26T10:00:00+01:00")); await p.goto(BASE + "/elections", { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+verifier(await p.locator('[data-testid="carte-story"]').count() === 3, "élections : trois cartes");
+for (const [i, attendu] of [/5 mars[\s\S]*inscription/, /11 avril[\s\S]*Premier tour/, /25 avril[\s\S]*Second tour/].entries()) {
+  const c = await p.locator('[data-testid="carte-story"]').nth(i).textContent(); verifier(attendu.test(c) && /Date provisoire/.test(c) && /Service-public\.gouv\.fr/.test(c), `échéance ${i + 1} : la date, le fait, provisoire, la source`);
+  await controler(`echeance-${i + 1}`, i);
+}
 
 await b.close();
 console.log(echecs.length ? `${echecs.length} echec(s)` : "cartes de partage : zero echec");

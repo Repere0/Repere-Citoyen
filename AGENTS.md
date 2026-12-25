@@ -34,7 +34,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 1. **Autonomie.** L'application fonctionne hors ligne, sans serveur applicatif.
 2. **Deux clés de stockage local, nommées, rien d'autre.** `repere.departement` (la commune,
    `{d, v}` depuis le 23/09/2026) et `repere.profil` (réglages de lecture : taille, contraste,
-   espacement, police, animations, daltonisme, images, et depuis D57 `themes` : les thèmes d'intérêt choisis, parmi une liste fixe ; depuis D67 `mode` : auto, clair ou sombre ; et depuis le 13/11/2026 `prenom` : un prénom FACULTATIF, jamais deviné, ce qui n'en est pas un n'étant pas gardé — ADR 0009 ; et `points` : les points du quiz civique, jamais transmis — ADR 0010 ; et depuis le 25/11/2026 `alertes` : les sujets d'alerte choisis parmi quatre fixes, sans notification poussée — ADR 0013 ; et depuis le 02/12/2026 `prenomRepondu` : un booléen, la question du prénom a eu sa réponse — ADR 0017). Ni l'une ni l'autre n'est
+   espacement, police, animations, daltonisme, images, et depuis D57 `themes` : les thèmes d'intérêt choisis, parmi une liste fixe ; depuis D67 `mode` : auto, clair ou sombre ; et depuis le 13/11/2026 `prenom` : un prénom FACULTATIF, jamais deviné, ce qui n'en est pas un n'étant pas gardé — ADR 0009 ; et `points` : les points du quiz civique, jamais transmis — ADR 0010 ; et depuis le 25/11/2026 `alertes` : les sujets d'alerte choisis parmi quatre fixes, sans notification poussée — ADR 0013 ; et depuis le 25/12/2026 `vuLe` : le jour de la dernière visite, seulement si un sujet d'alerte est choisi, effaçable dans Réglages — ADR 0037 ; et depuis le 02/12/2026 `prenomRepondu` : un booléen, la question du prénom a eu sa réponse — ADR 0017). Ni l'une ni l'autre n'est
    transmise : aucun compte, email, traceur, cookie. Le magasin de données (IndexedDB sur le
    site, cache de l'application sur le téléphone) ne garde que les fichiers publics publiés
    par Repère, sous une garde unique (`store.js`). Aucune adresse réseau ne porte un code de
@@ -59,7 +59,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
    `#D3D3D3` (pastels), sombre `#A68A64` / `#D4D4D8` / `#6B6B6B` (salaires / investissements / fonctionnement ; gris au lieu de l'indigo et de l'ardoise, ADR 0015 ; bronze au lieu de l'or et du lavande, plus foncé en clair pour 3:1, ADR 0021), jamais politiques.
    Émeraude réservée aux données de vote, jamais en texte ; l'interface reste neutre (noir, ivoire, gris). Quiz (ADR 0009) :
    `#4A7C59` juste / `#AA4A4A` faux, au quiz seul, jamais un vote ni une opinion, jamais sans la coche et le mot écrits ;
-   groupes du Sénat : aucune couleur neuve, la teinte de la même famille, correspondance dans palette.ts. Tout dans palette.ts. D27 (ADR 0004) : photo d'élu sous licence libre Wikimedia Commons, crédit affiché ; jamais celles de l'AN. D27 étendu aux candidats à la présidentielle (ADR 0008, 12/11/2026) ; jamais une couleur de parti sur un candidat. Hub des outils (ADR 0014, 27/11/2026) : une teinte pastel par catégorie de service public, variante daltonienne, nom de la catégorie toujours écrit, dans palette.ts. Accent d'interface (ADR 0018, 03/12/2026, amendé 08/12/2026) : un ambre réservé aux icônes et accents structurels de la version ordinateur, jamais sur un texte cliquable (ADR 0021), tablette en paysage comprise (≥ 1 024 dp) (`#E89B4A` sombre, `#9A5B13` clair), jamais une donnée.
+   groupes du Sénat : aucune couleur neuve, la teinte de la même famille, correspondance dans palette.ts. Tout dans palette.ts. D27 (ADR 0004) : photo d'élu sous licence libre Wikimedia Commons, crédit affiché ; jamais celles de l'AN. Candidats à la présidentielle : aucune photo, aucune couleur de parti ; nom, date, étiquette en gris, source (ADR 0038, 25/12/2026, remplace 0008). Hub des outils (ADR 0014, 27/11/2026) : une teinte pastel par catégorie de service public, variante daltonienne, nom de la catégorie toujours écrit, dans palette.ts. Accent d'interface (ADR 0018, 03/12/2026, amendé 08/12/2026) : un ambre réservé aux icônes et accents structurels de la version ordinateur, jamais sur un texte cliquable (ADR 0021), tablette en paysage comprise (≥ 1 024 dp) (`#E89B4A` sombre, `#9A5B13` clair), jamais une donnée.
 8. **Jamais le patrimoine d'un élu, jamais de donnée de présence ou d'absence.**
 9. **Fraîcheur** (décision du porteur, 30/09/2026). Une donnée gardée sur
    l'appareil peut être affichée pour préserver l'accès hors ligne, mais jamais
@@ -98,7 +98,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 | histoire de l'ère mono-fichier (avant le 23/09) | `CONTEXTE_PROJET.md` § 4 à 8 et 12 |
 | carte produit, questions citoyennes | `docs/PRODUCT_MAP_V1_2026-09-23.md` |
 | retour arrière de la production, couche éditoriale | `docs/MONO_PRODUCTION_ROLLBACK.md`, `docs/COUCHE_EDITORIALE.md` |
-| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0036) ; `docs/MANIFESTE.md` |
+| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0038) ; `docs/MANIFESTE.md` |
 
 ## Procédures — skills de `.claude/skills/`
 

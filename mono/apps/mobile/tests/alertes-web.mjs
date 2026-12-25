@@ -53,6 +53,23 @@ const profil = page => page.evaluate(() => JSON.parse(localStorage.getItem("repe
   verifier(erreurs.length === 0, "choix : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
   await contexte.close();
 }
+/* LA DERNIÈRE VISITE (ADR 0037) : dite au retour, gardée comme un jour, effacée dans Réglages. */
+{
+  const { contexte, page } = await nouveau();
+  await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
+  verifier(!(await profil(page)).vuLe, "aucun sujet choisi : aucune date gardée");
+  const avant = await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("repere.profil")), j = new Date(Date.now() - 5 * 864e5).toISOString().slice(0, 10); localStorage.setItem("essai.vu", j); return { p, j }; });
+  await contexte.addInitScript(([p, j]) => { if (!sessionStorage.getItem("fait")) { sessionStorage.setItem("fait", "1"); localStorage.removeItem("essai.vu"); localStorage.setItem("repere.profil", JSON.stringify({ ...p, alertes: ["votes"], vuLe: j })); } }, [avant.p, avant.j]);
+  const adresses = []; page.on("request", r => adresses.push(r.url() + (r.postData() || "")));
+  await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.getByTestId("alertes-bandeau").waitFor({ timeout: 15000 });
+  const b = await page.getByTestId("alertes-bandeau").innerText();
+  verifier(new RegExp(`depuis votre dernière visite le ${avant.j.slice(8)}/${avant.j.slice(5, 7)}`).test(b), "le bandeau dit la date de la dernière visite");
+  verifier(/^\d{4}-\d{2}-\d{2}$/.test((await profil(page)).vuLe) && (await profil(page)).vuLe !== avant.j, "la date est remplacée par le jour courant");
+  verifier(!adresses.some(u => u.includes(avant.j)), "aucune requête ne porte la date");
+  await page.goto(BASE + "/reglages", { waitUntil: "networkidle" }); await page.getByTestId("effacer-visite").click(); await page.waitForTimeout(300);
+  verifier((await profil(page)).vuLe === null && await page.getByTestId("effacer-visite").count() === 0, "« Effacer » vide la date, le bouton s'en va");
+  await contexte.close();
+}
 await navigateur.close();
 console.log(echecs === 0 ? "alertes : zéro échec" : `alertes : ${echecs} échec(s)`);
 process.exit(echecs === 0 ? 0 : 1);

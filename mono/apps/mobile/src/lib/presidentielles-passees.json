@@ -1,0 +1,31 @@
+{
+  "titre": "Combien d'électeurs ont voté depuis 1965 ?",
+  "releveLe": "2026-12-25",
+  "intro": "Onze élections, vingt-deux tours. Les chiffres sont ceux que le Conseil constitutionnel a proclamés.",
+  "mode": "Depuis 1965, le président est élu directement par les électeurs, au scrutin majoritaire à deux tours. Chacune de ces onze élections a eu un second tour.",
+  "methode": "Participation : votants divisés par inscrits. Abstention : le reste. Blancs et nuls : votants moins suffrages exprimés. Ce sont des calculs de Repère, arrondis au dixième. Les bulletins blancs ne sont comptés à part que depuis 2017. Ces totaux tiennent compte des votes annulés par le Conseil constitutionnel : ils peuvent différer un peu de ceux du soir du vote.",
+  "tours": [
+    {"annee": 1965, "decision": "65-6 PDR", "rendueLe": "1965-12-07", "inscrits": 28910581, "votants": 24502916, "blancs": null, "exprimes": 24254556, "url": "https://www.conseil-constitutionnel.fr/decision/1965/656pdr.htm", "tour": 1},
+    {"annee": 1965, "decision": "65-10 PDR", "rendueLe": "1965-12-28", "inscrits": 28902704, "votants": 24371647, "blancs": null, "exprimes": 23703434, "url": "https://www.conseil-constitutionnel.fr/decision/1965/6510pdr.htm", "tour": 2},
+    {"annee": 1969, "decision": "69-20 PDR", "rendueLe": "1969-06-03", "inscrits": 29513361, "votants": 22898960, "blancs": null, "exprimes": 22603924, "url": "https://www.conseil-constitutionnel.fr/decision/1969/6920PDR.htm", "tour": 1},
+    {"annee": 1969, "decision": "69-22 PDR", "rendueLe": "1969-06-19", "inscrits": 29500334, "votants": 20311287, "blancs": null, "exprimes": 19007489, "url": "https://www.conseil-constitutionnel.fr/decision/1969/6922pdr.htm", "tour": 2},
+    {"annee": 1974, "decision": "74-30 PDR", "rendueLe": "1974-05-07", "inscrits": 30602953, "votants": 25775743, "blancs": null, "exprimes": 25538636, "url": "https://www.conseil-constitutionnel.fr/decision/1974/7430pdr.htm", "tour": 1},
+    {"annee": 1974, "decision": "74-32 PDR", "rendueLe": "1974-05-24", "inscrits": 30600775, "votants": 26724595, "blancs": null, "exprimes": 26367807, "url": "https://www.conseil-constitutionnel.fr/decision/1974/7432PDR.htm", "tour": 2},
+    {"annee": 1981, "decision": "81-45 PDR", "rendueLe": "1981-04-29", "inscrits": 36398859, "votants": 29516082, "blancs": null, "exprimes": 29038117, "url": "https://www.conseil-constitutionnel.fr/decision/1981/8145pdr.htm", "tour": 1},
+    {"annee": 1981, "decision": "81-47 PDR", "rendueLe": "1981-05-15", "inscrits": 36398762, "votants": 31249552, "blancs": null, "exprimes": 30350568, "url": "https://www.conseil-constitutionnel.fr/decision/1981/8147pdr.htm", "tour": 2},
+    {"annee": 1988, "decision": "88-56 PDR", "rendueLe": "1988-04-27", "inscrits": 38128507, "votants": 31027972, "blancs": null, "exprimes": 30406038, "url": "https://www.conseil-constitutionnel.fr/decision/1988/8856pdr.htm", "tour": 1},
+    {"annee": 1988, "decision": "88-60 PDR", "rendueLe": "1988-05-11", "inscrits": 38168869, "votants": 32085071, "blancs": null, "exprimes": 30923249, "url": "https://www.conseil-constitutionnel.fr/decision/1988/8860PDR.htm", "tour": 2},
+    {"annee": 1995, "decision": "95-79 PDR", "rendueLe": "1995-04-26", "inscrits": 39992912, "votants": 31345794, "blancs": null, "exprimes": 30462633, "url": "https://www.conseil-constitutionnel.fr/decision/1995/9579pdr.htm", "tour": 1},
+    {"annee": 1995, "decision": "95-81 PDR", "rendueLe": "1995-05-12", "inscrits": 39976944, "votants": 31845819, "blancs": null, "exprimes": 29943671, "url": "https://www.conseil-constitutionnel.fr/decision/1995/9581PDR.htm", "tour": 2},
+    {"annee": 2002, "decision": "2002-109 PDR", "rendueLe": "2002-04-24", "inscrits": 41194689, "votants": 29495733, "blancs": null, "exprimes": 28498471, "url": "https://www.conseil-constitutionnel.fr/decision/2002/2002109PDR.htm", "tour": 1},
+    {"annee": 2002, "decision": "2002-111 PDR", "rendueLe": "2002-05-08", "inscrits": 41191169, "votants": 32832295, "blancs": null, "exprimes": 31062988, "url": "https://www.conseil-constitutionnel.fr/decision/2002/2002111PDR.htm", "tour": 2},
+    {"annee": 2007, "decision": "2007-139 PDR", "rendueLe": "2007-04-25", "inscrits": 44472834, "votants": 37254242, "blancs": null, "exprimes": 36719396, "url": "https://www.conseil-constitutionnel.fr/decision/2007/2007139PDR.htm", "tour": 1},
+    {"annee": 2007, "decision": "2007-141 PDR", "rendueLe": "2007-05-10", "inscrits": 44472733, "votants": 37342004, "blancs": null, "exprimes": 35773578, "url": "https://www.conseil-constitutionnel.fr/decision/2007/2007141pdr.htm", "tour": 2},
+    {"annee": 2012, "decision": "2012-152 PDR", "rendueLe": "2012-04-25", "inscrits": 46028542, "votants": 36584399, "blancs": null, "exprimes": 35883209, "url": "https://www.conseil-constitutionnel.fr/decision/2012/2012152PDR.htm", "tour": 1},
+    {"annee": 2012, "decision": "2012-154 PDR", "rendueLe": "2012-05-10", "inscrits": 46066307, "votants": 37016309, "blancs": null, "exprimes": 34861353, "url": "https://www.conseil-constitutionnel.fr/decision/2012/2012154PDR.htm", "tour": 2},
+    {"annee": 2017, "decision": "2017-169 PDR", "rendueLe": "2017-04-26", "inscrits": 47582183, "votants": 37003728, "blancs": 659997, "exprimes": 36054394, "url": "https://www.conseil-constitutionnel.fr/decision/2017/2017169PDR.htm", "tour": 1},
+    {"annee": 2017, "decision": "2017-171 PDR", "rendueLe": "2017-05-10", "inscrits": 47568693, "votants": 35467327, "blancs": 3021499, "exprimes": 31381603, "url": "https://www.conseil-constitutionnel.fr/decision/2017/2017171PDR.htm", "tour": 2},
+    {"annee": 2022, "decision": "2022-195 PDR", "rendueLe": "2022-04-13", "inscrits": 48747876, "votants": 35923707, "blancs": 543609, "exprimes": 35132947, "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022195PDR.htm", "tour": 1},
+    {"annee": 2022, "decision": "2022-197 PDR", "rendueLe": "2022-04-27", "inscrits": 48752339, "votants": 35096478, "blancs": 2233904, "exprimes": 32057325, "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm", "tour": 2}
+  ]
+}

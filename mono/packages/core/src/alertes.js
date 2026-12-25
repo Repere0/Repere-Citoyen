@@ -3,7 +3,8 @@
  * Aucune notification poussée, aucun serveur (invariant 1) : à l'ouverture, l'application compare ce qu'elle a
  * déjà publié (fichiers publics, datés) avec les sujets que le lecteur a choisis, et le dit en un bandeau.
  * Les sujets vivent dans repere.profil (`alertes`), sur l'appareil, jamais transmis (invariant 2, amendé).
- * Aucune date de visite n'est gardée : « nouveau » veut dire « publié ces 7 derniers jours », écrit à l'écran.
+ * « Nouveau » veut dire « daté des 7 derniers jours » ou, si le lecteur qui a choisi des sujets est déjà venu (ADR 0037, `vuLe`), « daté du jour
+ * de sa dernière visite ou après ». L'écran écrit lequel des deux.
  * `alertes` vaut null tant que la question n'a pas été posée, [] si le lecteur a dit non : on ne redemande pas. */
 import { themesDuTexte } from "./themes.js";
 
@@ -31,14 +32,16 @@ export function publieCesJours(iso, aujourdhui, jours = FENETRE_ALERTES_JOURS) {
   const j = String(iso || "").slice(0, 10);
   return JOUR.test(j) && JOUR.test(String(aujourdhui)) && ecart(j, aujourdhui) >= 0 && ecart(j, aujourdhui) < jours;
 }
-const recent = (iso, ref) => publieCesJours(iso, ref);
 
 /* Les nouveautés des sujets choisis. `aujourdhui` : la date du jour à Paris (AAAA-MM-JJ), donnée par l'appelant.
    Entrées : scrutins [{n,d,t}], evenements [{id,d,t}], actus [{titre,date,lien}], election {nom,jours}|null.
    Sortie : [{sujet, d, texte, lien?}], la plus récente d'abord. Rien n'est trié par importance (invariant 3). */
-/** @param {{ sujets: string[] | null | undefined, aujourdhui: string, scrutins?: {n: string, d: string, t: string}[], evenements?: {id: string, d: string, t: string}[], actus?: {titre: string, date: string, lien: string}[], election?: {nom: string, jours: number} | null }} entree
+/** @param {{ sujets: string[] | null | undefined, aujourdhui: string, scrutins?: {n: string, d: string, t: string}[], evenements?: {id: string, d: string, t: string}[], actus?: {titre: string, date: string, lien: string}[], election?: {nom: string, jours: number} | null, depuis?: string | null }} entree
  *  @returns {{ sujet: string, d: string, texte: string, lien?: string }[]} */
-export function nouveautes({ sujets, aujourdhui, scrutins = [], evenements = [], actus = [], election = null }) {
+export function nouveautes({ sujets, aujourdhui, scrutins = [], evenements = [], actus = [], election = null, depuis = null }) {
+  /* `depuis` : un jour passé (AAAA-MM-JJ). Illisible, futur ou absent : la fenêtre de 7 jours. */
+  const fenetre = depuis && JOUR.test(depuis) && ecart(depuis, aujourdhui) > 0 ? ecart(depuis, aujourdhui) + 1 : FENETRE_ALERTES_JOURS;
+  const recent = (iso, ref) => publieCesJours(iso, ref, fenetre);
   const s = nettoyerAlertes(sujets) || [];
   const out = [];
   if (s.includes("votes")) for (const x of scrutins) if (recent(x.d, aujourdhui)) out.push({ sujet: "votes", d: x.d, texte: x.t });

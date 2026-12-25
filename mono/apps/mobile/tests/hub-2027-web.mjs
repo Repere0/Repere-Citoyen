@@ -27,13 +27,29 @@ for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
     if (CAP) await page.screenshot({ path: `${CAP}/hub-${o}-${w}.png`, fullPage: true });
   }
   await page.getByTestId("vers-candidats").click(); await page.waitForTimeout(900);
-  ok(/Liste officielle non encore publiée\.[\s\S]*attendu mars 2027/.test(await page.getByTestId("candidats").innerText()) && await page.getByTestId("candidat-officiel").count() === 0, `${t} : avant la liste, la page le dit et ne nomme personne`);
+  /* Les candidatures déclarées (ADR 0038) : même ligne pour tous, ordre refait ici, sources cliquables, rien d'autre. */
+  const lignes = await page.getByTestId("candidat-declare").evaluateAll(l => l.map(e => ({ t: e.innerText.split("\n").filter(Boolean), h: Math.round(e.getBoundingClientRect().height), img: e.querySelectorAll("img").length, c: [...e.querySelectorAll("*")].filter(x => x.children.length === 0).map(x => getComputedStyle(x).color).join() })));
+  ok(lignes.length >= 20 && lignes.every(l => /^(Déclaration : \d|Date non établie$)/.test(l.t[1]) && /^(Se présente sous l'étiquette : |Aucune étiquette indiquée$)/.test(l.t[2]) && /^Source : .+ \d{4} ↗$/.test(l.t.at(-1)) && l.img === 0), `${t} : ${lignes.length} candidatures, la même ligne pour toutes`);
+  ok(new Set(lignes.filter(l => l.t.length === 4).map(l => l.c)).size === 1, `${t} : aucune couleur propre à une ligne`);
+  const M = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], iso = x => { const [, j, m, a] = /(\d+)(?:er)? (\S+) (\d{4})/.exec(x); return a * 10000 + M.indexOf(m) * 100 + +j; };
+  const datees = lignes.filter(l => /^Décl/.test(l.t[1])).map(l => iso(l.t[1])), k = lignes.findIndex(l => /^Date non/.test(l.t[1]));
+  ok(datees.every((d, i) => !i || datees[i - 1] <= d) && k === datees.length, `${t} : par date, puis les dates non établies`);
+  const bandeau = await page.getByTestId("candidats-bandeau").innerText();
+  ok(/Liste non officielle — déclarations publiques\. Liste officielle attendue mars 2027\./.test(bandeau) && await page.getByTestId("candidats-retard").count() === 0, `${t} : le bandeau, sans alerte de retard`);
+  ok(!/au profit|soutien|rallie/i.test((await page.getByTestId("candidat-retire").allInnerTexts()).join()) && await page.getByTestId("candidat-retire").count() >= 3, `${t} : les retraits à part, sans dire au profit de qui`);
+  if (CAP) await page.screenshot({ path: `${CAP}/declares-${w}.png`, fullPage: true });
+  await page.clock.setFixedTime(new Date("2027-01-06T10:00:00+01:00")); await a("/candidats");
+  ok(await page.getByTestId("candidats-retard").count() === 1, `${t} : douze jours sans relecture, la page le dit`);
+  await page.clock.setFixedTime(new Date("2026-12-26T10:00:00+01:00"));
   await vider(); liste = [ligne(1, { parti: "PARTI-X", siteCampagne: "https://campagne.exemple" }), ligne(2)]; await a("/candidats");
   const c = await page.getByTestId("candidats").innerText();
   ok(await page.getByTestId("candidat-officiel").count() === 2 && /599 parrainages validés/.test(c) && !/PARTI-X|campagne\.exemple/.test(c), `${t} : liste officielle d'essai, sans parti ni site de campagne`);
+  ok(/Candidats officiels \(Conseil constitutionnel\)/.test(c) && await page.getByTestId("candidat-declare").count() === 0, `${t} : la page devient officielle, les déclarations se retirent`);
+  await page.getByTestId("voir-declarations").click(); ok(await page.getByTestId("candidat-declare").count() >= 20, `${t} : « Voir les déclarations initiales »`);
   if (CAP) await page.screenshot({ path: `${CAP}/candidats-${w}.png` });
   await vider(); liste = [ligne(1), ligne(2, { statut: "declare" })]; await a("/candidats");
-  ok(await page.getByTestId("candidat-officiel").count() === 0, `${t} : une ligne non officielle retire toute la liste`);
+  ok(await page.getByTestId("candidat-officiel").count() === 0, `${t} : une ligne non officielle retire toute la liste officielle`);
+  await a("/presidentielles-passees"); ok(await page.getByTestId("tour").count() === 22, `${t} : vingt-deux tours depuis 1965`); if (CAP) await page.screenshot({ path: `${CAP}/passees-${w}.png` });
   await page.clock.setFixedTime(new Date("2027-05-02T10:00:00+02:00")); await a("/presidentielle-2027");
   ok(await page.getByTestId("hub-dates").count() === 0, `${t} : après le scrutin, plus de dates en tête`);
   ok(erreurs.length === 0, `${t} : aucune erreur JavaScript ${erreurs[0] || ""}`); await ctx.close();

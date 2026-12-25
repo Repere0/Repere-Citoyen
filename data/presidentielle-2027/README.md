@@ -6,7 +6,8 @@ l'application dit alors l'absence. `sources.json` n'est jamais publié.
 
 ## Décision du porteur, 25 décembre 2026 (elle remplace les suivantes)
 
-Les 25 candidatures déclarées ne sont plus publiées. Interdits sur un candidat : parti, photo, biographie, programme, site de campagne. Quand le
+Les candidatures déclarées ne passent plus par `candidats.json` : ce fichier est réservé à la liste officielle. Le relevé des déclarations, sans photo,
+programme ni site de campagne, vit dans `mono/apps/mobile/src/lib/candidats-declares.json` (ADR 0038) ; à relire à la main chaque semaine. Interdits sur un candidat : parti, photo, biographie, programme, site de campagne. Quand le
 Conseil constitutionnel aura publié la liste, chaque ligne de `candidats.json` porte `id`, `prenom`, `nom`, `parrainages` (nombre validé, tel que
 publié), `url` (Conseil constitutionnel ou Légifrance) et `statut: "officiel"`, **dans l'ordre de la liste officielle**. Une seule ligne mal formée
 retire toute la liste de l'écran (`lireCandidatsOfficiels`, `@repere/core`).

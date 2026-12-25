@@ -30,6 +30,8 @@ export type Profil = {
   points: number;
   /* 25/11/2026 (ADR 0013) : sujets d'alerte ; null = jamais demandé, [] = refusé. */
   alertes?: string[] | null;
+  /* 25/12/2026 (ADR 0037) : le jour de la dernière visite ; null sans sujet d'alerte choisi. */
+  vuLe?: string | null;
 };
 /* valideProfil est en JavaScript (@repere/core) : son type est rendu ici, une fois. */
 const valide = (x: unknown): Profil => valideProfil(x) as Profil;

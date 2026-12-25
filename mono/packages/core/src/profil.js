@@ -39,6 +39,8 @@ export const PROFIL_DEFAUT = {
   points: 0,
   /* 25/11/2026 (ADR 0013) : les sujets d'alerte choisis ; null tant que la question n'a pas été posée. */
   alertes: null,
+  /* 25/12/2026 (ADR 0037) : le jour de la dernière visite (AAAA-MM-JJ), seulement si un sujet d'alerte est choisi. Un jour, ni heure ni nombre. */
+  vuLe: null,
 };
 
 /* Un prénom affichable : lettres, espaces, traits d'union et apostrophes, 24 caractères au plus. Tout le reste
@@ -92,6 +94,7 @@ export function nettoyerPrenom(v) {
   return t.length >= 1 && t.length <= PRENOM_MAX && /^\p{L}[\p{L} '-]*$/u.test(t) ? t : "";
 }
 
+const jourLisible = v => typeof v === "string" && /^20\d{2}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
 /* Valeur par champ : une valeur absente ou mal formee revient au defaut de ce champ,
    sans effacer les autres. Rend toujours un profil complet. */
 export function valideProfil(v) {
@@ -118,6 +121,7 @@ export function valideProfil(v) {
     points: nettoyerPoints(src.points),
     alertes: nettoyerAlertes(src.alertes),
   };
+  out.vuLe = out.alertes && out.alertes.length && jourLisible(src.vuLe) ? src.vuLe : null;
   for (const k of Object.keys(out)) if (out[k] === undefined) out[k] = PROFIL_DEFAUT[k];
   /* null est une valeur (« jamais demandé ») : nettoyerAlertes la rend telle quelle. */
   return out;
