@@ -131,6 +131,10 @@ jobs:
         # aucune etape n'a besoin du jeton dans git : on ne le pose pas.
         with:
           persist-credentials: false
+          # 25/12/2026 : la TETE de la branche au moment ou la collecte demarre, pas le commit qui l'a declenchee. Une collecte
+          # en attente derriere une autre partait d'un main depasse : publiee sur Netlify, son manifeste refuse par Git
+          # (conflit de rebase), et Cloudflare aurait refuse la construction suivante.
+          ref: ${{ github.ref }}
 
       - name: Installer Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

@@ -98,3 +98,9 @@ test("épreuve : une à la fois, et aucune en attente n'est annulée par la suiv
   assert.match(bloc, /^ {2}cancel-in-progress: false$/m);
   assert.match(bloc, /^ {2}queue: max$/m, "sans queue: max, GitHub ne garde qu'une épreuve en attente");
 });
+
+test("une collecte en attente repart de la tête de la branche, pas du commit qui l'a déclenchée (25/12/2026)", () => {
+  const y = readFileSync(new URL("../../.github/workflows/collecte.yml", import.meta.url), "utf8"), i = y.indexOf("actions/checkout@");
+  assert.match(y.slice(i, i + 1600), /\n          ref: \$\{\{ github\.ref \}\}\n/);
+  assert.match(y, /cancel-in-progress: false/);
+});
