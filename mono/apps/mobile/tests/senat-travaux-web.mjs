@@ -141,6 +141,7 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   ok(await dossier.count() === 1 && td.split("L'eau de laboratoire").length === 2, "un même rapport en deux documents : une seule carte, le titre une fois");
   ok(/Commission d'enquête : Laboratoire · rapport déposé le 7 septembre 2026/.test(td) && !/ouverte/.test(td), "la carte dit la commission et la date de dépôt : " + td.split("\n")[0]);
   ok(JSON.stringify((await page.getByTestId("document-dossier").allInnerTexts()).map(t => t.split("\n")[0].replace(/[\uE000-\uF8FF]/g, "").trim())) === JSON.stringify(["Rapport et annexes", "Comptes rendus"]), "ses documents, le rapport d'abord");
+  ok(/Commission d'enquête · rapport déposé le 8 juillet 2026/.test(await page.getByTestId("carte-travail").first().innerText()), "un rapport seul dit aussi que sa date est celle du dépôt");
   if (CAP) await page.screenshot({ path: `${CAP}/senat-dossier.png` });
   await page.getByTestId("document-dossier").nth(1).click(); await detail.waitFor();
   ok(/mieux la protéger - Comptes rendus/.test(await detail.innerText()) && /Date de dépôt/.test(await detail.innerText()), "un document ouvre sa fiche, qui rappelle son dossier");

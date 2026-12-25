@@ -254,7 +254,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <PastilleSource court source={srcVote(d, vote.sc)} />
               <Bouton texte="Comprendre ce vote" aller={() => router.push("/vote")} />
             </View>
-          ) : <Text style={TYPO.corps}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Aucun vote publié pour le député de cette commune."}</Text>}
+          ) : <Text style={TYPO.corps}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Les votes du député de cette commune ne sont pas disponibles dans Repère."}</Text>}
           <Titre texte="Aller plus loin" />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
             {([["Présidentielle 2027", "/presidentielle-2027", "flag-outline"], ["Le Parlement", "/scrutins", "business-outline"], ["Tous les élus", "/elus", "people-outline"],

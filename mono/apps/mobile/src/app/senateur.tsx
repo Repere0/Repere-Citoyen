@@ -10,7 +10,7 @@ import { Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { dateFr, de, jourParis } from "@repere/core";
 import { useBureau } from "../lib/bureau";
-import { Definitions } from "../lib/composants";
+import { AideTerme } from "../ui/aide-terme";
 import { Details } from "../ui/details";
 import { VoirAussi } from "../ui/voir-aussi";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
@@ -30,6 +30,8 @@ import { ouvrirLien } from "../lib/ouvrir-lien";
 
 type Fiche = { v: number; matricule: string; senateur: { nom: string; prenom: string; circonscription?: string | null; groupe?: string | null; debut_mandat?: string | null; appartenances?: Appartenance[] }; entrees: Entree[] };
 const PAR_CAT = 5;
+/* Les natures que le dictionnaire définit. */
+const MOTS_NATURE: Record<string, string> = { "Commission permanente": "commission permanente", "Commission d'enquête": "commission d'enquête", "Commissions d'enquête": "commission d'enquête" };
 const SOURCE_DE: Record<string, string> = { textes: "ppl", rapports: "rapports", enquetes: "rapports", questions: "questions" };
 
 export default function FicheSenateur() {
@@ -95,7 +97,12 @@ export default function FicheSenateur() {
       <Text style={TYPO.section} {...niveauTitre(2)}>Ses responsabilités</Text>
       {montrees.map(({ a, nature }, i) => (
         <View key={`${a.organisme}-${i}`} testID="responsabilite" style={{ gap: PAS }}>
-          {nature ? <Text style={[TYPO.etiquette, { marginTop: i ? PAS * 2 : 0 }]} {...niveauTitre(3)}>{nature}</Text> : null}
+          {nature ? (
+            <View style={{ flexDirection: "row", alignItems: "center", marginTop: i ? PAS * 2 : 0 }}>
+              <Text style={TYPO.etiquette} {...niveauTitre(3)}>{nature}</Text>
+              {MOTS_NATURE[nature] ? <AideTerme mot={MOTS_NATURE[nature]} /> : null}
+            </View>
+          ) : null}
           <Text style={TYPO.corps}>{a.organisme.charAt(0).toUpperCase() + a.organisme.slice(1)}</Text>
           <Text style={TYPO.note}>{[a.fonction, a.depuis ? `depuis le ${dateFr(a.depuis)}` : null].filter(Boolean).join(" · ")}</Text>
         </View>
@@ -107,7 +114,6 @@ export default function FicheSenateur() {
         </Pressable>
       ) : null}
       {!fonctions.length ? <Text style={TYPO.note}>Ses commissions ne figurent pas dans le relevé dont dispose Repère. Sa fiche officielle les indique.</Text> : null}
-      {natures.some(g => g.nature === "Commission permanente") ? <Definitions s={[{ t: "commission permanente", mot: "commission permanente" }]} /> : null}
     </View>
   );
   return (

@@ -29,6 +29,8 @@ de la règle que si l'on ne sait plus qui est l'élu.
 
 ## Rien n'est publié sans relecture
 
+**Par défaut, les initiales ; la photo n'apparaît qu'après validation de la checklist** (porteur, 25/12/2026).
+
 `mono/scripts/photos-relues.json` liste les fichiers relus. Une photo nouvelle ou changée sur Wikidata attend : les initiales s'affichent et le journal
 de la collecte dit « à relire ». Sans cela, un logo pourrait revenir seul un matin.
 
@@ -37,5 +39,5 @@ de la collecte dit « à relire ». Sans cela, un logo pourrait revenir seul un 
 737 photos publiées, relues à l'œil par un agent, en vignettes de la taille servie : 13 remplacées, 13 retirées (initiales), les autres gardées.
 Les maires d'Île-de-France sont compris. Limite : un logo illisible à cette taille a pu échapper.
 
-Cas laissés au porteur, gardés en attendant : Dragon (lettres partielles en fond), Davi, Delogu et Oziol (manifestation, sans logo lisible), Bonnet
-(drapeaux flous), Benarroche (panneau vert partiel).
+Six cas tranchés par le porteur l'après-midi : Dragon, Davi, Delogu, Oziol, Nicolas Bonnet, Benarroche. Toutes les images que Commons porte à leur nom ont
+été regardées : manifestation, meeting, ou le même cliché non recadré. Aucune n'est neutre : initiales. Total : 13 remplacées, 19 aux initiales.

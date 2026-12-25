@@ -8,6 +8,8 @@ Date : 13/11/2026 (décision du porteur : voir Paris en entier ET choisir un arr
 - Conseil d'arrondissement : `paris-arrondissements.json`, partie `conseils` (503 personnes, 17 conseils le 24/12/2026). « Siège aussi au Conseil
   de Paris » (123) : rapprochement de Repère par nom, prénom et date de naissance ; la date n'est pas gardée.
 - Budget voté : `paris-budgets.json`, sous ODbL, exercice 2023 (ADR 0036). La ligne « budget par arrondissement : aucune » plus bas n'est plus vraie.
+- Total 2023 : 156 327 142 €. Total calculé par Repère à partir des 17 unités publiées ; recoupement partiel 11e/14e à <40 € de la Ville de Paris ;
+  pas de total officiel publié pour l'agrégat (non trouvé le 25/12/2026). 11e : 8 715 769 € contre 8 715 788 € ; 14e : 8 652 027 € contre 8 652 066 €.
 - Délibérations : PDF seulement sur paris.fr, dites « non publiées » (ADR 0005). Projets aidés : au niveau de la Ville.
 
 ## Ce qui est fait

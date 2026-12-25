@@ -87,7 +87,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>
-          {faits ? `${faits} nouveauté${faits > 1 ? "s" : ""}${quand}` : `Rien de nouveau${quand}`}
+          {faits ? `${faits} nouveauté${faits > 1 ? "s" : ""}${quand}` : `Rien de nouveau relevé${quand}`}
         </Text>
       </View>
       {liste.slice(0, 4).map((x, i) => (

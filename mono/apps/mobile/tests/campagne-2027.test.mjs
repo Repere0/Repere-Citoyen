@@ -13,12 +13,14 @@ test("candidatures déclarées : la même forme pour chaque ligne, une source da
   assert.match(relueLe, JOUR); assert.ok(declares.length >= 20);
   for (const c of declares) {
     const qui = `${c.prenom} ${c.nom}`;
-    assert.deepEqual(Object.keys(c), ["prenom", "nom", "etiquette", "date", "condition", "source"], qui);
+    assert.deepEqual(Object.keys(c), ["prenom", "nom", "etiquette", "date", "condition", "source", ...(c.autres ? ["autres"] : [])], qui);
+    /* 25/12/2026 (porteur) : un nom que LCP dit « potentiel » n'entre qu'avec deux autres médias distincts. */
+    if (c.autres) { assert.ok(new Set(c.autres.map(s => s.nom)).size >= 2, qui); assert.ok(!c.autres.some(s => /LCP/.test(s.nom)), qui); }
     assert.equal(typeof c.condition, "boolean", qui); assert.ok(c.etiquette === null || c.etiquette.length > 1, qui);
     assert.ok(c.date === null || (JOUR.test(c.date) && c.date <= relueLe && c.source.date >= c.date), `${qui} : la source est du jour de la déclaration ou après`);
   }
   for (const r of retraits) { assert.deepEqual(Object.keys(r), ["prenom", "nom", "date", "source"], r.nom); assert.match(r.date, JOUR); }
-  for (const { nom, source: s } of [...declares, ...retraits]) { assert.deepEqual(Object.keys(s), ["nom", "url", "date"], nom); assert.match(s.url, /^https:\/\//, nom); assert.match(s.date, JOUR, nom); }
+  for (const { nom, s } of [...declares, ...retraits].flatMap(c => [c.source, ...(c.autres || [])].map(s => ({ nom: c.nom, s })))) { assert.deepEqual(Object.keys(s), ["nom", "url", "date"], nom); assert.match(s.url, /^https:\/\//, nom); assert.match(s.date, JOUR, nom); }
   const noms = [...declares, ...retraits].map(c => c.prenom + c.nom); assert.equal(new Set(noms).size, noms.length, "personne n'est à la fois déclaré et retiré, ni en double");
 });
 

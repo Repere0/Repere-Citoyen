@@ -34,9 +34,9 @@ test("calendrier : quatorze jours à venir, producteur, licence, dates de relev�
 test("calendrier : agenda absent, dit et relié ; agendas vides, dits ; jamais une forme vide", () => {
   const h = calendrier({ agendaAN, cal: null, maintenant });
   assert.match(h, /L'agenda du Sénat n'était pas disponible quand cette page a été écrite\. <a href="https:\/\/www\.senat\.fr/);
-  assert.match(calendrier({ agendaAN: { ...agendaAN, evenements: [] }, maintenant }), /Aucun rendez-vous publié/);
+  assert.match(calendrier({ agendaAN: { ...agendaAN, evenements: [] }, maintenant }), /ne portent aucun rendez-vous/);
   const rien = calendrier({ maintenant });
-  assert.doesNotMatch(rien, /Aucun rendez-vous publié/, "rien reçu n'est pas « rien de prévu »");
+  assert.doesNotMatch(rien, /ne portent aucun rendez-vous/, "rien reçu n'est pas « rien de prévu »");
 });
 
 test("invariant 2 : aucune page ni adresse ne porte une commune ; les écrans servis gardent leur propre page", () => {

@@ -34,13 +34,3 @@ test("fiche d'élu : le nom écrit autrement que dans le fichier des députés e
   assert.equal(etatVotePersonne({ ...base, faits: [], nom: "Eric DUPONT Jean" }), ETAT_VOTE.POSITION_ABSENTE, "identifié, sans vote : vraie absence");
   assert.equal(etatVotePersonne({ ...base, faits: [], nom: "Quelqu'un Dautre" }), ETAT_VOTE.ELU_NON_IDENTIFIE, "un autre nom n'est pas deviné");
 });
-
-import { demandeVotesElu } from "../packages/core/src/votesVides.js";
-test("action citoyenne : un mailto sans destinataire deviné, au message neutre", () => {
-  const d = demandeVotesElu("Jean Dupont");
-  assert.match(d.url, /^mailto:\?subject=/, "aucune adresse n'est devinée");
-  const corps = decodeURIComponent(d.url.split("&body=")[1]);
-  assert.match(corps, /Pouvez-vous m'indiquer où consulter vos positions de vote/);
-  assert.doesNotMatch(corps, /n'avez pas voté|absent|scandale|exigeons|honte/i, "ni accusation ni pression");
-  assert.ok(!/@/.test(d.url), "pas d'adresse");
-});

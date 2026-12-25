@@ -148,7 +148,7 @@ export default function Elu() {
 
             {/* LA SYNTHESE : ses votes publies les plus recents, par son identifiant (ui/votes-depute.tsx). */}
             {depute ? (
-              <VotesDepute nom={nom} demander />
+              <VotesDepute nom={nom} />
             ) : (
               <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
             )}
