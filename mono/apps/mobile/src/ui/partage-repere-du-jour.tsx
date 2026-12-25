@@ -6,7 +6,7 @@
  * viennent de l'écran. */
 import type { ComponentRef, RefObject } from "react";
 import { Text, View } from "react-native";
-import { raccourcirFait } from "@repere/core";
+import { dateFr, raccourcirFait } from "@repere/core";
 import { POLICE } from "../lib/theme";
 import { NEUTRES_CARTE } from "../lib/palette";
 import type { FaitDuJour, SourcesDuJour } from "../lib/repere-jour";
@@ -24,7 +24,7 @@ export function RepereDuJourStory({ refCarte, ville, date, faits, sources }: {
   const t = texte.length > 32 && texte.length <= 50 ? 36 : tailleTitre(texte, 44);
   return (
     <CarteStory refCarte={refCarte} fond="nuit" invitation={"Et chez vous\u00a0?"}
-      source={src ? `Source : ${src.court ?? src.producteur}.` : "Chiffres publiés par les producteurs cités."}
+      source={src ? `Source : ${src.court ?? src.producteur}, ${dateFr((src.maj || src.releve) as string)}.` : "Chiffres publiés par les producteurs cités."}
       etiquette={<Etiquette texte={`${ville} · ${date}`} />}
       corps={<>
         <Text style={{ fontFamily: POLICE.affiche, fontSize: t, lineHeight: Math.round(t * 1.1), letterSpacing: -1, color: P.encre }}>{texte}</Text>

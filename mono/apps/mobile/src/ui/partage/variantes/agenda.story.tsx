@@ -27,7 +27,7 @@ export function AgendaStory({ refCarte, ...x }: { refCarte: RefObject<ComponentR
           <Text style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 68, lineHeight: 68, letterSpacing: -3, fontVariant: ["tabular-nums"] }}>{x.numero}</Text>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 22, lineHeight: 26, letterSpacing: -0.4 }}>{x.mois}</Text>
-            <Text numberOfLines={1} style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 14, lineHeight: 20 }}>{[x.jourSemaine, x.heure, x.institution].filter(Boolean).join(" · ")}</Text>
+            <Text numberOfLines={2} style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 14, lineHeight: 20 }}>{[x.jourSemaine, x.heure, x.institution].filter(Boolean).join(" · ")}</Text>
           </View>
         </View>
         <View style={{ height: 1, backgroundColor: P.trait }} />

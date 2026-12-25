@@ -7,14 +7,15 @@
  * se capture jamais. Le lien est celui de la page ouverte, la commune après le « # » (23/11/2026). Le résultat est
  * dit à l'écran : jamais un clic muet. */
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { liensDePartage } from "@repere/core";
-import { useRef, useState, type ComponentRef, type ReactNode, type RefObject } from "react";
+import { defautsDeCarte, liensDePartage } from "@repere/core";
+import { useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from "react";
 import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { usePathname } from "expo-router";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { VOILE_MODAL } from "../../lib/palette";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { useSelection } from "../../lib/selection";
+import { useCommuneChoisie } from "../../lib/useCommune";
 import { slugDe } from "../../lib/adresse-web";
 import { lienPublic } from "../../lib/adresse-publique";
 import { ouvrirLien } from "../../lib/ouvrir-lien";
@@ -25,8 +26,12 @@ import { enfonce } from "../mouvement";
 
 type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
 
-export function PartagerCarte({ etiquette, rendu, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
+export type ControleCarte = Parameters<typeof defautsDeCarte>[0];
+
+export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
   etiquette: string; rendu: Rendu;
+  /* Ce que la carte écrit, contrôlé avant d'être proposé (porteur, 25/12/2026 ; règles : @repere/core, cartes.js). */
+  controle: ControleCarte;
   libelle?: string;
   icone?: keyof typeof Ionicons.glyphMap;
   /* Le lien qui accompagne l'image ; par défaut, la page ouverte. */
@@ -42,6 +47,9 @@ export function PartagerCarte({ etiquette, rendu, libelle = "Partager", icone = 
   /* Sur ordinateur (barre latérale, 1024 px et plus), la feuille est une fenêtre centrée ; sur téléphone, elle monte du bas. */
   const { width } = useWindowDimensions();
   const centree = width >= 1024;
+  const { r } = useCommuneChoisie();
+  const noms = useMemo(() => (r.pret ? [r.d.fiche?.maire?.nom, ...Object.values(((r.deputes as { deputes?: Record<string, { prenom: string; nom: string }> } | null)?.deputes) || {}).map(d => `${d.prenom} ${d.nom}`)] : []), [r]);
+  if (defautsDeCarte(controle, noms).length) return null;
   const feuille = <Feuille rendu={rendu} lien={adresse} partager={partager} message={message} />;
   return (
     <>

@@ -43,6 +43,7 @@ export default function Elections() {
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
               {cartes.map(c => (
                 <PartagerCarte key={c.date} libelle={dateFr(c.date).replace(/ \d{4}$/, "")} etiquette={`Partager : ${dateFr(c.date)}, ${c.fait}`} lien={lienPublic("/elections", null)}
+                  controle={{ source: ELECTIONS_SOURCE.producteur, dateSource: ELECTIONS_VERIFIEES_LE, dateFait: c.date, textes: [c.fait, c.note] }}
                   rendu={ref => <EcheanceStory refCarte={ref} date={c.date} fait={c.fait} note={c.note} />} />
               ))}
             </View>

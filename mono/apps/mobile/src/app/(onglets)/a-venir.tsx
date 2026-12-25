@@ -184,6 +184,7 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
   const marges = useSafeAreaInsets();
   if (!g) return null;
   const heures = heuresDe(g);
+  const carte = pourPartage(g, resumes);
   const lien = g.url || (g.source && /^https:\/\//.test(g.source.url || "") ? g.source.url : null);
   const champ = (libelle: string, valeur?: string | null) => (valeur ? (
     <View style={{ gap: 2 }}><Text style={TYPO.micro}>{libelle}</Text><Text style={TYPO.corps}>{valeur}</Text></View>
@@ -194,7 +195,8 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>
           <PartagerCarte enTete etiquette={`Partager : ${g.titre}`}
-            rendu={ref => <AgendaStory refCarte={ref} {...pourPartage(g, resumes)} />} />
+            controle={{ source: carte.source, dateSource: g.source?.releve_le, dateFait: g.jour, textes: [carte.titre, carte.theme, carte.couvre, carte.cestQuoi, carte.explication] }}
+            rendu={ref => <AgendaStory refCarte={ref} {...carte} />} />
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
             style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
             <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />

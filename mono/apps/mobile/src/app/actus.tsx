@@ -13,8 +13,6 @@ import { Pression } from "../ui/pression";
 import { DateDonnee } from "../ui/fraicheur";
 import { Page, Question } from "../ui/page";
 import { SquelettesListe } from "../ui/squelette";
-import { PartagerCarte } from "../ui/partage/bouton-partage";
-import { CartePartage } from "../ui/partage/carte-partage";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { niveauTitre } from "../ui/titre";
 import { Repliable } from "../ui/repliable";
@@ -75,7 +73,6 @@ const numeroScrutin = (id: string) => /^scrutin-\d{4}-\d{2}-\d{2}-(\d+)$/.exec(i
 function ActuCarte({ x }: { x: Evt }) {
   /* Les sauts de ligne du fichier coupent des phrases : le texte est un seul paragraphe. */
   const texte = normaliserSautsDeLigne(x.axes || "").trim();
-  const source = x.srcn ? `Source : ${x.srcn}.` : "";
   return (
     <Carte>
       <View style={{ gap: PAS * 2 }}>
@@ -95,10 +92,7 @@ function ActuCarte({ x }: { x: Evt }) {
           </Pression>
         ) : null}
         {x.src ? <LienSortant url={x.src} texte={x.srcn || "Source officielle"} /> : null}
-        {x.src ? (
-          <PartagerCarte etiquette={`Partager : ${x.t}`}
-            rendu={ref => <CartePartage type="actu" refCarte={ref} titre={x.t} corps={texte} source={source} />} />
-        ) : null}
+        {/* 25/12/2026 (porteur) : aucune carte en image. Ce fil est choisi à la main et fait surtout de résultats de scrutins : la matière d'un tract. */}
       </View>
     </Carte>
   );

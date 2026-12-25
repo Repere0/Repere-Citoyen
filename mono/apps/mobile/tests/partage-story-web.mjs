@@ -20,6 +20,7 @@
 import { passerBienvenue } from "./_premier-lancement.mjs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { defautsDeCarte } from "../../../packages/core/src/cartes.js";
 import fs from "node:fs";
 
 let chromium;
@@ -32,6 +33,7 @@ if (CAPTURES) fs.mkdirSync(CAPTURES, { recursive: true });
 const echecs = [];
 const verifier = (ok, msg) => { console.log((ok ? "ok    " : "ECHEC ") + msg); if (!ok) echecs.push(msg); };
 
+const NOMS = Object.values((await (await fetch(BASE + "/data/deputes.json")).json()).deputes).filter(d => d.nom).map(d => `${d.prenom} ${d.nom}`);
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
 const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -109,13 +111,18 @@ async function controler(nom, rang = -1) {
     const hautSource = src ? src.getBoundingClientRect().top : Infinity;
     const chevauche = textes.filter(t => !t.closest('[data-testid="carte-source"]') && !t.closest('[data-testid="carte-pied"]'))
       .filter(t => t.getBoundingClientRect().bottom > hautSource + 1).map(t => t.textContent.trim().slice(0, 30));
-    return { logo, faibles, mots, horsZone, source, pied, marque, marqueEnHaut, adresseEntiere, chevauche };
+    return { tout: textes.map(t => t.textContent.trim()).join(" \n "), logo, faibles, mots, horsZone, source, pied, marque, marqueEnHaut, adresseEntiere, chevauche };
   });
   await p.evaluate(() => { const s = window.__story; document.getElementById("__story_style")?.remove(); s.c.removeAttribute("id"); s.c.setAttribute("style", s.style || ""); s.parent.insertBefore(s.c, s.suivant); });
   verifier(m.logo, `${nom} : logo present`);
   /* V34 bloc 4 : une carte story ne porte que le titre, une phrase, un visuel et la source. Plafond : 45 mots. */
   verifier(m.mots <= 55, `${nom} : ${m.mots} mots (au plus 55 : 45 pour le contenu, 10 pour le pied ajouté le 23/11/2026)`);
   verifier(!m.faibles.length, `${nom} : textes a 4,5:1 au moins${m.faibles.length ? " — faibles : " + JSON.stringify(m.faibles) : ""}`);
+  /* 25/12/2026 (porteur) : sur CHAQUE carte, la source ET sa date, la date du fait, rien d'interdit. On juge le texte dessiné, pas le code. */
+  const DATE = /\d{1,2}(er)? [a-zéû]+ 20\d\d/, nue = m.tout.replace(m.source, "");
+  verifier(/^Source : /.test(m.source) && DATE.test(m.source), `${nom} : la source porte un nom et une date (« ${m.source.slice(0, 70)} »)`);
+  verifier(/\b20\d\d\b/.test(nue), `${nom} : la date du fait est écrite hors de la source`);
+  { const d = defautsDeCarte({ source: m.source, dateSource: "2026-01-01", dateFait: "2026", textes: [m.tout] }, NOMS); verifier(!d.length, `${nom} : ni élu, ni parti, ni vote, ton neutre${d.length ? " — " + d.join(", ") + " : " + m.tout.slice(0, 160) : ""}`); }
   verifier(/source|définition/i.test(m.source), `${nom} : la source est écrite au-dessus du pied (« ${m.source.slice(0, 60)} »)`);
   /* Step Up (porteur, 25/11/2026) : la marque en haut, l'appel à l'action (invitation et adresse) en pied. */
   verifier(m.marque === "Repère" && m.marqueEnHaut, `${nom} : la marque est en haut de la carte (« ${m.marque} »)`);
@@ -130,9 +137,9 @@ await p.getByLabel(/Où habitez-vous/).fill("meaux");
 await p.getByRole("button", { name: /^Meaux,/ }).first().click();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 
-/* 0. Actualite locale de la semaine (ActuStory, D31) — sur Aujourd'hui */
+/* 0. Actualités : aucune carte (porteur, 25/12/2026). Le fil est choisi à la main et fait de résultats de scrutins. */
 await p.getByText("Cette semaine à Meaux").first().waitFor({ timeout: 10000 });
-await controler("actu");
+verifier(await p.getByRole("button", { name: /^Partager/ }).count() === 0, "actualité locale : aucune image à partager");
 
 
 /* 3. Calendrier (AgendaStory) */
@@ -182,6 +189,16 @@ for (const [i, attendu] of [/5 mars[\s\S]*inscription/, /11 avril[\s\S]*Premier 
   const c = await p.locator('[data-testid="carte-story"]').nth(i).textContent(); verifier(attendu.test(c) && /Date provisoire/.test(c) && /Service-public\.gouv\.fr/.test(c), `échéance ${i + 1} : la date, le fait, provisoire, la source`);
   await controler(`echeance-${i + 1}`, i);
 }
+
+/* La sixième carte : le quiz, une manche jouée jusqu'au bout. */
+await p.goto(BASE + "/quiz", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /^Partager mon score/ }).count()); i++) {
+  const suite = p.getByRole("button", { name: /^(Question suivante|Voir le résultat)$/ });
+  await ((await suite.count()) ? suite.first() : p.getByRole("radio").first()).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(300);
+}
+verifier(await p.getByRole("button", { name: /^Partager mon score/ }).count() === 1, "quiz : la manche se termine, le score se partage"); await controler("quiz");
+await p.goto(BASE + "/actus", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+verifier(await p.locator('[data-testid="carte-story"]').count() === 0, "actualités nationales : aucune image à partager");
 
 await b.close();
 console.log(echecs.length ? `${echecs.length} echec(s)` : "cartes de partage : zero echec");

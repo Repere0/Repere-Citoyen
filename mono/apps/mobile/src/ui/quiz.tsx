@@ -20,7 +20,7 @@ import { Animated, Easing, Modal, Pressable, ScrollView, Text, View } from "reac
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import { GLOSSAIRE } from "@repere/core";
+import { GLOSSAIRE, jourParis } from "@repere/core";
 import { mancheDuQuiz, TAILLE_MANCHE, type EntreeQuiz, type QuestionQuiz } from "../lib/quiz";
 import { POINTS_PAR_REPONSE_JUSTE, pointsAvantRangSuivant, RANGS, rangPour } from "@repere/core";
 import { useProfil } from "../lib/profil";
@@ -343,7 +343,8 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
             </Pressable>
             <View style={{ flex: 1 }}>
               <PartagerCarte etiquette={`Partager mon score : ${justes} sur ${total}`} libelle="Partager" icone="share-outline"
-                rendu={ref => <CartePartage type="quiz" refCarte={ref} rang={monRang.nom} score={{ justes, total }} />} />
+                controle={{ source: "Dictionnaire citoyen de Repère", dateSource: jourParis(new Date()), dateFait: jourParis(new Date()), textes: [monRang.nom, `${justes}/${total}`] }}
+                rendu={ref => <CartePartage type="quiz" refCarte={ref} jour={jourParis(new Date())} rang={monRang.nom} score={{ justes, total }} />} />
             </View>
           </View>
           <Text style={[TYPO.micro, { textAlign: "center" }]} testID="quiz-local">100 % local, aucune donnée collectée.</Text>

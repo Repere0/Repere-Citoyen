@@ -24,12 +24,9 @@ import { ageReleve, dateFr } from "@repere/core";
 import { actusFlux, chargerActuellesRss, chargerActusHebdo } from "../lib/donnees";
 import { Carte } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
-import { PartagerCarte } from "./partage/bouton-partage";
-import { CartePartage } from "./partage/carte-partage";
 import { ilYa } from "./fraicheur";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { de } from "@repere/core";
 
 type Entree = { titre?: string; resume?: string; source?: string; source_nom?: string };
 type Fichier = { semaine?: string; date_publication?: string; communes?: Record<string, Entree> };
@@ -94,9 +91,6 @@ export function CetteSemaineCommune({ insee, nom }: { insee: string; nom: string
         style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
         <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Source : {e!.source_nom || "page officielle"}</Text>
       </Pressable>
-      <PartagerCarte etiquette={`Partager l'actualité ${de(nom)}`}
-        rendu={ref => <CartePartage type="actu" refCarte={ref} etiquette={`Actualité locale · ${nom}`} titre={e!.titre as string} corps={e!.resume as string}
-          source={`Source : ${e!.source_nom || "page officielle"}, publiée par Repère le ${dateFr(date as string)}.`} />} />
     </View>
   ) : null;
   return (

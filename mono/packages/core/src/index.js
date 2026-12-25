@@ -63,3 +63,4 @@ export * from "./etat-donnees.js";
 export * from "./trois-chiffres.js";
 export * from "./explorer.js";
 export * from "./publication.js";
+export * from "./cartes.js";
