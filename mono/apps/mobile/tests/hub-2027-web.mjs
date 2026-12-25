@@ -7,7 +7,7 @@ let echecs = 0;
 const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
 const ligne = (i, plus = {}) => ({ id: "essai-" + i, prenom: "Essai", nom: "Fictif " + i, parrainages: 600 - i, url: "https://www.conseil-constitutionnel.fr/essai", statut: "officiel", ...plus });
 const nav = await chromium.launch();
-for (const [w, h] of [[390, 844], [1440, 900]]) {
+for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
   let liste = [];
   const ctx = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", timezoneId: "Europe/Paris" });
   await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "sombre", animationsReduites: true })));
@@ -20,7 +20,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   const a = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(900); };
   await a("/presidentielle-2027");
   ok(/11 avril 2027[\s\S]*25 avril 2027/.test(await page.getByTestId("hub-dates").innerText()), `${t} : les deux dates en tête`);
-  for (const [o, attendu] of [["Élection", /Pourquoi deux tours/], ["Voter", /5 mars 2027[\s\S]*À l'étranger[\s\S]*procuration/], ["Institutions", /Conseil constitutionnel/], ["Vérifier", /ministère de l'Intérieur/]]) {
+  for (const [o, attendu] of [["Élection", /Pourquoi deux tours/], ["Voter", /5 mars 2027[\s\S]*À l'étranger[\s\S]*procuration/], ["Pouvoirs", /Conseil constitutionnel/], ["Vérifier", /ministère de l'Intérieur/]]) {
     await page.getByRole("tab", { name: o, exact: true }).click(); await page.waitForTimeout(300);
     ok(await page.getByRole("tab").evaluateAll(l => l.every(e => e.getBoundingClientRect().height <= 60 && e.scrollWidth <= e.clientWidth + 1)) && await page.getByRole("tab", { name: o, exact: true }).evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size <= 2; }), `${t} : l'onglet « ${o} » tient sur une ligne`);
     ok(attendu.test(await page.locator('[data-testid^="hub-"]:not([data-testid="hub-dates"])').innerText()), `${t} : partie « ${o} »`);

@@ -28,7 +28,7 @@
       { "titre": "Absent ce jour-là : la procuration", "paragraphes": ["Vous pouvez confier votre vote à un autre électeur. La demande commence en ligne, puis se confirme le plus souvent devant un policier ou un gendarme. Faites-la dès que possible."],
         "liens": [{ "texte": "Faire une procuration", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R58939" }] }
     ] },
-    { "cle": "institutions", "titre": "Institutions", "sections": [
+    { "cle": "institutions", "titre": "Pouvoirs", "sections": [
       { "titre": "Le président de la République", "paragraphes": ["Il veille au respect de la Constitution et nomme le Premier ministre."] },
       { "titre": "Le gouvernement", "paragraphes": ["Dirigé par le Premier ministre, il conduit la politique du pays. L'Assemblée nationale peut le renverser."] },
       { "titre": "L'Assemblée nationale", "paragraphes": ["Au plus 577 députés, élus directement. Elle vote la loi et contrôle le gouvernement."] },
