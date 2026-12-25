@@ -343,9 +343,6 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
             </Pressable>
             <View style={{ flex: 1 }}>
               <PartagerCarte etiquette={`Partager mon score : ${justes} sur ${total}`} libelle="Partager" icone="share-outline"
-                /* 23/11/2026 (porteur, audit M5) : l'ancienne invitation était un défi comparatif (« peux-tu faire m. ? »), contraire à
-                   l'invariant 3 (« mieux » non). Le quiz invite à jouer, il ne compare personne. */
-                repli={`J'ai eu ${justes}/${total} au quiz civique de Repère. À ton avis ?`}
                 rendu={ref => <CartePartage type="quiz" refCarte={ref} rang={monRang.nom} score={{ justes, total }} />} />
             </View>
           </View>

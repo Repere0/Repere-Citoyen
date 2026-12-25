@@ -95,7 +95,6 @@ export function CetteSemaineCommune({ insee, nom }: { insee: string; nom: string
         <Text style={{ color: couleurs.lien, fontWeight: "500" }}>Source : {e!.source_nom || "page officielle"}</Text>
       </Pressable>
       <PartagerCarte etiquette={`Partager l'actualité ${de(nom)}`}
-        repli={`${nom} : ${e!.titre}. ${e!.resume} Source : ${e!.source}`}
         rendu={ref => <CartePartage type="actu" refCarte={ref} etiquette={`Actualité locale · ${nom}`} titre={e!.titre as string} corps={e!.resume as string}
           source={`Source : ${e!.source_nom || "page officielle"}, publiée par Repère le ${dateFr(date as string)}.`} />} />
     </View>

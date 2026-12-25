@@ -25,8 +25,8 @@ import { enfonce } from "../mouvement";
 
 type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
 
-export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
-  etiquette: string; repli: string; rendu: Rendu;
+export function PartagerCarte({ etiquette, rendu, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
+  etiquette: string; rendu: Rendu;
   libelle?: string;
   icone?: keyof typeof Ionicons.glyphMap;
   /* Le lien qui accompagne l'image ; par défaut, la page ouverte. */
@@ -37,12 +37,12 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
   const chemin = usePathname();
   const { choix } = useSelection();
   const adresse = lien ?? lienPublic(chemin, slugDe(choix ? choix.insee : null));
-  const { carte, partager, message } = usePartageStory(repli, adresse);
+  const { carte, partager, message } = usePartageStory(adresse);
   const [ouverte, setOuverte] = useState(false);
   /* Sur ordinateur (barre latérale, 1024 px et plus), la feuille est une fenêtre centrée ; sur téléphone, elle monte du bas. */
   const { width } = useWindowDimensions();
   const centree = width >= 1024;
-  const feuille = <Feuille rendu={rendu} repli={repli} lien={adresse} partager={partager} message={message} />;
+  const feuille = <Feuille rendu={rendu} lien={adresse} partager={partager} message={message} />;
   return (
     <>
           {enTete ? (
@@ -86,16 +86,16 @@ export function PartagerCarte({ etiquette, repli, rendu, libelle = "Partager", i
 }
 
 /* L'aperçu réduit de la carte, puis la rangée d'icônes et la phrase de résultat. */
-function Feuille({ rendu, repli, lien, partager, message }: {
-  rendu: Rendu; repli: string; lien: string; partager: (pour?: string) => Promise<void>; message: string;
+function Feuille({ rendu, lien, partager, message }: {
+  rendu: Rendu; lien: string; partager: (pour?: string) => Promise<void>; message: string;
 }) {
   const { width, height } = useWindowDimensions();
   const apercu = useRef<ComponentRef<typeof View>>(null);
   /* L'aperçu tient dans l'écran : la moitié de la hauteur au plus, 280 px de large au plus. */
   const largeur = Math.min(280, width - PAS * 16, (height * 0.5) * LARGEUR_CARTE / HAUTEUR_CARTE);
   const echelle = largeur / LARGEUR_CARTE;
-  /* X et WhatsApp : la première ligne du texte (le titre), puis l'adresse. */
-  const liens = Object.fromEntries((liensDePartage(repli.split("\n")[0], lien) as { reseau: string; url: string }[]).map(x => [x.reseau, x.url]));
+  /* X et WhatsApp : l'adresse seule (porteur, 25/12/2026). */
+  const liens = Object.fromEntries((liensDePartage(lien) as { reseau: string; url: string }[]).map(x => [x.reseau, x.url]));
   return (
     <View testID="feuille-partage" style={{ gap: PAS * 5, alignItems: "center" }}>
       <View role="img" accessible accessibilityLabel="Aperçu de la carte" style={{ width: largeur, height: largeur * HAUTEUR_CARTE / LARGEUR_CARTE, borderRadius: 16, overflow: "hidden" }}>

@@ -29,7 +29,7 @@ export default function Presidentielle2027() {
   const dates = ([["Premier tour", DATES.tour1], ["Second tour", DATES.tour2]] as [string, string][]).filter(([, d]) => joursAvant(d) >= 0);
   return (
     <Page colonnes={false}>
-      <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" source="Sources indiquées sous chaque information." /> }} />
+      <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
       <View style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
         {dates.length ? (

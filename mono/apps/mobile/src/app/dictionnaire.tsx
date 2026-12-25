@@ -71,7 +71,7 @@ export default function Dictionnaire() {
 
   return (
     <Page>
-      <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" source="Définitions vérifiées par Repère." /> }} />
+      <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" /> }} />
       <Question etiquette="Les mots de la vie publique" question="Dictionnaire"
         sous="Les mots de la vie publique, expliqués simplement. Des définitions courtes, exactes sur le plan institutionnel." />
       <>

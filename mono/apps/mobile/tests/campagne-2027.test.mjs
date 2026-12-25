@@ -1,7 +1,7 @@
 /* Candidatures déclarées (ADR 0038), présidentielles depuis 1965, dernière visite (ADR 0037). Porteur, 25/12/2026. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { faitsDuTour, parAnnee } from "../../../packages/core/src/presidentielles-passees.js";
 import { valideProfil } from "../../../packages/core/src/profil.js";
 import { nouveautes } from "../../../packages/core/src/alertes.js";
@@ -52,6 +52,24 @@ test("dernière visite : un jour, seulement avec un sujet choisi ; illisible ou 
 /* 25/12/2026 (porteur) : « interdit : bouton partager dans l'interface, carte de partage dessinée pour circuler, bouton Tweeter le vote de X ». */
 test("aucun écran d'un élu, d'un groupe, d'un vote ou d'un candidat ne propose de partager", () => {
   const ECRANS = ["app/elu.tsx", "app/senateur.tsx", "app/annuaire-fiche.tsx", "app/vote.tsx", "app/groupe.tsx", "app/scrutins.tsx", "app/candidats.tsx", "app/elus.tsx", "ui/votes-depute.tsx", "ui/questions-depute.tsx", "ui/candidats-declares.tsx", "ui/senat-travaux.tsx"];
-  const fautes = ECRANS.filter(f => /Share\.share|PartagerCarte|BoutonPartager|PartagerTexte|usePartageStory|navigator\.share|(twitter|x)\.com\/intent|wa\.me/.test(readFileSync(new URL("../src/" + f, import.meta.url), "utf8")));
+  const fautes = ECRANS.filter(f => /Share\.share|PartagerCarte|BoutonPartager|Partag(e|er)Texte|usePartageStory|navigator\.share|(twitter|x)\.com\/intent|wa\.me/.test(readFileSync(new URL("../src/" + f, import.meta.url), "utf8")));
   assert.deepEqual(fautes, []);
+});
+
+/* 25/12/2026 (porteur) : « le citoyen peut copier l'URL et composer son propre texte, mais Repère ne prépare jamais de texte pré-écrit ». */
+const SOURCES = readdirSync(new URL("../src", import.meta.url), { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => [f, readFileSync(new URL("../src/" + f, import.meta.url), "utf8")]);
+const sansNotes = t => t.replace(/\/\*[\s\S]*?\*\//g, "");
+test("aucun texte pré-écrit dans toute l'application : ni citation, ni tweet, ni phrase prête à coller", () => {
+  const LIBELLE = /(Copier|Partager|Tweeter) (la |le |ce |cette |un )?(citation|texte|phrase|message|tweet|vote|fiche)|(citation|tweet|message|texte) prêt|Tweeter/i;
+  assert.deepEqual(SOURCES.filter(([, t]) => LIBELLE.test(sansNotes(t))).map(([f]) => f), [], "libellé");
+  /* Le partage et la copie n'ont que ces deux portes, et elles ne connaissent que l'adresse de la page. */
+  const portes = SOURCES.filter(([, t]) => /Share\.share|\bshare\(\{|clipboard/.test(sansNotes(t))).map(([f]) => f).sort();
+  assert.deepEqual(portes, ["ui/partage/partager-texte.tsx", "ui/partage/partager.ts"]);
+  assert.deepEqual(SOURCES.filter(([, t]) => /partager(Chaine)?\(\{[^}]*(texte|message)/.test(sansNotes(t))).map(([f]) => f), [], "partager ne reçoit aucun texte");
+});
+test("« Copier le lien » reste au bas de chaque page, et sur le vote, le groupe, les élus et le Parlement", () => {
+  const lu = f => SOURCES.find(([x]) => x === f)[1];
+  assert.match(lu("ui/page.tsx"), /<PiedDePage/);
+  for (const f of ["ui/pied-de-page.tsx", "app/vote.tsx", "app/groupe.tsx", "app/elus.tsx", "app/scrutins.tsx"]) assert.match(lu(f), /<BoutonCopierLien/, f);
+  assert.match(lu("ui/partage/partager-texte.tsx"), /copier\(lienDeLaPage\(/);
 });

@@ -15,7 +15,6 @@ import { Page, Question } from "../ui/page";
 import { SquelettesListe } from "../ui/squelette";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { CartePartage } from "../ui/partage/carte-partage";
-import { messageActu } from "../ui/partage/messages";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { niveauTitre } from "../ui/titre";
 import { Repliable } from "../ui/repliable";
@@ -52,7 +51,7 @@ export default function Actus() {
   return (
     /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
     <Page sansDate>
-      <Stack.Screen options={{ title: "Actualités", headerRight: () => <BoutonPartageTexte titre="Actualités" chemin="actus" source="Source : sources officielles, indiquée sous chaque information." /> }} />
+      <Stack.Screen options={{ title: "Actualités", headerRight: () => <BoutonPartageTexte titre="Actualités" chemin="actus" /> }} />
       <Question etiquette="Au Parlement" question="Actualités"
         sous="Ce qu'ont publié les sources officielles." />
       {/* Invariant 9, D14 : jamais « mis à jour » ; la date du fil et son anciennete. */}
@@ -98,7 +97,6 @@ function ActuCarte({ x }: { x: Evt }) {
         {x.src ? <LienSortant url={x.src} texte={x.srcn || "Source officielle"} /> : null}
         {x.src ? (
           <PartagerCarte etiquette={`Partager : ${x.t}`}
-            repli={messageActu({ titre: x.t, source: x.srcn || "", lien: x.src })}
             rendu={ref => <CartePartage type="actu" refCarte={ref} titre={x.t} corps={texte} source={source} />} />
         ) : null}
       </View>

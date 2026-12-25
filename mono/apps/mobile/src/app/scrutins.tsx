@@ -11,6 +11,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { BoutonCopierLien } from "../ui/partage/partager-texte";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -47,7 +48,6 @@ import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
-import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
 
 type Resume = {
@@ -505,7 +505,7 @@ export default function Scrutins() {
   </>);
   const choisirQag = (uid: string) => { setQagSelection(uid); setQagDetail(null); };
 
-  const enTete = <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonPartageTexte titre="Le Parlement : les derniers votes" chemin="scrutins" source="Source : Assemblée nationale et Sénat, données ouvertes." /> }} />;
+  const enTete = <Stack.Screen options={{ title: "Le Parlement", headerRight: () => <BoutonCopierLien icone /> }} />;
   /* Questions au Gouvernement sur ordinateur (porteur, 08/12/2026) : une LISTE VERTICALE en accordéon (plus de
      carrousel horizontal). Ouverte, une question montre d'abord la Question, avec le nom du député, puis la Réponse. */
   const questionsBureau = !qagIndex ? (

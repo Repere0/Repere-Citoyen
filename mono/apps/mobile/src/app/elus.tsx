@@ -15,6 +15,7 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useBasSur } from "../ui/page";
 import { useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, View } from "react-native";
+import { BoutonCopierLien } from "../ui/partage/partager-texte";
 import { Entree } from "../ui/entree";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { correspondFlou, motsCible, motsRecherche } from "@repere/core";
@@ -36,7 +37,6 @@ import { groupeDe, useGroupes, type TableGroupes, GROUPE_INCONNU } from "../lib/
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
-import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { chaineDecision, memeNom, nomPropre, ordinal } from "@repere/core";
 import { useSelection } from "../lib/selection";
 import { useCommuneChoisie } from "../lib/useCommune";
@@ -171,7 +171,7 @@ export default function Elus() {
   const bas = useBasSur();
   return (
     <View style={{ flex: 1, backgroundColor: couleurs.sol }}>
-      <Stack.Screen options={{ title: "Élus", headerRight: () => <BoutonPartageTexte titre="Mes élus" chemin="elus" source="Sources officielles, indiquées sur chaque fiche." /> }} />
+      <Stack.Screen options={{ title: "Élus", headerRight: () => <BoutonCopierLien icone /> }} />
       <FlatList role="main"
         {...MARQUE_DEFILEMENT}
         data={etat === ETATS.SERVI && !absent ? trouves : []}

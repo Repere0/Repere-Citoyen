@@ -2,7 +2,7 @@
  *
  * Un seul bouton « Partager » par écran ouvre une feuille : l'aperçu de la carte, puis une rangée d'icônes
  * Instagram, TikTok, Snapchat, X, WhatsApp, Autres. Ce test vérifie l'action de chaque bouton :
- *   - X et WhatsApp : un lien de partage direct (twitter.com/intent/tweet, wa.me), avec le texte et le lien ;
+ *   - X et WhatsApp : un lien de partage direct (twitter.com/intent/tweet, wa.me), avec l'adresse seule ;
  *   - Instagram, TikTok, Snapchat : l'image PNG remise à la feuille de partage du téléphone quand il sait partager
  *     un fichier ; sinon (ordinateur) l'image est enregistrée et l'écran dit d'ouvrir l'application ;
  *   - Autres : la feuille de partage native.
@@ -59,11 +59,11 @@ for (const [nom, opts] of [["téléphone 390", { largeur: 390, telephone: true }
   verifier(tailles.length === 6 && tailles.every(t => t >= 48), `${nom} : cibles de 48 px au moins (${tailles.join(", ")})`);
 
   /* X et WhatsApp : un lien direct, dans un nouvel onglet. */
-  for (const [reseau, debut] of [["WhatsApp", "https://wa.me/?text="], ["X", "https://twitter.com/intent/tweet?text="]]) {
+  for (const [reseau, debut] of [["WhatsApp", "https://wa.me/?text="], ["X", "https://twitter.com/intent/tweet?url="]]) {
     await feuille.getByLabel(`Partager sur ${reseau}`, { exact: false }).first().click();
     await page.waitForTimeout(300);
     const url = await page.evaluate(() => window.__ouverts.pop() || "");
-    verifier(url.startsWith(debut) && /Meaux/.test(decodeURIComponent(url)) && /\/(finances|chez-vous)/.test(decodeURIComponent(url)) /* ordinateur : /finances mène à Ma commune (03/12/2026) */, `${nom} : ${reseau} ouvre son lien de partage, texte et adresse (${url.slice(0, 60)})`);
+    verifier(url.startsWith(debut) && !/\s|Meaux|€/.test(decodeURIComponent(url)) && /\/(finances|chez-vous)/.test(decodeURIComponent(url)) /* ordinateur : /finances mène à Ma commune (03/12/2026) */, `${nom} : ${reseau} ouvre son lien de partage, l'adresse seule (${url.slice(0, 60)})`);
   }
 
   /* Instagram : téléphone, l'image va à la feuille de partage ; ordinateur, elle est enregistrée et l'écran le dit. */
