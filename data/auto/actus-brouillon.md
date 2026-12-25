@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-25T16:01:30.997Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-25T17:59:35.869Z. **Non publié** : la publication automatique est désactivée (D82).
 
 Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
@@ -1867,23 +1867,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.villiers-sur-morin.fr/actualites/circulation-alternee-rue-du-bas-de-villiers/
   - Résumé : L’article circulation ALTERNÉE RUE DU BAS DE VILLIERS est apparu en premier sur Villiers sur Morin.
 
-## Voisenon (77528)
-
-- **[Vœux 2027] Belles fêtes de fin d’année**
-  - Date : 2026-12-24
-  - Lien : https://voisenon.fr/voeux-2027-belles-fetes-de-fin-dannee/
-  - Résumé : 
-
-- **Noël Fermeture**
-  - Date : 2026-12-21
-  - Lien : https://voisenon.fr/noel-fermeture/
-  - Résumé : 
-
-- **Chasse : Battue du 28/01/2027**
-  - Date : 2026-12-14
-  - Lien : https://voisenon.fr/chasse-battue-du-28-01-2027/
-  - Résumé : Madame, Monsieur, Lors de l’envoi des dates de chasse en forêt régionale de Bréviande, nous affichions sur notre site internet une battue prévue au 28 février 2027 sur le lot 2. Nous vous informons qu’il s’agit d’une erreur la battue étant prévue le 28 janvier 2027.
-
 ## Yèbles (77534)
 
 - **RÉUNION PUBLIQUE**
@@ -2994,23 +2977,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.brunoy.fr/actualite/un-quiz-pour-noel-une-surprise-a-gagner/
   - Résumé : Les petits Brunoyens âgés de 3 à 12 ans qui ont reçu une lettre du Père Noël par le biais de leur école ont l’opportunité de remporter un bon d’achat à utiliser à la librairie « Du Vol dans les Plumes ». Une lettre du Père Noël sera déposée dans les écoles à partir du 7 décembre, […] The post Un…
 
-## Buno-Bonnevaux (91121)
-
-- **Modernisation de l’éclairage public et réduction de la pollution lumineuse**
-  - Date : 2026-09-17
-  - Lien : https://buno-bonnevaux.fr/actualites/modernisation-de-leclairage-public-et-reduction-de-la-pollution-lumineuse
-  - Résumé : L’article Modernisation de l’éclairage public et réduction de la pollution lumineuse est apparu en premier sur Mairie de Buno-Bonnevaux.
-
-- **Fête de la betterave**
-  - Date : 2026-05-18
-  - Lien : https://buno-bonnevaux.fr/actualites/agenda/fete-de-la-betterave
-  - Résumé : L’article Fête de la betterave est apparu en premier sur Mairie de Buno-Bonnevaux.
-
-- **Création d’un city stade**
-  - Date : 2025-12-10
-  - Lien : https://buno-bonnevaux.fr/actualites/creation-dun-city-stade
-  - Résumé : L’article Création d’un city stade est apparu en premier sur Mairie de Buno-Bonnevaux.
-
 ## Cheptainville (91156)
 
 - **Vos droits, nos solutions pour vous accompagner**
@@ -3487,18 +3453,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Lien : https://www.saintmichelsurorge.fr/inscriptions-scolaires/
   - Résumé : Votre enfant est né en 2024 ? C’est le moment de procéder à sa première inscription à l’école, entre le 4 janvier […] L’article Inscriptions scolaires 2026-2027 est apparu en premier sur Ville de Saint-Michel-sur-Orge.
 
-## Saint-Sulpice-de-Favières (91578)
-
-- **A compter du 1er janvier 2023, les conditions d’accès aux déchèteries évoluent !**
-  - Date : 2022-12-20
-  - Lien : https://saint-sulpice-de-favieres.fr/a-compter-du-1er-janvier-2023-les-conditions-dacces-aux-decheteries-evoluent-pour-les-entreprises/
-  - Résumé : Nouvelles conditions d’accès aux déchèteries en 2023 POUR LES ENTREPRISES La loi dispose que les déchèteries publiques sont à l’usage des particuliers résidant sur le territoire d’une collectivité et, exceptionnellement, à l’usage des entreprises en respectant des règles strictes vis-à-vis des…
-
-- **Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir !**
-  - Date : 2022-08-09
-  - Lien : https://saint-sulpice-de-favieres.fr/notre-village-a-ete-classe-7eme-sur-14-au-concours-2022-le-village-prefere-des-francais-et-ses-habitants-souhaitent-la-bienvenue-a-ceux-qui-viennent-le-decouvrir/
-  - Résumé : L’article Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir ! est apparu en premier sur Mairie de Saint-Sulpice.
-
 ## Saulx-les-Chartreux (91587)
 
 - **La Communauté d’agglomération Paris-Saclay ouvre une consultation publique**
@@ -3532,23 +3486,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-30
   - Lien : https://www.savigny.org/actualites/travaux-ligne-c-preparez-votre-voyage/
   - Résumé : En décembre, des travaux et des adaptations de l’offre de transport entraîneront des perturbations sur la ligne C du RER. Retrouvez les dates des interruptions de circulation et les solutions alternatives pour préparer vos déplacements, notamment pendant les fêtes de fin d’année.
-
-## Le Val-Saint-Germain (91630)
-
-- **🗞️ La communication au Val Saint Germain**
-  - Date : 2025-10-04
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
-  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
-
-- **Affaire du Marais, suite !!!**
-  - Date : 2025-08-05
-  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
-  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
-
-- **🚨 Une partie du hameau du Marais en souffrance !**
-  - Date : 2025-07-06
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
-  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
 
 ## Varennes-Jarcy (91631)
 

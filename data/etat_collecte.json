@@ -1,5 +1,18 @@
 {
  "v": 1,
  "maj": "2026-12-25",
- "etapes": {}
+ "etapes": {
+  "comptes des communes non releves - le bloc fige du N/N/N reste en place": {
+   "message": "comptes des communes non releves - le bloc fige du 29/07/2026 reste en place",
+   "depuis": "2026-12-25",
+   "vu_le": "2026-12-25",
+   "jours": 1
+  },
+  "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run": {
+   "message": "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run",
+   "depuis": "2026-12-25",
+   "vu_le": "2026-12-25",
+   "jours": 1
+  }
+ }
 }
