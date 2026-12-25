@@ -1,0 +1,45 @@
+# Notes de fin d'année 2026 (brouillon)
+
+État au 25 décembre 2026. Base de travail pour le porteur, qui publie lui-même. Les chiffres viennent du dépôt et de la production ; ceux qui ne sont pas mesurés sont écrits comme tels.
+
+> **Avant d'écrire « dernière mise à jour de l'année »** : vérifier la ligne « Dernière collecte réussie » sur la page Couverture des données. Sans collecte réussie récente, parler de « ce qui a été construit cette année ».
+
+## Ce qui a été livré du 25 au 30 décembre
+
+- **Le manifeste** : huit principes, une page publique. L'engagement de neutralité pour 2027 et la charte de refus l'accompagnent.
+- **Présidentielle 2027** : les dates, les démarches pour voter, les pouvoirs du président, où vérifier une information. 34 candidatures déclarées et 3 retraits, chacun avec sa date et sa source. Ni photo, ni programme, ni sondage.
+- **Présidentielles passées** : la participation depuis 1965.
+- **Députés** : les votes publiés de chaque député, où qu'il soit élu. Un message exact quand une donnée manque.
+- **Portraits** : 737 photos relues une à une, 32 écartées parce qu'elles montraient un logo, une affiche ou une scène de campagne.
+- **Qui décide** : neuf sujets de la vie courante, et l'échelon responsable.
+- **Aides et consultations** : une sélection d'aides de la Région Île-de-France et les consultations nationales ouvertes.
+- **Paris** : 17 unités (Paris Centre et les 16 autres arrondissements), leurs élus et leurs budgets votés de 2023.
+- **Couverture des données** : pour chaque commune, ce que Repère a trouvé et ce qui manque.
+- **Dernière visite** : ce qui a été publié depuis, seulement si un sujet d'alerte est choisi. La date reste sur l'appareil.
+- **Collecte** : quatre défauts corrigés après une panne le 25 décembre. Voir plus bas.
+
+## Chiffres, avant et après
+
+| | 24 décembre | 25 décembre |
+|---|---|---|
+| Communes couvertes | 1 266, Île-de-France | inchangé |
+| Familles de données suivies | 25 | 26 |
+| Candidatures déclarées sourcées | aucune | 34 |
+| Portraits relus à la main | non tenu | 737 |
+
+## Ce qui n'a pas marché
+
+Le 25 décembre, une collecte a été coupée à trente minutes, et une autre a publié ses fichiers sans pouvoir les enregistrer. La collecte dispose maintenant d'une heure, repart de la dernière version du code, et ne publie plus rien sans enregistrement. Une page montre la date de la dernière collecte réussie.
+
+## Ce qui reste pour 2027
+
+- Fin janvier : relire les dates de vote et les délais une fois le décret publié.
+- Chaque semaine : relire la liste des candidatures. En mars : passer à la liste officielle du Conseil constitutionnel.
+- Janvier : rapports et commissions des députés (#284).
+- Faire relire par un juriste deux points de la charte (nom et étiquette des candidats, dixième point).
+- Transports et logement : à reprendre quand les licences seront confirmées.
+- Non vérifiés à ce jour : Safari sur iPhone, lecteurs d'écran.
+
+## Message de bonne année (proposition)
+
+> En 2026, Repère a appris à répondre à deux questions pour chaque commune d'Île-de-France : qui décide, et où va l'argent. Chaque chiffre garde sa source et sa date. Il reste des trous dans les données publiques, et nous les montrons. En 2027, vous voterez. Repère continuera de montrer des faits, sans dire quoi en penser. Bonne année.
