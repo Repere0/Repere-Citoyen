@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { dateFr } from "@repere/core";
 import { LienSortant } from "../lib/composants";
-import { textePublic, type CleTexte } from "../lib/textes-publics";
+import { textePublic, type CleTexte, type SectionTexte } from "../lib/textes-publics";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { Page, Question } from "./page";
@@ -18,6 +18,23 @@ function Entree({ signe, texte }: { signe: string; texte: string }) {
   );
 }
 
+/* Les sections d'un texte, partagées avec le hub Présidentielle 2027. */
+export function SectionsTexte({ sections }: { sections: SectionTexte[] }) {
+  return (
+    <>
+      {sections.map(s => (
+        <View key={s.titre} style={{ gap: PAS * 2 }}>
+          <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>
+          {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
+          {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
+          {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
+          {s.liens?.map(l => <LienSortant key={l.url} url={l.url} texte={l.texte} />)}
+        </View>
+      ))}
+    </>
+  );
+}
+
 export function PageTexte({ cle }: { cle: CleTexte }) {
   useTheme();
   const t = textePublic(cle);
@@ -27,15 +44,7 @@ export function PageTexte({ cle }: { cle: CleTexte }) {
       <View testID={`texte-${cle}`} style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={t.etiquette} question={t.titre} />
         {t.intro.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
-        {t.sections.map(s => (
-          <View key={s.titre} style={{ gap: PAS * 2 }}>
-            <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>
-            {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
-            {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
-            {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
-            {s.liens?.map(l => <LienSortant key={l.url} url={l.url} texte={l.texte} />)}
-          </View>
-        ))}
+        <SectionsTexte sections={t.sections} />
         <Text style={TYPO.micro}>{`Texte mis à jour le ${dateFr(t.maj)}.`}</Text>
       </View>
     </Page>

@@ -117,5 +117,17 @@ test("présidentielle — siteCampagne : facultatif, https seulement, et le fich
   assert.equal(candidatValide({ ...base, siteCampagne: "" }), false);
   const vrais = JSON.parse(fs.readFileSync(path.join(VRAI, "candidats.json"), "utf8")).candidats;
   assert.equal(vrais.filter(candidatValide).length, vrais.length);
-  assert.ok(vrais.some(c => c.siteCampagne), "au moins un site de campagne relevé");
+  /* 25/12/2026 (porteur) : plus aucune candidature déclarée, ni parti, photo, site de campagne ou programme. */
+  for (const c of vrais) assert.deepEqual(Object.keys(c).filter(k => !["id", "prenom", "nom", "parrainages", "url", "statut"].includes(k)), [], c.id);
+});
+
+test("liste officielle : complète ou rien ; l'ordre publié ; jamais un parti, une photo ou un site de campagne", async () => {
+  const { lireCandidatsOfficiels } = await import("../packages/core/src/presidentielle.js");
+  const c = (id, p, plus = {}) => ({ id, prenom: "Prénom", nom: "Nom-" + id, parrainages: p, url: "https://www.conseil-constitutionnel.fr/decision/x", statut: "officiel", ...plus });
+  assert.deepEqual(lireCandidatsOfficiels(null), []); assert.deepEqual(lireCandidatsOfficiels({ candidats: [] }), []);
+  const l = lireCandidatsOfficiels({ candidats: [c("z", 520, { parti: "P", siteCampagne: "https://x.fr", photo: "y" }), c("a", 900)] });
+  assert.deepEqual(l.map(x => x.id), ["z", "a"], "ni alphabet, ni nombre de parrainages : l'ordre de la liste");
+  assert.deepEqual(Object.keys(l[0]).sort(), ["id", "nom", "parrainages", "prenom", "url"]);
+  for (const faux of [{ statut: "declare" }, { parrainages: 499 }, { parrainages: undefined }, { url: "https://candidat.fr/" }, { url: "https://www.conseil-constitutionnel.fr.exemple.fr/" }])
+    assert.deepEqual(lireCandidatsOfficiels({ candidats: [c("a", 600), c("b", 700, faux)] }), [], JSON.stringify(faux));
 });

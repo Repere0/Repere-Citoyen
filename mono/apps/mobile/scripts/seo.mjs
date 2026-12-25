@@ -12,6 +12,7 @@
  * tout. Un aperçu indexé ferait concurrence au vrai site avec des pages non relues. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import HUB from "../src/lib/hub-2027.json" with { type: "json" };
 import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
@@ -22,7 +23,8 @@ export const PAGES = [
   { chemin: "chez-vous", pied: "Sources : OFGL, DGCL, ministère de l'Intérieur, Assemblée nationale", titre: "Ma commune", description: "Ce qui se passe chez vous : budget, élus, projets et votes, avec leurs sources officielles." },
   { chemin: "scrutins", pied: "Sources : Assemblée nationale et Sénat", titre: "Les votes du Parlement", description: "Les scrutins de l'Assemblée nationale et du Sénat : ce qui a été voté, par qui, avec le lien vers le texte officiel." },
   { chemin: "a-venir", pied: "Sources : Agendas de l'Assemblée nationale et du Sénat", titre: "Le calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
-  { chemin: "presidentielle-2027", pied: "Sources : Service public et Conseil constitutionnel", titre: "Présidentielle 2027", description: "Les dates, les règles et les étapes de l'élection présidentielle de 2027, d'après le service public et le Conseil constitutionnel." },
+  { chemin: "presidentielle-2027", pied: HUB.pied, titre: HUB.titre, description: HUB.description },
+  { chemin: "candidats", pied: "Source : Conseil constitutionnel, après publication", titre: "Candidats et parrainages", description: "La liste officielle des candidats à la présidentielle de 2027, dès sa publication par le Conseil constitutionnel. Aucun programme, aucun commentaire." },
   { chemin: "elections", pied: "Source : Service public", titre: "Quand voter, et comment", description: "Les dates des élections, l'inscription sur les listes, la procuration et le bureau de vote, d'après le service public. Aucun candidat, aucune opinion." },
   { chemin: "dictionnaire", pied: "Sources : Textes et sites officiels", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
   { chemin: "quiz", pied: "Dictionnaire citoyen de Repère", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },

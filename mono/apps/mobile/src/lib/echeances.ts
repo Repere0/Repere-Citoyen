@@ -14,7 +14,7 @@ const presidentielle = ELECTIONS.find(e => e.type === "presidentielle")?.date ??
 
 export const ECHEANCES_ELECTION: Echeance[] = [
   { date: INSCRIPTION.limite, fait: "Dernier jour pour s'inscrire sur les listes électorales, sauf cas particuliers", source: { nom: SP, url: INSCRIPTION.url } },
-  { date: "2027-04-01", fait: "Dernier jour pour s'inscrire dans les cas particuliers, par exemple après 18 ans ou une naturalisation", source: { nom: SP, url: INSCRIPTION.url } },
+  { date: INSCRIPTION.cas, fait: "Dernier jour pour s'inscrire dans les cas particuliers, par exemple après 18 ans ou une naturalisation", source: { nom: SP, url: INSCRIPTION.url } },
   { date: presidentielle, fait: "Élection présidentielle : premier tour", source: { nom: SP, url: ELECTIONS_SOURCE.url } },
   { date: SECOND_TOUR, fait: "Élection présidentielle : second tour", source: { nom: SP, url: ELECTIONS_SOURCE.url } },
   { date: null, fait: "Clôture des parrainages des candidats", source: INFO },

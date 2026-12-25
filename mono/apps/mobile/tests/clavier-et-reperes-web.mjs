@@ -5,7 +5,7 @@
 import { chromium } from "playwright";
 const URL_ = process.argv[2] || "http://localhost:8811";
 const ECRANS = ["/", "/chez-vous", "/finances", "/qui-decide", "/a-venir", "/outils", "/scrutins", "/elus", "/dictionnaire", "/recherche", "/sources", "/reglages", "/presidentielle-2027",
-  "/repere-du-jour", "/quiz", "/demarches", "/elections", "/manifeste", "/charte-de-refus", "/faq", "/a-propos", "/explorer", "/actus", "/senat-travaux", "/argent", "/pour-vous", "/semaine", "/confort-lecture"];
+  "/repere-du-jour", "/quiz", "/demarches", "/elections", "/manifeste", "/charte-de-refus", "/neutralite-2027", "/candidats", "/faq", "/a-propos", "/explorer", "/actus", "/senat-travaux", "/argent", "/pour-vous", "/semaine", "/confort-lecture"];
 const b = await chromium.launch(); let rouge = 0;
 const dire = (ok, t) => { console.log(`${ok ? "ok" : "ECHEC"} ${t}`); if (!ok) { rouge++; if (process.env.GITHUB_ACTIONS) console.log(`::error title=clavier et repères::${t}`); } };
 const ouvrir = async (largeur, hauteur, mode, plus = {}) => {

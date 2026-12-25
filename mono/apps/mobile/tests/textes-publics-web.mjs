@@ -13,6 +13,8 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
   const a = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(800); };
   await a("/manifeste"); ok(await page.getByRole("heading", { name: /^[1-8]\. / }).count() === 8, `${t} : huit principes, un titre chacun`);
   if (CAP) await page.screenshot({ path: `${CAP}/manifeste-${w}.png`, fullPage: true });
+  await a("/neutralite-2027"); const n = await page.getByTestId("texte-neutralite-2027").innerText();
+  ok(/Ce que Repère fait[\s\S]*Ce que Repère refuse[\s\S]*Comment Repère corrige[\s\S]*Si un candidat cite Repère/.test(n), `${t} : l'engagement de neutralité, en entier`);
   await a("/charte-de-refus"); const c = await page.getByTestId("texte-charte-de-refus").innerText();
   ok(/9\./.test(c) && !/10\./.test(c) && /juriste avant sa publication définitive/.test(c), `${t} : neuf refus, le dixième à part`);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${t} : rien ne déborde`);

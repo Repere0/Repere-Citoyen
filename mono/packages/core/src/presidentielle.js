@@ -55,3 +55,14 @@ export function lirePresidentielle(brut) {
     ecartes: c.ecartes + d.ecartes + m.ecartes + (m.gardes.length - meetings.length),
   };
 }
+
+/* LA LISTE OFFICIELLE (porteur, 25/12/2026). Une ligne n'est affichée que si elle est complète et mène au Conseil constitutionnel ou au
+   Journal officiel. Une ligne mal formée retire TOUTE la liste : en montrer une partie avantagerait ceux qui restent. Un champ de plus (parti, photo,
+   site de campagne) n'est jamais rendu. L'ordre est celui du fichier, donc de la liste officielle. */
+const ADRESSE_OFFICIELLE = /^https:\/\/(www\.)?(conseil-constitutionnel\.fr|legifrance\.gouv\.fr|presidentielle2027\.conseil-constitutionnel\.fr)\//;
+export function lireCandidatsOfficiels(fichier) {
+  const liste = fichier && Array.isArray(fichier.candidats) ? fichier.candidats : [];
+  const bon = c => !!c && c.statut === "officiel" && texte(c.id) && texte(c.prenom) && texte(c.nom) && Number.isInteger(c.parrainages) && c.parrainages >= 500 && ADRESSE_OFFICIELLE.test(c.url || "");
+  if (!liste.length || !liste.every(bon)) return [];
+  return liste.map(({ id, prenom, nom, parrainages, url: adresse }) => ({ id, prenom, nom, parrainages, url: adresse }));
+}

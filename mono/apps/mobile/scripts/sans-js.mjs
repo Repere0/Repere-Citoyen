@@ -10,6 +10,8 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
+import DATES from "../src/lib/elections-dates.json" with { type: "json" };
+import HUB from "../src/lib/hub-2027.json" with { type: "json" };
 import { jourParis, minuteParis, rendezVous } from "../../../packages/core/src/aujourdhui.js";
 import { phraseAgendaAncien, regrouperParJour, titreEnClair } from "../../../packages/core/src/calendrier.js";
 import { dateFr, heureFr, jourFr } from "../../../packages/core/src/format.js";
@@ -29,7 +31,7 @@ const STYLE = "<style>#ouverture,#root{display:none!important}html,body{position
 
 const ecrite = (maintenant, suite) => { const m = minuteParis(maintenant); return `<p>Page écrite le ${echapper(jourFr(m))} à ${echapper(insecable(heureFr(m)))}, heure de Paris. Elle ne se met pas à jour toute seule : ${suite}.</p>`; };
 /* Les seules pages reliées entre elles. Aucune ne porte une commune (invariant 2). */
-const NAVIGATION = `<nav aria-label="Pages lisibles sans JavaScript"><a href="/">Accueil</a><a href="/a-venir">Calendrier</a><a href="/scrutins">Parlement</a><a href="/dictionnaire">Dictionnaire</a><a href="/manifeste">Manifeste</a><a href="/charte-de-refus">Ce que Repère refuse</a></nav>`;
+const NAVIGATION = `<nav aria-label="Pages lisibles sans JavaScript"><a href="/">Accueil</a><a href="/a-venir">Calendrier</a><a href="/scrutins">Parlement</a><a href="/dictionnaire">Dictionnaire</a><a href="/manifeste">Manifeste</a><a href="/charte-de-refus">Nos refus</a><a href="/neutralite-2027">Neutralité 2027</a><a href="/presidentielle-2027">Présidentielle 2027</a></nav>`;
 const PIED = `<p>Repère a besoin de JavaScript pour afficher votre commune, les votes et les budgets. Activez-le dans les réglages de votre navigateur, puis rechargez la page.</p>${NAVIGATION}</main>`;
 const source = (s, releve, texte) => `<p>${echapper(s.producteur_affiche || s.producteur || "Producteur non écrit")}, licence : ${echapper(s.licence || "non précisée")}, relevé par Repère le ${echapper(releve ? dateFr(releve) : "(date non écrite)")}. ${lien(s.url, texte)}</p>`;
 
@@ -145,6 +147,11 @@ export function textePublic(t) {
     + `<p>Texte mis à jour le ${echapper(dateFr(t.maj))}.</p>` + PIED;
 }
 
+/* LE HUB PRÉSIDENTIELLE 2027 : ses quatre parties à la suite, les dates prises dans elections-dates.json. */
+export const datesDansTexte = t => t.replace(/\{(\w+)\}/g, (_, c) => { if (!DATES[c]) throw new Error(`date inconnue : ${c}`); return dateFr(DATES[c]); });
+/* Les accolades de JSON ne ressemblent jamais à « {mot} » : le remplacement ne touche que le texte. */
+export const hub2027 = () => { const h = JSON.parse(datesDansTexte(JSON.stringify(HUB))); return textePublic({ ...h, sections: h.parties.flatMap(p => p.sections) }); };
+
 const lecteur = dist => f => { const c = join(dist, "data", f); if (!existsSync(c)) return null; try { return JSON.parse(readFileSync(c, "utf8")); } catch { return null; } };
 export function contenusSansJs(dist, { maintenant = new Date() } = {}) {
   const lire = lecteur(dist), cat = lire("scrutins.json"), senateurs = lireSenateurs(lire).liste;
@@ -153,6 +160,7 @@ export function contenusSansJs(dist, { maintenant = new Date() } = {}) {
     "a-venir": calendrier({ agendaAN: lire("agenda-an.json"), cal: lire("calendrier-senat.json"), maintenant }),
     scrutins: parlement({ cat, senateurs, maintenant }),
     dictionnaire: dictionnaire({ maintenant }),
+    "presidentielle-2027": hub2027(),
     ...Object.fromEntries(Object.entries(TEXTES).map(([cle, t]) => [cle, textePublic(t)])),
   };
 }

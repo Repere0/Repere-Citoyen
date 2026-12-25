@@ -8,7 +8,10 @@
  *   - législatives : aucune date fixée à cette date (LCP). Le brief indiquait « juin 2027 » : non vérifié,
  *     donc non écrit. Les élections passées (municipales 2026, sénatoriales 2026) ne sont pas listées.
  * À reverifier avant chaque publication : une date peut être fixée par décret. */
-export const ELECTIONS_VERIFIEES_LE = "2026-12-24";
+import DATES from "./elections-dates.json";
+
+/* 25/12/2026 : les dates vivent dans elections-dates.json, lu aussi par les pages écrites à la construction (scripts/sans-js.mjs). */
+export const ELECTIONS_VERIFIEES_LE = DATES.verifieLe;
 export const ELECTIONS_SOURCE = {
   producteur: "Service-public.gouv.fr",
   url: "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr",
@@ -26,18 +29,18 @@ export const DEMARCHES = [
 ];
 
 /* Le second tour et la date limite d'inscription vivent ici, avec le premier tour : une seule adresse à corriger. */
-export const SECOND_TOUR = "2027-04-25";
-export const INSCRIPTION = { limite: "2027-03-05", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" };
+export const SECOND_TOUR = DATES.tour2;
+export const INSCRIPTION = { limite: DATES.inscription, cas: DATES.inscriptionCas, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" };
 export const STATUT_DATES = "Dates annoncées par l'Élysée le 23 décembre 2026, une semaine plus tôt que prévu. Le décret qui les fixe n'est pas encore publié.";
 
 export type Election = { date: string | null; type: "presidentielle" | "legislatives"; titre: string; description: string };
 
 export const ELECTIONS: Election[] = [
   {
-    date: "2027-04-11",
+    date: DATES.tour1,
     type: "presidentielle",
     titre: "Élection présidentielle : premier tour",
-    description: "Premier tour le dimanche 11 avril 2027. Second tour le dimanche 25 avril 2027. Dans plusieurs territoires d'outre-mer, le vote a lieu les samedis 10 et 24 avril 2027 pour tenir compte du décalage horaire.",
+    description: "Dans plusieurs territoires d'outre-mer, le vote a lieu la veille, le samedi, pour tenir compte du décalage horaire.",
   },
   {
     date: null,

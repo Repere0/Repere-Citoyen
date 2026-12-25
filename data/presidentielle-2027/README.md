@@ -4,6 +4,13 @@ Quatre fichiers lus par l'application (`candidats.json`, `debats.json`, `meeting
 schéma dans `mono/packages/core/src/types/elections.ts`. Un fichier vide est un état normal :
 l'application dit alors l'absence. `sources.json` n'est jamais publié.
 
+## Décision du porteur, 25 décembre 2026 (elle remplace les suivantes)
+
+Les 25 candidatures déclarées ne sont plus publiées. Interdits sur un candidat : parti, photo, biographie, programme, site de campagne. Quand le
+Conseil constitutionnel aura publié la liste, chaque ligne de `candidats.json` porte `id`, `prenom`, `nom`, `parrainages` (nombre validé, tel que
+publié), `url` (Conseil constitutionnel ou Légifrance) et `statut: "officiel"`, **dans l'ordre de la liste officielle**. Une seule ligne mal formée
+retire toute la liste de l'écran (`lireCandidatsOfficiels`, `@repere/core`).
+
 ## Décisions du porteur, 10 novembre 2026
 
 > **Exception du 12/11/2026 (porteur)** : `candidats.json` porte des **candidatures déclarées** (`statut: "declare"`),

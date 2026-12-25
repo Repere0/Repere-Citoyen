@@ -13,7 +13,8 @@ import { BoutonCopierLien } from "./partage/partager-texte";
    du téléphone (1 280 px, ADR 0026, 6 px de marge) et le quiz (sans défiler). On les y trouve par Réglages. */
 export const TEXTES_PIED = [
   { chemin: "/manifeste", texte: "Manifeste", ouvrir: () => router.push("/manifeste") },
-  { chemin: "/charte-de-refus", texte: "Ce que Repère refuse", ouvrir: () => router.push("/charte-de-refus") },
+  { chemin: "/charte-de-refus", texte: "Nos refus", ouvrir: () => router.push("/charte-de-refus") },
+  { chemin: "/neutralite-2027", texte: "Neutralité 2027", ouvrir: () => router.push("/neutralite-2027") },
 ];
 export function LiensTextes() {
   const ici = usePathname();

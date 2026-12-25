@@ -217,6 +217,7 @@ jobs:
           p apps/mobile/tests/elections-web.mjs http://localhost:8811
           p apps/mobile/tests/elections-page-web.mjs http://localhost:8811
           p apps/mobile/tests/textes-publics-web.mjs http://localhost:8811
+          p apps/mobile/tests/hub-2027-web.mjs http://localhost:8811
           p apps/mobile/tests/echeances-web.mjs http://localhost:8811
           p apps/mobile/tests/partage-texte-web.mjs http://localhost:8811
           p apps/mobile/tests/partage-image-web.mjs http://localhost:8811
