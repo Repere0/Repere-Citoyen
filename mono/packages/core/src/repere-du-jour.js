@@ -314,10 +314,11 @@ export function suiteDuFait(fait) {
 /* Les liens de partage vers un réseau : une simple adresse, ouverte seulement quand le lecteur la touche. Aucun
    module de ces réseaux n'est chargé dans l'application (aucun traceur, invariant 2). Instagram et Snapchat n'ont
    pas d'adresse de ce genre pour un texte : ils passent par la feuille de partage du téléphone, avec l'image. */
-export function liensDePartage(texte, lien) {
-  const t = encodeURIComponent(texte), l = lien ? encodeURIComponent(lien) : "";
+export function liensDePartage(lien) {
+  /* 25/12/2026 (porteur) : l'adresse seule. Aucun message prêt à envoyer. */
+  const l = encodeURIComponent(lien);
   return [
-    { reseau: "X", url: `https://twitter.com/intent/tweet?text=${t}${l ? `&url=${l}` : ""}` },
-    { reseau: "WhatsApp", url: `https://wa.me/?text=${encodeURIComponent(lien ? `${texte} ${lien}` : texte)}` },
+    { reseau: "X", url: `https://twitter.com/intent/tweet?url=${l}` },
+    { reseau: "WhatsApp", url: `https://wa.me/?text=${l}` },
   ];
 }

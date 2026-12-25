@@ -171,11 +171,6 @@ export default function ChezVous() {
                 {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
                 {maire ? <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} /> : null}
               </>}
-              partage={{
-                titre: `Les dépenses ${de(nom)}`,
-                texte: `À ${nom}, ${d.exercice.an}, la commune a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant. Le maire propose ce budget ; le conseil municipal le vote.`,
-                source: srcComptesPublies(d),
-              }}
               suite={{ texte: "Où va cet argent ?", onPress: () => router.navigate("/finances") }}
               /* 10/12/2026 (porteur, P1) : l'Explorateur à côté du chiffre qu'il compare, sans hauteur ajoutée (l'accueil
                  de Melun est à 1 683 px pour 1 688 : une carte de plus le ferait passer à environ 1 760). */

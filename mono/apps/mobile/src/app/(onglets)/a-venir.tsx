@@ -43,8 +43,7 @@ import { PastilleSource } from "../../ui/source";
 import { Depli } from "../../ui/visuels";
 import { PartagerCarte } from "../../ui/partage/bouton-partage";
 import { AgendaStory, type RendezVousPartage } from "../../ui/partage/variantes/agenda.story";
-import { messageAgenda } from "../../ui/partage/messages";
-import { BoutonPartageTexte, ligneSource } from "../../ui/partage/partager-texte";
+import { BoutonPartageTexte } from "../../ui/partage/partager-texte";
 import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
@@ -195,7 +194,6 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>
           <PartagerCarte enTete etiquette={`Partager : ${g.titre}`}
-            repli={messageAgenda({ titre: g.titre, quand: [jourFr(g.jour), g.institution].filter(Boolean).join(", "), lien })}
             rendu={ref => <AgendaStory refCarte={ref} {...pourPartage(g, resumes)} />} />
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
             style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
@@ -347,8 +345,7 @@ export default function AVenir() {
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir"
-            source={lues.map(x => ligneSource({ producteur: x.source.producteur_affiche || x.source.producteur, maj: x.source.releve_le })).filter(Boolean).join(" ")} /></DroiteEnTete> }} />
+          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir" /></DroiteEnTete> }} />
           {/* En-tête compact (porteur, 09/11/2026) : le titre, une ligne qui dit que l'agenda est national,
               puis directement la frise des jours. */}
           {/* 16/12/2026 (brief UI/UX, chantier 2) : un titre et une ligne ; « Ce qui a été publié cette semaine » descend avec

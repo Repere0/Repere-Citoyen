@@ -14,8 +14,8 @@ import { VoirAussi } from "./voir-aussi";
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useEffect, useState } from "react";
-import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
-import { anneeDuLien, lienBloc } from "../lib/adresse-web";
+import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
+import { anneeDuLien } from "../lib/adresse-web";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { tendanceDepenses,
   chiffresComptes, repartitionDepenses, etatDette, comptesAbsents, comptesIncoherents, comptesInsuffisants, diffEuros, eurosArrondis,
@@ -33,7 +33,7 @@ import { Onglets } from "../ui/stitch";
 import { AvecDonnees, Page, Question, insecable } from "../ui/page";
 import { phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
 import { BulleSource, PastilleSource } from "../ui/source";
-import { BoutonPartageTexte, ligneSource } from "../ui/partage/partager-texte";
+import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { PartageBudget } from "./partage/partage-budget";
 import { Resume } from "../ui/resume";
 import { ExplicationBudget } from "./resume-clair";
@@ -185,10 +185,6 @@ export default function Argent() {
       const ch = ex ? chiffresComptes(ex.ex) : null;
       const repartition = ex ? repartitionDepenses(ex.ex) : null;
       const hab = ex ? parHabitant(ex.ex) : null;
-      /* « Copier la citation » (V1.1) : la phrase du chiffre principal, et le lien profond de son année. */
-      const citationBudget = ex && hab && hab.depenses !== null && Platform.OS === "web"
-        ? { phrase: `Dépenses ${ex.an} ${de(nom)} : ${hab.depenses.toLocaleString("fr-FR")} € par habitant et par an.`, lien: lienBloc(choixInsee, ex.an) }
-        : ex && hab && hab.depenses !== null ? { phrase: `Dépenses ${ex.an} ${de(nom)} : ${hab.depenses.toLocaleString("fr-FR")} € par habitant et par an.` } : undefined;
       /* V54 : tendance par habitant d'un exercice a l'autre (calcul Repere, annonce comme tel).
          Absente si l'exercice precedent n'est pas publie (exercicePrecedent renvoie null). */
       const precedent = ex && d.fiche && d.fiche.comptes ? exercicePrecedent(d.fiche.comptes, ex.an) : null;
@@ -232,11 +228,11 @@ export default function Argent() {
           {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
               jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
           <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null
-            ? <PartageBudget nom={nom} exercice={ex} srcComptes={d.srcComptes} producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} />
-            : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" source={ligneSource(d.srcComptes)} />}</DroiteEnTete> }} />
+            ? <PartageBudget nom={nom} exercice={ex} producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} />
+            : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           {/* 23/12/2026 (porteur) : la date et la source des comptes passent dans une bulle, sur la ligne du titre. L'année reste écrite sur le chiffre. */}
-          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" citation={citationBudget} source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
+          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
@@ -302,12 +298,12 @@ export default function Argent() {
                       {rap(/investir/) ? <Text style={TYPO.corps}>{rap(/investir/)?.d}</Text> : null}
                     </Depli>
                   ) : null}
-                  <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptes(d)} />
                 </View>
                 ) : null}
                 {/* 16/12/2026 (porteur, chantier 2) : une seule pastille de source par carte. Dans la vue « 100 € », celle de la
                     répartition (comptes OFGL et calcul Repère) dit déjà la source du chiffre héros. */}
-                {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? null : <PastilleSource source={srcComptesPublies(d)} citation={citationBudget} />}
+                {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? null : <PastilleSource source={srcComptesPublies(d)} />}
                 {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
               </Carte>
 
@@ -356,7 +352,7 @@ export default function Argent() {
                     <BarrePart part={ch.partImpots} libelle="Impôts et taxes" valeur={rap(/impôts/)?.v || ""} />
                   </Resume>
                   <PasCeQueCaDit r={rap(/impôts/)} sujet="impôts" />
-                  <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptes(d)} />
                 </Carte>
               ) : null}
 
@@ -370,7 +366,7 @@ export default function Argent() {
                 <Carte echelon="ville" titre={`Sa dette, fin ${ex.an}`}>
                   <Resume phrase={`Non renseignée dans les comptes ${ex.an}.`} />
                   <Text style={TYPO.micro}>Le fichier ne porte pas cette ligne : ce n'est pas un montant nul.</Text>
-                  <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptes(d)} />
                 </Carte>
               ) : null}
 
@@ -378,7 +374,7 @@ export default function Argent() {
                 <Carte echelon="ville" titre={`Sa dette, fin ${ex.an}`}>
                   <Resume phrase={`${nom} doit encore rembourser ${dette}.`} />
                   <Text style={TYPO.micro}>Le ratio en mois de recettes n'est pas calculable : les recettes ne sont pas publiées pour cet exercice.</Text>
-                  <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptes(d)} />
                 </Carte>
               ) : null}
 
@@ -398,14 +394,14 @@ export default function Argent() {
                       ne connait pas. Terme tapable, qui ouvre sa definition du dictionnaire. */}
                   <Definitions s={[{ t: "encours de dette", mot: "encours de dette" }]} />
                   <PasCeQueCaDit r={rap(/mois de recettes/)} sujet="dette" />
-                  <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptes(d)} />
                 </Carte>
               ) : ch.dette === 0 ? (
                 /* 08/10/2026 (audit) : une dette nulle PUBLIEE faisait disparaitre la
                    carte sans un mot (71 communes) ; le site, lui, le dit. */
                 <Carte echelon="ville" titre={`Sa dette, fin ${ex.an}`}>
                   <Resume phrase={`L'Observatoire publie un encours de dette nul pour ${nom} en ${ex.an}, sur le budget principal : aucun emprunt n'y reste à rembourser.`} />
-                  <PastilleSource source={srcComptesPublies(d)} citation={citationBudget} />
+                  <PastilleSource source={srcComptesPublies(d)} />
                 </Carte>
               ) : null}
 
@@ -475,7 +471,7 @@ export default function Argent() {
                 <Text style={TYPO.micro}>Montants arrondis : M€ = millions d'euros, au dixième près.</Text>
                 <Text style={TYPO.micro}>Chaque paire de barres a sa propre échelle : on compare une ligne à elle-même, jamais deux lignes entre elles.</Text>
                 <Depli titre="Ce que ça ne veut pas dire (évolution)"><Text style={TYPO.corps}>{NOTE_EVOLUTION}</Text></Depli>
-                <PastilleSource source={srcComptes(d)} citation={citationBudget} />
+                <PastilleSource source={srcComptes(d)} />
               </Carte>
             )
           ) : null}

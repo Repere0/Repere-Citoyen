@@ -386,6 +386,9 @@ Ne pas reproposer sans argument neuf.
   éditoriale d'un journal.
 - **Projection des budgets futurs** (PR #82, fermée par le porteur le 24/12/2026). Une projection est une interprétation, pas un
   fait sourcé : elle contredit la neutralité et la traçabilité. Ne pas rouvrir.
+- **Texte pré-écrit, partage par élu ou par vote** (porteur, 25/12/2026). Le citoyen copie l'adresse et compose son propre texte ; Repère ne prépare
+  jamais de citation, de tweet ni de phrase prête à envoyer. Un vote isolé est la matière première du militantisme. Gardé par
+  `mono/apps/mobile/tests/campagne-2027.test.mjs`. Restent permis : « Copier le lien », l'aperçu de lien neutre, la carte d'un projet aidé.
 - **« Impact » écrit par un modèle de langage.** Un jugement sans source, sur un
   produit dont toute la valeur est de n'en porter aucun. Le résumé automatique reste
   possible **à l'étage brouillon seulement**, réécrit par un humain.

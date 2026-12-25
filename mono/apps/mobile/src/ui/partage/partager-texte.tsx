@@ -1,25 +1,18 @@
 /* LE PARTAGE TEXTE DES ÉCRANS DE DÉTAIL (V37, bloc 7, 31/10/2026).
  *
- * Un bouton en tête d'écran : le titre de la page, le lien direct et la source telle que l'écran la montre.
+ * Un bouton en tête d'écran : le lien de la page, seul (porteur, 25/12/2026 : jamais de texte pré-écrit).
  * 23/11/2026 (audit C5) : le lien était « repere:// » + l'écran, qui ne s'ouvre que si l'application native est
  * installée (elle n'est distribuée à personne). C'est désormais l'adresse https de la page (lib/adresse-publique.ts),
- * la commune après le « # », jamais envoyée au serveur (invariant 2). Pas de carte d'image : ce partage-là est un texte. */
+ * la commune après le « # », jamais envoyée au serveur (invariant 2). Pas de carte d'image. */
 import { useRef, useState } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform, Pressable, Text, View } from "react-native";
-import { dateFr } from "@repere/core";
 import { couleurs, CIBLE, TYPO } from "../../lib/theme";
 import { useSelection } from "../../lib/selection";
 import { lienDeLaPage, slugDe } from "../../lib/adresse-web";
 import { lienPublic } from "../../lib/adresse-publique";
 import { MESSAGE_RESULTAT, partager, type Resultat } from "./partager";
 import { enfonce } from "../mouvement";
-
-/* « Source : X, relevé le JJ mois AAAA. » — la même forme que la fiche élu. */
-export function ligneSource(s: { producteur?: string; maj?: string } | null | undefined): string {
-  if (!s || !s.producteur) return "";
-  return `Source : ${s.producteur}${s.maj ? `, relevé le ${dateFr(s.maj)}` : ""}.`;
-}
 
 /* « Copier le lien » (web, 12/11/2026, décision du porteur) : copie l'adresse de la page avec la commune après le « # ».
    Un message dit « Lien copié » ; si le navigateur refuse la copie, il le dit aussi (jamais un faux « copié »). */
@@ -44,7 +37,7 @@ export function BoutonCopierLien({ icone = false, compact = false }: { icone?: b
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Copier le lien de cette page"
       style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", paddingHorizontal: 8, ...enfonce(pressed) })}>
-      {icone && !etat ? <Ionicons name="share-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" /> : (
+      {icone && !etat ? <Ionicons name="link-outline" size={24} color={couleurs.lien} accessible={false} importantForAccessibility="no" /> : (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           {compact ? <Ionicons name="link-outline" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
           <Text style={compact ? [TYPO.note, { color: couleurs.sourd, fontWeight: "500" }] : { fontSize: 16, color: couleurs.lien, fontWeight: "500" }} accessibilityLiveRegion="polite">
@@ -56,15 +49,15 @@ export function BoutonCopierLien({ icone = false, compact = false }: { icone?: b
   );
 }
 
-export function BoutonPartageTexte({ titre, chemin, source }: { titre: string; chemin: string; source: string }) {
+export function BoutonPartageTexte({ titre, chemin }: { titre: string; chemin: string }) {
   return (
     /* 13/11/2026 (porteur) : « Copier le lien » quitte l'en-tête (il est en bas de chaque page) et « Partager » devient
        une icône. Mesuré à 390 px sur Finances : le titre (124 à 244 px) passait sous le mot « Partager » (190 à 260 px). */
-    <BoutonPartager titre={titre} chemin={chemin} source={source} />
+    <BoutonPartager titre={titre} chemin={chemin} />
   );
 }
 
-function BoutonPartager({ titre, chemin, source }: { titre: string; chemin: string; source: string }) {
+function BoutonPartager({ titre, chemin }: { titre: string; chemin: string }) {
   const { choix } = useSelection();
   const [etat, setEtat] = useState<Resultat | null>(null);
   const message = etat ? MESSAGE_RESULTAT[etat] : "";
@@ -73,7 +66,7 @@ function BoutonPartager({ titre, chemin, source }: { titre: string; chemin: stri
     <Pressable
       onPress={async () => {
         const lien = lienPublic(chemin, slugDe(choix ? choix.insee : null));
-        setEtat(await partager({ texte: [titre, source].filter(Boolean).join("\n"), lien }));
+        setEtat(await partager({ lien }));
       }}
       accessibilityRole="button"
       accessibilityLabel={`Partager : ${titre}`}

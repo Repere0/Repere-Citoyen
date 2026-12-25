@@ -20,7 +20,7 @@ async function captureWeb(el: HTMLElement): Promise<string> {
   return toile.toDataURL("image/png");
 }
 
-export function usePartageStory(repli: string, lien?: string) {
+export function usePartageStory(lien: string) {
   const carte = useRef<ComponentRef<typeof View>>(null);
   const prete = useRef<string | null>(null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
@@ -35,7 +35,7 @@ export function usePartageStory(repli: string, lien?: string) {
       return captureRef(carte, { format: "png", quality: 1, result: "tmpfile", width: LARGEUR, height: HAUTEUR });
     };
     let uri: string | null = null;
-    const r = await partagerChaine({ texte: repli, lien, image: async () => (uri = await image()) });
+    const r = await partagerChaine({ lien, image: async () => (uri = await image()) });
     if (r === "refuse" && uri) { prete.current = uri; setResultat("refuse"); return; }
     prete.current = null;
     setResultat(r);
