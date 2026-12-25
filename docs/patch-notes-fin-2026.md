@@ -25,7 +25,7 @@
 - **Paris** : 17 unités (Paris Centre et les 16 autres arrondissements), leurs élus et leurs budgets votés de 2023.
 - **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré.
 - **Partage** : Repère ne prépare plus aucun texte à envoyer. On copie le lien, on écrit ses propres mots (#292).
-- **Cartes en image** : six sujets, les mêmes règles pour tous. Chaque carte porte sa source et ses dates, et ne nomme ni élu, ni parti, ni vote (#293, à confirmer en production).
+- **Cartes en image** : six sujets, les mêmes règles pour tous. Chaque carte porte sa source et ses dates, et ne nomme ni élu, ni parti, ni vote (#293).
 - **Couverture des données** : pour chaque commune, ce que Repère a trouvé et ce qui manque.
 - **Dernière visite** : ce qui a été publié depuis, seulement si un sujet d'alerte est choisi. La date reste sur l'appareil.
 - **Fraîcheur de Repère lui-même** : la date de la dernière collecte réussie est affichée, et signalée au-delà de 24 heures (#288).
@@ -41,7 +41,7 @@
 
 ## Contrôle de la production
 
-Le 25 décembre à 19 h 50, 80 contrôles automatiques sur le site en ligne : aucun écart. Ils couvrent les aperçus de lien, 41 écrans sur vraies données, trois fiches de députés, cinq cartes de projets et la charge du hub. Non couverts : Safari sur iPhone et les lecteurs d'écran.
+Le 25 décembre au soir, 119 contrôles automatiques sur le site en ligne : 117 réussis, deux signalent le même fichier de photos absent, sans effet à l'écran. Ils couvrent les aperçus de lien, 41 écrans sur vraies données, un parcours complet sur téléphone et ordinateur, quatre états d'erreur, les cartes en image et la charge du hub. Non couverts : Safari sur iPhone et les lecteurs d'écran.
 
 ## Ce qui n'a pas marché
 
