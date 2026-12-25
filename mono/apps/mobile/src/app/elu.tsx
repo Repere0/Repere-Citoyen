@@ -24,8 +24,8 @@
  *   - Patrimoine, presence ou absence aux seances : jamais (invariant 8). */
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
-import { useState } from "react";
-import { Animated, Pressable, Share, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Animated, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, LIBELLES, memeNom, nomPropre } from "@repere/core";
@@ -47,6 +47,8 @@ import { useApparition } from "../ui/mouvement";
 import { AvatarElu, CreditPhoto } from "../ui/avatar";
 import { usePhotoElu } from "../lib/photos";
 import { useSelection } from "../lib/selection";
+import { chargerDeputes } from "../lib/donnees";
+import { ouvrirDepute } from "../lib/fiche-depute";
 import { enfonce } from "../ui/mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
@@ -56,15 +58,6 @@ type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; 
 
 const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le déduit pas.";
 
-
-function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => void; etiquette?: string }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiquette ?? texte}
-      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-      <Text style={{ color: couleurs.lien, fontWeight: "500", fontSize: 16 }}>{texte}</Text>
-    </Pressable>
-  );
-}
 
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
 function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
@@ -85,7 +78,19 @@ export default function Elu() {
   const nomVu = nomPropre(nom);
   const echelon = p.echelon || "";
   const apparition = useApparition(0);
-  const { choix } = useSelection();
+  const { choix, restauration } = useSelection();
+  /* 25/12/2026 (QA de la production) : un lien vers la fiche d'un député, ouvert sans commune choisie, tombait sur « Aucune commune
+     n'est choisie ». Il ouvre maintenant la fiche de l'annuaire, qui n'en dépend pas : la règle déjà suivie par les listes. */
+  const sansCommune = !choix && restauration === "aucune" && echelon === "france";
+  useEffect(() => {
+    if (!sansCommune) return;
+    let vivant = true;
+    chargerDeputes().then(r => {
+      const f = r.donnees as { deputes: Record<string, unknown>; source: { producteur: string; licence: string; url?: string; releve_le: string } } | null, d = f ? deputeParNom(f as never, nom) : null;
+      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
+    }, () => {});
+    return () => { vivant = false; };
+  }, [sansCommune, nom]);
   const [tout, setTout] = useState(false);
   /* V62 : la table des groupes, lue une fois ; le rendu ci-dessous la reçoit par fermeture. */
   const groupes = useGroupes();
@@ -116,9 +121,6 @@ export default function Elu() {
       const echelonAvatar = (["ville", "agglo", "dept", "region", "france"].includes(echelon) ? echelon : null) as Echelon | null;
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
-      const partager = () => Share.share({
-        message: `${nomVu}${libelleRole ? `, ${libelleRole}` : ""}.${p.institution ? ` ${p.institution}.` : ""}\nRésumé Repère, à partir des données publiées. Le détail est dans l'application.`,
-      });
 
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
@@ -234,12 +236,11 @@ export default function Elu() {
               <PastilleSource source={srcElus(r.srcElus ?? null)} />
             </Carte>
 
-            {/* PIED : le parti en petit, un partage discret. */}
+            {/* PIED : le parti en petit. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
             <View style={{ gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, paddingTop: PAS * 3 }}>
               {!depute || groupe === GROUPE_INCONNU ? <Text style={TYPO.micro}>{PARTI_NON_PUBLIE}</Text> : null}
               <Text style={TYPO.micro}>Repère n'affiche que les faits de mandat publiés. Le patrimoine des élus, et leur présence ou absence aux séances, ne figurent jamais.</Text>
               {/* 12/11/2026 (porteur) : plus de carte du dernier vote, elle répétait la première carte de vote. */}
-              <Lien texte="Partager la fiche" onPress={partager} />
             </View>
           </Animated.View>
         </Page>

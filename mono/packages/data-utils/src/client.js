@@ -172,6 +172,12 @@ export function adresseQuestionsEcritesTranche(tranche) {
   const lotPadded = String(n).padStart(4, "0");
   return `${BASE_DONNEES}/questions-ecrites-tranches/${lotPadded}.json`;
 }
+/* 25/12/2026 : les cinq dernières questions de chaque député (chronologie de la fiche), vingt fichiers. */
+export function adresseQuestionsRecentes(k) {
+  if (!Number.isInteger(k) || k < 0 || k > 9999) throw new Error("fichier de questions récentes invalide : " + k);
+  const fichier = String(k).padStart(4, "0");
+  return `${BASE_DONNEES}/questions-recentes/${fichier}.json`;
+}
 export function adresseQuestionEcriteLot(lot) {
   if (lot === null || lot === undefined || String(lot).trim() === "") throw new Error("lot de questions écrites invalide : " + lot);
   const n = Number(lot);
@@ -776,6 +782,9 @@ export async function chargerQuestionsEcritesIndex({ delaiMs = 20000, complet = 
 }
 export async function chargerQuestionsEcritesTranche(lot, { delaiMs = 20000 } = {}) {
   return chargerSocle("socle:QET:" + String(lot), adresseQuestionsEcritesTranche(lot), delaiMs);
+}
+export async function chargerQuestionsRecentes(lot, { delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:QER:" + String(lot), adresseQuestionsRecentes(lot), delaiMs);
 }
 export async function chargerQuestionEcriteLot(lot, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:QEL:" + String(lot), adresseQuestionEcriteLot(lot), delaiMs);

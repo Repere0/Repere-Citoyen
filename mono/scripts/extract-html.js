@@ -1368,6 +1368,18 @@ async function extraire() {
     copierTranches(nom + "-tranches", releve, "questions", releve.total, etiquette);
   }
 
+  /* 25/12/2026 : les cinq dernieres questions de chaque depute, du meme releve que l'index ; sinon rien, la fiche montre les votes seuls. */
+  {
+    const src = path.join(ICI, "questions-recentes"), dest = path.join(SORTIE, "questions-recentes");
+    const lus = questionsEcrites && fs.existsSync(src) ? fs.readdirSync(src).filter(x => /^\d{4}\.json$/.test(x)).sort().map(x => [x, JSON.parse(fs.readFileSync(path.join(src, x), "utf8"))]) : [];
+    fs.rmSync(dest, { recursive: true, force: true });
+    if (lus.length === 20 && lus.every(([, x]) => x.source.releve_le === questionsEcrites.source.releve_le)) {
+      fs.mkdirSync(dest, { recursive: true });
+      for (const [x, d] of lus) ecrire(path.join(dest, x), d);
+      console.log("questions-recentes : " + lus.length + " fichier(s)");
+    } else if (questionsEcrites) console.warn("::warning::questions-recentes incompletes : non publiees");
+  }
+
   if (scrutinsDetails) {
     ecrire(path.join(SORTIE, "scrutins-index.json"), scrutinsDetails);
     const sourceDir = path.join(ICI, "scrutins-details");

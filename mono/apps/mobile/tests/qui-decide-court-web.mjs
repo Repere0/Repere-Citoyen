@@ -87,7 +87,7 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     const lienDepute = page.locator('[data-testid="niveau-replie"][role="link"]').filter({ hasText: /Assemblée nationale/ }).first();
     const aDepute = await lienDepute.count();
     if (aDepute) { await lienDepute.click(); await page.waitForTimeout(2500); }
-    const fiche = /\/elu/.test(page.url()) && await page.getByText("derniers votes publiés", { exact: false }).first().isVisible().catch(() => false);
+    const fiche = /\/elu/.test(page.url()) && await page.getByText("Publié récemment", { exact: false }).first().isVisible().catch(() => false);
     verifier(aDepute === 1 && fiche, `${plateforme} : commune -> député en un geste (${aDepute ? page.url().replace(BASE, "") : "aucun lien replié vers le député"})`);
     if (aDepute) { await page.goBack(); await page.waitForTimeout(2500); }
     const an = await page.locator('[aria-label*="Assemblée nationale"][aria-expanded]').first().getAttribute("aria-expanded").catch(() => null);
