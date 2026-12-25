@@ -4,7 +4,7 @@
   "description": "Comprendre l'élection présidentielle, savoir quand et comment voter, et où vérifier. Aucun candidat mis en avant, aucune opinion.",
   "pied": "Sources : Constitution, Service public et Conseil constitutionnel",
   "maj": "2026-12-25",
-  "intro": ["Quand voter, comment voter, et à quoi sert cette élection. Repère n'y parle d'aucun candidat."],
+  "intro": ["Quand voter, comment voter, et à quoi sert cette élection. Aucun candidat n'est mis en avant."],
   "parties": [
     { "cle": "comprendre", "titre": "Élection", "sections": [
       { "titre": "Qui élit le président ?", "paragraphes": ["Les électeurs, directement : chaque voix compte pareil. C'est le suffrage universel direct.", "Le président est élu pour cinq ans. Il ne peut pas faire plus de deux mandats à la suite."],

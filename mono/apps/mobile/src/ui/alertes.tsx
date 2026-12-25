@@ -15,6 +15,10 @@ import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
+/* LA VISITE D'AVANT (ADR 0037) : lue une fois par ouverture, puis remplacée par le jour courant. `undefined` : pas encore lue. Une seule
+   écriture par ouverture : effacer la date dans Réglages la laisse effacée jusqu'à la prochaine. */
+let precedente: string | null | undefined;
+
 type Nouveaute = { sujet: string; d: string; texte: string; lien?: string };
 
 /* 09/12/2026 (porteur, mega-patch v3) : le style se calcule à chaque rendu. Calculé une fois au chargement du module, il
@@ -37,6 +41,13 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
   const [liste, setListe] = useState<Nouveaute[] | null>(null);
   const cle = (sujets || []).join(",");
   useEffect(() => {
+    if (!sujets?.length || precedente !== undefined) return;
+    const jour = jourParis(new Date()), vuLe = profil?.vuLe ?? null;
+    precedente = vuLe && vuLe < jour ? vuLe : null;
+    if (vuLe !== jour) modifier({ vuLe: jour });
+  }, [cle]); // eslint-disable-line react-hooks/exhaustive-deps
+  const depuis = profil?.vuLe ? precedente ?? null : null;
+  useEffect(() => {
     if (!sujets || !sujets.length) return;
     let vivant = true;
     const jour = jourParis(new Date());
@@ -47,11 +58,11 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
         const ev = e.donnees ? ((e.donnees as { r?: { id: string; d: string; t: string }[] }).r || []) : [];
         const ac = r && insee ? (actusFlux(r.donnees, insee, jour) as { titre: string; date: string; lien: string }[]) : [];
         const pe = prochaineElection(new Date());
-        setListe(nouveautes({ sujets, aujourdhui: jour, scrutins: sc, evenements: ev, actus: ac,
+        setListe(nouveautes({ sujets, aujourdhui: jour, scrutins: sc, evenements: ev, actus: ac, depuis,
           election: pe ? { nom: pe.election.titre, jours: pe.jours } : null }) as Nouveaute[]);
       }).catch(() => { if (vivant) setListe([]); });
     return () => { vivant = false; };
-  }, [cle, insee]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [cle, insee, depuis]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!profil) return null;
   /* Jamais demandé : une proposition, refusable en un geste. Rien ne bloque l'accueil. */
@@ -70,12 +81,13 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
     </View>
   );
   if (!sujets.length || liste === null) return null;
+  const faits = liste.filter(x => x.sujet !== "elections").length, quand = depuis ? ` depuis votre dernière visite le ${depuis.slice(8)}/${depuis.slice(5, 7)}` : " sur vos sujets";
   return (
     <View style={carteAlerte()} testID="alertes-bandeau">
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>
-          {liste.length ? `${liste.length} nouveauté${liste.length > 1 ? "s" : ""} sur vos sujets` : "Rien de nouveau sur vos sujets"}
+          {faits ? `${faits} nouveauté${faits > 1 ? "s" : ""}${quand}` : `Rien de nouveau${quand}`}
         </Text>
       </View>
       {liste.slice(0, 4).map((x, i) => (
@@ -84,7 +96,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
           <TitreDepliable texte={x.texte} style={TYPO.corps} />
         </View>
       ))}
-      <Text style={TYPO.micro}>Publié ces {FENETRE_ALERTES_JOURS} derniers jours, d'après les fichiers de Repère. Aucune notification n'est envoyée.</Text>
+      <Text style={TYPO.micro}>{depuis ? "Faits datés de ce jour ou après, sur vos sujets." : `Faits datés de ces ${FENETRE_ALERTES_JOURS} derniers jours.`} Aucune notification n'est envoyée.</Text>
       <Pressable onPress={() => router.push("/reglages")} accessibilityRole="link" style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start" }, pressed && enfonce(true)]}>
         <Text style={[TYPO.note, { fontFamily: POLICE.texteMoyen, color: couleurs.lien }]}>Choisir mes sujets</Text>
       </Pressable>

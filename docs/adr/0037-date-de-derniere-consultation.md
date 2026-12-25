@@ -1,8 +1,8 @@
 # ADR 0037 — Stockage local de la date de dernière consultation
 
 - Date : 25 décembre 2026
-- Statut : **proposé**. Le principe est décidé par le porteur (25/12/2026) ; la variante ci-dessous attend son accord. Aucun code avant.
-- Amenderait : invariant 2 (contenu de `repere.profil`)
+- Statut : **accepté** par le porteur le 25/12/2026 (variante A : un jour seulement, pour qui a choisi des sujets d'alerte)
+- Amende : invariant 2 (contenu de `repere.profil`)
 
 ## Le besoin
 
@@ -34,10 +34,12 @@ serveur et même sans donnée personnelle. Elle demande un consentement, sauf si
 | B | Tous les lecteurs | Le plus visible | Le point juridique ci-dessus |
 | C | Une nouvelle question à part | Le plus clair | Une question de plus à l'arrivée |
 
-## Si A est acceptée
+## Ce qui est appliqué
 
 - `vuLe` n'est écrit que si `alertes` contient au moins un sujet ; refuser ou vider ses sujets l'efface.
-- Lu une fois à l'ouverture, puis remplacé par le jour courant ; deux ouvertures le même jour ne montrent rien de plus.
-- Preuves attendues : rien d'écrit sans sujet choisi ; date absente, future ou illisible ignorée ; bouton d'effacement ; aucune requête réseau
+- Lu une fois à l'ouverture, puis remplacé par le jour courant ; deux ouvertures le même jour ne montrent rien de plus. Effacé dans Réglages, il
+  reste vide jusqu'à l'ouverture suivante.
+- Le bandeau compte les faits datés du jour de la dernière visite ou après : un vote de ce jour-là a pu être publié après elle.
+- Preuves (`campagne-2027.test.mjs`, `alertes-web.mjs`) : rien d'écrit sans sujet choisi ; date absente, future ou illisible ignorée ; bouton d'effacement ; aucune requête réseau
   ne porte la date ; toujours deux clés de stockage.
 - `CLAUDE.md` (invariant 2), la page Confidentialité et le sceau des invariants changent dans la même PR que le code.

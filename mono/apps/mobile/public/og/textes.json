@@ -24,8 +24,12 @@
   "Sources : Constitution, Service public et Conseil constitutionnel"
  ],
  "candidats": [
-  "Candidats et parrainages",
-  "Source : Conseil constitutionnel, après publication"
+  "Candidats déclarés",
+  "Liste non officielle, chaque ligne avec sa source"
+ ],
+ "presidentielles-passees": [
+  "Présidentielles depuis 1965",
+  "Source : décisions du Conseil constitutionnel"
  ],
  "elections": [
   "Quand voter, et comment",

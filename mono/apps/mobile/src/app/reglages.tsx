@@ -17,7 +17,7 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { Interrupteur } from "../ui/interrupteur";
 import { BoutonAvis } from "../ui/demo";
-import { ALERTES, LIBELLE_ALERTE } from "@repere/core";
+import { ALERTES, LIBELLE_ALERTE, dateFr } from "@repere/core";
 import { RESEAUX } from "../lib/reseaux";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { useSelection } from "../lib/selection";
@@ -94,6 +94,13 @@ export default function Reglages() {
             </View>
           );
         })}
+        {/* ADR 0037 : la date existe seulement pour qui a choisi des sujets ; elle s'efface ici, ou en décochant tout. */}
+        {profil?.vuLe ? (
+          <>
+            <Filet />
+            <Ligne icone="trash-outline" role="button" testID="effacer-visite" texte={`Effacer la date de ma dernière visite (${dateFr(profil.vuLe)})`} onPress={() => modifier({ vuLe: null })} />
+          </>
+        ) : null}
       </Groupe>
 
       <Groupe titre="Mon profil">

@@ -20,7 +20,8 @@ export function RepereDuJourStory({ refCarte, ville, date, faits, sources }: {
   const f = faits[0];
   const src = f ? sources[f.source] : null;
   const texte = f ? raccourcirFait(f.texte, { max: 120, visible: 120 }) : "";
-  const t = tailleTitre(texte, 44);
+  /* 25/12/2026 : « En 2025, Meaux a dépensé 2 123 € par habitant. » prenait cinq lignes à 44 et recouvrait la source. */
+  const t = texte.length > 32 && texte.length <= 50 ? 36 : tailleTitre(texte, 44);
   return (
     <CarteStory refCarte={refCarte} fond="nuit" invitation={"Et chez vous\u00a0?"}
       source={src ? `Source : ${src.court ?? src.producteur}.` : "Chiffres publiés par les producteurs cités."}

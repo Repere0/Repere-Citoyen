@@ -53,7 +53,8 @@ export default function Presidentielle2027() {
           ) : null}
         </View>
         <View>
-          <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats et parrainages officiels" onPress={() => router.push("/candidats")} />
+          <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats déclarés, liste non officielle" onPress={() => router.push("/candidats")} />
+          <LienFleche testID="vers-passees" icone="time-outline" texte="La participation depuis 1965" onPress={() => router.push("/presidentielles-passees")} />
           <LienFleche icone="calendar-outline" texte="Dates et démarches pour voter" onPress={() => router.push("/elections")} />
         </View>
       </View>

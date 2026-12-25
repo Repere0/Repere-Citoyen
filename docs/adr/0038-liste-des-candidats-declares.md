@@ -1,9 +1,8 @@
 # ADR 0038 — Liste des candidats déclarés, cadrage de neutralité
 
 - Date : 25 décembre 2026
-- Statut : **proposé**. La page est décidée par le porteur (25/12/2026) ; la source, la règle de date et la présentation de l'étiquette
-  attendent sa confirmation. Aucun code avant.
-- Remplacerait : ADR 0008 (photos des candidats) ; la décision du matin du 25/12/2026, qui ne nommait personne avant la liste officielle.
+- Statut : **accepté** par le porteur le 25/12/2026. Le point « nom et étiquette » reste **à faire relire par un juriste**.
+- Remplace : ADR 0008 (photos des candidats) ; la décision du matin du 25/12/2026, qui ne nommait personne avant la liste officielle.
 
 ## Pourquoi
 
@@ -17,28 +16,34 @@ Savoir qui se présente est une question légitime. Un nom est un fait. Le lien 
 4. un lien vers la source.
 
 Jamais : photo, logo, couleur, site de campagne, programme, biographie, sondage, famille politique, tri par parti, mise en avant, badge sur une fiche
-d'élu. Aucune ligne n'est commentée. Si une candidature dépend d'un vote interne ou d'une décision attendue, une phrase générale en tête le dit pour
-toutes ; aucune personne n'est désignée.
+d'élu. Aucune ligne n'est commentée.
 
-En tête : « Liste non officielle : déclarations publiques. La liste officielle sera publiée par le Conseil constitutionnel (attendu mars 2027). »
+**« Sous condition »** (décision du porteur) : écrit sur la ligne quand la personne a elle-même lié sa candidature à une condition qui n'est pas
+tombée. Une procédure de justice n'est jamais écrite. Au 25/12 : une ligne. Les quatre candidatures liées à une primaire de la droite et du centre ne
+portent plus la mention : refus d'un participant le 17/11, abandon constaté par un autre le 14/12, candidatures maintenues.
 
-## Qui entre dans la liste (à confirmer)
+En tête : « Liste non officielle — déclarations publiques. Liste officielle attendue mars 2027. »
 
-Le Conseil constitutionnel ne publie rien avant le décret de convocation, et aucune liste de déclarations tenue par l'État n'a été trouvée. Proposition :
+## Qui entre dans la liste
 
-- **définition** : celle du régulateur de l'audiovisuel, « toute personne ayant manifesté publiquement sa volonté de concourir à cette élection »,
-  même sous condition (recommandation du 7 novembre 2006 ; le texte pris pour 2027 est à relire à la source) ;
+Le Conseil constitutionnel ne publie rien avant le décret de convocation, et aucune liste de déclarations tenue par l'État n'a été trouvée. Règle :
+
+- **définition** : celle de l'Arcom pour 2027, une personne qui « a manifesté publiquement sa volonté de concourir à l'élection », même sous
+  condition (recommandation du 4 novembre 2026, point 1.2, relue le 25/12) ;
 - **référence** : la liste de LCP-Assemblée nationale, chaîne parlementaire, qui range à part les candidatures potentielles ;
-- **preuve** : pour chaque ligne, une source datée qui rapporte la déclaration elle-même. Sans elle, la ligne n'entre pas, et la page le dit.
+- **preuve** : pour chaque ligne, une source datée. Avec une date : l'article qui la rapporte. Sans date : la liste de LCP.
+
+**Limite connue, soumise au porteur** : LCP range parmi les candidats potentiels des personnes que d'autres médias disent déclarées. La page écrit
+donc que d'autres personnes ont pu se déclarer.
 
 Écartés : les sites de comparaison, de sondage ou de test, même quand leur fichier est sous licence ouverte.
 
 ## L'ordre (le point fragile)
 
 L'ordre chronologique dépend d'une date que les sources ne donnent pas toujours, ou donnent différemment, parfois à plus d'un an d'écart. Choisir une
-date, c'est donc choisir une place. Règle proposée :
+date, c'est donc choisir une place. Règle :
 
-- la date est celle de la **première déclaration publique faite par la personne elle-même**, sans condition de désignation ;
+- la date est celle de la **première déclaration publique faite par la personne elle-même**, jamais celle d'une désignation par un parti ;
 - deux dates différentes dans deux sources sérieuses, ou un mois sans jour : « date non établie », à la fin, par ordre alphabétique ;
 - même jour : ordre alphabétique. La règle est écrite sur la page.
 
@@ -69,7 +74,10 @@ point, et le droit de réponse, sont à confirmer.
 « Un directeur de campagne pourrait-il utiliser cette page pour soutenir un candidat ? » Non, si toutes les lignes ont la même forme et si l'ordre suit
 une règle écrite. Le risque restant est l'ordre lui-même.
 
-## Preuves attendues
+## Où c'est, et les preuves
 
-Même structure pour chaque ligne ; aucune image ni adresse de campagne ; ordre refait par le test ; ligne sans source refusée ; retrait déplacé ;
-alerte au-delà de 10 jours ; bascule sur une liste officielle d'essai.
+Relevé : `mono/apps/mobile/src/lib/candidats-declares.json` (l'ordre se calcule, il n'est pas dans le fichier). Preuves : `campagne-2027.test.mjs` (même
+forme, source datée, personne en double) et `hub-2027-web.mjs` (ordre refait par le test, aucune image ni couleur propre à une ligne, retraits à part,
+alerte de retard, bascule sur une liste officielle d'essai).
+
+Reste à retirer : la recherche de photos de candidats dans `collecte-photos-elus.mjs`, sans effet tant que la liste officielle est vide.

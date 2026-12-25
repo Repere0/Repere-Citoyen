@@ -11,11 +11,13 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { join } from "node:path";
 import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
 import DATES from "../src/lib/elections-dates.json" with { type: "json" };
+import PASSEES from "../src/lib/presidentielles-passees.json" with { type: "json" };
 import HUB from "../src/lib/hub-2027.json" with { type: "json" };
 import { jourParis, minuteParis, rendezVous } from "../../../packages/core/src/aujourdhui.js";
 import { phraseAgendaAncien, regrouperParJour, titreEnClair } from "../../../packages/core/src/calendrier.js";
 import { dateFr, heureFr, jourFr } from "../../../packages/core/src/format.js";
 import { GLOSSAIRE } from "../../../packages/core/src/mots.js";
+import { faitsDuTour, parAnnee } from "../../../packages/core/src/presidentielles-passees.js";
 import { decompteLisible } from "../../../packages/core/src/votes.js";
 
 export const echapper = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -152,6 +154,13 @@ export const datesDansTexte = t => t.replace(/\{(\w+)\}/g, (_, c) => { if (!DATE
 /* Les accolades de JSON ne ressemblent jamais à « {mot} » : le remplacement ne touche que le texte. */
 export const hub2027 = () => { const h = JSON.parse(datesDansTexte(JSON.stringify(HUB))); return textePublic({ ...h, sections: h.parties.flatMap(p => p.sections) }); };
 
+/* LES PRÉSIDENTIELLES DEPUIS 1965 : les mêmes phrases que l'écran, la décision liée sous chaque tour. */
+export function presidentiellesPassees() {
+  return `<main><h1>${echapper(PASSEES.titre)}</h1><p>${echapper(PASSEES.intro)}</p><p>${echapper(PASSEES.mode)}</p>`
+    + parAnnee(PASSEES.tours).map(a => `<h2>${a.annee}</h2>` + a.tours.map(t => `<p><strong>${t.tour === 1 ? "Premier tour" : "Second tour"}</strong></p><ul>${faitsDuTour(t).map(f => `<li>${echapper(f)}</li>`).join("")}</ul><p>${lien(t.url, `Décision ${t.decision}`)}</p>`).join("")).join("")
+    + `<p>${echapper(PASSEES.methode)}</p><p>Texte mis à jour le ${echapper(dateFr(PASSEES.releveLe))}.</p>` + PIED;
+}
+
 const lecteur = dist => f => { const c = join(dist, "data", f); if (!existsSync(c)) return null; try { return JSON.parse(readFileSync(c, "utf8")); } catch { return null; } };
 export function contenusSansJs(dist, { maintenant = new Date() } = {}) {
   const lire = lecteur(dist), cat = lire("scrutins.json"), senateurs = lireSenateurs(lire).liste;
@@ -161,6 +170,7 @@ export function contenusSansJs(dist, { maintenant = new Date() } = {}) {
     scrutins: parlement({ cat, senateurs, maintenant }),
     dictionnaire: dictionnaire({ maintenant }),
     "presidentielle-2027": hub2027(),
+    "presidentielles-passees": presidentiellesPassees(),
     ...Object.fromEntries(Object.entries(TEXTES).map(([cle, t]) => [cle, textePublic(t)])),
   };
 }

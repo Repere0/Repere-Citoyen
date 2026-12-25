@@ -993,3 +993,11 @@ Pourquoi je n'applique pas la modification proposée (remplacer AMO30 par NosPar
 1. Trancher le libellé `LFI-NFP` (point 63.2.1).
 2. Décider comment les commits « groupes » rejoignent `main` (point 63.2.2).
 3. Lancer le run d'essai depuis la branche (mode d'emploi §1 à §3) et renvoyer la ligne « Groupes : … » et, si elle existe, le fichier de l'artefact. C'est la seule façon de voir le format réel sans rien publier.
+
+## 64. Présidentielle : à relire en 2027 (25/12/2026)
+
+- **Chaque semaine** : `mono/apps/mobile/src/lib/candidats-declares.json` (déclarations, retraits, `relueLe`). Au-delà de 10 jours, la page le dit.
+- **Mars 2027**, à la publication de la liste officielle : saisir `data/presidentielle-2027/candidats.json` et relire chaque ligne ; l'écran bascule seul.
+- **À faire relire par un juriste** : nom et étiquette sur une même ligne ; le dixième point de la charte de refus.
+- **Premier trimestre 2027** : résultats par candidat depuis 1965, tableau complet, source = décisions du Conseil constitutionnel.
+- **À reprendre quand les licences sont confirmées** : transport (gros chantier, hors Bloc 4) et logement.
