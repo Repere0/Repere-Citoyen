@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#291](https://github.com/Repere0/Repere-Citoyen/pull/291) OFGL : réessayer avant d'abandonner le relevé des comptes
+- (rien)
 
 ### Issues ouvertes
 
@@ -26,8 +26,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0748740`](https://github.com/Repere0/Repere-Citoyen/commit/0748740e9a5db9a1b558f7dbd59fe0ec1b402a2b) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
+- [`ab23806`](https://github.com/Repere0/Repere-Citoyen/commit/ab23806c900758e65a4629ea69501fddb58eb412) 2026-12-25 — Merge pull request #291 from Repere0/fix/ofgl-reprise
 - [`a35217c`](https://github.com/Repere0/Repere-Citoyen/commit/a35217caeed5826af4f854df3459c11f2f8d6196) 2026-12-25 — Merge pull request #292 from Repere0/fix/textes-pre-ecrits
 - [`1b6015b`](https://github.com/Repere0/Repere-Citoyen/commit/1b6015b546581aeb58f167c755ad2780837d064c) 2026-12-25 — Repère ne prépare plus aucun texte pré-écrit (décision du porteur, 25/12/2026)
+- [`49648f4`](https://github.com/Repere0/Repere-Citoyen/commit/49648f4a7681efc60b7adfe5a3a0a22d78309be0) 2026-12-25 — Test de reprise OFGL : nommé hors du motif ignoré par Git
+- [`ac577b2`](https://github.com/Repere0/Repere-Citoyen/commit/ac577b29f4dff0f5641ab7281cf50043e5df3784) 2026-12-25 — OFGL : quatre essais avant d'abandonner le relevé des comptes (HTTP 401 passager du 25/12)
 - [`7544697`](https://github.com/Repere0/Repere-Citoyen/commit/754469788c3e0b3a4f7acc16576d932d60c5c97b) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`28db254`](https://github.com/Repere0/Repere-Citoyen/commit/28db25430879c54f4b72fe7e9291ce5569b11309) 2026-12-25 — Collecte du 25/12/2026
 - [`2231a1c`](https://github.com/Repere0/Repere-Citoyen/commit/2231a1c08b5340e081a1553171ce524cbb06cd78) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
@@ -37,8 +41,4 @@ genere: true
 - [`436461b`](https://github.com/Repere0/Repere-Citoyen/commit/436461b9d0dba051d7b385e6a6ecce75bd959ea4) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`3ff7751`](https://github.com/Repere0/Repere-Citoyen/commit/3ff77514802cb6bbb4fcff8d5d75475a7d29067d) 2026-12-25 — Merge pull request #288 from Repere0/feat/garde-synchro
 - [`062efb5`](https://github.com/Repere0/Repere-Citoyen/commit/062efb5456c1277cc1249b523d9b1d4248bb52e1) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
-- [`03006c2`](https://github.com/Repere0/Repere-Citoyen/commit/03006c214fa3d599bf24de3abc005aa2d8baa7d1) 2026-12-25 — Paris : le contrôle des adresses ne confond plus l'empreinte d'un fichier avec un code d'arrondissement
-- [`dffb33f`](https://github.com/Repere0/Repere-Citoyen/commit/dffb33f19a921720dff5dbc2ecc814c11031f533) 2026-12-25 — Merge branch 'feat/garde-synchro' into feat/chronologie-deputes
-- [`f2c5b6d`](https://github.com/Repere0/Repere-Citoyen/commit/f2c5b6d9d8df3cf5270e272440fbb150a189d7c0) 2026-12-25 — Banc de l'ancien site : attendre la réponse, pas 300 ms (collecte 51812575725 bloquée à tort)
-- [`b4c07c8`](https://github.com/Repere0/Repere-Citoyen/commit/b4c07c8c2eddd153433aa52d81b2a086419a3f25) 2026-12-25 — Fiche d'un élu : plus de bouton « Partager la fiche » (décision du porteur, 25/12/2026) ; un test l'interdit sur douze écrans
 
