@@ -84,10 +84,10 @@ await contexte.route("**/data/presidentielle-2027/*.json", r => {
   const nom = r.request().url().split("/").pop().replace(".json", "").split("?")[0];
   return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(publie[nom] ?? {}) });
 });
-/* 25/12/2026 (porteur) : l'onglet des candidats a sa page ; la phrase vraie y reste, sans aucun nom. */
+/* 25/12/2026 (porteur) : l'onglet des candidats a sa page ; sans liste officielle, elle montre les déclarations et le dit (ADR 0038). */
 await page.goto(BASE + "/candidats", { waitUntil: "networkidle" });
 await page.getByText("Liste officielle non encore publiée.", { exact: true }).first().waitFor({ timeout: 15000 }).catch(() => {});
-verifier(await page.getByText("Liste officielle non encore publiée.", { exact: true }).count() === 1 && await page.getByTestId("candidat-officiel").count() === 0, "candidats : liste vide, une phrase vraie et aucun nom");
+verifier(await page.getByText(/^Liste non officielle — déclarations publiques\./).count() === 1 && await page.getByTestId("candidat-officiel").count() === 0, "candidats : sans liste officielle, la page dit que la sienne ne l'est pas");
 
 /* Repère du jour (ordinateur, page Commune) : bordure fraîche seulement si la publication est la courante. */
 {
