@@ -36,7 +36,7 @@ publication de ce qui marche deja.
 
 Usage : python3 outils/ofgl.py --produire | --decrire
 """
-import json, sys, urllib.parse, urllib.request
+import json, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://data.ofgl.fr/api/explore/v2.1"
 UA = {"User-Agent": "Repere/ofgl.py (application civique, donnees publiques)"}
@@ -45,8 +45,18 @@ UA = {"User-Agent": "Repere/ofgl.py (application civique, donnees publiques)"}
 def lire(chemin, **params):
     url = API + chemin + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+    # 25/12/2026 : un seul refus passager (HTTP 401, a 18 h 44) suffisait a abandonner le releve ; les communes perdaient alors leurs
+    # exercices 2022 et 2023, absents du bloc fige. Quatre essais, espaces. Une adresse fausse (400, 404) echoue tout de suite.
+    for essai, pause in enumerate((10, 30, 60, None), 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            code = getattr(e, "code", None)
+            if pause is None or code in (400, 404):
+                raise
+            print("::notice title=ofgl::essai %d | %r, nouvel essai dans %d s" % (essai, e, pause), flush=True)
+            time.sleep(pause)
 
 
 def annoncer(titre, texte):
