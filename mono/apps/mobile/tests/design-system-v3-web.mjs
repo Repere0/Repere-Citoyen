@@ -60,7 +60,7 @@ for (const mode of ["clair", "sombre"]) {
   await page.getByTestId("barre-options").click(); await page.waitForTimeout(300);
   const menu = page.getByTestId("menu-options");
   const items = await menu.getByRole("menuitem").allInnerTexts();
-  verifier(items.length === 3 && /Réglages/.test(items[0]) && /Soutenir/.test(items[1]) && /Passer en mode/.test(items[2]), `${mode} : Options contient Réglages, Soutenir, le thème (${items.map(t => t.replace(/\s+/g, " ").trim()).join(" | ")})`);
+  verifier(/* 25/12/2026 (porteur) : les textes qui engagent Repère, à la place du pied de page sur ordinateur. */ items.length >= 5 && items.length <= 6 && /Réglages/.test(items[0]) && /Soutenir/.test(items[1]) && /Manifeste/.test(items[2]) && /Passer en mode/.test(items.at(-1)), `${mode} : Options contient Réglages, Soutenir, le thème (${items.map(t => t.replace(/\s+/g, " ").trim()).join(" | ")})`);
   if (CAP && mode === "clair") await page.screenshot({ path: `${CAP}/v3-options-${mode}.png` });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   verifier(await page.getByTestId("menu-options").count() === 0, `${mode} : Échap ferme le menu`);

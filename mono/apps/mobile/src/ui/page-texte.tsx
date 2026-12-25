@@ -25,9 +25,9 @@ export function SectionsTexte({ sections }: { sections: SectionTexte[] }) {
       {sections.map(s => (
         <View key={s.titre} style={{ gap: PAS * 2 }}>
           <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>
-          {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
           {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
           {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
+          {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
           {s.liens?.map(l => <LienSortant key={l.url} url={l.url} texte={l.texte} />)}
         </View>
       ))}

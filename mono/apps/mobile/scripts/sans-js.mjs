@@ -143,7 +143,7 @@ export function avecSansJs(html, contenu) {
 export function textePublic(t) {
   const li = (l, b) => (l ? `<${b}>${l.map(x => `<li>${echapper(x)}</li>`).join("")}</${b}>` : "");
   return `<main><h1>${echapper(t.titre)}</h1>` + t.intro.map(p => `<p>${echapper(p)}</p>`).join("")
-    + t.sections.map(s => `<h2>${echapper(s.titre)}</h2>` + (s.paragraphes || []).map(p => `<p>${echapper(p)}</p>`).join("") + li(s.puces, "ul") + li(s.numeros, "ol") + (s.liens || []).map(l => `<p>${lien(l.url, l.texte)}</p>`).join("")).join("")
+    + t.sections.map(s => `<h2>${echapper(s.titre)}</h2>` + li(s.puces, "ul") + li(s.numeros, "ol") + (s.paragraphes || []).map(p => `<p>${echapper(p)}</p>`).join("") + (s.liens || []).map(l => `<p>${lien(l.url, l.texte)}</p>`).join("")).join("")
     + `<p>Texte mis à jour le ${echapper(dateFr(t.maj))}.</p>` + PIED;
 }
 
