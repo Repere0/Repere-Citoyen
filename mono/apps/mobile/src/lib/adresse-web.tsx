@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { usePathname } from "expo-router";
-import { ancreBloc, departementDe, estParis, inseeDepuisHash, PARIS, slugUnite, tableSlugs, titreOnglet, uniteDeLAncre } from "@repere/core";
+import { departementDe, estParis, inseeDepuisHash, PARIS, slugUnite, tableSlugs, titreOnglet, uniteDeLAncre } from "@repere/core";
 import { chargerCommunesBeta } from "./donnees";
 import { arrondissementCourant, choisirArrondissement } from "./arrondissement";
 import { useSelection } from "./selection";

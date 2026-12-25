@@ -43,7 +43,7 @@ export const HISTOIRE_COMMUNES: Record<string, FaitHistorique[]> = {
   "93048": [{ annee: 1859, fait: "En 1859, Montreuil incorpore une partie de la commune de Charonne.", source: source("Montreuil"), lien: wiki("Montreuil_(Seine-Saint-Denis)"), verifie: VERIFIE }],
   "91228": [{ annee: 2018, fait: "Un arrêté préfectoral du 12 octobre 2018 crée la commune nouvelle d'Évry-Courcouronnes.", source: source("Évry-Courcouronnes"), lien: wiki("Évry-Courcouronnes"), verifie: VERIFIE }],
   "95127": [{ annee: 1994, fait: "En 1994, la gare de Cergy-le-Haut est inaugurée.", source: source("Cergy"), lien: wiki("Cergy"), verifie: VERIFIE }],
-  "94081": [{ annee: 1910, fait: "De terribles inondations, consécutives à la crue de la Seine de 1910, mettent la ville à rude épreuve.", source: source("Vitry-sur-Seine"), lien: wiki("Vitry-sur-Seine"), verifie: VERIFIE }],
+  "94081": [{ annee: 1910, fait: "En 1910, des inondations, consécutives à la crue de la Seine, touchent la ville.", source: source("Vitry-sur-Seine"), lien: wiki("Vitry-sur-Seine"), verifie: VERIFIE }],
   "92025": [{ annee: 1160, fait: "La plus ancienne mention de Colombes date de 1160.", source: source("Colombes"), lien: wiki("Colombes"), verifie: VERIFIE }],
   "92004": [{ annee: 1899, fait: "Le 15 octobre 1899, l'hôtel de ville d'Asnières-sur-Seine est inauguré.", source: source("Asnières-sur-Seine"), lien: wiki("Asnières-sur-Seine"), verifie: VERIFIE }],
   "93005": [{ annee: 1903, fait: "Le 5 janvier 1903, la ville devient Aulnay-sous-Bois.", source: source("Aulnay-sous-Bois"), lien: wiki("Aulnay-sous-Bois"), verifie: VERIFIE }],

@@ -145,7 +145,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
   return (
     <EcranBureau defile testID="page-commune">
       {/* L'icône de partage du budget (carte story), comme sur Finances au téléphone. */}
-      <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice}
+      <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageBudget nom={nom} exercice={d.exercice} maj={d.srcComptes?.maj}
         producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
       {/* 09/12/2026 (porteur, mega-patch v3 : « le budget mis en avant ») : 3 / 5 / 3 au lieu de 3 / 4 / 3. */}
       <Colonnes parts={[3, 5, 3]} testID="colonnes-commune">

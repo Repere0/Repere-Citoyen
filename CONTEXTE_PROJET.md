@@ -388,7 +388,10 @@ Ne pas reproposer sans argument neuf.
   fait sourcé : elle contredit la neutralité et la traçabilité. Ne pas rouvrir.
 - **Texte pré-écrit, partage par élu ou par vote** (porteur, 25/12/2026). Le citoyen copie l'adresse et compose son propre texte ; Repère ne prépare
   jamais de citation, de tweet ni de phrase prête à envoyer. Un vote isolé est la matière première du militantisme. Gardé par
-  `mono/apps/mobile/tests/campagne-2027.test.mjs`. Restent permis : « Copier le lien », l'aperçu de lien neutre, la carte d'un projet aidé.
+  `mono/apps/mobile/tests/campagne-2027.test.mjs`. Restent permis : « Copier le lien », l'aperçu de lien neutre, et six
+  cartes en image : projet aidé, budget, calendrier, date d'élection, Repère du jour, quiz.
+- **Carte en image d'une actualité** (porteur, 25/12/2026). Sept des huit actualités nationales sont des résultats de scrutins, et le fil est choisi à la
+  main. Règles de toute carte : source et sa date, date du fait, ni élu, ni parti, ni vote, ton neutre (`mono/packages/core/src/cartes.js`).
 - **« Impact » écrit par un modèle de langage.** Un jugement sans source, sur un
   produit dont toute la valeur est de n'en porter aucun. Le résumé automatique reste
   possible **à l'étage brouillon seulement**, réécrit par un humain.

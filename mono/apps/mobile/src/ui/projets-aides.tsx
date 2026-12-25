@@ -127,6 +127,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
   const f = financementProjet(p), th = themeProjet(p.intitule), titre = titreProjet(p.intitule), m = montantCourt(p.subvention);
   const rond = { minHeight: CIBLE, minWidth: CIBLE, alignItems: "center" as const, justifyContent: "center" as const };
   const carte = { etiquette: `Partager : ${titre}`,
+    controle: { source: "DGCL", dateSource: source?.maj, dateFait: p.annee, textes: [nom, titre, nomDe(p.dispositif)] },
     rendu: (ref: Parameters<typeof ProjetStory>[0]["refCarte"]) => <ProjetStory refCarte={ref} commune={nom} annee={p.annee} montant={euros(p.subvention)} titre={titre}
       aide={nomDe(p.dispositif)} cout={f && f.cout ? euros(f.cout) : ""} part={f ? f.partPct : null} maj={source && source.maj ? dateFr(source.maj) : ""} /> };
   const manque = donneesIncompletes(p, source);

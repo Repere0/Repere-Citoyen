@@ -71,7 +71,7 @@ const FAQ: { q: string; r: string[]; lien?: { texte: string; aller: () => void }
   {
     q: "Puis-je partager une info ?",
     r: [
-      "Oui. « Copier le lien » est en bas de chaque page. Les projets aidés, le budget, le calendrier et les actualités créent aussi une image. Repère n'écrit jamais votre message à votre place.",
+      "Oui. « Copier le lien » est en bas de chaque page. Les projets aidés, le budget, le calendrier, les dates d'élection, le Repère du jour et le quiz créent aussi une image, avec sa source et sa date. Repère n'écrit jamais votre message à votre place.",
       "La source voyage avec l'image : celui qui la reçoit peut vérifier.",
     ],
   },
