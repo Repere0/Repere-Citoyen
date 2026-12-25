@@ -416,13 +416,13 @@ async function ouvrirAvecPanne(motif, onglet = null) {
 {
   /* 01/12/2026 : le projet aidé a quitté l'accueil ; sa phrase d'absence se lit dans Finances. */
   const t = await ouvrirAvecPanne("**/data/projets/**", "Finances");
-  verifier(/projets financés par l'État ne sont pas arrivés/.test(t) && !/Aucun projet financé/.test(t),
+  verifier(/projets financés par l'État sont momentanément indisponibles/.test(t) && !/Aucun projet financé/.test(t),
     "panne des projets : « pas arrivés », jamais « aucun projet »");
   verifier(/Sur 100 € dépensés/.test(t), "panne des projets : le reste de l'écran s'affiche");
 }
 {
   const t = await ouvrirAvecPanne("**/data/scrutins/**");
-  verifier(/votes de l'Assemblée ne sont pas arrivés/.test(t) && !/Aucun vote solennel/.test(t),
+  verifier(/votes de l'Assemblée nationale sont momentanément indisponibles/.test(t) && !/Aucun vote solennel/.test(t),
     "panne des votes : « pas arrivés », jamais « aucun vote »");
 }
 {
@@ -586,7 +586,7 @@ async function ouvrirSemaine({ agenda, senatCoupe, fuseau }) {
   verifier(vu && /à l'heure de Paris/.test(vu.texte), "semaine (cas fabriqué) : réglé hors de Paris, le téléphone dit que les heures sont celles de Paris");
   verifier(vu && !vu.deborde, "semaine (cas fabriqué) : aucun débordement horizontal");
   const coupe = await ouvrirSemaine({ agenda: null, senatCoupe: true });
-  verifier(coupe && /Le calendrier n'est arrivé jusqu'à cet appareil pour aucune institution/.test(coupe.texte) && coupe.jours.length === 0,
+  verifier(coupe && /Le calendrier du Parlement est momentanément indisponible/.test(coupe.texte) && coupe.jours.length === 0,
     "semaine (cas fabriqué) : les deux calendriers coupés, une phrase vraie, aucune semaine prétendue");
   const paris = await ouvrirSemaine({ agenda, senatCoupe: true, fuseau: "Europe/Paris" });
   verifier(paris && !/à l'heure de Paris/.test(paris.texte), "semaine (cas fabriqué) : à Paris, la précision d'heure n'encombre pas la carte");

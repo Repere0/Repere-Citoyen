@@ -16,7 +16,7 @@ import { useBasSur } from "../ui/page";
 import { useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { Entree } from "../ui/entree";
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { correspondFlou, motsCible, motsRecherche } from "@repere/core";
 import { chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
 import { Avatar } from "../ui/avatar";
@@ -129,7 +129,11 @@ export default function Elus() {
   const [etat, setEtat] = useState<string>(ETATS.EN_COURS);
   const [fiches, setFiches] = useState<Fiche[]>([]);
   const [filtre, setFiltre] = useState("");
-  const [fonction, setFonction] = useState<Filtre>("tous");
+  /* 25/12/2026 : « Tous les députés » (Parlement, fil d'Ariane) ouvre la liste déjà filtrée. */
+  const { f: demande } = useLocalSearchParams<{ f?: string }>();
+  const initial = FILTRES.find(x => x.cle === demande)?.cle ?? "tous";
+  const [fonction, setFonction] = useState<Filtre>(initial);
+  useEffect(() => { setFonction(initial); }, [initial]);
   const groupes = useGroupes();
   const [essai, setEssai] = useState(0);
   const [senatLu, setSenatLu] = useState(true);

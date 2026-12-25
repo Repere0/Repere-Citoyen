@@ -21,6 +21,7 @@
  *
  * FICHE (16/12/2026, chantier Sénat) : toucher une carte ouvre la fiche du sénateur dans Repère (/senateur) ; le
  * bouton de droite garde le lien vers la fiche officielle sur senat.fr. Deux commandes sœurs, jamais imbriquées. */
+import { LienFleche } from "./liens-premium";
 import { useBureau } from "../lib/bureau";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Colonnes, Panneau } from "./bureau/panneaux";
@@ -125,6 +126,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
           ))}
         </View>
         <TableauGroupes qui="Sénateurs" lignes={groupes.map(g => ({ cle: g.sigle, nom: g.libelle ? `${g.libelle} (${g.sigle})` : g.sigle, sieges: g.sieges }))} />
+        <LienFleche testID="tous-les-senateurs" icone="list-outline" texte="Tous les sénateurs" onPress={() => router.push({ pathname: "/elus", params: { f: "senateurs" } })} />
         <Text style={TYPO.micro} testID="senat-ordre">
           {total} sénateurs. Disposition indicative, groupes par ordre alphabétique du sigle : ce n'est pas le plan de la salle.
         </Text>

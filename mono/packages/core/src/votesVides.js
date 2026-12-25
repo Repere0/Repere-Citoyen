@@ -65,6 +65,18 @@ export function etatVotePersonne({ fiche, dep, cat, pos, deputes, faits, nom }) 
   return a_un_vote ? null : ETAT_VOTE.POSITION_ABSENTE;
 }
 
+/* LES VOTES D'UN DÉPUTÉ, PAR SON IDENTIFIANT (25/12/2026). La fiche cherchait chaque député parmi ceux de la commune du lecteur : hors de
+   sa circonscription, elle affichait « ne retrouve pas » pour un député en exercice. `ref` vient de deputes.json, `pos` est le fichier de SON
+   département : le nom et la commune du lecteur n'entrent plus dans le calcul. Rend { etat, votes } ; `etat` vaut null quand il y a un vote. */
+export function votesDuDepute({ cat, pos, ref }) {
+  if (!cat || !pos || !Array.isArray(cat.scrutins)) return { etat: ETAT_VOTE.RELEVE_NON_LU, votes: [] };
+  if (!positionsFiables(cat, pos)) return { etat: ETAT_VOTE.RELEVE_INCOHERENT, votes: [] };
+  if (!ref) return { etat: ETAT_VOTE.ELU_NON_IDENTIFIE, votes: [] };
+  const brutes = cat.scrutins.map(sc => ({ sc, position: pos.positions[sc.n]?.[ref] })).filter(v => v.position);
+  const votes = brutes.filter(v => ["p", "c", "a"].includes(v.position)).sort((a, b) => (a.sc.d < b.sc.d ? 1 : a.sc.d > b.sc.d ? -1 : 0));
+  return { etat: votes.length ? null : brutes.length ? ETAT_VOTE.DONNEE_ILLISIBLE : ETAT_VOTE.POSITION_ABSENTE, votes };
+}
+
 /** Le texte affiché pour chaque état. `releve` : date de récupération (ISO) ;
    `portee` : le périmètre écrit par la source (srcScrutins.portee).
    @param {string} etat  un des valeurs de ETAT_VOTE
@@ -75,8 +87,8 @@ export function copieVoteVide(etat, { nom = "", releve, portee, elu = false } = 
   const lien = { texte: "Les scrutins sur le site de l'Assemblée", url: URL_SCRUTINS_AN };
   switch (etat) {
     case ETAT_VOTE.RELEVE_NON_LU:
-      return { titre: "Les votes de l'Assemblée ne sont pas arrivés jusqu'ici.",
-        corps: "Le fichier n'a pas pu être chargé. Ce n'est pas une absence de vote.", lien };
+      return { titre: "Les votes de l'Assemblée nationale sont momentanément indisponibles.",
+        corps: "Réessayez plus tard ou consultez le site officiel. Ce n'est pas une absence de vote.", lien };
     case ETAT_VOTE.RELEVE_INCOHERENT:
       return { titre: REFUS_APPARIEMENT.titre, corps: REFUS_APPARIEMENT.corps, lien };
     case ETAT_VOTE.CIRCO_INCONNUE:
@@ -90,8 +102,10 @@ export function copieVoteVide(etat, { nom = "", releve, portee, elu = false } = 
       return { titre: "Votre commune est partagée entre plusieurs circonscriptions.",
         corps: "Repère ne peut pas dire quel député est le vôtre sans votre adresse, que Repère ne demande pas. Ce vote n'est donc attribué à personne en particulier.", lien };
     case ETAT_VOTE.ELU_NON_IDENTIFIE:
-      return { titre: nom ? `Repère ne retrouve pas ${nom} dans le fichier des députés.` : "Repère ne retrouve pas cet élu dans le fichier des députés.",
-        corps: "Ce n'est pas une absence de vote : aucun député de la circonscription ne porte ce nom dans le fichier que Repère lit. Repère ne devine pas.", lien };
+      /* 25/12/2026 (porteur) : jamais « ne retrouve pas » ni « aucun député ne porte ce nom ». C'est le rapprochement fait par Repère qui
+         manque, pas la personne. */
+      return { titre: "Les votes n'ont pas pu être associés à cette fiche.",
+        corps: "La limite vient de Repère, pas de cette personne. Ce n'est pas une absence de vote : ses votes sont publiés par l'Assemblée nationale.", lien };
     case ETAT_VOTE.POSITION_ABSENTE:
       /* Ce qui est constaté : aucune position enregistrée dans le périmètre consulté.
          Ce n'est ni une absence d'activité, ni une donnée sur la présence. */
@@ -104,7 +118,7 @@ export function copieVoteVide(etat, { nom = "", releve, portee, elu = false } = 
           ].join("\n"),
           lien };
       }
-      return { titre: elu && nom ? `Aucune position ${de(nom)} n'est enregistrée dans les scrutins consultés.`
+      return { titre: elu && nom ? `Aucun vote nominatif n'est disponible pour ${nom} dans les scrutins consultés.`
           : "Aucune position de député de cette commune n'est enregistrée dans les scrutins consultés.",
         corps: [
           `Ce que couvrent les données : ${portee}.`,

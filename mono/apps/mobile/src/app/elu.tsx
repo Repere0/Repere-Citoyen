@@ -22,26 +22,20 @@
  *   - « Ce qu'il défend » : absent. Les scrutins publies ne portent ni theme ni
  *     dossier : rien a compter sans inventer (BLOCAGES.md, section 15).
  *   - Patrimoine, presence ou absence aux seances : jamais (invariant 8). */
-import { TitreDepliable } from "../ui/titre-depliable";
-import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useBasSur } from "../ui/page";
 import { BadgeGroupe } from "../ui/badge-groupe";
 import { GROUPE_INCONNU, deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
-import { useEffect, useState } from "react";
-import { Animated, Modal, Pressable, ScrollView, Share, Text, View } from "react-native";
+import { useState } from "react";
+import { Animated, Pressable, Share, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, Stack, useLocalSearchParams } from "expo-router";
-import { chaineDecision, copieVoteVide, dateCourte, demandeVotesElu, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, decompte, ETAT_VOTE, LIBELLES, lienScrutin, memeNom, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible } from "@repere/core";
-import { Repartition } from "../ui/visuels";
-import { Carte, Vide } from "../lib/composants";
-import { chargerEvenements } from "../lib/donnees";
-import { srcElus, srcScrutins } from "../lib/sources";
-import { couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
-import { DataBadge } from "../ui/donnees";
-import { useCouleurVote } from "../lib/couleur-vote";
-import { AvecPicto } from "../ui/picto";
+import { Stack, useLocalSearchParams } from "expo-router";
+import { chaineDecision, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, LIBELLES, memeNom, nomPropre } from "@repere/core";
+import { Carte } from "../lib/composants";
+import { srcElus } from "../lib/sources";
+import { couleurs, CIBLE, PAS, TYPO, type Echelon } from "../lib/theme";
 import { ContacterElu, SignalerErreur } from "../ui/contact";
 import { Details } from "../ui/details";
+import { FilAriane } from "../ui/fil-ariane";
+import { VotesDepute } from "../ui/votes-depute";
 import { QuestionsDepute } from "../ui/questions-depute";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { AvecDonnees, Page, Question } from "../ui/page";
@@ -52,21 +46,13 @@ import { AvatarElu, CreditPhoto } from "../ui/avatar";
 import { usePhotoElu } from "../lib/photos";
 import { useSelection } from "../lib/selection";
 import { enfonce } from "../ui/mouvement";
-import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de } from "@repere/core";
 import { useTheme } from "../lib/themeChoix";
 
 type Params = { nom?: string; role?: string; echelon?: string; niveau?: string; institution?: string; lieu?: string };
-type Scrutin = { n: string; t: string; d: string; sl?: string; dec?: unknown };
-type FaitElu = { type: string; position?: string; qui: string; sc: Scrutin };
-type Resume = { id: string; axes?: string; src?: string; srcn?: string };
 
 const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le déduit pas.";
-const POSITION: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
-/* Signes de texte (variante texte forcee, pas d'emoji), colores selon le sens du vote (D24). */
-/* Les cartes montrent les 3 derniers votes ; la synthèse (le compte et la barre) porte sur les 10 derniers. */
-const SYNTHESE = 3;
 
 
 function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => void; etiquette?: string }) {
@@ -75,72 +61,6 @@ function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => voi
       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
       <Text style={{ color: couleurs.lien, fontWeight: "500", fontSize: 16 }}>{texte}</Text>
     </Pressable>
-  );
-}
-
-function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }) {
-  const COULEUR_VOTE = useCouleurVote();
-  const pos = f.position as string;
-  const rep = repartitionVote(f.sc);
-  const qui = f.qui;
-  return (
-    <View role="group" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
-      accessibilityLabel={`${dateFr(f.sc.d)} : ${POSITION[pos]} sur ${titreLisible(f.sc.t)}`}>
-      {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
-        <DataBadge texte={POSITION[pos]} couleur={COULEUR_VOTE[pos as keyof typeof COULEUR_VOTE]} />
-        <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
-      </View>
-      <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} />
-      {/* V13 bloc C : la micro-jauge du scrutin entier, et son decompte en toutes lettres. */}
-      {rep ? (
-        <View style={{ gap: PAS }}>
-          <Repartition compact segments={rep.segments} total={rep.total} position={pos} qui={qui} />
-          <Text style={TYPO.micro}>L'Assemblée : {decompte(f.sc.dec)}.</Text>
-        </View>
-      ) : null}
-      <Lien texte="Comprendre ce vote" etiquette={`Comprendre ce vote : ${titreLisible(f.sc.t)}`} onPress={onComprendre} />
-    </View>
-  );
-}
-
-function FeuilleVote({ f, nom, resume, base, onFermer }: { f: FaitElu | null; nom: string; resume: Resume | null; base: string | null; onFermer: () => void }) {
-  const lien = f && base ? lienScrutin(base, f.sc) : null;
-  const bas = useBasSur(PAS * 6);
-  return (
-    <Modal aria-label="Comprendre ce vote" visible={!!f} animationType="slide" presentationStyle="pageSheet" onRequestClose={onFermer}>
-      {f ? (
-        <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 6, paddingBottom: bas, gap: PAS * 3, maxWidth: 640, width: "100%", alignSelf: "center" }}>
-          <Text style={TYPO.question} {...niveauTitre(2)}>Comprendre ce vote</Text>
-          <Text style={TYPO.micro}>Scrutin n° {f.sc.n}, {dateFr(f.sc.d)}</Text>
-          <Text style={[TYPO.corps, { fontWeight: "600" }]}>{titreLisible(f.sc.t)}</Text>
-          <Text style={TYPO.corps}>{nom} : {POSITION[f.position as string].toLowerCase()}.</Text>
-          {/* D24 : la repartition du scrutin, en couleurs de vote, avec sa legende chiffree. */}
-          {/* Sur une carte, jamais sur le sol : le vert y fait 3,22:1 au lieu de 2,88:1 (ADR 0003). */}
-          {repartitionVote(f.sc) ? (
-            <View style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte }}>
-              <Repartition segments={repartitionVote(f.sc)!.segments} total={repartitionVote(f.sc)!.total} position={f.position} qui={nom} />
-            </View>
-          ) : null}
-          {f.sc.sl ? <Text style={TYPO.corps}>{f.sc.sl.charAt(0).toUpperCase() + f.sc.sl.slice(1)}{f.sc.dec ? `, ${decompte(f.sc.dec)}` : ""}.</Text> : null}
-          {resume && resume.axes ? (
-            <View style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte }}>
-              <Text style={[TYPO.corps, { fontWeight: "600" }]} {...niveauTitre(2)}>Ce que change ce texte</Text>
-              <Text style={TYPO.corps}>{normaliserSautsDeLigne(resume.axes)}</Text>
-              <Text style={TYPO.note}>Résumé de la rédaction Repère{resume.srcn ? `, d'après : ${resume.srcn}` : ""}.</Text>
-              {resume.src ? <Lien texte="Lire la source officielle" etiquette="Lire la source officielle, ouvre un site externe" onPress={() => ouvrirLien(resume.src as string)} /> : null}
-            </View>
-          ) : (
-            <Text style={TYPO.note}>Repère n'a pas encore de résumé de ce texte. Le scrutin officiel donne le texte complet et le détail des votes.</Text>
-          )}
-          {lien ? <Lien texte="Voir le scrutin sur le site de l'Assemblée" etiquette={`${lien.texte}, ouvre un site externe`} onPress={() => ouvrirLien(lien.url)} /> : null}
-          <Pressable onPress={onFermer} accessibilityRole="button"
-            style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, marginTop: PAS * 2, ...enfonce(pressed) })}>
-            <Text style={[TYPO.corps, { fontWeight: "500" }]}>Fermer</Text>
-          </Pressable>
-        </ScrollView>
-      ) : null}
-    </Modal>
   );
 }
 
@@ -163,18 +83,10 @@ export default function Elu() {
   const nomVu = nomPropre(nom);
   const echelon = p.echelon || "";
   const apparition = useApparition(0);
-  const [ouvert, setOuvert] = useState<FaitElu | null>(null);
   const { choix } = useSelection();
-  const [resumes, setResumes] = useState<Resume[]>([]);
   const [tout, setTout] = useState(false);
   /* V62 : la table des groupes, lue une fois ; le rendu ci-dessous la reçoit par fermeture. */
   const groupes = useGroupes();
-  /* Les resumes de la redaction : un fichier public ; s'il n'arrive pas, la feuille dit qu'il n'y a pas de resume. */
-  useEffect(() => {
-    let vivant = true;
-    chargerEvenements().then(r => { if (vivant && r.donnees) setResumes(((r.donnees as { r?: Resume[] }).r) || []); }).catch(() => {});
-    return () => { vivant = false; };
-  }, []);
   return (
     <AvecDonnees rendu={r => {
       const niveaux = chaineDecision({ fiche: r.d.fiche, paquet: r.paquet, index: r.index, deputes: r.deputes, elusRegion: r.elusRegion, dep: r.d.dep });
@@ -187,17 +99,6 @@ export default function Elu() {
       const niveauDate = depute ? niveauDuDepute(niveau, r.deputes, nom) : niveau;
       const debutMandat = debutDeMandat(niveauDate, r.deputes && r.deputes.source);
       const parcours = niveauDate && niveauDate.echelon === "france" ? legislaturesDepute(niveauDate.personne, r.deputes && r.deputes.source) : { etat: "absent" as const };
-      /* LES VOTES DE CET ÉLU, PAS CEUX DE LA COMMUNE : filtrés sur son nom, du plus récent au plus ancien. */
-      const votes = depute
-        ? (r.d.faits as FaitElu[]).filter(f => f.type === "vote" && !!f.position && !!POSITION[f.position as string] && memeNom(f.qui, nom))
-          .sort((a, b) => (a.sc.d < b.sc.d ? 1 : a.sc.d > b.sc.d ? -1 : 0))
-        : [];
-      const vote = votes[0];
-      const etatVote = !depute || vote ? null
-        : !r.votesLus ? ETAT_VOTE.RELEVE_NON_LU
-        : !r.votesFiables ? ETAT_VOTE.RELEVE_INCOHERENT
-        : (r.d as unknown as { etatVotePour: (n: string) => string | null }).etatVotePour(nom);
-      const videVote = etatVote ? copieVoteVide(etatVote, { nom, elu: true, releve: srcScrutins(r.d)?.releve, portee: r.d.srcScrutins && r.d.srcScrutins.portee }) : null;
       const libelleRole = [p.role, p.lieu].filter(Boolean).join(" · ");
       /* La cle de la photo (D27) : l'identifiant de l'Assemblee pour un depute (nom complet
          identique dans deputes.json), « M » + INSEE pour le maire de la commune choisie. */
@@ -211,8 +112,6 @@ export default function Elu() {
       /* Le groupe du depute, par son identifiant ; « Inconnu » pour un maire ou sans entree dans la table. */
       const groupe = groupeDe(refDepute, groupes);
       const echelonAvatar = (["ville", "agglo", "dept", "region", "france"].includes(echelon) ? echelon : null) as Echelon | null;
-      const resume = ouvert ? resumes.find(x => x.id === `scrutin-${ouvert.sc.d}-${ouvert.sc.n}`) || null : null;
-      /* NIVEAU 1 (V28, bloc 5) : la phrase-conclusion, comptée sur les trois votes affichés (un calcul). */
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
       const partager = () => Share.share({
@@ -224,6 +123,7 @@ export default function Elu() {
         <Page sansDate>
           <Stack.Screen options={{ title: "Fiche" }} />
           <Animated.View style={{ opacity: apparition, gap: PAS * 4 }}>
+            {depute ? <FilAriane chambre="deputes" nom={nomVu} /> : null}
             {/* Identite */}
             <View style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
               <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
@@ -242,36 +142,9 @@ export default function Elu() {
               ? <DateDonnee quoi="Relevé des votes" date={r.index?.sources?.scrutins?.releve_le} url={r.index?.sources?.scrutins?.url} />
               : <DateDonnee quoi="Répertoire des élus" date={r.index?.sources?.elus?.maj} url={r.index?.sources?.elus?.url} />}
 
-            {/* LA SYNTHESE : ses trois votes publies les plus recents. */}
+            {/* LA SYNTHESE : ses votes publies les plus recents, par son identifiant (ui/votes-depute.tsx). */}
             {depute ? (
-              <View style={{ gap: PAS * 3 }}>
-                {/* Ni barre ni décompte (porteur, 15/12/2026, redit le 24/12) : compter les positions d'un élu le comparerait aux autres
-                    (invariants 3 et 8). Chaque vote garde sa position, écrite. */}
-                <AvecPicto picto="vote"><Text style={TYPO.etiquette} {...niveauTitre(2)}>Ses derniers votes publiés</Text></AvecPicto>
-                {votes.length ? votes.slice(0, SYNTHESE).map(f => (
-                  <CarteVote key={f.sc.n} f={f} onComprendre={() => setOuvert(f)} />
-                )) : videVote ? <Vide {...videVote} /> : null}
-                {/* 12/11/2026 (porteur) : une position réellement absente devient une action, pas un cul-de-sac.
-                    Message neutre, sans destinataire deviné ; Repère n'envoie rien. */}
-                {!votes.length && etatVote === ETAT_VOTE.POSITION_ABSENTE ? (
-                  <View style={{ gap: PAS * 2 }}>
-                    <Pressable onPress={() => ouvrirLien(demandeVotesElu(nom).url)} accessibilityRole="button"
-                      accessibilityLabel={`Demander à ${nomVu} de publier ses votes : ouvre un message pré-rempli dans votre messagerie`}
-                      style={({ pressed }) => ({ minHeight: CIBLE + 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
-                        borderRadius: 999, paddingHorizontal: PAS * 6, backgroundColor: couleurs.voile, ...enfonce(pressed) })}>
-                      <Ionicons name="mail-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-                      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>Demander à cet élu de publier ses votes</Text>
-                    </Pressable>
-                    <Text style={TYPO.note}>Le message s'ouvre dans votre messagerie, sans destinataire : l'adresse du député est sur sa fiche officielle. Repère n'envoie rien et ne garde rien.</Text>
-                  </View>
-                ) : null}
-                {votes.length > SYNTHESE ? (
-                  <Lien texte="Voir tous ses votes publiés" etiquette={`Voir tous les votes publiés ${de(nomVu)}`} onPress={() => router.push("/vote")} />
-                ) : null}
-                {votes.length ? (
-                  <Text style={TYPO.micro}>Parmi les scrutins solennels publiés par l'Assemblée nationale et relevés par Repère.</Text>
-                ) : null}
-              </View>
+              <VotesDepute nom={nom} demander />
             ) : (
               <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
             )}
@@ -318,7 +191,7 @@ export default function Elu() {
             </Pressable>
             <ModaleExhaustif titre={`Fiche ${de(nomVu)}`} visible={tout} onFermer={() => setTout(false)} sections={[
               { titre: "Comment Repère compte les votes", contenu: depute
-                  ? `Repère prend les votes publiés par l'Assemblée nationale où ${nomVu} a une position (pour, contre ou abstention), du plus récent au plus ancien, et affiche les ${SYNTHESE} premiers. Les scrutins sans position de ce député ne sont pas comptés.`
+                  ? `Repère prend les votes publiés par l'Assemblée nationale où ${nomVu} a une position (pour, contre ou abstention), du plus récent au plus ancien, et affiche d'abord les trois premiers. Les scrutins sans position de ce député ne sont pas comptés.`
                   : "Cette fonction ne vote pas au Parlement : Repère ne compte aucun vote." },
               { titre: "Le relevé des votes", contenu: releveVotes ? `Relevé le ${dateFr(releveVotes)}.` : "La date du relevé n'est pas publiée.", source: "Assemblée nationale" },
               { titre: "Le répertoire des élus", contenu: "Les noms et les fonctions sont écrits comme le Répertoire national des élus les publie.", source: srcElus(r.srcElus ?? null)?.producteur },
@@ -354,7 +227,6 @@ export default function Elu() {
               <Lien texte="Partager la fiche" onPress={partager} />
             </View>
           </Animated.View>
-          <FeuilleVote f={ouvert} nom={nom} resume={resume} base={r.d.base || null} onFermer={() => setOuvert(null)} />
         </Page>
       );
     }} />
