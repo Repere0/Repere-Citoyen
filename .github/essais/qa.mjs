@@ -47,11 +47,11 @@ await essai("députés", async () => { const p = await ouvrir(null), l = Object.
 /* Le bandeau de collecte (présent après #288) */
 await essai("bandeau", async () => { const p = await ouvrir(null); await p.goto(B + "/donnees-etat", { waitUntil: "networkidle" }); const b = p.getByTestId("derniere-collecte"); console.log("bandeau :", await b.count() ? (await b.innerText()).replace(/\n/g, " / ") : "pas encore en ligne"); });
 /* Aucun texte pré-écrit (porteur, 25/12/2026) */
-await essai("partage", async () => { const p = await ouvrir({ d: "93", c: "93048" }); await p.addInitScript(() => { window.__c = []; Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async t => { window.__c.push(t); } } }); });
+await essai("partage", async () => { const p = await ouvrir({ d: "93", c: "93048" }); await p.addInitScript(() => { window.__copiesQa = []; Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async t => { window.__copiesQa.push(t); } } }); });
   const d = Object.values((await json("deputes.json")).deputes).filter(x => x.acteurRef)[200];
   for (const u of ["/elus", "/scrutins", "/vote", "/argent", "/chez-vous", `/elu?${new URLSearchParams({ nom: `${d.prenom} ${d.nom}`, echelon: "france", role: "Député", niveau: "Assemblée nationale" })}`]) { const n = u.split("?")[0]; await p.goto(B + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
     const boutons = await p.getByRole("button").evaluateAll(l => l.map(e => e.getAttribute("aria-label") || e.innerText)); const mauvais = boutons.filter(x => /citation|tweet|copier le texte/i.test(x) || (n !== "/argent" && /^Partager/.test(x)));
-    const lien = p.getByRole("button", { name: "Copier le lien de cette page" }).first(); if (await lien.count()) await lien.click(); const c = await p.evaluate(() => window.__c.pop() || "");
+    const lien = p.getByRole("button", { name: "Copier le lien de cette page" }).first(); if (await lien.count()) await lien.click(); const c = await p.evaluate(() => window.__copiesQa.pop() || "");
     dire(!mauvais.length && c.startsWith(B + n) && !/\s/.test(c), `partage ${n} : aucun texte prêt ${mauvais.join(";").slice(0, 100)}, « Copier le lien » donne ${c.slice(0, 60)}`);
     const src = p.getByRole("button", { name: /D'où vient cette information/ }).first(); if (await src.count()) { await src.click(); await p.waitForTimeout(500); dire(!/copier la citation|partager la citation/i.test(await p.locator("body").innerText()), `partage ${n} : la feuille de source n'offre aucune citation`); } }
   await p.context().close(); });
