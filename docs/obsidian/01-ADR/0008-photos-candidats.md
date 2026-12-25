@@ -11,6 +11,8 @@ tags: [adr]
 
 # ADR 0008 — Photos des candidats à la présidentielle, jamais de couleur de parti
 
+> **Remplacé par l'ADR 0038 le 25 décembre 2026** : aucune photo de candidat.
+
 - **Date :** 12/11/2026
 - **Statut :** appliqué le 12/11/2026, sur décision explicite du porteur (« photos oui, bordures non »).
   Invariant 7 complété dans `CLAUDE.md` et `AGENTS.md`, puis scellé (`node outils/derive_contexte.mjs --sceller`).
