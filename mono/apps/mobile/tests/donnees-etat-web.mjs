@@ -51,7 +51,7 @@ for (const [cas, melun, attendu] of [["tout manque", u("Melun", { maire: 0, exer
   const bloc = p.getByTestId("etat-commune"); await bloc.waitFor({ timeout: 20000 });
   const etats = (await p.getByTestId("etat-famille").allInnerTexts()).map(t => t.split("\n")[1]), texte = await p.locator("body").innerText();
   dire(JSON.stringify(etats) === JSON.stringify(attendu), `${cas} : ${etats.join(", ")}`);
-  dire(/État des données pour Melun/.test(texte) && /Cela ne dit rien de l'activité de la commune/.test(texte) && !/%|score|santé/i.test(await bloc.innerText()), `${cas} : ni score, ni jugement sur la commune`);
+  dire(/État des données pour Melun/i.test(texte) && /Cela ne dit rien de l'activité de la commune/.test(texte) && !/%|score|santé/i.test(await bloc.innerText()), `${cas} : ni score, ni jugement sur la commune`);
   if (CAP) await p.screenshot({ path: `${CAP}/etat-${cas.replace(/ /g, "-")}.png` });
   await ctx.close();
 }

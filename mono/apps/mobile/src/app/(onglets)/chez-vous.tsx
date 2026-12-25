@@ -71,6 +71,7 @@ import { BandeauAlertes } from "../../ui/alertes";
 import { de } from "@repere/core";
 import { useBureau } from "../../lib/bureau";
 import { CommuneBureau } from "../../ui/bureau/commune";
+import { LienFleche } from "../../ui/liens-premium";
 import { SiteMairie } from "../../ui/site-mairie";
 import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
@@ -196,6 +197,7 @@ export default function ChezVous() {
                   se déplie. Ouverte, elle garde sa mention ODbL visible à côté du chômage (décision V8 du 15/12/2026). */}
               <Depli titre={`Données et sources ${de(nom)}`}>
                 <ContexteCommune court code={choix.insee} populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} />
+                <LienFleche testID="vers-etat-donnees" icone="grid-outline" texte={`État des données pour ${nom}`} onPress={() => router.push("/donnees-etat")} />
               </Depli>
             </View>
           ) : null}
@@ -281,7 +283,6 @@ export default function ChezVous() {
                 { t: "Actualités", n: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },
                 { t: "Dictionnaire", n: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
                 { t: LIBELLES.sources, i: "link-outline", o: () => router.push("/sources") },
-                { t: "État des données", n: `État des données pour ${nom}`, i: "grid-outline", o: () => router.push("/donnees-etat") },
               ] as { t: string; n?: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (
                 /* Le nom accessible (n) peut être plus complet que le texte court ; il le contient toujours (WCAG 2.5.3). */
                 /* 01/12/2026 : des liens compacts (44 px) au lieu de tuiles de 92 px : la même liste, trois fois moins haute. */
