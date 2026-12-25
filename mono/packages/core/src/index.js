@@ -62,3 +62,4 @@ export * from "./briefing.js";
 export * from "./etat-donnees.js";
 export * from "./trois-chiffres.js";
 export * from "./explorer.js";
+export * from "./publication.js";
