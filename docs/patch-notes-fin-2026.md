@@ -7,6 +7,7 @@
 ## À vérifier le 30 au matin, avant de figer ce texte
 
 - [ ] Une collecte verte le 30 décembre.
+- [ ] #291 (reprise des comptes OFGL) fusionnée, si elle est verte.
 - [ ] Production stable : ni désynchronisation, ni écran en erreur, ni retour arrière.
 - [x] #288 et #289 fusionnées et vérifiées en production (25 décembre).
 - [x] Les six photos passées en initiales en production (25 décembre, à revérifier le 26) : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
@@ -22,7 +23,8 @@
 - **Qui décide** : neuf sujets de la vie courante, et l'échelon responsable.
 - **Aides et consultations** : une sélection d'aides de la Région Île-de-France et les consultations nationales ouvertes.
 - **Paris** : 17 unités (Paris Centre et les 16 autres arrondissements), leurs élus et leurs budgets votés de 2023.
-- **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré : Repère ne fabrique pas de tract.
+- **Fiche d'un député** : ses cinq derniers faits publiés, votes et questions écrites mêlés (#289). Correction d'un lien direct vers les fiches de députés, qui renvoyait à l'accueil. Le bouton « Partager la fiche » est retiré.
+- **Partage** : Repère ne prépare plus aucun texte à envoyer. On copie le lien, on écrit ses propres mots (#292, à confirmer en production).
 - **Couverture des données** : pour chaque commune, ce que Repère a trouvé et ce qui manque.
 - **Dernière visite** : ce qui a été publié depuis, seulement si un sujet d'alerte est choisi. La date reste sur l'appareil.
 - **Fraîcheur de Repère lui-même** : la date de la dernière collecte réussie est affichée, et signalée au-delà de 24 heures (#288).
@@ -35,6 +37,10 @@
 | Familles de données suivies | 25 | 26 |
 | Candidatures déclarées sourcées | aucune | 34 |
 | Portraits relus à la main | non tenu | 737 |
+
+## Contrôle de la production
+
+Le 25 décembre à 19 h 50, 80 contrôles automatiques sur le site en ligne : aucun écart. Ils couvrent les aperçus de lien, 41 écrans sur vraies données, trois fiches de députés, cinq cartes de projets et la charge du hub. Non couverts : Safari sur iPhone et les lecteurs d'écran.
 
 ## Ce qui n'a pas marché
 
