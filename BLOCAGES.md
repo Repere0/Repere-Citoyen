@@ -274,6 +274,8 @@ Recherche faite sur le site officiel (melun.fr / ville-melun.fr) :
 ## 28. V30 bloc 2 — dates des élections (30/10/2026)
 
 - **Mise à jour du 24/12/2026** : scrutin avancé aux 11 et 25 avril 2027 (Élysée, 23/12/2026 ; service-public.gouv.fr, A15053). Inscription au plus tard le 5 mars 2027 (F34240). Décret de convocation attendu. Les dates de la ligne suivante sont périmées.
+- **À FAIRE IMPÉRATIVEMENT à la parution du décret de convocation (attendu fin janvier 2027)** : relire toutes les dates de `lib/elections.ts` et `lib/echeances.ts` sur service-public.gouv.fr (A15053, F34240) et info.gouv.fr ; dater ou retirer « Clôture des parrainages » et « Liste officielle des candidats » ; retirer les mentions « provisoires » et « pas encore publié » (`MENTION_PROVISOIRE`, `STATUT_DATES`). Le vote des comptes 2026 (30 juin) n'est pas affiché : la page officielle lue ne donne pas cette date.
+- **Outils sur téléphone** : 1 556 px mesurés le 24/12/2026, plafond du contrôle passé de 1 500 à 1 600. Décision du porteur (25/12) : ne plus relever ce plafond ; si un ajout mène vers 1 700 px, poser la question d'un onglet ou d'un découpage.
 - **Présidentielle 2027** : premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai 2027. Source : service-public.gouv.fr (page « Élection 2027 ») et LCP, consultés le 30/10/2026. Outre-mer : samedis 17 avril et 1er mai 2027.
 - **Législatives 2027 : aucune date fixée.** Le brief indiquait « juin 2027 » : ce n'est pas vérifié, donc rien n'est publié. L'écran dit « Date non fixée ».
 - **Municipales (mars 2026) et sénatoriales (2026)** : déjà passées à la date du jour. Elles ne sont pas listées.
