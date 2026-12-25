@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-36 sources : 32 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+38 sources : 34 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -19,6 +19,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Cesson | Commune de Cesson (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cesson-grandparissud.opendatasoft.com |
 | Délibérations de Nandy | Commune de Nandy (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://nandy-grandparissud.opendatasoft.com |
 | Annuaire de l'administration | DILA (Service-Public) | Licence ouverte | quotidienne | Intégrée | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration |
+| Consultations publiques nationales (vie-publique.fr) | Direction de l'information légale et administrative (DILA) | Licence ouverte | quotidienne | Intégrée | https://www.data.gouv.fr/datasets/repertoire-des-debats-et-consultations-publics-vie-publique-fr |
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | Licence ouverte 2.0 | trimestrielle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne |
 | Découpage administratif | Etalab, DGCL, Insee | Licence ouverte | annuelle | Intégrée | https://www.npmjs.com/package/@etalab/decoupage-administratif |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement |
@@ -27,6 +28,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Répertoire national des élus | Ministère de l'Intérieur | Licence ouverte | mensuelle (à vérifier) | Intégrée | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ |
 | Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | Licence ouverte | à chaque scrutin législatif | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b |
 | Comptes des communes | OFGL | Licence ouverte | annuelle | Intégrée | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ |
+| Aides de la Région (sept aides aux particuliers) | Région Île-de-France | Licence ouverte 2.0 | quotidienne | Intégrée | https://data.iledefrance.fr/explore/dataset/aides-appels-a-projets/ |
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
 | Sénateurs (base ODSEN) | Sénat | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv |
 | Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | Licence ouverte 2.0 | mensuelle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet |

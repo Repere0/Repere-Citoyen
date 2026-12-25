@@ -403,7 +403,7 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
   const client = lire("packages/data-utils/src/client.js");
   const composees = [...client.matchAll(/\$\{BASE_DONNEES\}(\/[A-Za-z0-9_${}./-]*)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(composees)].sort(),
-    ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/couverture-idf.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/demarches-etat.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/etat-donnees.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/paris-budgets.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/questions-ecrites-index.json", "/questions-ecrites-tranches/${lotPadded}.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins-tranches/${lotPadded}.json", "/scrutins.json", "/scrutins/${d}.json", "/senat/photos/${m}.json", "/senat/senateurs/${m}.json", "/senat/travaux/${n}.json", "/senateurs.json", "/sites-etat.json"],
+    ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/aides-consultations.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/couverture-idf.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/demarches-etat.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/etat-donnees.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/paris-budgets.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/questions-ecrites-index.json", "/questions-ecrites-tranches/${lotPadded}.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins-tranches/${lotPadded}.json", "/scrutins.json", "/scrutins/${d}.json", "/senat/photos/${m}.json", "/senat/senateurs/${m}.json", "/senat/travaux/${n}.json", "/senateurs.json", "/sites-etat.json"],
     "client.js compose une adresse de donnees inattendue : " + composees.join(", "));
   const sources = existe("data/index.json") ? (JSON.parse(lire("data/index.json")).sources || {}) : {};
   /* /photos-elus/{dep}.json (D27, ADR 0004) : chaque photo porte son auteur et sa licence,
@@ -494,6 +494,14 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
     const sit = JSON.parse(lire("data/sites-etat.json"));
     assert.ok(sit.source?.producteur && sit.source.licence && sit.source.url && sit.source.maj, "sites-etat.json publie sans source, licence ni date (invariant 4)");
     assert.deepEqual([...new Set(sit.sites.flatMap(Object.keys))].sort(), ["description", "site", "url"], "sites-etat.json porte un champ inattendu");
+  }
+  /* /aides-consultations.json (25/12/2026) : chaque partie porte sa source ; ni montant, ni avis, ni compte. */
+  if (existe("data/aides-consultations.json")) {
+    const ac = JSON.parse(lire("data/aides-consultations.json"));
+    for (const [k, cles] of [["aides", "fin,nom,pour,ref,url"], ["consultations", "fin,organisme,titre,url"]]) if (ac[k]) {
+      assert.ok(ac[k].source?.producteur && ac[k].source.licence && ac[k].source.url && ac[k].source.releve_le, `aides-consultations.json : ${k} sans source, licence ni date (invariant 4)`);
+      for (const x of ac[k].liste) assert.equal(Object.keys(x).sort().join(), cles, `${k} : champ inattendu`);
+    }
   }
   /* /demarches-etat.json (22/12/2026) : provenance dans le fichier (DINUM) ; ni satisfaction ni volume (invariant 3). */
   if (existe("data/demarches-etat.json")) {

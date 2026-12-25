@@ -166,6 +166,7 @@ export default function Coquille() {
                 <Stack.Screen name="presidentielles-passees" options={{ title: "Depuis 1965" }} />
                 <Stack.Screen name="charte-de-refus" options={{ title: "Charte de refus" }} />
                 <Stack.Screen name="elections" options={{ title: "Élections" }} />
+                <Stack.Screen name="aides-consultations" options={{ title: "Aides et consultations" }} />
                 <Stack.Screen name="demarches" options={{ title: "Démarches de l'État" }} />
                 <Stack.Screen name="dictionnaire" options={{ title: "Dictionnaire citoyen" }} />
                 <Stack.Screen name="procedure" options={{ title: "La procédure" }} />

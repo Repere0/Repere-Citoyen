@@ -246,9 +246,9 @@ export default function Outils() {
   /* 24/12/2026 (Bloc 4) : les dates et les démarches du vote, sans candidat ni programme. */
   const versElections = (
     <View testID="bloc-elections" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
-      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Élections</Text>
-      <Text style={TYPO.note}>Les dates, l'inscription, la procuration, le bureau de vote.</Text>
+      <Text style={TYPO.etiquette} {...niveauTitre(2)}>Voter, être aidé, donner son avis</Text>
       <LienFleche testID="vers-elections" icone="calendar-outline" texte="Quand voter, et comment ?" onPress={() => router.push("/elections")} />
+      <LienFleche testID="vers-aides" icone="chatbox-ellipses-outline" texte="Aides et consultations" onPress={() => router.push("/aides-consultations")} />
     </View>
   );
   const resultats = sections.length === 0 ? (
