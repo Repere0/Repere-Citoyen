@@ -26,6 +26,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`cd06ed6`](https://github.com/Repere0/Repere-Citoyen/commit/cd06ed607709716d318327de76f334599ff0f605) 2026-12-25 — Collecte du 25/12/2026
+- [`5c59012`](https://github.com/Repere0/Repere-Citoyen/commit/5c59012d3c2d45a588f7241d2c4bda7bc34e9cf1) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`9607c45`](https://github.com/Repere0/Repere-Citoyen/commit/9607c45532cf744df035f32edcc176116c9c81b6) 2026-12-25 — Merge pull request #278 from Repere0/feat/aides-consultations
 - [`b68ea2d`](https://github.com/Repere0/Repere-Citoyen/commit/b68ea2def7b0dcfc409a313e9511d5c28fa54709) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`2f023b8`](https://github.com/Repere0/Repere-Citoyen/commit/2f023b86ca774fe220acfb58a1b83f45786fb24f) 2026-12-25 — Merge pull request #277 from Repere0/fix/collecte-duree
@@ -39,6 +41,4 @@ genere: true
 - [`7c1f3fa`](https://github.com/Repere0/Repere-Citoyen/commit/7c1f3fa139732daeb1133c0638c51a7f9c63abd1) 2026-12-25 — Fiche d'élu : pourquoi il n'y a pas de photo, dit exactement
 - [`75559bb`](https://github.com/Repere0/Repere-Citoyen/commit/75559bb7a0db57ea51abda3b4e2faa9a9b95ca18) 2026-12-25 — Photos : quatre critères de neutralité ([[0039-photos-criteres-de-neutralite|ADR 0039]]), 737 photos relues, 13 remplacées, 13 retirées ; une photo nouvelle attend sa relecture
 - [`643e6a8`](https://github.com/Repere0/Repere-Citoyen/commit/643e6a8916a0e4eb1dbab1120f0ee1f6a05b3be5) 2026-12-25 — Fiche d'un député : ses votes par son identifiant et son département, d'où qu'on l'ouvre ; quatre états d'erreur ; « Tous les députés » en un geste
-- [`c997437`](https://github.com/Repere0/Repere-Citoyen/commit/c997437df02cbe1f8b6fe6db51ea6b4a8b1c52d7) 2026-12-25 — Merge pull request #273 from Repere0/feat/candidats-dates-histoire
-- [`2ab4318`](https://github.com/Repere0/Repere-Citoyen/commit/2ab4318f7742e5848b762cb956c9eccc1b071a53) 2026-12-25 — Contrôle de fraîcheur : la page des candidats dit que sa liste n'est pas officielle
 
