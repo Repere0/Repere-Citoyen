@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2eab555`](https://github.com/Repere0/Repere-Citoyen/commit/2eab555e2bdd0c1b03c0f12181205d48de2f563c) 2026-12-26 — Collecte du 26/12/2026
+- [`21f56a4`](https://github.com/Repere0/Repere-Citoyen/commit/21f56a47a2522cc398502ca42de2e4a812cb87ff) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`c409f6c`](https://github.com/Repere0/Repere-Citoyen/commit/c409f6c2cc10389b2b7720f68b43425e9fdbf96b) 2026-12-26 — Merge pull request #307 from Repere0/data/deliberations-classeurs
 - [`603d44f`](https://github.com/Repere0/Repere-Citoyen/commit/603d44f3683bd1f2759d410349e9ef242898e425) 2026-12-26 — Villejuif et Le Pré-Saint-Gervais : rattachés par la zone du jeu, comme avant
 - [`d9685ca`](https://github.com/Repere0/Repere-Citoyen/commit/d9685ca8baac424a76414042a0610a6e5548aacd) 2026-12-26 — Délibérations : les sept communes trouvées par recherche automatique sont inscrites au registre
@@ -40,6 +42,4 @@ genere: true
 - [`8ac1d94`](https://github.com/Repere0/Repere-Citoyen/commit/8ac1d94a08899fbf9606cc9f7bdc42ca47fd3c45) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`0f03561`](https://github.com/Repere0/Repere-Citoyen/commit/0f035611a206ea2594251292b43dd0ef0a2bd8bf) 2026-12-26 — Merge pull request #305 from Repere0/feat/cartes-et-quiz-de-page
 - [`fe5f67c`](https://github.com/Repere0/Repere-Citoyen/commit/fe5f67c414442f88c9fb308250d69850d23609c8) 2026-12-26 — Budget en grand texte : la phrase passe sous le chiffre, qui reste dans le premier écran
-- [`73fc511`](https://github.com/Repere0/Repere-Citoyen/commit/73fc511a1962a1d4e9fe8cc54afa65558831df44) 2026-12-26 — Corrections après relecture indépendante : signaler partout, lecture du vote, aide de l'État
-- [`1312438`](https://github.com/Repere0/Repere-Citoyen/commit/1312438b1ac101fc301c48f02a1870e0e60c242c) 2026-12-26 — Merge branch 'feat/onglets-lisibilite' into feat/cartes-et-quiz-de-page
 
