@@ -27,6 +27,7 @@ import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants
 import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
 import { srcComptes, srcComptesPublies, srcProjets } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
+import { useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Onglets } from "../ui/stitch";
@@ -166,6 +167,8 @@ const variation = (m1: number, m2: number) => {
 };
 
 export default function Argent() {
+  const { profil } = useProfil();
+  const grandTexte = (profil?.tailleTexte ?? 16) >= 22;
   const selection = useSelection();
   const nomMeta = selection.choix?.nom || null;
   const choixInsee = selection.choix?.insee ?? null;
@@ -227,6 +230,7 @@ export default function Argent() {
              titre long passait sur deux lignes à côté de la pastille « Commune ». */
           { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: hab && hab.depenses !== null ? `par habitant et par an, soit ${Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois (calcul Repère)` : "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
+      const phraseBudget = ex && hab && hab.depenses !== null && rr.length >= 2 && ch ? <PhraseBudget nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null;
       return (
         /* Audit 5 s (V15) : sansDate, la bulle du titre dit deja la date et la source. */
         <Page sansDate>
@@ -243,7 +247,7 @@ export default function Argent() {
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
 
           {/* D23 (ADR 0002), A1 : la médiane des communes de sa taille, un calcul annoncé comme tel. */}
-          {ex && hab && hab.depenses !== null && rr.length >= 2 && ch ? <PhraseBudget nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null}
+          {grandTexte ? null : phraseBudget}
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
 
@@ -306,6 +310,8 @@ export default function Argent() {
                 {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? null : <PastilleSource source={srcComptesPublies(d)} />}
                 {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
               </Carte>
+              {/* 26/12/2026 : en grand texte (22 et plus), la phrase passe sous le chiffre ; au-dessus, elle le poussait hors du premier écran (bas à 1 126 px). */}
+              {grandTexte ? phraseBudget : null}
 
               {projetsEnHaut ? apercu : null}
 
