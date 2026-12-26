@@ -39,7 +39,7 @@
 - **Les portraits** : ceux qui montraient un logo ou une scène de parti laissent la place aux initiales.
 - **La collecte** : une heure au lieu de trente minutes ; rien n'est publié sans être enregistré ; quatre essais pour les comptes des communes ; une source trop lente est abandonnée au lieu de tout bloquer (#287, #288, #291, #294).
 - **Le calendrier** : des jours plus larges à toucher au téléphone (#297).
-- **Délibérations** : 18 communes lisibles au lieu de 14, dont Les Lilas et Roissy-en-Brie ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes ; la licence est écrite quand la commune la déclare (#296, #307).
+- **Délibérations** : 16 communes lisibles au lieu de 14, dont Les Lilas, Roissy-en-Brie et Le Plessis-Trévise ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes (#296, #307). Sans licence déclarée, rien n'est publié : Lisses, Nandy et une partie de Cachan sont retirées, une lettre est prête (#309).
 
 ## Chiffres, avant et après
 
@@ -49,7 +49,7 @@
 | Familles de données suivies | 25 | 26, puis 27 avec les rapports des députés |
 | Candidatures déclarées sourcées | aucune | 34 |
 | Portraits relus à la main | non tenu | 737 |
-| Communes aux délibérations lisibles | 14 | 18 |
+| Communes aux délibérations lisibles | 14 | 16 |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
 | Mots du dictionnaire avec un texte officiel relu | aucun | 35 |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
@@ -60,7 +60,7 @@
 - Le 25 décembre, sur huit collectes lancées à partir du début d'après-midi, quatre ont abouti. Les causes sont corrigées et écrites dans `docs/veille-collecte.md`.
 - Le 26 décembre, les questions écrites des députés ont disparu du site pendant environ 40 minutes : l'archive officielle était arrivée coupée (corrigé, #300).
 - Pendant six semaines, le quiz a contredit notre propre manifeste. Le journal public le dit.
-- Nous espérions les délibérations de 50 à 150 communes. Après l'examen de 547 jeux de données, 18 sont lisibles : presque toutes les autres publient des PDF sans licence déclarée, ou rien en données ouvertes.
+- Nous espérions les délibérations de 50 à 150 communes. Après l'examen de 547 jeux de données, 18 étaient lisibles, 16 sous licence déclarée : presque toutes les autres publient des PDF sans licence déclarée, ou rien en données ouvertes.
 
 ## Ce qui n'est pas vérifié
 

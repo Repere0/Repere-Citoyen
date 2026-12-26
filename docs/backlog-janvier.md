@@ -25,7 +25,7 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 ## Délibérations : ce que l'audit du 26 décembre a montré
 
-- 547 jeux examinés sur data.gouv.fr, 78 d'une collectivité francilienne, 18 producteurs ; plus le catalogue commun Opendatasoft. Résultat : 18 communes.
+- 547 jeux examinés sur data.gouv.fr, 78 d'une collectivité francilienne, 18 producteurs ; plus le catalogue commun Opendatasoft. Résultat : 18 communes lisibles, 16 sous licence déclarée.
 - **À demander aux communes** : une licence déclarée. Roissy-en-Brie publie 22 séances sans licence, dans le bon format. Chelles, Jouarre, Nogent-sur-Marne et Champagne-sur-Seine publient sans licence aussi. C'est le gain le moins cher.
 - **Lisses, Nandy, et Cachan depuis 2023** : retirées le 26/12, faute de licence déclarée. Lettre prête : `docs/lettre-type-commune.md`. Elles reviennent seules dès qu'une licence est déclarée.
 - **ODbL** (Moissy-Cramayel, Bondoufle) : faire confirmer par un juriste que les mêler aux autres dans un fichier par département respecte le partage à l'identique.
