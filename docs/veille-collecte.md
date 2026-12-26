@@ -63,3 +63,11 @@ La collecte écrit le même manifeste d'empreintes à deux endroits : dans Git e
 - **Source en échec malgré tout** : pour les scrutins, les questions au Gouvernement, les questions écrites et les rapports des députés, la dernière version publiée est reprise, avec sa date de relevé. Chaque fichier est contrôlé contre le manifeste commité ; toute la famille, ou rien (`mono/scripts/reprendre-publication.mjs`).
 - **Pourquoi** : dans la nuit du 25 au 26, l'archive des questions écrites est arrivée coupée. La collecte de 4 h 43 a publié le reste, et les questions écrites ont disparu du site jusqu'à la collecte suivante.
 - Dans ce cas, le lancement reste rouge sur GitHub même si le site est à jour : l'étape « Signaler les échecs de collecte » nomme la source.
+
+## Netlify ne sert plus que les données (26 décembre 2026)
+
+Décision du porteur : l'ancien site montrait encore des faits choisis à la main. `mono/scripts/ancien-site.mjs`, lancé par la chaîne, ne laisse que `/data/` sur
+`repereapp.netlify.app`. Toute autre adresse mène au site actuel (301). **Ne jamais rediriger `/data/`** : la construction Cloudflare, l'application sur
+téléphone et la collecte y lisent les données. Un service worker qui s'efface sort les anciens visiteurs de leur copie en cache.
+
+Retour arrière : annuler la PR puis relancer la collecte, ou republier le déploiement précédent dans Netlify. Un navigateur garde une redirection 301 en mémoire.
