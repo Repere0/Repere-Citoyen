@@ -1,17 +1,14 @@
 import fs from "node:fs"; import { execSync } from "node:child_process";
-let n=0; const dis=t=>console.log(`S${++n} ${t}`);
-const j=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{signal:AbortSignal.timeout(60000)});if(r.ok)return await r.json();if(r.status===404)return null;}catch{}await new Promise(r=>setTimeout(r,1500*(i+1)));}return null;};
-const B="https://repere-enq.pages.dev/data/deliberations/"; const m=await j(B+"meta.json"); dis("meta "+JSON.stringify(m).slice(0,1500));
-for(const d of ["77","78","91","92","93","94","95"]){const f=await j(B+d+".json");if(!f){dis(d+" absent");continue;}const c=f.communes||f;const o={};for(const [k,v] of Object.entries(c)){const a=Array.isArray(v)?v:(v&&v.decisions)||null;if(/^\d{5}$/.test(k)&&a){const ds=a.map(x=>x.date||x.d||x[1]).filter(Boolean).sort();o[k]=`${a.length} ${ds[0]}..${ds.at(-1)}`;}}dis(d+" "+JSON.stringify(o)+" clés "+Object.keys(f).slice(0,8));}
-// producteurs sans SIREN ni zone
-const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-const geo=(await Promise.all(["75","77","78","91","92","93","94","95"].map(d=>j(`https://geo.api.gouv.fr/departements/${d}/communes?fields=nom,code`)))).flat().filter(Boolean); dis("communes "+geo.length);
-const parNom=new Map(geo.map(c=>[norm(c.nom),c.code]));
-const jeux=new Map();for(const q of ["q="+encodeURIComponent("délibérations"),"q="+encodeURIComponent("conseil municipal"),"q="+encodeURIComponent("liste des délibérations"),"schema=scdl%2Fdeliberations"])for(let p=1;p<=8;p++){const d=await j(`https://www.data.gouv.fr/api/1/datasets/?${q}&page_size=100&page=${p}`);if(!d)break;for(const x of d.data||[])jeux.set(x.id,x);if(!d.next_page)break;}
-const g={};for(const x of jeux.values()){const o=x.organization?.name||[x.owner?.first_name,x.owner?.last_name].join(" ");const no=norm(o).replace(/^(ville|mairie|commune) (de |du |des |d |de la |de l )?/,"").replace(/^(la |le |les |l )/,"");const t=" "+norm(x.title)+" ";const code=[...parNom].find(([k])=>{const c=k.replace(/^(la |le |les |l )/,"");return c===no||(c.length>5&&t.includes(" "+c+" "));});if(code)(g[code[1]+" "+code[0]]??=[]).push(`${o} : ${x.title.slice(0,60)} [${x.license}] ${[...new Set((x.resources||[]).map(r=>r.format))]}`);}
-for(const [k,v] of Object.entries(g))dis(`nom ${k} : ${v.length} jeux ; ${v.slice(0,2).join(" ; ")}`);
-// fichiers
+let n=0; const dis=t=>console.log(`S${++n} ${t}`); const j=async u=>(await fetch(u)).json();
 execSync("pip install -q openpyxl 2>/dev/null || pip install -q --break-system-packages openpyxl",{stdio:"ignore"});
-fs.writeFileSync("/tmp/x.py",`import openpyxl,sys\nwb=openpyxl.load_workbook(sys.argv[1],data_only=True)\nfor w in wb.worksheets[:14]:\n  r=[[str(c)[:45] for c in x if c is not None] for x in w.iter_rows(max_row=5,values_only=True)]\n  print(w.title,w.max_row,w.max_column,r)\n`);
-for(const s of ["deliberations-2016","deliberations-2017","deliberations-2018","deliberations-du-conseil-municipal-de-rambouillet-2025","deliberations-du-conseil-municipal-de-rambouillet-2026"]){const d=await j(`https://www.data.gouv.fr/api/1/datasets/${s}/`);const r=(d?.resources||[]).find(r=>/xls/i.test(r.format));if(!r){dis(s+" sans xlsx");continue;}try{const b=await (await fetch(r.url)).arrayBuffer();fs.writeFileSync("/tmp/f.xlsx",Buffer.from(b));for(const l of execSync("python3 /tmp/x.py /tmp/f.xlsx").toString().split("\n").filter(Boolean))dis(`${s} [${d.organization?.name}, ${d.license}] ${l.slice(0,820)}`);}catch(e){dis(s+" erreur "+String(e.message).slice(0,200));}}
-for(const s of ["deliberations-du-conseil-municipal-5","conseil-municipal-du-10-decembre-2019","deliberations-du-conseil-municipal-du-24-juin-2019","deliberations-du-conseil-municipal-du-30-septembre-2019","liste-des-deliberations-rosny-sous-bois"]){const d=await j(`https://www.data.gouv.fr/api/1/datasets/${s}/`);for(const r of (d?.resources||[]).filter(r=>/csv/i.test(r.format)).slice(0,3)){try{const b=new Uint8Array(await (await fetch(r.url)).arrayBuffer());let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(b);}catch{t=new TextDecoder("windows-1252").decode(b);}const l=t.split(/\r?\n/).filter(x=>x.replace(/[;,\s]/g,""));dis(`${s} schéma ${r.schema?.name} ${l.length} lignes : ${l.slice(1,3).join(" // ").slice(0,500)}`);}catch(e){dis(s+" "+e.message);}}}
+fs.writeFileSync("/tmp/x.py",`import openpyxl,sys,re,collections
+wb=openpyxl.load_workbook(sys.argv[1],data_only=True)
+for w in wb.worksheets:
+  R=[x for x in w.iter_rows(values_only=True) if any(c is not None for c in x)]
+  print("F",w.title,len(R),"types",collections.Counter(tuple(type(c).__name__ for c in r[:5]) for r in R).most_common(8))
+  k=[r for r in R if re.search(r"retir|report|rejet|ajourn|annul|suppr|sans objet|information|voeu|vœu",str(r),re.I) ]
+  for r in k[:14]: print("K",[str(c)[:110] for c in r if c is not None][:8])
+  for r in [r for r in R if r[1] is None or r[2] is None][:6]: print("V",[str(c)[:70] for c in r if c is not None])
+  for r in R[-3:]: print("Q",[str(c)[:110] for c in r if c is not None][:17])
+`);
+for(const s of ["deliberations-2016","deliberations-2017","deliberations-2018","deliberations-du-conseil-municipal-de-rambouillet-2025","deliberations-du-conseil-municipal-de-rambouillet-2026"]){const d=await j(`https://www.data.gouv.fr/api/1/datasets/${s}/`);const r=d.resources.find(r=>/xls/i.test(r.format));const b=Buffer.from(await (await fetch(r.url)).arrayBuffer());fs.writeFileSync("/tmp/f.xlsx",b);dis(`${s} ${b.length} octets ${r.url}`);dis(execSync("unzip -l /tmp/f.xlsx | grep -E 'sheet|shared|styles'").toString().replace(/\n/g," | "));dis("xml "+execSync("unzip -p /tmp/f.xlsx xl/worksheets/sheet"+(/ramb/.test(s)?2:1)+".xml | head -c 1800 | tail -c 1000").toString().replace(/\n/g," "));for(const l of execSync("python3 /tmp/x.py /tmp/f.xlsx").toString().split("\n").filter(Boolean))dis(l.slice(0,700));}
