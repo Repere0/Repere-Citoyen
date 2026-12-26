@@ -23,7 +23,7 @@ const VA_BIEN: readonly string[] = POINTS_AVIS.slice(0, 3);
 
 /* LA PAGE CONCERNÉE (porteur, 27/11/2026) : un choix dans une liste fixe ; il entre dans le sujet du message, pour
    que l'équipe range les avis. Sans choix : « Général ». */
-export const THEMES_AVIS = ["Accueil", "L'Assemblée", "Ma commune", "Finances", "Les élus", "Le calendrier", "Le quiz", "Autre"] as const;
+export const THEMES_AVIS = ["Accueil", "L'Assemblée", "Ma commune", "Budget", "Les élus", "Le calendrier", "Le quiz", "Autre"] as const;
 export type Reponses = { note?: number | null; points?: string[]; texte?: string; theme?: string | null };
 
 const NOMS_NOTE = ["", "Pas du tout", "Un peu", "Moyennement", "Beaucoup", "Énormément"];

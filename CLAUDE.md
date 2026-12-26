@@ -9,7 +9,7 @@ lignes, gardé par `outils/derive_contexte.mjs`). Le détail se lit **à la dema
 - Application civique française, **neutre**, qui répond à deux questions pour
   une commune : **qui décide chez moi** et **où va mon argent**. Chaque affirmation
   est sourcée, aucune opinion.
-- Cap : bêta **Île-de-France** (1 264 communes), utilisable par un banc de
+- Cap : bêta **Île-de-France** (1 266 communes), utilisable par un banc de
   **10 testeurs en décembre 2026** ; présidentielle d'avril 2027 en toile de fond.
 - Un seul développeur, budget quasi nul : **aucune dépense sans la signaler et la
   justifier d'abord**.
@@ -98,7 +98,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 | histoire de l'ère mono-fichier (avant le 23/09) | `CONTEXTE_PROJET.md` § 4 à 8 et 12 |
 | carte produit, questions citoyennes | `docs/PRODUCT_MAP_V1_2026-09-23.md` |
 | retour arrière de la production, couche éditoriale | `docs/MONO_PRODUCTION_ROLLBACK.md`, `docs/COUCHE_EDITORIALE.md` |
-| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0043) ; `docs/MANIFESTE.md` |
+| décisions qui ont amendé un invariant ; promesses publiques (neutralité, gratuité) | `docs/adr/` (0001 à 0044) ; `docs/MANIFESTE.md` |
 
 ## Procédures — skills de `.claude/skills/`
 

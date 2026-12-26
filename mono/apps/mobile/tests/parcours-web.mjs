@@ -415,7 +415,7 @@ async function ouvrirAvecPanne(motif, onglet = null) {
 }
 {
   /* 01/12/2026 : le projet aidé a quitté l'accueil ; sa phrase d'absence se lit dans Finances. */
-  const t = await ouvrirAvecPanne("**/data/projets/**", "Finances");
+  const t = await ouvrirAvecPanne("**/data/projets/**", "Budget");
   verifier(/projets financés par l'État sont momentanément indisponibles/.test(t) && !/Aucun projet financé/.test(t),
     "panne des projets : « pas arrivés », jamais « aucun projet »");
   verifier(/Sur 100 € dépensés/.test(t), "panne des projets : le reste de l'écran s'affiche");
@@ -450,19 +450,20 @@ async function montantA100ms(reduit) {
     window.__premier = null;
     new MutationObserver(() => {
       /* 01/12/2026 (C11) : la moyenne par jour est entrée dans le détail du calcul ; le compteur mesuré est le chiffre héros. */
-      const e = document.querySelector('[aria-label$="par habitant et par an"]');
+      const e = document.querySelector('[aria-label*="par habitant et par an"]');
       if (e && window.__premier === null) window.__premier = e.innerText.split("\n")[0];
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   });
   await page.getByRole("button", { name: "Où va cet argent ?" }).first().click();
-  const cible = page.locator('[aria-label$="par habitant et par an"]').first();
+  const cible = page.locator('[aria-label*="par habitant et par an"]').first();
   await cible.waitFor({ timeout: 15000 });
   await page.waitForTimeout(100);
   const r = await cible.evaluate(e => ({ final: e.getAttribute("aria-label"), vu: e.innerText }));
   const premier = await page.evaluate(() => window.__premier);
   await ctx.close();
   const chiffres = t => Number(String(t).replace(/[^\d]/g, "").slice(0, 12));
-  return { final: chiffres(r.final), vu: chiffres(r.vu.split("\n")[0]), premier: premier === null ? null : chiffres(premier) };
+  /* Le libellé continue par « soit X € par mois » : seul le montant annuel est comparé. */
+  return { final: chiffres(r.final.split("soit")[0]), vu: chiffres(r.vu.split("\n")[0]), premier: premier === null ? null : chiffres(premier) };
 }
 {
   const a = await montantA100ms(true);

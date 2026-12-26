@@ -41,7 +41,7 @@ export function useNavigationOnglets() {
     const poser = () => {
       /* Seulement la barre des rubriques : d'autres écrans ont leurs propres onglets (vues du budget, filtres des élus). */
       for (const t of document.querySelectorAll<HTMLElement>('[role="tablist"]')) {
-        if (!/Aujourd'hui/.test(t.textContent || "") || !/Outils/.test(t.textContent || "")) continue;
+        if (!/Aujourd'hui/.test(t.textContent || "") || !/Démarches/.test(t.textContent || "")) continue;
         const p = t.parentElement;
         if (p && !p.hasAttribute("role") && !t.closest('[role="navigation"]')) { p.setAttribute("role", "navigation"); p.setAttribute("aria-label", "Rubriques"); }
       }

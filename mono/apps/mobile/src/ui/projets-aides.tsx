@@ -14,6 +14,7 @@
  *  - la fiche d'un projet : montant, part du coût en barre, ce qu'est l'aide, intitulé officiel, et sa carte de partage.
  * Titres accentués et thèmes : décisions du porteur du 16/12/2026, appliquées par src/lib/projets.ts et dites à l'écran.
  * Aucune couleur neuve (invariant 7) : l'interface reste neutre, l'icône porte le thème, le nom du thème est écrit. */
+import { CeQueCaVeutDire } from "./ce-que-ca-veut-dire";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -171,6 +172,7 @@ function FicheProjet({ p, nom, nomDe, source, retour, fermer }: { p: Projet; nom
           {/* La phrase du site, mot pour mot (meme-verite.mjs). */}
           <Text style={TYPO.corps}>{phraseProjetLocal(p, nom)}</Text>
           <Text style={TYPO.note}>{`Aide : ${nomDe(p.dispositif)}.`}</Text>
+          <CeQueCaVeutDire mot={p.dispositif.toLowerCase()} />
           {manque ? <Text testID="projet-incomplet" style={TYPO.note}>{`Données incomplètes : ${manque}. Repère ne propose pas de carte à partager pour ce projet.`}</Text> : null}
           {noteRattachement(p) ? <Text style={TYPO.note}>{noteRattachement(p)}</Text> : null}
           <Text style={TYPO.micro}>{"Intitulé officiel : "}<Text style={{ color: couleurs.encre }}>{`« ${p.intitule} »`}</Text>{accentsAjoutes(p.intitule) ? " (accents ajoutés par Repère dans le titre)." : "."}</Text>

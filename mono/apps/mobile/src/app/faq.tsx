@@ -106,7 +106,7 @@ function Question({ q, ouvert, basculer, children }: { q: string; ouvert: boolea
     <View style={{ borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
       <Pressable onPress={basculer} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel={q}
         style={({ pressed }) => ({ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 3, ...enfonce(pressed) })}>
-        <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.titre }]}>{q}</Text>
+        <Text style={[TYPO.reponse, { flex: 1, fontFamily: POLICE.titre }]}>{q}</Text>
         <Ionicons name={ouvert ? "remove" : "add"} size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
       </Pressable>
       {ouvert ? <View style={{ gap: PAS * 3, paddingBottom: PAS * 4 }}>{children}</View> : null}
@@ -132,7 +132,7 @@ export default function Faq() {
           <View role="group" key={a.titre} accessible accessibilityLabel={`${a.titre}. ${a.texte}`}
             style={{ width: 168, gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
             <Ionicons name={a.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-            <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{a.titre}</Text>
+            <Text style={[TYPO.reponse, { fontFamily: POLICE.titre }]}>{a.titre}</Text>
             <Text style={TYPO.note}>{a.texte}</Text>
           </View>
         ))}

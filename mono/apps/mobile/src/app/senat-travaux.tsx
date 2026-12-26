@@ -17,6 +17,7 @@ import { useBureau } from "../lib/bureau";
 import { useTheme } from "../lib/themeChoix";
 import { Page } from "../ui/page";
 import { Vide } from "../lib/composants";
+import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
@@ -150,6 +151,7 @@ export default function TravauxSenat() {
       <Rangee testID="categories-senat">
         {ix.categories.map(c => <Puce key={c.cat} texte={c.libelle} on={c.cat === cat} onPress={() => setCat(c.cat)} testID={`cat-${c.cat}`} />)}
       </Rangee>
+      {cat === "enquetes" ? <CeQueCaVeutDire mot="commission d'enquête" /> : null}
       {/* COMPACT (porteur, 16/12/2026, après la PR 167 : « < 200 px avant la première carte ») : la recherche et un seul
           bouton « Filtres » sur une ligne ; période, sénateur, thème et organisme dans une feuille. Le bouton dit la
           période affichée ; les filtres actifs reviennent en puces amovibles, seulement quand il y en a. */}

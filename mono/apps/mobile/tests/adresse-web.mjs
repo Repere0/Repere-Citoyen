@@ -16,7 +16,7 @@ const aller = async url => { await page.goto(BASE + url, { waitUntil: "networkid
 const chemin = () => page.url().replace(BASE, "");
 
 await aller("/finances#melun");
-ok((await page.title()) === "Finances de Melun - Repère", `un lien « #melun » choisit Melun, titre de l'onglet : « ${await page.title()} »`);
+ok((await page.title()) === "Budget de Melun - Repère", `un lien « #melun » choisit Melun, titre de l'onglet : « ${await page.title()} »`);
 ok(/Melun/.test(await page.locator("body").innerText()), "l'écran parle de Melun");
 ok(!requetes.some(u => /melun|77288/i.test(u)), "aucune requête réseau ne porte la commune");
 
@@ -32,7 +32,7 @@ ok((await page.title()) === "Qui décide à Blandy - Repère", "un homonyme se d
 await aller("/finances#blandy");
 ok(chemin() === "/finances", "un nom ambigu ne choisit rien et le « # » est retiré");
 await aller("/finances#nimportequoi");
-ok(chemin() === "/finances" && (await page.title()) === "Finances - Repère", "un nom inconnu ne choisit rien");
+ok(chemin() === "/finances" && (await page.title()) === "Budget - Repère", "un nom inconnu ne choisit rien");
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `adresse : ${echecs} échec(s)` : "adresse : zéro échec");

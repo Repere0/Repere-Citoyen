@@ -36,8 +36,13 @@ export const REFERENCES_MOTS = Object.freeze({
   scrutin: { texte: "Règlement de l'Assemblée nationale, article 63", url: REGLEMENT },
   "scrutin solennel": { texte: "Règlement de l'Assemblée nationale, article 65", url: REGLEMENT },
   subvention: { texte: "Loi du 12 avril 2000, article 9-1", url: "https://conseil-etat.fr/Media/contenu-froid/documents/guide-des-outils-d-action-economique/gae_2026/f02-2026" },
+  "commission d'enquête": { texte: "Ordonnance du 17 novembre 1958, article 6 (fiche de l'Assemblée nationale)", url: "https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629158/file/Fiche%2061%20-%20Commissions%20d%27enqu%C3%AAte.pdf" },
+  dpv: { texte: "Dotation politique de la ville, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/node/1313" },
+  dsil: { texte: "Les dotations d'investissement, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/node/1310" },
   exercice: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
   investissement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
   fonctionnement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
 });
+/* Le jour où les références et les définitions ont été relues sur leurs sources : écrit sur les cartes à partager. */
+export const REFERENCES_RELUES_LE = "2026-12-26";
 export const referenceDuMot = cle => (Object.hasOwn(REFERENCES_MOTS, cle) ? REFERENCES_MOTS[cle] : null);

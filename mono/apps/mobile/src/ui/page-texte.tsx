@@ -1,19 +1,25 @@
 /* UN TEXTE PUBLIC DE REPÈRE (25/12/2026) : manifeste, charte de refus. Des phrases courtes, un titre par idée, rien à déplier. */
 import { Text, View } from "react-native";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { dateFr } from "@repere/core";
 import { LienSortant } from "../lib/composants";
 import { textePublic, type CleTexte, type SectionTexte } from "../lib/textes-publics";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
+import { LienFleche } from "./liens-premium";
 import { Page, Question } from "./page";
 import { niveauTitre } from "./titre";
+
+/* Les textes publics qui se renvoient l'un à l'autre (26/12/2026). Écrits en toutes lettres : tests/parcours.test.mjs lit ces adresses. */
+const INTERNES: Record<string, () => void> = {
+  "/correction": () => router.push("/correction"), "/incidents": () => router.push("/incidents"), "/accessibilite": () => router.push("/accessibilite"),
+};
 
 function Entree({ signe, texte }: { signe: string; texte: string }) {
   return (
     <View style={{ flexDirection: "row", gap: PAS * 2 }}>
       <Text style={[TYPO.corps, { color: couleurs.sourd, minWidth: PAS * 6 }]}>{signe}</Text>
-      <Text style={[TYPO.corps, { flex: 1 }]}>{texte}</Text>
+      <Text style={[TYPO.corps, { flex: 1 }]}>{texte.replace(/ ([?!:;])/g, "\u00a0$1")}</Text>
     </View>
   );
 }
@@ -28,7 +34,9 @@ export function SectionsTexte({ sections }: { sections: SectionTexte[] }) {
           {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
           {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
           {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
-          {s.liens?.map(l => <LienSortant key={l.url} url={l.url} texte={l.texte} />)}
+          {s.liens?.map(l => (INTERNES[l.url]
+            ? <LienFleche key={l.url} texte={l.texte} onPress={INTERNES[l.url]} />
+            : <LienSortant key={l.url} url={l.url} texte={l.texte} />))}
         </View>
       ))}
     </>

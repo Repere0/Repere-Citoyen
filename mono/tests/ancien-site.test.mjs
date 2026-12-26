@@ -11,7 +11,8 @@ const site = () => { const d = mkdtempSync(join(tmpdir(), "ancien-")); mkdirSync
   for (const [f, t] of [["index.html", "<h1>ancien</h1>"], ["assets/a.js", "1"], ["_headers", "/*\n  X: 1\n"], ["data/index.json", "{\"v\":1}"], ["data/communes/77.json", "[]"], ["data/evenements.json", "{}"], ["sw.js", "ancien"]]) writeFileSync(join(d, f), t); return d; };
 
 test("les données restent à l'octet près, l'ancien site disparaît", () => {
-  const d = site(); assert.deepEqual(reduireAncienSite(d), ["404.html", "_headers", "_redirects", "data", "sw.js"]);
+  const d = site(); assert.deepEqual(reduireAncienSite(d), ["404.html", "_headers", "_redirects", "data", "robots.txt", "sw.js"]);
+  assert.match(readFileSync(join(d, "robots.txt"), "utf8"), /Allow: \/data\//);
   for (const [f, t] of [["data/index.json", "{\"v\":1}"], ["data/communes/77.json", "[]"], ["data/evenements.json", "{}"], ["_headers", "/*\n  X: 1\n"]]) assert.equal(readFileSync(join(d, f), "utf8"), t);
   assert.throws(() => reduireAncienSite(mkdtempSync(join(tmpdir(), "vide-"))), /rien n'est réduit/);
 });

@@ -1,6 +1,7 @@
 /* CE QUE FAIT VOTRE INTERCOMMUNALITÉ (porteur, 26/12/2026) : sous la carte « Intercommunalité » de Qui décide, un accordéon fermé par établissement.
  * Dans la Métropole du Grand Paris, le territoire d'abord (le plus proche), la Métropole ensuite. Toutes les compétences déclarées, aucun compte. */
 import { Text, View } from "react-native";
+import { CeQueCaVeutDire } from "./ce-que-ca-veut-dire";
 import { dateFr } from "@repere/core";
 import { LienSortant } from "../lib/composants";
 import { intercoDe, SOURCE_INTERCOS } from "../lib/intercos";
@@ -15,6 +16,7 @@ export function CompetencesInterco({ codes }: { codes: (string | null | undefine
       {liste.map(i => (
         <Details key={i.nom} titre={`Ce que fait ${i.dite}`}>
           <Text style={TYPO.note}>{i.nature} de {i.communes} communes. Voici les compétences déclarées à l'État.</Text>
+          <CeQueCaVeutDire mot="epci" />
           {i.familles.map(f => (
             <View key={f.titre} style={{ gap: PAS }}>
               <Text style={[TYPO.note, { fontFamily: POLICE.texteGras }]}>{f.titre}</Text>

@@ -18,7 +18,7 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, referenceDuMot, titreDuMot } from "@repere/core";
+import { GLOSSAIRE, REFERENCES_RELUES_LE, referenceDuMot, titreDuMot } from "@repere/core";
 import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { Page, Question } from "../ui/page";
@@ -28,6 +28,9 @@ import { enfonce } from "../ui/mouvement";
    Rien n'y concerne une personne ni un parti. Un mot sans catégorie listée ici va dans « Institutions ». */
 import { CATEGORIES, CATEGORIE_DE, categorieDuMot, type Categorie } from "../lib/categories-mots";
 import { quizPossible } from "../lib/quiz";
+import { lienPublic } from "../lib/adresse-publique";
+import { PartagerCarte } from "../ui/partage/bouton-partage";
+import { CartePartage } from "../ui/partage/carte-partage";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { Repliable } from "../ui/repliable";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
@@ -138,6 +141,14 @@ export default function Dictionnaire() {
               style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", ...enfonce(pressed) })}>
               <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {referenceDuMot(e.cle)!.texte}</Text>
             </Pressable>
+          ) : null}
+          {/* 26/12/2026 (porteur) : le mot en image, pour les mots dont le texte officiel a été relu. */}
+          {referenceDuMot(e.cle) ? (
+            <View style={{ alignSelf: "flex-start" }}>
+              <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager le mot ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
+                controle={{ source: referenceDuMot(e.cle)!.texte, dateSource: REFERENCES_RELUES_LE, dateFait: REFERENCES_RELUES_LE, textes: [e.titre, e.corps] }}
+                rendu={ref => <CartePartage type="terme" refCarte={ref} titre={e.titre} corps={e.corps} reference={referenceDuMot(e.cle)!.texte} releve={REFERENCES_RELUES_LE} />} />
+            </View>
           ) : null}
           {/* Du mot au quiz (porteur, 26/11/2026) : seulement si ce mot peut être posé, sinon le lien mentirait. */}
           {jouables.has(e.cle) ? (

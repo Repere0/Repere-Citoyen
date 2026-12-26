@@ -57,7 +57,7 @@ async function ouvrir({ ua, largeur = 390, autonome = false, reduit = false, che
   await page.getByTestId("installation-plus-tard").click();
   await page.waitForTimeout(300);
   verifier(!(await bandeau.isVisible().catch(() => false)), "« Plus tard » : le bandeau se ferme");
-  await page.getByRole("tab", { name: /Finances/ }).first().click(); await page.waitForTimeout(800);
+  await page.getByRole("tab", { name: /Budget/ }).first().click(); await page.waitForTimeout(800);
   verifier(!(await page.getByTestId("invitation-installation").isVisible().catch(() => false)), "« Plus tard » : il ne revient pas en changeant d'onglet");
   const cles = await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)).sort());
   verifier(JSON.stringify(cles) === JSON.stringify(["repere.departement", "repere.profil"]), `rien n'est gardé de plus (invariant 2) : ${cles.join(", ")}`);

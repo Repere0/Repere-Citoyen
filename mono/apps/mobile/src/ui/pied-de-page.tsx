@@ -31,11 +31,13 @@ export function LiensTextes() {
 }
 
 export function PiedDePage({ signalement }: { signalement: Signalement | null }) {
+  const chemin = usePathname();
   return (
     <View>
     <View testID="pied-de-page" style={{ marginTop: PAS * 3, paddingTop: PAS * 1, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: couleurs.trait,
       flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 4 }}>
-      {signalement ? <LienSignaler {...signalement} /> : <View />}
+      {/* 26/12/2026 : un signalement possible au bas de CHAQUE page, comme /correction le promet ; sans donnée précise, le nom de la page. */}
+      <LienSignaler {...(signalement ?? { contexte: `la page ${chemin === "/" ? "d'accueil" : chemin}`, donnee: `Page : ${chemin}` })} />
       <BoutonCopierLien compact />
     </View>
     <LiensTextes />

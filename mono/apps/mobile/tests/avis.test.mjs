@@ -31,9 +31,9 @@ test("navigateur en clair : Safari, Chrome, Firefox, Edge et le système", async
    lui-même (invariant 2). Le sujet reste neutre. */
 test("sujet : la page choisie entre crochets, « Général » sans choix, jamais le prénom", async () => {
   const { sujetAvis, THEMES_AVIS } = await import("../src/lib/avis.ts");
-  assert.deepEqual([...THEMES_AVIS], ["Accueil", "L'Assemblée", "Ma commune", "Finances", "Les élus", "Le calendrier", "Le quiz", "Autre"]);
-  assert.equal(sujetAvis({ theme: "Finances", prenom: "Jean" }), "[Avis - Finances] Retour d'un lecteur", "le prénom n'entre pas dans le sujet");
-  assert.ok(!lienAvis("a@b.fr", sys, { theme: "Finances", prenom: "Jean", texte: "x" }).includes("Jean"), "ni dans le message");
+  assert.deepEqual([...THEMES_AVIS], ["Accueil", "L'Assemblée", "Ma commune", "Budget", "Les élus", "Le calendrier", "Le quiz", "Autre"]);
+  assert.equal(sujetAvis({ theme: "Budget", prenom: "Jean" }), "[Avis - Budget] Retour d'un lecteur", "le prénom n'entre pas dans le sujet");
+  assert.ok(!lienAvis("a@b.fr", sys, { theme: "Budget", prenom: "Jean", texte: "x" }).includes("Jean"), "ni dans le message");
   assert.equal(sujetAvis({}), "[Avis - Général] Retour d'un lecteur");
   assert.equal(sujetAvis({ theme: "Inventé" }), "[Avis - Général] Retour d'un lecteur", "hors liste : Général");
   const l = lienAvis("a@b.fr", sys, { theme: "Le quiz" });

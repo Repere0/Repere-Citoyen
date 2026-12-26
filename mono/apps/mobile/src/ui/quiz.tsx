@@ -63,7 +63,7 @@ export function ReponsesQuiz({ q, choix, repondre }: { q: QuestionQuiz; choix: n
 }
 
 /* Après la réponse : ce que dit le dictionnaire, et le texte officiel. */
-export function ExplicationQuiz({ q, choix }: { q: QuestionQuiz; choix: number }) {
+export function ExplicationQuiz({ q, choix, dico = false }: { q: QuestionQuiz; choix: number; dico?: boolean }) {
   return (
     <View style={{ gap: PAS * 2 }} testID="quiz-explication">
       <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} accessibilityLiveRegion="polite" testID="quiz-retour">
@@ -76,6 +76,10 @@ export function ExplicationQuiz({ q, choix }: { q: QuestionQuiz; choix: number }
           <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {q.reference.texte}</Text>
         </Pressable>
       ) : null}
+      {dico ? <Pressable onPress={() => router.push({ pathname: "/dictionnaire", params: { mot: q.cle } })} accessibilityRole="link" accessibilityLabel={`${q.titre} : ouvrir le dictionnaire`}
+        style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+        <Text style={[TYPO.note, { color: couleurs.lien }]}>Ouvrir dans le dictionnaire</Text>
+      </Pressable> : null}
     </View>
   );
 }

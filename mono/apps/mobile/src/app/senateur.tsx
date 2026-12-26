@@ -11,6 +11,7 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import { dateFr, de, jourParis } from "@repere/core";
 import { useBureau } from "../lib/bureau";
 import { AideTerme } from "../ui/aide-terme";
+import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import { Details } from "../ui/details";
 import { VoirAussi } from "../ui/voir-aussi";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
@@ -31,7 +32,7 @@ import { ouvrirLien } from "../lib/ouvrir-lien";
 type Fiche = { v: number; matricule: string; senateur: { nom: string; prenom: string; circonscription?: string | null; groupe?: string | null; debut_mandat?: string | null; appartenances?: Appartenance[] }; entrees: Entree[] };
 const PAR_CAT = 5;
 /* Les natures que le dictionnaire définit. */
-const MOTS_NATURE: Record<string, string> = { "Commission permanente": "commission permanente", "Commission d'enquête": "commission d'enquête", "Commissions d'enquête": "commission d'enquête" };
+const MOTS_NATURE: Record<string, string> = { "Commission permanente": "commission permanente", "Commission d'enquête": "commission d'enquête", "Commissions d'enquête": "commission d'enquête", "Délégation": "délégation", "Délégations": "délégation" };
 const SOURCE_DE: Record<string, string> = { textes: "ppl", rapports: "rapports", enquetes: "rapports", questions: "questions" };
 
 export default function FicheSenateur() {
@@ -90,6 +91,7 @@ export default function FicheSenateur() {
   const fonctions = natures.flatMap(g => g.organismes.map((a, i) => ({ a, nature: i ? null : g.nature })));
   /* Deux visibles au téléphone, les autres à un geste ; toutes dans la colonne de l'ordinateur. */
   const montrees = bureau || toutesFonctions ? fonctions : fonctions.slice(0, 2);
+  const premiereNature = montrees.find(x => x.nature && MOTS_NATURE[x.nature])?.nature ?? null;
   const recents = faitsRecents(fiche.entrees || [], jourParis(new Date()));
   /* 2. CE QU'IL OU ELLE FAIT AUJOURD'HUI : la phrase, puis les responsabilités rangées par nature, telles que le Sénat les publie. */
   const aujourdhui = (
@@ -100,11 +102,13 @@ export default function FicheSenateur() {
           {nature ? (
             <View style={{ flexDirection: "row", alignItems: "center", marginTop: i ? PAS * 2 : 0 }}>
               <Text style={TYPO.etiquette} {...niveauTitre(3)}>{nature}</Text>
-              {MOTS_NATURE[nature] ? <AideTerme mot={MOTS_NATURE[nature]} /> : null}
+              {MOTS_NATURE[nature] && nature !== premiereNature ? <AideTerme mot={MOTS_NATURE[nature]} /> : null}
             </View>
           ) : null}
           <Text style={TYPO.corps}>{a.organisme.charAt(0).toUpperCase() + a.organisme.slice(1)}</Text>
           <Text style={TYPO.note}>{[a.fonction, a.depuis ? `depuis le ${dateFr(a.depuis)}` : null].filter(Boolean).join(" · ")}</Text>
+          {/* 26/12/2026 (porteur) : le premier terme de la page se déplie sur place ; les suivants gardent leur « ? » (ADR 0040). */}
+          {nature && nature === premiereNature ? <CeQueCaVeutDire mot={MOTS_NATURE[nature]} /> : null}
         </View>
       ))}
       {fonctions.length > montrees.length ? (

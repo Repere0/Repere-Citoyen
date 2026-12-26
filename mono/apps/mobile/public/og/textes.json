@@ -44,7 +44,7 @@
   "Dictionnaire citoyen de Repère"
  ],
  "outils": [
-  "Outils et démarches",
+  "Démarches et services publics",
   "Sources : Sites officiels de l'administration"
  ],
  "elus": [
@@ -78,5 +78,17 @@
  "neutralite-2027": [
   "Notre engagement de neutralité pour 2027",
   "Les mêmes règles pour tous les candidats"
+ ],
+ "correction": [
+  "Corriger une erreur",
+  "48 heures, la même règle pour tous"
+ ],
+ "incidents": [
+  "Le journal des corrections",
+  "Ce qui était faux, et ce qui a changé"
+ ],
+ "accessibilite": [
+  "L'accessibilité de Repère",
+  "Vérifié, non vérifié, prévu"
  ]
 }

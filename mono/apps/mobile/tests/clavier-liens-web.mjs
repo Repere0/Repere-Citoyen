@@ -15,7 +15,7 @@ await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.strin
 await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
 const page = await ctx.newPage();
 const ouvrir = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(1000); };
-for (const nom of ["Outils", "Qui décide", "Ma commune"]) {
+for (const nom of ["Démarches", "Qui décide", "Ma commune"]) {
   await ouvrir("/dictionnaire");
   const avant = await page.evaluate(() => history.length);
   await page.getByRole("link", { name: nom, exact: true }).first().focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(900);
@@ -23,7 +23,7 @@ for (const nom of ["Outils", "Qui décide", "Ma commune"]) {
   ok(!page.url().endsWith("/dictionnaire") && pas === 1, `menu, « ${nom} » : Entrée ouvre l'écran, une seule fois (${page.url().replace(BASE, "")}, ${pas} entrée(s) d'historique)`);
 }
 await ouvrir("/dictionnaire");
-await page.getByRole("link", { name: "Outils", exact: true }).first().focus(); await page.keyboard.press("Space"); await page.waitForTimeout(500);
+await page.getByRole("link", { name: "Démarches", exact: true }).first().focus(); await page.keyboard.press("Space"); await page.waitForTimeout(500);
 ok(page.url().endsWith("/dictionnaire"), "Espace n'ouvre pas un lien (il fait défiler, comme partout sur le web)");
 /* Un vrai <a> garde son comportement natif : pas de seconde ouverture par notre écouteur. */
 const clics = await page.evaluate(() => new Promise(fin => { const a = document.createElement("a"); let n = 0; a.href = "#essai"; a.setAttribute("role", "link"); a.textContent = "x"; a.addEventListener("click", e => { e.preventDefault(); n++; });
