@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#297](https://github.com/Repere0/Repere-Citoyen/pull/297) Calendrier : jours de 45 px au téléphone ; ADR 0041 proposée
 - [#296](https://github.com/Repere0/Repere-Citoyen/pull/296) Délibérations : lire Grand Paris Seine Ouest et Longjumeau
 
 ### Issues ouvertes
@@ -27,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`8dd4eb8`](https://github.com/Repere0/Repere-Citoyen/commit/8dd4eb830a9db9e631934309c3fac2b5b951804f) 2026-12-26 — Collecte du 26/12/2026
+- [`725cc36`](https://github.com/Repere0/Repere-Citoyen/commit/725cc36436ba85bddcf0fc504af29633582594c5) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`dfca874`](https://github.com/Repere0/Repere-Citoyen/commit/dfca874b66f8fa71b4ccb386df0093c97a0b7719) 2026-12-26 — Merge pull request #294 from Repere0/fix/retrait-actualites
 - [`7292d36`](https://github.com/Repere0/Repere-Citoyen/commit/7292d36f3c48d92c205e38286d5b1b75ba37b7de) 2026-12-26 — Collecte : une source trop lente est abandonnée au lieu de manger l'heure
 - [`16a8f51`](https://github.com/Repere0/Repere-Citoyen/commit/16a8f51bb937233d6b6f542cdf5e0401e493f46e) 2026-12-26 — Tests du calendrier : horloge figée à un lundi
@@ -40,6 +43,4 @@ genere: true
 - [`ab23806`](https://github.com/Repere0/Repere-Citoyen/commit/ab23806c900758e65a4629ea69501fddb58eb412) 2026-12-25 — Merge pull request #291 from Repere0/fix/ofgl-reprise
 - [`a35217c`](https://github.com/Repere0/Repere-Citoyen/commit/a35217caeed5826af4f854df3459c11f2f8d6196) 2026-12-25 — Merge pull request #292 from Repere0/fix/textes-pre-ecrits
 - [`1b6015b`](https://github.com/Repere0/Repere-Citoyen/commit/1b6015b546581aeb58f167c755ad2780837d064c) 2026-12-25 — Repère ne prépare plus aucun texte pré-écrit (décision du porteur, 25/12/2026)
-- [`49648f4`](https://github.com/Repere0/Repere-Citoyen/commit/49648f4a7681efc60b7adfe5a3a0a22d78309be0) 2026-12-25 — Test de reprise OFGL : nommé hors du motif ignoré par Git
-- [`ac577b2`](https://github.com/Repere0/Repere-Citoyen/commit/ac577b29f4dff0f5641ab7281cf50043e5df3784) 2026-12-25 — OFGL : quatre essais avant d'abandonner le relevé des comptes (HTTP 401 passager du 25/12)
 
