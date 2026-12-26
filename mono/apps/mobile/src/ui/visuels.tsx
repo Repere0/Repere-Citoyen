@@ -40,6 +40,9 @@ const luminance = (hex: string) => {
 };
 const texteSur = (fond: string) => (luminance(fond) > 0.2 ? NEUTRES_PAR_MODE.sombre.sol : couleurs.blanc);
 export type SegmentBarre = { cle: string; valeur: number; couleur: string; dedans?: string; icone?: keyof typeof Ionicons.glyphMap };
+/* Une fonction écrite après un nom et une virgule commence en minuscule (« Denis Jullemier et Nathalie Beaulnes-Sereni, vos 2 conseillers… »). */
+const suiteDePhrase = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
 export function BarreSegments({ segments, hauteur = 32, etiquette }: { segments: SegmentBarre[]; hauteur?: number; etiquette: string }) {
   const v = useApparition(80);
   const total = segments.reduce((n, x) => n + x.valeur, 0);
@@ -546,12 +549,12 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                   accessibilityLabel={`Voir la fiche ${de(nomPropre(n.personne.nom))}, ${n.personne.role}`}
                   style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                   <Text style={[TYPO.corps, { flex: 1 }]}>
-                    <Text style={{ fontFamily: POLICE.texteGras }}>{nomPropre(n.personne.nom)}</Text>{", " + n.personne.role}
+                    <Text style={{ fontFamily: POLICE.texteGras }}>{nomPropre(n.personne.nom)}</Text>{", " + suiteDePhrase(n.personne.role)}
                   </Text>
                   <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
                 </Pressable>
               ) : (
-                <Text testID="niveau-replie" style={TYPO.corps}>{n.personne ? `${nomPropre(n.personne.nom)}, ${n.personne.role}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
+                <Text testID="niveau-replie" style={TYPO.corps}>{n.personne ? `${nomPropre(n.personne.nom)}, ${suiteDePhrase(n.personne.role)}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
               )
             ) : n.personne && surNom && !compact ? (
               /* 07/11/2026 : l'avatar (initiales sur la couleur de l'ÉCHELON, jamais d'un parti) à côté du nom. */
