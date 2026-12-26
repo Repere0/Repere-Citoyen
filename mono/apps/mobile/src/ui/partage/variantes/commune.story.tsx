@@ -14,7 +14,7 @@ export function CommuneStory({ refCarte, commune, an, parHabitant, mediane, stra
   const P = NEUTRES_CARTE.noir, eur = (v: number) => `${Math.round(v).toLocaleString("fr-FR")}\u00a0€`;
   const petit = { fontFamily: POLICE.texte, color: P.sourd, fontSize: 13, lineHeight: 18 } as const;
   return (
-    <CarteStory refCarte={refCarte} fond="noir" source={source} invitation={"Et dans votre commune\u00a0?"}
+    <CarteStory refCarte={refCarte} fond="noir" source={source}
       etiquette={<Etiquette fond="noir" texte={`Budget ${an}`} />}
       corps={<View style={{ gap: 12 }}>
         <Text testID="carte-commune" numberOfLines={2} style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: commune.length > 18 ? 22 : 32, lineHeight: commune.length > 18 ? 26 : 38, letterSpacing: -0.6 }}>{commune}</Text>

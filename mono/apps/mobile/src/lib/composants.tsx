@@ -4,6 +4,7 @@
  * Chargement), reecrits en composants React Native : le DOM n'existe pas sur
  * un telephone. La logique (dates, montants, lecture d'un scrutin) n'est PAS
  * reecrite : elle vient de @repere/core. */
+import { DansUneCarte } from "../ui/contexte-carte";
 import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { ReactNode } from "react";
@@ -44,9 +45,9 @@ export function Carte({ echelon, children, titre, onPress, etiquette, serree = f
       {children}
     </>
   );
-  return onPress
+  return <DansUneCarte.Provider value="carte">{onPress
     ? <Pression onPress={onPress} etiquette={etiquette} style={style}>{corps}</Pression>
-    : <View style={style}>{corps}</View>;
+    : <View style={style}>{corps}</View>}</DansUneCarte.Provider>;
 }
 
 /* UNE QUESTION, UNE REPONSE — la carte de l'ecran d'accueil (niveau 1).

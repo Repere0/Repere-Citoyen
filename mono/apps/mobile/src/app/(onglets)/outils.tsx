@@ -5,7 +5,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { router } from "expo-router";
-import { LienFleche } from "../../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../../ui/liens-premium";
 import { SitesEtat } from "../../ui/sites-etat";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
@@ -328,12 +328,14 @@ export default function Outils() {
         </View>
       )}
       {/* Téléphone : une ligne, sans cadre ; la page reste sous deux écrans (porteur, 23/12/2026). */}
+      <GroupeLiens>
       <LienFleche testID="vers-elections" icone="calendar-outline" texte="Élections : quand voter, et comment ?" onPress={() => router.push("/elections")} />
       <LienFleche testID="vers-aides" icone="chatbox-ellipses-outline" texte="Aides et consultations" onPress={() => router.push("/aides-consultations")} />
       {/* 25/12/2026 : les démarches passent du cadre à la ligne, pour que la nouvelle ligne n'allonge pas la page. */}
       <LienFleche testID="vers-demarches" icone="document-text-outline"
         texte={recherche.trim() ? `Chercher « ${recherche.trim()} » dans les démarches de l'État (DINUM)` : "Démarches de l'État : la liste officielle (DINUM)"}
         onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
+      </GroupeLiens>
       <SitesEtat />
       <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>
       {feuille}

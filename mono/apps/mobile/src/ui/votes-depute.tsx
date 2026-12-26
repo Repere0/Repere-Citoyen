@@ -30,8 +30,8 @@ type Lu = { etat: string | null; votes: FaitElu[]; cat: Catalogue | null; ref?: 
 type Fait = { sorte: "vote"; d: string; v: FaitElu } | { sorte: "question"; d: string; q: QuestionRecente };
 
 const POSITION: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
-/* Cinq faits datés, votes et questions mêlés (porteur, 25/12/2026) ; tous les votes se déplient ici même (avant, le lien menait aux votes du député de la commune choisie). */
-const SYNTHESE = 5;
+/* Trois faits datés, votes et questions mêlés (porteur, 25/12/2026 ; cinq avant le 26/12, la fiche tenait en 3,4 écrans) ; tous les votes se déplient ici même (avant, le lien menait aux votes du député de la commune choisie). */
+const SYNTHESE = 3;
 
 function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => void; etiquette?: string }) {
   return (
@@ -45,10 +45,8 @@ function Lien({ texte, onPress, etiquette }: { texte: string; onPress: () => voi
 function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }) {
   const COULEUR_VOTE = useCouleurVote();
   const pos = f.position as string;
-  const rep = repartitionVote(f.sc);
-  const qui = f.qui;
   return (
-    <View role="group" style={{ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
+    <View role="group" style={{ gap: PAS, padding: PAS * 4, paddingBottom: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
       accessibilityLabel={`${dateFr(f.sc.d)} : ${POSITION[pos]} sur ${titreLisible(f.sc.t)}`}>
       {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
@@ -56,13 +54,8 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
         <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
       </View>
       <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} />
-      {/* V13 bloc C : la micro-jauge du scrutin entier, et son decompte en toutes lettres. */}
-      {rep ? (
-        <View style={{ gap: PAS }}>
-          <Repartition compact segments={rep.segments} total={rep.total} position={pos} qui={qui} />
-          <Text style={TYPO.micro}>L'Assemblée : {decompte(f.sc.dec)}.</Text>
-        </View>
-      ) : null}
+      {/* 26/12/2026 (porteur) : la barre du scrutin est dans « Comprendre ce vote » ; ici, son décompte écrit suffit. */}
+      {f.sc.dec ? <Text style={TYPO.micro}>L'Assemblée : {decompte(f.sc.dec)}.</Text> : null}
       <Lien texte="Comprendre ce vote" etiquette={`Comprendre ce vote : ${titreLisible(f.sc.t)}`} onPress={onComprendre} />
     </View>
   );

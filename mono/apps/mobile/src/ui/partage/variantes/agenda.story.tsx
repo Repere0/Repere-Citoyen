@@ -21,7 +21,7 @@ export function AgendaStory({ refCarte, ...x }: { refCarte: RefObject<ComponentR
   const n = x.titre.length, t = n > 170 ? 15 : n > 120 ? 17 : n > 80 ? 20 : n > 45 ? 23 : 29;
   const moi = x.explication || x.cestQuoi;
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" source={[x.source, x.explication ? x.mention : null].filter(Boolean).join(" ")} invitation="Voir l'agenda du Parlement"
+    <CarteStory refCarte={refCarte} fond="nuit" source={[x.source, x.explication ? x.mention : null].filter(Boolean).join(" ")}
       corps={<View style={{ gap: 14 }}>
         <View testID="carte-quand" style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Text style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 68, lineHeight: 68, letterSpacing: -3, fontVariant: ["tabular-nums"] }}>{x.numero}</Text>

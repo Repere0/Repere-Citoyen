@@ -49,7 +49,7 @@ import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
-import { LienFleche } from "../../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../../ui/liens-premium";
 import { SemaineParlement } from "../../ui/semaine";
 import { useTheme } from "../../lib/themeChoix";
 
@@ -515,12 +515,12 @@ export default function AVenir() {
           {/* 25/12/2026 : hors de la condition de l'agenda ; un agenda du Parlement vide ne cache pas ces dates. */}
           <EcheancesCiviques />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
-          <View style={{ gap: 0 }}>
+          <GroupeLiens>
             <LienFleche testID="lien-semaine" icone="newspaper-outline" texte="Ce qui a été publié cette semaine" etiquette="Ouvrir ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
             <LienFleche icone="git-network-outline" texte="Comment une loi devient loi" etiquette={`Ouvrir : comment une loi devient loi, ${ETAPES_LOI.length} étapes`} onPress={() => router.push("/procedure")} />
             <LienFleche icone="help-circle-outline" texte="Questions au Gouvernement" etiquette="Ouvrir les Questions au Gouvernement" onPress={() => router.push("/scrutins?mode=qag")} />
             <LienFleche icone="book-outline" texte="Dictionnaire citoyen" etiquette="Ouvrir le dictionnaire citoyen" onPress={() => router.push("/dictionnaire")} />
-          </View>
+          </GroupeLiens>
         </Page>
       );
     }} />

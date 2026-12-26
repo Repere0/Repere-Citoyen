@@ -63,7 +63,7 @@ const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le dédu
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
 function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
   /* 09/11/2026 : l'avatar unique (ui/avatar), le même que dans les listes. */
-  return <AvatarElu nom={nom} taille={88} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
+  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
 }
 function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
   const photo = usePhotoElu(dep, cle);
@@ -130,18 +130,20 @@ export default function Elu() {
           <Animated.View style={{ opacity: apparition, gap: PAS * 4 }}>
             {depute ? <FilAriane chambre="deputes" nom={nomVu} /> : null}
             {/* Identite */}
-            <View style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
-              <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
-              <View style={{ flex: 1, gap: 8 }}>
-                {/* Audit 5 s (V19) : pas d'etiquette quand le role la dit deja (« Assemblée nationale »
-                    au-dessus de « À l'Assemblée nationale pour votre circonscription »). */}
-                <Question etiquette={libelleRole && (p.niveau || "") && libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? undefined : (p.niveau || LIBELLES.qui)}
-                  question={nomVu} sous={libelleRole || undefined} />
+            {/* 26/12/2026 (porteur) : la photo à gauche, tout ce qui identifie à droite, le crédit juste dessous. */}
+            <View style={{ gap: PAS }}>
+              <View testID="tete-elu" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
+                <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
+                <View style={{ flex: 1, minWidth: 0, gap: PAS }}>
+                  <Text style={TYPO.question} {...niveauTitre(1)}>{nomVu}</Text>
+                  <Text style={TYPO.note}>{libelleRole && (p.niveau || "") && !libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? `${libelleRole} · ${p.niveau}` : libelleRole || p.niveau || LIBELLES.qui}</Text>
+                  {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
+                  {depute ? <BadgeGroupe groupe={groupe} /> : null}
+                  {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
+                </View>
               </View>
+              <CreditDe dep={depPhoto} cle={clePhoto} />
             </View>
-            {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
-            {depute ? <BadgeGroupe groupe={groupe} /> : null}
-            {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
             {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée(?! ou)/.test(p.role || "") ? "Députée" : /^Député(?!e)/.test(p.role || "") ? "Député" : "Députée ou député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
             {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
                le repertoire des elus sinon), avec la source. */}
@@ -193,7 +195,7 @@ export default function Elu() {
               </Carte>
               {decide ? (
                 <Carte titre="Ce que ce niveau décide">
-                  <Text style={TYPO.corps}>{decide}.</Text>
+                  <Text style={TYPO.corps}>{decide.charAt(0).toUpperCase() + decide.slice(1)}.</Text>
                 </Carte>
               ) : null}
             </Details>
@@ -232,16 +234,13 @@ export default function Elu() {
             ]} />
 
             <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
-            <CreditDe dep={depPhoto} cle={clePhoto} />
             <Details titre="Informations sur les données">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />
+              <PastilleSource source={srcElus(r.srcElus ?? null)} />
             </Details>
             <SignalerErreur contexte={`la fiche ${de(nomVu)}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
 
-            <Carte titre="D'où viennent ces informations" niveau={3}>
-              <PastilleSource source={srcElus(r.srcElus ?? null)} />
-            </Carte>
 
             {/* PIED : le parti en petit. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
             <View style={{ gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, paddingTop: PAS * 3 }}>
