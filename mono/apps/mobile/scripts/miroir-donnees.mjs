@@ -11,7 +11,7 @@ export const BASE_PUBLIQUE = "https://repereapp.netlify.app/data";
 export const FICHIERS = [
   "scrutins-index.json", "scrutins-solennels.json", "scrutins-solennels-recents.json",
   "questions-gouvernement-index.json", "questions-ecrites-index.json", "insee-idf.json", "agenda-an.json", "calendrier-senat.json", "actuelles-rss.json",
-  "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "mairies-idf.json", "agregats-regionaux.json",
+  "codes-postaux.json", "resumes-clairs.json", "deputes-groupes.json", "rapports-deputes.json", "mairies-idf.json", "agregats-regionaux.json",
   /* 22/12/2026 : les démarches de l'État (DINUM), produites par la chaîne du matin. */
   "aides-consultations.json",
   "demarches-etat.json",
