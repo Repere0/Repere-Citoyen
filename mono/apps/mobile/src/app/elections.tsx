@@ -1,6 +1,7 @@
 /* ÉLECTIONS : LES DATES ET LES DÉMARCHES (Bloc 4 du mandat du 24/12/2026). Page de procédure : quand voter, s'inscrire, donner
  * procuration, trouver son bureau. Ni candidat, ni programme, ni sondage : ils n'ont pas leur place ici. Dates : lib/elections.ts. */
 import { Text, View } from "react-native";
+import { QuizDePage } from "../ui/quiz-de-page";
 import { Stack } from "expo-router";
 import { dateFr } from "@repere/core";
 import { Carte, LienSortant } from "../lib/composants";
@@ -52,6 +53,7 @@ export default function Elections() {
         </Carte>
       ) : null}
       <View style={{ marginTop: PAS }}><GuideVote sansDates /></View>
+      <QuizDePage page="elections" />
     </Page>
   );
 }

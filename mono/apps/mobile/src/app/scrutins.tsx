@@ -9,6 +9,7 @@
  * Les couleurs de groupes servent uniquement à reconnaître les groupes.
  * Elles ne codent jamais Pour / Contre / Abstention.
  */
+import { QuizDePage } from "../ui/quiz-de-page";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
@@ -766,6 +767,7 @@ export default function Scrutins() {
           <View style={{ gap: PAS * 4 }}>
             <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>
             <View testID="fiche-scrutin">{fiche}</View>
+            <QuizDePage page="parlement" />
           </View>
         )
       )}

@@ -1,0 +1,18 @@
+# ADR 0044 — Deux cartes à partager de plus : le résumé d'une commune, un mot du dictionnaire
+
+- Date : 26 décembre 2026
+- Statut : **accepté** (porteur, 26/12/2026)
+- Complète : les règles des cartes en image du 25/12/2026 (`packages/core/src/cartes.js`), inchangées.
+
+## Décision
+
+- **Résumé d'une commune.** Une formule fixe, la même partout : dépense par habitant du dernier exercice publié, médiane des communes d'Île-de-France
+  de sa taille, premier projet aidé du relevé le plus récent. Source et date en pied. Une ligne absente ne s'écrit pas.
+- **Un mot du dictionnaire.** Le mot, sa définition entière, son texte officiel et la date de relecture. Seulement les mots dont la référence a été relue.
+- Fond `#0A0A0A`, 1080 × 1920, logo. La carte ne se dessine qu'à l'ouverture de la feuille de partage.
+- Aucun texte pré-écrit n'accompagne l'image.
+
+## Limite dite au porteur
+
+Une dépense par habitant placée à côté d'une médiane peut servir d'argument dans une campagne municipale, dans un sens ou dans l'autre. La carte ne
+nomme aucun élu, n'écrit ni écart ni adjectif, et la même formule vaut pour toutes les communes. Si l'usage la détourne, elle se retire.

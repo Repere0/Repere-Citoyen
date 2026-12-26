@@ -130,9 +130,11 @@ export const BOUTON_ACTION_PAR_MODE: Record<Mode, { fond: string; texte: string 
    (invariant 7 : noir, ivoire, gris ; aucune couleur de parti, aucun émeraude) :
    - « nuit » (A, C) : les neutres du sombre de l'application ;
    - « ivoire » (B, D) : papier chaud. Contrastes calculés : encre 16,0:1, sourd 6,7:1 (seuil AA : 4,5:1). */
-export type FondCarte = "nuit" | "ivoire";
+export type FondCarte = "nuit" | "ivoire" | "noir";
 export const NEUTRES_CARTE: Record<FondCarte, Neutres> = {
   nuit: NUIT_CARTE,
+  /* 26/12/2026 (porteur) : le fond des cartes-résumé et des cartes du dictionnaire. */
+  noir: { ...NUIT_CARTE, sol: "#0A0A0A" },
   ivoire: { sol: "#F5F1E8", carte: "#FFFFFF", encre: "#171614", sourd: "#57544D", trait: "#171614", voile: "#EAE4D6", blanc: "#ffffff", lien: "#171614" },
 };
 

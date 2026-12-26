@@ -139,12 +139,22 @@ export function quizPossible(entrees, cle) {
   return posables(pool).some(e => e.cle === cle) && !!construireQuestionMot(pool, cle, () => 0.5);
 }
 
+/* LES TROIS QUESTIONS D'UNE PAGE (porteur, 26/12/2026) : les mots que la page emploie, et eux seuls. */
+export const TAILLE_QUIZ_DE_PAGE = 3;
+export const MOTS_DE_PAGE = Object.freeze({
+  parlement: ["amendement", "commission permanente", "scrutin", "scrutin solennel", "ordre du jour", "motion de censure", "procédure accélérée", "sénat", "assemblée nationale"],
+  loi: ["navette parlementaire", "promulgation", "pjl", "ppl", "amendement", "commission permanente", "procédure accélérée", "ordonnance", "décret"],
+  elections: ["suffrage universel", "vote blanc", "president de la republique", "referendum", "dissolution"],
+  budget: ["exercice", "investissement", "fonctionnement", "subvention", "plf"],
+});
+
 /* Une manche : TAILLE_MANCHE questions, tirées au hasard, sans répétition. `premier` (26/11/2026, lien depuis le
    dictionnaire) : ce mot est posé en premier s'il peut l'être, la suite au hasard. */
-export function mancheDuQuiz(entrees, taille = TAILLE_MANCHE, hasard = Math.random, premier = null) {
+export function mancheDuQuiz(entrees, taille = TAILLE_MANCHE, hasard = Math.random, premier = null, parmi = null) {
   const pool = entreesDuQuizMots(entrees);
   const questions = [];
-  const ordre = melanger(posables(pool), hasard);
+  /* `parmi` (26/12/2026) : les mots d'une page ; les fausses réponses viennent de tout le dictionnaire. */
+  const ordre = melanger(posables(pool).filter(e => !parmi || parmi.includes(e.cle)), hasard);
   const tete = premier ? ordre.findIndex(e => e.cle === premier) : -1;
   if (tete > 0) ordre.unshift(...ordre.splice(tete, 1));
   for (const e of ordre) {

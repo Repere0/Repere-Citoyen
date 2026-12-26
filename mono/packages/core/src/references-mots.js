@@ -43,4 +43,6 @@ export const REFERENCES_MOTS = Object.freeze({
   investissement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
   fonctionnement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
 });
+/* Le jour où les références et les définitions ont été relues sur leurs sources : écrit sur les cartes à partager. */
+export const REFERENCES_RELUES_LE = "2026-12-26";
 export const referenceDuMot = cle => (Object.hasOwn(REFERENCES_MOTS, cle) ? REFERENCES_MOTS[cle] : null);

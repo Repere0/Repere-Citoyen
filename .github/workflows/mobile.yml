@@ -341,6 +341,7 @@ jobs:
           p apps/mobile/tests/explorateur-web.mjs http://localhost:8811
           p apps/mobile/tests/comparaison-strate-web.mjs http://localhost:8811
           p apps/mobile/tests/ce-que-ca-veut-dire-web.mjs http://localhost:8811
+          p apps/mobile/tests/cartes-et-quiz-de-page-web.mjs http://localhost:8811
           p apps/mobile/tests/cascade-budget-web.mjs http://localhost:8811
           p apps/mobile/tests/evolution-budget-web.mjs http://localhost:8811
           p apps/mobile/tests/briefing-web.mjs http://localhost:8811

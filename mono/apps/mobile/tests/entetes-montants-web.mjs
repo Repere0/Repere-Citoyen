@@ -40,7 +40,7 @@ try {
   await page.goto(`${BASE}/finances`, { waitUntil: "networkidle" });
   await page.waitForTimeout(2500);
   const mesure = await page.evaluate(() => {
-    const el = [...document.querySelectorAll("div[aria-label]")].find(e => /€, par habitant et par an$/.test(e.getAttribute("aria-label") || ""));
+    const el = [...document.querySelectorAll("div[aria-label]")].find(e => /€, par habitant et par an/.test(e.getAttribute("aria-label") || ""));
     if (!el) return null;
     const chiffre = el.firstElementChild;
     const taille = parseFloat(getComputedStyle(chiffre).fontSize);

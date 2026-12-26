@@ -5,6 +5,7 @@
  * code en compte six. On garde celle du code, deja relue, et on ne double pas les
  * sources. Chaque etape se revele au passage ; le mouvement s'efface avec le
  * reglage « moins d'animations » (ui/mouvement.ts). */
+import { QuizDePage } from "../ui/quiz-de-page";
 import { useState } from "react";
 import { Animated, Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
@@ -90,6 +91,7 @@ export default function Procedure() {
         Ce qui est écrit ici est le résumé de Repère. Le texte de la Constitution (articles 45 et 61) fait foi.
       </Text>
       <LienSortant url={CONSTITUTION_45_URL} texte="La Constitution, texte intégral" etiquette="Ouvrir le texte intégral de la Constitution" />
+      <QuizDePage page="loi" />
       <VoirAussi suites={[
         { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
         { icone: "document-text-outline", texte: "Les textes déposés au Sénat", aller: () => router.push({ pathname: "/senat-travaux", params: { cat: "textes" } }) },

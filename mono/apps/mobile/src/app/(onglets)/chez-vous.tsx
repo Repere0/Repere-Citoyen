@@ -73,6 +73,8 @@ import { useBureau } from "../../lib/bureau";
 import { CommuneBureau } from "../../ui/bureau/commune";
 import { LienFleche } from "../../ui/liens-premium";
 import { SiteMairie } from "../../ui/site-mairie";
+import { DroiteEnTete } from "../../ui/reglages";
+import { PartageCommune } from "../../ui/partage/partage-commune";
 import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
@@ -120,7 +122,8 @@ export default function ChezVous() {
         <Page sansDate>
           {/* VARIANTE A (porteur, 11/11/2026) : le nom de la commune en grand titre, le territoire au-dessus,
              la date de publication dessous. La barre haute ne répète plus le nom. */}
-          <Stack.Screen options={{ title: "" }} />
+          <Stack.Screen options={{ title: "", headerRight: () => <DroiteEnTete><PartageCommune nom={nom} insee={choix ? choix.insee : null} dep={d.dep} index={r.index} exercice={d.exercice} projet={projet ? projet.p : null} maj={d.srcComptes?.maj}
+            producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} /></DroiteEnTete> }} />
           {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le département en micro-badge (sans la région : la bêta n'en couvre qu'une, et la date tient alors sur la même ligne) et la date d'édition
               (« Mise à jour le 15 décembre 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
               sur deux lignes. Les états « publication précédente » et « impossible à vérifier » restent dits par le
