@@ -13,6 +13,7 @@ tags: [adr]
 
 - Date : 13 novembre 2026
 - Statut : accepté (décision du porteur du 13/11/2026)
+- **Remplacée par l'ADR 0043 (26 décembre 2026).**
 - Amende : invariant 6 (gamification) et invariant 2 (contenu de `repere.profil`)
 
 ## La décision, mot pour mot
