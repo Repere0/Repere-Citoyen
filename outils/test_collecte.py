@@ -115,6 +115,29 @@ class Telechargement(unittest.TestCase):
         r = self.lancer(o)
         self.assertEqual((r["nature"], len(o.appels)), ("refuse", 1))
 
+    def test_source_au_goutte_a_goutte_abandonnee(self):
+        """26/12/2026 : 25 min pour 19 Mo. La tentative s'arrete a TENTATIVE_MAX_S, et l'archive partielle disparait."""
+        heure = [1000.0]
+        class Lente(Reponse):
+            def read(self, n=-1):
+                heure[0] += 100
+                return b"x" * 1000
+        vrai, collecte.time.time = collecte.time.time, lambda: heure[0]
+        try:
+            r = collecte.telecharger(SRC, reseau(Lente(b"")), dormir=lambda s: None, attentes=[0])
+        finally:
+            collecte.time.time = vrai
+        self.assertEqual((r["ok"], r["nature"]), (False, "echec"))
+        self.assertIn("trop lente", r["erreur"])
+        self.assertLess(r["secondes"], collecte.TENTATIVE_MAX_S + 200)
+        self.assertFalse(os.path.exists(self.dest))
+
+    def test_plus_de_relance_quand_le_temps_est_mange(self):
+        o = reseau(OSError("timeout"))
+        r = collecte.telecharger(SRC, o, dormir=lambda s: None, attentes=[0, 1, 1], debut=collecte.time.time() - collecte.ENSEMBLE_MAX_S - 1)
+        self.assertEqual(len(o.appels), 1)
+        self.assertIn("pas de relance", r["tentatives"][-1])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
