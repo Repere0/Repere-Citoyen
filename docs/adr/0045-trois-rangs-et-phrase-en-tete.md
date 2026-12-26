@@ -13,6 +13,12 @@
 5. **Fiche d'un élu** : photo de 64 px, crédit juste dessous, trois faits récents (cinq le 25/12), les suivants à un geste. La même règle pour tous.
 6. **Cartes à partager** : la marque et l'adresse au pied à gauche, la source et sa date à droite. Le faux bouton du 25/11 est retiré : une image ne s'ouvre pas.
 
+## Confirmé par le porteur (26/12/2026, 20 h 31)
+
+- Décision du 16/12 assouplie : le budget apparaît dans la phrase d'ouverture de l'accueil, pas en bloc séparé. Accueil de Melun à 1 158 px en production (plafond 1 280).
+- Trois faits au lieu de cinq sur la fiche d'un élu.
+- Les refus ci-dessous sont définitifs.
+
 ## Ce qui a été demandé et n'est pas repris
 
 - « avec une dette maîtrisée » : un jugement (invariant 3).
