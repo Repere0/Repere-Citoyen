@@ -30,6 +30,8 @@ export const PAGES: Page[] = [
   { chemin: "/correction", titre: "Corriger une erreur", detail: "Réponse sous 48 heures, même règle pour tous", cles: "correction erreur signaler faux", icone: "create-outline" },
   { chemin: "/incidents", titre: "Le journal des corrections", detail: "Ce qui était faux, et ce qui a changé", cles: "incidents journal erreurs corrections transparence", icone: "list-outline" },
   { chemin: "/accessibilite", titre: "Accessibilité", detail: "Vérifié, non vérifié, prévu", cles: "accessibilite handicap rgaa lecteur ecran", icone: "accessibility-outline" },
+  { chemin: "/gouvernance", titre: "Qui décide dans Repère", detail: "Qui tranche, comment contester, les règles écrites", cles: "gouvernance decision recours contester regles tiers", icone: "git-branch-outline" },
+  { chemin: "/convention", titre: "Si quelqu'un finance Repère", detail: "Aucun droit de regard sur le contenu", cles: "convention subvention financement bailleur argent independance", icone: "document-lock-outline" },
   { chemin: "/charte-de-refus", titre: "Ce que Repère refuse", detail: "La charte de refus", cles: "refus charte neutralite traceur", icone: "hand-left-outline" },
   { chemin: "/soutenir", titre: "Soutenir", detail: "Aider le projet", cles: "soutenir don aider", icone: "heart-outline" },
 ];

@@ -13,11 +13,14 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
   const a = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(800); };
   await a("/manifeste"); ok(await page.getByRole("heading", { name: /^[1-8]\. / }).count() === 8, `${t} : huit principes, un titre chacun`);
   if (CAP) await page.screenshot({ path: `${CAP}/manifeste-${w}.png`, fullPage: true });
-  for (const [u, attendu] of [["/correction", /48 heures/], ["/incidents", /ce qui était faux/], ["/accessibilite", /non évalué/]]) {
-    await a("/manifeste"); await page.getByRole("link", { name: { "/correction": /corrige une erreur/, "/incidents": /journal des corrections/, "/accessibilite": /accessibilité de Repère/ }[u] }).first().click(); await page.waitForTimeout(700);
+  for (const [u, attendu] of [["/correction", /48 heures/], ["/incidents", /ce qui était faux/], ["/accessibilite", /non évalué/], ["/gouvernance", /pas encore désigné/], ["/convention", /pas même l'État/]]) {
+    await a("/manifeste"); await page.getByRole("link", { name: { "/correction": /corrige une erreur/, "/incidents": /journal des corrections/, "/accessibilite": /accessibilité de Repère/, "/gouvernance": /Qui décide, et comment/, "/convention": /droit de regard/ }[u] }).first().click(); await page.waitForTimeout(700);
     ok(new URL(page.url()).pathname === u && attendu.test(await page.getByTestId(`texte-${u.slice(1)}`).innerText()), `${t} : le Manifeste mène à ${u}`);
     if (CAP) await page.screenshot({ path: `${CAP}/${u.slice(1)}-${w}.png`, fullPage: true });
   }
+  await a("/sources"); { const l = page.locator('[data-testid="liens-textes"]:visible').last();
+    for (const n of w >= 1024 ? ["Nos règles", "Corrections", "Journal des erreurs", "Accessibilité", "Financement"] : ["Nos règles"]) ok(await l.getByRole("link", { name: n, exact: true }).count() === 1, `${t} : pied de page, « ${n} »`);
+    const hauteur = (await l.boundingBox())?.height ?? 999; ok(hauteur <= (w >= 1024 ? 50 : 100), `${t} : les liens du pied tiennent (${Math.round(hauteur)} px)`); }
   await a("/neutralite-2027"); const n = await page.getByTestId("texte-neutralite-2027").innerText();
   ok(/Ce que Repère fait[\s\S]*Ce que Repère refuse[\s\S]*Comment Repère corrige[\s\S]*Si un candidat cite Repère/.test(n), `${t} : l'engagement de neutralité, en entier`);
   await a("/charte-de-refus"); const c = await page.getByTestId("texte-charte-de-refus").innerText();

@@ -13,6 +13,7 @@ import { niveauTitre } from "./titre";
 /* Les textes publics qui se renvoient l'un à l'autre (26/12/2026). Écrits en toutes lettres : tests/parcours.test.mjs lit ces adresses. */
 const INTERNES: Record<string, () => void> = {
   "/correction": () => router.push("/correction"), "/incidents": () => router.push("/incidents"), "/accessibilite": () => router.push("/accessibilite"),
+  "/gouvernance": () => router.push("/gouvernance"), "/convention": () => router.push("/convention"),
 };
 
 function Entree({ signe, texte }: { signe: string; texte: string }) {

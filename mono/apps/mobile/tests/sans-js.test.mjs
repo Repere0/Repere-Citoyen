@@ -81,7 +81,7 @@ test("accueil et Parlement : le vote le plus récent d'abord, résultat, source 
   for (const k of ["", "scrutins"]) assert.match(c[k], /Assemblée nationale, licence : Licence Ouverte 2\.0, relevé par Repère le 4 janvier 2027/);
   assert.match(c.dictionnaire, /Navette parlementaire/);
   /* Un texte public (25/12/2026) porte sa date de mise à jour, pas celle de la construction : il ne vieillit pas. */
-  for (const [k, h] of Object.entries(c)) { assert.match(h, /<h1>/); assert.match(h, /^(manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|presidentielle-2027|presidentielles-passees)$/.test(k) ? /Texte mis à jour le/ : /Page écrite le lundi 4 janvier 2027/); assert.doesNotMatch(h, /<script|<img/); }
+  for (const [k, h] of Object.entries(c)) { assert.match(h, /<h1>/); assert.match(h, /^(manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|presidentielle-2027|presidentielles-passees)$/.test(k) ? /Texte mis à jour le/ : /Page écrite le lundi 4 janvier 2027/); assert.doesNotMatch(h, /<script|<img/); }
   assert.match(contenusSansJs(mkdtempSync(join(tmpdir(), "vide-")), { maintenant }).scrutins, /n'étaient pas disponibles[\s\S]*senat\.fr\/senateurs/, "rien reçu : dit, avec les liens officiels");
 });
 
@@ -104,8 +104,8 @@ test("invariant 2 : chaque page écrite et chaque lien interne est dans une list
   const dist = site(); ecrireSenateurs(dist, { maintenant });
   const textes = [...Object.values(contenusSansJs(dist, { maintenant })), readFileSync(join(dist, "senateurs.html"), "utf8"), ...readdirSync(join(dist, "senateur")).map(f => readFileSync(join(dist, "senateur", f), "utf8"))];
   const internes = new Set(textes.flatMap(t => [...t.matchAll(/href="(\/[^"]*)"/g)].map(m => m[1])));
-  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
-  assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire", "presidentielle-2027", "presidentielles-passees", "manifeste", "charte-de-refus", "neutralite-2027", "correction", "incidents", "accessibilite"], "une page de plus se décide, elle ne s'ajoute pas");
+  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
+  assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire", "presidentielle-2027", "presidentielles-passees", "manifeste", "charte-de-refus", "neutralite-2027", "correction", "incidents", "accessibilite", "gouvernance", "convention"], "une page de plus se décide, elle ne s'ajoute pas");
 });
 
 test("plan du site : les grandes familles y sont, toutes les fiches de sénateurs, et chaque adresse a sa page", () => {
@@ -141,6 +141,10 @@ test("textes publics : huit principes, dix refus actés, le onzième dit « à f
   assert.match(T.accessibilite.intro[0], /^État : non évalué\. .*n'affirme donc aucun niveau de conformité/);
   assert.match(T.correction.sections[0].numeros[0], /48 heures/); assert.match(doc("procedure-correction.md"), /48 heures/);
   assert.match(doc("convention-subvention-type.md"), /Aucun bailleur n'obtient de droit de regard sur le contenu, pas même l'État\./);
+  assert.match(T.convention.intro.join(" "), /Aucune convention n'est signée[\s\S]*pas même l'État/);
+  /* Une promesse que Repère ne tient pas encore se dit : tant que docs/ écrit « à désigner », la page aussi. */
+  assert.equal(/À désigner par le porteur/.test(doc("regle-decision.md")), T.gouvernance.sections.some(s => /pas encore désigné/.test(s.titre)));
+  for (const f of ["correction", "gouvernance"]) assert.match(JSON.stringify(T[f]), /l'éditeur/);
   for (const s of T.manifeste.sections.slice(0, 8)) assert.ok(doc("MANIFESTE.md").includes(s.titre.split(". ")[1]), s.titre);
 });
 

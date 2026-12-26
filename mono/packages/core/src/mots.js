@@ -232,7 +232,7 @@ export const GLOSSAIRE = {
   },
   "commission d'enquête": {
     titre: "Commission d'enquête",
-    corps: "Groupe de parlementaires créé pour enquêter sur des faits précis. Elle peut entendre des personnes et demander des documents.",
+    corps: "Groupe de parlementaires créé pour enquêter sur des faits précis, ou sur la gestion d'un service public ou d'une entreprise nationale. Elle peut entendre des personnes et demander des documents.",
   },
   "procédure accélérée": {
     titre: "Procédure accélérée",

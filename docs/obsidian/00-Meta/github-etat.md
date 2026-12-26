@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#307](https://github.com/Repere0/Repere-Citoyen/pull/307) Délibérations : Les Lilas, Roissy-en-Brie, Rambouillet jusqu'en 2026
 
 ### Issues ouvertes
 
@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9945d3a`](https://github.com/Repere0/Repere-Citoyen/commit/9945d3ad0d5a09da46eeed06ad993f10774721e3) 2026-12-26 — Merge pull request #306 from Repere0/docs/gouvernance-decisions
+- [`9284c0d`](https://github.com/Repere0/Repere-Citoyen/commit/9284c0de9128667a6858e5f8d8750f8cdbc8a4e0) 2026-12-26 — Gouvernance : pages Gouvernance et Convention, responsable des corrections, [[0041-extraction-par-ia-au-build|ADR 0041]] acceptée
+- [`8ac1d94`](https://github.com/Repere0/Repere-Citoyen/commit/8ac1d94a08899fbf9606cc9f7bdc42ca47fd3c45) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`0f03561`](https://github.com/Repere0/Repere-Citoyen/commit/0f035611a206ea2594251292b43dd0ef0a2bd8bf) 2026-12-26 — Merge pull request #305 from Repere0/feat/cartes-et-quiz-de-page
 - [`fe5f67c`](https://github.com/Repere0/Repere-Citoyen/commit/fe5f67c414442f88c9fb308250d69850d23609c8) 2026-12-26 — Budget en grand texte : la phrase passe sous le chiffre, qui reste dans le premier écran
 - [`73fc511`](https://github.com/Repere0/Repere-Citoyen/commit/73fc511a1962a1d4e9fe8cc54afa65558831df44) 2026-12-26 — Corrections après relecture indépendante : signaler partout, lecture du vote, aide de l'État
@@ -39,7 +42,4 @@ genere: true
 - [`6d39545`](https://github.com/Repere0/Repere-Citoyen/commit/6d395457e5418a0b42bd57eb43ae97d767423dc1) 2026-12-26 — Merge branch 'feat/onglets-lisibilite' into feat/comprendre-d-un-regard
 - [`bcff25b`](https://github.com/Repere0/Repere-Citoyen/commit/bcff25b49c37a6038eb479099004a94e5e8b4a22) 2026-12-26 — Ma commune tient à 1 440 x 900 avec le corps à 17 px ; titres d'onglet « Budget »
 - [`c49469a`](https://github.com/Repere0/Repere-Citoyen/commit/c49469a607c376f93d917715ae40ab4d9930f083) 2026-12-26 — Parlement : le nombre de scrutins porte son producteur et sa date
-- [`f729630`](https://github.com/Repere0/Repere-Citoyen/commit/f729630668545ebc539f3766742e187e6561a0af) 2026-12-26 — Comprendre d'un regard : une phrase d'abord, « Ce que ça veut dire » sur place
-- [`3e4477d`](https://github.com/Repere0/Repere-Citoyen/commit/3e4477d08474ed3647c8a5b65481727813601664) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`aa3ee77`](https://github.com/Repere0/Repere-Citoyen/commit/aa3ee7722b45f747a55edee11a554ed014dc6da4) 2026-12-26 — Merge pull request #303 from Repere0/fix/quiz-sans-jeu
 
