@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#302](https://github.com/Repere0/Repere-Citoyen/pull/302) Accueil : plus aucun écran avant, prénom à la demande
 
 ### Issues ouvertes
 
@@ -27,6 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3656d9e`](https://github.com/Repere0/Repere-Citoyen/commit/3656d9eef7527a6178bf547454daf6d54aed9bdd) 2026-12-26 — Merge pull request #301 from Repere0/fix/ancien-site-redirige
+- [`b38f04f`](https://github.com/Repere0/Repere-Citoyen/commit/b38f04f45190939404259eb5adae95c107a62ea5) 2026-12-26 — Test de l'ancien site : le serveur d'essai ne sert que des fichiers nommés
+- [`951efdc`](https://github.com/Repere0/Repere-Citoyen/commit/951efdcc89251f24f7e9d064cbff2b50d6f229cc) 2026-12-26 — Ancien site : seules les données restent, le reste mène au site actuel (301)
+- [`7b0f627`](https://github.com/Repere0/Repere-Citoyen/commit/7b0f62792fe9f1da99908222aed336e738d6bf5a) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`b421ff7`](https://github.com/Repere0/Repere-Citoyen/commit/b421ff7ecb59b656ec60b103324458207daa58c7) 2026-12-26 — Collecte du 26/12/2026
 - [`daa98fe`](https://github.com/Repere0/Repere-Citoyen/commit/daa98feaf2bcdf0831991f1d917efedde6e3cdc3) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`b3b92ad`](https://github.com/Repere0/Repere-Citoyen/commit/b3b92addf33163d47c9b9bb1da399c3881075e67) 2026-12-26 — Merge pull request #300 from Repere0/fix/garder-derniere-publication
@@ -38,8 +42,4 @@ genere: true
 - [`2ce0685`](https://github.com/Repere0/Repere-Citoyen/commit/2ce06851db39774a6b77ff41d484fde42a83f106) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`3fd2507`](https://github.com/Repere0/Repere-Citoyen/commit/3fd250715928ace14a53395265ccfe19b1e39d08) 2026-12-26 — Merge pull request #299 from Repere0/feat/intercos-competences
 - [`1f8b66f`](https://github.com/Repere0/Repere-Citoyen/commit/1f8b66fb948aaa662cd4b93409ad83da952556d9) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`6bdc267`](https://github.com/Repere0/Repere-Citoyen/commit/6bdc26716ae30c9d08dffe474075e3aef3efc30b) 2026-12-26 — Merge pull request #298 from Repere0/feat/rapports-deputes
-- [`347b74a`](https://github.com/Repere0/Repere-Citoyen/commit/347b74a6ae3a80785cfdc19496d5318fcf057f54) 2026-12-26 — Test de neutralité sur le texte rendu : 2027, candidats, historique, élections, Qui décide
-- [`417c0ce`](https://github.com/Repere0/Repere-Citoyen/commit/417c0cebdba788db338a4a0409a3b1a00a57d47b) 2026-12-26 — Qui décide : ce que fait chaque intercommunalité, et le nom du territoire dans la Métropole
-- [`81e70f5`](https://github.com/Repere0/Repere-Citoyen/commit/81e70f5933ae9d713a4bb1dcf8c051cbe67350a5) 2026-12-26 — Rapports : la page du dossier d'abord (68 liens essayés sur 68), commission mixte paritaire abrégée
 
