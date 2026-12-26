@@ -60,3 +60,11 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Compte financier unique** : il remplace le compte administratif ; la définition du dictionnaire est à revoir avec la source.
 - **Ancien site** : `robots.txt` autorise de nouveau `/data/` (#305) ; effectif après la collecte du 27 décembre, à contrôler.
 - **Carte du mot « suffrage universel »** : absente, le contrôle des cartes prend « ont voté » pour un vote (ADR 0044).
+
+## Finition du 26 au 30 décembre : ce qui n'est pas fait
+
+- Fiche d'élu en 1,2 écran, et sous-navigation collante (Qui, Rôle, Activité, Vérifier).
+- Graphique du budget : pilules d'année sélectionnables.
+- Trois questions en bas de Finances et de Qui décide : ces pages sont à 4 et 2 px de leur plafond de hauteur.
+- Fondu de 150 ms entre les onglets de Finances : la page est rangée en colonnes sur ordinateur, le bloc serait à découper.
+- Dictionnaire : « DINUM » et « mission d'information » n'ont pas de définition relue sur un texte officiel.
