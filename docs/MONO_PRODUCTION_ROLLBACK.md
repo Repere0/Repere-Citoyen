@@ -34,6 +34,8 @@ Si la publication vient d'avoir lieu et sert quelque chose de cassé :
 C'est le niveau à utiliser en premier si quelque chose est visiblement cassé
 en ligne.
 
+**Depuis le 26/12/2026**, Netlify ne sert plus que les données (`docs/veille-collecte.md`) : ce geste rétablit des données, pas le site, qui vit sur Cloudflare.
+
 ### Niveau 2 — durable, dans le dépôt (revert du commit de bascule)
 
 **EXERCE POUR DE VRAI le 23/09/2026, sur une branche locale jamais poussée**
