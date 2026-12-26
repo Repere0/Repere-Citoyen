@@ -27,19 +27,19 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2f66b39`](https://github.com/Repere0/Repere-Citoyen/commit/2f66b39b2d8b49ae315ec2c226be45b4cfc04693) 2026-12-26 — Merge pull request #312 from Repere0/feat/micro
+- [`59e73b2`](https://github.com/Repere0/Repere-Citoyen/commit/59e73b21ccacaeccefac95d9b8320156cb430de4) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/micro
+- [`4c26e74`](https://github.com/Repere0/Repere-Citoyen/commit/4c26e7498a1e86ef66bc5fbce782ef6a2807ff02) 2026-12-26 — Écart à la médiane : « 8 fois » aussi dans Budget ; bouton de l'accueil sur une ligne pour un nom long
+- [`23ae10e`](https://github.com/Repere0/Repere-Citoyen/commit/23ae10e8dba2645a1f722515d9d4fb8f1d3825e7) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`fbd8d73`](https://github.com/Repere0/Repere-Citoyen/commit/fbd8d7319c672d80decddba393ebe8f58affad1b) 2026-12-26 — Merge pull request #311 from Repere0/feat/listes-et-fiches
+- [`0fb53d2`](https://github.com/Repere0/Repere-Citoyen/commit/0fb53d2e9d9a770546b8305d5c6036cca9234cd0) 2026-12-26 — [[0045-trois-rangs-et-phrase-en-tete|ADR 0045]] : confirmations du porteur
+- [`d267c68`](https://github.com/Repere0/Repere-Citoyen/commit/d267c68024bb2ebb61c28388f32e99b0363dd5d0) 2026-12-26 — Écart à la médiane : un nombre de fois à partir du double ; numéro d'acte technique masqué ; Paris dite commune et département
 - [`7553b17`](https://github.com/Repere0/Repere-Citoyen/commit/7553b17e77a79c3f8351941369595657cac05728) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`28de79f`](https://github.com/Repere0/Repere-Citoyen/commit/28de79f5cd41d0e0f40758261ea90e849a783704) 2026-12-26 — Merge pull request #310 from Repere0/feat/lisibilite
+- [`c258bfa`](https://github.com/Repere0/Repere-Citoyen/commit/c258bfa1af45e2bbf5a66ad6136f72f351416652) 2026-12-26 — Contrôle d'enfoncement : 0,985
+- [`bc67d36`](https://github.com/Repere0/Repere-Citoyen/commit/bc67d36aa33937e06646da41cd3d780f01bc61ea) 2026-12-26 — Micro-interactions : une courbe, des durées courtes, trois questions sur le Hub et les commissions d'enquête
 - [`098711b`](https://github.com/Repere0/Repere-Citoyen/commit/098711bd534cc0f7b48a7b6baf4b3ea0484f43ab) 2026-12-26 — Fiche d'élu : « D'où viennent ces informations » reste écrit, avec la source
 - [`b78bf0b`](https://github.com/Repere0/Repere-Citoyen/commit/b78bf0bae4836202c612494ac4ee57fa978982e6) 2026-12-26 — Listes, fiches et cartes : lignes pleine largeur, fiche d'élu plus courte, pied des cartes
 - [`e955627`](https://github.com/Repere0/Repere-Citoyen/commit/e9556278e2431b77b3fc4a4f4b6c069058609c2a) 2026-12-26 — Présidentielle : la mention « attendue en mars » s'éteint d'après le mois, sans date recopiée
 - [`5b142ee`](https://github.com/Repere0/Repere-Citoyen/commit/5b142eeafe1790430fbb9c524526ce70608341dd) 2026-12-26 — Lisibilité : trois rangs de surface, une phrase en tête, la commune dite une fois à l'accueil
-- [`aee5ae7`](https://github.com/Repere0/Repere-Citoyen/commit/aee5ae71b5cf5641552c8e916815f9fafb3cd18e) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`ffe3f8f`](https://github.com/Repere0/Repere-Citoyen/commit/ffe3f8f50f247d0d732498733d0afd8852c31cff) 2026-12-26 — Collecte du 26/12/2026
-- [`f3ac551`](https://github.com/Repere0/Repere-Citoyen/commit/f3ac551d79cf1e323e24790ef1e9e5c150a5c3c5) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`c7d588b`](https://github.com/Repere0/Repere-Citoyen/commit/c7d588bb58e514ce862b309b7f9214461ab77b33) 2026-12-26 — Merge pull request #309 from Repere0/data/licences-declarees
-- [`6394d2b`](https://github.com/Repere0/Repere-Citoyen/commit/6394d2b78265fc83dcd048984a484af37a893926) 2026-12-26 — Sans licence déclarée, rien n'est publié : Lisses, Nandy et une partie de Cachan retirées
-- [`7909aed`](https://github.com/Repere0/Repere-Citoyen/commit/7909aedc979dfe7ac017fd498ac2985ccd6ed0dd) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`6bb21b3`](https://github.com/Repere0/Repere-Citoyen/commit/6bb21b3ad4a65e04d7c9921f3b5c25ee9053887b) 2026-12-26 — Merge pull request #308 from Repere0/docs/phase-test
-- [`c10ce53`](https://github.com/Repere0/Repere-Citoyen/commit/c10ce5376cc0f9c690f7230b5f7d5217ab008157) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 
