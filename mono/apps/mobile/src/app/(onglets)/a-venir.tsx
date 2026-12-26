@@ -37,6 +37,7 @@ import { useCommuneChoisie } from "../../lib/useCommune";
 import { ACCENTS, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { DateDonnee } from "../../ui/fraicheur";
 import { EcheancesCiviques } from "../../ui/echeances-civiques";
+import { phraseEcheances } from "../../lib/echeances";
 import { Onglets } from "../../ui/stitch";
 import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
@@ -354,6 +355,7 @@ export default function AVenir() {
               les liens du pied de l'écran (il parle du passé, l'écran de ce qui vient). */}
           <View style={{ gap: PAS }}>
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
+            <Text testID="phrase-calendrier" style={TYPO.corps}>{phraseEcheances(jourParis(new Date()))}</Text>
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
           </View>
 

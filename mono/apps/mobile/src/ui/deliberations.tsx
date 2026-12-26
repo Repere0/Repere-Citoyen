@@ -9,12 +9,12 @@
  *   invariant 5 ; et l'accueil du téléphone tient en 2 écrans). Portails ouverts seulement (D28, ADR 0005). */
 import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { THEMES_DELIBERATION, dateFr, de, deliberationsCommune, deliberationsIntercommunalite, deliberationsNonDisponibles } from "@repere/core";
 import { chargerDeliberations } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { FILET, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { LienFleche } from "./liens-premium";
@@ -76,7 +76,7 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
   return (
     <Pressable testID="carte-deliberations" onPress={() => router.push("/deliberations")} accessibilityRole="link"
       accessibilityLabel={`${qui}${epci ? ", " + epci.nom : ""} : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations.`}
-      style={({ pressed }) => [{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }, pressed && enfonce(true)]}>
+      style={({ pressed }) => [{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }, pressed && enfonce(true)]}>
       <Text style={TYPO.etiquette}>{qui}</Text>
       {epci ? <Text style={TYPO.note} numberOfLines={2}>Votées par {epci.nom}, pas par la commune.</Text> : null}
       <Text style={TYPO.corps} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{dateFr(derniere.date)}</Text> · {derniere.sujet}</Text>
@@ -88,7 +88,7 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
   );
 }
 
-export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", court = false }: { insee: string; dep: string; nom: string; saisieInitiale?: string; court?: boolean }) {
+export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", court = false, ecran = false }: { insee: string; dep: string; nom: string; saisieInitiale?: string; court?: boolean; ecran?: boolean }) {
   const { paquet, etat } = usePaquet(dep);
   /* 15/12/2026 (audit V4, R2) : ouverte depuis la recherche générale, la liste arrive déjà filtrée par le mot cherché. */
   const [saisie, setSaisie] = useState(saisieInitiale);
@@ -100,7 +100,8 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
   useEffect(() => { setNombre(PAR_PAGE); }, [saisie, theme, insee]);
 
   const sansLicence = !!(paquet as { sans_licence?: string[] } | null)?.sans_licence?.includes(insee);
-  const titre = <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations publiées"}</Text>;
+  /* Sur l'écran dédié, le titre de la page le dit déjà. */
+  const titre = ecran && !epci ? null : <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations publiées"}</Text>;
   if (etat === "chargement") return <View testID="deliberations" style={{ gap: PAS * 3 }}>{titre}<SquelettesListe n={2} hauteur={56} /></View>;
   /* Sans délibérations ouvertes pour cette commune (la grande majorité) ou sans paquet : AUCUNE section (09/12/2026). Une
      phrase d'absence ajoutait 80 px et faisait passer l'accueil du téléphone à 2,1 écrans (règle « 2 écrans au plus »,
@@ -134,11 +135,14 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
       {titre}
       {epci ? <MentionEpci nom={epci.nom} commune={nom} /> : null}
-      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes. La plus récente : {dateFr(toutes[0].date)}.{sansLicence && !epci ? " La commune en met d'autres en ligne sans déclarer de licence : Repère ne les reprend pas." : ""}</Text>
+      <Text testID="phrase-deliberations" style={TYPO.corps}>{toutes.length > 1
+        ? `${toutes.length.toLocaleString("fr-FR")} délibérations ${epci ? "de l'intercommunalité" : "du conseil municipal"} publiées, du ${dateFr(toutes[toutes.length - 1].date)} au ${dateFr(toutes[0].date)}.`
+        : `Une délibération ${epci ? "de l'intercommunalité" : "du conseil municipal"} publiée, le ${dateFr(toutes[0].date)}.`}{sansLicence && !epci ? " La commune en met d'autres en ligne sans déclarer de licence : Repère ne les reprend pas." : ""}</Text>
       <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }} accessibilityRole="radiogroup" aria-label="Thème des délibérations">
+      {/* 26/12/2026 (porteur) : les thèmes sur une ligne qui glisse ; repliés sur trois, ils poussaient la première délibération à 488 px. */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }} style={{ flexGrow: 0 }} accessibilityRole="radiogroup" aria-label="Thème des délibérations">
         {[{ cle: null as string | null, libelle: "Tous" }, ...THEMES_DELIBERATION.map(t => ({ cle: t.cle as string | null, libelle: t.libelle }))].map(t => {
           const on = theme === t.cle;
           return (
@@ -149,7 +153,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
             </Pressable>
           );
         })}
-      </View>
+      </ScrollView>
       {!filtrees.length ? (
         <Text testID="deliberations-aucune" style={TYPO.note}>Aucune délibération ne correspond{saisie.trim() ? ` à « ${saisie.trim()} »` : ""}{theme ? " dans ce thème" : ""}.</Text>
       ) : visibles.map((d, i) => (

@@ -21,7 +21,7 @@ export default function DeliberationsEcran() {
       <Page>
         <Stack.Screen options={{ title: "Délibérations" }} />
         <Titre insee={choix?.insee ?? ""} dep={r.d.dep} nom={r.d.nomCommune} />
-        {choix ? <DeliberationsRecentes insee={choix.insee} dep={r.d.dep} nom={r.d.nomCommune} saisieInitiale={q ?? ""} /> : null}
+        {choix ? <DeliberationsRecentes insee={choix.insee} dep={r.d.dep} nom={r.d.nomCommune} saisieInitiale={q ?? ""} ecran /> : null}
         <VoirAussi suites={[
           { icone: "wallet-outline", texte: `Le budget ${de(r.d.nomCommune)}`, aller: () => router.push({ pathname: "/finances", params: { detail: "1" } }) },
           { icone: "people-outline", texte: `Le maire et le conseil municipal ${de(r.d.nomCommune)}`, aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },

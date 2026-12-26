@@ -11,7 +11,7 @@ import { actusFlux, chargerActuellesRss, chargerCatalogueScrutins } from "../lib
 import { FENETRE_ALERTES_JOURS, LIBELLE_ALERTE, dateFr, jourParis, nouveautes, titreLisible } from "@repere/core";
 import { prochaineElection } from "../lib/elections";
 import { useProfil } from "../lib/profil";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { FILET, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
@@ -23,7 +23,7 @@ type Nouveaute = { sujet: string; d: string; texte: string; lien?: string };
 
 /* 09/12/2026 (porteur, mega-patch v3) : le style se calcule à chaque rendu. Calculé une fois au chargement du module, il
    gardait le fond du thème de l'ouverture (noir après une bascule vers le clair). Fond doux, bordure fine, sans ombre. */
-const carteAlerte = () => ({ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait });
+const carteAlerte = () => ({ gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 });
 
 function Action({ texte, onPress, plein = false, testID }: { texte: string; onPress: () => void; plein?: boolean; testID?: string }) {
   return (
@@ -72,7 +72,7 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
         <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>Être prévenu de ce qui change ?</Text>
       </View>
-      <Text style={TYPO.note}>À chaque ouverture, Repère vous dit ce qui a été publié sur vos sujets. Rien n'est envoyé : tout reste sur cet appareil.</Text>
+      <Text style={TYPO.note}>À chaque ouverture, Repère vous dit ce qui est paru sur vos sujets. Rien n'est envoyé.</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         <Action plein texte="Choisir mes sujets" testID="alertes-choisir" onPress={() => { modifier({ alertes: ["votes", "budgets", "elections", "actus"] }); router.push("/reglages"); }} />
         <Action texte="Non merci" testID="alertes-refuser" onPress={() => modifier({ alertes: [] })} />

@@ -7,7 +7,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
 import { chargerSitesEtat } from "../lib/donnees";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { LienFleche } from "./liens-premium";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
@@ -30,7 +30,7 @@ export function SitesEtat() {
     chargerSitesEtat().then(r => { setReleve((r.donnees as Releve | null) || null); setEtat("fini"); }).catch(() => setEtat("fini"));
   };
   return (
-    <View testID="bloc-sites-etat" style={{ gap: PAS * 2, paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+    <View testID="bloc-sites-etat" style={{ gap: PAS * 2, paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
       <Pressable testID="ouvrir-sites-etat" onPress={basculer} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
         <Text style={[TYPO.etiquette, { flex: 1 }]} {...niveauTitre(2)}>Sites de l'État (SIG) — Licence Ouverte</Text>

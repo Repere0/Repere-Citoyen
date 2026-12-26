@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { LienSortant } from "../lib/composants";
 import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, TITRE_PASSEES } from "../lib/presidentielles-passees";
-import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { Page, Question } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
@@ -21,7 +21,7 @@ export default function PresidentiellesPassees() {
           <View key={annee} testID="annee" style={{ gap: PAS * 3 }}>
             <Text style={TYPO.section} {...niveauTitre(2)}>{annee}</Text>
             {tours.map(t => (
-              <View key={t.tour} testID="tour" style={{ padding: PAS * 4, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+              <View key={t.tour} testID="tour" style={{ padding: PAS * 4, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
                 <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "Premier tour" : "Second tour"}</Text>
                 {faitsDuTour(t).map(f => <Text key={f} style={TYPO.corps}>{f}</Text>)}
                 <LienSortant url={t.url} texte={`Décision ${t.decision}`} />

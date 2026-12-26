@@ -46,7 +46,7 @@ import { useSelection } from "../lib/selection";
 import { PastilleSource } from "../ui/source";
 import { LienFleche } from "../ui/liens-premium";
 import { ReleveAncien } from "../ui/releve-ancien";
-import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
+import { FILET, BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, phraseDuVote, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
@@ -817,7 +817,7 @@ const s = feuille(() => StyleSheet.create({
   grille: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: PAS * 2 },
   cellule: {
     width: "48.5%", minHeight: 64, justifyContent: "center", gap: PAS,
-    backgroundColor: couleurs.carte, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait,
+    backgroundColor: couleurs.carte, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2,
     paddingHorizontal: PAS * 3, paddingVertical: PAS * 2,
   },
   celluleOuverte: { borderWidth: 2, borderColor: couleurs.encre },
@@ -830,7 +830,7 @@ const s = feuille(() => StyleSheet.create({
   groupeNom: { fontSize: 16, lineHeight: 21, fontWeight: "700", color: couleurs.encre },
   groupeStats: { fontSize: 14, lineHeight: 19, color: couleurs.sourd },
   chevron: { fontSize: 20, lineHeight: 28, color: couleurs.sourd, width: 24, textAlign: "center" },
-  positions: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, paddingBottom: PAS * 2, overflow: "hidden" },
+  positions: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, paddingBottom: PAS * 2, overflow: "hidden" },
   positionsTete: { minHeight: 56, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, gap: PAS * 3 },
   positionLigne: { minHeight: CIBLE, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, gap: PAS * 3 },
   positionNom: { flex: 1, fontSize: 16, lineHeight: 20, color: couleurs.encre },

@@ -11,7 +11,7 @@
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { feuille, ACCENTS, couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
+import { feuille, ACCENTS, couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, surface, TYPO, type Echelon } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
@@ -35,7 +35,7 @@ export function Reponse({ phrase, preuve, note, sources, suite, annexe, heros, s
      phrase est le titre de la carte pour le lecteur d'ecran, qui peut ainsi
      sauter d'une reponse a l'autre. */
   return (
-    <View testID="reponse" style={[s.carte, heros && s.carteHeros, { backgroundColor: couleurs.carte }]}>
+    <View testID="reponse" style={[s.carte, heros && s.carteHeros, surface(heros ? 1 : 2)]}>
       {/* 28/11/2026 (porteur) : sur la carte héros, la phrase redisait le chiffre (et le Repère du jour juste au-dessus) et
           repoussait le bouton sous la barre d'onglets pour un nom long. Elle n'est plus affichée ; elle reste le NOM du
           titre de la carte, pour que le lecteur d'écran entende une phrase entière et pas « 2 123 € » seul. */}
@@ -81,12 +81,12 @@ export function Plus({ texte, onPress, premier, dernier }: { texte: string; onPr
 
 const s = feuille(() => StyleSheet.create({
   /* Variante A (11/11/2026) : surface sans filet, 24 px d'intérieur, 16 px entre les éléments. */
-  carte: { borderRadius: RAYON.carte + 4, padding: PAS * 6, gap: PAS * 4, ...OMBRE },
+  carte: { borderRadius: RAYON.carte + 4, padding: PAS * 6 - 1, gap: PAS * 4, ...OMBRE },
   /* 28/11/2026 (porteur, quick win C-7) : la carte héros finissait à 844 px pour un pli à 844 (marge 0). Intérieur
      resserré pour elle seule (16 px au lieu de 24, comme les autres cartes ; 12 entre les éléments au lieu de 16) : +36 px, aucun texte retiré,
      aucune taille changée. MESURÉ : la barre d'onglets commence à 777 px, pas 844 ; le bouton de la carte était caché
      dessous. Il en sort pour un nom court (Meaux, Melun), pas pour un nom long sur deux lignes (C-7, V1.1). */
-  carteHeros: { padding: PAS * 4, gap: PAS * 3 },
+  carteHeros: { padding: PAS * 4 - 1, gap: PAS * 3 },
   phrase: { ...TYPO.reponse },
   phraseHeros: { ...TYPO.corps },
   pied: { flexDirection: "row", alignItems: "center", gap: PAS * 3 },

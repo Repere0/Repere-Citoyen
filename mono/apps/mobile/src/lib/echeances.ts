@@ -2,6 +2,7 @@
  * Les dates du scrutin viennent de lib/elections.ts et ne sont pas recopiées ici. Une date que l'État n'a pas encore fixée reste nulle :
  * info.gouv.fr écrit « confirmée ultérieurement » pour la clôture des parrainages et pour la liste officielle (lu le 24/12/2026).
  * À RELIRE à la parution du décret de convocation, attendu fin janvier 2027 (BLOCAGES.md, section 28). */
+import { dateFr } from "@repere/core";
 import { ELECTIONS, ELECTIONS_SOURCE, INSCRIPTION, SECOND_TOUR } from "./elections";
 
 export type Echeance = { date: string | null; fait: string; source: { nom: string; url: string } };
@@ -31,4 +32,13 @@ export const ECHEANCES_BUDGET: Echeance[] = [
 export function aVenirAu(liste: Echeance[], jour: string): Echeance[] {
   const passe = !!presidentielle && jour > presidentielle;
   return [...liste.filter(e => e.date && e.date >= jour).sort((a, b) => (a.date as string).localeCompare(b.date as string)), ...liste.filter(e => !e.date && !passe)];
+}
+
+/* La phrase qui ouvre le Calendrier (porteur, 26/12/2026) : ce qui vient dans les trente jours, sinon la prochaine date. Jamais « 0 échéance ». */
+export function phraseEcheances(jour: string): string {
+  const datees = aVenirAu([...ECHEANCES_ELECTION, ...ECHEANCES_BUDGET], jour).filter(e => e.date) as (Echeance & { date: string })[];
+  if (!datees.length) return "Aucune date civique à venir n'est connue de Repère.";
+  const fin = new Date(Date.parse(jour) + 30 * 864e5).toISOString().slice(0, 10), n = datees.filter(e => e.date <= fin).length;
+  const suite = `le ${dateFr(datees[0].date)}, ${datees[0].fait.charAt(0).toLowerCase()}${datees[0].fait.slice(1)}`;
+  return n ? `${n} date${n > 1 ? "s" : ""} civique${n > 1 ? "s" : ""} dans les 30 jours. La première : ${suite}.` : `Aucune date civique dans les 30 jours. La prochaine : ${suite}.`;
 }

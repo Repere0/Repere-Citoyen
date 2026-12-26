@@ -264,7 +264,7 @@ export default function Argent() {
                   dépense par habitant, quel que soit l'onglet : « Recettes » affichait un chiffre de dépenses.
                   Chaque vue a son chiffre, pris dans les mêmes comptes publiés, et les lignes propres à la vue
                   « 100 € citoyen » ne se répètent plus ailleurs. */}
-              <Carte echelon="ville" titre={hero.titre}>
+              <Carte echelon="ville" titre={hero.titre} niveau={1}>
                 <Resume geant phrase={hero.phrase} chiffre={hero.chiffre} legende={hero.legende} />
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}

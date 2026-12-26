@@ -10,7 +10,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { LIBELLE_SORTE_BRIEFING, REGLE_BRIEFING, briefingHebdo, dateFr, deliberationsCommune, jourParis, phraseBriefing, titreLisible } from "@repere/core";
 import { useProfil } from "../lib/profil";
 import { chargerCatalogueScrutins, chargerDeliberations } from "../lib/donnees";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { FILET, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
@@ -61,7 +61,7 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
           <Text testID="briefing-phrase" style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>{phraseBriefing(elements.length)}</Text>
           {elements.map(e => (
             <View key={e.sorte + e.cle} testID="briefing-element"
-              style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+              style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
               <TitreDepliable testID="briefing-titre" texte={e.texte} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
                 lien={{ onPress: () => ouvrir(e), etiquette: `${LIBELLE_SORTE_BRIEFING[e.sorte]}, ${dateFr(e.d)} : ${e.texte}. Ouvrir la fiche`,
                   avant: (

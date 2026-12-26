@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GLOSSAIRE } from "@repere/core";
 import { mancheDuQuiz, type EntreeQuiz, type QuestionQuiz } from "../lib/quiz";
 import { COULEURS_QUIZ } from "../lib/palette";
-import { ACCENTS, CIBLE, ETAT, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, ACCENTS, CIBLE, ETAT, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { enfonce, useMouvementReduit } from "./mouvement";
@@ -89,7 +89,7 @@ export function NotionsARevoir({ notions }: { notions: QuestionQuiz[] }) {
   return (
     <View style={{ gap: PAS * 3 }} testID="quiz-a-revoir">
       {notions.length ? notions.map(q => (
-        <View key={q.cle} testID="quiz-notion" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+        <View key={q.cle} testID="quiz-notion" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(3)}>{q.titre}</Text>
           <Text style={TYPO.corps}>{q.explication}</Text>
           <Pressable onPress={() => router.push({ pathname: "/dictionnaire", params: { mot: q.cle } })} accessibilityRole="link" accessibilityLabel={`${q.titre} : ouvrir le dictionnaire`}

@@ -142,7 +142,7 @@ export default function Elu() {
             {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
             {depute ? <BadgeGroupe groupe={groupe} /> : null}
             {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
-            {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée/.test(p.role || "") ? "Députée" : "Député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
+            {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée(?! ou)/.test(p.role || "") ? "Députée" : /^Député(?!e)/.test(p.role || "") ? "Député" : "Députée ou député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
             {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
                le repertoire des elus sinon), avec la source. */}
             {depute
@@ -173,7 +173,7 @@ export default function Elu() {
             {/* NIVEAU 2 (V28, bloc 5) : la fonction et ce que ce niveau décide. Fermé pour un député
                 (ses votes sont au niveau 1) ; ouvert pour les autres fonctions, qui n'ont que cela. */}
             <Details titre="Fonction et mandat" ouvertParDefaut={!depute}>
-              <Carte echelon={echelon as Echelon} titre="Fonction">
+              <Carte echelon={echelon as Echelon} titre="Fonction" niveau={1}>
                 {p.institution ? <Text style={TYPO.corps}>{p.institution}</Text> : null}
                 {p.lieu ? <Text style={TYPO.note}>{p.lieu}</Text> : null}
                 {debutMandat.etat === "date" ? (
@@ -239,7 +239,7 @@ export default function Elu() {
             </Details>
             <SignalerErreur contexte={`la fiche ${de(nomVu)}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
 
-            <Carte titre="D'où viennent ces informations">
+            <Carte titre="D'où viennent ces informations" niveau={3}>
               <PastilleSource source={srcElus(r.srcElus ?? null)} />
             </Carte>
 
