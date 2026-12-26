@@ -39,8 +39,10 @@ const JUGEMENTS = /ma[iî]tris|élevé|important|mieux|pire|bonne?\b|mauvais|rec
 { /* 2. Ma commune s'ouvre sur la réponse, jamais sur « rien à montrer ». */
   const { ctx, page } = await ouvrir("/chez-vous", "77288");
   const rep = await page.getByTestId("reponse").first().boundingBox();
-  const vide = page.getByText(/n'a rien à montrer/).first(), v = await vide.count() ? await vide.boundingBox() : null;
+  const vide = page.getByText(/rien à montrer/i).first(), v = await vide.count() ? await vide.boundingBox() : null;
   verifier(!!rep && (!v || v.y > rep.y + rep.height - 1), `Ma commune : la réponse vient avant le vide (réponse ${Math.round(rep?.y)}, vide ${v ? Math.round(v.y) : "absent"})`);
+  const b = page.getByTestId("bandeau-semaine"), tb = await texteDe(b);
+  verifier(!/rien à montrer/i.test(tb) || (tb.match(/rien à montrer/gi) || []).length === 1 && await b.evaluate(e => [...e.querySelectorAll("*")].every(x => x.scrollWidth <= x.clientWidth + 1)), `Ma commune : « Cette semaine » sans rien se dit une fois, sans être coupé (« ${tb.trim()} »)`);
   const f = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-testid="reponse"]')].map(e => getComputedStyle(e).borderTopColor); return c; });
   verifier(f.length > 1 && f[0] !== f[1], `les rangs se voient : le filet de la réponse n'est pas celui des autres cartes (${f.join(" / ")})`);
   await ctx.close();
@@ -67,6 +69,12 @@ for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /^Aucune date civique da
   verifier(t === "12 délibérations du conseil municipal publiées, du 10 janvier 2026 au 10 décembre 2026.", `Délibérations : ${t}`);
   const y = (await page.getByTestId("deliberation").first().boundingBox({ timeout: 5000 }).catch(() => null))?.y;
   verifier(y <= 440, `Délibérations : la première est à ${Math.round(y)} px (488 avant)`);
+  await ctx.close();
+}
+{ /* Qui décide : après un nom et une virgule, la fonction est en minuscule. */
+  const { ctx, page } = await ouvrir("/qui-decide", "77288");
+  const t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+  verifier(/, vos 2 conseillers/.test(t) && !/, (Vos|À l'Assemblée)/.test(t), "Qui décide : pas de majuscule au milieu d'une phrase");
   await ctx.close();
 }
 /* 6. Roissy-en-France dépense 8 fois la médiane : les trois écrans le disent ainsi, jamais « +705 % » (médiane d'essai). */
