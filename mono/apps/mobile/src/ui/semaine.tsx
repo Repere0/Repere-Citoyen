@@ -17,10 +17,12 @@
  *   ailleurs (outre-mer) : l'agenda est publie a l'heure de Paris.
  *
  * `testID="semaine-parlement"` : tests/parcours-web.mjs la mesure. */
+import { useEffect, useState } from "react";
 import { router } from "expo-router";
-import { dateFr, heureFr, jourCourt, jourFr, LIBELLES, phraseAgendaAncien } from "@repere/core";
+import { dateFr, heureFr, jourCourt, jourFr, LIBELLES, phraseAgendaAncien, semaineParlement } from "@repere/core";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { AGENDA_PAS_ARRIVE } from "../lib/absences";
+import { chargerAgendaAN, chargerCalendrierSenat } from "../lib/donnees";
 import { srcAgenda } from "../lib/sources";
 import { feuille, couleurs, CIBLE, OMBRE, PAS, RAYON, TYPO } from "../lib/theme";
 import { typo } from "./reponse";
@@ -71,6 +73,21 @@ function horsParis() {
 /* `compact` (accueil de l'ordinateur seulement, 15/12/2026) : la phrase, les sept jours, les notes de fraîcheur et la
    source ; le détail des votes solennels reste au calendrier, à un geste. Avec le détail, la hauteur de la carte suivait
    la donnée du jour et l'accueil dépassait 1 440 x 900 (20 px dans la CI, 179 px en production le 15/12). */
+/* SANS COMMUNE (porteur, 26/12/2026) : le même calendrier, lu directement dans les deux agendas nationaux. */
+export function SemaineNationale({ style }: { style?: object }) {
+  const [lu, setLu] = useState<{ sp: Semaine } | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    const rien = { donnees: null };
+    Promise.all([chargerCalendrierSenat().catch(() => rien), chargerAgendaAN().catch(() => rien)])
+      .then(([c, a]) => { if (vivant) setLu({ sp: semaineParlement({ cal: c.donnees, agendaAN: a.donnees, maintenant: new Date() }) as unknown as Semaine }); });
+    return () => { vivant = false; };
+  }, []);
+  /* La place est tenue pendant la lecture : la page ne descend pas d'un coup. */
+  if (!lu) return <View testID="semaine-parlement" accessibilityLabel="Agenda du Parlement en cours de lecture" role="group" style={[s.carte, { minHeight: 220 }, style]} />;
+  return <SemaineParlement compact sp={lu.sp} lu nom="" style={style} />;
+}
+
 export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour, jourChoisi, compact = false }: { sp: Semaine | null | undefined; lu: boolean; nom: string; style?: object; ici?: boolean; compact?: boolean; choisirJour?: (iso: string) => void; jourChoisi?: string | null }) {
   const aller = () => router.push("/a-venir");
   if (!lu || !sp || !sp.institutions.length) {

@@ -113,5 +113,23 @@ test("du dictionnaire au quiz (26/11/2026) : le mot demandé est posé en premie
     for (let g = 1; g <= 5; g++) assert.equal(mancheDuQuiz(entrees, 5, graine(g), cle)[0].cle, cle);
   }
   assert.equal(quizPossible(entrees, "rn"), false, "un sigle de groupe n'est jamais posé");
-  assert.ok(entrees.filter(e => quizPossible(entrees, e.cle)).length >= 46, "au moins 46 mots jouables");
+  const jouables = entrees.filter(e => quizPossible(entrees, e.cle));
+  assert.ok(jouables.length >= 30, `au moins 30 mots jouables (${jouables.length})`);
+});
+
+/* ─── SANS JEU, AVEC UNE RÉFÉRENCE (porteur, 26/12/2026, ADR 0043) ─── */
+test("quiz : chaque question posée porte une référence officielle, et chaque référence vise un mot du dictionnaire", async () => {
+  const { REFERENCES_MOTS } = await import("../../../packages/core/src/references-mots.js");
+  for (const [cle, r] of Object.entries(REFERENCES_MOTS)) {
+    assert.ok(GLOSSAIRE[cle], `référence sans mot : ${cle}`);
+    assert.ok(r.texte.length > 5 && /^https:\/\/(www\.conseil-constitutionnel|www\.collectivites-locales\.gouv|(www|questions)\.assemblee-nationale|conseil-etat)\.fr\//.test(r.url), `${cle} : site officiel (${r.url})`);
+  }
+  for (let g = 1; g <= 40; g++) for (const q of mancheDuQuiz(entrees, 5, graine(g))) assert.ok(q.reference && q.reference.url, `${q.cle} : sans référence`);
+});
+test("quiz : ni points, ni rangs, ni série, ni partage du résultat", async () => {
+  const { readFileSync } = await import("node:fs");
+  const lire = p => readFileSync(new URL(p, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const ecran = lire("../src/ui/quiz.tsx");
+  for (const interdit of [/\bpoints?\b/i, /RANGS|rangPour/, /flame|trophy|ribbon|medal/, /PartagerCarte|CartePartage/, /score|justes\b/i, /modifier\(/, /Bien joué|Bravo/i]) assert.doesNotMatch(ecran, interdit, String(interdit));
+  assert.doesNotMatch(lire("../../../packages/core/src/profil.js"), /\bpoints\b|RANGS/, "le profil ne garde plus aucun total");
 });

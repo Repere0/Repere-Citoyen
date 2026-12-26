@@ -185,13 +185,13 @@ for (const [i, attendu] of [/5 mars[\s\S]*inscription/, /11 avril[\s\S]*Premier 
   await controler(`echeance-${i + 1}`, i);
 }
 
-/* La sixième carte : le quiz, une manche jouée jusqu'au bout. */
+/* 26/12/2026 (porteur, ADR 0043) : le quiz ne partage plus aucun résultat. */
 await p.goto(BASE + "/quiz", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
-for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /^Partager mon score/ }).count()); i++) {
-  const suite = p.getByRole("button", { name: /^(Question suivante|Voir le résultat)$/ });
-  await ((await suite.count()) ? suite.first() : p.getByRole("radio").first()).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(300);
+for (let i = 0; i < 12 && !(await p.getByTestId("quiz-fin").count()); i++) {
+  const suite = p.getByTestId("quiz-suivante");
+  await ((await suite.count()) ? suite : p.getByRole("radio").first()).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(300);
 }
-verifier(await p.getByRole("button", { name: /^Partager mon score/ }).count() === 1, "quiz : la manche se termine, le score se partage"); await controler("quiz");
+verifier(await p.getByTestId("quiz-fin").count() === 1 && await p.locator('[data-testid="carte-story"]').count() === 0, "quiz : la série se termine, aucune carte de résultat");
 await p.goto(BASE + "/actus", { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
 verifier(/\/scrutins/.test(p.url()) && await p.locator('[data-testid="carte-story"]').count() === 0, `l'ancienne adresse des actualités mène au Parlement (${p.url()})`);
 

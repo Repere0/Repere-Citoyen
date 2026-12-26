@@ -62,9 +62,9 @@ test("app.json : chiffrement, suivi et identifiant conformes a la decision", () 
 test("la politique de confidentialite existe, et l'ecran et le document disent la meme chose", () => {
   const doc = fs.readFileSync(path.join(DOCS, "privacy-policy.md"), "utf8");
   const ecran = fs.readFileSync(path.join(MOBILE, "src", "app", "confidentialite.tsx"), "utf8");
-  /* 28/11/2026 (porteur) : tout ce que garde repere.profil est nommé (prénom, thèmes, points du quiz, sujets d'alerte),
+  /* 28/11/2026 (porteur) : tout ce que garde repere.profil est nommé (prénom, thèmes, sujets d'alerte),
      et les deux hébergeurs qui voient l'adresse IP aussi. */
-  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas", "points du quiz", "sujets d'alerte", "thèmes d'intérêt", "adresse IP", "Netlify", "Cloudflare", "Version du 2 décembre 2026", "Oui, retenir", "Choisir un prénom", "répondu à la question du prénom"]) {
+  for (const cle of ["repere.departement", "Oublier", "Ce que Repère ne fait pas", "sujets d'alerte", "thèmes d'intérêt", "adresse IP", "Netlify", "Cloudflare", "Version du 2 décembre 2026", "Oui, retenir", "Choisir un prénom", "répondu à la question du prénom"]) {
     assert.ok(doc.includes(cle), `docs/privacy-policy.md ne contient pas « ${cle} »`);
     assert.ok(ecran.includes(cle), `confidentialite.tsx ne contient pas « ${cle} »`);
   }

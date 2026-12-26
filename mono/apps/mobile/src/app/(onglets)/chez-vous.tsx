@@ -121,15 +121,15 @@ export default function ChezVous() {
           {/* VARIANTE A (porteur, 11/11/2026) : le nom de la commune en grand titre, le territoire au-dessus,
              la date de publication dessous. La barre haute ne répète plus le nom. */}
           <Stack.Screen options={{ title: "" }} />
-          {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le territoire en micro-badge et la date d'édition
-              (« Éd. 15 déc. 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
+          {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le département en micro-badge (sans la région : la bêta n'en couvre qu'une, et la date tient alors sur la même ligne) et la date d'édition
+              (« Mise à jour le 15 décembre 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
               sur deux lignes. Les états « publication précédente » et « impossible à vérifier » restent dits par le
               bandeau de fraîcheur de la page (invariant 9). */}
           <View testID="en-tete-commune" style={{ gap: 2 }}>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
               {depIndex ? (
                 <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
-                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{[depIndex.nom, depIndex.region].filter(Boolean).join(" · ")}</Text>
+                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
                 </View>
               ) : null}
               <DatePublication badge />

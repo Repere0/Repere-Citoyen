@@ -41,6 +41,7 @@ export * from "./hemicycle.js";
 export * from "./libelles.js";
 export * from "./calendrier.js";
 export * from "./mots.js";
+export * from "./references-mots.js";
 export * from "./actualites.js";
 export * from "./profil.js";
 export * from "./themes.js";

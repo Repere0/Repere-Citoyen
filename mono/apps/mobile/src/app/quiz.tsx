@@ -1,6 +1,6 @@
 /* LE QUIZ CIVIQUE (12/11/2026, refondu le 13/11/2026 par décision du porteur) : un écran à lui, qui tient sans défiler.
- * Une définition, quatre mots, un seul juste ; vocabulaire institutionnel seulement. La série vit en mémoire
- * (invariant 2 : aucune clé de stockage en plus), aucun score comparé, aucun partage, aucun son (invariant 6). */
+ * Une définition, quatre mots, un seul juste ; vocabulaire institutionnel seulement. Ni points, ni rangs, ni partage du résultat
+ * (porteur, 26/12/2026, ADR 0043). */
 import { View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Quiz } from "../ui/quiz";

@@ -1,6 +1,6 @@
 /* CORRECTIONS DU BENCH FICTIF (porteur, 08/12/2026 ; Léa sur Pixel 7, Claire sur Pixel Tablet). Écrit AVANT le code.
  * Ce que le web mesure : le clavier en paysage (fenêtre basse), la feuille de source (bouton, largeur), la recherche
- * (largeur, aide qui s'efface), le score du quiz (couleur neutre et mots écrits). Le reste (barre d'état Android,
+ * (largeur, aide qui s'efface). Le reste (barre d'état Android,
  * tablette native en mise en page ordinateur, texte réellement partagé) : bench-corrections.test.mjs.
  * Usage : node apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -24,8 +24,7 @@ async function ouvrir(l, h, profil = true) {
 /* 2. Clavier : tablette en paysage, clavier ouvert = 1280 x 360. Toucher le champ amène « Commencer » à l'écran, sans geste. */
 {
   const { ctx, page } = await ouvrir(1280, 360, false);
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByTestId("intro-commencer").click(); await page.waitForTimeout(500); /* 10/12/2026 : l'introduction de l'ordinateur d'abord */
+  await page.goto(BASE + "/reglages", { waitUntil: "networkidle" }); await page.getByTestId("changer-prenom").click(); await page.waitForTimeout(700);
   await page.getByLabel("Votre prénom, facultatif").click(); await page.waitForTimeout(700);
   const b = await page.getByTestId("continuer-1").boundingBox();
   verifier(!!b && b.y >= 0 && b.y + b.height <= 360 + 1, `clavier : toucher le prénom amène « Commencer » à l'écran (${b ? Math.round(b.y) + "→" + Math.round(b.y + b.height) : "absent"} pour 360 px)`);
@@ -59,21 +58,6 @@ async function ouvrir(l, h, profil = true) {
   await ctx.close();
 }
 
-/* 5. Quiz : le score en couleur neutre, et « juste » / « fausse » écrits (ADR 0009 : la couleur ne juge jamais seule). */
-{
-  const { ctx, page } = await ouvrir(390, 844);
-  await page.goto(BASE + "/quiz", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  await page.getByRole("radio").first().click();
-  for (let i = 0; i < 4; i++) { await page.getByRole("button", { name: "Question suivante" }).click(); await page.getByRole("radio").first().click(); }
-  await page.getByRole("button", { name: "Voir le résultat" }).click();
-  await page.getByTestId("quiz-score").waitFor({ timeout: 8000 }); await page.waitForTimeout(400);
-  const couleur = await page.getByTestId("quiz-score").evaluate(e => getComputedStyle(e).color);
-  const detail = await page.getByTestId("quiz-detail").innerText().catch(() => "");
-  verifier(!/74, 124, 89|170, 74, 74/.test(couleur), `quiz : le score n'est ni vert ni rouge (${couleur})`);
-  verifier(/\d+ (réponse )?justes?/.test(detail) && /\d+ fausses?/.test(detail), `quiz : « juste » et « fausse » sont écrits (« ${detail} »)`);
-  if (CAP) await page.screenshot({ path: `${CAP}/quiz-resultat.png` });
-  await ctx.close();
-}
 
 await nav.close();
 console.log(echecs ? `${echecs} échec(s)` : "corrections du bench : zéro échec");

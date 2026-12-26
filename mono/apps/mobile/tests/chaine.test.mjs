@@ -150,28 +150,24 @@ test("la barriere du prenom est posee par la coquille, sans aucune redirection n
   const profil = lire(join(ICI, "..", "src", "lib", "profil.tsx"));
   assert.match(profil, /absent: !\(profil && \(profil\.prenom \|\| profil\.prenomRepondu\)\)/, "absent = ni prenom ni reponse (ADR 0017)");
   assert.match(coque, /testID="barriere-bienvenue"/, "la barriere doit etre reperable");
-  assert.match(coque, /<Bienvenue accueil=\{!demandee\} \/>/, "la barriere montre l'ecran de bienvenue (étape 1 à la première ouverture, la seule question à la demande)");
+  assert.match(coque, /<Bienvenue \/>/, "la barriere montre la seule question du prenom, a la demande");
   assert.doesNotMatch(coque, /router\.(replace|push)\(/, "la coque ne navigue pas : un ordre au lancement se perd sur iPhone");
 });
 
 /* ─── 23/11/2026 (porteur, ADR 0012) : UN LIEN PARTAGÉ OUVRE SON CONTENU ─────────────────────────────────
  * La bienvenue couvre l'accueil (ouverture directe) ou ce que le lecteur a demandé, jamais une page ouverte par
  * un lien. Une seule fonction le décide ; la coquille l'appelle. */
-test("la bienvenue ne couvre que l'accueil ou la demande du lecteur, jamais un lien partagé", async () => {
+test("la bienvenue ne se dresse qu'à la demande du lecteur : ni accueil, ni lien partagé", async () => {
   const coque = lire(join(ICI, "..", "src", "app", "_layout.tsx"));
-  assert.match(coque, /const dressee = bienvenueDressee\(barriere, chemin, demandee, sansCommune\)/, "la coquille doit passer par bienvenueDressee");
+  assert.match(coque, /const dressee = bienvenueDressee\(barriere, demandee\)/, "la coquille doit passer par bienvenueDressee");
   const src = lire(join(ICI, "..", "src", "lib", "bienvenue.tsx"));
   const corps = /export function bienvenueDressee[^{]*\{([\s\S]*?)\n\}/.exec(src);
   assert.ok(corps, "bienvenueDressee introuvable");
-  const f = new Function("barriere", "chemin", "demandee", "sansCommune", corps[1]);
-  /* 02/12/2026 (porteur, onboarding en 3 étapes) : à la PREMIÈRE ouverture (ni réponse au prénom, ni commune retenue),
-     l'étape 1 couvre l'accueil. Un lien partagé ouvre toujours son contenu (ADR 0012). */
-  assert.equal(f(true, "/", false, true), true, "première ouverture sur l'accueil : l'étape 1 (bienvenue)");
-  assert.equal(f(true, "/", false, false), false, "commune déjà retenue : pas d'étape 1");
-  assert.equal(f(true, "/finances", false, true), false, "lien partagé sans prénom : le contenu d'abord");
-  assert.equal(f(true, "/confidentialite", false, true), false, "confidentialité lisible avant le prénom");
-  assert.equal(f(true, "/finances", true, true), true, "« Personnaliser » : bienvenue");
-  assert.equal(f(false, "/", true, true), false, "question du prénom répondue : jamais de bienvenue");
+  const f = new Function("barriere", "demandee", corps[1]);
+  /* 26/12/2026 (porteur, ADR 0042) : l'accueil d'abord, toujours. Rien ne se dresse sans que le lecteur le demande. */
+  assert.equal(f(true, false), false, "première ouverture : aucun écran avant l'accueil");
+  assert.equal(f(true, true), true, "Réglages ou « Personnaliser » : la question du prénom");
+  assert.equal(f(false, true), false, "question répondue : la bienvenue se retire");
 });
 
 /* ─── 13/11/2026 : UNE SEULE FAÇON DE TRAVERSER L'ÉCRAN DE BIENVENUE ──────────────────────────────────

@@ -13,6 +13,8 @@
  *   - de préférence du même thème (budget avec budget) : le choix reste difficile et cohérent.
  * `hasard` est injectable (tests) ; par défaut Math.random : l'ordre change à chaque ouverture. */
 
+import { referenceDuMot } from "../../../../packages/core/src/references-mots.js";
+
 const SIGLES_DE_GROUPES = new Set(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"]);
 const sansAccents = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const mots = s => sansAccents(s).match(/[a-z]{4,}/g) || [];
@@ -91,6 +93,10 @@ export function sessionDuQuiz(entrees, hasard = Math.random) {
 export const TITRE_MAX_QUIZ = 38;
 export const TAILLE_MANCHE = 5;
 
+/* 26/12/2026 (porteur, ADR 0043) : une question n'est posée que si son mot a une référence institutionnelle relue (references-mots.js). Les mots
+   sans référence peuvent rester des propositions : leur définition est celle du dictionnaire. */
+const posables = pool => pool.filter(e => referenceDuMot(e.cle));
+
 /* LA DEFINITION NE DOIT PAS CONTENIR SA REPONSE. Comparer des chaines entieres ne suffit pas : « Abreviation
  * de l'Assemblee nationale... » ne contient pas « AN (Assemblee nationale) » tel quel, et donnait pourtant la
  * reponse a l'ecran le 13/11/2026. On compare donc MOT A MOT, et un mot en couvre un autre des qu'il le
@@ -123,14 +129,14 @@ export function construireQuestionMot(entrees, cle, hasard = Math.random) {
   }
   if (fausses.length < 3) return null;
   const propositions = melanger([{ cle: cible.cle, titre: cible.titre, texte: cible.titre, juste: true }, ...fausses], hasard);
-  return { cle: cible.cle, titre: cible.titre, enonce: definition, propositions, explication: cible.corps };
+  return { cle: cible.cle, titre: cible.titre, enonce: definition, propositions, explication: cible.corps, reference: referenceDuMot(cible.cle) };
 }
 
 /* Le mot `cle` peut-il être posé au quiz ? (Le dictionnaire ne propose « Me tester sur ce mot » qu'à cette
    condition : jamais un lien qui mène à une autre question que celle promise.) */
 export function quizPossible(entrees, cle) {
   const pool = entreesDuQuizMots(entrees);
-  return pool.some(e => e.cle === cle) && !!construireQuestionMot(pool, cle, () => 0.5);
+  return posables(pool).some(e => e.cle === cle) && !!construireQuestionMot(pool, cle, () => 0.5);
 }
 
 /* Une manche : TAILLE_MANCHE questions, tirées au hasard, sans répétition. `premier` (26/11/2026, lien depuis le
@@ -138,7 +144,7 @@ export function quizPossible(entrees, cle) {
 export function mancheDuQuiz(entrees, taille = TAILLE_MANCHE, hasard = Math.random, premier = null) {
   const pool = entreesDuQuizMots(entrees);
   const questions = [];
-  const ordre = melanger(pool, hasard);
+  const ordre = melanger(posables(pool), hasard);
   const tete = premier ? ordre.findIndex(e => e.cle === premier) : -1;
   if (tete > 0) ordre.unshift(...ordre.splice(tete, 1));
   for (const e of ordre) {

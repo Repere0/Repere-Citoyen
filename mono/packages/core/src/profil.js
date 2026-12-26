@@ -35,8 +35,6 @@ export const PROFIL_DEFAUT = {
   /* 02/12/2026 (porteur, ADR 0017) : la question du prénom a eu sa réponse (« Non merci » sur la carte, ou « Pas de
      prénom »). Un booléen et rien d'autre : ni date, ni compteur. Faux tant qu'on n'a pas répondu. */
   prenomRepondu: false,
-  /* 13/11/2026 (ADR 0010) : les points du quiz civique, sur l'appareil seulement. */
-  points: 0,
   /* 25/11/2026 (ADR 0013) : les sujets d'alerte choisis ; null tant que la question n'a pas été posée. */
   alertes: null,
   /* 25/12/2026 (ADR 0037) : le jour de la dernière visite (AAAA-MM-JJ), seulement si un sujet d'alerte est choisi. Un jour, ni heure ni nombre. */
@@ -47,47 +45,8 @@ export const PROFIL_DEFAUT = {
    (chiffres, balises, adresses) rend une chaîne vide : ce champ ne garde pas autre chose qu'un prénom. */
 export const PRENOM_MAX = 24;
 
-/* ─── LE QUIZ CIVIQUE : POINTS ET RANGS (13/11/2026, décision du porteur, invariant 6 amendé) ────────
- * +10 points par réponse juste au quiz du dictionnaire. Les points vivent dans repere.profil, sur
- * l'appareil : PAS de troisième clé de stockage (invariant 2), aucun rang comparé entre lecteurs, rien
- * qui parte sur le réseau. Ils ne portent QUE sur du vocabulaire institutionnel : jamais un vote, un
- * élu, un parti ou un territoire — c'est la limite exacte de l'amendement (ADR 0010).
- * Un total illisible ou négatif revient à 0 : on ne répare pas un compteur en silence vers le haut. */
-export const POINTS_PAR_REPONSE_JUSTE = 10;
-export const POINTS_MAX = 1000000;
-export const RANGS = Object.freeze([
-  /* Porteur, 08/12/2026 (bench, Léa) : une manche vaut 50 points au plus ; Apprenti à 51 ne s'atteignait jamais en une
-     manche. Le palier passe à 40 : quatre bonnes réponses sur cinq font changer de rang dès la première manche. */
-  { cle: "neo", nom: "Néo-citoyen", min: 0, max: 39 },
-  { cle: "apprenti", nom: "Apprenti", min: 40, max: 100 },
-  { cle: "citoyen", nom: "Citoyen", min: 101, max: 200 },
-  { cle: "initie", nom: "Initié", min: 201, max: 350 },
-  { cle: "averti", nom: "Averti", min: 351, max: 550 },
-  { cle: "eclaire", nom: "Éclairé", min: 551, max: 800 },
-  { cle: "expert", nom: "Expert", min: 801, max: 1100 },
-  { cle: "maitre", nom: "Maître", min: 1101, max: 1500 },
-  { cle: "mentor", nom: "Mentor", min: 1501, max: 2000 },
-  { cle: "sage", nom: "Sage", min: 2001, max: null },
-]);
-
-export function nettoyerPoints(v) {
-  const n = typeof v === "number" ? v : Number(v);
-  if (!Number.isFinite(n) || n < 0) return 0;
-  return Math.min(Math.floor(n), POINTS_MAX);
-}
-
-/* Le rang d'un total de points. Toujours un rang : 0 point, c'est « Néo-citoyen ». */
-export function rangPour(points) {
-  const p = nettoyerPoints(points);
-  return RANGS.find(r => p >= r.min && (r.max === null || p <= r.max)) || RANGS[0];
-}
-
-/* Les points qui restent avant le rang suivant, ou null au dernier rang. */
-export function pointsAvantRangSuivant(points) {
-  const p = nettoyerPoints(points);
-  const i = RANGS.indexOf(rangPour(p));
-  return i < RANGS.length - 1 ? RANGS[i + 1].min - p : null;
-}
+/* 26/12/2026 (porteur, ADR 0043) : les points et les rangs du quiz sont retirés. Un ancien total n'est plus lu ; il disparaît de l'appareil au
+   prochain réglage enregistré. */
 export function nettoyerPrenom(v) {
   if (typeof v !== "string") return "";
   const t = v.replace(/[\u2019\u02BC]/g, "'").replace(/\s+/g, " ").trim();
@@ -118,7 +77,6 @@ export function valideProfil(v) {
     themes: Array.isArray(src.themes) ? [...new Set(src.themes)].filter(t => THEMES.includes(t)) : [],
     prenom: nettoyerPrenom(src.prenom),
     prenomRepondu: bool(src.prenomRepondu),
-    points: nettoyerPoints(src.points),
     alertes: nettoyerAlertes(src.alertes),
   };
   out.vuLe = out.alertes && out.alertes.length && jourLisible(src.vuLe) ? src.vuLe : null;

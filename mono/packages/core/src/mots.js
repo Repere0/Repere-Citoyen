@@ -29,7 +29,7 @@ export const GLOSSAIRE = {
   },
   promulgation: {
     titre: "Promulgation",
-    corps: "Signature d'une loi votée par le président de la République, pour qu'elle puisse s'appliquer. Il a quinze jours pour le faire, et peut demander au Parlement de voter le texte une nouvelle fois.",
+    corps: "Signature, par le président de la République, d'une loi que le Parlement a votée, pour qu'elle puisse s'appliquer. Il a quinze jours pour le faire, et peut demander au Parlement de voter le texte une nouvelle fois.",
   },
   "journal officiel": {
     titre: "Journal officiel (JO)",
@@ -117,7 +117,7 @@ export const GLOSSAIRE = {
   },
   "sénat": {
     titre: "Sénat",
-    corps: "L'autre chambre du Parlement. Ses membres, les sénateurs, sont élus au suffrage indirect par un collège de grands électeurs, composé de députés, de sénateurs et d'élus locaux : conseillers régionaux, conseillers départementaux et délégués des conseils municipaux. Il vote la loi avec l'Assemblée nationale.",
+    corps: "Chambre du Parlement élue au suffrage indirect, en grande partie par des élus locaux. Ses membres, les sénateurs, sont choisis par un collège de grands électeurs, composé de députés, de sénateurs et d'élus locaux : conseillers régionaux, conseillers départementaux et délégués des conseils municipaux. Il vote la loi avec l'Assemblée nationale.",
   },
   scrutin: {
     titre: "Scrutin",
@@ -188,7 +188,7 @@ export const GLOSSAIRE = {
   },
   "motion de censure": {
     titre: "Motion de censure",
-    corps: "Texte déposé par des parlementaires pour renverser le gouvernement. Elle doit être votée à la majorité des membres de l'Assemblée nationale pour aboutir.",
+    corps: "Texte déposé par des députés pour renverser le gouvernement. Elle doit être votée à la majorité des membres de l'Assemblée nationale pour aboutir.",
   },
   cmp: {
     titre: "CMP (commission mixte paritaire)",

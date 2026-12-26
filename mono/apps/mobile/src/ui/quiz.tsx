@@ -1,168 +1,118 @@
-/* LE QUIZ CIVIQUE SUR UN SEUL ÉCRAN (13/11/2026, décision du porteur ; première version le 12/11/2026).
+/* LE QUIZ DU DICTIONNAIRE, SANS JEU (porteur, 26/12/2026, ADR 0043 ; un écran depuis le 13/11/2026).
  *
- * Une définition en grand, quatre mots en cartes empilées, une seule juste. Tout tient sur un écran de téléphone :
- * la question, les quatre cartes, le retour et « Question suivante » ont chacun une place réservée, rien ne saute.
- * Une manche fait cinq questions.
+ * Une définition, quatre mots, un seul juste. Après la réponse : l'explication du dictionnaire et le texte officiel qui la fonde. À la fin de la
+ * série : les notions à revoir, chacune avec son mot juste et sa définition.
  *
- * Règles du produit tenues ici :
- *   - le vocabulaire institutionnel seulement (lib/quiz : aucun sigle de groupe, aucune opinion) ;
- *   - 13/11/2026 (ADR 0010, invariant 6 amendé) : POINTS ET RANGS. +10 par réponse juste, gardés dans
- *     repere.profil — pas de clé de stockage en plus (invariant 2), rien qui parte sur le réseau, aucun
- *     rang comparé entre lecteurs (Repère ne sait rien des autres). Cela ne porte QUE sur du vocabulaire
- *     institutionnel : jamais un vote, un élu, un parti, un territoire. C'est la limite de l'amendement ;
- *   - la série et le résultat de la manche vivent en mémoire, le temps de l'écran ;
- *   - vert et rouge du quiz (palette.ts, ADR 0009) : réservés au quiz, distincts des couleurs de vote, et jamais
- *     seuls : une coche ou une croix, et « Juste » ou « Faux » en toutes lettres ;
- *   - mouvement réduit : pas de transition. */
+ * Retirés : les points, les rangs, la série de réponses justes, le résultat chiffré, le partage du résultat et leurs animations. Rien n'est gardé
+ * sur l'appareil ; les notions à revoir vivent en mémoire, le temps de l'écran.
+ * Vert et rouge du quiz (palette.ts, ADR 0009) : au quiz seul, jamais sans la coche et le mot écrits. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Easing, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
+import { Animated, Easing, Pressable, ScrollView, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import { GLOSSAIRE, jourParis } from "@repere/core";
-import { mancheDuQuiz, TAILLE_MANCHE, type EntreeQuiz, type QuestionQuiz } from "../lib/quiz";
-import { POINTS_PAR_REPONSE_JUSTE, pointsAvantRangSuivant, RANGS, rangPour } from "@repere/core";
-import { useProfil } from "../lib/profil";
-import { PartagerCarte } from "./partage/bouton-partage";
-import { CartePartage } from "./partage/carte-partage";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { GLOSSAIRE } from "@repere/core";
+import { mancheDuQuiz, type EntreeQuiz, type QuestionQuiz } from "../lib/quiz";
 import { COULEURS_QUIZ } from "../lib/palette";
 import { ACCENTS, CIBLE, ETAT, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
-import { useMouvementReduit } from "./mouvement";
+import { ouvrirLien } from "../lib/ouvrir-lien";
+import { enfonce, useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
-import { enfonce } from "./mouvement";
 
 /* La définition est « en gros » : la taille descend d'un cran quand elle est longue, pour tenir sans défiler. */
 const tailleEnonce = (n: number) => (n <= 80 ? 26 : n <= 130 ? 23 : n <= 170 ? 21 : 19);
-const pluriel = (n: number) => `${n} réponse${n > 1 ? "s" : ""} juste${n > 1 ? "s" : ""}`;
 
-/* LES RANGS EN ROADMAP VERTICALE (13/11/2026, refonte demandée par le porteur).
- *
- * Un fil continu, un jalon par rang, le rang atteint en plein et les suivants en gris. Ce ne sont pas
- * des places : ce sont des paliers de points, les mêmes pour tout le monde, et Repère ne sait rien des
- * autres lecteurs — il n'y a personne à qui se comparer.
- *
- * LES ICÔNES, à ma main (le porteur me laissait le choix) : bronze, argent et or auraient demandé
- * TROIS COULEURS NOUVELLES dans palette.ts, donc un amendement de l'invariant 7 que personne n'a
- * décidé. Les paliers se lisent donc à la forme et au remplissage — cercle vide, cercle plein, ruban,
- * trophée — et au texte, jamais à une couleur de métal. Un lecteur daltonien lit la même chose. */
-const JALONS: Record<string, keyof typeof Ionicons.glyphMap> = {
-  neo: "ellipse-outline", apprenti: "leaf-outline", citoyen: "ellipse", initie: "book-outline", averti: "bulb-outline",
-  eclaire: "sunny-outline", expert: "ribbon-outline", maitre: "ribbon", mentor: "star", sage: "trophy",
-};
-
-function LesRangs({ ouvert, fermer, points }: { ouvert: boolean; fermer: () => void; points: number }) {
-  const atteint = rangPour(points);
-  const rangAtteint = RANGS.indexOf(atteint);
-  /* 14/11/2026 (porteur, iPhone) : le titre « Les rangs » passait sous l'encoche et la barre d'état. La modale couvre tout
-     l'écran : elle prend elle-même les marges de sécurité, en haut (encoche) et en bas (barre d'accueil). */
+/* Les quatre mots d'une question. Téléphone : une liste ; ordinateur : une grille 2 x 2, lettrée (porteur, 03/12/2026). */
+export function ReponsesQuiz({ q, choix, repondre }: { q: QuestionQuiz; choix: number | null; repondre: (i: number) => void }) {
+  const { bureau } = useBureau();
+  const repondu = choix !== null;
   return (
-    /* Bench du 08/12/2026 (Léa, Android) : le bas de la liste passait sous la barre de gestes. Une Modal Android est
-       une autre fenêtre : elle a besoin de son propre SafeAreaProvider pour lire les marges, et d'être translucide
-       sous les barres pour que ces marges soient vraies. Au moins 24 px en bas, même si la marge lue est 0. */
-    <Modal aria-label="Les rangs" visible={ouvert} animationType="slide" onRequestClose={fermer} transparent={false} statusBarTranslucent navigationBarTranslucent>
-      <SafeAreaProvider>
-        <ContenuRangs fermer={fermer} points={points} atteint={atteint} rangAtteint={rangAtteint} />
-      </SafeAreaProvider>
-    </Modal>
+    <View accessibilityRole="radiogroup" testID="quiz-reponses" style={bureau ? { flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 } : { gap: PAS * 2 }}>
+      {q.propositions.map((p, i) => {
+        const estChoix = choix === i;
+        const etat = !repondu ? "attente" : p.juste ? "juste" : estChoix ? "faux" : "autre";
+        const plein = etat === "juste" || etat === "faux";
+        const fond = etat === "juste" ? COULEURS_QUIZ.juste : etat === "faux" ? COULEURS_QUIZ.faux : couleurs.carte;
+        const encre = plein ? COULEURS_QUIZ.texte : couleurs.encre;
+        return (
+          <Pressable key={p.cle} onPress={() => repondre(i)} disabled={repondu} accessibilityRole="radio" testID={`quiz-carte-${etat}`}
+            accessibilityState={{ selected: estChoix, disabled: repondu }} aria-checked={estChoix}
+            accessibilityLabel={`${p.texte}${etat === "juste" ? (estChoix ? ". Juste." : ". C'était le mot juste.") : etat === "faux" ? ". Faux." : ""}`}
+            style={({ pressed }) => ({ minHeight: bureau ? 96 : CIBLE + 12, ...(bureau ? { width: "48.5%" } : null), flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, paddingHorizontal: PAS * 4,
+              borderRadius: RAYON.bloc, backgroundColor: fond, borderWidth: 1, borderColor: plein ? fond : couleurs.trait,
+              opacity: etat === "autre" ? ETAT.attenue : pressed ? ETAT.enfonce : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
+            {bureau ? (
+              <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: plein ? "transparent" : couleurs.voile }}>
+                <Text style={{ fontFamily: POLICE.titre, fontSize: 16, color: encre }}>{"ABCD"[i]}</Text>
+              </View>
+            ) : null}
+            <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: bureau ? 20 : 16, lineHeight: bureau ? 28 : 22, color: encre }}>{p.texte}</Text>
+            {plein ? (
+              <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
+                <Text style={{ fontFamily: POLICE.texteGras, fontSize: 14, color: encre }}>{etat === "juste" ? "Juste" : "Faux"}</Text>
+                <Ionicons name={etat === "juste" ? "checkmark-circle" : "close-circle"} size={22} color={encre} accessible={false} importantForAccessibility="no" />
+              </View>
+            ) : null}
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
-function ContenuRangs({ fermer, points, atteint, rangAtteint }: { fermer: () => void; points: number; atteint: ReturnType<typeof rangPour>; rangAtteint: number }) {
-  const marges = useSafeAreaInsets();
-  void atteint;
+/* Après la réponse : ce que dit le dictionnaire, et le texte officiel. */
+export function ExplicationQuiz({ q, choix }: { q: QuestionQuiz; choix: number }) {
   return (
-    <>
-      <ScrollView {...MARQUE_DEFILEMENT} style={{ backgroundColor: couleurs.sol }} contentContainerStyle={{ paddingHorizontal: PAS * 3, paddingTop: marges.top + PAS * 3, paddingBottom: Math.max(marges.bottom, PAS * 6) + PAS * 3, gap: PAS * 2, maxWidth: 560, width: "100%", alignSelf: "center" }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-          <Text style={[TYPO.affiche, { flex: 1 }]} {...niveauTitre(1)}>Les rangs</Text>
-          <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la liste des rangs"
-            style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
-            <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Fermer</Text>
+    <View style={{ gap: PAS * 2 }} testID="quiz-explication">
+      <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} accessibilityLiveRegion="polite" testID="quiz-retour">
+        {q.propositions[choix].juste ? `Juste : ${q.titre}.` : `Le mot juste : ${q.titre}.`}
+      </Text>
+      <Text style={TYPO.corps}>{q.explication}</Text>
+      {q.reference ? (
+        <Pressable onPress={() => ouvrirLien(q.reference!.url)} accessibilityRole="link" testID="quiz-reference" accessibilityLabel={`Texte de référence : ${q.reference.texte}. Ouvrir le site officiel`}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+          <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {q.reference.texte}</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/* Les notions à revoir, à la fin d'une série : le mot, sa définition entière, et sa fiche. */
+export function NotionsARevoir({ notions }: { notions: QuestionQuiz[] }) {
+  return (
+    <View style={{ gap: PAS * 3 }} testID="quiz-a-revoir">
+      {notions.length ? notions.map(q => (
+        <View key={q.cle} testID="quiz-notion" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(3)}>{q.titre}</Text>
+          <Text style={TYPO.corps}>{q.explication}</Text>
+          <Pressable onPress={() => router.push({ pathname: "/dictionnaire", params: { mot: q.cle } })} accessibilityRole="link" accessibilityLabel={`${q.titre} : ouvrir le dictionnaire`}
+            style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+            <Text style={[TYPO.note, { color: couleurs.lien }]}>Ouvrir dans le dictionnaire</Text>
           </Pressable>
         </View>
-        <Text style={TYPO.note}>Dix points par réponse juste. Les mêmes paliers pour tout le monde.</Text>
-
-        <View style={{ gap: 0 }}>
-          {RANGS.map((r, i) => {
-            const ici = i === rangAtteint;
-            const passe = i < rangAtteint;
-            const aVenir = i > rangAtteint;
-            const teinte = aVenir ? couleurs.sourd : couleurs.encre;
-            return (
-              <View role="group" key={r.cle} style={{ flexDirection: "row", gap: PAS * 3, position: "relative" }} testID="rang-ligne"
-                accessibilityLabel={`${r.nom}, ${r.max === null ? `${r.min} points et plus` : `de ${r.min} à ${r.max} points`}${ici ? ". Votre rang." : passe ? ". Franchi." : ". À venir."}`}>
-                {/* LE FIL (14/11/2026, porteur, iPhone : les cercles et le trait se chevauchaient). Le trait ne dépend plus
-                    de la mise en page : deux segments posés en absolu dans la ligne, DERRIÈRE le jalon (zIndex 0), qui
-                    se rejoignent au centre du cercle. Le jalon, opaque et de taille fixe, est peint au-dessus (zIndex 1). */}
-                {i > 0 ? (
-                  <View testID="rang-fil" pointerEvents="none" style={{ position: "absolute", zIndex: 0, left: 15.5, top: 0, height: 16, width: 1,
-                    backgroundColor: i <= rangAtteint + 1 ? couleurs.encre : couleurs.trait }} />
-                ) : null}
-                {i < RANGS.length - 1 ? (
-                  <View testID="rang-fil" pointerEvents="none" style={{ position: "absolute", zIndex: 0, left: 15.5, top: 16, bottom: 0, width: 1,
-                    backgroundColor: passe || ici ? couleurs.encre : couleurs.trait }} />
-                ) : null}
-                <View testID="rang-jalon" style={{ zIndex: 1, flexShrink: 0, width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center",
-                  backgroundColor: ici ? couleurs.encre : couleurs.carte, borderWidth: ici ? 0 : 1, borderColor: couleurs.trait }}>
-                  <Ionicons name={JALONS[r.cle] || "ellipse-outline"} size={16} color={ici ? couleurs.sol : teinte}
-                    accessible={false} importantForAccessibility="no" />
-                </View>
-                <View style={{ flex: 1, gap: 0, paddingBottom: PAS * 3, opacity: aVenir ? ETAT.attenue : 1 }}>
-                  <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: teinte }]}>
-                    {r.nom}{ici ? " — votre rang" : ""}
-                  </Text>
-                  <Text style={[TYPO.note, { color: couleurs.sourd }]}>
-                    {r.max === null ? `${r.min} points et plus` : `de ${r.min} à ${r.max} points`}
-                  </Text>
-                  {ici && r.max !== null ? (
-                    <Text style={[TYPO.note, { color: couleurs.sourd }]}>Vous avez {points} points.</Text>
-                  ) : null}
-                </View>
-              </View>
-            );
-          })}
-        </View>
-        <Text style={TYPO.micro}>100 % local, aucune donnée collectée.</Text>
-      </ScrollView>
-    </>
+      )) : <Text style={TYPO.corps}>Aucune notion à revoir dans cette série.</Text>}
+    </View>
   );
 }
 
 export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: string) => string; premier?: string | null }) {
   const entrees = useMemo<EntreeQuiz[]>(() => Object.entries(GLOSSAIRE as Record<string, { titre: string; corps: string }>)
     .map(([cle, m]) => ({ cle, titre: m.titre, corps: m.corps, categorie: categorieDe(cle) })), [categorieDe]);
-  /* Un tirage au hasard à chaque manche. */
   const [manche, setManche] = useState(0);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  /* Le mot venu du dictionnaire n'est posé en premier qu'à la première manche ; « Rejouer » repart au hasard. */
+  /* Un tirage au hasard à chaque série. Le mot venu du dictionnaire n'est posé en premier qu'à la première. */
   const questions = useMemo<QuestionQuiz[]>(() => mancheDuQuiz(entrees, undefined, undefined, manche === 0 ? premier : null), [entrees, manche, premier]);
   const [rang, setRang] = useState(0);
   const [choix, setChoix] = useState<number | null>(null);
-  const [serie, setSerie] = useState(0);
-  const [justes, setJustes] = useState(0);
+  const [aRevoir, setARevoir] = useState<QuestionQuiz[]>([]);
   const [fini, setFini] = useState(false);
-  const [rangsOuverts, setRangsOuverts] = useState(false);
-  /* Bench du 08/12/2026 (Léa, porteur) : « Voir les erreurs » à la fin. Les questions ratées de la manche, gardées en
-     mémoire seulement (rien dans repere.profil, rien d'envoyé), oubliées à la manche suivante. */
-  const [erreurs, setErreurs] = useState<{ enonce: string; choisi: string; bonne: string }[]>([]);
-  const [erreursOuvertes, setErreursOuvertes] = useState(false);
-  const { profil, modifier } = useProfil();
-  const points = profil ? profil.points : 0;
-  const monRang = rangPour(points);
-  /* Le rang au DÉBUT de la manche : c'est ce qui permet de dire « vous avez changé de rang » à la fin,
-     sans rien enregistrer de plus. */
-  const [rangDepart] = useState(() => rangPour(profil ? profil.points : 0).cle);
-  /* Le rang suivant, ou null au dernier : sert la barre de progression de fin de manche. */
-  const suivant = RANGS[RANGS.indexOf(monRang) + 1] || null;
-  const monte = useRef(new Animated.Value(0)).current;
-  /* L'arrivee sur l'ecran de fin : le score grossit puis retombe. Rien de sonore, rien qui tourne. */
-  const arrivee = useRef(new Animated.Value(1)).current;
   const reduit = useMouvementReduit();
   const marges = useSafeAreaInsets();
+  const { bureau } = useBureau();
   const entree = useRef(new Animated.Value(1)).current;
-  const pop = useRef(new Animated.Value(1)).current;
+  const defile = useRef<ComponentRef<typeof ScrollView>>(null);
 
   /* Transition entre deux questions : un fondu et une montée de 12 px, 220 ms. */
   useEffect(() => {
@@ -173,237 +123,64 @@ export function Quiz({ categorieDe, premier = null }: { categorieDe: (cle: strin
 
   const total = questions.length;
   const q = questions[rang];
-  /* QUIZ SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 11 et 12) : une grande carte centrée (760 px),
-     les quatre réponses en grille 2 x 2, gros boutons lettrés A B C D. Couleurs neutres ; vert et rouge du quiz
-     seulement après la réponse, avec la coche et le mot (ADR 0009). Sur téléphone, la liste, comme avant. */
-  const { bureau } = useBureau();
-  const cadre = { flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: PAS * 3, paddingBottom: marges.bottom + PAS * 4, gap: PAS * 4, maxWidth: 560, width: "100%" as const, alignSelf: "center" as const,
-    ...(bureau ? { maxWidth: 760, flexGrow: 0, marginVertical: PAS * 8, padding: PAS * 10, borderRadius: RAYON.carte, backgroundColor: couleurs.carte } : null) };
+  const largeur = { maxWidth: bureau ? 760 : 560, width: "100%" as const, alignSelf: "center" as const };
+  const cadre = { flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: PAS * 3, paddingBottom: PAS * 3, gap: PAS * 4, ...largeur,
+    ...(bureau ? { flexGrow: 0, marginVertical: PAS * 8, padding: PAS * 10, borderRadius: RAYON.carte, backgroundColor: couleurs.carte } : null) };
   if (!q) return <View style={cadre}><Text style={TYPO.note}>Le quiz n'a pas de question à poser pour le moment.</Text></View>;
 
   const repondu = choix !== null;
-  const juste = repondu && q.propositions[choix as number].juste;
   const derniere = rang + 1 >= total;
-
   const repondre = (i: number) => {
     if (repondu) return;
     setChoix(i);
-    if (q.propositions[i].juste) {
-      setSerie(s => s + 1); setJustes(j => j + 1);
-      const avant = rangPour(points).cle;
-      const apres = rangPour(points + POINTS_PAR_REPONSE_JUSTE);
-      modifier({ points: points + POINTS_PAR_REPONSE_JUSTE });
-      if (!reduit) {
-        pop.setValue(1.35); Animated.spring(pop, { toValue: 1, friction: 4, useNativeDriver: false }).start();
-        /* Montée de rang : la pastille du rang grossit puis revient. Rien de sonore (invariant 6). */
-        if (apres.cle !== avant) { monte.setValue(0); Animated.sequence([
-          Animated.spring(monte, { toValue: 1, friction: 3, useNativeDriver: false }),
-          Animated.timing(monte, { toValue: 0, duration: 300, useNativeDriver: false }),
-        ]).start(); }
-      }
-    } else {
-      setSerie(0);
-      const bonneReponse = q.propositions.find(p => p.juste);
-      setErreurs(e => [...e, { enonce: q.enonce, choisi: q.propositions[i].texte, bonne: bonneReponse ? bonneReponse.texte : "" }]);
-    }
+    if (!q.propositions[i].juste) setARevoir(l => [...l, q]);
+    /* L'explication s'ajoute sous les mots : on l'amène à l'écran. */
+    setTimeout(() => defile.current?.scrollToEnd({ animated: !reduit }), 60);
   };
   const suivante = () => {
     setChoix(null);
-    if (!derniere) { setRang(r => r + 1); return; }
-    setFini(true);
-    if (!reduit) { arrivee.setValue(0.7); Animated.spring(arrivee, { toValue: 1, friction: 4, tension: 70, useNativeDriver: false }).start(); }
+    defile.current?.scrollTo({ y: 0, animated: false });
+    if (derniere) setFini(true); else setRang(r => r + 1);
   };
-  const rejouer = () => { setFini(false); setRang(0); setChoix(null); setJustes(0); setErreurs([]); setErreursOuvertes(false); setManche(m => m + 1); };
+  const autreSerie = () => { setFini(false); setRang(0); setChoix(null); setARevoir([]); setManche(m => m + 1); };
 
-  const bouton = (texte: string, action: () => void, id?: string) => (
+  const bouton = (texte: string, action: () => void, id: string) => (
     <Pressable onPress={action} accessibilityRole="button" accessibilityLabel={texte} testID={id}
       style={({ pressed }) => ({ minHeight: CIBLE + 8, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", backgroundColor: ACCENTS.autorite, ...enfonce(pressed) })}>
       <Text style={{ fontSize: 16, fontFamily: POLICE.section, color: ACCENTS.surAutorite }}>{texte}</Text>
     </Pressable>
   );
+  /* Le bouton reste en bas de l'écran, hors du défilement : la question suivante est toujours à un geste. */
+  const pied = (contenu: ReactNode) => (
+    <View style={{ paddingHorizontal: PAS * 6, paddingTop: PAS * 2, paddingBottom: marges.bottom + PAS * 4, minHeight: CIBLE + 8 + PAS * 6, ...largeur }}>{contenu}</View>
+  );
 
-  /* En-tête : la progression de la manche et la série en cours. */
-  const faites = fini ? total : rang + (repondu ? 1 : 0);
-  const enTete = (
-    <View style={{ gap: PAS * 2 }}>
-      {/* LE RANG, en haut (ADR 0010). Il ne se compare a personne : Repere ne sait rien des autres lecteurs. */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-        <Animated.View testID="quiz-rang-pastille"
-          style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 4, minHeight: 36,
-            borderRadius: RAYON.pastille, backgroundColor: couleurs.voile,
-            transform: [{ scale: monte.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
-          <Ionicons name="ribbon-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-          <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} testID="quiz-rang-nom">{monRang.nom}</Text>
-        </Animated.View>
-        <Text style={[TYPO.donnee, { color: couleurs.sourd, flex: 1, textAlign: "right" }]} testID="quiz-points">{points} pts</Text>
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-      <View accessible accessibilityRole="progressbar" accessibilityLabel={fini ? "Manche terminée" : `Question ${rang + 1} sur ${total}`}
-        accessibilityValue={{ min: 0, max: total, now: faites }}
-        style={{ flex: 1, height: 12, borderRadius: 6, backgroundColor: couleurs.voile, overflow: "hidden" }}>
-        <View style={{ height: 12, borderRadius: 6, width: `${Math.round((faites / total) * 100)}%`, backgroundColor: couleurs.encre }} />
-      </View>
-      <Text style={[TYPO.donnee, { fontFamily: POLICE.donneeForte, color: couleurs.encre }]} testID="quiz-rang">{fini ? total : rang + 1}/{total}</Text>
-      {/* La série : réponses justes d'affilée, remise à zéro à la première erreur. Jamais enregistrée ni partagée. */}
-      <View role="group" accessible accessibilityLiveRegion="polite"
-        accessibilityLabel={serie ? `Série : ${pluriel(serie)} d'affilée` : "Série : aucune réponse juste d'affilée pour l'instant"}
-        style={{ flexDirection: "row", alignItems: "center", gap: PAS, minHeight: 32, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
-        <Animated.View style={{ transform: [{ scale: pop }] }}>
-          <Ionicons name={serie ? "flame" : "flame-outline"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-        </Animated.View>
-        <Text testID="quiz-serie" style={[TYPO.donnee, { fontFamily: POLICE.donneeForte, color: couleurs.encre }]}>{serie}</Text>
-      </View>
-      </View>
+  if (fini) return (
+    <View style={{ flex: 1 }}>
+      <ScrollView {...MARQUE_DEFILEMENT} ref={defile} contentContainerStyle={cadre} alwaysBounceVertical={false}>
+        <Text style={TYPO.question} {...niveauTitre(1)} testID="quiz-fin">{aRevoir.length ? "Revoir les notions mal comprises" : "Série terminée"}</Text>
+        <NotionsARevoir notions={aRevoir} />
+        <Text style={TYPO.note} testID="quiz-local">Rien n'est gardé ni envoyé : vos réponses s'effacent en quittant cet écran.</Text>
+      </ScrollView>
+      {pied(bouton("Cinq autres questions", autreSerie, "quiz-rejouer"))}
     </View>
   );
 
-  if (fini) {
-    /* L'ÉCRAN DE FIN (13/11/2026, refonte demandée par le porteur : « trop textuel et triste »).
-     * Le score en très gros, une phrase courte, la jauge vers le rang suivant, et « Nouvelle manche »
-     * en bouton plein. Bench du 08/12/2026 (porteur) : « 1 / 5 » en rouge se lisait comme un reproche. Le score
-     * est à l'encre, quel qu'il soit ; le détail est écrit (« 1 juste, 4 fausses »). Le vert et le rouge du quiz
-     * restent sur les cartes, avec la coche et le mot (ADR 0009). */
-    const faux = total - justes;
-    const phrase = justes >= 4 ? "Bien joué !" : justes >= 2 ? "Continue comme ça !"
-      /* Porteur, 08/12/2026 : « On recommence ? » après 1 / 5 décourageait (Léa). */
-      : "Pas de panique, c'est en forgeant qu'on devient forgeron. Veux-tu voir les explications ?";
-    return (
-      <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={cadre} alwaysBounceVertical={false}>
-        {enTete}
-        <Animated.View style={{ flex: 1, justifyContent: "center", gap: PAS * 4, opacity: entree }}>
-          {/* LE SCORE, en très gros. L'animation est un simple agrandissement qui retombe : rien de
-              sonore, rien qui tourne, et rien du tout si les animations sont réduites (invariant 6). */}
-          <Animated.View style={{ alignItems: "center", gap: PAS, transform: [{ scale: arrivee }] }}>
-            <Text {...niveauTitre(2)} testID="quiz-score"
-              style={{ fontFamily: POLICE.affiche, fontSize: 72 /* hors échelle : le score « en très gros », décision du porteur du 13/11/2026 */, lineHeight: 78, letterSpacing: -2, color: couleurs.encre }}>{justes} / {total}</Text>
-            <Text style={[TYPO.corps, { color: couleurs.encre }]} testID="quiz-detail">{justes} juste{justes > 1 ? "s" : ""}, {faux} fausse{faux > 1 ? "s" : ""}</Text>
-            <Text style={[TYPO.reponse, { color: couleurs.encre, textAlign: "center" }]} testID="quiz-phrase">{phrase}</Text>
-            <Text style={TYPO.note}>{justes * POINTS_PAR_REPONSE_JUSTE} points gagnés</Text>
-          </Animated.View>
-
-          {monRang.cle !== rangDepart ? (
-            <View testID="quiz-montee" style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2 }}>
-              <Ionicons name="ribbon" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Nouveau rang : {monRang.nom}</Text>
-            </View>
-          ) : null}
-
-          {/* LA JAUGE vers le rang suivant. C'est une progression, pas une place dans une file :
-              il n'y a personne d'autre dessus. */}
-          {suivant ? (
-            <View style={{ gap: PAS * 2 }} accessible accessibilityRole="progressbar" testID="quiz-progression"
-              accessibilityLabel={`${points} points sur ${suivant.min} pour devenir ${suivant.nom}`}
-              accessibilityValue={{ min: 0, max: suivant.min, now: points }}>
-              <View style={{ flexDirection: "row", alignItems: "baseline" }}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]}>{points} pts / {suivant.min} pts pour {suivant.nom}</Text>
-                <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{Math.min(100, Math.round((points / suivant.min) * 100))} %</Text>
-              </View>
-              <View style={{ height: 14, borderRadius: 7, backgroundColor: couleurs.voile, overflow: "hidden" }}>
-                <View style={{ height: 14, borderRadius: 7, width: `${Math.min(100, Math.round((points / suivant.min) * 100))}%`, backgroundColor: couleurs.encre }} />
-              </View>
-            </View>
-          ) : (
-            <Text style={[TYPO.corps, { fontFamily: POLICE.titre, textAlign: "center" }]} testID="quiz-progression">Dernier rang atteint : {monRang.nom}.</Text>
-          )}
-        </Animated.View>
-
-        {erreurs.length ? (
-          <View style={{ gap: PAS * 3 }}>
-            <Pressable onPress={() => setErreursOuvertes(o => !o)} accessibilityRole="button" testID="quiz-voir-erreurs"
-              accessibilityState={{ expanded: erreursOuvertes }} aria-expanded={erreursOuvertes}
-              accessibilityLabel={erreursOuvertes ? "Masquer les erreurs" : `Voir les erreurs : ${erreurs.length} question${erreurs.length > 1 ? "s" : ""}`}
-              style={({ pressed }) => ({ minHeight: CIBLE, borderRadius: RAYON.pastille, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
-                borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-              <Ionicons name={erreursOuvertes ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{erreursOuvertes ? "Masquer les erreurs" : "Voir les erreurs"}</Text>
-            </Pressable>
-            {erreursOuvertes ? (
-              <View testID="quiz-erreurs" style={{ gap: PAS * 3 }}>
-                {erreurs.map((e, i) => (
-                  <View key={i} testID="quiz-erreur" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
-                    <Text style={TYPO.note}>{e.enonce}</Text>
-                    <Text style={TYPO.corps}>Le mot juste : <Text style={{ fontFamily: POLICE.titre }}>{e.bonne}</Text></Text>
-                    <Text style={[TYPO.note, { color: couleurs.sourd }]}>Ta réponse : {e.choisi}</Text>
-                  </View>
-                ))}
-              </View>
-            ) : null}
-          </View>
-        ) : null}
-
-        <View style={{ gap: PAS * 2 }}>
-          {bouton("Nouvelle manche", rejouer, "quiz-rejouer")}
-          <View style={{ flexDirection: "row", gap: PAS * 2 }}>
-            <Pressable onPress={() => setRangsOuverts(true)} accessibilityRole="button" accessibilityLabel="Voir les rangs et les points qu'ils demandent"
-              testID="voir-rangs"
-              style={({ pressed }) => ({ flex: 1, minHeight: CIBLE, borderRadius: RAYON.pastille, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: PAS * 2,
-                borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
-              <Ionicons name="trophy-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>Les rangs</Text>
-            </Pressable>
-            <View style={{ flex: 1 }}>
-              <PartagerCarte etiquette={`Partager mon score : ${justes} sur ${total}`} libelle="Partager" icone="share-outline"
-                controle={{ source: "Dictionnaire citoyen de Repère", dateSource: jourParis(new Date()), dateFait: jourParis(new Date()), textes: [monRang.nom, `${justes}/${total}`] }}
-                rendu={ref => <CartePartage type="quiz" refCarte={ref} jour={jourParis(new Date())} rang={monRang.nom} score={{ justes, total }} />} />
-            </View>
-          </View>
-          <Text style={[TYPO.micro, { textAlign: "center" }]} testID="quiz-local">100 % local, aucune donnée collectée.</Text>
-        </View>
-        <LesRangs ouvert={rangsOuverts} fermer={() => setRangsOuverts(false)} points={points} />
-      </ScrollView>
-    );
-  }
-
-  const bonne = q.propositions.find(p => p.juste)!;
   return (
-    <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={cadre} alwaysBounceVertical={false}>
-      {enTete}
-      <Animated.View key={`${manche}-${rang}`} style={{ flex: 1, gap: PAS * 4, opacity: entree, transform: [{ translateY: entree.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
-        <View style={{ flex: 1, justifyContent: "center", gap: PAS * 2, minHeight: 120 }}>
-          <Text style={TYPO.etiquette}>Quel mot correspond à cette définition ?</Text>
-          <Text {...niveauTitre(1)} testID="quiz-enonce"
-            style={{ fontFamily: POLICE.affiche, color: couleurs.encre, letterSpacing: -0.3, fontSize: tailleEnonce(q.enonce.length), lineHeight: Math.round(tailleEnonce(q.enonce.length) * 1.28) }}>{q.enonce}</Text>
-        </View>
-
-        <View accessibilityRole="radiogroup" testID="quiz-reponses" style={bureau ? { flexDirection: "row", flexWrap: "wrap", gap: PAS * 3 } : { gap: PAS * 2 }}>
-          {q.propositions.map((p, i) => {
-            const estChoix = choix === i;
-            const etat = !repondu ? "attente" : p.juste ? "juste" : estChoix ? "faux" : "autre";
-            const plein = etat === "juste" || etat === "faux";
-            const fond = etat === "juste" ? COULEURS_QUIZ.juste : etat === "faux" ? COULEURS_QUIZ.faux : couleurs.carte;
-            const encre = plein ? COULEURS_QUIZ.texte : couleurs.encre;
-            return (
-              <Pressable key={p.cle} onPress={() => repondre(i)} disabled={repondu} accessibilityRole="radio" testID={`quiz-carte-${etat}`}
-                accessibilityState={{ selected: estChoix, disabled: repondu }} aria-checked={estChoix}
-                accessibilityLabel={`${p.texte}${etat === "juste" ? (estChoix ? ". Juste." : ". C'était le mot juste.") : etat === "faux" ? ". Faux." : ""}`}
-                style={({ pressed }) => ({ minHeight: bureau ? 96 : CIBLE + 12, ...(bureau ? { width: "48.5%" } : null), flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 2, paddingHorizontal: PAS * 4,
-                  borderRadius: RAYON.bloc, backgroundColor: fond, borderWidth: 1, borderColor: plein ? fond : couleurs.trait,
-                  opacity: etat === "autre" ? ETAT.attenue : pressed ? ETAT.enfonce : 1, transform: [{ scale: pressed && !repondu ? 0.985 : 1 }] })}>
-                {bureau ? (
-                  <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: plein ? "transparent" : couleurs.voile }}>
-                    <Text style={{ fontFamily: POLICE.titre, fontSize: 16, color: encre }}>{"ABCD"[i]}</Text>
-                  </View>
-                ) : null}
-                <Text style={{ flex: 1, fontFamily: POLICE.titre, fontSize: bureau ? 20 : 16, lineHeight: bureau ? 28 : 22, color: encre }}>{p.texte}</Text>
-                {plein ? (
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-                    <Text style={{ fontFamily: POLICE.texteGras, fontSize: 14, color: encre }}>{etat === "juste" ? "Juste" : "Faux"}</Text>
-                    <Ionicons name={etat === "juste" ? "checkmark-circle" : "close-circle"} size={22} color={encre} accessible={false} importantForAccessibility="no" />
-                  </View>
-                ) : null}
-              </Pressable>
-            );
-          })}
-        </View>
-      </Animated.View>
-
-      {/* Place réservée : le retour et « Question suivante » n'apparaissent qu'après la réponse, sans rien déplacer. */}
-      <View style={{ minHeight: CIBLE + 8 + 28, gap: PAS * 2, justifyContent: "flex-end" }}>
-        <Text style={[TYPO.note, { color: couleurs.encre, minHeight: 20 }]} accessibilityLiveRegion="polite" numberOfLines={2} testID="quiz-retour">
-          {!repondu ? "" : juste ? "Juste." : `Pas tout à fait : c'était « ${bonne.titre} ».`}
-        </Text>
-        {repondu ? bouton(derniere ? "Voir le résultat" : "Question suivante", suivante) : <View style={{ minHeight: CIBLE + 8 }} />}
-      </View>
-    </ScrollView>
+    <View style={{ flex: 1 }}>
+      <ScrollView {...MARQUE_DEFILEMENT} ref={defile} contentContainerStyle={cadre} alwaysBounceVertical={false}>
+        <Text style={TYPO.note} testID="quiz-rang">Question {rang + 1} sur {total}</Text>
+        <Animated.View key={`${manche}-${rang}`} style={{ gap: PAS * 4, opacity: entree, transform: [{ translateY: entree.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
+          <View style={{ justifyContent: "center", gap: PAS * 2, minHeight: 120 }}>
+            <Text style={TYPO.etiquette}>Quel mot correspond à cette définition ?</Text>
+            <Text {...niveauTitre(1)} testID="quiz-enonce"
+              style={{ fontFamily: POLICE.affiche, color: couleurs.encre, letterSpacing: -0.3, fontSize: tailleEnonce(q.enonce.length), lineHeight: Math.round(tailleEnonce(q.enonce.length) * 1.28) }}>{q.enonce}</Text>
+          </View>
+          <ReponsesQuiz q={q} choix={choix} repondre={repondre} />
+          {repondu ? <ExplicationQuiz q={q} choix={choix} /> : null}
+        </Animated.View>
+      </ScrollView>
+      {pied(repondu ? bouton(derniere ? "Terminer la série" : "Question suivante", suivante, "quiz-suivante") : null)}
+    </View>
   );
 }
