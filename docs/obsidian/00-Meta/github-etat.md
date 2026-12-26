@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#300](https://github.com/Repere0/Repere-Citoyen/pull/300) Collecte : reprendre un envoi coupé, garder la dernière version d'une source en échec
+- [#290](https://github.com/Repere0/Repere-Citoyen/pull/290) Essai (à ne pas fusionner) : QA de la production (brouillon)
 
 ### Issues ouvertes
 
@@ -27,7 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`b3b92ad`](https://github.com/Repere0/Repere-Citoyen/commit/b3b92addf33163d47c9b9bb1da399c3881075e67) 2026-12-26 — Merge pull request #300 from Repere0/fix/garder-derniere-publication
+- [`784c6de`](https://github.com/Repere0/Repere-Citoyen/commit/784c6de07fbd22d09b297304ebadf168ba75b7db) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`c8ddff7`](https://github.com/Repere0/Repere-Citoyen/commit/c8ddff703a37068526afd8fb2cf86d343c5ae184) 2026-12-26 — Collecte du 26/12/2026
+- [`dfe7dd4`](https://github.com/Repere0/Repere-Citoyen/commit/dfe7dd4366db7c566bc7c35198f7649e567f07d9) 2026-12-26 — Collecte : reprendre un envoi coupé, garder la dernière version publiée d'une source en échec
 - [`7ddfbba`](https://github.com/Repere0/Repere-Citoyen/commit/7ddfbba5d61271b267bf6094169db8adf2a717a4) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`bcf06f4`](https://github.com/Repere0/Repere-Citoyen/commit/bcf06f4cb4857b7851f1a160a28bcde7887067fa) 2026-12-26 — Collecte du 26/12/2026
 - [`2ce0685`](https://github.com/Repere0/Repere-Citoyen/commit/2ce06851db39774a6b77ff41d484fde42a83f106) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
@@ -39,7 +42,4 @@ genere: true
 - [`81e70f5`](https://github.com/Repere0/Repere-Citoyen/commit/81e70f5933ae9d713a4bb1dcf8c051cbe67350a5) 2026-12-26 — Rapports : la page du dossier d'abord (68 liens essayés sur 68), commission mixte paritaire abrégée
 - [`24c2a86`](https://github.com/Repere0/Repere-Citoyen/commit/24c2a8695e84dd44b693b1f6b3816bf1c580f148) 2026-12-26 — Fiche d'un député : les rapports dont il est rapporteur
 - [`24b2052`](https://github.com/Repere0/Repere-Citoyen/commit/24b20524a99feb2b004352faad0c7c96a4a00072) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`bbb6555`](https://github.com/Repere0/Repere-Citoyen/commit/bbb65558c9cc5cbf077641c3ff988103ed921e19) 2026-12-26 — Merge pull request #297 from Repere0/fix/petits-points-26-12
-- [`633caf7`](https://github.com/Repere0/Repere-Citoyen/commit/633caf71d16ea49118446235585b75ceb7c15bb8) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`d2b8816`](https://github.com/Repere0/Repere-Citoyen/commit/d2b88165f39db58fa7515fb692eec681040c028c) 2026-12-26 — Merge pull request #296 from Repere0/feat/deliberations-territoire
 
