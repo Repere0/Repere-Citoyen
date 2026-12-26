@@ -362,6 +362,18 @@ export const GLOSSAIRE = {
     titre: "DETR (dotation d'équipement des territoires ruraux)",
     corps: "Subvention versée par l'État à des communes et intercommunalités rurales pour financer des équipements.",
   },
+  dsil: {
+    titre: "DSIL (dotation de soutien à l'investissement local)",
+    corps: "Aide de l'État aux communes et à leurs groupements pour financer des travaux : rénovation énergétique, écoles, mises aux normes. Elle est attribuée projet par projet.",
+  },
+  dpv: {
+    titre: "DPV (dotation politique de la ville)",
+    corps: "Aide de l'État aux communes en difficulté qui comptent des quartiers prioritaires. Elle passe par une convention signée avec le préfet du département.",
+  },
+  "délégation": {
+    titre: "Délégation parlementaire",
+    corps: "Groupe de députés ou de sénateurs chargé de suivre un sujet dans la durée, comme les droits des femmes ou les collectivités territoriales. Elle informe son assemblée et publie des rapports ; elle n'examine pas les textes à la place des commissions.",
+  },
   fctva: {
     titre: "FCTVA (fonds de compensation pour la TVA)",
     corps: "Remboursement d'une partie de la TVA payée par les collectivités sur leurs dépenses d'investissement. Il est versé par l'État.",

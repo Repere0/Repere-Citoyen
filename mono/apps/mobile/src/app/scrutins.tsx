@@ -12,6 +12,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
+import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import { poserPosition, positionLue } from "../ui/defiler";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
@@ -47,7 +48,7 @@ import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
+import { dateFr, phraseDuVote, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { useTheme } from "../lib/themeChoix";
 
@@ -265,6 +266,10 @@ function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) 
   );
 }
 
+/* Le terme à expliquer sous l'objet d'un vote : sa nature, lue dans l'intitulé officiel. */
+const motDuScrutin = (x: Detail) => (/motion de censure/i.test(`${x.ty} ${x.t}`) ? "motion de censure" : ["amendement", "sous-amendement"].includes(natureDuScrutin(x.t)) ? "amendement"
+  : /solennel/i.test(x.ty || "") ? "scrutin solennel" : "scrutin");
+
 export default function Scrutins() {
   /* V10.1 P0-2 : l'effectif en exercice, lu dans le fichier des groupes, avec sa date (phraseVotants). */
   const fichierGroupes = useFichierGroupes();
@@ -452,7 +457,8 @@ export default function Scrutins() {
             ) : detail ? (
               <View style={s.detail}>
                 <Text style={TYPO.etiquette}>{detail.ty} · {dateFr(detail.d)} · scrutin n° {detail.n}</Text>
-                <Text style={s.detailTitre}>{titreLisible(detail.t)}</Text>
+                <Text style={s.detailTitre} testID="phrase-du-vote" {...niveauTitre(2)}>{phraseDuVote(detail)}</Text>
+                <CeQueCaVeutDire mot={motDuScrutin(detail)} />
 
                 <View style={s.blocLecture}>
                   <Text style={TYPO.etiquette}>En bref</Text>
