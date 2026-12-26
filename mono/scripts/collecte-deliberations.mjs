@@ -11,14 +11,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { lignesDuClasseur } from "./deliberations/classeur.mjs";
 import { colonnesScdl, communesIdf, lireCsv, normaliserLigne, rattacher, versDecision } from "./deliberations/scdl.mjs";
 
 const DEPS_IDF = ["75", "77", "78", "91", "92", "93", "94", "95"];
 export const MIN_DECOUVERTE = 20;
 
-async function lireReseau(url) {
+async function lireReseau(url, { octets = false } = {}) {
   const r = await fetch(url, { headers: { "User-Agent": "Repere (collecte des deliberations ; repere0@protonmail.com)" }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
+  if (octets) return Buffer.from(await r.arrayBuffer());
   if (/json/.test(r.headers.get("content-type") || "")) return r.json();
   return decoder(await r.arrayBuffer());
 }
@@ -63,7 +65,7 @@ async function lignesOpendatasoft(domaine, lire) {
         async () => { const p = await lire(`${base}/records/1.0/download/?dataset=${id}&format=json`); return Array.isArray(p) ? p.map(x => x.fields || x) : null; },
       ];
       for (const voie of voies) { try { lu = await voie(); if (Array.isArray(lu)) break; lu = null; } catch (e) { essais.push(String(e.message || e).slice(0, 120)); } }
-      if (lu) { res.push({ lignes: lu, page: `https://${o.domaine}/explore/dataset/${o.id}/`, jeu: j.dataset_id }); break; }
+      if (lu) { res.push({ lignes: lu, page: `https://${o.domaine}/explore/dataset/${o.id}/`, jeu: j.dataset_id, licence: m.license || null }); break; }
     }
     if (!lu) enErreur.push({ jeu: j.dataset_id, erreur: essais.join(" ; ") });
   }
@@ -77,12 +79,26 @@ async function lignesHub(id, lire) {
   return [{ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${HUB}/explore/dataset/${id}/` }];
 }
 
-async function lignesDatagouv(jeu, lire) {
+/* La licence que le producteur a déclarée, en clair ; null si la source n'en dit rien (invariant 4 : on ne la devine pas). Codes de data.gouv.fr. */
+const LICENCES = { "fr-lo": "Licence Ouverte", lov1: "Licence Ouverte", lov2: "Licence Ouverte 2.0", "odc-by": "Open Data Commons Attribution", "odc-odbl": "ODbL", "cc-by": "Creative Commons Attribution", "cc-by-sa": "Creative Commons Attribution, partage à l'identique" };
+const licenceDe = d => LICENCES[d.license] || null;
+
+async function lignesDatagouv(jeu, lire, s = {}) {
   const d = await lire(`https://www.data.gouv.fr/api/1/datasets/${jeu}/`);
   const res = [];
+  /* 26/12/2026 : un classeur Excel n'est lu que si le registre dit ses colonnes, une à une (Les Lilas, Rambouillet). */
+  if (s.colonnes) {
+    for (const r of (d.resources || []).filter(r => /^xlsx$/i.test(r.format || ""))) {
+      const lignes = lignesDuClasseur(await lire(r.url, { octets: true }), s.colonnes, { coll_nom: s.nom, coll_siret: s.siren });
+      /* Une annexe sans ces colonnes est passée ; aucune ressource lisible est une erreur, jamais un vide silencieux. */
+      if (lignes.length) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/`, licence: licenceDe(d) });
+    }
+    if (!res.length) throw new Error("aucun classeur avec les colonnes attendues");
+    return res;
+  }
   for (const r of (d.resources || []).filter(r => /csv/i.test(r.format || "") && (!r.schema?.name || r.schema.name === "scdl/deliberations"))) {
     const lignes = lireCsv(await lire(r.url));
-    if (lignes.length && colonnesScdl(Object.keys(lignes[0]))) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/` });
+    if (lignes.length && colonnesScdl(Object.keys(lignes[0]))) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/`, licence: licenceDe(d) });
   }
   return res;
 }
@@ -152,7 +168,7 @@ async function decouvrirHub(lire, max = 200) {
 
 export async function collecter({ registre, communes, lire = lireReseau, sortie, jour, decouvrirDatagouv = true, decouvrirHub: hub = false, decouvrirTexte: texte = false, maxDecouvertes = 200 }) {
   const sources = [...registre.sources];
-  const erreurs = [], licencesEpci = new Map();
+  const erreurs = [], licencesEpci = new Map(), licencesCommune = new Map();
   if (decouvrirDatagouv) {
     try {
       for (const t of await decouvrir(lire, communes.epciDep, 20, maxDecouvertes)) if (!sources.some(s => s.jeu === t.jeu))
@@ -164,7 +180,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     catch (e) { erreurs.push({ source: "data.gouv.fr (recherche plein texte)", erreur: String(e.message || e) }); }
   }
   if (hub) {
-    try { for (const id of await decouvrirHub(lire, maxDecouvertes)) sources.push({ type: "hub", id, decouvert: "hub" }); }
+    try { for (const id of await decouvrirHub(lire, maxDecouvertes)) if (!sources.some(s => s.type === "hub" && s.id === id)) sources.push({ type: "hub", id, decouvert: "hub" }); }
     catch (e) { erreurs.push({ source: `${HUB} (découverte)`, erreur: String(e.message || e) }); }
   }
   const parDep = new Map(DEPS_IDF.map(d => [d, new Map()]));
@@ -172,17 +188,17 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
   for (const s of sources) {
     const nom = s.type === "opendatasoft" ? s.domaine : s.type === "hub" ? `${HUB}/${s.id}` : s.jeu;
     /* Découverte hors registre et hors zone francilienne : le nom ne rattache jamais, le SIREN seul. */
-    const sirenSeul = s.decouvert === "sans-zone" || s.decouvert === "hub" || s.decouvert === "texte";
+    const sirenSeul = s.siren_seul || s.decouvert === "sans-zone" || s.decouvert === "hub" || s.decouvert === "texte";
     try {
       const paquets = s.type === "opendatasoft" ? await lignesOpendatasoft(s.domaine, lire)
         : s.type === "hub" ? await lignesHub(s.id, lire)
-        : await lignesDatagouv(s.jeu, lire);
+        : await lignesDatagouv(s.jeu, lire, s);
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
       let gardees = 0; const communesSource = new Set(); const attente = new Map();
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       const jeuxEpci = registre.jeux_epci || {};
-      const ranger = ({ dep, deps, insee, epci }, d) => { if (epci && s.licence) licencesEpci.set(epci, s.licence); for (const x of deps || [dep]) parDep.get(x).set(d.id, d); gardees++; if (insee) communesSource.add(insee); };
-      for (const { lignes, page, jeu } of paquets) for (const brute of lignes) {
+      const ranger = ({ dep, deps, insee, epci }, d, licence) => { if (epci && s.licence) licencesEpci.set(epci, s.licence); for (const x of deps || [dep]) parDep.get(x).set(d.id, d); gardees++; if (insee) { communesSource.add(insee); if (licence) licencesCommune.set(insee, (licencesCommune.get(insee) || new Set()).add(licence)); } };
+      for (const { lignes, page, jeu, licence } of paquets) for (const brute of lignes) {
         const l = normaliserLigne(brute);
         if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
         const lieu = rattacher(l, communes, s.insee || null, { sirenSeul, epciDuJeu: (jeu && jeuxEpci[jeu]) || s.epci || null });
@@ -191,17 +207,17 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
         if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
         if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
         /* Source découverte : mise en attente par commune, retenue seulement au-dessus du seuil (voir plus bas). */
-        if (sirenSeul) { const k = lieu.insee || "epci:" + lieu.epci; (attente.get(k) || attente.set(k, []).get(k)).push([lieu, d]); continue; }
-        ranger(lieu, d);
+        if (sirenSeul) { const k = lieu.insee || "epci:" + lieu.epci; (attente.get(k) || attente.set(k, []).get(k)).push([lieu, d, licence]); continue; }
+        ranger(lieu, d, licence);
       }
       /* 15/12/2026 : une source découverte (hors registre vérifié à la main) ne fait entrer une commune qu'avec au moins
          MIN_DECOUVERTE décisions. Mesuré dans la source : le jeu du GIP RECIA porte 7 lignes « VILLE DE PARIS » au SIRET de
          Paris, lignes de test et décisions d'autres communes ; nom et SIREN concordent, seul le volume les distingue. */
       for (const [, liste] of attente) {
         if (liste.length < MIN_DECOUVERTE) { rejets.trop_peu = (rejets.trop_peu || 0) + liste.length; continue; }
-        for (const [lieu, d] of liste) {
+        for (const [lieu, d, licence] of liste) {
           if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
-          ranger(lieu, d);
+          ranger(lieu, d, licence);
         }
       }
       parSource.push({ source: nom, type: s.type, jeux: paquets.length, decisions: gardees, communes: [...communesSource].sort(), rejets, exemples, ...(paquets.diagnostic ? { catalogue: paquets.diagnostic } : {}), ...(paquets.enErreur?.length ? { jeux_en_erreur: paquets.enErreur } : {}), ...(s.decouvert ? { decouvert: s.decouvert } : {}), ...(s.licence ? { licence: s.licence } : {}) });
@@ -220,7 +236,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     /* Les intercommunalités de ce paquet : leur nom et leurs communes, pour l'écran d'une commune sans délibérations. */
     const epci = {};
     for (const x of decisions) if (x.epci && !epci[x.epci]) epci[x.epci] = { nom: communes.epciNom?.get(x.epci) || null, communes: communes.epciCommunes?.get(x.epci) || [], licence: licencesEpci.get(x.epci) || null };
-    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci }));
+    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci, licences: Object.fromEntries([...licencesCommune].filter(([i]) => communes.parInsee.get(i)?.dep === dep).map(([i, l]) => [i, [...l].sort()])) }));
   }
   const communesCouvertes = [...toutes].sort();
   const epcisCouverts = [...new Set([...parDep.values()].flatMap(m => [...m.values()].map(d => d.epci).filter(Boolean)))].sort();

@@ -143,7 +143,11 @@ test("variantes de colonnes réelles (essai du 09/12/2026) : Cesson, Cachan, Bon
 test("registre réel : aucune source de type « page de mairie », chaque entrée a un type connu", () => {
   const r = JSON.parse(fs.readFileSync("scripts/deliberations/sources-idf.json", "utf8"));
   assert.ok(r.sources.length >= 5);
-  for (const s of r.sources) assert.ok(["datagouv", "opendatasoft"].includes(s.type), JSON.stringify(s));
+  for (const s of r.sources) assert.ok(["datagouv", "opendatasoft", "hub"].includes(s.type), JSON.stringify(s));
+  /* 26/12/2026 : aucune des 18 communes ne dépend de la recherche automatique, qui change d'un matin à l'autre. */
+  const texte = JSON.stringify(r.sources);
+  for (const j of ["deliberations-23", "deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021", "deliberations-rambouillet-2019", "deliberations-du-conseil-municipal-5", "liste-des-deliberations-rosny-sous-bois", "deliberations-2021@moissycramayel-grandparissud", "deliberations-grigny@grigny91-grandparissud"]) assert.ok(texte.includes(`"${j}"`), j);
+  assert.equal(new Set(r.sources.map(s => s.jeu || s.id || s.domaine)).size, r.sources.length, "une source inscrite deux fois");
 });
 
 /* ---------- L'ÉCRAN (porteur, 09/12/2026, 15 h 36) : la règle du cœur, testée sans écran ---------- */
