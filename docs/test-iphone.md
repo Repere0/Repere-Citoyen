@@ -14,17 +14,17 @@ Date : 13/11/2026. Les marges ont été corrigées et mesurées dans Chromium av
 Pour chaque ligne, noter OUI ou NON. Un NON : une capture d'écran suffit, avec le modèle d'iPhone et « Safari » ou
 « icône ».
 
-## 1. La barre du bas (les quatre onglets)
+## 1. La barre du bas (les cinq onglets)
 
 | à vérifier | attendu |
 |---|---|
-| Les libellés « Aujourd'hui », « Qui décide », « Finances », « Le calendrier » | entiers, au-dessus du trait de la barre d'accueil, jamais dessous |
+| Les libellés « Aujourd'hui », « Qui décide », « Budget », « Calendrier », « Démarches » | entiers, au-dessus du trait de la barre d'accueil, jamais dessous |
 | Le fond de la barre | descend jusqu'au bord bas de l'écran, sans bande d'une autre couleur |
 | Toucher chaque onglet | il s'ouvre du premier coup, sans déclencher le geste « retour à l'accueil » |
 | Faire défiler une page jusqu'en bas, puis remonter | la barre ne bouge pas, ne saute pas |
 | Tourner le téléphone à l'horizontale, puis revenir | la barre reprend sa place |
 
-## 2. Finances
+## 2. Budget
 
 | à vérifier | attendu |
 |---|---|

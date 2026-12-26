@@ -30,7 +30,7 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     const tout = (await page.locator("body").innerText()).replace(/\s+/g, " ");
     if (process.env.DEBUG) console.log(nom, t);
     if (nom === "Melun") {
-      verifier(/Communes de 20 000 à 49 999 habitants d'Île-de-France : médiane 1 891 €/.test(t), `${plateforme}, ${nom} : la strate et sa médiane (« ${t.slice(0, 90)} »)`);
+      verifier(/En 2025, Melun a dépensé 2 495 € par habitant, contre une médiane de 1 891 € pour les communes de 20 000 à 49 999 habitants d.Île-de-France/.test(t), `${plateforme}, ${nom} : la strate et sa médiane (« ${t.slice(0, 90)} »)`);
       verifier(/écart \+32 %/.test(t), `${plateforme}, ${nom} : l'écart en % (2 495 € contre 1 891 €)`);
       verifier(/comparaison factuelle : aucune commune n'est rangée/.test(t), `${plateforme}, ${nom} : la mention du calcul, visible sans déplier`);
     } else {

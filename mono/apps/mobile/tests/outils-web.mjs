@@ -37,8 +37,8 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   const { ctx, page } = await ouvrir({ ua: IPHONE });
   /* La barre d'onglets vit sous l'accueil de la commune (l'écran « / » est la porte d'entrée, sans barre). */
   await page.goto(BASE + "/chez-vous#melun", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
-  const onglet = page.getByRole("tab").filter({ hasText: /Outils/ }).first();
-  ok(await onglet.count() === 1, "390 px : un onglet « Outils » dans la barre du bas");
+  const onglet = page.getByRole("tab").filter({ hasText: /Démarches/ }).first();
+  ok(await onglet.count() === 1, "390 px : un onglet « Démarches » dans la barre du bas");
   await onglet.click(); await page.waitForTimeout(1200);
   ok(new URL(page.url()).pathname === "/outils", `l'onglet ouvre /outils (${new URL(page.url()).pathname})`);
   const t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
@@ -143,8 +143,8 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
 { /* Ordinateur : la barre latérale mène au Hub ; l'app ouvre le site officiel. */
   const { ctx, page } = await ouvrir({ largeur: 1440 });
   await page.goto(BASE + "/", { waitUntil: "networkidle" }); await passerBienvenue(page); await page.waitForTimeout(1500);
-  const entree = page.getByRole("link", { name: /^Outils$/ }).first();
-  ok(await entree.count() === 1, "1440 px : une entrée « Outils » dans la barre latérale");
+  const entree = page.getByRole("link", { name: /^Démarches$/ }).first();
+  ok(await entree.count() === 1, "1440 px : une entrée « Démarches » dans la barre latérale");
   if (await entree.count()) { await entree.click(); await page.waitForTimeout(1200); }
   ok(new URL(page.url()).pathname === "/outils", "la barre latérale ouvre /outils");
   /* 16/12/2026 (porteur) : trois colonnes côte à côte — choix, résultats, fiche. */

@@ -72,7 +72,7 @@ export function DatePublication({ flottant = false, compact = false, badge = fal
      la publication de Repère, pas celle de chaque source : le lecteur d'écran l'entend, et chaque donnée garde la sienne (invariant 9). */
   if (badge) {
     return <Text role="group" testID="date-publication" accessibilityLabel={`Mise à jour de Repère le ${dateFr(jour)}`}
-      style={[TYPO.micro, { fontSize: 12, lineHeight: 15, color: couleurs.sourd }]}>{`Mise à jour le ${dateFr(jour)}`}</Text>;
+      style={[TYPO.micro, { fontSize: 12, lineHeight: 14, color: couleurs.sourd }]}>{`Mise à jour le ${dateFr(jour)}`}</Text>;
   }
   return <Text testID="date-publication" style={style}>{compact ? `Publication Repère du ${dateFr(jour)}` : `Publication Repère du ${dateFr(jour)}.`}</Text>;
 }

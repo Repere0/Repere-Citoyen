@@ -9,9 +9,12 @@
  * Les couleurs de groupes servent uniquement à reconnaître les groupes.
  * Elles ne codent jamais Pour / Contre / Abstention.
  */
-import { useEffect, useMemo, useState } from "react";
+import { QuizDePage } from "../ui/quiz-de-page";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
+import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
+import { poserPosition, positionLue } from "../ui/defiler";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -46,7 +49,7 @@ import { ReleveAncien } from "../ui/releve-ancien";
 import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
-import { dateFr, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
+import { dateFr, phraseDuVote, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
 import { enfonce } from "../ui/mouvement";
 import { useTheme } from "../lib/themeChoix";
 
@@ -264,6 +267,10 @@ function Onglets({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) 
   );
 }
 
+/* Le terme à expliquer sous l'objet d'un vote : sa nature, lue dans l'intitulé officiel. */
+const motDuScrutin = (x: Detail) => (/motion de censure/i.test(`${x.ty} ${x.t}`) ? "motion de censure" : ["amendement", "sous-amendement"].includes(natureDuScrutin(x.t)) ? "amendement"
+  : /solennel/i.test(x.ty || "") ? "scrutin solennel" : "scrutin");
+
 export default function Scrutins() {
   /* V10.1 P0-2 : l'effectif en exercice, lu dans le fichier des groupes, avec sa date (phraseVotants). */
   const fichierGroupes = useFichierGroupes();
@@ -379,22 +386,27 @@ export default function Scrutins() {
     return source.slice().reverse();
   }, [qagIndex, qagRecherche]);
 
+  const { bureau: panneaux } = useBureau();
   const [ficheOuverte, setFicheOuverte] = useState(false);
   /* 15/12/2026 (V10.1) : choisir le scrutin DÉJÀ sélectionné (le dernier, ouvert d'office) vidait la fiche sur ordinateur :
      setDetail(null) sans changement de sélection, donc sans rechargement. Panneau vide, mesuré. La fiche ne se vide
      plus que pour un autre scrutin. */
-  const choisir = (n: string) => { if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
+  /* 26/12/2026 (porteur) : la position du fil est gardée quand un vote s'ouvre à sa place, et rendue au retour. */
+  const panneauVotes = useRef<ComponentRef<typeof View>>(null), positionDuFil = useRef(0);
+  useLayoutEffect(() => { if (panneaux) poserPosition(panneauVotes, ficheOuverte ? 0 : positionDuFil.current); }, [ficheOuverte, panneaux]);
+  const choisir = (n: string) => { if (!ficheOuverte) positionDuFil.current = positionLue(panneauVotes); if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
   /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
      gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
   /* LE PARLEMENT SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décision 8) : dès 1 024 px, l'hémicycle en
      grand à gauche (60 %), le fil des votes à droite (40 %) qui défile seul ; un vote cliqué s'ouvre DANS le panneau
      de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
-  const { bureau: panneaux } = useBureau();
   const liste = index ? (<>
             <View style={s.resumeEntete}>
-              <Text style={TYPO.etiquette}>Dernier scrutin</Text>
+              <Text style={TYPO.etiquette}>Votes publics</Text>
               <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
               <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
+              {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
+              <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
             </View>
 
             <TextInput
@@ -448,7 +460,8 @@ export default function Scrutins() {
             ) : detail ? (
               <View style={s.detail}>
                 <Text style={TYPO.etiquette}>{detail.ty} · {dateFr(detail.d)} · scrutin n° {detail.n}</Text>
-                <Text style={s.detailTitre}>{titreLisible(detail.t)}</Text>
+                <Text style={s.detailTitre} testID="phrase-du-vote" {...niveauTitre(2)}>{phraseDuVote(detail)}</Text>
+                <CeQueCaVeutDire mot={motDuScrutin(detail)} />
 
                 <View style={s.blocLecture}>
                   <Text style={TYPO.etiquette}>En bref</Text>
@@ -614,6 +627,7 @@ export default function Scrutins() {
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
         <Panneau testID="panneau-votes">
+          <View ref={panneauVotes} style={{ marginBottom: -PAS * 4 }} />
           {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
@@ -629,7 +643,7 @@ export default function Scrutins() {
               </Pressable>
               <View testID="fiche-scrutin">{fiche}</View>
             </>
-          ) : <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>}
+          ) : <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}<QuizDePage page="parlement" /></View>}
         </Panneau>
       </Colonnes>
     </EcranBureau>
@@ -753,6 +767,7 @@ export default function Scrutins() {
           <View style={{ gap: PAS * 4 }}>
             <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>
             <View testID="fiche-scrutin">{fiche}</View>
+            <QuizDePage page="parlement" />
           </View>
         )
       )}

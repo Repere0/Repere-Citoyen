@@ -28,7 +28,7 @@ type Rendu = (ref: RefObject<ComponentRef<typeof View> | null>) => ReactNode;
 
 export type ControleCarte = Parameters<typeof defautsDeCarte>[0];
 
-export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager", icone = "share-outline", lien, enTete = false }: {
+export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager", icone = "share-outline", lien, enTete = false, paresseux = false }: {
   etiquette: string; rendu: Rendu;
   /* Ce que la carte écrit, contrôlé avant d'être proposé (porteur, 25/12/2026 ; règles : @repere/core, cartes.js). */
   controle: ControleCarte;
@@ -38,6 +38,8 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
   lien?: string;
   /* Une icône seule, dans l'en-tête de l'écran (Finances) : n'ajoute aucune hauteur à la page. */
   enTete?: boolean;
+  /* 26/12/2026 : dans une longue liste (le dictionnaire), la carte ne se dessine qu'à l'ouverture de la feuille. */
+  paresseux?: boolean;
 }) {
   const chemin = usePathname();
   const { choix } = useSelection();
@@ -87,7 +89,7 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
           </Modal>
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
         style={{ position: "absolute", left: -10000, top: 0 }}>
-        {rendu(carte)}
+        {paresseux && !ouverte ? null : rendu(carte)}
       </View>
     </>
   );

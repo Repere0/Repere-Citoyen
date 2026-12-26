@@ -30,7 +30,7 @@ function Action({ texte, onPress, plein = false, testID }: { texte: string; onPr
     <Pressable onPress={onPress} accessibilityRole="button" testID={testID}
       style={({ pressed }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, alignItems: "center", justifyContent: "center",
         backgroundColor: plein ? couleurs.encre : "transparent", borderWidth: plein ? 0 : 1, borderColor: couleurs.trait }, pressed && enfonce(true)]}>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen, color: plein ? couleurs.sol : couleurs.encre }]}>{texte}</Text>
+      <Text style={[TYPO.reponse, { fontFamily: POLICE.texteMoyen, color: plein ? couleurs.sol : couleurs.encre }]}>{texte}</Text>
     </Pressable>
   );
 }

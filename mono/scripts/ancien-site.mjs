@@ -9,6 +9,7 @@
  *   /data/<fichier présent>   servi tel quel : sans « ! », Netlify sert un fichier existant avant toute règle
  *   /data/<fichier absent>    404, jamais une redirection : la chaîne distingue « absent » de « présent » par ce code
  *   /sw.js                    un service worker qui s'efface. Sans lui, un ancien visiteur garderait l'ancien site dans son navigateur, pour toujours
+ *   /robots.txt               les données sont lisibles par tous, robots compris
  *   tout le reste             301 vers la même adresse du site actuel (ce qui suit le « # » est gardé par le navigateur) */
 import { existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,6 +32,8 @@ export function reduireAncienSite(dossier, cible = SITE_ACTUEL) {
   if (!existsSync(join(dossier, "data", "index.json"))) throw new Error(`${dossier} : data/index.json absent, rien n'est réduit`);
   for (const n of readdirSync(dossier)) if (!GARDES.has(n)) rmSync(join(dossier, n), { recursive: true, force: true });
   writeFileSync(join(dossier, "sw.js"), swQuiSEfface(cible));
+  /* Les données restent lisibles par un robot poli. Sans ce fichier, /robots.txt mènerait à celui de l'application (constaté le 26/12/2026). */
+  writeFileSync(join(dossier, "robots.txt"), "User-agent: *\nAllow: /data/\n");
   writeFileSync(join(dossier, "404.html"), `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Fichier absent</title><p>Ce fichier n'existe pas. <a href="${cible}/">Ouvrir Repère</a></p></html>\n`);
   writeFileSync(join(dossier, "_redirects"), `/data/*  /404.html  404\n/*  ${cible}/:splat  301\n`);
   return readdirSync(dossier).sort();

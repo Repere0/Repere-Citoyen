@@ -23,11 +23,11 @@ export const LIBELLES = Object.freeze({
   qui: "Qui décide",
   argent: "Où va l'argent",
   /* Maquettes Stitch (09/11/2026) : l'onglet du budget, sur le téléphone. L'écran garde son titre. */
-  finances: "Finances",
+  finances: "Budget",
   calendrier: "Le calendrier",
   /* 01/12/2026 (porteur, décision C10) : dans la barre d'onglets, « Calendrier » ; l'écran garde « Le calendrier ». */
   calendrierOnglet: "Calendrier",
-  /* 27/11/2026 (porteur) : le Hub des outils citoyens. */
-  outils: "Outils",
+  /* 26/12/2026 (porteur) : « Budget » et « Démarches » remplacent « Finances » et « Outils », les mots que le citoyen emploie. */
+  outils: "Démarches",
   sources: "Sources",
 });

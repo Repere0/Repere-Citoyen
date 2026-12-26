@@ -10,9 +10,9 @@ const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { 
 const vider = (...is) => c => { for (const i of is) { c["2025"][i] = null; c["2025"][i + 1] = null; } };
 const CAS = [
   ["tout publié", () => {}, { n: 3, manque: null, tendance: /^2024 → 2025 : ([+−][\d,]+ %|stable) \(calcul Repère\)$/ }],
-  ["dette absente", vider(5), { n: 2, manque: "Dette non publiée pour cette commune. Voir Finances", tendance: /2024 → 2025/ }],
-  ["investissement et dette absents", vider(5, 7), { n: 1, manque: "Investissement et dette non publiés pour cette commune. Voir Finances", tendance: /2024 → 2025/ }],
-  ["dépenses absentes", vider(3), { n: 2, manque: "Dépenses non publiées pour cette commune. Voir Finances", tendance: null }],
+  ["dette absente", vider(5), { n: 2, manque: "Dette non publiée pour cette commune. Voir le budget", tendance: /2024 → 2025/ }],
+  ["investissement et dette absents", vider(5, 7), { n: 1, manque: "Investissement et dette non publiés pour cette commune. Voir le budget", tendance: /2024 → 2025/ }],
+  ["dépenses absentes", vider(3), { n: 2, manque: "Dépenses non publiées pour cette commune. Voir le budget", tendance: null }],
   ["dette publiée à zéro", c => { c["2025"][5] = 0; c["2025"][6] = 0; }, { n: 3, manque: null, tendance: /2024 → 2025/, zero: /Fin 2025, les comptes publiés ne portent aucune dette\./ }],
   ["population changée", c => { c["2024"][0] = 20000; }, { n: 3, manque: null, tendance: /^2024 → 2025 : pas de comparaison, la population publiée a trop changé\.$/ }],
   ["2024 absent", c => { delete c["2024"]; }, { n: 3, manque: null, tendance: /^2024 → 2025 : pas de comparaison, les dépenses 2024 ne sont pas publiées\.$/ }],

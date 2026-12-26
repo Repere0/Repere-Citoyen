@@ -7,7 +7,7 @@
  *     et l'espace avant « € » tombait dans le nombre ;
  *   - « ‹ Communes » se lisait comme un retour sur un écran d'onglet ;
  *   - Finances et le Calendrier perdaient la bascule clair / sombre et les réglages (trois en-têtes différents).
- * Ce contrôle vérifie, sur chacun des quatre onglets : la commune nommée à gauche, la bascule et les réglages à
+ * Ce contrôle vérifie, sur chacun des onglets : la commune nommée à gauche, la bascule et les réglages à
  * droite ; et sur Finances : un espace visible entre les milliers et avant « € ». */
 import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");
@@ -40,7 +40,7 @@ try {
   await page.goto(`${BASE}/finances`, { waitUntil: "networkidle" });
   await page.waitForTimeout(2500);
   const mesure = await page.evaluate(() => {
-    const el = [...document.querySelectorAll("div[aria-label]")].find(e => /€, par habitant et par an$/.test(e.getAttribute("aria-label") || ""));
+    const el = [...document.querySelectorAll("div[aria-label]")].find(e => /€, par habitant et par an/.test(e.getAttribute("aria-label") || ""));
     if (!el) return null;
     const chiffre = el.firstElementChild;
     const taille = parseFloat(getComputedStyle(chiffre).fontSize);

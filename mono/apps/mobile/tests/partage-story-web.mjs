@@ -133,8 +133,8 @@ await p.getByLabel(/Où habitez-vous/).fill("meaux");
 await p.getByRole("button", { name: /^Meaux,/ }).first().click();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 
-/* 0. Actualités : aucune carte (porteur, 25/12/2026). Le fil est choisi à la main et fait de résultats de scrutins. */
-verifier(await p.getByRole("button", { name: /^Partager/ }).count() === 0, "actualité locale : aucune image à partager");
+/* 0. L'accueil de la commune (26/12/2026, ADR 0044) : une seule image, le résumé ; aucune actualité. */
+verifier(await p.getByRole("button", { name: /^Partager/ }).count() === 1 && await p.getByRole("button", { name: "Partager le résumé : Meaux" }).count() === 1, "accueil de la commune : une seule image, le résumé");
 
 
 /* 3. Calendrier (AgendaStory) */

@@ -1,9 +1,10 @@
-/* LA BARRE BASSE (13/10/2026 ; quatre onglets des maquettes Stitch, 09/11/2026).
+/* LA BARRE BASSE (13/10/2026 ; cinq onglets depuis le 27/11/2026, renommés le 26/12/2026).
  *
  * Aujourd'hui  -> chez-vous   (les trois reponses du jour)
  * Qui décide   -> qui-decide  (la chaine de decision de la commune)
- * Finances     -> finances    (l'ecran « Où va l'argent », en onglet)
+ * Budget       -> finances    (l'ecran « Où va l'argent », en onglet)
  * Calendrier   -> a-venir     (le Parlement, semaine et mois)
+ * Démarches    -> outils      (les services publics officiels)
  * L'annuaire des élus (elus) reste une route, sans onglet : « Trouver mes élus » et « Aller plus loin » y mènent.
  *
  * Le canevas dessine « Aujourd'hui » et « Calendrier » ; « Chez vous » n'a pas

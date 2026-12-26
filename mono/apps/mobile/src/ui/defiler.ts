@@ -17,3 +17,15 @@ export function defilerVers(cible: RefObject<unknown>, reduit: boolean) {
     if (n && typeof n.scrollIntoView === "function") n.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" });
   }, 60);
 }
+
+/* LE RETOUR À LA LISTE (porteur, 26/12/2026) : lire et rendre la position du bloc qui défile autour d'un élément. Web seulement ; ailleurs, rien. */
+function defilant(cible: RefObject<unknown>): HTMLElement | null {
+  let n = Platform.OS === "web" ? (cible.current as HTMLElement | null) : null;
+  while (n && !/auto|scroll/.test(getComputedStyle(n).overflowY)) n = n.parentElement;
+  return n;
+}
+export const positionLue = (cible: RefObject<unknown>) => defilant(cible)?.scrollTop ?? 0;
+export function poserPosition(cible: RefObject<unknown>, y: number) {
+  const n = defilant(cible);
+  if (n) n.scrollTop = y;
+}

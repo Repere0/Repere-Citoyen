@@ -75,7 +75,7 @@ const tailles = await page.evaluate(() => {
 verifier(tailles.titre === "16px" && tailles.heure === "14px", "calendrier : titre en 16 px (Step Up), heure en 14 px (" + JSON.stringify(tailles) + ")");
 
 /* 3. Finances, Évolution */
-await page.getByRole("tab", { name: /Finances/ }).first().click();
+await page.getByRole("tab", { name: /Budget/ }).first().click();
 await page.getByText("Évolution", { exact: true }).first().waitFor({ timeout: 15000 });
 await page.getByText("Évolution", { exact: true }).first().click();
 const variation = page.getByLabel(/: (hausse|baisse|stable), .*Calcul Repère/).first();

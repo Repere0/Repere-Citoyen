@@ -73,7 +73,7 @@ const dep = page => page.evaluate(() => localStorage.getItem("repere.departement
   await page.getByRole("button", { name: "Pas maintenant" }).click(); await page.waitForTimeout(400);
   verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : « Pas maintenant » retire la question");
   verifier(await dep(page) === null, "C1 : « Pas maintenant » ne garde rien");
-  await onglet(page, "Finances"); await onglet(page, "Aujourd'hui");
+  await onglet(page, "Budget"); await onglet(page, "Aujourd'hui");
   verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : la question ne revient pas dans la session");
   await ctx.close();
 }
@@ -92,7 +92,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-accueil-${nom.toLowerCase()}.png` });
   /* 01/12/2026 (porteur, décision C11) : Finances aussi en 2 écrans au plus, le chiffre héros d'abord. */
   {
-    await onglet(page, "Finances");
+    await onglet(page, "Budget");
     const f = await contenu(page);
     /* 16/12/2026 (ADR 0027) : l'aperçu des projets aidés remonte sous le chiffre héros ; avec des projets publiés, le
        plafond passe à 1 900 px (mesure : Melun 1 853, Paris 1 833). Sans projet, il reste à deux écrans. */
@@ -128,7 +128,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   }
   if (nom === "Amponville") {
     verifier(!/\bde Amponville|que Amponville/i.test(c.texte), "élision : jamais « de Amponville » ni « que Amponville » sur l'accueil");
-    await onglet(page, "Finances");
+    await onglet(page, "Budget");
     const f = (await contenu(page)).texte;
     verifier(/d'Amponville/i.test(f) && !/\bde Amponville/i.test(f), "élision : « Où va l'argent d'Amponville ? »");
     /* 01/12/2026 (C11) : le titre « Ce qu'Amponville a dépensé » devient « Dépenses 2025 » ; l'élision reste gardée par la
@@ -162,7 +162,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   const { ctx, page } = await ecran();
   await choisir(page, "Melun");
   verifier(!(await page.getByTestId("etapes-budget").first().isVisible().catch(() => false)), "accueil : les étapes du budget n'y sont plus");
-  await onglet(page, "Finances");
+  await onglet(page, "Budget");
   verifier(/Le maire propose le budget/.test((await contenu(page)).texte), "Finances : « Le maire propose le budget », avec le nom du maire");
   await ctx.close();
 }
@@ -184,7 +184,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   });
   verifier(m.h > 0 && m.h <= m.lh * 1.3, `26 px : le chiffre héros tient sur une ligne (${Math.round(m.h)} px pour une ligne de ${Math.round(m.lh)} px)`);
   /* 01/12/2026 (C11) : à 26 px, le chiffre des Finances reste dans le premier écran (avant : sous la barre d'onglets). */
-  await onglet(page, "Finances");
+  await onglet(page, "Budget");
   const f26 = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
   verifier(!!f26 && f26.y + f26.height <= 777, `26 px · Finances : le chiffre héros est dans le premier écran (bas à ${f26 ? Math.round(f26.y + f26.height) : "?"} px)`);
   await onglet(page, "Aujourd'hui");

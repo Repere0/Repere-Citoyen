@@ -21,7 +21,8 @@ import { faitsDuTour, parAnnee } from "../../../packages/core/src/presidentielle
 import { decompteLisible } from "../../../packages/core/src/votes.js";
 
 export const echapper = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const lien = (url, texte) => (/^https:\/\//.test(String(url || "")) ? `<a href="${echapper(url)}" rel="noopener">${echapper(texte)}</a>` : echapper(texte));
+/* Un lien interne ne vient que de nos propres textes ; sa liste fermée est gardée par tests/sans-js.test.mjs. */
+const lien = (url, texte) => (/^\/[a-z0-9-]+$/.test(String(url || "")) ? `<a href="${url}">${echapper(texte)}</a>` : /^https:\/\//.test(String(url || "")) ? `<a href="${echapper(url)}" rel="noopener">${echapper(texte)}</a>` : echapper(texte));
 const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
 const insecable = t => t.replace(/ /g, "\u00a0");
 

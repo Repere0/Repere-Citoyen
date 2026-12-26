@@ -29,7 +29,7 @@ export const PAGES = [
   { chemin: "elections", pied: "Source : Service public", titre: "Quand voter, et comment", description: "Les dates des élections, l'inscription sur les listes, la procuration et le bureau de vote, d'après le service public. Aucun candidat, aucune opinion." },
   { chemin: "dictionnaire", pied: "Sources : Textes et sites officiels", titre: "Dictionnaire citoyen", description: "Les mots de la vie publique expliqués simplement : 49.3, navette parlementaire, motion de censure, budget communal…" },
   { chemin: "quiz", pied: "Dictionnaire citoyen de Repère", titre: "Quiz civique", description: "Testez votre culture civique : une définition, quatre mots, un seul juste. Rien n'est collecté." },
-  { chemin: "outils", pied: "Sources : Sites officiels de l'administration", titre: "Outils et démarches", description: "Les démarches et les services publics en ligne, avec le lien vers le site officiel de chacun." },
+  { chemin: "outils", pied: "Sources : Sites officiels de l'administration", titre: "Démarches et services publics", description: "Les démarches et les services publics en ligne, avec le lien vers le site officiel de chacun." },
   { chemin: "elus", pied: "Sources : Ministère de l'Intérieur, Assemblée nationale, Sénat", titre: "Les élus", description: "L'annuaire des élus : maires d'Île-de-France, députés, sénateurs, avec leurs sources officielles." },
   { chemin: "aides-consultations", pied: "Sources : Région Île-de-France et vie-publique.fr", titre: "Aides et consultations", description: "Sept aides de la Région Île-de-France pour les particuliers et les consultations nationales ouvertes, avec le lien vers le site officiel de chacune." },
   { chemin: "sources", pied: "Producteur, licence et date de chaque donnée", titre: "Sources et dates", description: "D'où vient chaque donnée de Repère : producteur, licence, date de la source et date du relevé." },
@@ -67,7 +67,7 @@ export function robots(adresse) {
 
 /* LES FAMILLES QUE LE PLAN DOIT PORTER (porteur, 24/12/2026). Une fiche de député (/elu?…) et la page d'une commune n'y sont pas :
    elles n'ont pas d'adresse à elles, et celle d'une commune est interdite (invariant 2). */
-export const FAMILLES_DU_PLAN = { accueil: /\/$/, Parlement: /\/scrutins$/, Calendrier: /\/a-venir$/, Dictionnaire: /\/dictionnaire$/, Outils: /\/outils$/, sénateurs: /\/senateur\/\d{5}[A-Z]$/ };
+export const FAMILLES_DU_PLAN = { accueil: /\/$/, Parlement: /\/scrutins$/, Calendrier: /\/a-venir$/, Dictionnaire: /\/dictionnaire$/, Démarches: /\/outils$/, sénateurs: /\/senateur\/\d{5}[A-Z]$/ };
 export function famillesAbsentes(plan) {
   const adresses = [...plan.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
   return Object.entries(FAMILLES_DU_PLAN).filter(([, motif]) => !adresses.some(a => motif.test(a))).map(([nom]) => nom);

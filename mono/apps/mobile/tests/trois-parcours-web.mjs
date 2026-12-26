@@ -38,7 +38,7 @@ for (const [vue, W, H] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
   await etape("1b. élus → député", W >= 1024 ? [() => p.getByRole("button", { name: /^Parlement, Assemblée/ }), () => p.getByRole("link", { name: /À l'Assemblée nationale/ })] : [() => p.getByRole("link", { name: /À l'Assemblée nationale/ })], () => p.getByRole("button", { name: /^Questions écrites/ }));
   await etape("1c. député → derniers votes", [], () => p.getByRole("button", { name: /^Comprendre ce vote/ }));
   await partir();
-  await etape("2a. commune → budget", W >= 1024 ? [() => p.getByRole("button", { name: /^Le budget en détail/ })] : [barre(/Finances/)], () => p.getByText(/Sur 100/));
+  await etape("2a. commune → budget", W >= 1024 ? [() => p.getByRole("button", { name: /^Le budget en détail/ })] : [barre(/Budget/)], () => p.getByText(/Sur 100/));
   await etape("2b. budget → projets aidés", [() => p.getByRole("button", { name: /^Voir les \d+\sprojets aidés/ })], () => p.getByTestId("ligne-projet"));
   await etape("2c. projets → source du budget", [() => p.getByRole("button", { name: /^Fermer/ }), () => p.getByRole("button", { name: /Observatoire des finances/ })], () => p.getByRole("link", { name: /ouvre|site|source|jeu/i }));
   await partir();

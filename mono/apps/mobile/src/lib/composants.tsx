@@ -4,6 +4,7 @@
  * Chargement), reecrits en composants React Native : le DOM n'existe pas sur
  * un telephone. La logique (dates, montants, lecture d'un scrutin) n'est PAS
  * reecrite : elle vient de @repere/core. */
+import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -82,28 +83,9 @@ export function Segments({ s: seg }: { s: Segment[] }) {
   return <>{seg.map((x, i) => (x.fort ? <Text key={i} style={s.fort}>{x.t}</Text> : <Text key={i}>{x.t}</Text>))}</>;
 }
 
-/* Un bouton par mot defini de la phrase, sous elle : « Voir la definition : … ».
-   Zone tactile d'au moins 44 px (CIBLE). Ouvre le dictionnaire, mot deja cherche. */
+/* Sous la phrase, la définition du mot, dépliée sur place (26/12/2026 ; avant : une pastille « Définition : … » qui quittait la page). */
 export function Definitions({ s: seg }: { s: Segment[] }) {
-  const mots = motsDuTexte(seg);
-  if (mots.length === 0) return null;
-  return (
-    <View style={{ gap: PAS }}>
-      {mots.map(m => (
-        <Pressable key={m.mot} accessibilityRole="button"
-          accessibilityLabel={`Voir la définition : ${m.titre}`}
-          accessibilityHint="Ouvre la définition dans le dictionnaire"
-          onPress={() => router.push({ pathname: "/dictionnaire", params: { mot: m.mot } })}
-          /* Refonte (porteur, 09/11/2026) : plus de lien souligné ; un bouton discret, en pastille. */
-          style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
-            paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
-          <Ionicons name="book-outline" size={15} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          <Text style={[TYPO.note, { color: couleurs.encre }]}>Définition : {m.titre}</Text>
-          <Ionicons name="chevron-forward" size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-        </Pressable>
-      ))}
-    </View>
-  );
+  return <>{motsDuTexte(seg).map(m => <CeQueCaVeutDire key={m.mot} mot={m.mot} />)}</>;
 }
 
 export function Texte({ children, fort, sourd }: { children: ReactNode; fort?: boolean; sourd?: boolean }) {

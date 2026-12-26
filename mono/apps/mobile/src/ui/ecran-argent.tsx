@@ -27,6 +27,7 @@ import { Bouton, Carte, Definitions, LienSortant, Vide } from "../lib/composants
 import { listerExercices, PROJETS_PAS_ARRIVES, projetsAucun } from "../lib/absences";
 import { srcComptes, srcComptesPublies, srcProjets } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
+import { useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Onglets } from "../ui/stitch";
@@ -122,18 +123,23 @@ function NoteMediane({ nom, valeur, index, dep, an, insee, pop }: { nom: string;
 
 /* La comparaison regionale (crochet : les fichiers des departements de la region sont lus
    une fois par session). Rien tant qu'elle n'est pas calculable : pas de place reservee. */
-function Comparaison({ nom, valeur, index, dep, an, insee, pop }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string; insee: string | null; pop: number | null }) {
+function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string; valeur: number; index: { departements?: { code: string }[] } | null; dep: string; an: string; insee: string | null; pop: number | null }) {
   const m = useMoyenneDepenses(index, dep, an, true);
-  if (!m) return null;
-  const p = phrasesMoyenne(nom, valeur, m, { insee, pop });
-  if (!p) return null;
-  /* V10.1 P1-4 : sans médiane de sa strate (Paris, strate de moins de 5 communes), la phrase vraie, aucun chiffre. */
-  if (p.absente) return <Text testID="comparaison-strate" style={TYPO.note}>{p.absente}</Text>;
+  const p = m ? phrasesMoyenne(nom, valeur, m, { insee, pop }) : null;
+  /* 26/12/2026 (porteur) : la page s'ouvre sur UNE PHRASE, avant tout graphique : ce que la commune a dépensé, puis la médiane des communes de sa
+     taille quand elle est lue. */
+  const fait = `En ${an}, ${nom} a dépensé ${valeur.toLocaleString("fr-FR")} € par habitant`;
+  if (!p || p.absente) return (
+    <View testID="phrase-budget" style={{ gap: 2 }}>
+      <Text style={TYPO.corps}>{insecable(fait).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}.</Text>
+      {/* V10.1 P1-4 : sans médiane de sa strate (Paris, strate de moins de 5 communes), la phrase vraie, aucun chiffre. */}
+      {p && p.absente ? <Text testID="comparaison-strate" style={TYPO.note}>{p.absente}</Text> : null}
+    </View>
+  );
   return (
-    <View testID="comparaison-strate" style={{ gap: 2 }}>
-      {/* 01/12/2026 (C11) : le montant de la commune est le grand chiffre juste au-dessus ; il n'est pas répété ici.
-          V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text style={TYPO.corps}><Text style={{ fontWeight: "600" }}>{insecable(p.court).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
+    <View testID="phrase-budget" style={{ gap: 2 }}>
+      {/* V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
+      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
         {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
             (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
         <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>
@@ -161,6 +167,8 @@ const variation = (m1: number, m2: number) => {
 };
 
 export default function Argent() {
+  const { profil } = useProfil();
+  const grandTexte = (profil?.tailleTexte ?? 16) >= 22;
   const selection = useSelection();
   const nomMeta = selection.choix?.nom || null;
   const choixInsee = selection.choix?.insee ?? null;
@@ -220,8 +228,9 @@ export default function Argent() {
               phrase: precedent ? "" : "Une seule année de comptes publiée : il n'y a rien à comparer." }
           : /* 01/12/2026 (C11) : « Dépenses 2025 », comme sur l'accueil ; la question de l'écran nomme déjà la commune, et le
              titre long passait sur deux lignes à côté de la pastille « Commune ». */
-          { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" };
+          { titre: `Dépenses ${ex ? ex.an : ""}`, chiffre: eur(hab && hab.depenses), legende: hab && hab.depenses !== null ? `par habitant et par an, soit ${Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois (calcul Repère)` : "par habitant et par an", phrase: dep ? `${dep.texte} au total sur l'année${popComptes ? `, ${popComptes}` : ""}.` : "" };
       const dette = ch && ch.dette !== null ? montantCourt(ch.dette) : null;
+      const phraseBudget = ex && hab && hab.depenses !== null && rr.length >= 2 && ch ? <PhraseBudget nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null;
       return (
         /* Audit 5 s (V15) : sansDate, la bulle du titre dit deja la date et la source. */
         <Page sansDate>
@@ -237,6 +246,8 @@ export default function Argent() {
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
 
+          {/* D23 (ADR 0002), A1 : la médiane des communes de sa taille, un calcul annoncé comme tel. */}
+          {grandTexte ? null : phraseBudget}
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
 
@@ -255,15 +266,8 @@ export default function Argent() {
                   « 100 € citoyen » ne se répètent plus ailleurs. */}
               <Carte echelon="ville" titre={hero.titre}>
                 <Resume geant phrase={hero.phrase} chiffre={hero.chiffre} legende={hero.legende} />
-                {vue === "cent" && hab && hab.depenses !== null ? (
-                  <Text style={TYPO.note}>
-                    Soit <Text style={{ color: ACCENTS.texteAccent, fontFamily: POLICE.texteGras }}>{Math.round(hab.depenses / 12).toLocaleString("fr-FR")} € par mois</Text> (calcul Repère).
-                  </Text>
-                ) : null}
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}
-                {/* D23 (ADR 0002), A1 : la commune mediane de la region, un calcul annonce comme tel. */}
-                {vue === "cent" && hab && hab.depenses !== null ? <Comparaison nom={nom} valeur={hab.depenses} index={r.index} dep={d.dep} an={ex.an} insee={choixInsee} pop={population(ex.ex)} /> : null}
                 {/* 01/12/2026 (C11) : « Ce que finance cet argent » retiré ici : la répartition sur 100 €, juste dessous, le dit
                     avec les mêmes comptes. */}
                 {/* Deux chiffres PUBLIES, donc une source sans « calcul ». La moyenne
@@ -306,6 +310,8 @@ export default function Argent() {
                 {vue === "cent" && (ch.partSalaires !== null || ch.partInvestissement !== null) ? null : <PastilleSource source={srcComptesPublies(d)} />}
                 {/* 12/11/2026 (porteur) : plus de carte de partage ici, elle répétait le chiffre ; le partage est en haut à droite. */}
               </Carte>
+              {/* 26/12/2026 : en grand texte (22 et plus), la phrase passe sous le chiffre ; au-dessus, elle le poussait hors du premier écran (bas à 1 126 px). */}
+              {grandTexte ? phraseBudget : null}
 
               {projetsEnHaut ? apercu : null}
 

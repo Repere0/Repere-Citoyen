@@ -252,6 +252,17 @@ export function issueDuScrutin(sc) {
   return null;
 }
 
+/* LA PHRASE QUI OUVRE LA FICHE D'UN SCRUTIN (porteur, 26/12/2026) : « Ce vote a adopté : l'ensemble du projet de loi … ». Le résultat vient du champ
+   publié (issueDuScrutin), l'objet du titre officiel : rien n'est résumé ni inventé. « N'a pas adopté », les mots de l'Assemblée, plutôt que
+   « rejeté » : une motion de censure sans majorité n'est pas rejetée par un vote contre. Résultat illisible : le titre seul. */
+export function phraseDuVote(sc) {
+  const issue = issueDuScrutin(sc);
+  if (!issue || !(sc && sc.t)) return titreLisible(sc && sc.t);
+  /* L'objet garde son article et sa mention de procédure : sans « (première lecture) », un texte encore en navette passerait pour une loi adoptée. */
+  const objet = String(sc.t).trim();
+  return `Ce vote ${issue.adopte ? "a adopté" : "n'a pas adopté"} : ${objet.replace(/\.\s*$/, "")}`;
+}
+
 /* LE DÉCOMPTE, LISIBLE (V10, 15/12/2026). Motion de censure : seuls les votes « pour » sont recensés (Constitution,
    art. 49) ; « 0 contre » n'est pas un fait mais l'absence de décompte : il n'est jamais écrit, la note dit pourquoi.
    Le seuil n'est pas écrit en chiffres : les sièges vacants le font varier. */

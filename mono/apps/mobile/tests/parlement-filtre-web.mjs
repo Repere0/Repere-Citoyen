@@ -61,6 +61,29 @@ await puce("Textes de loi").click(); await page.waitForTimeout(150);
 await cartes.first().click(); await page.waitForTimeout(400);
 ok(await page.getByTestId("amendement-contenu").count() === 0, "la fiche d'un texte de loi ne parle pas d'amendement");
 
+/* LE RETOUR À LA LISTE (porteur, 26/12/2026) : sur ordinateur, un vote s'ouvre à la place du fil ; « Tous les votes » rend le fil où on l'avait
+   laissé, avec sa recherche et son filtre. Avant : le filtre restait, le fil repartait en haut. */
+{
+  const beaucoup = Array.from({ length: 60 }, (_, i) => ({ ...scrutins[0], n: String(300 + i), d: `2026-10-${String(1 + (i % 28)).padStart(2, "0")}`, t: `l'ensemble du projet de loi relatif à l'essai numéro ${i} (première lecture).` }));
+  const c = await nav.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" }); const p = await c.newPage();
+  await p.route("**/scrutins-index.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...index, total_publics: 60, total_source: 60, scrutins: beaucoup }) }));
+  await p.route("**/scrutins-details/0000.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...paquet, scrutins: beaucoup.map(x => ({ ...x, u: "VTS" + x.n, groupes: [] })) }) }));
+  await p.goto(BASE + "/scrutins", { waitUntil: "networkidle" });
+  await p.locator('[aria-label^="Scrutin n°"]').first().waitFor({ timeout: 20000 });
+  await p.getByLabel("Afficher : Textes de loi", { exact: true }).click();
+  const panneau = p.getByTestId("panneau-votes");
+  await panneau.evaluate(e => { e.scrollTop = 700; }); await p.waitForTimeout(300);
+  const avant = await panneau.evaluate(e => e.scrollTop);
+  const n = await p.locator('[aria-label^="Scrutin n°"]').evaluateAll(l => l.findIndex(e => { const r = e.getBoundingClientRect(); return r.top > 300 && r.bottom < 850; }));
+  await p.locator('[aria-label^="Scrutin n°"]').nth(n).click(); await p.getByTestId("fiche-scrutin").waitFor({ timeout: 10000 }); await p.waitForTimeout(500);
+  ok(await panneau.evaluate(e => e.scrollTop) === 0, "ordinateur : le vote ouvert se lit depuis son début");
+  await p.getByTestId("retour-fil").click(); await p.waitForTimeout(500);
+  const apres = await panneau.evaluate(e => e.scrollTop);
+  ok(avant > 300 && Math.abs(apres - avant) <= 2, `ordinateur : « Tous les votes » rend le fil à sa place (${avant} px, puis ${apres} px)`);
+  ok(await p.getByLabel("Afficher : Textes de loi", { exact: true }).getAttribute("aria-pressed") === "true", "ordinateur : le filtre est gardé au retour");
+  await c.close();
+}
+
 ok(erreurs.length === 0, "aucune erreur de page" + (erreurs.length ? " : " + erreurs.join(" | ") : ""));
 await nav.close();
 process.exit(echecs ? 1 : 0);

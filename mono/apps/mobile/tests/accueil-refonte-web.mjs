@@ -35,7 +35,7 @@ verifier(await champ.getAttribute("placeholder") === "Votre ville ou code postal
 /* 17/11/2026 (porteur) : sans commune, l'accueil ne contient QUE la recherche, quatre cartes et « Soutenir Repère ». */
 /* 16/12/2026 (porteur, accueil compact, ADR 0026) : deux étages. Les INSTITUTIONS (présidentielle, Assemblée nationale,
    Sénat) côte à côte ; les ACTIONS (élus, outils, quiz) en rangées dessous. Le Sénat et l'Assemblée sans commune. */
-const cartes = ["Présidentielle 2027", "Assemblée nationale", "Sénat", "Outils", "Trouver mes élus", "Testez votre culture civique"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
+const cartes = ["Présidentielle 2027", "Assemblée nationale", "Sénat", "Démarches", "Trouver mes élus", "Testez votre culture civique"].map(t => page.getByRole("link", { name: new RegExp("^" + t) }));
 const soutenir = page.getByTestId("soutenir-accueil");
 const ys = [await y(bonjour), await y(sous), await y(champ), await y(cartes[0]), await y(soutenir)];
 verifier(ys.every((v, i) => i === 0 || v > ys[i - 1]), "ordre : Bonjour, sous-titre, recherche, cartes, Soutenir (" + ys.map(Math.round).join(" < ") + ")");
@@ -62,7 +62,7 @@ await page.waitForTimeout(500);
 verifier(await cartes[3].count() === 1, "champ vidé : l'accueil revient");
 await cartes[3].click();
 await page.waitForTimeout(1500);
-verifier(/\/outils$/.test(page.url()), "la carte « Outils » ouvre les outils (" + page.url() + ")");
+verifier(/\/outils$/.test(page.url()), "la carte « Démarches » ouvre les outils (" + page.url() + ")");
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `accueil : ${echecs} échec(s)` : "accueil : zéro échec");
