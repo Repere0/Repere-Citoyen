@@ -1,24 +1,5 @@
 {
  "v": 1,
  "maj": "2026-12-26",
- "etapes": {
-  "le schema des questions ecrites n'a pas pu etre decrit": {
-   "message": "le schema des questions ecrites n'a pas pu etre decrit",
-   "depuis": "2026-12-26",
-   "vu_le": "2026-12-26",
-   "jours": 1
-  },
-  "questions ecrites non rafraichies (N/N/N) - le reste de l application continue": {
-   "message": "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue",
-   "depuis": "2026-12-26",
-   "vu_le": "2026-12-26",
-   "jours": 1
-  },
-  "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run": {
-   "message": "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run",
-   "depuis": "2026-12-26",
-   "vu_le": "2026-12-26",
-   "jours": 1
-  }
- }
+ "etapes": {}
 }

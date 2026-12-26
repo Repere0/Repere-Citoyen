@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automatique est désactivée (D82).
 
 
 ## Annet-sur-Marne (77005)
@@ -2349,23 +2349,6 @@ Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automati
   - Lien : https://www.mairie-bailly.fr/actualite/la-maison-du-velo-mobile-sera-presente-a-bailly-le-16-decembre/
   - Résumé : La Maison du Vélo mobile sera à Bailly le mercredi 16 décembre 2026 de 10h à 15h, sur la place du Marché. Les habitants pourront découvrir une large gamme de services : Essai et location de vélos Entretien et petites réparations Informations et conseils sur les aides et services disponibles…
 
-## Bazoches-sur-Guyonne (78050)
-
-- **Musée d’ART NAIF de VICQ**
-  - Date : 2026-12-04
-  - Lien : https://bazoches-sur-guyonne.fr/2026/12/04/musee-dart-naif-de-vicq/
-  - Résumé : Venez découvrir la nouvelle exposition temporaire du Musée d’Art Naïf de Vicq Couleurs de la Nature Nature de la Couleur, visible jusqu’au 28 avril 2027. Musée ouvert de 14 h à 18 h, les mercredis, samedis, dimanches.
-
-- **ENQUETE SUR LE RESEAU DE BUS EN IDF**
-  - Date : 2026-11-10
-  - Lien : https://bazoches-sur-guyonne.fr/2026/11/10/enquete-sur-le-reseau-de-bus-en-idf/
-  - Résumé : Le 9 juin dernier, lors des Assises des maires d’Île-de-France, Valérie Pécresse, Présidente d’Île-de-France Mobilités, a annoncé le lancement du Plan Bus 2, qui vise à améliorer la qualité de service et à faire évoluer le réseau de bus pour mieux répondre aux besoins et aux usages des Franciliens.
-
-- **FERMETURE A13 DU 16 NOVEMBRE 2026 À FIN AOÛT 2027**
-  - Date : 2026-11-04
-  - Lien : https://bazoches-sur-guyonne.fr/2026/11/04/fermeture-a13-du-16-novembre-2026-a-fin-aout-2027/
-  - Résumé : Les travaux de confortement du tube nord du tunnel de Saint-Cloud nécessitent la fermeture de l’A13 au niveau du tunnel dans le sens Paris-province du 16 novembre 2026 jusqu’à fin août 2027. Retrouvez toutes les informations en cliquant ICI.
-
 ## Boinville-en-Mantois (78070)
 
 - **Collecte des sapins – du 26/12/2026 au 19/01/2027.**
@@ -4056,23 +4039,6 @@ Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automati
   - Lien : https://souzylabriche.fr/2026/11/22/suivez-la-commune-sur-facebook/
   - Résumé : La page Facebook se met en place. Suivez nous !
 
-## Le Val-Saint-Germain (91630)
-
-- **🗞️ La communication au Val Saint Germain**
-  - Date : 2025-10-04
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
-  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
-
-- **Affaire du Marais, suite !!!**
-  - Date : 2025-08-05
-  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
-  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
-
-- **🚨 Une partie du hameau du Marais en souffrance !**
-  - Date : 2025-07-06
-  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
-  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
-
 ## Varennes-Jarcy (91631)
 
 - **FERMETURES DE FIN D’ANNÉE**
@@ -4977,6 +4943,23 @@ Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automati
   - Lien : https://ecouen.fr/retrait-des-dossiers-de-bourse-permis-ou-bafa/
   - Résumé : 
 
+## Épiais-Rhus (95213)
+
+- **Bonnes fêtes de fin d’année à toutes et à tous**
+  - Date : 2026-12-21
+  - Lien : https://epiais-rhus.fr/a-la-une/bonnes-fetes-de-fin-dannee-a-toutes-et-a-tous/
+  - Résumé : Le Maire et le Conseil municipal vous souhaitent d’excellentes fêtes de fin d’année. Cet article Bonnes fêtes de fin d’année à toutes et à tous est apparu en premier sur Épiais-Rhus.
+
+- **PV du conseil municipal du 26 novembre 2026**
+  - Date : 2026-12-21
+  - Lien : https://epiais-rhus.fr/la-mairie-vous-accueille/les-publications-municipales/comptes-rendus-du-conseil-municipal/compte-rendu-du-conseil-municipal-du-20-mars-2014-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-3-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-3-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2/
+  - Résumé : ] Cet article PV du conseil municipal du 26 novembre 2026 est apparu en premier sur Épiais-Rhus.
+
+- **Arrêtés 2026**
+  - Date : 2026-12-21
+  - Lien : https://epiais-rhus.fr/la-mairie-vous-accueille/les-publications-municipales/arretes/arretes-2-2/
+  - Résumé : ] Cet article Arrêtés 2026 est apparu en premier sur Épiais-Rhus.
+
 ## Éragny-sur-Oise (95218)
 
 - **Changement des tarifs de l’étude accueil**
@@ -5142,6 +5125,23 @@ Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automati
   - Lien : https://labbeville.fr/2025/05/21/le-pass-des-cinq-lieux-du-conseil-departemental-du-val-doise/
   - Résumé : Nouveau ! Le Département propose à tous les Valdoisiens « le Pass des 5 lieux » afin de profiter toute l’année d’un accès illimité sur les 5 sites culturels, propriétés départementales, et de nombreux avantages : Le château d’Auvers-sur-Oise, l’abbaye de Maubuisson, la maison du Docteur Gachet,…
 
+## Lassy (95331)
+
+- **Notre maire de 1977 à 2014 Jacques Defrance est décédé**
+  - Date : 2026-12-18
+  - Lien : https://lassy95.fr/non-classe/notre-maire-de-1977-a-2014-jacques-defrance-est-decede/?utm_source=rss&utm_medium=rss&utm_campaign=notre-maire-de-1977-a-2014-jacques-defrance-est-decede
+  - Résumé : C’est avec beaucoup de tristesse que nous avons appris le décès de notre ancien maire et ami Jacques Defrance ce dimanche 13 décembre 2026. ] Lire la suite Cet article Notre maire de 1977 à 2014 Jacques Defrance est décédé est apparu en premier sur Lassy.
+
+- **De 18 à 25 ans, Permis de conduire, pensez au permis citoyen**
+  - Date : 2026-10-27
+  - Lien : https://lassy95.fr/actualites/de-18-a-25-ans-permis-de-conduire-pensez-au-permis-citoyen/?utm_source=rss&utm_medium=rss&utm_campaign=de-18-a-25-ans-permis-de-conduire-pensez-au-permis-citoyen
+  - Résumé : ] Lire la suite Cet article De 18 à 25 ans, Permis de conduire, pensez au permis citoyen est apparu en premier sur Lassy.
+
+- **Bus du CIAS Intercommunal, le Calendrier 2026 du « Bus des Services ».**
+  - Date : 2026-10-21
+  - Lien : https://lassy95.fr/actualites/tout-sur-le-cias-intercommunal/?utm_source=rss&utm_medium=rss&utm_campaign=tout-sur-le-cias-intercommunal
+  - Résumé : Découvrez le planning des permanences. Onglet Vie Communale rubrique CIAS service public itinérant.
+
 ## Livilliers (95341)
 
 - **Joyeux  Noël 2026**
@@ -5301,6 +5301,23 @@ Généré le 2026-12-26T04:15:20.040Z. **Non publié** : la publication automati
   - Date : 2026-11-09
   - Lien : https://neuillyenvexin.fr/2026/11/commemoration-11-novembre-2026/
   - Résumé : 
+
+## Nucourt (95459)
+
+- **Règles de bon voisinage :**
+  - Date : 2026-09-22
+  - Lien : https://nucourt.fr/actualites/regles-de-bon-voisinage/
+  - Résumé : L’arrêté préfectorale 2009-297 du 28 avril 2009 réglemente les bruits de voisinage notamment les horaires de travaux. L’article Règles de bon voisinage : est apparu en premier sur Nucourt.
+
+- **Glanerie des foyers ruraux du 25 au 27 septembre 2026**
+  - Date : 2026-09-10
+  - Lien : https://nucourt.fr/a-la-une/glanerie-des-foyers-ruraux-du-25-au-27-septembre-2026/
+  - Résumé : La Fédération Départementale des Foyers Ruraux (FDFR) du Val d’Oise met en place une glanerie gratuite et temporaire du vendredi 25 au dimanche 27 septembre 2026. L’article Glanerie des foyers ruraux du 25 au 27 septembre 2026 est apparu en premier sur Nucourt.
+
+- **Rentrée 2026-2027 du Conservatoire du Vexin**
+  - Date : 2026-09-10
+  - Lien : https://nucourt.fr/actualites/rentree-2026-2027-du-conservatoire-du-vexin/
+  - Résumé : Vous souhaitez accéder à une pratique artistique ? L’article Rentrée 2026-2027 du Conservatoire du Vexin est apparu en premier sur Nucourt.
 
 ## Piscop (95489)
 
