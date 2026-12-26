@@ -90,5 +90,13 @@
  "accessibilite": [
   "L'accessibilité de Repère",
   "Vérifié, non vérifié, prévu"
+ ],
+ "gouvernance": [
+  "Qui décide dans Repère",
+  "Une décision se conteste"
+ ],
+ "convention": [
+  "Si quelqu'un finance Repère",
+  "Aucun droit de regard"
  ]
 }

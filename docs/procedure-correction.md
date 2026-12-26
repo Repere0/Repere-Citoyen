@@ -12,7 +12,7 @@
 
 ## Qui répond
 
-L'équipe Repère, à `repere0@protonmail.com`. **La personne responsable des corrections reste à désigner** : son nom, ou sa fonction, sera écrit ici et sur la page publique.
+**Responsable des corrections : l'éditeur de Repère**, à `repere0@protonmail.com` (décision du porteur, 26/12/2026).
 
 En cas de désaccord sur la réponse : [`regle-decision.md`](regle-decision.md).
 
