@@ -8,7 +8,7 @@
 
 - [ ] Une collecte verte le 30 décembre, contrôlée entre 18 h et 19 h.
 - [ ] Production stable : ni désynchronisation, ni écran en erreur, ni retour arrière.
-- [ ] Les lignes « à confirmer » ci-dessous vérifiées en production, sinon retirées.
+- [x] Les lignes « à confirmer » vérifiées en production le 26 décembre.
 - [ ] Les six photos toujours en initiales : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
 - [ ] Les chiffres du tableau relus.
 
@@ -19,8 +19,10 @@
 - **Élus** : votes publiés, questions écrites et rapports de commission des députés ; travaux des sénateurs. 737 portraits relus à la main.
 - **Présidentielle 2027** : les dates, les démarches pour voter, 34 candidatures déclarées avec date et source, l'histoire du scrutin depuis 1965. Ni photo, ni programme, ni sondage.
 - **Aides et consultations** : aides de la Région, consultations nationales ouvertes, élections.
-- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction en 48 heures, un journal public des erreurs et une déclaration d'accessibilité *(à confirmer)*.
-- **Des mots expliqués** : « Ce que ça veut dire » se déplie sous le premier terme difficile, avec le texte officiel *(à confirmer)*.
+- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction (réponse sous 48 heures, pas encore éprouvée), un journal public des erreurs tenu depuis le 26 décembre, et une déclaration d'accessibilité qui n'affirme aucun niveau (#305).
+- **Des mots expliqués** : « Ce que ça veut dire » se déplie sous des termes difficiles, sur la fiche d'un vote par exemple, avec le texte officiel quand il a été relu (#305).
+- **Deux nouvelles cartes en image** : le résumé d'une commune (sauf Paris) et un mot du dictionnaire. Ni élu, ni parti, ni vote (#305).
+- **Trois questions en bas de page**, sans points, sur Parlement, Élections et Procédure (#305).
 - **L'état des données, montré** : pour chaque commune, ce que Repère a trouvé, ce qui manque, et la date de la dernière collecte réussie.
 
 ## Ce qui a été corrigé cette semaine
@@ -28,9 +30,9 @@
 - **Plus rien avant l'accueil.** Repère demandait un prénom à la première ouverture. Il se donne maintenant dans Réglages, si vous le voulez (#302).
 - **Le quiz n'est plus un jeu.** Points, rangs et partage du résultat sont retirés. Chaque réponse est expliquée, avec le texte officiel qui la fonde (#303).
 - **L'ancien site renvoie vers l'application.** Il montrait encore des faits choisis à la main (#301).
-- **Une phrase d'abord** : la page du budget et la fiche d'un vote commencent par dire l'essentiel *(à confirmer)*.
-- **Des mots simples** : « Budget » et « Démarches » à la place de « Finances » et « Outils », et un texte un peu plus grand *(#304, à confirmer)*.
-
+- **Une phrase d'abord** : la page du budget et la fiche d'un vote commencent par dire l'essentiel (#305).
+- **Des mots simples** : « Budget » et « Démarches » à la place de « Finances » et « Outils », et un texte un peu plus grand (#304).
+- **« Signaler une erreur »** est au bas de chaque page ; il n'était que sur quelques-unes (#305).
 - **La page « Actualités » est retirée.** Elle montrait huit textes choisis à la main, le dernier du 14 août. Une sélection est déjà un point de vue. Les votes qu'elle citait se lisent dans Parlement (#294).
 - **Le partage** : plus aucun texte préparé par Repère, plus de bouton sur la fiche d'un élu. On copie le lien, on écrit ses propres mots (#289, #292). Les cartes en image ne nomment ni élu, ni parti, ni vote (#293).
 - **Les députés** : un lien direct vers une fiche ouvre bien la fiche. Une donnée absente est dite avec sa raison.
@@ -49,7 +51,7 @@
 | Portraits relus à la main | non tenu | 737 |
 | Communes aux délibérations lisibles | 14 | 16 |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
-| Mots du dictionnaire avec un texte officiel relu | aucun | 34 *(à confirmer)* |
+| Mots du dictionnaire avec un texte officiel relu | aucun | 34 |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
 | Intercommunalités et territoires décrits | aucun | 63 |
 

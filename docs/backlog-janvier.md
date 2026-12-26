@@ -42,4 +42,5 @@ Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une i
 - **Trois questions en bas de page** : posées sur Parlement, Élections et Procédure. Budget et Qui décide sont à leur plafond de hauteur (1 900 et 1 950 px) : les y ajouter demande de relever le plafond.
 - **« En clair » sur les votes** : aucun résumé n'est validé à ce jour, et l'Assemblée ne publie que l'intitulé. La fiche s'ouvre donc sur « Ce vote a adopté : … ».
 - **Compte financier unique** : il remplace le compte administratif ; la définition du dictionnaire est à revoir avec la source.
-- **Ancien site** : `robots.txt` y renvoie maintenant celui de l'application ; un robot poli peut donc refuser de lire `/data/`. À décider.
+- **Ancien site** : `robots.txt` autorise de nouveau `/data/` (#305) ; effectif après la collecte du 27 décembre, à contrôler.
+- **Carte du mot « suffrage universel »** : absente, le contrôle des cartes prend « ont voté » pour un vote (ADR 0044).
