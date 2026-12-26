@@ -39,6 +39,7 @@ import { VotesDepute } from "../ui/votes-depute";
 import { VoirAussi } from "../ui/voir-aussi";
 import { niveauTitre } from "../ui/titre";
 import { QuestionsDepute } from "../ui/questions-depute";
+import { RapportsDepute } from "../ui/rapports-depute";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
@@ -160,6 +161,12 @@ export default function Elu() {
             {depute && refDepute ? (
               <Details titre="Questions écrites au Gouvernement">
                 <QuestionsDepute refDepute={refDepute} nom={nomVu} />
+              </Details>
+            ) : null}
+
+            {depute && refDepute ? (
+              <Details titre="Rapports de commission">
+                <RapportsDepute refDepute={refDepute} nom={nomVu} />
               </Details>
             ) : null}
 

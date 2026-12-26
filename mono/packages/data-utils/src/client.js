@@ -112,6 +112,8 @@ export function adresseResumesClairs() { return `${BASE_DONNEES}/resumes-clairs.
 export function adresseDecoupageIdf() { return `${BASE_DONNEES}/decoupage-idf.json`; }
 /* LES GROUPES POLITIQUES DES DEPUTES (V62) : un seul fichier pour toute la France, comme les
    deputes. Sa source et sa date vivent dedans (invariant 4). */
+/* Rapports dont un député est rapporteur (26/12/2026) : un fichier pour toute la France, demandé à l'ouverture de l'accordéon. */
+export function adresseRapportsDeputes() { return `${BASE_DONNEES}/rapports-deputes.json`; }
 export function adresseDeputesGroupes() { return `${BASE_DONNEES}/deputes-groupes.json`; }
 /* LE PLAN DE L'HEMICYCLE (13/11/2026) : un seul fichier pour toute la France, la place reelle de chaque
    siege dans la salle et le depute qui l'occupe. Sa source et sa date vivent dedans (invariant 4).
@@ -662,6 +664,9 @@ export async function chargerResumesClairs({ delaiMs = 8000 } = {}) {
 /* Le découpage IDF (V59) : mémoire, magasin, réseau, comme les autres fichiers partagés. */
 export async function chargerDecoupageIdf({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:DIDF", adresseDecoupageIdf(), delaiMs);
+}
+export async function chargerRapportsDeputes({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:RAP", adresseRapportsDeputes(), delaiMs);
 }
 export async function chargerDeputesGroupes({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:DGRP", adresseDeputesGroupes(), delaiMs);

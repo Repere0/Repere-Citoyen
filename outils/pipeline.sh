@@ -416,6 +416,10 @@ rm -rf site_engendre
   echo "$groupes_bilan"
   echo "- $groupes_bilan" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
   rm -f "$groupes_log"
+  # RAPPORTS DES DEPUTES (26/12/2026) - hors ligne : l'archive des dossiers legislatifs et AMO30, deja depilees. Moins de
+  # 500 rapports : rien n'est ecrit, et la fiche dit que les rapports ne sont pas disponibles.
+  node scripts/rapports-deputes.mjs ../data/brut_Dossiers_Legislatifs ../data/brut_AMO30 ./data \
+    || avertir "rapports des deputes non produits - la fiche d'un depute dira qu'ils ne sont pas disponibles"
   # AGENDA ASSEMBLEE NATIONALE (23/09/2026) - pas de reseau ici, contrairement
   # au Senat : lit outils/agenda_an.json, deja produit par l'etape 2 de ce
   # meme script (agenda_an.py). Si ce fichier manque ou est mal forme, le

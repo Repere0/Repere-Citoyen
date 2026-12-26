@@ -31,6 +31,7 @@ export const REGISTRE = [
   { cle: "chomage", nom: "Chômage au sens du recensement", de: fichier("insee-idf.json"), delai: 45, ou: ["insee-idf.json"] },
   { cle: "deputes", nom: "Députés", de: index("deputes"), delai: 7, ou: ["deputes.json"] },
   { cle: "groupes", nom: "Groupes politiques des députés", de: fichier("deputes-groupes.json"), delai: 7, ou: ["deputes-groupes.json"] },
+  { cle: "rapports-deputes", nom: "Rapports des députés", de: fichier("rapports-deputes.json"), delai: 7, ou: ["rapports-deputes.json"] },
   { cle: "hemicycle", nom: "Plan de l'hémicycle", de: fichier("hemicycle-plan.json"), delai: 14, ou: ["hemicycle-plan.json"] },
   { cle: "scrutins", nom: "Votes de l'Assemblée", de: index("scrutins"), delai: 3, ou: ["scrutins.json", "scrutins/", "scrutins-index.json", "scrutins-details/", "scrutins-tranches/", "scrutins-solennels.json", "scrutins-solennels-recents.json"] },
   { cle: "questions-gouvernement", nom: "Questions au Gouvernement", de: fichier("questions-gouvernement-index.json"), delai: 7, ou: ["questions-gouvernement-index.json", "questions-gouvernement/"] },
