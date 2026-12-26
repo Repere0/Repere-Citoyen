@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { deflateRawSync } from "node:zlib";
 import { communesIdf, versDecision } from "../scripts/deliberations/scdl.mjs";
+import { jourExcel, lireClasseur } from "../scripts/deliberations/classeur.mjs";
 import { collecter } from "../scripts/collecte-deliberations.mjs";
 
 const COMMUNES = communesIdf(JSON.parse(fs.readFileSync("scripts/decoupage-idf.json", "utf8")), JSON.parse(fs.readFileSync("scripts/deliberations/siren-idf.json", "utf8")));
@@ -41,7 +42,8 @@ async function lancer(jeux, sources) {
   const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-classeur-"));
   const lire = async (url, o) => {
     const jeu = /datasets\/([^/?]+)\/$/.exec(url)?.[1];
-    if (jeu) return { page: `https://www.data.gouv.fr/datasets/${jeu}/`, resources: [{ format: jeux[jeu].csv ? "csv" : "xlsx", url: "f:" + jeu }] };
+    if (jeu) return { page: `https://www.data.gouv.fr/datasets/${jeu}/`, license: jeux[jeu].licence, resources: [...(jeux[jeu].annexe ? [{ format: "xlsx", url: "f:annexe" }] : []), { format: jeux[jeu].csv ? "csv" : "xlsx", url: "f:" + jeu }] };
+    if (url === "f:annexe") return classeur([[["autre", "tableau"], ["a", "b"]]]);
     const j = jeux[url.slice(2)]; if (j.csv) return j.csv;
     assert.ok(o?.octets, "un classeur se lit en octets"); return j.xlsx;
   };
@@ -62,8 +64,10 @@ test("Rambouillet, classeur : objet, date, voix ; ni élus présents ni élus vo
 });
 
 test("Les Lilas, classeur : numéro, objet et date du registre, rattachés à la commune", async () => {
-  const jeu = "deliberations-2016", { b, fichiers } = await lancer({ [jeu]: { xlsx: LILAS } }, [source(jeu)]);
-  assert.deepEqual(b.erreurs, []);
+  const jeu = "deliberations-2016", { b, fichiers } = await lancer({ [jeu]: { xlsx: LILAS, licence: "fr-lo", annexe: true } }, [source(jeu)]);
+  assert.deepEqual(b.erreurs, [], "une annexe sans les colonnes ne fait pas perdre le registre");
+  assert.deepEqual(JSON.parse(fichiers["93.json"]).licences, { 93045: ["Licence Ouverte"] });
+  assert.deepEqual(JSON.parse(fichiers["77.json"]).licences, {});
   const [d] = JSON.parse(fichiers["93.json"]).decisions;
   assert.deepEqual([d.insee, d.siret, d.date, d.numero, d.sujet, d.vote], ["93045", "219300456", "2016-02-17", "D1/16", "SIFUREP - Modification des statuts", null]);
 });
@@ -86,4 +90,18 @@ test("Roissy-en-Brie : « 2019/06/24 » est une date sans ambiguïté", async ()
 test("un fichier qui n'est pas un classeur est une erreur notée, jamais une sortie vide silencieuse", async () => {
   const jeu = "deliberations-2016", { b } = await lancer({ [jeu]: { xlsx: Buffer.from("<html>erreur</html>") } }, [source(jeu)]);
   assert.equal(b.erreurs.length, 1);
+});
+
+test("dates d'Excel : seulement de 2000 à l'année en cours ; un classeur daté depuis 1904 est refusé", () => {
+  assert.equal(jourExcel(45722), "2025-03-06"); assert.equal(jourExcel(45722.75), "2025-03-06");
+  for (const n of [0, 2025, 20250306, 79999, NaN]) assert.equal(jourExcel(n), "", String(n));
+  assert.throws(() => lireClasseur(zip({ "xl/workbook.xml": '<workbook><workbookPr date1904="1"/></workbook>', "xl/worksheets/sheet1.xml": "<worksheet/>" })), /1904/);
+});
+
+test("un classeur abîmé ou démesuré ne bloque pas la collecte", () => {
+  const debut = Date.now(), feuille = x => zip({ "xl/worksheets/sheet1.xml": x });
+  lireClasseur(feuille("<row>".repeat(200000))); lireClasseur(feuille("<row>" + "<c r=\"A1\"><v>".repeat(100000)));
+  assert.deepEqual(lireClasseur(feuille('<row r="1"><c r="ZZZZZ1"><v>1</v></c><c r="B1"><v>2</v></c></row>'))[0][0].length, 2, "colonne démesurée ignorée");
+  assert.throws(() => lireClasseur(feuille("x".repeat(3e6))));
+  assert.ok(Date.now() - debut < 3000, `${Date.now() - debut} ms`);
 });

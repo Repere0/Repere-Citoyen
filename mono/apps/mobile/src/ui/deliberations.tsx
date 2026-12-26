@@ -99,7 +99,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
   const filtrees = useMemo(() => choisir(paquet, insee, { saisie, theme }).decisions, [paquet, insee, saisie, theme]);
   useEffect(() => { setNombre(PAR_PAGE); }, [saisie, theme, insee]);
 
-  const titre = <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations récentes"}</Text>;
+  const titre = <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations publiées"}</Text>;
   if (etat === "chargement") return <View testID="deliberations" style={{ gap: PAS * 3 }}>{titre}<SquelettesListe n={2} hauteur={56} /></View>;
   /* Sans délibérations ouvertes pour cette commune (la grande majorité) ou sans paquet : AUCUNE section (09/12/2026). Une
      phrase d'absence ajoutait 80 px et faisait passer l'accueil du téléphone à 2,1 écrans (règle « 2 écrans au plus »,
@@ -127,11 +127,13 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
     );
   }
   const visibles = filtrees.slice(0, nombre);
+  /* La licence de CHAQUE commune (26/12/2026, invariant 4) ; un paquet gardé d'avant n'en porte pas : rien n'est affirmé. */
+  const licence = epci ? epci.licence : (paquet as { licences?: Record<string, string[]> } | null)?.licences?.[insee]?.join(", ");
   return (
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
       {titre}
       {epci ? <MentionEpci nom={epci.nom} commune={nom} /> : null}
-      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes.</Text>
+      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes. La plus récente : {dateFr(toutes[0].date)}.</Text>
       <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
@@ -166,7 +168,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
           <Text style={TYPO.lien}>Voir 5 de plus</Text>
         </Pressable>
       ) : null}
-      <Text style={TYPO.micro}>Source : délibérations publiées par {epci ? epci.nom : "la commune"} en données ouvertes (schéma SCDL{epci?.licence ? `, licence ${epci.licence}` : ""}), relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
+      <Text style={TYPO.micro}>Source : délibérations publiées par {epci ? epci.nom : "la commune"} en données ouvertes{licence ? ` (${licence})` : ""}, relevées par Repère le {dateFr(paquet!.maj)}. Le texte de l'acte n'est pas repris.</Text>
     </View>
   );
 }

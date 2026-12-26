@@ -8,8 +8,8 @@
 |---|---|---|
 | Corriger une erreur de Repère | l'éditeur, sans attendre | journal des incidents |
 | Ajouter une source ou une donnée | l'éditeur, si producteur, licence et date sont écrits | pull request |
-| Changer un texte public, une règle de neutralité, un principe du Manifeste | le porteur du projet ; demain, le bureau de l'association | décision écrite et datée (`docs/adr/`) |
-| Accepter un financement | le porteur ; demain, l'assemblée | convention publiée |
+| Changer un texte public, une règle de neutralité, un principe du Manifeste | l'éditeur (le porteur du projet) | décision écrite et datée (`docs/adr/`) |
+| Accepter un financement | l'éditeur (le porteur du projet) | convention publiée |
 
 Une décision urgente peut seulement **retirer** une donnée douteuse. Elle n'ajoute jamais un contenu.
 
