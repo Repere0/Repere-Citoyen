@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#290](https://github.com/Repere0/Repere-Citoyen/pull/290) Essai (à ne pas fusionner) : QA de la production (brouillon)
+- (rien)
 
 ### Issues ouvertes
 
@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`b421ff7`](https://github.com/Repere0/Repere-Citoyen/commit/b421ff7ecb59b656ec60b103324458207daa58c7) 2026-12-26 — Collecte du 26/12/2026
+- [`daa98fe`](https://github.com/Repere0/Repere-Citoyen/commit/daa98feaf2bcdf0831991f1d917efedde6e3cdc3) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`b3b92ad`](https://github.com/Repere0/Repere-Citoyen/commit/b3b92addf33163d47c9b9bb1da399c3881075e67) 2026-12-26 — Merge pull request #300 from Repere0/fix/garder-derniere-publication
 - [`784c6de`](https://github.com/Repere0/Repere-Citoyen/commit/784c6de07fbd22d09b297304ebadf168ba75b7db) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`c8ddff7`](https://github.com/Repere0/Repere-Citoyen/commit/c8ddff703a37068526afd8fb2cf86d343c5ae184) 2026-12-26 — Collecte du 26/12/2026
@@ -40,6 +42,4 @@ genere: true
 - [`347b74a`](https://github.com/Repere0/Repere-Citoyen/commit/347b74a6ae3a80785cfdc19496d5318fcf057f54) 2026-12-26 — Test de neutralité sur le texte rendu : 2027, candidats, historique, élections, Qui décide
 - [`417c0ce`](https://github.com/Repere0/Repere-Citoyen/commit/417c0cebdba788db338a4a0409a3b1a00a57d47b) 2026-12-26 — Qui décide : ce que fait chaque intercommunalité, et le nom du territoire dans la Métropole
 - [`81e70f5`](https://github.com/Repere0/Repere-Citoyen/commit/81e70f5933ae9d713a4bb1dcf8c051cbe67350a5) 2026-12-26 — Rapports : la page du dossier d'abord (68 liens essayés sur 68), commission mixte paritaire abrégée
-- [`24c2a86`](https://github.com/Repere0/Repere-Citoyen/commit/24c2a8695e84dd44b693b1f6b3816bf1c580f148) 2026-12-26 — Fiche d'un député : les rapports dont il est rapporteur
-- [`24b2052`](https://github.com/Repere0/Repere-Citoyen/commit/24b20524a99feb2b004352faad0c7c96a4a00072) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 
