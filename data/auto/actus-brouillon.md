@@ -1,6 +1,6 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-26T05:39:00.091Z. **Non publié** : la publication automatique est désactivée (D82).
 
 
 ## Annet-sur-Marne (77005)
@@ -2349,6 +2349,23 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://www.mairie-bailly.fr/actualite/la-maison-du-velo-mobile-sera-presente-a-bailly-le-16-decembre/
   - Résumé : La Maison du Vélo mobile sera à Bailly le mercredi 16 décembre 2026 de 10h à 15h, sur la place du Marché. Les habitants pourront découvrir une large gamme de services : Essai et location de vélos Entretien et petites réparations Informations et conseils sur les aides et services disponibles…
 
+## Bazoches-sur-Guyonne (78050)
+
+- **Musée d’ART NAIF de VICQ**
+  - Date : 2026-12-04
+  - Lien : https://bazoches-sur-guyonne.fr/2026/12/04/musee-dart-naif-de-vicq/
+  - Résumé : Venez découvrir la nouvelle exposition temporaire du Musée d’Art Naïf de Vicq Couleurs de la Nature Nature de la Couleur, visible jusqu’au 28 avril 2027. Musée ouvert de 14 h à 18 h, les mercredis, samedis, dimanches.
+
+- **ENQUETE SUR LE RESEAU DE BUS EN IDF**
+  - Date : 2026-11-10
+  - Lien : https://bazoches-sur-guyonne.fr/2026/11/10/enquete-sur-le-reseau-de-bus-en-idf/
+  - Résumé : Le 9 juin dernier, lors des Assises des maires d’Île-de-France, Valérie Pécresse, Présidente d’Île-de-France Mobilités, a annoncé le lancement du Plan Bus 2, qui vise à améliorer la qualité de service et à faire évoluer le réseau de bus pour mieux répondre aux besoins et aux usages des Franciliens.
+
+- **FERMETURE A13 DU 16 NOVEMBRE 2026 À FIN AOÛT 2027**
+  - Date : 2026-11-04
+  - Lien : https://bazoches-sur-guyonne.fr/2026/11/04/fermeture-a13-du-16-novembre-2026-a-fin-aout-2027/
+  - Résumé : Les travaux de confortement du tube nord du tunnel de Saint-Cloud nécessitent la fermeture de l’A13 au niveau du tunnel dans le sens Paris-province du 16 novembre 2026 jusqu’à fin août 2027. Retrouvez toutes les informations en cliquant ICI.
+
 ## Boinville-en-Mantois (78070)
 
 - **Collecte des sapins – du 26/12/2026 au 19/01/2027.**
@@ -3260,23 +3277,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://www.villepreux.fr/villepreux-fait-lactualite/
   - Résumé : Retrouvez des articles de revues d’actualité et de presse qui parlent de Villepreux Avec la vidéoverbalisation, cette ville des Yvelines fait la chasse aux conducteurs imprudents. Consultez l’article en ligne.
 
-## Villiers-Saint-Frédéric (78683)
-
-- **Marché de Noël de Villiers**
-  - Date : 2026-11-23
-  - Lien : https://www.mairie-villiers-saint-frederic.fr/2026/11/23/marche-de-noel-de-villiers/
-  - Résumé : Le Marché de Noël se déroulera le samedi 12 décembre 2026 de 10h à 18h. Il aura lieu au GYMNASE pour la première fois.
-
-- **Lancement du Conseil Municipal des Jeunes**
-  - Date : 2026-11-10
-  - Lien : https://www.mairie-villiers-saint-frederic.fr/2026/11/10/lancement-du-conseil-municipal-des-jeunes/
-  - Résumé : C'est le moment de partager tes idées pour Villiers en te portant candidat pour le Conseil Municipal des Jeunes. L’article Lancement du Conseil Municipal des Jeunes est apparu en premier sur Mairie de Villiers Saint Frédéric.
-
-- **À vos crayons pour Halloween**
-  - Date : 2026-10-27
-  - Lien : https://www.mairie-villiers-saint-frederic.fr/2026/10/27/a-vos-crayons-pour-halloween/
-  - Résumé : Concours de dessin d'Halloween à Villiers-Saint-Frédéric : les enfants ont jusqu'au 31 octobre pour déposer leur dessin. L’article À vos crayons pour Halloween est apparu en premier sur Mairie de Villiers Saint Frédéric.
-
 ## Viroflay (78686)
 
 - **Cérémonie des voeux 2027**
@@ -3976,18 +3976,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://www.saintmichelsurorge.fr/inscriptions-scolaires/
   - Résumé : Votre enfant est né en 2024 ? C’est le moment de procéder à sa première inscription à l’école, entre le 4 janvier […] L’article Inscriptions scolaires 2026-2027 est apparu en premier sur Ville de Saint-Michel-sur-Orge.
 
-## Saint-Sulpice-de-Favières (91578)
-
-- **A compter du 1er janvier 2023, les conditions d’accès aux déchèteries évoluent !**
-  - Date : 2022-12-20
-  - Lien : https://saint-sulpice-de-favieres.fr/a-compter-du-1er-janvier-2023-les-conditions-dacces-aux-decheteries-evoluent-pour-les-entreprises/
-  - Résumé : Nouvelles conditions d’accès aux déchèteries en 2023 POUR LES ENTREPRISES La loi dispose que les déchèteries publiques sont à l’usage des particuliers résidant sur le territoire d’une collectivité et, exceptionnellement, à l’usage des entreprises en respectant des règles strictes vis-à-vis des…
-
-- **Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir !**
-  - Date : 2022-08-09
-  - Lien : https://saint-sulpice-de-favieres.fr/notre-village-a-ete-classe-7eme-sur-14-au-concours-2022-le-village-prefere-des-francais-et-ses-habitants-souhaitent-la-bienvenue-a-ceux-qui-viennent-le-decouvrir/
-  - Résumé : L’article Notre village a été classé 7ème sur 14 au concours 2022 “Le Village préféré des Français 2022 ” et ses habitants souhaitent la bienvenue à ceux qui viennent le découvrir ! est apparu en premier sur Mairie de Saint-Sulpice.
-
 ## Saulx-les-Chartreux (91587)
 
 - **La Communauté d’agglomération Paris-Saclay ouvre une consultation publique**
@@ -4038,6 +4026,23 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Date : 2026-11-22
   - Lien : https://souzylabriche.fr/2026/11/22/suivez-la-commune-sur-facebook/
   - Résumé : La page Facebook se met en place. Suivez nous !
+
+## Le Val-Saint-Germain (91630)
+
+- **🗞️ La communication au Val Saint Germain**
+  - Date : 2025-10-04
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%97%9e%ef%b8%8f-la-communication-au-val-saint-germain/
+  - Résumé : Restons connectés ! Chères habitantes, chers habitants, Parce qu’il est essentiel de rester informés, la commune du Val Saint Germain a développé au fil des ...
+
+- **Affaire du Marais, suite !!!**
+  - Date : 2025-08-05
+  - Lien : https://le-val-saint-germain.fr/affaire-du-marais-suite/
+  - Résumé : 📍 Point d’étape – Le Marais – 5 août 2025 Le 6 juillet dernier, nous vous informions de la situation devenue intenable au niveau du ... The post Affaire du Marais, suite !!!
+
+- **🚨 Une partie du hameau du Marais en souffrance !**
+  - Date : 2025-07-06
+  - Lien : https://le-val-saint-germain.fr/%f0%9f%9a%a8-une-partie-du-hameau-du-marais-en-souffrance/
+  - Résumé : Depuis plusieurs mois, le trafic routier s’intensifie dangereusement sur la route des Bruyères (RD132), reliant le Marais à Angervilliers. Ce passage étroit et délicat à ...
 
 ## Varennes-Jarcy (91631)
 
@@ -4514,23 +4519,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://maisons-alfort.fr/fetes-de-fin-dannee-fermeture-exceptionnelle-des-services/
   - Résumé : L’article Fêtes de fin d’année : fermeture exceptionnelle des services est apparu en premier sur Maisons-Alfort.
 
-## Mandres-les-Roses (94047)
-
-- **La municipalité vous souhaite de joyeuses fêtes !**
-  - Date : 2026-12-24
-  - Lien : https://www.mandreslesroses.fr/la-municipalite-vous-souhaite-de-joyeuses-fetes
-  - Résumé : À l’approche des fêtes de fin d’année, la municipalité et l’ensemble des agents municipaux vous souhaitent de très belles fêtes, remplies de joie, de partage et de moments précieux auprès de vos proches. Profitez pleinement de cette période festive et prenez soin de vous et de ceux qui vous…
-
-- **Inscriptions scolaires 2027**
-  - Date : 2026-12-24
-  - Lien : https://www.mandreslesroses.fr/inscriptions-scolaires-2027
-  - Résumé : Les inscriptions scolaires pour les enfants nés en 2024 auront lieu du 2 janvier au 27 février 2027. L’article Inscriptions scolaires 2027 est apparu en premier sur Ville de Mandres les Roses.
-
-- **Une collecte de jouets et de vêtements réussie**
-  - Date : 2026-12-22
-  - Lien : https://www.mandreslesroses.fr/une-collecte-de-jouets-et-de-vetements-reussie
-  - Résumé : La collecte de jouets et de vêtements, organisée les 12 et 13 décembre 2026 au profit des Restos du Cœur de Villecresnes. L’article Une collecte de jouets et de vêtements réussie est apparu en premier sur Ville de Mandres les Roses.
-
 ## Nogent-sur-Marne (94052)
 
 - **Clap de fin sur le Village de Noël 2026**
@@ -4851,23 +4839,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://chauvry.fr/2026/11/23/noel-en-lumiere-a-chauvry/
   - Résumé : Concours des plus belles décorations des maisons du village À l’approche des fêtes de fin d’année, Chauvry se prépare à revêtir ses habits de lumière ! La mairie organise le concours « Noël en lumière », pour récompenser les plus belles décorations et illuminations extérieures des maisons du…
 
-## Cléry-en-Vexin (95166)
-
-- **Elections des membres de la chambre d’agriculture**
-  - Date : 2024-08-02
-  - Lien : https://clery-en-vexin.fr/a-lire-egalement/elections-chambre-dagriculture/
-  - Résumé : Le mandat des membres des chambres d’agriculture est de 6 ans. Cet article Elections des membres de la chambre d’agriculture est apparu en premier sur Cléry-en-Vexin.
-
-- **Brocante de Cléry**
-  - Date : 2024-06-04
-  - Lien : https://clery-en-vexin.fr/archives/brocante-de-clery/
-  - Résumé : 03Pour participer à la brocante du dimanche 23 juin 2024, inscrivez vous en ligne. Cet article Brocante de Cléry est apparu en premier sur Cléry-en-Vexin.
-
-- **Atelier parentalité**
-  - Date : 2024-06-04
-  - Lien : https://clery-en-vexin.fr/archives/atelier-parentalite/
-  - Résumé : La Crèche Parentale « Le Chat Perchay », en partenariat avec MVO, vous invite à un atelier parentalité “Mieux vivre ensemble” Cet article Atelier parentalité est apparu en premier sur Cléry-en-Vexin.
-
 ## Commeny (95169)
 
 - **Inscription Vacances scolaires de Noël**
@@ -4942,23 +4913,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Date : 2026-11-30
   - Lien : https://ecouen.fr/retrait-des-dossiers-de-bourse-permis-ou-bafa/
   - Résumé : 
-
-## Épiais-Rhus (95213)
-
-- **Bonnes fêtes de fin d’année à toutes et à tous**
-  - Date : 2026-12-21
-  - Lien : https://epiais-rhus.fr/a-la-une/bonnes-fetes-de-fin-dannee-a-toutes-et-a-tous/
-  - Résumé : Le Maire et le Conseil municipal vous souhaitent d’excellentes fêtes de fin d’année. Cet article Bonnes fêtes de fin d’année à toutes et à tous est apparu en premier sur Épiais-Rhus.
-
-- **PV du conseil municipal du 26 novembre 2026**
-  - Date : 2026-12-21
-  - Lien : https://epiais-rhus.fr/la-mairie-vous-accueille/les-publications-municipales/comptes-rendus-du-conseil-municipal/compte-rendu-du-conseil-municipal-du-20-mars-2014-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-3-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-3-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2/
-  - Résumé : ] Cet article PV du conseil municipal du 26 novembre 2026 est apparu en premier sur Épiais-Rhus.
-
-- **Arrêtés 2026**
-  - Date : 2026-12-21
-  - Lien : https://epiais-rhus.fr/la-mairie-vous-accueille/les-publications-municipales/arretes/arretes-2-2/
-  - Résumé : ] Cet article Arrêtés 2026 est apparu en premier sur Épiais-Rhus.
 
 ## Éragny-sur-Oise (95218)
 
@@ -5302,23 +5256,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Lien : https://neuillyenvexin.fr/2026/11/commemoration-11-novembre-2026/
   - Résumé : 
 
-## Nucourt (95459)
-
-- **Règles de bon voisinage :**
-  - Date : 2026-09-22
-  - Lien : https://nucourt.fr/actualites/regles-de-bon-voisinage/
-  - Résumé : L’arrêté préfectorale 2009-297 du 28 avril 2009 réglemente les bruits de voisinage notamment les horaires de travaux. L’article Règles de bon voisinage : est apparu en premier sur Nucourt.
-
-- **Glanerie des foyers ruraux du 25 au 27 septembre 2026**
-  - Date : 2026-09-10
-  - Lien : https://nucourt.fr/a-la-une/glanerie-des-foyers-ruraux-du-25-au-27-septembre-2026/
-  - Résumé : La Fédération Départementale des Foyers Ruraux (FDFR) du Val d’Oise met en place une glanerie gratuite et temporaire du vendredi 25 au dimanche 27 septembre 2026. L’article Glanerie des foyers ruraux du 25 au 27 septembre 2026 est apparu en premier sur Nucourt.
-
-- **Rentrée 2026-2027 du Conservatoire du Vexin**
-  - Date : 2026-09-10
-  - Lien : https://nucourt.fr/actualites/rentree-2026-2027-du-conservatoire-du-vexin/
-  - Résumé : Vous souhaitez accéder à une pratique artistique ? L’article Rentrée 2026-2027 du Conservatoire du Vexin est apparu en premier sur Nucourt.
-
 ## Piscop (95489)
 
 - **Voeux du Maire**
@@ -5444,23 +5381,6 @@ Généré le 2026-12-26T04:54:49.877Z. **Non publié** : la publication automati
   - Date : 2026-12-14
   - Lien : https://mairie-seugy.fr/2026/12/14/nouveau-seugy-est-sur-panneaupocket/
   - Résumé : Pour rester toujours mieux informés, la commune de Seugy est désormais présente sur l’application PanneauPocket ! Recevez directement sur votre téléphone les actualités de la commune, les événements à venir, les informations pratiques, les alertes, les travaux et bien plus encore.
-
-## Us (95625)
-
-- **Marché de Noël 2026**
-  - Date : 2026-10-22
-  - Lien : https://us-en-vexin.fr/a-la-une/5956/
-  - Résumé : … L’article Marché de Noël 2026 est apparu en premier sur Us.
-
-- **Us : Assainissement : Réunion publique d’information, travaux et future opération groupée**
-  - Date : 2026-07-31
-  - Lien : https://us-en-vexin.fr/actualites/us-reunion-publique-dinformation-travaux-et-future-operation-groupee/
-  - Résumé : [RÉUNION PUBLIQUE D’INFORMATION – US] Point d’étape essentiel, la réunion publique d’information aux riverains de la Chaussée Jules César et de la rue de Dampont, organisée par le SIARP et la Mairie de Us a permis d’échanger sur les travaux … L’article Us : Assainissement : Réunion publique…
-
-- **Fermeture du réseau cuivre**
-  - Date : 2026-07-20
-  - Lien : https://us-en-vexin.fr/actualites/fermeture-du-reseau-cuivre/
-  - Résumé : Après 50 ans de service, le réseau cuivre est maintenant vieillissant. Il nécessite des réparations plus fréquentes, et ne permet plus une qualité de connexion internet suffisante pour accompagner les usages du quotidien.
 
 ## Vémars (95641)
 
