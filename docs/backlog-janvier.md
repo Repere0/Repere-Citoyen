@@ -27,10 +27,12 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 - 547 jeux examinés sur data.gouv.fr, 78 d'une collectivité francilienne, 18 producteurs ; plus le catalogue commun Opendatasoft. Résultat : 18 communes.
 - **À demander aux communes** : une licence déclarée. Roissy-en-Brie publie 22 séances sans licence, dans le bon format. Chelles, Jouarre, Nogent-sur-Marne et Champagne-sur-Seine publient sans licence aussi. C'est le gain le moins cher.
-- **Quatre communes déjà affichées ne déclarent pas de licence** sur leur portail : Moissy-Cramayel, Nandy, Grigny, Lisses. L'écran ne l'affirme pas. À leur demander, ou à retirer : décision du porteur.
+- **Lisses, Nandy, et Cachan depuis 2023** : retirées le 26/12, faute de licence déclarée. Lettre prête : `docs/lettre-type-commune.md`. Elles reviennent seules dès qu'une licence est déclarée.
+- **ODbL** (Moissy-Cramayel, Bondoufle) : faire confirmer par un juriste que les mêler aux autres dans un fichier par département respecte le partage à l'identique.
 - **Rosny-sous-Bois** : 78 décisions lues, faute de numéros uniques d'une année à l'autre et d'un SIRET lisible ; le fichier en porte plusieurs centaines.
 - **Roissy-en-Brie, 10 décembre 2019** : sous licence, mais au codage DOS et avec des « ? » à la place des apostrophes. Non lu.
-- **Extraction de PDF par IA** : décidée (ADR 0041), non codée. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
+- **Pied de page au téléphone** : deux lignes de liens compacts vers les cinq règles.
+- **Extraction de PDF par IA** : décidée (ADR 0041), non codée, reportée à février ou mars. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
 
 ## À faire relire par un juriste
 
