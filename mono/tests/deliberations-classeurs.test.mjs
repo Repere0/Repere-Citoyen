@@ -114,3 +114,10 @@ test("une source du registre marquée siren_seul garde la règle des sources dé
   assert.equal(await compte(lignes("Autre ville", 25)), 0);
   assert.equal(await compte(lignes("Le Plessis-Trévise", 5)), 0);
 });
+
+test("Villejuif et Le Pré-Saint-Gervais : la commune vient du registre, le nom écrit par la source ne la dit pas (essai réel du 26/12/2026)", async () => {
+  for (const [jeu, insee, f, nom] of [["deliberations-23", "94076", "94.json", "Actes_Instances_Ville"], ["deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021", "93061", "93.json", "Ville du Pré-Saint-Gervais"]]) {
+    const { fichiers } = await lancer({ [jeu]: { csv: `COLL_NOM,COLL_SIRET,DELIB_ID,DELIB_DATE,DELIB_OBJET\n${nom},,1,2021-03-30,Objet` } }, [source(jeu)]);
+    assert.equal(JSON.parse(fichiers[f]).decisions[0]?.insee, insee, jeu);
+  }
+});
