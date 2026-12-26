@@ -234,7 +234,7 @@ export default function Elu() {
             ]} />
 
             <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
-            <Details titre="Informations sur les données">
+            <Details titre="D'où viennent ces informations">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />
               <PastilleSource source={srcElus(r.srcElus ?? null)} />
