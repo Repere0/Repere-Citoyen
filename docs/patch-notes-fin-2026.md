@@ -19,7 +19,7 @@
 - **Élus** : votes publiés, questions écrites et rapports de commission des députés ; travaux des sénateurs. 737 portraits relus à la main.
 - **Présidentielle 2027** : les dates, les démarches pour voter, 34 candidatures déclarées avec date et source, l'histoire du scrutin depuis 1965. Ni photo, ni programme, ni sondage.
 - **Aides et consultations** : aides de la Région, consultations nationales ouvertes, élections.
-- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction (réponse sous 48 heures, pas encore éprouvée), un journal public des erreurs tenu depuis le 26 décembre, et une déclaration d'accessibilité qui n'affirme aucun niveau (#305).
+- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction (réponse sous 48 heures, pas encore éprouvée), un journal public des erreurs tenu depuis le 26 décembre, une déclaration d'accessibilité qui n'affirme aucun niveau (#305), et deux pages qui disent qui décide dans Repère et ce qu'un bailleur ne peut pas faire (#306).
 - **Des mots expliqués** : « Ce que ça veut dire » se déplie sous des termes difficiles, sur la fiche d'un vote par exemple, avec le texte officiel quand il a été relu (#305).
 - **Deux nouvelles cartes en image** : le résumé d'une commune (sauf Paris) et un mot du dictionnaire. Ni élu, ni parti, ni vote (#305).
 - **Trois questions en bas de page**, sans points, sur Parlement, Élections et Procédure (#305).
@@ -39,7 +39,7 @@
 - **Les portraits** : ceux qui montraient un logo ou une scène de parti laissent la place aux initiales.
 - **La collecte** : une heure au lieu de trente minutes ; rien n'est publié sans être enregistré ; quatre essais pour les comptes des communes ; une source trop lente est abandonnée au lieu de tout bloquer (#287, #288, #291, #294).
 - **Le calendrier** : des jours plus larges à toucher au téléphone (#297).
-- **Délibérations** : 16 communes lisibles au lieu de 14, et les actes de Grand Paris Seine Ouest pour ses huit communes (#296).
+- **Délibérations** : 18 communes lisibles au lieu de 14, dont Les Lilas et Roissy-en-Brie ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes ; la licence de chaque commune est écrite (#296, #307 *à confirmer après la collecte du 27*).
 
 ## Chiffres, avant et après
 
@@ -49,9 +49,9 @@
 | Familles de données suivies | 25 | 26, puis 27 avec les rapports des députés |
 | Candidatures déclarées sourcées | aucune | 34 |
 | Portraits relus à la main | non tenu | 737 |
-| Communes aux délibérations lisibles | 14 | 16 |
+| Communes aux délibérations lisibles | 14 | 18 *(à confirmer)* |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
-| Mots du dictionnaire avec un texte officiel relu | aucun | 34 |
+| Mots du dictionnaire avec un texte officiel relu | aucun | 35 |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
 | Intercommunalités et territoires décrits | aucun | 63 |
 
@@ -60,7 +60,7 @@
 - Le 25 décembre, sur huit collectes lancées à partir du début d'après-midi, quatre ont abouti. Les causes sont corrigées et écrites dans `docs/veille-collecte.md`.
 - Le 26 décembre, les questions écrites des députés ont disparu du site pendant environ 40 minutes : l'archive officielle était arrivée coupée (corrigé, #300).
 - Pendant six semaines, le quiz a contredit notre propre manifeste. Le journal public le dit.
-- Nous espérions les délibérations de 50 à 150 communes. Les données ouvertes n'en permettent que 16 : presque toutes les autres publient des PDF, ou rien.
+- Nous espérions les délibérations de 50 à 150 communes. Après l'examen de 547 jeux de données, 18 sont lisibles : presque toutes les autres publient des PDF sans licence déclarée, ou rien en données ouvertes.
 
 ## Ce qui n'est pas vérifié
 

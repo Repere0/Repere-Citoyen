@@ -19,10 +19,12 @@ Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une i
 - **Cartes en image** : un sénateur cité sans « M. » ni « Mme » ne serait pas reconnu par le contrôle.
 - **Collecte** : si elle échoue encore à répétition, la découper par famille, chacune avec son temps limite.
 
-## Délibérations : ce que la mesure du 26 décembre a montré
+## Délibérations : ce que l'audit du 26 décembre a montré
 
-- 430 jeux « délibérations » sur data.gouv.fr, 46 d'une collectivité francilienne. Objectif de 50 à 150 communes hors d'atteinte sans lire de PDF (ADR 0041, proposée).
-- **Rambouillet, 2025 et 2026** : des classeurs Excel sous Licence Ouverte. Ils portent une colonne « Élus présents » : à lire seulement avec un test qui prouve qu'elle n'entre jamais (invariant 8).
+- 547 jeux examinés sur data.gouv.fr, 78 d'une collectivité francilienne, 18 producteurs ; plus le catalogue commun Opendatasoft. Résultat : 18 communes.
+- **À demander aux communes** : une licence déclarée. Roissy-en-Brie publie 22 séances sans licence, dans le bon format. Chelles, Jouarre, Nogent-sur-Marne et Champagne-sur-Seine publient sans licence aussi. C'est le gain le moins cher.
+- **Roissy-en-Brie, 10 décembre 2019** : sous licence, mais au codage DOS et avec des « ? » à la place des apostrophes. Non lu.
+- **Extraction de PDF par IA** : décidée (ADR 0041), non codée. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
 
 ## À faire relire par un juriste
 
@@ -38,7 +40,7 @@ Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une i
 
 ## Ouvert par le sprint du 26 décembre
 
-- **À désigner** : le responsable des corrections et le tiers de recours (`docs/regle-decision.md`).
+- **À désigner** : le tiers de recours (`docs/regle-decision.md`). Le responsable des corrections est l'éditeur.
 - **Trois questions en bas de page** : posées sur Parlement, Élections et Procédure. Budget et Qui décide sont à leur plafond de hauteur (1 900 et 1 950 px) : les y ajouter demande de relever le plafond.
 - **« En clair » sur les votes** : aucun résumé n'est validé à ce jour, et l'Assemblée ne publie que l'intitulé. La fiche s'ouvre donc sur « Ce vote a adopté : … ».
 - **Compte financier unique** : il remplace le compte administratif ; la définition du dictionnaire est à revoir avec la source.
