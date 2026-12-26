@@ -1,7 +1,7 @@
 /* L'ANCIEN SITE (26/12/2026) : seules les données restent servies ; un ancien visiteur est vraiment sorti du cache (Chromium, vrai service worker). */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,9 +31,11 @@ test("un visiteur de l'ancien site, avec son cache, arrive sur le site actuel", 
   writeFileSync(join(d, "index.html"), `<h1>ancien</h1><script>navigator.serviceWorker.register("/sw.js")</script>`);
   writeFileSync(join(d, "sw.js"), `self.addEventListener("install",e=>e.waitUntil(caches.open("repere-coquille-1").then(c=>c.add("/")).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.mode==="navigate")e.respondWith(caches.match("/"))});`);
   /* Netlify, réduit à ces règles : un fichier présent d'abord, puis _redirects. */
-  const s = createServer((q, r) => { const u = q.url.split("?")[0], f = join(d, u === "/" ? "index.html" : u);
-    if (existsSync(f) && !(reduit && u === "/")) { r.writeHead(200, { "content-type": u.endsWith(".js") ? "text/javascript" : u.endsWith(".json") ? "application/json" : "text/html", "cache-control": "no-cache" }); return r.end(readFileSync(f)); }
-    r.writeHead(u.startsWith("/data/") ? 404 : 301, u.startsWith("/data/") ? {} : { location: CIBLE + u }); r.end(); }).listen(0);
+  const FICHIERS = { "/sw.js": ["sw.js", "text/javascript"], "/data/index.json": ["data/index.json", "application/json"] };
+  const s = createServer((q, r) => { const u = q.url.split("?")[0], f = !reduit && u === "/" ? ["index.html", "text/html"] : FICHIERS[u];
+    if (f) { r.writeHead(200, { "content-type": f[1], "cache-control": "no-cache" }); return r.end(readFileSync(join(d, f[0]))); }
+    if (u.startsWith("/data/")) { r.writeHead(404); return r.end(); }
+    r.writeHead(301, { location: CIBLE + (u === "/finances" ? "/finances" : "/") }); r.end(); }).listen(0);
   await new Promise(x => s.once("listening", x)); const B = `http://localhost:${s.address().port}`;
   let nav; try { nav = await chromium.launch(); } catch { s.close(); actuel.close(); return t.skip("Chromium absent"); }
   try {
