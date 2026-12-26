@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#313](https://github.com/Repere0/Repere-Citoyen/pull/313) Phrases courtes : bandeau vide et minuscules après un nom
+- (rien)
 
 ### Issues ouvertes
 
@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`539866b`](https://github.com/Repere0/Repere-Citoyen/commit/539866b53d9144cc2b1331c3adfdef2ff749b7b3) 2026-12-26 — Merge pull request #313 from Repere0/fix/phrases-courtes
+- [`90f7035`](https://github.com/Repere0/Repere-Citoyen/commit/90f7035a5927ed678f81ca430937edac1a4db62b) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
+- [`acb8c5e`](https://github.com/Repere0/Repere-Citoyen/commit/acb8c5e416ecd4436d356839edc965a8e47e84c8) 2026-12-26 — Ma commune et Qui décide : une phrase vide dite une fois et entière, pas de majuscule au milieu d'une phrase
 - [`2c5f18d`](https://github.com/Repere0/Repere-Citoyen/commit/2c5f18d56731af5dfc6d1df27264887c5fe8d34c) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`2f66b39`](https://github.com/Repere0/Repere-Citoyen/commit/2f66b39b2d8b49ae315ec2c226be45b4cfc04693) 2026-12-26 — Merge pull request #312 from Repere0/feat/micro
 - [`59e73b2`](https://github.com/Repere0/Repere-Citoyen/commit/59e73b21ccacaeccefac95d9b8320156cb430de4) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/micro
@@ -39,7 +42,4 @@ genere: true
 - [`28de79f`](https://github.com/Repere0/Repere-Citoyen/commit/28de79f5cd41d0e0f40758261ea90e849a783704) 2026-12-26 — Merge pull request #310 from Repere0/feat/lisibilite
 - [`c258bfa`](https://github.com/Repere0/Repere-Citoyen/commit/c258bfa1af45e2bbf5a66ad6136f72f351416652) 2026-12-26 — Contrôle d'enfoncement : 0,985
 - [`bc67d36`](https://github.com/Repere0/Repere-Citoyen/commit/bc67d36aa33937e06646da41cd3d780f01bc61ea) 2026-12-26 — Micro-interactions : une courbe, des durées courtes, trois questions sur le Hub et les commissions d'enquête
-- [`098711b`](https://github.com/Repere0/Repere-Citoyen/commit/098711bd534cc0f7b48a7b6baf4b3ea0484f43ab) 2026-12-26 — Fiche d'élu : « D'où viennent ces informations » reste écrit, avec la source
-- [`b78bf0b`](https://github.com/Repere0/Repere-Citoyen/commit/b78bf0bae4836202c612494ac4ee57fa978982e6) 2026-12-26 — Listes, fiches et cartes : lignes pleine largeur, fiche d'élu plus courte, pied des cartes
-- [`e955627`](https://github.com/Repere0/Repere-Citoyen/commit/e9556278e2431b77b3fc4a4f4b6c069058609c2a) 2026-12-26 — Présidentielle : la mention « attendue en mars » s'éteint d'après le mois, sans date recopiée
 
