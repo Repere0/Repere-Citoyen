@@ -558,6 +558,8 @@ rm -rf site_engendre
   pnpm build
 )
 cp -r mono/apps/web/dist site_engendre
+# 26/12/2026 (porteur) : l'ancien site n'est plus publie. Netlify garde /data/ ; le reste mene au site actuel (301).
+node mono/scripts/ancien-site.mjs site_engendre
 echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichiers, $(du -sh site_engendre | cut -f1)"
 
 # ------------------------------------------------------------ 6. eprouver

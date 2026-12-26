@@ -73,7 +73,7 @@ explicite du porteur les change ; la PR qui l'applique met alors à jour
 ## Où vit quoi (état du 28/11/2026 ; dépôt Repere0/repere-citoyen depuis le 20/11/2026, l'ancien est archivé)
 
 - **Production** : l'app web = export Expo de `mono/apps/mobile`, sur Cloudflare Pages (`repere-enq.pages.dev`, `cloudflare.yml`).
-  Données : `collecte.yml` publie chaque matin les données (`mono/data`, et l'ancien site `mono/apps/web`) sur Netlify ; Cloudflare les recopie
+  Données : `collecte.yml` publie chaque matin les données (`mono/data`) sur Netlify, dont toute autre adresse redirige vers le site ; Cloudflare les recopie
   à sa construction. Veille de la collecte : `veille-collecte.yml` (40 h). Coffre Obsidian : `docs/obsidian` (`sync-obsidian.yml`).
 - **Source des données** : les blocs `REPERE_*` de `app_repere_v18_20.html`, lus
   par `mono/scripts/extract-html.js`. Ne jamais éditer un bloc à la main.
