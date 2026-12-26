@@ -1,6 +1,6 @@
 # Convention de subvention type (modèle)
 
-26 décembre 2026 · **modèle à faire relire par un juriste avant toute signature.** Aucune convention n'est signée à ce jour. Les crochets sont à compléter.
+26 décembre 2026 · présenté à l'adresse `/convention` · **modèle à faire relire par un juriste avant toute signature.** Aucune convention n'est signée à ce jour. Les crochets sont à compléter.
 
 Entre **[le bailleur]**, représenté par [fonction], et **[la structure qui porte Repère]**, représentée par [fonction].
 
