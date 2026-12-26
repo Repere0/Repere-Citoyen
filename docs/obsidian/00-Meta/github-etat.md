@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`bcf06f4`](https://github.com/Repere0/Repere-Citoyen/commit/bcf06f4cb4857b7851f1a160a28bcde7887067fa) 2026-12-26 — Collecte du 26/12/2026
+- [`2ce0685`](https://github.com/Repere0/Repere-Citoyen/commit/2ce06851db39774a6b77ff41d484fde42a83f106) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`3fd2507`](https://github.com/Repere0/Repere-Citoyen/commit/3fd250715928ace14a53395265ccfe19b1e39d08) 2026-12-26 — Merge pull request #299 from Repere0/feat/intercos-competences
 - [`1f8b66f`](https://github.com/Repere0/Repere-Citoyen/commit/1f8b66fb948aaa662cd4b93409ad83da952556d9) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`6bdc267`](https://github.com/Repere0/Repere-Citoyen/commit/6bdc26716ae30c9d08dffe474075e3aef3efc30b) 2026-12-26 — Merge pull request #298 from Repere0/feat/rapports-deputes
@@ -40,6 +42,4 @@ genere: true
 - [`d2b8816`](https://github.com/Repere0/Repere-Citoyen/commit/d2b88165f39db58fa7515fb692eec681040c028c) 2026-12-26 — Merge pull request #296 from Repere0/feat/deliberations-territoire
 - [`5de20d7`](https://github.com/Repere0/Repere-Citoyen/commit/5de20d7e79f92ac150928964aa0189d50b51aaf7) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`8dd4eb8`](https://github.com/Repere0/Repere-Citoyen/commit/8dd4eb830a9db9e631934309c3fac2b5b951804f) 2026-12-26 — Collecte du 26/12/2026
-- [`c8b2d83`](https://github.com/Repere0/Repere-Citoyen/commit/c8b2d83864a38ef148454f0b202dd37ec4af2685) 2026-12-26 — Calendrier : jours de 45 px au téléphone ; [[0041-extraction-par-ia-au-build|ADR 0041]] proposée ; AI-WORKSHOP relu
-- [`5ad70b7`](https://github.com/Repere0/Repere-Citoyen/commit/5ad70b78c5aaba35c2b9b93268cbd54c2c26381f) 2026-12-25 — Délibérations : lire Grand Paris Seine Ouest et Longjumeau
 
