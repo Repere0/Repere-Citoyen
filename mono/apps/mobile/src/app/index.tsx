@@ -40,7 +40,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { RappelElection } from "../ui/rappel-election";
 import { DatePublication } from "../ui/fraicheur";
 import { DernieresPublications } from "../ui/dernieres-publications";
-import { phrasesMoyenne, titreEcart, useMoyenneDepenses } from "../lib/moyenne";
+import { finDePhrase, medianeDeSaTaille, phrasesMoyenne, titreEcart, useMoyenneDepenses } from "../lib/moyenne";
 import { contourFaible, SEGMENT_MIN, useCouleurVote } from "../lib/couleur-vote";
 import { AvecPicto } from "../ui/picto";
 import { libelleGroupe } from "../ui/badge-groupe";
@@ -752,7 +752,7 @@ export default function Accueil() {
                     <View testID="synthese-commune" style={{ gap: 2, minHeight: comparaison || (argentLu && !argent) ? 0 : HAUTEUR_SYNTHESE }}>
                       {argent ? <>
                         <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>
-                          {argent.pop ? `${argent.pop.toLocaleString("fr-FR")}\u00a0habitants. ` : ""}En {argent.an}, la commune a dépensé <Text style={{ fontFamily: POLICE.texteGras }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text> par habitant{comparaison && !comparaison.absente && comparaison.ecart ? `, ${comparaison.ecart.replace(/ %/, "\u00a0%")} par rapport à la médiane des communes de sa taille` : ""}.
+                          {argent.pop ? `${argent.pop.toLocaleString("fr-FR")}\u00a0habitants. ` : ""}En {argent.an}, {cible.insee === "75056" ? "la Ville, à la fois commune et département," : "la commune"} a dépensé <Text style={{ fontFamily: POLICE.texteGras }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text> par habitant{comparaison && !comparaison.absente ? finDePhrase(comparaison, argent.depenses, medianeDeSaTaille(moyenne, { insee: cible.insee, pop: argent.pop })) : ""}.
                         </Text>
                         <Text style={TYPO.micro}>{`OFGL, comptes ${argent.an}${comparaison && !comparaison.absente && comparaison.ecart ? " · écart : calcul Repère" : ""}`}</Text>
                       </> : argentLu ? <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>Ses comptes ne permettent pas de dire combien elle dépense par habitant.</Text> : null}
@@ -804,7 +804,7 @@ export default function Accueil() {
                       <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
                     </Pressable>
                     </View>
-                    <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
+                    <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} court={nomRetenue.length > 14 ? "Voir ce qui se passe" : undefined} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
                 ) : null}

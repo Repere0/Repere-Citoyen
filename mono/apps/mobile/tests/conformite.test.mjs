@@ -118,9 +118,10 @@ test("les documents de soumission ne contiennent pas de remplissage", () => {
 });
 
 test("l'entrée d'écran dure entre 100 et 300 ms (règle des animations)", () => {
-  const t = fs.readFileSync(path.join(MOBILE, "src", "ui", "entree.tsx"), "utf8");
-  const m = /duration:\s*(\d+)/.exec(t);
-  assert.ok(m, "durée absente de src/ui/entree.tsx");
+  /* 26/12/2026 : la durée est dans theme.ts (DUREE.entree) ; l'écran doit bien s'en servir. */
+  assert.match(fs.readFileSync(path.join(MOBILE, "src", "ui", "entree.tsx"), "utf8"), /duree = DUREE\.entree/, "entree.tsx ne lit plus DUREE.entree");
+  const m = /DUREE = \{[^}]*entree:\s*(\d+)/.exec(fs.readFileSync(path.join(MOBILE, "src", "lib", "theme.ts"), "utf8"));
+  assert.ok(m, "durée d'entrée absente de src/lib/theme.ts");
   const ms = Number(m[1]);
   assert.ok(ms <= 300, `durée ${ms} ms : plus de 300 ms`);
   assert.ok(ms >= 100, `durée ${ms} ms : moins de 100 ms`);

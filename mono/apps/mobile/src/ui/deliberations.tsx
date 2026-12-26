@@ -161,7 +161,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
           <TitreDepliable texte={d.sujet} style={TYPO.corps} />
           {/* La date et le lien sur une même ligne (09/12/2026 : 1 092 px pour la section au téléphone, trop haut). */}
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: PAS * 3 }}>
-            <Text style={TYPO.micro}>{dateFr(d.date)}{d.numero ? ` · n° ${d.numero}` : ""}</Text>
+            <Text style={TYPO.micro}>{dateFr(d.date)}{d.numero && !/^[0-9a-f]{8}-/i.test(d.numero) ? ` · n° ${d.numero}` : ""}</Text>
             {d.lien_source ? <LienFleche inline gras testID="deliberation-acte" texte="Voir l'acte" onPress={() => { ouvrirLien(d.lien_source); }} />
               : d.jeu ? <LienFleche inline gras testID="deliberation-jeu" texte="Le jeu de données" onPress={() => { ouvrirLien(d.jeu); }} /> : null}
           </View>

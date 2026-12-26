@@ -79,7 +79,7 @@ export function titreEcart(valeur: number, m: Moyenne, { insee, pop }: { insee: 
 /* V10.1 P1-4 (décision du porteur du 15/12/2026) : la comparaison se fait à la médiane des communes de la MÊME strate
    de population (DGCL), plus à la médiane brute de la région. Sans médiane de strate (moins de 5 communes, Paris) :
    `absente` porte la phrase vraie, et aucun chiffre n'est comparé (invariant 5). Une seule règle : @repere/core. */
-export type PhrasesComparaison = { court: string; ecart: string; position: string; rapport: string; note: string; absente?: string; lecture?: string };
+export type PhrasesComparaison = { court: string; ecart: string; position: string; rapport: string; note: string; absente?: string; lecture?: string; multiple?: string };
 export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee, pop }: { insee: string | null; pop: number | null }): PhrasesComparaison | null {
   /* Fichier publié avant les strates (la collecte ne l'a pas encore refait) : rien plutôt qu'une phrase fausse
      (« moins de 5 communes ») ou un repli sur la médiane brute. */
@@ -88,7 +88,7 @@ export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee,
   const p = phrasesStrate(nom, valeur, s ? { ...s, an: m.an, region: m.region } : null, { insee, pop, region: m.region }) as Partial<PhrasesComparaison> & { absente?: string };
   /* 26/12/2026 (porteur) : la phrase qui ouvre l'écran du budget, avant tout graphique. */
   const lecture = s && !p.absente ? `contre une médiane de ${s.mediane.toLocaleString("fr-FR")} € pour les communes ${s.strate.libelle} d'Île-de-France` : "";
-  return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : ({ ...p, lecture } as PhrasesComparaison);
+  return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : ({ ...p, lecture, multiple: s && valeur / s.mediane >= 2 ? `soit ${fr1(Math.round((valeur / s.mediane) * 10) / 10)}\u00a0fois cette médiane` : undefined } as PhrasesComparaison);
 }
 
 /* La comparaison en une phrase, sous le chiffre de « Ma commune » (porteur, 26/12/2026). « Plus », « moins », « comme » (ADR 0002), jamais un adjectif. */
@@ -97,5 +97,14 @@ export function phraseComparaison(valeur: number, m: Moyenne | null, o: { insee:
   if (!s || !m) return null;
   const p = phrasesMoyenne("", valeur, m, o), e = Math.round(valeur - s.mediane), med = `${s.mediane.toLocaleString("fr-FR")}\u00a0€`;
   if (!p || p.absente) return null;
-  return e === 0 ? `Comme la médiane des communes de sa taille (calcul Repère).` : `${e > 0 ? "Plus" : "Moins"} que la médiane des communes de sa taille : ${med}, soit ${p.ecart.replace(/ %/, "\u00a0%")} (calcul Repère).`;
+  return e === 0 ? `Comme la médiane des communes de sa taille (calcul Repère).` : `${e > 0 ? "Plus" : "Moins"} que la médiane des communes de sa taille : ${med}, soit ${ecartLisible(p.ecart, valeur / s.mediane)} (calcul Repère).`;
 }
+
+/* « +705 % » ne se lit pas (Roissy-en-France, vu en ligne le 26/12/2026) : à partir du double, on écrit le nombre de fois. */
+export const ecartLisible = (ecart: string, rapport: number) => (rapport >= 2 ? `${fr1(Math.round(rapport * 10) / 10)}\u00a0fois cette médiane` : ecart.replace(/ %/, "\u00a0%"));
+export function finDePhrase(comparaison: { ecart: string } | null, depenses: number, mediane: number | null): string {
+  if (!comparaison?.ecart || !mediane) return "";
+  const rapport = depenses / mediane;
+  return rapport >= 2 ? `, soit ${fr1(Math.round(rapport * 10) / 10)}\u00a0fois la médiane des communes de sa taille` : `, ${comparaison.ecart.replace(/ %/, "\u00a0%")} par rapport à la médiane des communes de sa taille`;
+}
+export const medianeDeSaTaille = (m: Moyenne | null, o: { insee: string | null; pop: number | null }) => (m && m.strates ? (medianeDeStrate({ strates: m.strates }, o.pop, o.insee) as { mediane: number } | null)?.mediane ?? null : null);

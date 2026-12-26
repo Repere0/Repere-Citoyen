@@ -37,12 +37,12 @@ export function LienFleche({ texte, onPress, icone, etiquette, role = "link", te
   );
 }
 
-export function BoutonContour({ texte, onPress, testID }: { texte: string; onPress: () => void; testID?: string }) {
+export function BoutonContour({ texte, court, onPress, testID }: { texte: string; /* Affiché à la place d'un texte qui prendrait deux lignes ; le nom accessible reste entier et le contient. */ court?: string; onPress: () => void; testID?: string }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={texte} testID={testID}
       style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
-        paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1.5, borderColor: couleurs.encre, backgroundColor: "transparent", ...enfonce(pressed) })}>
-      <Text style={[TYPO.reponse, { color: couleurs.encre }]}>{texte}</Text>
+        paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, maxWidth: "100%", borderRadius: RAYON.pastille, borderWidth: 1.5, borderColor: couleurs.encre, backgroundColor: "transparent", ...enfonce(pressed) })}>
+      <Text style={[TYPO.reponse, { color: couleurs.encre, flexShrink: 1 }]}>{court ?? texte}</Text>
       <View accessible={false} importantForAccessibility="no-hide-descendants"><Text style={[TYPO.reponse, { color: couleurs.encre }]}>→</Text></View>
     </Pressable>
   );

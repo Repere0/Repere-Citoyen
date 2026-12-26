@@ -139,7 +139,7 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
   return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
       {/* V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
+      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{p.multiple ? `, ${p.multiple}` : ` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
         {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
             (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
         <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>

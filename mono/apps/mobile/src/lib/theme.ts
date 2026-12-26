@@ -59,7 +59,7 @@ export const ECHELLE_TYPO = [12, 14, 16, 20, 28, 40] as const;
    - eteint : un bouton qui ne répond pas, toujours dit aussi par aria-disabled ;
    - attenue : ce qui passe au second plan et reste à lire, 4,5:1 au moins (tests/theme.test.mjs) ;
    - retrait : un dessin écarté par un choix, jamais un texte. */
-export const ETAT = { enfonce: 0.85, echelleEnfonce: 0.97, eteint: 0.5, attenue: 0.85, retrait: 0.2 } as const;
+export const ETAT = { enfonce: 0.85, echelleEnfonce: 0.985, eteint: 0.38, attenue: 0.85, retrait: 0.2 } as const;
 export const RAYON = { carte: 16, bloc: 12, pastille: 999 } as const; /* Polish (25/11/2026) : un seul arrondi de carte, 16 (rounded-2xl). */
 
 /* DA premium (07/11/2026, décision du porteur) : Manrope pour les titres, DM Sans pour le
@@ -98,7 +98,9 @@ export const POLICES_PAR_MODE: Readonly<Record<Mode, Polices>> = {
 /* Durée des apparitions : courte, pour ne jamais retarder la lecture. */
 /* Vague 3 de l'audit UI (17/11/2026) : 300 ms au plus pour une transition (apparition 520 -> 240, remplissage 500 -> 300).
    Gardé par tests/echelle.test.mjs. Le mouvement réduit les supprime toutes (ui/mouvement.ts). */
-export const DUREE = { apparition: 240, remplissage: 300 } as const;
+/* 26/12/2026 (porteur) : une seule courbe, jamais de ressort. entree : un écran ou une fiche ; onglet : le contenu qui change. */
+export const COURBE = [0.2, 0, 0, 1] as const;
+export const DUREE = { entree: 180, onglet: 150, apparition: 240, remplissage: 300 } as const;
 
 /* ---- LE THÈME COURANT ------------------------------------------------- */
 
