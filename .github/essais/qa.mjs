@@ -1,7 +1,9 @@
 import { createRequire } from "node:module"; const { chromium } = createRequire(process.cwd() + "/")("playwright"); const B = "https://repere-enq.pages.dev";
-const D = (await (await fetch(B + "/data/deputes.json")).json()).deputes; const L = Object.entries(D).filter(([k]) => /^(099|99|ZZ)/.test(k)); console.log("S1 hors de France", L.length, L.slice(0, 2).map(([k, d]) => k + " " + d.nom).join(", "));
-const n = await chromium.launch(), c = await n.newContext({ viewport: { width: 390, height: 844 } }); await c.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenom: "T", prenomRepondu: true, animationsReduites: true })));
-const p = await c.newPage();
-for (const [k, d] of L.slice(0, 2)) { await p.goto(`${B}/annuaire-fiche?${new URLSearchParams({ ref: d.acteurRef, nom: d.prenom + " " + d.nom, dep: k.split("-")[0], fonction: "Député", lieu: "Français de l'étranger" })}`, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(6000);
- const r = await p.evaluate(() => { const a = [...document.querySelectorAll("[aria-label^='Portrait']")][0]; return { portrait: a?.getAttribute("aria-label"), texte: a?.textContent, images: a ? a.querySelectorAll("img").length : -1, cassees: [...document.images].filter(i => i.complete && !i.naturalWidth).length }; }); console.log("S1", k, d.nom, JSON.stringify(r)); await p.screenshot({ path: `cap/depute-${k}.png`, clip: { x: 0, y: 0, width: 390, height: 420 } }); }
-await n.close();
+const n = await chromium.launch(), c = await n.newContext({ viewport: { width: 390, height: 844 } }); await c.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "T", prenomRepondu: true, animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", v: "77288" })); });
+const p = await c.newPage(), er = []; p.on("pageerror", e => er.push(String(e).slice(0, 150)));
+const lire = async (u, t = 5000) => { await p.goto(B + u, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(t); return (await p.locator("body").innerText()).replace(/\s+/g, " "); };
+let t = await lire("/actus"); console.log("S1 /actus mène à", p.url());
+for (const u of ["/", "/chez-vous", "/pour-vous", "/tableau-de-bord", "/semaine"]) { t = await lire(u); console.log("S1", u, "mot Actualités :", /Actualités/.test(t), "| lien actus :", await p.locator('a[href*="actus"]').count(), "|", (t.match(/Dernière collecte réussie[^.]*\./) || [""])[0]); }
+t = await lire("/charte-de-refus"); console.log("S1 charte", /10\.? ?un fil d'actualité/.test(t), /onzième point/i.test(t));
+const e = await fetch(B + "/data/etat-donnees.json").then(r => r.json()); console.log("S1 données", JSON.stringify(e).slice(0, 160)); const a = await fetch(B + "/data/actus-hebdo.json"); console.log("S1 actus-hebdo", a.status, a.headers.get("content-type"));
+console.log("S1 erreurs", er.length, er.join(" | ")); await n.close();
