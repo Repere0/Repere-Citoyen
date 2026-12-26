@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#308](https://github.com/Repere0/Repere-Citoyen/pull/308) Phase de test de janvier : protocole, appareils, barre de sortie, audit des fiches d'élus
+- (rien)
 
 ### Issues ouvertes
 
@@ -27,9 +27,14 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6bb21b3`](https://github.com/Repere0/Repere-Citoyen/commit/6bb21b3ad4a65e04d7c9921f3b5c25ee9053887b) 2026-12-26 — Merge pull request #308 from Repere0/docs/phase-test
+- [`c10ce53`](https://github.com/Repere0/Repere-Citoyen/commit/c10ce5376cc0f9c690f7230b5f7d5217ab008157) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`2eab555`](https://github.com/Repere0/Repere-Citoyen/commit/2eab555e2bdd0c1b03c0f12181205d48de2f563c) 2026-12-26 — Collecte du 26/12/2026
 - [`21f56a4`](https://github.com/Repere0/Repere-Citoyen/commit/21f56a47a2522cc398502ca42de2e4a812cb87ff) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`c409f6c`](https://github.com/Repere0/Repere-Citoyen/commit/c409f6c2cc10389b2b7720f68b43425e9fdbf96b) 2026-12-26 — Merge pull request #307 from Repere0/data/deliberations-classeurs
+- [`f4298a9`](https://github.com/Repere0/Repere-Citoyen/commit/f4298a90cc62869f60243a1cd446fa1028ac7dac) 2026-12-26 — Barre de sortie : l'éditeur est décrit par les mentions légales seules
+- [`96d4d3a`](https://github.com/Repere0/Repere-Citoyen/commit/96d4d3a2238acf330a093c11dd67681f40940e21) 2026-12-26 — Phase de test : protocole, contrôle sur appareils, barre de sortie, responsable des corrections
+- [`c580a3b`](https://github.com/Repere0/Repere-Citoyen/commit/c580a3b3dd165b9411eecc56450c85f0a3545e2d) 2026-12-26 — Audit des fiches d'élus : un rapport par personne, sans compter les votes
 - [`603d44f`](https://github.com/Repere0/Repere-Citoyen/commit/603d44f3683bd1f2759d410349e9ef242898e425) 2026-12-26 — Villejuif et Le Pré-Saint-Gervais : rattachés par la zone du jeu, comme avant
 - [`d9685ca`](https://github.com/Repere0/Repere-Citoyen/commit/d9685ca8baac424a76414042a0610a6e5548aacd) 2026-12-26 — Délibérations : les sept communes trouvées par recherche automatique sont inscrites au registre
 - [`934e8c0`](https://github.com/Repere0/Repere-Citoyen/commit/934e8c0e5ea6d4f55638aeb44691414179bc33f9) 2026-12-26 — Délibérations : licence par commune, titre exact, classeurs bornés (relecture indépendante)
@@ -37,9 +42,4 @@ genere: true
 - [`bb898f6`](https://github.com/Repere0/Repere-Citoyen/commit/bb898f6796d1e1005e3525f74bce0b8c3ca9a84c) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`9945d3a`](https://github.com/Repere0/Repere-Citoyen/commit/9945d3ad0d5a09da46eeed06ad993f10774721e3) 2026-12-26 — Merge pull request #306 from Repere0/docs/gouvernance-decisions
 - [`7560fb0`](https://github.com/Repere0/Repere-Citoyen/commit/7560fb023df59f68bd1f78702166cec0bf64cb10) 2026-12-26 — Le test des classeurs est lancé aussi par le contrôle Mobile
-- [`14d6311`](https://github.com/Repere0/Repere-Citoyen/commit/14d63111dc4cd35eea1d49df45236f34d9560be6) 2026-12-26 — Délibérations : Les Lilas, Roissy-en-Brie, et Rambouillet jusqu'en 2026
-- [`9284c0d`](https://github.com/Repere0/Repere-Citoyen/commit/9284c0de9128667a6858e5f8d8750f8cdbc8a4e0) 2026-12-26 — Gouvernance : pages Gouvernance et Convention, responsable des corrections, [[0041-extraction-par-ia-au-build|ADR 0041]] acceptée
-- [`8ac1d94`](https://github.com/Repere0/Repere-Citoyen/commit/8ac1d94a08899fbf9606cc9f7bdc42ca47fd3c45) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`0f03561`](https://github.com/Repere0/Repere-Citoyen/commit/0f035611a206ea2594251292b43dd0ef0a2bd8bf) 2026-12-26 — Merge pull request #305 from Repere0/feat/cartes-et-quiz-de-page
-- [`fe5f67c`](https://github.com/Repere0/Repere-Citoyen/commit/fe5f67c414442f88c9fb308250d69850d23609c8) 2026-12-26 — Budget en grand texte : la phrase passe sous le chiffre, qui reste dans le premier écran
 
