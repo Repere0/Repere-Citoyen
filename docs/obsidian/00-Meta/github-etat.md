@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#300](https://github.com/Repere0/Repere-Citoyen/pull/300) Collecte : reprendre un envoi coupé, garder la dernière version d'une source en échec
 
 ### Issues ouvertes
 
@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c8ddff7`](https://github.com/Repere0/Repere-Citoyen/commit/c8ddff703a37068526afd8fb2cf86d343c5ae184) 2026-12-26 — Collecte du 26/12/2026
+- [`7ddfbba`](https://github.com/Repere0/Repere-Citoyen/commit/7ddfbba5d61271b267bf6094169db8adf2a717a4) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`bcf06f4`](https://github.com/Repere0/Repere-Citoyen/commit/bcf06f4cb4857b7851f1a160a28bcde7887067fa) 2026-12-26 — Collecte du 26/12/2026
 - [`2ce0685`](https://github.com/Repere0/Repere-Citoyen/commit/2ce06851db39774a6b77ff41d484fde42a83f106) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`3fd2507`](https://github.com/Repere0/Repere-Citoyen/commit/3fd250715928ace14a53395265ccfe19b1e39d08) 2026-12-26 — Merge pull request #299 from Repere0/feat/intercos-competences
@@ -40,6 +42,4 @@ genere: true
 - [`bbb6555`](https://github.com/Repere0/Repere-Citoyen/commit/bbb65558c9cc5cbf077641c3ff988103ed921e19) 2026-12-26 — Merge pull request #297 from Repere0/fix/petits-points-26-12
 - [`633caf7`](https://github.com/Repere0/Repere-Citoyen/commit/633caf71d16ea49118446235585b75ceb7c15bb8) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`d2b8816`](https://github.com/Repere0/Repere-Citoyen/commit/d2b88165f39db58fa7515fb692eec681040c028c) 2026-12-26 — Merge pull request #296 from Repere0/feat/deliberations-territoire
-- [`5de20d7`](https://github.com/Repere0/Repere-Citoyen/commit/5de20d7e79f92ac150928964aa0189d50b51aaf7) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`8dd4eb8`](https://github.com/Repere0/Repere-Citoyen/commit/8dd4eb830a9db9e631934309c3fac2b5b951804f) 2026-12-26 — Collecte du 26/12/2026
 
