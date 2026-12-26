@@ -49,7 +49,7 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
   /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
   /* 10/12/2026 (porteur) : Réglages et Soutenir passent dans le menu « Options » (tests/design-system-v3-web.mjs). */
-  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Outils"]), "les huit destinations dans l'ordre, Réglages et Soutenir dans Options : " + entrees.join(", "));
+  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Le calendrier", "Quiz", "Démarches"]), "les huit destinations dans l'ordre, Réglages et Soutenir dans Options : " + entrees.join(", "));
   verifier(await page.getByTestId("hero-logo").isVisible(), "première visite : le logo en tête");
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;

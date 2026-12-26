@@ -327,7 +327,8 @@ export default function QuiDecide() {
             nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
             niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
           </View>
-          <PastilleSource source={srcElus(r.srcElus ? { ...r.srcElus, url: r.srcElus.url || RNE_URL } : null)} />
+          {/* 26/12/2026 : le corps passe à 17 px ; la pastille reprend le blanc de sa zone tactile, la page reste sous 1 950 px. */}
+          <View style={{ marginTop: -PAS * 3 }}><PastilleSource source={srcElus(r.srcElus ? { ...r.srcElus, url: r.srcElus.url || RNE_URL } : null)} /></View>
           {/* 12/11/2026 (porteur) : le préfet est une carte comme les autres élus ; la source et le contrôle
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}

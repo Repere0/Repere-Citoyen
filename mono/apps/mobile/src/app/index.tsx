@@ -219,14 +219,14 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
    plein mot ; le Sénat, nom court, cède sa place. */
 const INSTITUTIONS: { ouvrir: () => void; texte: string; badge?: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap; testID: string; part: number }[] = [
   /* 09/11/2026 (porteur) : la tuile ouvre la page de la présidentielle ; le guide « Ma voix » y est à un geste. */
-  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle", badge: "2027", etiquette: "Présidentielle 2027 : comprendre, voter, vérifier", icone: "flag", testID: "acces-presidentielle", part: 1.25 },
-  { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "an" } }), texte: "Assemblée nationale", etiquette: "Assemblée nationale : les députés et les votes publics", icone: "business", testID: "acces-an", part: 1.25 },
+  { ouvrir: () => router.push("/presidentielle-2027"), texte: "Présidentielle", badge: "2027", etiquette: "Présidentielle 2027 : comprendre, voter, vérifier", icone: "flag", testID: "acces-presidentielle", part: 1.4 },
+  { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "an" } }), texte: "Assemblée nationale", etiquette: "Assemblée nationale : les députés et les votes publics", icone: "business", testID: "acces-an", part: 1.15 },
   { ouvrir: () => router.push({ pathname: "/scrutins", params: { chambre: "senat" } }), texte: "Sénat", etiquette: "Sénat : les sénateurs, leurs groupes et leurs commissions", icone: "library", testID: "acces-senat", part: 0.8 },
 ];
 const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: keyof typeof Ionicons.glyphMap }[] = [
   { ouvrir: () => router.push("/elus"), texte: "Trouver mes élus", etiquette: "Trouver mes élus : l'annuaire des élus, du maire au Parlement", icone: "people" },
   /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui »). */
-  { ouvrir: () => router.push("/outils"), texte: "Outils", etiquette: "Outils : les services publics et démarches utiles", icone: "apps" },
+  { ouvrir: () => router.push("/outils"), texte: "Démarches", etiquette: "Démarches : les services publics utiles", icone: "apps" },
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
   { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : ouvrir le quiz", icone: "school" },
 ];
@@ -780,7 +780,7 @@ export default function Accueil() {
                     {/* 23/12/2026 (porteur : plus de visibilité, « sans nouveau bloc », ADR 0026 inchangée) : une ligne. Toujours
                         là : le compte s'ajoute quand il est lu, rien ne bouge. Zéro projet : Finances le dit avec sa source. */}
                     <Pressable testID="projets-accueil" accessibilityRole="link" onPress={() => { choisir({ dep: departementDe(retenue.c) || retenue.d, insee: retenue.c, nom: nomRetenue }); router.push({ pathname: "/finances", params: nbProjets ? { detail: "1", liste: "projets" } : { detail: "1" } }); }}
-                      accessibilityLabel={`Projets aidés par l'État à ${nomRetenue}${nbProjets ? ` (${nbProjets})` : ""}. Ouvrir Finances`}
+                      accessibilityLabel={`Projets aidés par l'État à ${nomRetenue}${nbProjets ? ` (${nbProjets})` : ""}. Ouvrir le budget`}
                       style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                       <View style={{ width: 32, alignItems: "center" }}><Ionicons name="construct-outline" size={20} color={D.encre} accessible={false} importantForAccessibility="no" /></View>
                       <Text style={[TYPO.note, { flex: 1, color: D.encre }]}>{`Projets aidés par l'État${nbProjets ? ` (${nbProjets})` : ""}`}</Text>

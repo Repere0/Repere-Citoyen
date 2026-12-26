@@ -48,7 +48,7 @@ const reperes = page => page.evaluate(() => {
   const page = await ctx.newPage();
   /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Aujourd'hui ». */
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
-  for (const onglet of ["Aujourd'hui", "Finances", "Outils"]) {
+  for (const onglet of ["Aujourd'hui", "Budget", "Démarches"]) {
     if (onglet !== "Aujourd'hui") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
     const r = await reperes(page);
     verifier(r.mains === 1 && r.navOnglets, `${onglet} : un main visible (${r.mains}) et la barre des rubriques dans un repère navigation (${r.navOnglets})`);

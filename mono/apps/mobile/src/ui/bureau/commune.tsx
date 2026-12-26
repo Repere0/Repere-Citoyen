@@ -184,9 +184,9 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               {budget.chiffres.map((c, i) => <Chiffre key={c.cle} cle={c.cle} titre={c.titre} valeur={c.valeur} phrase={c.phrase} heros={i === 0 && c.cle === "depenses"}
                 tendance={c.cle === "depenses" ? budget.tendance : null} />)}
               {budget.manque ? (
-                <Pressable testID="chiffre-manquant" onPress={() => router.push({ pathname: "/finances", params: { detail: "1" } })} accessibilityRole="link" accessibilityLabel={`${budget.manque} Voir Finances`}
+                <Pressable testID="chiffre-manquant" onPress={() => router.push({ pathname: "/finances", params: { detail: "1" } })} accessibilityRole="link" accessibilityLabel={`${budget.manque} Voir le budget`}
                   style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]}>
-                  <Text style={TYPO.corps}>{budget.manque} <Text style={TYPO.lien}>Voir Finances</Text></Text>
+                  <Text style={TYPO.corps}>{budget.manque} <Text style={TYPO.lien}>Voir le budget</Text></Text>
                 </Pressable>
               ) : null}
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>

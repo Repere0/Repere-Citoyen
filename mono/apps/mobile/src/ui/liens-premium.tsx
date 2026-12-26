@@ -27,8 +27,8 @@ export function BoutonContour({ texte, onPress, testID }: { texte: string; onPre
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={texte} testID={testID}
       style={({ pressed }) => ({ minHeight: CIBLE, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: PAS * 2,
         paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille, borderWidth: 1.5, borderColor: couleurs.encre, backgroundColor: "transparent", ...enfonce(pressed) })}>
-      <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.titre }]}>{texte}</Text>
-      <View accessible={false} importantForAccessibility="no-hide-descendants"><Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.titre }]}>→</Text></View>
+      <Text style={[TYPO.reponse, { color: couleurs.encre }]}>{texte}</Text>
+      <View accessible={false} importantForAccessibility="no-hide-descendants"><Text style={[TYPO.reponse, { color: couleurs.encre }]}>→</Text></View>
     </Pressable>
   );
 }

@@ -20,7 +20,7 @@ export const PAGES: Page[] = [
   { chemin: "/elections", titre: "Élections", detail: "Les dates, l'inscription, la procuration", cles: "elections voter vote inscription liste electorale procuration bureau carte electorale date", icone: "calendar-outline" },
   { chemin: "/dictionnaire", titre: "Dictionnaire citoyen", detail: "Les mots de la vie publique", cles: "dictionnaire definition mots lexique", icone: "book-outline" },
   { chemin: "/quiz", titre: "Quiz", detail: "Culture civique", cles: "quiz culture civique", icone: "school-outline" },
-  { chemin: "/outils", titre: "Outils citoyens", detail: "Les services publics officiels", cles: "outils services publics demarches", icone: "apps-outline" },
+  { chemin: "/outils", titre: "Démarches", detail: "Les services publics officiels", cles: "outils services publics demarches", icone: "apps-outline" },
   { chemin: "/aides-consultations", titre: "Aides et consultations", detail: "Aides de la Région, projets de l'État à commenter", cles: "aides region bourse vehicule propre alarme bus formation consultation publique enquete avis", icone: "chatbox-ellipses-outline" },
   { chemin: "/demarches", titre: "Démarches de l'État", detail: "La liste de la DINUM, avec les adresses officielles", cles: "demarches passeport permis carte bourse formulaire administratif etat en ligne", icone: "document-text-outline" },
   { chemin: "/sources", titre: "Sources", detail: "D'où viennent les données", cles: "sources donnees licences", icone: "link-outline" },

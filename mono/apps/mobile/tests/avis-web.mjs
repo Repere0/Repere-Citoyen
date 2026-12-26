@@ -32,7 +32,7 @@ await menu.click();
 const choix = () => page.locator('[data-testid^="avis-theme-"][role="radio"]');
 verifier(await choix().count() === 8, `menu ouvert : huit pages au choix (${await choix().count()})`);
 verifier((await menu.boundingBox()).height >= 44, "menu : cible de 44 px au moins");
-await page.getByRole("radio", { name: "Finances" }).click();
+await page.getByRole("radio", { name: "Budget" }).click();
 verifier(await choix().count() === 0 && (await menu.innerText()).includes("Finances"), "le choix referme le menu et s'y lit");
 await page.getByTestId("avis-suivant").click();
 verifier((await page.getByTestId("avis-etape").innerText()).toLowerCase().includes("2 sur 3"), "étape 2 sur 3");

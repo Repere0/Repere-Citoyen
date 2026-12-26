@@ -45,7 +45,7 @@ export default function AidesConsultations() {
     <Page sansDate colonnes={false}>
       <Stack.Screen options={{ title: "Aides et consultations" }} />
       <View testID="aides-consultations" style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
-        <Question etiquette="Outils" question="Être aidé, donner son avis" />
+        <Question etiquette="Démarches" question="Être aidé, donner son avis" />
         {r === undefined ? <SquelettesListe n={4} /> : (
           <>
             <View testID="aides-region" style={{ gap: PAS * 2 }}>

@@ -49,7 +49,7 @@ for (const commune of ["Amponville", "Melun"]) {
   await page.waitForTimeout(800);
   const lus = [];
   lus.push(["Aujourd'hui", await lire(page)]);
-  for (const onglet of ["Qui décide", "Finances", "Calendrier", "Outils"]) {
+  for (const onglet of ["Qui décide", "Budget", "Calendrier", "Démarches"]) {
     await page.getByRole("tab", { name: new RegExp(onglet, "i") }).first().click();
     await page.waitForTimeout(2200);
     lus.push([onglet, await lire(page)]);
