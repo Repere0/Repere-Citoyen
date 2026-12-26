@@ -24,6 +24,7 @@ Règles de tenue :
 | Questions écrites | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/questions/questions_ecrites/Questions_ecrites.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | questions_ecrites |
 | Scrutins publics | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | scrutins_an |
 | Dossiers législatifs | Assemblée nationale | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip | JSON (zip) | Licence ouverte | quotidienne | Intégrée | dossiers_an |
+| Compétences des intercommunalités (BANATIC) | Ministère de l'Intérieur, DGCL | https://www.data.gouv.fr/datasets/base-nationale-sur-les-intercommunalites | XLSX (80 Mo) | Licence Ouverte 2.0 | relevé à la main, 26 décembre 2026 (outils/banatic_idf.py) | Intégrée | |
 | Plan de l'hémicycle | Assemblée nationale | https://www.assemblee-nationale.fr/dyn/vos-deputes/hemicycle | HTML officiel | à vérifier | à chaque recomposition | Intégrée | |
 | Sénateurs (base ODSEN) | Sénat | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv | CSV | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | senateurs |
 | Agenda du Sénat | Sénat | https://www.senat.fr/aglae/Global/ical.ics | iCalendar | à vérifier | quotidienne | Intégrée | |
