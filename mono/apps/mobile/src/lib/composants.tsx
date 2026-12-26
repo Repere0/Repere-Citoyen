@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ligneSource, motsDuTexte, CALCUL_REPERE } from "@repere/core";
 import { router } from "expo-router";
-import { ACCENTS, feuille, couleurs, CIBLE, PAS, RAYON, OMBRE, TYPO, type Echelon, POLICE } from "./theme";
+import { ACCENTS, feuille, couleurs, CIBLE, PAS, RAYON, OMBRE, surface, TYPO, type Echelon, POLICE } from "./theme";
 import { NIVEAU_NOM, pointEchelon } from "./niveaux";
 import { Pression } from "../ui/pression";
 import { enfonce } from "../ui/mouvement";
@@ -21,13 +21,17 @@ import { useBureau } from "./bureau";
 /* Refonte du 30/09/2026 : l'echelon se dit par un point de couleur devant l'etiquette.
    07/11/2026 (refonte globale, demande du porteur) : le filet de 4 px a gauche revient,
    couleur de l'echelon (ou `accent`) ; `onPress` rend toute la carte touchable (Pression). */
-export function Carte({ echelon, children, titre, onPress, etiquette, serree = false }: {
+export function Carte({ echelon, children, titre, onPress, etiquette, serree = false, compacte = false, niveau = 2 }: {
   echelon?: Echelon; children: ReactNode; titre?: string; onPress?: () => void; etiquette?: string;
   /* Marges réduites (22/12/2026) : une liste de jours fermés, au calendrier. */
   serree?: boolean;
+  /* 26/12/2026 : 16 px d'intérieur, 12 entre les éléments (accueil au téléphone). */
+  compacte?: boolean;
+  /* 26/12/2026 : 1 la réponse, 2 l'explication, 3 la source et la méthode (theme.ts, surface). */
+  niveau?: 1 | 2 | 3;
 }) {
   /* Décision du porteur, 10/11/2026 : aucun filet coloré à gauche ; le point et le nom de l'échelon suffisent. */
-  const style = [s.carte, { backgroundColor: couleurs.carte }, serree ? { paddingVertical: PAS * 2, paddingHorizontal: PAS * 4 } : null];
+  const style = [s.carte, surface(niveau), niveau === 3 ? { padding: PAS * 4 - 1, gap: PAS * 2, boxShadow: "none" } : null, compacte ? { padding: PAS * 4 - 1, gap: PAS * 3 } : null, serree ? { paddingVertical: PAS * 2 - 1, paddingHorizontal: PAS * 4 - 1 } : null];
   const corps = (
     <>
       {titre ? (
@@ -53,7 +57,7 @@ export function CarteQuestion({ echelon, question, reponse, children, pied, acti
   action?: { texte: string; onPress: () => void };
 }) {
   return (
-    <View style={[s.carte, { backgroundColor: couleurs.carte }]}>
+    <View style={[s.carte, surface(2)]}>
       <View style={s.carteTete}>
         <View style={[s.point, pointEchelon(echelon)]} />
         <Text style={s.carteTitre} {...niveauTitre(2)}>{question}</Text>
@@ -180,7 +184,7 @@ export function Bouton({ texte, onPress, discret, etiquette }: { texte: string; 
 
 const s = feuille(() => StyleSheet.create({
   /* Variante A : la surface se lit à sa teinte, sans filet ; 24 px d'intérieur (grille de 8). */
-  carte: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, padding: PAS * 6, gap: PAS * 4, ...OMBRE },
+  carte: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, padding: PAS * 6 - 1, gap: PAS * 4, ...OMBRE },
   carteTete: { flexDirection: "row", alignItems: "center", gap: PAS * 2 },
   point: { width: 10, height: 10, borderRadius: 5 },
   carteTitre: { ...TYPO.etiquette, flex: 1 },
@@ -199,7 +203,7 @@ const s = feuille(() => StyleSheet.create({
   /* En encre, souligne : la couleur de ville sur le gris d'une phrase d'absence
      faisait 4,38:1 (mesure du 30/09/2026), sous le seuil AA. */
   lienTexte: { fontSize: 16, color: couleurs.encre },
-  vide: { gap: PAS * 3, padding: PAS * 6, backgroundColor: couleurs.carte, borderRadius: RAYON.carte },
+  vide: { gap: PAS * 3, padding: PAS * 6 - 1, ...surface(2), borderRadius: RAYON.carte },
   bouton: {
     minHeight: CIBLE + 4, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 6, alignItems: "center", justifyContent: "center",
     backgroundColor: ACCENTS.autorite,

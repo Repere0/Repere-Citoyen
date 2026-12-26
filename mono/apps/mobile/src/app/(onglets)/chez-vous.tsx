@@ -41,6 +41,7 @@ import { Vide } from "../../lib/composants";
 import { QuestionRetenir } from "../../cartes/CarteMemoire";
 import { useSelection } from "../../lib/selection";
 import { useMeta } from "../../lib/meta";
+import { phraseComparaison, useMoyenneDepenses } from "../../lib/moyenne";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import {
   PROJETS_PAS_ARRIVES, projetsAucun,
@@ -78,6 +79,11 @@ import { PartageCommune } from "../../ui/partage/partage-commune";
 import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
+
+function Comparaison({ index, dep, an, valeur, insee, pop }: { index: Parameters<typeof useMoyenneDepenses>[0]; dep: string; an: string; valeur: number; insee: string; pop: number | null }) {
+  const phrase = phraseComparaison(valeur, useMoyenneDepenses(index, dep, an), { insee, pop });
+  return phrase ? <Text testID="comparaison-commune" style={TYPO.corps}>{phrase}</Text> : null;
+}
 
 export default function ChezVous() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -145,12 +151,6 @@ export default function ChezVous() {
              Le bandeau ne montre que le premier fait, tronqué ; un geste ouvre la page complète.
              V54 : zone tactile 44 px ; marges réduites (bandeau -> R1 : 4 px ; entre réponses : 2 px)
              pour que la troisième réponse reste à 843 px à 390 x 844 (BLOCAGES §58). */}
-          <View style={{ paddingBottom: PAS / 2 }}>
-            {/* 09/12/2026 (porteur, 22 h 10) : « Cette semaine » prend la place du « Repère du jour », qui passe dans
-                « Aller plus loin ». La carte entière, même réduite à 3 publications, portait l'accueil de Melun à 2 140 px
-                (plafond 1 688) : ici la même forme que l'ancien bandeau ; la liste et sa règle sont à un geste. */}
-            <BandeauSemaine insee={choix ? choix.insee : null} dep={d.dep} />
-          </View>
           {/* Pas d'étiquette « Votre commune » : le titre de la page est la commune, et la réponse héros doit tenir
              dans le premier écran. Les rubriques suivantes, elles, sont nommées (« Au Parlement », « Le pays »). */}
           {/* 1. QUI DECIDE, ET AVEC QUEL ARGENT — montant par habitant PUBLIE par
@@ -163,6 +163,7 @@ export default function ChezVous() {
                     il ne tenait plus dans la largeur et le « € » passait seul à la ligne. Le reste du texte, lui, grandit. */}
                 <ChiffreQuiCompte valeur={hab.depenses} etiquette={`${hab.depenses.toLocaleString("fr-FR")} euros`} style={[TYPO.chiffre, { fontSize: Math.min(TYPO.chiffre.fontSize * 1.75, 70), lineHeight: Math.min(TYPO.chiffre.lineHeight * 1.6, 72), letterSpacing: -2 }]}
                   suffixe={<Text style={{ fontSize: TYPO.chiffre.fontSize, color: couleurs.sourd }}>{"\u00a0"}€</Text>} />
+                {choix ? <Comparaison index={r.index} dep={d.dep} an={d.exercice.an} valeur={hab.depenses} insee={choix.insee} pop={populationExercice(d.exercice.ex)} /> : null}
                 {parts ? <BarreBudget parts={parts} /> : null}
               </View>}
               phrase={phraseDepensesParHabitant(nom, d.exercice.an, hab.depenses, d.exercice.ex)}
@@ -199,6 +200,14 @@ export default function ChezVous() {
               </Depli>
             </View>
           ) : null}
+
+          {/* 26/12/2026 (porteur) : la réponse d'abord. « Cette semaine » vient après elle ; quand rien n'est paru, la page ne s'ouvre plus sur un vide. */}
+          <View style={{ paddingBottom: PAS / 2 }}>
+            {/* 09/12/2026 (porteur, 22 h 10) : « Cette semaine » prend la place du « Repère du jour », qui passe dans
+                « Aller plus loin ». La carte entière, même réduite à 3 publications, portait l'accueil de Melun à 2 140 px
+                (plafond 1 688) : ici la même forme que l'ancien bandeau ; la liste et sa règle sont à un geste. */}
+            <BandeauSemaine insee={choix ? choix.insee : null} dep={d.dep} />
+          </View>
 
           {/* PARIS (13/11/2026) : la Ville entière ET le choix d'un arrondissement. 01/12/2026 : le choix vient APRÈS le chiffre
               de tout Paris, qui reste ainsi dans le premier écran (accueil en 2 écrans au plus). */}

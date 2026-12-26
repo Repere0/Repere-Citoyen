@@ -90,3 +90,12 @@ export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee,
   const lecture = s && !p.absente ? `contre une médiane de ${s.mediane.toLocaleString("fr-FR")} € pour les communes ${s.strate.libelle} d'Île-de-France` : "";
   return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : ({ ...p, lecture } as PhrasesComparaison);
 }
+
+/* La comparaison en une phrase, sous le chiffre de « Ma commune » (porteur, 26/12/2026). « Plus », « moins », « comme » (ADR 0002), jamais un adjectif. */
+export function phraseComparaison(valeur: number, m: Moyenne | null, o: { insee: string | null; pop: number | null }): string | null {
+  const s = m && m.strates ? (medianeDeStrate({ strates: m.strates }, o.pop, o.insee) as { mediane: number } | null) : null;
+  if (!s || !m) return null;
+  const p = phrasesMoyenne("", valeur, m, o), e = Math.round(valeur - s.mediane), med = `${s.mediane.toLocaleString("fr-FR")}\u00a0€`;
+  if (!p || p.absente) return null;
+  return e === 0 ? `Comme la médiane des communes de sa taille (calcul Repère).` : `${e > 0 ? "Plus" : "Moins"} que la médiane des communes de sa taille : ${med}, soit ${p.ecart.replace(/ %/, "\u00a0%")} (calcul Repère).`;
+}

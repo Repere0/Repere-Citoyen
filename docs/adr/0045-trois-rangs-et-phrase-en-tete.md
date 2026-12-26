@@ -1,0 +1,20 @@
+# ADR 0045 : trois rangs de surface, une phrase en tête, la commune dite une fois
+
+- Statut : acceptée (porteur, 26/12/2026, mandat de finition du 26 au 30 décembre)
+- Remplace : « juste les représentants et pas le budget » à l'accueil (16/12/2026, 20 h 38)
+
+## Décision
+
+1. **Trois rangs** (`surface(1|2|3)`, `lib/theme.ts`). 1 : la réponse de l'écran, filet marqué, une ou deux par écran. 2 : l'explication et les listes, filet discret. 3 : la source et la méthode, fond transparent. Le fond ne change pas ; les filets sont dans `palette.ts`.
+2. **Une phrase vraie en tête** : accueil, Ma commune, présidentielle, délibérations, projets aidés, calendrier. Calculée à l'affichage ; une date passée n'est jamais « prochaine ».
+3. **Accueil au téléphone** : l'en-tête nomme la commune et sert à en changer ; la carte répond sans redire le nom. Le champ s'ouvre en touchant le nom.
+
+## Ce qui a été demandé et n'est pas repris
+
+- « avec une dette maîtrisée » : un jugement (invariant 3).
+- « médiane Île-de-France » : la valeur est celle des communes de la même taille ; l'écran le dit.
+- Fonds `#0A0A0A` et `#151515` : la palette en place (`#09090B`, `#18181B`) est à quelques unités et ses contrastes sont mesurés.
+
+## Conséquence
+
+L'accueil passe de 1 325 à 1 018 px à 390 px de large ; au pire cas (360 px, alertes à choisir), 1 279 px pour un plafond de 1 280. Garde : `tests/lisibilite-web.mjs`.

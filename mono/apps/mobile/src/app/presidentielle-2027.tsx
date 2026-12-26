@@ -4,12 +4,13 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
-import { dateFr } from "@repere/core";
+import { dateFr, jourParis } from "@repere/core";
+import { aVenirAu, ECHEANCES_ELECTION } from "../lib/echeances";
 import DATES from "../lib/elections-dates.json";
 import HUB from "../lib/hub-2027.json";
 import { joursAvant, STATUT_DATES } from "../lib/elections";
 import type { SectionTexte } from "../lib/textes-publics";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, POLICE, RAYON, surface, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { LienFleche } from "../ui/liens-premium";
@@ -26,17 +27,20 @@ export default function Presidentielle2027() {
   useTheme();
   const [partie, setPartie] = useState(PARTIES[0].cle);
   const p = PARTIES.find(x => x.cle === partie) ?? PARTIES[0];
+  /* 26/12/2026 (porteur) : la page s'ouvre sur ce qui vient, calculé chaque jour ; une date passée ne reste jamais « prochaine ». */
+  const prochaine = aVenirAu(ECHEANCES_ELECTION, jourParis(new Date())).find(e => e.date);
   const dates = ([["Premier tour", DATES.tour1], ["Second tour", DATES.tour2]] as [string, string][]).filter(([, d]) => joursAvant(d) >= 0);
   return (
     <Page colonnes={false}>
       <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
       <View style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
+        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()) < "2027-04-01" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
         {dates.length ? (
           <View testID="hub-dates" style={{ gap: PAS * 3 }}>
             <View style={{ flexDirection: "row", gap: PAS * 3 }}>
               {dates.map(([l, d]) => (
-                <View key={l} role="group" accessible accessibilityLabel={`${l} : ${dateFr(d)}`} style={{ flex: 1, gap: 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+                <View key={l} role="group" accessible accessibilityLabel={`${l} : ${dateFr(d)}`} style={{ flex: 1, gap: 2, padding: PAS * 4, borderRadius: RAYON.bloc, ...surface(1) }}>
                   <Text style={TYPO.note}>{l}</Text>
                   <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: couleurs.encre }]}>{dateFr(d)}</Text>
                 </View>

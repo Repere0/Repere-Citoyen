@@ -15,7 +15,7 @@
 import { noterArrondissement } from "../lib/arrondissement";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { espacesFines } from "../ui/donnees";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
@@ -230,8 +230,10 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
   { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : ouvrir le quiz", icone: "school" },
 ];
-/* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
-const HAUTEUR_CARTE_COMMUNE = 212;
+/* Le contenu de la carte de la commune (phrase, élus, projets, bouton), mesuré à 390 et 412 px. */
+const HAUTEUR_CARTE_COMMUNE = 290;
+/* La phrase de la commune avec sa comparaison : quatre lignes et la source. Gardée tant que la comparaison n'est pas lue. */
+const HAUTEUR_SYNTHESE = 122;
 /* Cachan : budget, élus et délibérations publiés en données ouvertes ; un exemple complet, choisi pour cela seulement. */
 const EXEMPLE_COMMUNE = { insee: "94016", nom: "Cachan" };
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
@@ -269,6 +271,8 @@ export default function Accueil() {
   const [page, setPage] = useState(0);
   const [essai, setEssai] = useState(0);
   const [argent, setArgent] = useState<Argent | null>(null);
+  const [argentLu, setArgentLu] = useState(false);
+  const champ = useRef<ComponentRef<typeof TextInput>>(null);
   /* Le maire de la commune affichée, lu dans la même fiche que les comptes (RNE). */
   const [maire, setMaire] = useState<string | null>(null);
   /* 16/12/2026 (brief UI/UX, chantier 4) : le député de la commune, lu dans la même fiche (circonscription) et dans
@@ -430,7 +434,8 @@ export default function Accueil() {
         /* 27/11/2026 : sur les montants totaux, comme Finances (avant : par habitant, 1 € d'écart dans 46 communes). */
         repartition: repartitionDepenses(ex.ex),
       } : null);
-    }).catch(() => { if (vivant) setArgent(null); });
+      setArgentLu(true);
+    }).catch(() => { if (vivant) { setArgent(null); setArgentLu(true); } });
     return () => { vivant = false; };
   }, [index, cible.insee, cible.nom]);
   const exemple = cible === EXEMPLE;
@@ -669,19 +674,28 @@ export default function Accueil() {
                 </>
               ) : (
                 <>
-                  <Text style={s.bonjour} testID="bonjour" {...niveauTitre(1)}>{prenom ? `Bonjour ${prenom}` : "Bonjour"}</Text>
-                  {/* 16/12/2026 (porteur) : le slogan, une ligne fine sous « Bonjour ». */}
-                  <Text style={s.slogan} testID="slogan">La vie civique française, décodée.</Text>
+                  <Text style={s.bonjour} testID="bonjour" {...(nomRetenue ? {} : niveauTitre(1))}>{prenom ? `Bonjour ${prenom}` : "Bonjour"}</Text>
+                  {/* 26/12/2026 (porteur) : l'en-tête porte le choix de la commune, la carte porte la réponse ; « Melun » n'est plus écrit deux
+                      fois. Au téléphone, le champ s'ouvre en touchant le nom ; il prenait 66 px au-dessus de la réponse. */}
+                  {nomRetenue && retenue ? (
+                    <Pressable testID="selecteur-commune" onPress={() => (bureau ? champ.current?.focus() : setCherche(c => !c))} accessibilityRole="button" accessibilityState={{ expanded: bureau || champOuvert }} aria-expanded={bureau || champOuvert}
+                      accessibilityLabel={`${nomRetenue}, ${nomDep(departementDe(retenue.c) || retenue.d)} · Île-de-France, votre commune sur cet appareil. Chercher une commune`}
+                      style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", flexWrap: "wrap", columnGap: PAS * 2, alignSelf: "flex-start", ...enfonce(pressed) })}>
+                      <Text style={[TYPO.question, { color: D.encre }]} {...niveauTitre(1)}>{nomRetenue}</Text>
+                      <Ionicons name="chevron-down" size={20} color={D.encre} accessible={false} importantForAccessibility="no" />
+                      <Text style={[TYPO.note, { color: D.sourd }]}>{`${nomDep(departementDe(retenue.c) || retenue.d)} · Île-de-France`}</Text>
+                    </Pressable>
+                  ) : retenue && etat === ETATS.EN_COURS ? <View style={{ minHeight: CIBLE }} /> : <Text style={s.slogan} testID="slogan">La vie civique française, décodée.</Text>}
                 </>
               )}
             </View>
             {premiere && !bureau ? null : <Text style={s.titreCache}>Où habitez-vous ?</Text>}
             {/* Bureau : la recherche vit dans le bloc d'accueil (ui/bureau/hero.tsx), la même logique. */}
             <HeroBureau actif={bureau} logo={!retenue} compact={!!retenue}>
-            <View {...({ dataSet: { champ: "1" } } as object)} style={[s.champLigne, Platform.OS === "web" && ({ boxShadow: champActif ? `0 0 0 4px ${D.voile}` : OMBRE_INTERIEURE_CHAMP } as object),
+            {!bureau && !champOuvert ? null : <View {...({ dataSet: { champ: "1" } } as object)} style={[s.champLigne, Platform.OS === "web" && ({ boxShadow: champActif ? `0 0 0 4px ${D.voile}` : OMBRE_INTERIEURE_CHAMP } as object),
               champActif && Platform.OS === "web" && { borderColor: D.encre }, bureau && { minHeight: retenue ? 52 : 64, borderRadius: RAYON.bloc }]}>
               <Ionicons name="search" size={22} color={D.sourd} accessible={false} importantForAccessibility="no" style={{ marginRight: PAS * 2 }} />
-              <TextInput
+              <TextInput ref={champ}
                 value={filtre}
                 onChangeText={setFiltre}
                 onFocus={() => setChampActif(true)}
@@ -695,7 +709,7 @@ export default function Accueil() {
                 accessibilityLabel="Où habitez-vous ? Tapez le nom de votre commune"
                 style={s.champ}
               />
-            </View>
+            </View>}
             </HeroBureau>
             {/* 26/12/2026 (porteur) : sans commune, voir tout de suite ce que Repère montre. Rien n'est retenu sur l'appareil. */}
             {premiere && !recherchant ? (
@@ -732,13 +746,16 @@ export default function Accueil() {
                 {retenue && nomRetenue ? (
                   /* 09/12/2026 (porteur, « la zone est moche ») : plus d'en-tête en capitales sur deux lignes, ni de point ni
                      d'étiquette « Commune » qui redisait la même chose. Une ligne discrète, puis le nom en grand. */
-                  <Carte>
-                    {/* 16/12/2026 (accueil compact) : le nom de la commune en titre de section, la ligne d'aide en petit. Puis
-                        (brief UI/UX, chantier 4) : sur la même ligne que le nom quand il tient, pour faire place à « Vos élus »
-                        sous le plafond de 1 280 px (ADR 0026). */}
-                    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: PAS * 2 }}>
-                      <Text style={[TYPO.section, { color: D.encre }]} {...niveauTitre(2)}>{nomRetenue}</Text>
-                      <Text style={[TYPO.note, { color: D.sourd }]}>Votre commune, sur cet appareil</Text>
+                  <Carte niveau={1} compacte>
+                    {/* 26/12/2026 (porteur) : la phrase qui répond, sans redire le nom ; il est dans l'en-tête. Revient sur « pas de budget à l'accueil »
+                        (16/12, 20 h 38). La médiane est celle des communes de sa taille, jamais « de la région » ; aucun adjectif. */}
+                    <View testID="synthese-commune" style={{ gap: 2, minHeight: comparaison || (argentLu && !argent) ? 0 : HAUTEUR_SYNTHESE }}>
+                      {argent ? <>
+                        <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>
+                          {argent.pop ? `${argent.pop.toLocaleString("fr-FR")}\u00a0habitants. ` : ""}En {argent.an}, la commune a dépensé <Text style={{ fontFamily: POLICE.texteGras }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text> par habitant{comparaison && !comparaison.absente && comparaison.ecart ? `, ${comparaison.ecart.replace(/ %/, "\u00a0%")} par rapport à la médiane des communes de sa taille` : ""}.
+                        </Text>
+                        <Text style={TYPO.micro}>{`OFGL, comptes ${argent.an}${comparaison && !comparaison.absente && comparaison.ecart ? " · écart : calcul Repère" : ""}`}</Text>
+                      </> : argentLu ? <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>Ses comptes ne permettent pas de dire combien elle dépense par habitant.</Text> : null}
                     </View>
                     {/* 09/12/2026 (porteur, hotfix premium) : un bouton contour avec une flèche, plus une masse blanche. */}
                     {/* 16/12/2026 (porteur, option A puis 3 h 04 : « un budget informatif » plutôt que la part des salaires) : le
@@ -792,7 +809,7 @@ export default function Accueil() {
                   </Carte>
                 ) : null}
                 {/* La liste des communes n'est pas encore lue : la carte garde sa place, sans nom ni promesse. */}
-                {retenue && !nomRetenue && etat === ETATS.EN_COURS ? <Carte><View style={{ minHeight: HAUTEUR_CARTE_COMMUNE }} /></Carte> : null}
+                {retenue && !nomRetenue && etat === ETATS.EN_COURS ? <Carte niveau={1} compacte><View style={{ minHeight: HAUTEUR_CARTE_COMMUNE }} /></Carte> : null}
                 {/* 16/12/2026 (porteur) : 1. les institutions, en accès direct, avec ou sans commune. */}
                 <Animated.View testID="institutions" style={[s.institutions, { opacity: apparition, transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }] }]}>
                   {INSTITUTIONS.map(a => (

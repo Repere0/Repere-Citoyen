@@ -6,7 +6,7 @@ import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr, explicationBudget, mentionCalcul, mentionGeneration, mentionRelecture, mentionResume, PAS_DE_RESUME, resumeAffichable, resumeDesDossiers, resumePour } from "@repere/core";
 import { chargerResumesClairs } from "../lib/donnees";
-import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Vide } from "../lib/composants";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
@@ -20,7 +20,7 @@ export function ResumeClair({ resume, lienOfficiel }: { resume: Resume; lienOffi
     return <Vide icone="document-text-outline" titre={PAS_DE_RESUME} lien={lienOfficiel ? { texte: "Lire le texte officiel", url: lienOfficiel } : undefined} />;
   }
   return (
-    <View testID="resume-clair" style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+    <View testID="resume-clair" style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
       {/* 26/11/2026 (porteur) : l'étincelle dit, avant même la mention, que ce texte a été rédigé avec une IA. */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <Ionicons name="sparkles-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -67,7 +67,7 @@ export function BoutonExplication({ e }: { e: Explication }) {
         <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Pressable>
       {ouvert ? (
-        <View testID="explication" style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+        <View testID="explication" style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
           <Text style={[TYPO.corps, { color: couleurs.encre }]}>{e.texte}</Text>
           {e.mentions.map(m => <Text key={m} style={TYPO.micro}>{m}</Text>)}
           <Pressable onPress={() => ouvrirLien(e.url)} accessibilityRole="link"

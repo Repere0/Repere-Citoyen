@@ -45,7 +45,7 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   }
   const section = page.getByTestId("deliberations");
   await section.scrollIntoViewIfNeeded().catch(() => {});
-  verifier(await section.isVisible() && /Délibérations publiées/.test(await section.innerText()), `${nom} : la section « Délibérations publiées » est visible`);
+  verifier(await section.isVisible() && /Délibérations publiées|\d+ délibérations du conseil municipal publiées/.test(await section.innerText()), `${nom} : la section des délibérations publiées est visible`);
   const items = page.getByTestId("deliberation");
   const textes = await items.allInnerTexts();
   verifier(textes.length === 5, `${nom} : cinq délibérations (${textes.length})`);

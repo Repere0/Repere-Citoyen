@@ -10,7 +10,7 @@ import { dateFr, filtrerDemarches, statutDemarche } from "@repere/core";
 import { chargerDemarches } from "../lib/donnees";
 import { Vide } from "../lib/composants";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { useTheme } from "../lib/themeChoix";
 import { LienFleche } from "../ui/liens-premium";
@@ -66,7 +66,7 @@ export default function Demarches() {
               return (
                 <Pressable key={d.id} testID="demarche" onPress={() => ouvrirLien(d.url)} accessibilityRole="link" accessibilityLabel={`${d.nom}. ${detail}. Ouvre le site officiel`}
                   style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 3, paddingHorizontal: PAS * 4,
-                    borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+                    borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{d.nom}</Text>
                     <Text style={TYPO.note}>{detail}</Text>

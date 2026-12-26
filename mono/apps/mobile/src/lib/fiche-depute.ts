@@ -8,7 +8,7 @@ import { chargerDeputes } from "./donnees";
    « Aucune commune n'est choisie » : ce n'est pas une reponse a « qui est ce depute ». */
 export function ouvrirDepute(m: { ref: string; nom: string }, dep: string | undefined, fichier: { source: { producteur: string; licence: string; url?: string }; genere_le: string }, avecCommune: boolean) {
   if (avecCommune) {
-    return { pathname: "/elu" as const, params: { nom: m.nom, echelon: "france", niveau: "Assemblée nationale", role: "Député", institution: "Assemblée nationale" } };
+    return { pathname: "/elu" as const, params: { nom: m.nom, echelon: "france", niveau: "Assemblée nationale", role: "Députée ou député", institution: "Assemblée nationale" } };
   }
   return {
     pathname: "/annuaire-fiche" as const,

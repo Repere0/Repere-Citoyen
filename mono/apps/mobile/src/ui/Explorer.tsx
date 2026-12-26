@@ -10,7 +10,7 @@ import { AGREGAT_MEDIANE, THEMES_EXPLORATEUR, dateFr, de, deliberationsCommune, 
 import { chargerAgregatsRegionaux, chargerCatalogueScrutins, chargerDeliberations, chargerScrutinsIndex } from "../lib/donnees";
 import { phrasesMoyenne, type Moyenne } from "../lib/moyenne";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { FILET, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
@@ -31,7 +31,7 @@ function Puce({ texte, choisie, onPress }: { texte: string; choisie: boolean; on
   );
 }
 
-const carte = { gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait } as const;
+const carte = { gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 } as const;
 
 export function Explorer({ nom, insee, dep, fiche, index, source }: {
   nom: string; insee: string; dep: string; fiche: { comptes?: Record<string, unknown[]> } | null; index: Index; source: InfoSource | null;

@@ -108,6 +108,13 @@ export const TEINTES_PAR_MODE: Record<Mode, Record<Echelon, string>> = {
   sombre: { ville: "#272831", agglo: "#17262D", dept: "#302118", region: "#352035", france: "#1F1F22" },
 };
 
+/* LES TROIS NIVEAUX D'UNE SURFACE (porteur, 26/12/2026). Un vote solennel et une note de contexte se ressemblaient. Le fond ne change pas ; le filet dit
+   le rang : n1 la réponse que le lecteur vient chercher (une ou deux par écran), n2 l'explication ; le niveau 3 (sources, méthode) est transparent, avec
+   le filet n2. En sombre, n1 et n2 rendent sur la carte un blanc à 16 % et à 8 %. */
+export const FILET_NIVEAU_PAR_MODE: Record<Mode, { n1: string; n2: string }> = {
+  clair: { n1: "#A1A1AA", n2: "#E4E4E7" },
+  sombre: { n1: "#3F3F46", n2: "#27272A" },
+};
 export const NEUTRES_PAR_MODE: Record<Mode, Neutres> = { clair: NEUTRES_CLAIR, sombre: NEUTRES_SOMBRE };
 /* LE CLAIR DE L'ORDINATEUR (porteur, 08/12/2026, « bannis le marron/beige » ; ordinateur seulement, le téléphone clair
    validé ne bouge pas). Fond blanc pur, cartes Zinc-100 détachées par un filet Zinc-200, texte noir. Contrastes calculés
