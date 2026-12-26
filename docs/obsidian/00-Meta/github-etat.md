@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#299](https://github.com/Repere0/Repere-Citoyen/pull/299) Qui décide : ce que fait chaque intercommunalité
+- (rien)
 
 ### Issues ouvertes
 
@@ -27,7 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3fd2507`](https://github.com/Repere0/Repere-Citoyen/commit/3fd250715928ace14a53395265ccfe19b1e39d08) 2026-12-26 — Merge pull request #299 from Repere0/feat/intercos-competences
+- [`1f8b66f`](https://github.com/Repere0/Repere-Citoyen/commit/1f8b66fb948aaa662cd4b93409ad83da952556d9) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`6bdc267`](https://github.com/Repere0/Repere-Citoyen/commit/6bdc26716ae30c9d08dffe474075e3aef3efc30b) 2026-12-26 — Merge pull request #298 from Repere0/feat/rapports-deputes
+- [`347b74a`](https://github.com/Repere0/Repere-Citoyen/commit/347b74a6ae3a80785cfdc19496d5318fcf057f54) 2026-12-26 — Test de neutralité sur le texte rendu : 2027, candidats, historique, élections, Qui décide
+- [`417c0ce`](https://github.com/Repere0/Repere-Citoyen/commit/417c0cebdba788db338a4a0409a3b1a00a57d47b) 2026-12-26 — Qui décide : ce que fait chaque intercommunalité, et le nom du territoire dans la Métropole
 - [`81e70f5`](https://github.com/Repere0/Repere-Citoyen/commit/81e70f5933ae9d713a4bb1dcf8c051cbe67350a5) 2026-12-26 — Rapports : la page du dossier d'abord (68 liens essayés sur 68), commission mixte paritaire abrégée
 - [`24c2a86`](https://github.com/Repere0/Repere-Citoyen/commit/24c2a8695e84dd44b693b1f6b3816bf1c580f148) 2026-12-26 — Fiche d'un député : les rapports dont il est rapporteur
 - [`24b2052`](https://github.com/Repere0/Repere-Citoyen/commit/24b20524a99feb2b004352faad0c7c96a4a00072) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
@@ -38,8 +42,4 @@ genere: true
 - [`8dd4eb8`](https://github.com/Repere0/Repere-Citoyen/commit/8dd4eb830a9db9e631934309c3fac2b5b951804f) 2026-12-26 — Collecte du 26/12/2026
 - [`c8b2d83`](https://github.com/Repere0/Repere-Citoyen/commit/c8b2d83864a38ef148454f0b202dd37ec4af2685) 2026-12-26 — Calendrier : jours de 45 px au téléphone ; [[0041-extraction-par-ia-au-build|ADR 0041]] proposée ; AI-WORKSHOP relu
 - [`5ad70b7`](https://github.com/Repere0/Repere-Citoyen/commit/5ad70b78c5aaba35c2b9b93268cbd54c2c26381f) 2026-12-25 — Délibérations : lire Grand Paris Seine Ouest et Longjumeau
-- [`725cc36`](https://github.com/Repere0/Repere-Citoyen/commit/725cc36436ba85bddcf0fc504af29633582594c5) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`dfca874`](https://github.com/Repere0/Repere-Citoyen/commit/dfca874b66f8fa71b4ccb386df0093c97a0b7719) 2026-12-26 — Merge pull request #294 from Repere0/fix/retrait-actualites
-- [`7292d36`](https://github.com/Repere0/Repere-Citoyen/commit/7292d36f3c48d92c205e38286d5b1b75ba37b7de) 2026-12-26 — Collecte : une source trop lente est abandonnée au lieu de manger l'heure
-- [`16a8f51`](https://github.com/Repere0/Repere-Citoyen/commit/16a8f51bb937233d6b6f542cdf5e0401e493f46e) 2026-12-26 — Tests du calendrier : horloge figée à un lundi
 
