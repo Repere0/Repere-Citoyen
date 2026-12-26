@@ -1,14 +1,13 @@
-import fs from "node:fs"; import { execSync } from "node:child_process";
-let n=0; const dis=t=>console.log(`S${++n} ${t}`); const j=async u=>(await fetch(u)).json();
-execSync("pip install -q openpyxl 2>/dev/null || pip install -q --break-system-packages openpyxl",{stdio:"ignore"});
-fs.writeFileSync("/tmp/x.py",`import openpyxl,sys,re,collections
-wb=openpyxl.load_workbook(sys.argv[1],data_only=True)
-for w in wb.worksheets:
-  R=[x for x in w.iter_rows(values_only=True) if any(c is not None for c in x)]
-  print("F",w.title,len(R),"types",collections.Counter(tuple(type(c).__name__ for c in r[:5]) for r in R).most_common(8))
-  k=[r for r in R if re.search(r"retir|report|rejet|ajourn|annul|suppr|sans objet|information|voeu|vœu",str(r),re.I) ]
-  for r in k[:14]: print("K",[str(c)[:110] for c in r if c is not None][:8])
-  for r in [r for r in R if r[1] is None or r[2] is None][:6]: print("V",[str(c)[:70] for c in r if c is not None])
-  for r in R[-3:]: print("Q",[str(c)[:110] for c in r if c is not None][:17])
-`);
-for(const s of ["deliberations-2016","deliberations-2017","deliberations-2018","deliberations-du-conseil-municipal-de-rambouillet-2025","deliberations-du-conseil-municipal-de-rambouillet-2026"]){const d=await j(`https://www.data.gouv.fr/api/1/datasets/${s}/`);const r=d.resources.find(r=>/xls/i.test(r.format));const b=Buffer.from(await (await fetch(r.url)).arrayBuffer());fs.writeFileSync("/tmp/f.xlsx",b);dis(`${s} ${b.length} octets ${r.url}`);dis(execSync("unzip -l /tmp/f.xlsx | grep -E 'sheet|shared|styles'").toString().replace(/\n/g," | "));dis("xml "+execSync("unzip -p /tmp/f.xlsx xl/worksheets/sheet"+(/ramb/.test(s)?2:1)+".xml | head -c 1800 | tail -c 1000").toString().replace(/\n/g," "));for(const l of execSync("python3 /tmp/x.py /tmp/f.xlsx").toString().split("\n").filter(Boolean))dis(l.slice(0,700));}
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.cwd() + "/mono/apps/mobile/tests/x.mjs")("playwright");
+const B="https://repere-enq.pages.dev"; let n=0; const dis=(ok,t)=>console.log(`S${++n} ${ok?"ok":"ECHEC"} ${t}`);
+const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+await c.addInitScript(()=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"clair",animationsReduites:true}));localStorage.setItem("repere.departement",JSON.stringify({d:"77",c:"77288"}));});
+const p=await c.newPage(); const err=[]; p.on("pageerror",e=>err.push(e.message));
+const lire=async u=>{await p.goto(B+u,{waitUntil:"networkidle"});await p.waitForTimeout(2500);return p.locator("body").innerText();};
+let t=await lire("/gouvernance"); dis(/Qui décide quoi/.test(t)&&/pas encore désigné/.test(t),"/gouvernance");
+t=await lire("/convention"); dis(/Aucune convention n'est signée/.test(t),"/convention");
+t=await lire("/correction"); dis(/Responsable des corrections : l'éditeur de Repère/.test(t),"responsable des corrections");
+t=await lire("/finances"); dis(/Nos règles/.test(t),"pied de page au téléphone");
+await p.setViewportSize({width:1440,height:900}); t=await lire("/sources"); dis(["Nos règles","Corrections","Journal des erreurs","Accessibilité","Financement"].every(x=>t.includes(x)),"pied de page sur ordinateur");
+dis(err.length===0,"erreurs JavaScript : "+err.length+" "+err.slice(0,2).join(" | ").slice(0,150)); await b.close();
