@@ -30,15 +30,6 @@ test("en-tête de l'accueil : en très grand texte, les outils passent sous la m
   assert.match(i, /s\.barreHaut, grandTexte && \{ flexDirection: "column", alignItems: "flex-start"/);
 });
 
-/* ── Quiz (Léa) ── */
-test("quiz : la phrase de fin à 0 ou 1 juste, et « Voir les erreurs »", () => {
-  const q = lire("src/ui/quiz.tsx");
-  assert.match(q, /"Pas de panique, c'est en forgeant qu'on devient forgeron\. Veux-tu voir les explications \?"/);
-  assert.doesNotMatch(q, /"On recommence \?"/);
-  assert.match(q, /testID="quiz-voir-erreurs"/);
-  assert.match(q, /testID="quiz-erreurs"/);
-});
-
 /* ── Accessibilité (Camille, VoiceOver) ── */
 test("interrupteurs : le rôle switch et l'état checked restent (déjà là, gardés)", () => {
   const s = lire("src/ui/interrupteur.tsx");

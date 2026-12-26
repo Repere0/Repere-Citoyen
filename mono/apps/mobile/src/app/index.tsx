@@ -228,7 +228,7 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui »). */
   { ouvrir: () => router.push("/outils"), texte: "Outils", etiquette: "Outils : les services publics et démarches utiles", icone: "apps" },
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
-  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
+  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : ouvrir le quiz", icone: "school" },
 ];
 /* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
 const HAUTEUR_CARTE_COMMUNE = 212;

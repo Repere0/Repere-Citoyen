@@ -1,6 +1,6 @@
 /* SIMPLIFICATION UX DU 12/11/2026 : cinq contrôles dans un navigateur.
  *   - Accueil : une rangée de thèmes ; un thème ouvre la recherche filtrée (scrutins, questions au Gouvernement).
- *   - Quiz du dictionnaire : quatre propositions, une juste ; retour écrit (« Juste. » / « Pas tout à fait. ») ;
+ *   - Quiz du dictionnaire : quatre propositions, une juste ; retour écrit (« Juste : … » / « Le mot juste : … ») ;
  *     la série monte puis retombe à la première erreur ; rien n'est enregistré ; l'ordre change d'une ouverture à l'autre.
  *   - Fiche d'élu : la liste des derniers votes, sans barre ni décompte ; sans position, le bouton « Demander à cet élu » (mailto sans destinataire).
  *   - Questions au Gouvernement : le compteur du mois, calculé sur le relevé.
@@ -85,7 +85,6 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   /* 13/11/2026 : le quiz pose la DÉFINITION, et propose quatre MOTS (un seul écran). */
   const bonneDe = enonce => Object.values(GLOSSAIRE).find(x => definitionCourte(x.corps) === enonce).titre;
   const lireEnonce = async () => (await page.getByTestId("quiz-enonce").innerText()).trim();
-  const serie = async () => (await page.getByTestId("quiz-serie").innerText()).trim();
   const premiereQuestion = async () => {
     await page.goto(BASE + "/quiz", { waitUntil: "networkidle" });
     await page.getByRole("radio").first().waitFor({ timeout: 15000 });
@@ -96,24 +95,21 @@ const photo = async (page, nom) => { if (CAP) await page.screenshot({ path: `${C
   verifier(ordres.size >= 2, `quiz : l'ordre change d'une ouverture à l'autre (${ordres.size} questions différentes sur 4 ouvertures)`);
   const enonce = await premiereQuestion();
   verifier(await page.getByRole("radio").count() === 4, "quiz : quatre propositions");
-  verifier(await serie() === "0", "quiz : la série part de zéro");
   await photo(page, "2-quiz-question");
   const radios = page.getByRole("radio");
   const indice = async (titre, juste) => { for (let i = 0; i < 4; i++) { const t = (await radios.nth(i).innerText()).trim(); if ((t === titre) === juste) return i; } return -1; };
   const iBonne = await indice(bonneDe(enonce), true);
   verifier(iBonne >= 0, "quiz : le mot du dictionnaire est l'une des quatre cartes");
   await radios.nth(iBonne).click();
-  await page.getByText("Juste.", { exact: true }).waitFor({ timeout: 5000 });
-  verifier(await serie() === "1", "quiz : une réponse juste, la série passe à 1");
+  await page.getByText(/^Juste : /).waitFor({ timeout: 5000 });
   await photo(page, "2b-quiz-juste");
   await page.getByRole("button", { name: "Question suivante" }).click();
   await page.waitForTimeout(500);
   const enonce2 = await lireEnonce();
   verifier(enonce2 !== enonce, "quiz : la question suivante est une autre");
   await radios.nth(await indice(bonneDe(enonce2), false)).click();
-  await page.getByText("Pas tout à fait : c'était", { exact: false }).waitFor({ timeout: 5000 });
+  await page.getByText(/^Le mot juste : /).waitFor({ timeout: 5000 });
   verifier(await page.getByTestId("quiz-carte-juste").count() === 1 && await page.getByTestId("quiz-carte-faux").count() === 1, "quiz : une erreur montre la carte choisie et la bonne réponse");
-  verifier(await serie() === "0", "quiz : la série retombe à zéro à la première erreur");
   await photo(page, "2c-quiz-erreur");
   const cles = await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)));
   verifier(!cles.some(k => /quiz|serie|série|streak|score/i.test(k)), "quiz : rien n'est enregistré sur l'appareil (invariant 2)");

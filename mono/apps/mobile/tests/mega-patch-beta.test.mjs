@@ -29,11 +29,6 @@ test("tablette (P1) : l'orientation n'est plus verrouillée en portrait (sinon A
   assert.notEqual(app.web?.orientation, "portrait");
 });
 
-test("barre de gestes (P2) : la modale « Les rangs » prend ses propres marges de sécurité", () => {
-  const s = lire("src/ui/quiz.tsx");
-  assert.match(s, /<Modal[^>]*navigationBarTranslucent[^>]*>\s*<SafeAreaProvider>/);
-});
-
 test("navigation (P2) : une source s'ouvre dans un onglet intégré (Custom Tabs), le retour revient à la page", () => {
   const s = lire("src/lib/ouvrir-lien.ts");
   assert.match(s, /openBrowserAsync\(sur/);

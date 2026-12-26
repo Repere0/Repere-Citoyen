@@ -57,22 +57,13 @@ for (const chemin of ["/elus", "/soutenir", "/faq", "/confidentialite", "/confor
   });
   ok(!m.defile || m.bas <= m.H - MARGE, m.defile ? `${chemin} : en bas de page, le dernier texte est à ${m.bas} px (zone protégée à ${m.H - MARGE} px)` : `${chemin} : tient sur un écran`);
 }
-/* 14/11/2026 (porteur, iPhone) : le titre « Les rangs » passait sous l'encoche. La modale prend la marge du HAUT (47 px
-   émulés) et celle du bas : le titre est entièrement sous la barre d'état, et le dernier rang au-dessus de la barre d'accueil. */
+/* Le quiz (26/12/2026) : le bouton du bas est hors du défilement ; il prend lui-même la marge de la barre d'accueil. */
 {
   await page.goto(BASE + "/quiz", { waitUntil: "load" });
   await page.getByRole("radio").first().waitFor({ timeout: 30000 });
   await page.getByRole("radio").first().click();
-  for (let i = 0; i < 4; i++) { await page.getByRole("button", { name: "Question suivante" }).click(); await page.getByRole("radio").first().click(); }
-  await page.getByRole("button", { name: "Voir le résultat" }).click();
-  await page.getByTestId("voir-rangs").click();
-  await page.getByRole("heading", { name: "Les rangs" }).waitFor({ timeout: 10000 });
-  await page.waitForTimeout(900);
-  const titre = await page.getByRole("heading", { name: "Les rangs" }).boundingBox();
-  ok(titre && titre.y >= 47, `modale des rangs : le titre commence à ${titre && Math.round(titre.y)} px, sous la barre d'état (47 px)`);
-  const bas = await page.getByTestId("rang-ligne").last().boundingBox();
-  ok(bas && bas.y + bas.height <= 844 - MARGE, `modale des rangs : le dernier rang finit à ${bas && Math.round(bas.y + bas.height)} px, au-dessus de la zone protégée (${844 - MARGE} px)`);
-  if (process.argv[3]) await page.screenshot({ path: process.argv[3] + "/marges-rangs.png" });
+  const b = await page.getByTestId("quiz-suivante").boundingBox();
+  ok(b && b.y + b.height <= 844 - MARGE, `quiz : « Question suivante » finit à ${b && Math.round(b.y + b.height)} px, au-dessus de la zone protégée (${844 - MARGE} px)`);
 }
 await nav.close();
 console.log(echecs ? `marges iOS : ${echecs} échec(s)` : "marges iOS : zéro échec");

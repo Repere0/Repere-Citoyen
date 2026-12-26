@@ -315,7 +315,6 @@ jobs:
           p apps/mobile/tests/accueil-elus-web.mjs http://localhost:8811 apps/mobile/captures
           p apps/mobile/tests/mega-patch-beta-web.mjs http://localhost:8811
           p apps/mobile/tests/bench-corrections-web.mjs http://localhost:8811
-          p apps/mobile/tests/v1-2-web.mjs http://localhost:8811
           p apps/mobile/tests/theme-bascule-web.mjs http://localhost:8811
           # 15/12/2026 (audit V4, R3) : la population du calcul de l'OFGL écrite là où le montant par habitant l'est, téléphone et ordinateur.
           p apps/mobile/tests/populations-web.mjs http://localhost:8811

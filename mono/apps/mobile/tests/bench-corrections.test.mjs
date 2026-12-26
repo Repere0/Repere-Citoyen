@@ -34,10 +34,4 @@ test("4. recherche : l'aide ne s'affiche que sans saisie ; « Recherche… » pe
   assert.match(s, /maxWidth: 720, alignSelf: "center"/);
 });
 
-test("5. quiz : le score est à l'encre, jamais vert ou rouge ; le détail juste / fausse est écrit", () => {
-  const s = lire("src/ui/quiz.tsx");
-  assert.match(s, /testID="quiz-score"\s+style=\{\{[^}]*color: couleurs\.encre \}\}/);
-  assert.doesNotMatch(s, /const teinte = justes/);
-  assert.match(s, /testID="quiz-detail"/);
-});
 

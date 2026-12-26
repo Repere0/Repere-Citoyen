@@ -26,8 +26,6 @@ export type Profil = {
   prenom: string;
   /* 02/12/2026 (ADR 0017) : la question du prénom a eu sa réponse, avec ou sans prénom. */
   prenomRepondu: boolean;
-  /* 13/11/2026 (ADR 0010) : les points du quiz civique. Jamais transmis, jamais comparés. */
-  points: number;
   /* 25/11/2026 (ADR 0013) : sujets d'alerte ; null = jamais demandé, [] = refusé. */
   alertes?: string[] | null;
   /* 25/12/2026 (ADR 0037) : le jour de la dernière visite ; null sans sujet d'alerte choisi. */

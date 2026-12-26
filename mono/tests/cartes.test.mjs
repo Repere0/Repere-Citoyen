@@ -31,10 +31,10 @@ test("les faits d'histoire des communes et les intitulés réels : aucun mot int
 test("chaque bouton de carte déclare son contenu, et le contrôle décide avant l'affichage", () => {
   const fichiers = readdirSync(new URL("../" + SRC, import.meta.url), { recursive: true }).filter(f => f.endsWith(".tsx")).map(f => [f, lu(SRC + f)]);
   const poses = fichiers.flatMap(([f, t]) => [...t.matchAll(/<PartagerCarte [\s\S]*?\/>/g)].map(m => [f, m[0]]));
-  assert.ok(poses.length >= 6, String(poses.length)); assert.deepEqual(poses.filter(([, t]) => !/controle=|\{\.\.\.carte\}/.test(t)).map(([f]) => f), []);
+  assert.ok(poses.length >= 5, String(poses.length)); assert.deepEqual(poses.filter(([, t]) => !/controle=|\{\.\.\.carte\}/.test(t)).map(([f]) => f), []);
   assert.match(lu(SRC + "ui/partage/bouton-partage.tsx"), /if \(defautsDeCarte\(controle, noms\)\.length\) return null;/);
-  /* Six sujets, pas un de plus : une nouvelle carte passe par une décision du porteur. */
-  assert.deepEqual(poses.map(([f]) => f).sort(), ["app/(onglets)/a-venir.tsx", "app/elections.tsx", "app/repere-du-jour.tsx", "ui/partage/partage-budget.tsx", "ui/projets-aides.tsx", "ui/quiz.tsx"]);
+  /* Cinq sujets (le quiz est sorti le 26/12/2026, ADR 0043), pas un de plus : une nouvelle carte passe par une décision du porteur. */
+  assert.deepEqual(poses.map(([f]) => f).sort(), ["app/(onglets)/a-venir.tsx", "app/elections.tsx", "app/repere-du-jour.tsx", "ui/partage/partage-budget.tsx", "ui/projets-aides.tsx"]);
   /* Couleurs : les neutres de la carte et la jauge du budget, jamais un groupe politique. */
   for (const f of readdirSync(new URL("../" + SRC + "ui/partage/variantes", import.meta.url))) assert.doesNotMatch(lu(SRC + "ui/partage/variantes/" + f), /groupe[A-Z]|couleurGroupe|BadgeGroupe|VOTES?_|emeraude|corail/i, f);
 });
