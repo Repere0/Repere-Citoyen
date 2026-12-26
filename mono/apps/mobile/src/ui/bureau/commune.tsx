@@ -63,7 +63,7 @@ function Chiffre({ cle, titre, valeur, phrase, heros, tendance }: { cle: string;
   return (
     <View testID={`chiffre-${cle}`} style={{ gap: PAS }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-        <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{titre} par habitant</Text>
+        <Text style={TYPO.reponse}>{titre} par habitant</Text>
         {MOT[cle] ? <InfoBulle mot={MOT[cle]} /> : null}
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: PAS * 4 }}>
