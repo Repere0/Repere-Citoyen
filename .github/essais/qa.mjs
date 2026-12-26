@@ -1,13 +1,5 @@
-import { createRequire } from "node:module";
-const { chromium } = createRequire(process.cwd() + "/mono/apps/mobile/tests/x.mjs")("playwright");
-const B="https://repere-enq.pages.dev"; let n=0; const dis=(ok,t)=>console.log(`S${++n} ${ok?"ok":"ECHEC"} ${t}`);
-const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
-await c.addInitScript(()=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"clair",animationsReduites:true}));localStorage.setItem("repere.departement",JSON.stringify({d:"77",c:"77288"}));});
-const p=await c.newPage(); const err=[]; p.on("pageerror",e=>err.push(e.message));
-const lire=async u=>{await p.goto(B+u,{waitUntil:"networkidle"});await p.waitForTimeout(2500);return p.locator("body").innerText();};
-let t=await lire("/gouvernance"); dis(/Qui décide quoi/.test(t)&&/pas encore désigné/.test(t),"/gouvernance");
-t=await lire("/convention"); dis(/Aucune convention n'est signée/.test(t),"/convention");
-t=await lire("/correction"); dis(/Responsable des corrections : l'éditeur de Repère/.test(t),"responsable des corrections");
-t=await lire("/finances"); dis(/Nos règles/.test(t),"pied de page au téléphone");
-await p.setViewportSize({width:1440,height:900}); t=await lire("/sources"); dis(["Nos règles","Corrections","Journal des erreurs","Accessibilité","Financement"].every(x=>t.includes(x)),"pied de page sur ordinateur");
-dis(err.length===0,"erreurs JavaScript : "+err.length+" "+err.slice(0,2).join(" | ").slice(0,150)); await b.close();
+import { execSync } from "node:child_process"; import fs from "node:fs";
+let n=0; const dis=t=>console.log(`S${++n} ${t}`);
+execSync("rm -rf /tmp/rp && git clone -q --depth 1 -b docs/phase-test https://github.com/Repere0/Repere-Citoyen.git /tmp/rp",{stdio:"ignore"});
+const t=Date.now(); let o=""; try{o=execSync("node scripts/audit-matching.mjs --sortie /tmp/a.csv",{cwd:"/tmp/rp"}).toString();}catch(e){o=String(e.stdout)+" CODE "+e.status+" "+String(e.stderr).slice(-600);}
+for(const l of o.split("\n").filter(Boolean))dis(l); dis(`${Date.now()-t} ms`); try{const c=fs.readFileSync("/tmp/a.csv","utf8").split("\r\n");dis(c.length+" lignes ; "+c.slice(0,3).join(" // "));}catch{}
