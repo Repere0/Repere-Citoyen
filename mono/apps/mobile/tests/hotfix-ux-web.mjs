@@ -107,7 +107,9 @@ for (const chemin of ["/chez-vous", "/finances"]) {
 {
   /* Agenda d'ESSAI (jamais une donnée réelle publiée) : les titres longs relevés en production le 28/11/2026. */
   const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-  const J = k => jourParis(new Date(Date.now() + k * 864e5));
+  /* Horloge au lundi à 10 h : l'écran montre la semaine en cours. Le samedi 26/12/2026, il ne restait qu'un jour à venir et le test tombait. */
+  const lundi = new Date(); lundi.setUTCHours(9, 0, 0, 0); while (lundi.getUTCDay() !== 1) lundi.setUTCDate(lundi.getUTCDate() + 1);
+  const J = k => jourParis(new Date(lundi.getTime() + k * 864e5));
   const LONG = "ESSAI PLF pour 2027 – Examen des amendements de séance sur la mission « Écologie, développement et mobilité durables » (et articles 81 et 82), le compte d'affectation spéciale « Financement des aides aux collectivités pour l'électrification rurale (FACÉ) » et le budget annexe « Contrôle et exploitation aériens »";
   const evenements = [];
   for (let k = 1; k <= 3; k++) {
@@ -116,6 +118,7 @@ for (const chemin of ["/chez-vous", "/finances"]) {
     evenements.push({ debut: `${J(k)}T21:30`, titre: "ESSAI PLF pour 2027 – Examen des amendements de séance sur la mission « Travail, emploi et administration des ministères sociaux » (et articles 88 et 89)", categorie: "Séance publique" });
   }
   const contexte0 = await navigateur.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  await contexte0.clock.setFixedTime(lundi);
   await contexte0.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
     source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) }, evenements }) }));
   await contexte0.route("**/data/calendrier-senat.json", r => r.abort());

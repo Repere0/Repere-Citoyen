@@ -10,10 +10,13 @@ const CAP = process.argv[3] || null;
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
 const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const J = k => jourParis(new Date(Date.now() + k * 864e5));
+/* Horloge au lundi à 10 h : l'écran montre la semaine en cours ; un samedi, « après-demain » n'y est plus (26/12/2026). */
+const lundi = new Date(); lundi.setUTCHours(9, 0, 0, 0); while (lundi.getUTCDay() !== 1) lundi.setUTCDate(lundi.getUTCDate() + 1);
+const J = k => jourParis(new Date(lundi.getTime() + k * 864e5));
 
 const nav = await chromium.launch();
 const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+await ctx.clock.setFixedTime(lundi);
 await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
   source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) },
   evenements: [
