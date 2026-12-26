@@ -804,7 +804,7 @@ export default function Accueil() {
                       <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
                     </Pressable>
                     </View>
-                    <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} onPress={() => ouvrir(retenue.c, nomRetenue)} />
+                    <BoutonContour texte={`Voir ce qui se passe à ${nomRetenue}`} court={nomRetenue.length > 14 ? "Voir ce qui se passe" : undefined} onPress={() => ouvrir(retenue.c, nomRetenue)} />
                     {/* 02/12/2026 : « Oublier » vit dans Réglages ; la carte reste courte, les quatre cartes remontent. */}
                   </Carte>
                 ) : null}

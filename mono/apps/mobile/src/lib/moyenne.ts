@@ -79,7 +79,7 @@ export function titreEcart(valeur: number, m: Moyenne, { insee, pop }: { insee: 
 /* V10.1 P1-4 (décision du porteur du 15/12/2026) : la comparaison se fait à la médiane des communes de la MÊME strate
    de population (DGCL), plus à la médiane brute de la région. Sans médiane de strate (moins de 5 communes, Paris) :
    `absente` porte la phrase vraie, et aucun chiffre n'est comparé (invariant 5). Une seule règle : @repere/core. */
-export type PhrasesComparaison = { court: string; ecart: string; position: string; rapport: string; note: string; absente?: string; lecture?: string };
+export type PhrasesComparaison = { court: string; ecart: string; position: string; rapport: string; note: string; absente?: string; lecture?: string; multiple?: string };
 export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee, pop }: { insee: string | null; pop: number | null }): PhrasesComparaison | null {
   /* Fichier publié avant les strates (la collecte ne l'a pas encore refait) : rien plutôt qu'une phrase fausse
      (« moins de 5 communes ») ou un repli sur la médiane brute. */
@@ -88,7 +88,7 @@ export function phrasesMoyenne(nom: string, valeur: number, m: Moyenne, { insee,
   const p = phrasesStrate(nom, valeur, s ? { ...s, an: m.an, region: m.region } : null, { insee, pop, region: m.region }) as Partial<PhrasesComparaison> & { absente?: string };
   /* 26/12/2026 (porteur) : la phrase qui ouvre l'écran du budget, avant tout graphique. */
   const lecture = s && !p.absente ? `contre une médiane de ${s.mediane.toLocaleString("fr-FR")} € pour les communes ${s.strate.libelle} d'Île-de-France` : "";
-  return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : ({ ...p, lecture } as PhrasesComparaison);
+  return p.absente ? { court: "", ecart: "", position: "", rapport: "", note: p.absente, absente: p.absente } : ({ ...p, lecture, multiple: s && valeur / s.mediane >= 2 ? `soit ${fr1(Math.round((valeur / s.mediane) * 10) / 10)}\u00a0fois cette médiane` : undefined } as PhrasesComparaison);
 }
 
 /* La comparaison en une phrase, sous le chiffre de « Ma commune » (porteur, 26/12/2026). « Plus », « moins », « comme » (ADR 0002), jamais un adjectif. */

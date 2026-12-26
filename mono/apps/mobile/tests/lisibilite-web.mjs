@@ -69,6 +69,15 @@ for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /^Aucune date civique da
   verifier(y <= 440, `Délibérations : la première est à ${Math.round(y)} px (488 avant)`);
   await ctx.close();
 }
+/* 6. Roissy-en-France dépense 8 fois la médiane : les trois écrans le disent ainsi, jamais « +705 % » (médiane d'essai). */
+for (const chemin of ["/", "/chez-vous", "/finances"]) {
+  const { ctx, page } = await ouvrir("/a-propos", "95527");
+  await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: { v: 1, regions: { 11: { nom: "Île-de-France", exercices: { 2025: { mediane: 1407, n: 1258, total: 1258, strates: { "2000-3499": { mediane: 1341, n: 131, total: 131 } } } } } } } }));
+  await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
+  const t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+  verifier(/\d(,\d)? fois (la|cette) médiane/.test(t) && !/\+\d{3,} ?%/.test(t), `${chemin} : un écart de plus du double se dit en nombre de fois (${(t.match(/[^.]*fois (la|cette) médiane/) || ["absent"])[0].slice(-60)})`);
+  await ctx.close();
+}
 await nav.close();
 console.log(echecs ? `lisibilité : ${echecs} échec(s)` : "lisibilité : zéro échec");
 process.exit(echecs ? 1 : 0);
