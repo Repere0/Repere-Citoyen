@@ -9,7 +9,7 @@ for (const [ch, com, mode] of [["/","77288","sombre"],["/","75056","sombre"],["/
   await p.goto(B + ch, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(4000);
   const r = await p.evaluate(() => { const g = id => { const e = document.querySelector(`[data-testid="${id}"]`); return e ? (e.innerText || "").replace(/\s+/g, " ").slice(0, 260) + " @" + Math.round(e.getBoundingClientRect().y) : null; };
     const h = Math.max(...[...document.querySelectorAll("*")].filter(e => e.clientHeight > 400 && e.scrollHeight > e.clientHeight).map(e => e.scrollHeight), 0);
-    return { h, ...Object.fromEntries(["selecteur-commune","synthese-commune","comparaison-commune","phrase-deliberations","deliberation","phrase-calendrier","prochaine-date","carte-travail","tete-elu","voir-aussi","comparaison-strate","quiz-de-page"].map(k => [k, g(k)]).filter(x => x[1])) }; });
+    return { h, ...Object.fromEntries(["selecteur-commune","synthese-commune","comparaison-commune","phrase-deliberations","deliberation","phrase-calendrier","prochaine-date","carte-travail","tete-elu","voir-aussi","comparaison-strate","quiz-de-page","bandeau-semaine","niveau-replie"].map(k => [k, g(k)]).filter(x => x[1])) }; });
   dis(ch, com, JSON.stringify(r), "erreurs " + err.length, err[0] || ""); await c.close();
 }
 await nav.close();
