@@ -1,6 +1,6 @@
 import fs from "node:fs";
 let n=0; const dis=t=>console.log(`S${++n} ${t}`);
-const brut=JSON.parse(fs.readFileSync("mono/scripts/deliberations/siren-idf.json","utf8"));
+const brut=JSON.parse(fs.readFileSync((process.env.GITHUB_WORKSPACE||".")+"/mono/scripts/deliberations/siren-idf.json","utf8"));
 const sirens=new Map(); const marche=(o,ch)=>{ if(o&&typeof o==="object") for(const [k,v] of Object.entries(o)){ if(/^\d{9}$/.test(k)) sirens.set(k,typeof v==="string"?v:JSON.stringify(v).slice(0,60)); else if(typeof v==="string"&&/^\d{9}$/.test(v)) sirens.set(v,k); else marche(v,k);} }; marche(brut);
 dis("sirens IDF "+sirens.size);
 const j=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{headers:{"User-Agent":"Repere (audit deliberations ; repere0@protonmail.com)"},signal:AbortSignal.timeout(60000)});if(r.ok)return await r.json();if(r.status===404)return null;}catch{}await new Promise(r=>setTimeout(r,1500*(i+1)));}return null;};
