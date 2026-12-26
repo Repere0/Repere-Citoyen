@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#303](https://github.com/Repere0/Repere-Citoyen/pull/303) Quiz sans points ni rangs : l'explication et le texte officiel
 - [#302](https://github.com/Repere0/Repere-Citoyen/pull/302) Accueil : plus aucun écran avant, prénom à la demande
 
 ### Issues ouvertes
@@ -27,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4280559`](https://github.com/Repere0/Repere-Citoyen/commit/4280559411fbf1f8a9dc6ca1d5fa64ff2d796e60) 2026-12-26 — Collecte du 26/12/2026
+- [`68a7902`](https://github.com/Repere0/Repere-Citoyen/commit/68a7902c0e6ea464d71beb100f8b89fe54b2d849) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`3656d9e`](https://github.com/Repere0/Repere-Citoyen/commit/3656d9eef7527a6178bf547454daf6d54aed9bdd) 2026-12-26 — Merge pull request #301 from Repere0/fix/ancien-site-redirige
 - [`b38f04f`](https://github.com/Repere0/Repere-Citoyen/commit/b38f04f45190939404259eb5adae95c107a62ea5) 2026-12-26 — Test de l'ancien site : le serveur d'essai ne sert que des fichiers nommés
 - [`951efdc`](https://github.com/Repere0/Repere-Citoyen/commit/951efdcc89251f24f7e9d064cbff2b50d6f229cc) 2026-12-26 — Ancien site : seules les données restent, le reste mène au site actuel (301)
@@ -40,6 +43,4 @@ genere: true
 - [`7ddfbba`](https://github.com/Repere0/Repere-Citoyen/commit/7ddfbba5d61271b267bf6094169db8adf2a717a4) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`bcf06f4`](https://github.com/Repere0/Repere-Citoyen/commit/bcf06f4cb4857b7851f1a160a28bcde7887067fa) 2026-12-26 — Collecte du 26/12/2026
 - [`2ce0685`](https://github.com/Repere0/Repere-Citoyen/commit/2ce06851db39774a6b77ff41d484fde42a83f106) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`3fd2507`](https://github.com/Repere0/Repere-Citoyen/commit/3fd250715928ace14a53395265ccfe19b1e39d08) 2026-12-26 — Merge pull request #299 from Repere0/feat/intercos-competences
-- [`1f8b66f`](https://github.com/Repere0/Repere-Citoyen/commit/1f8b66fb948aaa662cd4b93409ad83da952556d9) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 
