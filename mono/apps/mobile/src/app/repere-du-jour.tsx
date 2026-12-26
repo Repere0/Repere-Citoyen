@@ -117,7 +117,7 @@ export default function RepereDuJourEcran() {
           {partageables.length ? (
             <Bloc etiquette="Partager le fait du jour">
               <PartagerCarte etiquette="Partager en image, pour une story" libelle="Partager"
-                repli={`Le Repère du jour à ${nom}, ${dateDuJour} :\n${partageables.map(({ f, src }) => `• ${f.texte} (${src.producteur})`).join("\n")}`}
+                controle={{ source: partageables[0].src.producteur, dateSource: partageables[0].src.maj || partageables[0].src.releve, dateFait: dateDuJour, textes: [nom, partageables[0].f.texte] }}
                 rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={partageables.map(x => x.f)} sources={sources} />} />
               {/* Hotfix partage (03/12/2026) : X, WhatsApp, Instagram, TikTok, Snapchat sont dans la feuille du bouton. */}
             </Bloc>

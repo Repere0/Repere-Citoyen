@@ -19,7 +19,12 @@ export const MIN_DECOUVERTE = 20;
 async function lireReseau(url) {
   const r = await fetch(url, { headers: { "User-Agent": "Repere (collecte des deliberations ; repere0@protonmail.com)" }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
-  return /json/.test(r.headers.get("content-type") || "") ? r.json() : r.text();
+  if (/json/.test(r.headers.get("content-type") || "")) return r.json();
+  return decoder(await r.arrayBuffer());
+}
+/* Un CSV d'Excel est souvent en Windows-1252 (Longjumeau, 26/12/2026) : lu en UTF-8, « Numéro » devient illisible et la colonne se perd. */
+export function decoder(octets) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(octets); } catch { return new TextDecoder("windows-1252").decode(octets); }
 }
 
 async function lignesOpendatasoft(domaine, lire) {

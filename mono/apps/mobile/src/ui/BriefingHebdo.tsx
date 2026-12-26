@@ -1,5 +1,5 @@
 /* LE BRIEFING DE LA SEMAINE (porteur, 09/12/2026, lot 2 de la V2).
- * Trois à cinq publications des 7 derniers jours (votes à l'Assemblée, délibérations de la commune, budgets du fil
+ * Trois à cinq publications des 7 derniers jours (votes à l'Assemblée, délibérations de la commune
  * validé), choisies par la règle fixe de @repere/core (briefingHebdo), écrite sous la liste : rien n'est trié par
  * importance (invariant 3). Moins de 3 : ce qu'il y a, et c'est dit ; aucune : une phrase vraie (invariant 5).
  * Fichiers chargés à la demande, au montage seulement (jamais au lancement de l'application). */
@@ -9,7 +9,7 @@ import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LIBELLE_SORTE_BRIEFING, REGLE_BRIEFING, briefingHebdo, dateFr, deliberationsCommune, jourParis, phraseBriefing, titreLisible } from "@repere/core";
 import { useProfil } from "../lib/profil";
-import { chargerCatalogueScrutins, chargerDeliberations, chargerEvenements } from "../lib/donnees";
+import { chargerCatalogueScrutins, chargerDeliberations } from "../lib/donnees";
 import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
@@ -17,12 +17,11 @@ import { niveauTitre } from "./titre";
 import { TitreDepliable } from "./titre-depliable";
 import { Depli } from "./visuels";
 
-type Element = { sorte: "vote" | "deliberation" | "budget"; d: string; texte: string; cle: string };
+type Element = { sorte: "vote" | "deliberation"; d: string; texte: string; cle: string };
 
 function ouvrir(e: Element) {
   if (e.sorte === "vote") router.push({ pathname: "/scrutins", params: { n: e.cle } });
-  else if (e.sorte === "deliberation") router.push("/deliberations");
-  else router.push("/actus");
+  else router.push("/deliberations");
 }
 
 /* Les publications de la semaine, choisies par la règle du cœur : null tant que les fichiers ne sont pas lus. */
@@ -35,14 +34,12 @@ export function useBriefing(insee: string | null, dep: string | null) {
     const rien = { donnees: null };
     Promise.all([
       chargerCatalogueScrutins().catch(() => rien),
-      chargerEvenements().catch(() => rien),
       insee && dep ? chargerDeliberations(dep).catch(() => rien) : Promise.resolve(rien),
-    ]).then(([c, e, d]) => {
+    ]).then(([c, d]) => {
       if (!vivant) return;
       const scrutins = c.donnees ? ((c.donnees as { scrutins?: { n: string; d: string; t: string }[] }).scrutins || []).map(x => ({ ...x, t: titreLisible(x.t) })) : [];
-      const evenements = e.donnees ? ((e.donnees as { r?: { id: string; d: string; t: string }[] }).r || []) : [];
       const deliberations = insee && d.donnees ? (deliberationsCommune(d.donnees as { decisions?: object[] }, insee) as { id: string; date: string; sujet: string }[]) : [];
-      setElements(briefingHebdo({ aujourdhui: jour, scrutins, deliberations, evenements }).elements as Element[]);
+      setElements(briefingHebdo({ aujourdhui: jour, scrutins, deliberations }).elements as Element[]);
     });
     return () => { vivant = false; };
   }, [insee, dep]);
@@ -53,7 +50,7 @@ export function useBriefing(insee: string | null, dep: string | null) {
    toujours écrit), la date, le titre sur deux lignes avec « Lire tout » s'il est long, et un chevron : la carte entière
    mène à la fiche. La règle de choix reste écrite (« Rien n'est classé par importance », invariant 3) ; la méthode et les
    sources se déplient. */
-const ICONE_SORTE: Record<Element["sorte"], keyof typeof Ionicons.glyphMap> = { vote: "checkbox-outline", deliberation: "document-text-outline", budget: "wallet-outline" };
+const ICONE_SORTE: Record<Element["sorte"], keyof typeof Ionicons.glyphMap> = { vote: "checkbox-outline", deliberation: "document-text-outline" };
 
 export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: string | null }) {
   const elements = useBriefing(insee, dep);

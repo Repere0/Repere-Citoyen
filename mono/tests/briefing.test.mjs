@@ -6,7 +6,6 @@ import { briefingHebdo, phraseBriefing, publieCesJours, nouveautes, BRIEFING_MAX
 const J = "2026-12-09";
 const vote = (n, d) => ({ n: String(n), d, t: `Scrutin ${n}` });
 const delib = (id, date) => ({ id, date, sujet: `Délibération ${id}` });
-const budget = (id, d) => ({ id, d, t: `Budget primitif ${id} voté` });
 
 test("fenêtre : 7 jours, aujourd'hui compris ; ni le 8e jour, ni une date future, ni une date illisible", () => {
   assert.equal(publieCesJours("2026-12-09", J), true);
@@ -21,11 +20,10 @@ test("fenêtre : 7 jours, aujourd'hui compris ; ni le 8e jour, ni une date futur
 test("2 places par sorte d'abord, puis les plus récentes, 5 au plus, de la plus récente à la plus ancienne", () => {
   const b = briefingHebdo({ aujourdhui: J,
     scrutins: [vote(1, "2026-12-09"), vote(2, "2026-12-09"), vote(3, "2026-12-08"), vote(4, "2026-12-08")],
-    deliberations: [delib("a", "2026-12-04")],
-    evenements: [budget("x", "2026-12-03")] });
+    deliberations: [delib("a", "2026-12-04"), delib("b", "2026-12-03")] });
   assert.equal(b.elements.length, BRIEFING_MAX);
-  /* La délibération et le budget, plus anciens, ont leur place : 4 votes ne prennent pas tout. */
-  assert.deepEqual(b.elements.map(e => e.sorte), ["vote", "vote", "vote", "deliberation", "budget"]);
+  /* Les délibérations, plus anciennes, ont leur place : 4 votes ne prennent pas tout. */
+  assert.deepEqual(b.elements.map(e => e.sorte), ["vote", "vote", "vote", "deliberation", "deliberation"]);
   assert.deepEqual(b.elements.map(e => e.d), ["2026-12-09", "2026-12-09", "2026-12-08", "2026-12-04", "2026-12-03"]);
   assert.equal(b.complet, true);
 });
@@ -37,8 +35,8 @@ test("même entrée, même briefing, quel que soit l'ordre des fichiers (à date
   assert.deepEqual(a, b);
 });
 
-test("seul le fil éditorial au thème Budget compte comme budget ; hors fenêtre, rien", () => {
-  const b = briefingHebdo({ aujourdhui: J, evenements: [{ id: "e", d: J, t: "Inauguration de la médiathèque" }, budget("v", "2026-11-20")] });
+test("aucun fil choisi à la main n'entre dans la semaine (porteur, 26/12/2026) ; hors fenêtre, rien", () => {
+  const b = briefingHebdo({ aujourdhui: J, evenements: [{ id: "e", d: J, t: "Budget primitif voté" }], scrutins: [vote(1, "2026-11-20")] });
   assert.equal(b.elements.length, 0);
 });
 

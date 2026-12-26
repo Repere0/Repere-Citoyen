@@ -30,9 +30,8 @@ test("cercles : profondeur (anneaux pleins, teinte et ombre) ; chips d'échelon 
 });
 
 /* ── 2. Carte de partage ── */
-test("carte de partage : fond #18181B, texte blanc, le quiz sur fond sombre ; adresse repere-enq.pages.dev", () => {
+test("carte de partage : fond #18181B, texte blanc ; adresse repere-enq.pages.dev", () => {
   assert.match(lire("src/lib/palette.ts"), /const NUIT_CARTE: Neutres = \{\n  sol: "#18181B", carte: "#27272A", encre: "#FFFFFF"/);
-  assert.match(lire("src/ui/partage/variantes/quiz.story.tsx"), /fond="nuit"/);
   assert.equal(JSON.parse(lire("app.json")).expo.extra.adressePublique, "https://repere-enq.pages.dev");
 });
 

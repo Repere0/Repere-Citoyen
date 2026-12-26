@@ -1,0 +1,43 @@
+/* LA RÉFÉRENCE INSTITUTIONNELLE D'UN MOT (porteur, 26/12/2026, ADR 0043) : le texte ou la page officielle qui le définit ou l'organise.
+ * Chaque référence a été relue sur la source avant d'être écrite ici (26/12/2026). Un mot sans référence relue n'en porte pas, et le quiz ne
+ * le pose pas : mieux vaut moins de questions. Les articles du code général des collectivités territoriales ne sont pas cités : le livre
+ * budgétaire a été réécrit au 1er janvier 2026 et ses numéros ont changé. */
+const CONSTITUTION = "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur";
+const BUDGET = "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/budget/les-documents-budgetaires";
+const REGLEMENT = "https://www.assemblee-nationale.fr/connaissance/reglement.pdf";
+const article = n => ({ texte: `Constitution, article ${n}`, url: CONSTITUTION });
+
+export const REFERENCES_MOTS = Object.freeze({
+  constitution: { texte: "Constitution du 4 octobre 1958, texte en vigueur", url: CONSTITUTION },
+  "suffrage universel": article(3),
+  "president de la republique": { texte: "Constitution, articles 5 et 6", url: CONSTITUTION },
+  "premier ministre": { texte: "Constitution, articles 8 et 21", url: CONSTITUTION },
+  "conseil des ministres": article(9),
+  promulgation: article(10),
+  referendum: article(11),
+  dissolution: article(12),
+  gouvernement: article(20),
+  "décret": article(21),
+  "assemblée nationale": article(24),
+  "sénat": article(24),
+  ordonnance: article(38),
+  pjl: article(39),
+  ppl: article(39),
+  "commission permanente": article(43),
+  amendement: article(44),
+  "navette parlementaire": article(45),
+  "procédure accélérée": article(45),
+  "loi organique": article(46),
+  plf: article(47),
+  "ordre du jour": article(48),
+  "motion de censure": article(49),
+  "préfet": article(72),
+  "vote blanc": { texte: "Code électoral, article L. 65 (loi du 21 février 2014)", url: "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE54552.pdf" },
+  scrutin: { texte: "Règlement de l'Assemblée nationale, article 63", url: REGLEMENT },
+  "scrutin solennel": { texte: "Règlement de l'Assemblée nationale, article 65", url: REGLEMENT },
+  subvention: { texte: "Loi du 12 avril 2000, article 9-1", url: "https://conseil-etat.fr/Media/contenu-froid/documents/guide-des-outils-d-action-economique/gae_2026/f02-2026" },
+  exercice: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
+  investissement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
+  fonctionnement: { texte: "Les documents budgétaires, collectivites-locales.gouv.fr", url: BUDGET },
+});
+export const referenceDuMot = cle => (Object.hasOwn(REFERENCES_MOTS, cle) ? REFERENCES_MOTS[cle] : null);

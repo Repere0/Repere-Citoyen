@@ -265,16 +265,15 @@ test("repere du jour — histoire : un jour sur trois, troisième place ; sans e
     assert.equal(suiteDuFait({ source: "histoire" }), null);
     assert.equal(suiteDuFait(null), null);
   });
-  test("liens de partage — de simples adresses https, le texte encodé, aucun autre paramètre", () => {
-    const l = liensDePartage("Sur 100 € : 47 € d'impôts & taxes", "https://exemple.fr/repere-du-jour#melun");
+  test("liens de partage — l'adresse seule : ni phrase prête à envoyer (porteur, 25/12/2026), ni traceur", () => {
+    const l = liensDePartage("https://exemple.fr/repere-du-jour#melun");
     assert.deepEqual(l.map(x => x.reseau), ["X", "WhatsApp"]);
     for (const x of l) {
       const u = new URL(x.url);
       assert.equal(u.protocol, "https:");
       assert.ok(["twitter.com", "wa.me"].includes(u.hostname));
       assert.ok([...u.searchParams.keys()].every(k => ["text", "url"].includes(k)), "ni identifiant ni traceur dans l'adresse");
-      assert.match(u.searchParams.get("text"), /47 € d'impôts & taxes/);
+      assert.deepEqual([...u.searchParams.values()], ["https://exemple.fr/repere-du-jour#melun"]);
     }
-    assert.ok(!liensDePartage("a", "")[0].url.includes("url="));
   });
 }

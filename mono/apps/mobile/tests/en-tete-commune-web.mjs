@@ -1,5 +1,5 @@
 /* L'EN-TÊTE DE LA COMMUNE, COMPACT (porteur, 16/12/2026, chantier 4.1). Téléphone 390 x 844, Melun :
- *   - le territoire en micro-badge et la date d'édition (« Éd. 15 déc. 2026 ») sur UNE ligne, au-dessus du nom ;
+ *   - le territoire en micro-badge et la date d'édition (« Mise à jour le 15 décembre 2026 ») côte à côte ou l'une sous l'autre, au-dessus du nom ;
  *   - le lecteur d'écran entend « Publication Repère du … » (formule unique, UX-37), jamais « mis à jour » ;
  *   - l'en-tête (badge, date, nom) tient en 110 px au plus ; le chiffre héros remonte d'autant ;
  *   - aucun texte coupé dans l'en-tête ; une commune au nom long (Saint-Germain-en-Laye) passe à la ligne sans couper.
@@ -19,8 +19,9 @@ for (const [d, c, nom] of [["77", "77288", "Melun"], ["78", "78551", "Saint-Germ
   const tete = page.getByTestId("en-tete-commune");
   const badge = page.getByTestId("badge-territoire"), date = tete.getByTestId("date-publication");
   const [bb, bd] = [await badge.boundingBox().catch(() => null), await date.boundingBox().catch(() => null)];
-  verifier(!!bb && !!bd && Math.abs(bb.y + bb.height / 2 - (bd.y + bd.height / 2)) < 8, `${nom} : territoire et date sur une même ligne`);
-  verifier(/^Éd\. \d{1,2} [a-zéû.]+ 20\d\d$/.test(await date.innerText().catch(() => "")) && /^Publication Repère du /.test(await date.getAttribute("aria-label") || ""), `${nom} : « Éd. … », et le lecteur d'écran entend « Publication Repère du … »`);
+  /* 26/12/2026 (porteur) : la date en toutes lettres ne tient pas toujours à côté du territoire ; à côté ou juste dessous, jamais coupée. */
+  verifier(!!bb && !!bd && bd.y - bb.y < 32 && bd.height <= 20, `${nom} : la date à côté du territoire ou juste dessous, entière`);
+  verifier(/^Mise à jour le \d{1,2}(er)? [a-zéû]+ 20\d\d$/.test(await date.innerText().catch(() => "")) && /^Mise à jour de Repère le /.test(await date.getAttribute("aria-label") || ""), `${nom} : « Éd. … », et le lecteur d'écran entend « Publication Repère du … »`);
   verifier(!/mis à jour/i.test(await tete.innerText()), `${nom} : jamais « mis à jour »`);
   const h = (await tete.boundingBox()).height;
   verifier(h <= (nom === "Melun" ? 110 : 160), `${nom} : l'en-tête mesure ${Math.round(h)} px (${nom === "Melun" ? 110 : 160} au plus)`);

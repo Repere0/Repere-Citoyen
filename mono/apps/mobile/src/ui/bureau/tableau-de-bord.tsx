@@ -20,7 +20,7 @@ import { TRAIT_FORT } from "../../lib/palette";
 import { CerclesPouvoirs } from "../cercles-pouvoirs";
 import { BarreBudget } from "../visuels";
 import { CARTE, CARTE_SURVOL, TRANSITION, useBureau } from "../../lib/bureau";
-import { SemaineParlement } from "../semaine";
+import { SemaineNationale, SemaineParlement } from "../semaine";
 import { enfonce } from "../mouvement";
 import { niveauTitre } from "../titre";
 import { de } from "@repere/core";
@@ -189,9 +189,9 @@ function MaCommune() {
 function Agenda() {
   const { r } = useCommuneChoisie();
   if (!r.pret) return (
-    <Widget testID="widget-agenda" titre="Cette semaine au Parlement">
-      <Text style={[TYPO.section, { fontFamily: POLICE.texte }]}>L'agenda de l'Assemblée et du Sénat s'affiche ici une fois votre commune choisie.</Text>
-    </Widget>
+    <View testID="widget-agenda" style={{ flex: 1 }}>
+      <SemaineNationale style={{ flex: 1, paddingHorizontal: PAS * 6, paddingVertical: PAS * 3, gap: PAS * 2, borderWidth: 1, borderColor: couleurs.trait, shadowOpacity: 0, elevation: 0 }} />
+    </View>
   );
   /* Le calendrier a déjà sa carte (ui/semaine.tsx) : on lui donne l'habit des autres cartes, sans l'emboîter. */
   return (
@@ -362,7 +362,6 @@ const SUJETS_EXPLORER: { texte: string; chemin: string; icone: keyof typeof Ioni
   { texte: "Mon budget", chemin: "/chez-vous", icone: "wallet-outline" },
   { texte: "Les votes", chemin: "/scrutins", icone: "megaphone-outline" },
   { texte: "Les élus", chemin: "/elus", icone: "people-outline" },
-  { texte: "Les lois en cours", chemin: "/actus", icone: "document-text-outline" },
   { texte: "Qui décide", chemin: "/qui-decide", icone: "git-network-outline" },
   { texte: "Présidentielle 2027", chemin: "/presidentielle-2027", icone: "flag-outline" },
 ];

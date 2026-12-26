@@ -14,9 +14,8 @@ export const useBienvenue = () => useContext(ContexteBienvenue);
    couvre plus l'accueil à la première ouverture — l'accueil EST l'onboarding (accroche A, puis la recherche de commune),
    comme sur grand écran depuis le 25/11. Elle ne se pose que si le lecteur la demande (« Personnaliser », Réglages),
    et jamais quand un prénom est gardé. `chemin` reste un paramètre : la règle ne dépend plus de la page. */
-/* 02/12/2026 (porteur, onboarding en 3 étapes) : à la PREMIÈRE ouverture de l'accueil (question du prénom sans réponse,
-   aucune commune retenue), l'étape 1 revient : le logo, la promesse, le prénom facultatif, « Commencer ». Un lien partagé
-   ouvre toujours son contenu (ADR 0012) ; une commune déjà retenue ouvre l'accueil directement. */
-export function bienvenueDressee(barriere: boolean, chemin: string, demandee: boolean, sansCommune: boolean): boolean {
-  return barriere && (demandee || (chemin === "/" && sansCommune));
+/* 26/12/2026 (porteur, Manifeste : « sans condition ») : plus aucun écran avant l'accueil. La question du prénom ne se pose que si le lecteur la
+   demande (Réglages, « Personnaliser » sur un lien partagé). L'étape 1 du 02/12 est retirée (ADR 0042). */
+export function bienvenueDressee(barriere: boolean, demandee: boolean): boolean {
+  return barriere && demandee;
 }

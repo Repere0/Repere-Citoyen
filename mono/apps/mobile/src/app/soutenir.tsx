@@ -72,7 +72,7 @@ export default function Soutenir() {
       <Carte titre="Soutenir dès aujourd'hui, sans rien payer">
         <Geste id="soutien-partager" icone="share-social-outline" titre="Faire connaître Repère"
           corps="Envoyez le lien à un proche, une classe, une association : c'est ce qui aide le plus."
-          etiquette="Partager Repère" action={async () => setEtat(await partager({ texte: "Repère : qui décide chez moi, où va mon argent. Des chiffres officiels, sourcés, sans opinion.", lien: lienPublic("") }))} />
+          etiquette="Partager Repère" action={async () => setEtat(await partager({ lien: lienPublic("") }))} />
         {etat ? <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="soutien-resultat">{MESSAGE_RESULTAT[etat]}</Text> : null}
         <Geste id="soutien-avis" icone="chatbubble-ellipses-outline" titre="Suggérer une amélioration"
           corps="Une erreur, un manque, une idée : votre message arrive directement au porteur du projet."

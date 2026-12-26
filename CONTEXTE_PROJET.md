@@ -386,6 +386,12 @@ Ne pas reproposer sans argument neuf.
   éditoriale d'un journal.
 - **Projection des budgets futurs** (PR #82, fermée par le porteur le 24/12/2026). Une projection est une interprétation, pas un
   fait sourcé : elle contredit la neutralité et la traçabilité. Ne pas rouvrir.
+- **Texte pré-écrit, partage par élu ou par vote** (porteur, 25/12/2026). Le citoyen copie l'adresse et compose son propre texte ; Repère ne prépare
+  jamais de citation, de tweet ni de phrase prête à envoyer. Un vote isolé est la matière première du militantisme. Gardé par
+  `mono/apps/mobile/tests/campagne-2027.test.mjs`. Restent permis : « Copier le lien », l'aperçu de lien neutre, et six
+  cartes en image : projet aidé, budget, calendrier, date d'élection, Repère du jour, quiz.
+- **Carte en image d'une actualité** (porteur, 25/12/2026). Sept des huit actualités nationales sont des résultats de scrutins, et le fil est choisi à la
+  main. Règles de toute carte : source et sa date, date du fait, ni élu, ni parti, ni vote, ton neutre (`mono/packages/core/src/cartes.js`).
 - **« Impact » écrit par un modèle de langage.** Un jugement sans source, sur un
   produit dont toute la valeur est de n'en porter aucun. Le résumé automatique reste
   possible **à l'étage brouillon seulement**, réécrit par un humain.
@@ -415,6 +421,11 @@ Ne pas reproposer sans argument neuf.
   partout (mentions légales, manifeste). Aucune structure juridique n'existe : les mentions gardent donc, mot pour mot,
   « éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur » (LCEN,
   art. 1-1, II), sans quoi elles seraient inexactes. `conformite.test.mjs` garde les deux textes identiques et sans nom.
+
+- **Un fil d'actualité choisi à la main** (porteur, 26/12/2026). La page « Actualités » montrait huit textes retenus à la main, le dernier du
+  14 août : une sélection est déjà un point de vue. Retirés avec elle : l'actualité locale rédigée (fichier supprimé) et les faits de la rédaction
+  dans Pour vous, Dernières publications, la semaine et les alertes. Restent le flux RSS officiel des mairies (ADR 0007, automatique) et
+  l'explication relue jointe à un scrutin ouvert. Garde : `campagne-2027.test.mjs`. `/actus` mène au Parlement.
 
 ---
 

@@ -2,7 +2,7 @@
  *
  * Ce qu'il montre, et d'où cela vient. Rien d'autre n'est ajouté :
  *   - les scrutins publiés à l'Assemblée (catalogue), echelon « france » ;
- *   - les faits de la rédaction (evenements.json), hors scrutins déjà comptés ; echelon de l'enregistrement ;
+ *   (le fil choisi à la main n'en fait plus partie : porteur, 26/12/2026) ;
  *   - les comptes de la commune retenue, dernier exercice publié ; echelon « ville ».
  * Les échéances (calendrier des séances) ne sont pas dans ce fil : c'est un calendrier de
  * séances à venir, pas une liste de nouveautés. Écart noté dans le rapport V29.
@@ -18,7 +18,7 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ageReleve, dateFr, dernierExercice, parHabitant, THEMES, themesDuTexte, titreLisible } from "@repere/core";
-import { chargerCatalogueScrutins, chargerCommunesBeta, chargerDepartement, chargerEvenements, chargerIndex } from "../lib/donnees";
+import { chargerCatalogueScrutins, chargerCommunesBeta, chargerDepartement, chargerIndex } from "../lib/donnees";
 import { srcComptesPublies, srcVote } from "../lib/sources";
 import { useSelection } from "../lib/selection";
 import { useProfil } from "../lib/profil";
@@ -70,27 +70,18 @@ export default function PourVous() {
 
   useEffect(() => {
     let vivant = true;
-    Promise.all([chargerCatalogueScrutins(), chargerEvenements()]).then(([c, e]) => {
+    chargerCatalogueScrutins().then(c => {
       if (!vivant) return;
-      if (!c.donnees && !e.donnees) { setEchec(true); return; }
+      if (!c.donnees) { setEchec(true); return; }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const cat = c.donnees as any;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const ev = e.donnees as any;
       const scrutins: Entree[] = ((cat?.scrutins as { n: string; d: string; t: string }[]) || [])
         .filter(x => DATE_ISO.test(x.d))
         .map(x => ({
           cle: "s" + x.n, echelon: "france", d: x.d, an: null, quoi: "Vote à l'Assemblée", icone: "checkbox-outline",
           titre: titreLisible(x.t), lien: srcVote(cat, x)?.url ?? null, source: "Assemblée nationale", themes: themesDuTexte(x.t),
         }));
-      const faits: Entree[] = ((ev?.r as { id: string; d: string; t: string; e: string; src?: string; srcn?: string }[]) || [])
-        /* Les faits qui sont aussi des scrutins ne sont pas comptés deux fois. */
-        .filter(x => DATE_ISO.test(x.d) && !x.id.startsWith("scrutin-"))
-        .map(x => ({
-          cle: "e" + x.id, echelon: x.e, d: x.d, an: null, quoi: "Fait publié", icone: "document-text-outline",
-          titre: x.t, lien: x.src ?? null, source: x.srcn ?? "Repère (rédaction)", themes: themesDuTexte(x.t),
-        }));
-      setNationales([...scrutins, ...faits]);
+      setNationales(scrutins);
     }).catch(() => { if (vivant) setEchec(true); });
     return () => { vivant = false; };
   }, []);
@@ -181,7 +172,7 @@ export default function PourVous() {
           <View style={{ gap: PAS * 3 }}>
             <Text style={[TYPO.corps, { fontWeight: "700", color: couleurs.encre }]} {...niveauTitre(2)}>Cette semaine</Text>
             {recentes.length === 0 ? (
-              <Vide titre="Repère n'a rien relevé de nouveau cette semaine." action="Voir les archives" onAction={() => router.push("/actus")} />
+              <Vide titre="Repère n'a rien relevé de nouveau cette semaine." action="Voir tous les scrutins" onAction={() => router.push("/scrutins")} />
             ) : recentes.map(e => <Ligne key={e.cle} e={e} />)}
           </View>
           {anciennes.length > 0 ? (

@@ -101,36 +101,10 @@ test("prénom : valideProfil le garde, et un profil sans prénom vaut le défaut
   assert.equal(valideProfil({ tailleTexte: 18 }).prenom, "");
 });
 
-/* 13/11/2026 (ADR 0010) : les points et les rangs du quiz civique, dans repere.profil. */
-test("quiz : un total illisible ou négatif revient à zéro, jamais réparé vers le haut", async () => {
-  const { nettoyerPoints, POINTS_MAX } = await import("../packages/core/src/profil.js");
-  for (const v of [-1, -1000, "abc", null, undefined, NaN, Infinity, {}]) assert.equal(nettoyerPoints(v), 0, JSON.stringify(v));
-  assert.equal(nettoyerPoints(10.7), 10, "un total est entier");
-  assert.equal(nettoyerPoints("250"), 250, "un total écrit en texte est lu");
-  assert.equal(nettoyerPoints(POINTS_MAX + 5), POINTS_MAX, "un total aberrant est borné");
-});
-test("quiz : les dix rangs, bornes comprises et contigus, et le reste avant le suivant", async () => {
-  const { rangPour, pointsAvantRangSuivant, RANGS } = await import("../packages/core/src/profil.js");
-  assert.deepEqual(RANGS.map(r => r.nom), ["Néo-citoyen", "Apprenti", "Citoyen", "Initié", "Averti", "Éclairé", "Expert", "Maître", "Mentor", "Sage"]);
-  /* Contigus : le début de chacun suit la fin du précédent, aucun trou ; seul le dernier est ouvert. */
-  RANGS.forEach((r, i) => {
-    assert.equal(r.min, i === 0 ? 0 : RANGS[i - 1].max + 1, r.nom + " : début contigu");
-    assert.equal(r.max === null, i === RANGS.length - 1, r.nom + " : seul le dernier rang est ouvert");
-  });
-  for (const [p, nom] of [[0, "Néo-citoyen"], [39, "Néo-citoyen"], [40, "Apprenti"], [100, "Apprenti"], [101, "Citoyen"], [200, "Citoyen"],
-    [201, "Initié"], [350, "Initié"], [351, "Averti"], [551, "Éclairé"], [801, "Expert"], [1101, "Maître"], [1501, "Mentor"], [2000, "Mentor"], [2001, "Sage"], [99999, "Sage"]]) {
-    assert.equal(rangPour(p).nom, nom, `${p} points`);
-  }
-  assert.equal(rangPour(-5).nom, "Néo-citoyen", "un total refusé donne quand même un rang");
-  assert.equal(pointsAvantRangSuivant(0), 40);
-  assert.equal(pointsAvantRangSuivant(200), 1);
-  assert.equal(pointsAvantRangSuivant(2001), null, "au dernier rang, il n'y a plus de suivant");
-});
-test("quiz : les points sont gardés dans repere.profil, pas dans une clé de plus (invariant 2)", () => {
-  assert.equal(PROFIL_DEFAUT.points, 0);
-  assert.equal(valideProfil({ points: 320 }).points, 320);
-  assert.equal(valideProfil({ points: "beaucoup" }).points, 0);
-  assert.equal(valideProfil({}).points, 0);
+/* 26/12/2026 (porteur, ADR 0043) : le quiz n'a plus de points. Un total gardé avant n'est ni lu ni réécrit. */
+test("quiz : un ancien total de points n'est plus gardé dans repere.profil", () => {
+  assert.equal("points" in PROFIL_DEFAUT, false);
+  assert.equal("points" in valideProfil({ points: 320, prenom: "Zoé" }), false);
 });
 
 /* 25/11/2026 (ADR 0013) : les alertes locales, dans repere.profil ; null = jamais demandé, [] = refusé. */
@@ -143,12 +117,13 @@ test("alertes : liste fixe, null gardé, nouveautés des 7 derniers jours seulem
   assert.equal(valideProfil({ alertes: "votes" }).alertes, null);
   const n = nouveautes({
     sujets: ["votes", "budgets", "actus", "elections"], aujourdhui: "2026-11-25",
-    scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }, { n: "2", d: "2026-11-18", t: "Loi trop ancienne" }, { n: "3", d: "2026-11-26", t: "Futur" }],
-    evenements: [{ id: "e1", d: "2026-11-23", t: "Le budget de la commune est voté" }, { id: "e2", d: "2026-11-23", t: "Une fête" }],
+    scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }, { n: "4", d: "2026-11-23", t: "Projet de loi de finances pour 2027" }, { n: "2", d: "2026-11-18", t: "Loi trop ancienne" }, { n: "3", d: "2026-11-26", t: "Futur" }],
     actus: [{ titre: "Travaux rue X", date: "2026-11-22T10:00:00", lien: "https://x" }],
     election: { nom: "Municipales", jours: 12 },
   });
-  assert.deepEqual(n.map(x => x.sujet + ":" + x.d), ["elections:2026-11-25", "votes:2026-11-24", "budgets:2026-11-23", "actus:2026-11-22"]);
+  assert.deepEqual(n.map(x => x.sujet + ":" + x.d), ["elections:2026-11-25", "votes:2026-11-24", "votes:2026-11-23", "actus:2026-11-22"]);
+  /* 26/12/2026 : « Budgets » suit les scrutins au thème Budget, plus un fil choisi à la main ; jamais deux fois le même scrutin. */
+  assert.deepEqual(nouveautes({ sujets: ["budgets"], aujourdhui: "2026-11-25", scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }, { n: "4", d: "2026-11-23", t: "Projet de loi de finances pour 2027" }] }).map(x => x.sujet + ":" + x.d), ["budgets:2026-11-23"]);
   assert.deepEqual(nouveautes({ sujets: ["actus"], aujourdhui: "2026-11-25", scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }] }), [], "un sujet non choisi ne remonte pas");
   assert.deepEqual(nouveautes({ sujets: null, aujourdhui: "2026-11-25", scrutins: [{ n: "1", d: "2026-11-24", t: "Loi A" }] }), []);
 });

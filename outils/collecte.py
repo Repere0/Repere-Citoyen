@@ -19,7 +19,7 @@ Usage :
     python3 outils/collecte.py --liste    # affiche les sources sans rien telecharger
     python3 outils/collecte.py agenda_an  # une seule source
 """
-import sys, os, io, json, time, hashlib, urllib.request, urllib.error, zipfile
+import sys, os, io, json, time, hashlib, http.client, urllib.request, urllib.error, zipfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RACINE, "data")
@@ -204,13 +204,37 @@ def zip_valide(chemin):
 #   mais pas une archive), "refuse" (autre 4xx). Memes mots que ETATS dans
 #   mono/packages/data-utils/src/client.js.
 ATTENTES_S = [0, 20, 60]
+# UNE SOURCE LENTE NE MANGE PLUS LA COLLECTE — 26/12/2026. Dans la nuit, le site de l'Assemblee envoyait une archive de 19 Mo au
+# goutte a goutte : 25 min de telechargement contre une a dix d'habitude, puis une archive tronquee. Le `timeout` de
+# urlopen ne borne que le silence entre deux paquets, jamais la duree totale. Deux bornes : la duree d'une tentative, et la duree de
+# l'ensemble, au-dela de laquelle une source n'est plus relancee. L'echec est ecrit au journal, comme les autres.
+TENTATIVE_MAX_S = 420
+ENSEMBLE_MAX_S = 600
 
 
-def telecharger(src, ouvrir=None, dormir=time.sleep, attentes=None):
+REPRISES_MAX = 6
+
+
+def lire_bloc(rep):
+    """Un bloc, ou rien quand l'envoi s'arrete (fin normale ou coupure)."""
+    try:
+        return rep.read(1 << 16)
+    except (http.client.IncompleteRead, ConnectionError) as e:
+        return getattr(e, "partial", b"")
+
+
+class TropLent(Exception):
+    pass
+
+
+def telecharger(src, ouvrir=None, dormir=time.sleep, attentes=None, debut=None):
     """Tente le telechargement avec relances bornees ; retourne le journal de la derniere tentative."""
     essais = []
     rec = None
     for s in (ATTENTES_S if attentes is None else attentes):
+        if s and debut is not None and time.time() - debut > ENSEMBLE_MAX_S:
+            essais.append("pas de relance : %d min deja passees a telecharger" % (ENSEMBLE_MAX_S // 60))
+            break
         if s:
             dormir(s)
         rec = telecharger_une_fois(src, ouvrir)
@@ -238,10 +262,24 @@ def telecharger_une_fois(src, ouvrir=None):
         with ouvrir(req, timeout=180) as rep, open(dest, "wb") as f:
             rec["http"] = rep.status
             octets = 0
+            # ENVOI COUPE, REPRIS (26/12/2026) : l'archive des questions ecrites (55 Mo) est arrivee coupee a 19 puis 11 Mo. Le serveur accepte
+            # la reprise (« accept-ranges: bytes ») : on redemande la suite, au plus REPRISES_MAX fois, dans la meme limite de temps.
+            attendu = int((getattr(rep, "headers", None) or {}).get("Content-Length") or 0)
+            reprises = 0
             while True:
-                bloc = rep.read(1 << 20)
+                bloc = lire_bloc(rep)
+                if not bloc and octets < attendu and reprises < REPRISES_MAX and time.time() - debut <= TENTATIVE_MAX_S:
+                    reprises += 1
+                    suite = urllib.request.Request(src["url"], headers={**dict(req.header_items()), "Range": "bytes=%d-" % octets})
+                    rep = ouvrir(suite, timeout=180)
+                    if rep.status != 206:
+                        raise OSError("envoi coupe a %d octets sur %d, reprise refusee (HTTP %s)" % (octets, attendu, rep.status))
+                    rec["reprises"] = reprises
+                    continue
                 if not bloc:
                     break
+                if time.time() - debut > TENTATIVE_MAX_S:
+                    raise TropLent("plus de %d s pour %d octets recus : source trop lente, abandonnee" % (TENTATIVE_MAX_S, octets))
                 f.write(bloc)
                 octets += len(bloc)
         rec["octets"] = octets
@@ -269,6 +307,7 @@ def telecharger_une_fois(src, ouvrir=None):
         rec.update(ok=False, http=e.code, erreur="HTTP %s" % e.code, nature=nature, passagere=(nature == "echec"))
     except Exception as e:
         rec.update(ok=False, erreur="%s: %s" % (type(e).__name__, e), nature="echec", passagere=True)
+    rec.setdefault("secondes", round(time.time() - debut, 1))
     # Jamais une archive partielle laissee derriere un echec : elle passerait pour
     # celle du jour a l'etape de depilage.
     if not rec.get("ok") and os.path.exists(dest):
@@ -290,15 +329,16 @@ def main():
     choisies = [s for s in SOURCES if not args or s["cle"] in args]
     assert choisies, "aucune source ne correspond a %s" % args
 
+    debut = time.time()
     journal = {"execute_le": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "sources": [telecharger(s) for s in choisies]}
+               "sources": [telecharger(s, debut=debut) for s in choisies]}
     io.open(JOURNAL, "w", encoding="utf-8").write(
         json.dumps(journal, ensure_ascii=False, indent=1))
 
     echecs = [r for r in journal["sources"] if not r["ok"]]
     for r in journal["sources"]:
         marque = "  ok  " if r["ok"] else " ECHEC"
-        print("%s | %-16s %s" % (marque, r["cle"],
+        print("%s | %-16s %6s s  %s" % (marque, r["cle"], r.get("secondes", "?"),
               ("%d octets, empreinte %s" % (r["octets"], r["empreinte"])) if r["ok"]
               else r.get("erreur", "")))
     print("\n%d source(s), %d echec(s). Journal : data/journal_collecte.json"

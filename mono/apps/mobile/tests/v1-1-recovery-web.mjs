@@ -1,7 +1,7 @@
 /* V1.1 RECODÉE (porteur, 08/12/2026 ; la série du 06/12 n'avait jamais atteint main). Écrit AVANT le code :
  *   1. Ctrl+K : la recherche globale, depuis la barre latérale de l'ordinateur (1440 x 900).
  *   2. Liens profonds « #meaux-77/2024 » : Finances ouvre l'année du lien, ou dit qu'elle n'est pas publiée.
- *   3. « Copier la citation » sur Finances et sur le vote du député : phrase, source, date, lien.
+ *   3. plus de « Copier la citation » (porteur, 25/12/2026) ; la source reste lisible et « Copier le lien » est au bas de la page.
  *   4. États vides illustrés sur téléphone, en gris neutre (l'ambre reste réservé à l'ordinateur, ADR 0018).
  * Usage : node apps/mobile/tests/v1-1-recovery-web.mjs http://localhost:8811 [dossier-captures] */
 import { createRequire } from "node:module";
@@ -56,12 +56,9 @@ const texte = p => p.locator("body").innerText();
   for (const [chemin, attendu] of [["/finances", /Meaux.*Source : .*données publiées le/], ["/vote", /Source : Assemblée nationale/]]) {
     await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
     await page.getByRole("button", { name: /D'où vient cette information/ }).first().click(); await page.waitForTimeout(500);
-    const bouton = page.getByRole("button", { name: "Copier la citation" });
-    const vu = await bouton.isVisible().catch(() => false);
-    if (vu) { await bouton.click(); await page.waitForTimeout(400); }
-    const copie = vu ? await page.evaluate(() => navigator.clipboard.readText()).catch(() => "") : "";
-    verifier(vu && /^« .+ » Source : /.test(copie) && attendu.test(copie) && /Via Repère : https?:\/\//.test(copie), `${chemin} : « Copier la citation » copie phrase, source, date et lien (${copie.slice(0, 110)})`);
-    if (vu && CAP) await page.screenshot({ path: `${CAP}/citation${chemin.replace("/", "-")}.png` });
+    const t = await page.locator("body").innerText();
+    verifier(/Source/.test(t) && !/copier la citation|partager la citation/i.test(t), `${chemin} : la source s'ouvre, aucun texte prêt à copier`);
+    verifier(await page.getByRole("button", { name: "Copier le lien de cette page", includeHidden: true }).count() > 0, `${chemin} : « Copier le lien » est là`);
   }
 
   /* 4. Un état vide (Parlement sans les groupes de l'Assemblée) : illustré, sans ambre. */

@@ -53,6 +53,7 @@ import { enfonce, useApparition } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { BandeauDemo } from "../ui/demo";
 import { BandeauAlertes } from "../ui/alertes";
+import { SemaineNationale } from "../ui/semaine";
 import { OMBRE_INTERIEURE_CHAMP, TRAIT_FORT } from "../lib/palette";
 import { TableauDeBord } from "../ui/bureau/tableau-de-bord";
 import { HeroBureau } from "../ui/bureau/hero";
@@ -227,10 +228,12 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui »). */
   { ouvrir: () => router.push("/outils"), texte: "Outils", etiquette: "Outils : les services publics et démarches utiles", icone: "apps" },
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
-  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : jouer au quiz", icone: "school" },
+  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : ouvrir le quiz", icone: "school" },
 ];
 /* Le contenu de la carte de la commune (nom, élus, bouton), mesuré à 412 px. */
 const HAUTEUR_CARTE_COMMUNE = 212;
+/* Cachan : budget, élus et délibérations publiés en données ouvertes ; un exemple complet, choisi pour cela seulement. */
+const EXEMPLE_COMMUNE = { insee: "94016", nom: "Cachan" };
 const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
 
 /* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
@@ -595,7 +598,7 @@ export default function Accueil() {
                   plus de grand vide entre le logo et la date. */}
               <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, flexShrink: 1 }}>
                 <Logo size={40} />
-                <View style={{ flexShrink: 1, gap: 2 }}>
+                <View style={{ flexShrink: 1 }}>
                   <Text style={s.marque} maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre}>Repère</Text>
                   <DatePublication badge />
                 </View>
@@ -642,7 +645,7 @@ export default function Accueil() {
                 le prénom) est l'écran de bienvenue de la coquille. Ici : sans commune, l'ÉTAPE 2, « Où habitez-vous ? », une illustration et la
                 recherche ; avec une commune, l'ÉTAPE 3, le tableau de bord : « Bonjour », la commune, les quatre cartes. */}
             <View style={[{ gap: PAS }, bureau && { display: "none" }]}>
-              {premiere ? (
+              {premiere ? (bureau ? null : /* sur ordinateur, la promesse est dans le bloc d'accueil (hero.tsx) */
                 <>
                   {/* Bench du 08/12/2026 (Camille, VoiceOver) : cinq icônes sans nom étaient lues. Le dessin est décoratif : caché
                       avec tous ses enfants, sur iOS (accessibilityElementsHidden) comme sur Android. */}
@@ -659,8 +662,10 @@ export default function Accueil() {
                     ))}
                   </View>
                   {prenom ? <Text style={s.bonjour} testID="bonjour">Bonjour {prenom}</Text> : null}
-                  <Text style={s.accrocheA} testID="accroche" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre} {...niveauTitre(1)}>Où habitez-vous ?</Text>
-                  <Text style={s.sousTitre}>Votre commune ouvre ce qui se décide chez vous : vos élus, votre budget, ce qui change.</Text>
+                  {/* 26/12/2026 (porteur) : la promesse est le titre de la page ; la question du champ vient dessous. */}
+                  <Text style={s.accrocheA} testID="promesse" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
+                  <Text style={s.sousTitre}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus.</Text>
+                  <Text style={[TYPO.section, { color: D.encre, marginTop: PAS * 2 }]} testID="accroche" {...niveauTitre(2)}>Où habitez-vous ?</Text>
                 </>
               ) : (
                 <>
@@ -670,7 +675,7 @@ export default function Accueil() {
                 </>
               )}
             </View>
-            <Text style={s.titreCache} nativeID="question">Où habitez-vous ?</Text>
+            {premiere && !bureau ? null : <Text style={s.titreCache}>Où habitez-vous ?</Text>}
             {/* Bureau : la recherche vit dans le bloc d'accueil (ui/bureau/hero.tsx), la même logique. */}
             <HeroBureau actif={bureau} logo={!retenue} compact={!!retenue}>
             <View {...({ dataSet: { champ: "1" } } as object)} style={[s.champLigne, Platform.OS === "web" && ({ boxShadow: champActif ? `0 0 0 4px ${D.voile}` : OMBRE_INTERIEURE_CHAMP } as object),
@@ -688,11 +693,17 @@ export default function Accueil() {
                 autoFocus={cherche && !premiere}
                 returnKeyType="search"
                 accessibilityLabel="Où habitez-vous ? Tapez le nom de votre commune"
-                accessibilityLabelledBy="question"
                 style={s.champ}
               />
             </View>
             </HeroBureau>
+            {/* 26/12/2026 (porteur) : sans commune, voir tout de suite ce que Repère montre. Rien n'est retenu sur l'appareil. */}
+            {premiere && !recherchant ? (
+              <Pressable onPress={() => ouvrir(EXEMPLE_COMMUNE.insee, EXEMPLE_COMMUNE.nom)} accessibilityRole="link" testID="voir-exemple" accessibilityLabel={`Voir un exemple : ${EXEMPLE_COMMUNE.nom}`}
+                style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+                <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen }]}>Voir un exemple : {EXEMPLE_COMMUNE.nom}</Text>
+              </Pressable>
+            ) : null}
             {recherchant ? null : bureau ? (
               /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, les widgets remplacent les tuiles mobiles. */
               <>
@@ -809,6 +820,8 @@ export default function Accueil() {
                     </Pressable>
                   ))}
                 </Animated.View>
+                {/* 26/12/2026 (porteur) : l'agenda du Parlement ne dépend pas de la commune ; il s'affiche sans attendre qu'elle soit choisie. */}
+                {premiere ? <SemaineNationale /> : null}
                 {/* ADR 0013 (25/11/2026) : les alertes locales, à l'ouverture ; 02/12/2026 : sous les quatre cartes. */}
                 {premiere ? null : <BandeauAlertes insee={retenue ? retenue.c : null} />}
 

@@ -30,11 +30,12 @@ export function lireCsv(texte) {
 
 /* VARIANTES RÉELLES DES COLONNES (essai en réseau réel du 09/12/2026, portails de Grand Paris Sud et de Cachan) :
    versions anciennes du schéma (delib_num, vote_abst) et exports « libellés » d'Opendatasoft (collectivite, titre…).
+   26/12/2026 : le conseil de territoire de Grand Paris Seine Ouest (identifiant, date deliberation, objet) et Longjumeau (en-têtes accentués).
    Table FERMÉE : une colonne n'y entre que vue dans une vraie source. La colonne SCDL officielle passe toujours avant. */
 export const VARIANTES = {
-  coll_nom: ["collectivite"], coll_siret: ["ndeg_siret"],
-  delib_id: ["delib_num", "reference", "numero_de_registre"], delib_date: ["date_seance", "jour"],
-  delib_objet: ["titre", "intitule_de_la_deliberation"], vote_abstention: ["vote_abst"], delib_url: ["fichier", "fichier_pdf"],
+  coll_nom: ["collectivite", "collectivité"], coll_siret: ["ndeg_siret", "siret"],
+  delib_id: ["delib_num", "reference", "numero_de_registre", "identifiant", "numéro de délibération"], delib_date: ["date_seance", "jour", "date deliberation", "date du conseil municipal"],
+  delib_objet: ["titre", "intitule_de_la_deliberation", "objet", "objet délibération"], vote_abstention: ["vote_abst"], delib_url: ["fichier", "fichier_pdf"],
 };
 export function normaliserLigne(l) {
   const n = { ...l };
@@ -116,6 +117,11 @@ export function communesIdf(decoupage, sirens = null) {
     if (c.epci?.code) {
       const e = epci.get(c.epci.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.epci.code, e);
       epciNom.set(c.epci.code, c.epci.nom); epciCommunes.set(c.epci.code, [...(epciCommunes.get(c.epci.code) || []), c.codeInsee]);
+    }
+    /* 26/12/2026 : dans la Métropole, c'est l'établissement public territorial (Grand Paris Seine Ouest…) qui délibère au plus près. */
+    if (c.ept?.code) {
+      const e = epci.get(c.ept.code) || {}; e[c.departement] = (e[c.departement] || 0) + 1; epci.set(c.ept.code, e);
+      epciNom.set(c.ept.code, c.ept.nom); epciCommunes.set(c.ept.code, [...(epciCommunes.get(c.ept.code) || []), c.codeInsee]);
     }
   }
   for (const k of doublons) parNom.delete(k);

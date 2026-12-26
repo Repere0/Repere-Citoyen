@@ -43,3 +43,18 @@ test("adresse d'une tranche : jamais une valeur devinée", () => {
   assert.match(client.adresseQuestionsEcritesTranche(2), /\/questions-ecrites-tranches\/0002\.json$/);
   for (const x of [null, "", -1, 1.5]) assert.throws(() => client.adresseQuestionsEcritesTranche(x), /invalide/);
 });
+
+test("les dernières questions de chaque député : vingt fichiers, cinq au plus par personne, les plus récentes d'abord, aucun total", async () => {
+  const { fichierQuestions, questionsRecentes, chronologieDepute } = await import("../packages/core/src/questions.js");
+  const s = produire(), index = lire(s, "questions-ecrites-index.json"), dir = path.join(s, "questions-recentes");
+  assert.equal(fs.readdirSync(dir).length, 20);
+  const lus = fs.readdirSync(dir).sort().map(f => lire(s, "questions-recentes/" + f));
+  lus.forEach((x, i) => { assert.ok(x.source.licence && x.source.releve_le); for (const [ref, l] of Object.entries(x.deputes)) { assert.equal(fichierQuestions(ref), i); assert.ok(l.length <= 5); assert.deepEqual(l.map(q => q.d), l.map(q => q.d).sort().reverse()); } });
+  assert.deepEqual(Object.keys(Object.assign({}, ...lus.map(x => x.deputes))).sort(), [...new Set(index.questions.map(q => q.auteur.ref).filter(Boolean))].sort(), "personne ne manque");
+  assert.ok(!/total/.test(JSON.stringify(lus.map(x => x.deputes))), "aucun compte publié");
+  assert.equal(questionsRecentes(Array.from({ length: 9 }, (_, i) => ({ uid: "q" + i, n: String(i), d: "2026-12-0" + (i + 1), auteur: { ref: "PA7" } })))[7].PA7.map(q => q.n).join(), "8,7,6,5,4");
+  assert.equal(fichierQuestions("X1"), null);
+  const c = chronologieDepute({ votes: [{ sc: { d: "2026-12-16" } }], questions: [{ d: "2026-12-16" }, { d: "2026-12-20" }, { d: "2027-01-01" }], jour: "2026-12-25" });
+  assert.deepEqual(c.map(x => x.sorte + x.d), ["question2026-12-20", "vote2026-12-16", "question2026-12-16"]);
+  for (const x of [null, -1, 1.5]) assert.throws(() => client.adresseQuestionsRecentes(x), /invalide/);
+});

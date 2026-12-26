@@ -27,8 +27,8 @@ verifier(await bonjour.evaluate(e => getComputedStyle(e).textAlign) !== "center"
   const d = await page.getByTestId("date-publication").first().boundingBox();
   verifier(!!d && d.y < 140, `la date des données est en haut, à côté du logo (y = ${d && Math.round(d.y)})`);
 }
-/* 02/12/2026 (onboarding en 3 étapes) : sans commune, c'est l'étape 2 ; son sous-titre dit à quoi sert la commune. */
-const sous = page.getByText("Votre commune ouvre ce qui se décide chez vous : vos élus, votre budget, ce qui change.");
+/* 26/12/2026 (ADR 0042) : sans commune, la promesse est le titre ; son sous-titre dit ce que Repère montre. */
+const sous = page.getByText("Qui décide dans votre commune, où va l'argent public, ce que votent vos élus.");
 verifier(await sous.evaluate(e => getComputedStyle(e).fontSize) === "16px", "le sous-titre fait 16 px (Step Up)");
 const champ = page.getByLabel(/Où habitez-vous/);
 verifier(await champ.getAttribute("placeholder") === "Votre ville ou code postal", "le champ de recherche dit « Votre ville ou code postal » (plus d'exemple Melun)");

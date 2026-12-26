@@ -13,6 +13,8 @@ import { BadgeGroupe } from "../ui/badge-groupe";
 import { groupeDe, GROUPE_INCONNU, useGroupes } from "../lib/groupes";
 import { usePhotoElu } from "../lib/photos";
 import { FilAriane } from "../ui/fil-ariane";
+import { Details } from "../ui/details";
+import { RapportsDepute } from "../ui/rapports-depute";
 import { VotesDepute } from "../ui/votes-depute";
 import { VoirAussi } from "../ui/voir-aussi";
 import { PastilleSource } from "../ui/source";
@@ -60,6 +62,7 @@ export default function AnnuaireFiche() {
         </View>
         {p.ref ? <Text style={TYPO.corps} testID="role-depute">Membre de l'Assemblée nationale : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
         {p.ref ? <VotesDepute nom={nom} /> : null}
+        {p.ref ? <Details titre="Rapports de commission"><RapportsDepute refDepute={p.ref} nom={nom} /></Details> : null}
         {depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>}
         <VoirAussi suites={p.ref ? [
           groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },

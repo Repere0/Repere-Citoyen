@@ -35,6 +35,8 @@ import { prefetDeRegion } from "../../lib/prefet";
 import { useSelection } from "../../lib/selection";
 import { mandatsTerminesListes } from "../../lib/mandats-termines";
 import { useDecoupage } from "../../lib/decoupage";
+import { nommerEpt } from "../../lib/intercos";
+import { CompetencesInterco } from "../../ui/interco-competences";
 import { SignalerErreur } from "../../ui/contact";
 import { ChoixCirconscription } from "../../ui/choix-circonscription";
 import { enfonce, useMouvementReduit } from "../../ui/mouvement";
@@ -51,11 +53,11 @@ const VERS: Record<Vers, { icone: "wallet-outline" | "document-text-outline" | "
   deliberations: { icone: "document-text-outline", texte: nom => `Les délibérations ${de(nom)}`, aller: () => router.push("/deliberations") },
   votes: { icone: "business-outline", texte: () => "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
 };
-function ReponseSujet({ x, mgp, dep, nom }: { x: Sujet; mgp: boolean; dep: string; nom: string }) {
+function ReponseSujet({ x, mgp, dep, nom, ept }: { x: Sujet; mgp: boolean; dep: string; nom: string; ept?: { nom: string } | null }) {
   const src = x.source(mgp, dep), v = x.vers ? VERS[x.vers] : null;
   return (
     <View testID="reponse-sujet" style={{ gap: PAS }}>
-      <EnClair texte={x.reponse(mgp, dep)} />
+      <EnClair texte={nommerEpt(x.reponse(mgp, dep), ept)} />
       <LienSortant url={src.url} texte={`Source : ${src.producteur}`} />
       {v ? <LienFleche testID="sujet-vers" icone={v.icone} texte={v.texte(nom)} onPress={v.aller} /> : null}
     </View>
@@ -105,13 +107,14 @@ export default function QuiDecide() {
               <Text style={TYPO.note}>Nom : découpage administratif officiel (Etalab, paquet 6.0.0, publié le 09/03/2026).</Text>
               <LienSortant url="https://github.com/etalab/decoupage-administratif" texte="Source : Etalab, découpage administratif" />
               <Definitions s={[{ t: "intercommunalité", mot: "intercommunalité" }]} />
+              <CompetencesInterco codes={[decoupage?.ept?.code, decoupage?.epci?.code]} />
             </View>
           ), note: "La source ne liste pas l'intercommunalité de cette commune. C'est la source qui est incomplète, pas la commune qui n'en a pas." };
         }
         if (n.echelon === "agglo") {
           /* 07/10/2026 : les precisions propres au territoire (Ile-de-France,
              Metropole du Grand Paris) viennent de @repere/core, comme sur le site. */
-          const precisions = (n as { precisions?: string[] }).precisions || [];
+          const precisions = ((n as { precisions?: string[] }).precisions || []).map(p => nommerEpt(p, decoupage?.ept));
           /* D20, lot L2 : le mot « intercommunalité » se definit sous la carte (bouton, cible 44 px). */
           /* D32 : un mandat termine que le RNE porte encore est dit, date et source a l'appui. */
           /* 01/12/2026 (méga-bench UX, UX-02) : avant, « Vous ne l'élisez pas directement », FAUX dans les communes de
@@ -131,6 +134,7 @@ export default function QuiDecide() {
               ))}
               {election ? <LienSortant url={SOURCE_FLECHAGE.url} texte={SOURCE_FLECHAGE.texte} /> : null}
               <Definitions s={[{ t: "intercommunalité", mot: "intercommunalité" }]} />
+              <CompetencesInterco codes={[decoupage?.ept?.code, decoupage?.epci?.code]} />
             </View>
           ), note: [n.delegues === null
             ? "La source ne liste pas l'intercommunalité de cette commune. C'est la source qui est incomplète, pas la commune qui n'en a pas."
@@ -263,7 +267,7 @@ export default function QuiDecide() {
                     </View>
                   );
                 })() : null}
-                {sujetChoisi ? <ReponseSujet x={sujetChoisi} mgp={mgp} dep={d.dep} nom={d.nomCommune} /> : null}
+                {sujetChoisi ? <ReponseSujet x={sujetChoisi} mgp={mgp} dep={d.dep} nom={d.nomCommune} ept={decoupage?.ept} /> : null}
                 <Chaine niveaux={visibles.filter(n => n.echelon === vu)} ouverts={new Set<Echelon>([vu])} basculer={() => {}} surNom={n => router.push({ pathname: "/elu", params: {
                   nom: n.personne ? n.personne.nom : "", role: n.personne ? n.personne.role : "", echelon: n.echelon,
                   niveau: n.niveau, institution: n.institution, lieu: n.lieu || "" } })} />
@@ -307,7 +311,7 @@ export default function QuiDecide() {
           {(() => {
             const x = SUJETS.find(y => y.cle === sujet);
             if (!x) return null;
-            return <ReponseSujet x={x} mgp={estMetropoleGrandParis(f && f.agglo)} dep={d.dep} nom={d.nomCommune} />;
+            return <ReponseSujet x={x} mgp={estMetropoleGrandParis(f && f.agglo)} dep={d.dep} nom={d.nomCommune} ept={decoupage?.ept} />;
           })()}
           {/* Refonte (porteur, 09/11/2026) : un sujet choisi filtre la frise sur son niveau ; le toucher
               à nouveau montre de nouveau tous les niveaux. */}

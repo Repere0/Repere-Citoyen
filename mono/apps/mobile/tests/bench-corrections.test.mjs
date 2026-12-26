@@ -7,14 +7,8 @@ import path from "node:path";
 const R = path.resolve(import.meta.dirname, "..");
 const lire = f => fs.readFileSync(path.join(R, f), "utf8");
 
-test("1. partage : le texte partagé passe par texteDePartage (phrase, producteur, date, lien)", () => {
-  const s = lire("src/ui/reponse.tsx");
-  assert.match(s, /texteDePartage\(/);
-  assert.doesNotMatch(s, /`\$\{texte\}\\n\\nSource : \$\{sourceUrl\}`/, "l'ancien texte sans producteur ni date a disparu");
-  const c = lire("src/app/(onglets)/chez-vous.tsx");
-  /* 24/12/2026 (porteur) : le vote ne se partage plus ; reste le partage des comptes, avec sa source complète. */
-  assert.equal((c.match(/partage=\{\{/g) || []).length, 1, "un seul partage dans Ma commune : les comptes");
-  assert.equal((c.match(/source: srcComptesPublies\(/g) || []).length, 1, "il donne sa source complète");
+test("1. partage : plus aucune phrase prête à envoyer depuis Ma commune (porteur, 25/12/2026)", () => {
+  assert.doesNotMatch(lire("src/ui/reponse.tsx") + lire("src/app/(onglets)/chez-vous.tsx"), /texteDePartage|partage=\{\{|Share/);
 });
 
 test("2. clavier : l'apparition du clavier fait défiler l'étape 1 jusqu'à « Commencer »", () => {
@@ -40,10 +34,4 @@ test("4. recherche : l'aide ne s'affiche que sans saisie ; « Recherche… » pe
   assert.match(s, /maxWidth: 720, alignSelf: "center"/);
 });
 
-test("5. quiz : le score est à l'encre, jamais vert ou rouge ; le détail juste / fausse est écrit", () => {
-  const s = lire("src/ui/quiz.tsx");
-  assert.match(s, /testID="quiz-score"\s+style=\{\{[^}]*color: couleurs\.encre \}\}/);
-  assert.doesNotMatch(s, /const teinte = justes/);
-  assert.match(s, /testID="quiz-detail"/);
-});
 

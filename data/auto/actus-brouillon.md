@@ -1,8 +1,7 @@
 # Actus brouillon : flux RSS des mairies
 
-Généré le 2026-12-25T16:01:30.997Z. **Non publié** : la publication automatique est désactivée (D82).
+Généré le 2026-12-26T10:44:09.308Z. **Non publié** : la publication automatique est désactivée (D82).
 
-Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).
 
 ## Annet-sur-Marne (77005)
 
@@ -139,23 +138,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-21
   - Lien : https://www.mairie-boissise-le-roi.fr/actualite/planning-dactivites/
   - Résumé : pour la période janvier/février 2027... L’article Planning des mercredis à l’Accueil de loisirs est apparu en premier sur Ville de Boissise-le-Roi.
-
-## Boissy-aux-Cailles (77041)
-
-- **Delib et PV CM 2025**
-  - Date : 2025-02-02
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2025/
-  - Résumé : 
-
-- **delib et PV CM 2024**
-  - Date : 2024-01-31
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2024/
-  - Résumé : 
-
-- **delib et pv cm 2023**
-  - Date : 2023-01-04
-  - Lien : https://www.boissyauxcailles.fr/delib-et-pv-cm-2023/
-  - Résumé : 
 
 ## Boissy-le-Châtel (77042)
 
@@ -547,6 +529,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Coulommes (77130)
 
+- **🎄 Mise en place d’une zone de dépôt des sapins 🎄**
+  - Date : 2026-12-26
+  - Lien : https://coulommes.fr/%f0%9f%8e%84-mise-en-place-dune-zone-de-depot-des-sapins-%f0%9f%8e%84/
+  - Résumé : ➡️ Notre agent effectuera un ramassage de vos sapins mis sur les trottoirs les jours suivants :le mardi 5, les lundis 11, 18 ...
+
 - **✨Cérémonie des Vœux ✨**
   - Date : 2026-12-25
   - Lien : https://coulommes.fr/%e2%9c%a8ceremonie-des-voeux-%e2%9c%a8/
@@ -555,11 +542,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 - **➡️ Compte-rendu du comité syndical du 7 décembre 2026**
   - Date : 2026-12-21
   - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-compte-rendu-du-comite-syndical-du-7-decembre-2026/
-  - Résumé : 
-
-- **➡️ Arrêté N°40-2026 : places de stationnement réservées**
-  - Date : 2026-12-18
-  - Lien : https://coulommes.fr/%e2%9e%a1%ef%b8%8f-arrete-n40-2026-places-de-stationnement-reservees/
   - Résumé : 
 
 ## Coulommiers (77131)
@@ -1100,6 +1082,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Moisenay (77295)
 
+- **Bonnes fêtes de fin d’année à Moisenay !**
+  - Date : 2026-12-26
+  - Lien : https://www.mairie-moisenay.com/2026/12/26/bonnes-fetes-de-fin-dannee-a-moisenay/
+  - Résumé : Toute l’équipe municipale de Moisenay vous souhaite de très belles fêtes de fin d’année, remplies de douceur, de joie et de précieux moments de partage. The post Bonnes fêtes de fin d’année à Moisenay !
+
 - **Messe de Noël à Moisenay, le 24 décembre 2026**
   - Date : 2026-12-23
   - Lien : https://www.mairie-moisenay.com/2026/12/23/messe-de-noel-a-moisenay-le-24-decembre-2026/
@@ -1109,11 +1096,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-23
   - Lien : https://www.mairie-moisenay.com/2026/12/23/operation-broyage-des-sapins-de-noel-a-moisenay/
   - Résumé : Une nouvelle vie pour votre sapin ! Après les fêtes, la commune de Moisenay organise une opération de broyage des sapins de Noël.
-
-- **Horaires de la mairie de Moisenay pendant les fêtes**
-  - Date : 2026-12-21
-  - Lien : https://www.mairie-moisenay.com/2026/12/21/horaires-de-la-mairie-de-moisenay-pendant-les-fetes/
-  - Résumé : Les jeudis 24 et 31 décembre 2026, la mairie fermera à 12 h. Les samedis 26 décembre 2026 et 2 janvier 2027, elle sera fermée toute la journée.
 
 ## Moissy-Cramayel (77296)
 
@@ -1185,6 +1167,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Nanteuil-lès-Meaux (77330)
 
+- **Collecte et recyclage des sapins de Noël**
+  - Date : 2026-12-25
+  - Lien : https://www.nanteuil-les-meaux.fr/actualites/collecte-et-recyclage-des-sapins-de-noel/
+  - Résumé : Après les fêtes, vous pouvez déposer votre sapin dans l’un des parcs à sapins mis à disposition du 31 décembre jusqu’au 25 janvier aux emplacements suivants : Parking rue Fortuna Régnier Place Marcel Pagnol Place de l’Église Borne à verre avenue Charles-de-Gaulle Allée Plon et Nourrit Seuls les…
+
 - **Campagne de sensibilisation aux dangers de l’alcool au volant**
   - Date : 2026-12-22
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/campagne-de-sensibilisation-aux-dangers-de-lalcool-au-volant/
@@ -1194,11 +1181,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-22
   - Lien : https://www.nanteuil-les-meaux.fr/actualites/retour-sur-le-concert-gospel/
   - Résumé : Le vendredi 18 décembre, l’Espace culturel a vibré au rythme du gospel afro-américain avec le trio WeBelieve ! Devant une salle comble, les artistes ont fait voyager le public à travers les plus grands standards du gospel, ainsi que les incontournables de la soul, du jazz et du R&B.
-
-- **Fermetures mairie**
-  - Date : 2026-12-20
-  - Lien : https://www.nanteuil-les-meaux.fr/actualites/fermetures-mairie/
-  - Résumé : Nous vous informons que la mairie sera fermée les samedis 26 décembre et 2 janvier. La permanence urbanisme prévue le 2 janvier est également annulée et reportée au samedi 9 janvier.
 
 ## Paley (77353)
 
@@ -2148,6 +2130,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Conflans-Sainte-Honorine (78172)
 
+- **Que faire de son sapin après les fêtes ?**
+  - Date : 2026-12-26
+  - Lien : https://www.conflans-sainte-honorine.fr/actualites/que-faire-de-son-sapin-apres-les-fetes-2026/
+  - Résumé : À Conflans, une collecte est prévue en porte-à-porte par la Communauté Urbaine Grand Paris Seine & Oise durant le mois de janvier. Votre sapin doit être déposé sur le trottoir la veille au soir (à partir de 19h).
+
 - **Gala Muay thaï attitude (10e édition)**
   - Date : 2026-12-22
   - Lien : https://www.conflans-sainte-honorine.fr/evenements/gala-muay-thai-attitude-10e-edition/
@@ -2157,11 +2144,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-19
   - Lien : https://www.conflans-sainte-honorine.fr/actualites/appel-a-projet-local-commercial-place-fouillere/
   - Résumé : Cet appel à projets vise à sélectionner un porteur de projet afin d’établir un nouveau bail pour l’exploitation du local. La Commune souhaite l’implantation d’un établissement de restauration disposant d’une identité culinaire affirmée, d’un accueil professionnel et d’une offre cohérente avec le…
-
-- **Les écoliers découvrent le théâtre**
-  - Date : 2026-12-18
-  - Lien : https://www.conflans-sainte-honorine.fr/actualites/les-ecoliers-decouvrent-le-theatre/
-  - Résumé : Depuis cinq ans, Antoine Dayres et Thérèse Pannetrat, professeure de clarinette au Conservatoire, interviennent auprès des élèves des écoles primaires conflanaises dans le cadre de l’Éducation artistique et culturelle (EAC).
 
 ## Cravent (78188)
 
@@ -2446,13 +2428,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-11-03
   - Lien : https://www.mondreville.fr/mondreville-se-mobilise-pour-movember/
   - Résumé : Après Octobre Rose c'est au tour de Novembre Bleu, ensemble pour la santé des hommes. RDV le dimanche 29 novembre 2026 à 11h pour arborer votre plus belle moustache au profit de l'association MOVEMBER !
-
-## Montchauvet (78417)
-
-- **Bonjour tout le monde !**
-  - Date : 2014-09-05
-  - Lien : https://montchauvet.fr/bonjour-tout-le-monde/
-  - Résumé : Bienvenue dans WordPress. Ceci est votre premier article.
 
 ## Montfort-l'Amaury (78420)
 
@@ -3234,6 +3209,11 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Massy (91377)
 
+- **Donnez une seconde vie à votre sapin de Noël !**
+  - Date : 2026-12-26
+  - Lien : https://www.ville-massy.fr/environnement/collecte-sapin-de-noel/
+  - Résumé : Les fêtes sont terminées, mais votre sapin peut encore être utile !
+
 - **RER B : fortes perturbations à prévoir après l’incident en gare de Massy-Palaiseau**
   - Date : 2026-12-21
   - Lien : https://www.ville-massy.fr/mobilite/rer-b-fortes-perturbations-a-prevoir-apres-lincident-en-gare-de-massy-palaiseau/
@@ -3243,11 +3223,6 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
   - Date : 2026-12-20
   - Lien : https://www.ville-massy.fr/ville/horaires-accueil-mairie/
   - Résumé : Les horaires de l’Espace Accueil Services (EAS) pour les vacances de Noël sont les suivantes : Pendant les vacances scolaires, […]
-
-- **Lieu d’Accueil Enfants-Parents à Massy dès le 4 janvier 2027 !**
-  - Date : 2026-12-19
-  - Lien : https://www.ville-massy.fr/petite-enfance/lieu-daccueil-enfants-parents-a-massy-des-le-4-janvier-2027/
-  - Résumé : À partir du 4 janvier 2027, les familles massicoises pourront découvrir un nouveau Lieu d’Accueil Enfants-Parents (LAEP).
 
 ## Milly-la-Forêt (91405)
 
@@ -3930,20 +3905,20 @@ Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plu
 
 ## Arcueil (94003)
 
+- **Jeux de Rôle**
+  - Date : 2026-12-26
+  - Lien : https://www.arcueil.fr/evenement/jeux-de-role/
+  - Résumé : Armé de tes dés, viens écrire avec nous les prochaines lignes de nos aventures. Sur Inscription.
+
+- **Tout-petit, tu lis !**
+  - Date : 2026-12-26
+  - Lien : https://www.arcueil.fr/evenement/tout-petit-tu-lis/
+  - Résumé : Il n’est jamais trop tôt pour lire, alors venez découvrir ou redécouvrir des histoires avec votre enfant. Accès libre.
+
 - **Atelier d’écriture**
   - Date : 2026-12-24
   - Lien : https://www.arcueil.fr/evenement/atelier-decriture/
   - Résumé : Retrouvez-vous en groupe pour des exercices d’écriture, qui stimulent l’imagination et la créativité. Vous partagerez ensuite vos textes entre vous en toute bienveillance.
-
-- **Curiosités partagées : la famille**
-  - Date : 2026-12-22
-  - Lien : https://www.arcueil.fr/evenement/curiosites-partagees-la-famille/
-  - Résumé : On s’assoit entre lecteurs-ices et on papote pépites culturelles, découvertes littéraires et trouvailles audiovisuelles. Une seule contrainte : essayer de rester dans le thème du trimestre !
-
-- **Ça joue à La Cabane**
-  - Date : 2026-12-22
-  - Lien : https://www.arcueil.fr/evenement/ca-joue-a-la-cabane-3/
-  - Résumé : Accueil assuré par une bibliothécaire avec les professionnelles et les bénévoles de la Maison Des Solidarités. En accès libre tout au long de la durée de l’animation.
 
 ## Créteil (94028)
 

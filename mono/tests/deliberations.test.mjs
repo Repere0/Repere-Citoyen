@@ -264,3 +264,23 @@ test("jeu d'une intercommunalité inscrit au registre : lu sans la découverte, 
   assert.deepEqual(b.epci, ["200059228"], JSON.stringify(b.parSource));
   assert.equal(JSON.parse(fs.readFileSync(path.join(sortie, "91.json"), "utf8")).epci["200059228"].licence, "Creative Commons Attribution");
 });
+
+/* 26/12/2026 : deux jeux que le collecteur trouvait déjà sans savoir les lire (sonde en réseau réel du jour). */
+test("conseil de territoire (GPSO) et Longjumeau : en-têtes réels lus, rattachés au bon endroit", async () => {
+  const { lireCsv, normaliserLigne, colonnesScdl, communesIdf, rattacher, versDecision } = await import("../scripts/deliberations/scdl.mjs");
+  const { decoder } = await import("../scripts/collecte-deliberations.mjs");
+  const communes = communesIdf({ communes: [
+    { codeInsee: "92040", nom: "Issy-les-Moulineaux", departement: "92", epci: { code: "200054781", nom: "Métropole du Grand Paris" }, ept: { code: "200057974", nom: "Grand Paris Seine Ouest" } },
+    { codeInsee: "92048", nom: "Meudon", departement: "92", epci: { code: "200054781", nom: "Métropole du Grand Paris" }, ept: { code: "200057974", nom: "Grand Paris Seine Ouest" } },
+    { codeInsee: "91345", nom: "Longjumeau", departement: "91", epci: { code: "200056232", nom: "CA Paris Saclay" }, ept: null }] });
+  assert.deepEqual(communes.epciCommunes.get("200057974"), ["92040", "92048"]);
+  const g = lireCsv("COLL_NOM;COLL_SIRET;ANNEE;IDENTIFIANT;DATE DELIBERATION;MATIERE;OBJET;PREF_DATE;VOTE_REEL;DELIB_URL;CONSEIL\nGPSO;20005797400018;2026;C2026-01;2026-12-10;7.1;Budget primitif;;;;CT");
+  assert.ok(colonnesScdl(Object.keys(g[0])));
+  const lg = normaliserLigne(g[0]), lieu = rattacher(lg, communes, null, { epciDuJeu: "200057974" });
+  assert.equal(lieu.insee, null); assert.equal(lieu.dep, "92");
+  assert.equal(versDecision(lg, { epci: lieu.epci }).sujet, "Budget primitif");
+  const octets = Buffer.from("Collectivité;SIRET;Année;Numéro de délibération;Date du Conseil Municipal;Objet délibération\nLongjumeau;;2018;12;01/02/2018;Création d'un poste", "latin1");
+  const l = lireCsv(decoder(octets)); assert.ok(colonnesScdl(Object.keys(l[0])), Object.keys(l[0]).join());
+  const ll = normaliserLigne(l[0]); assert.equal(rattacher(ll, communes, "91345").insee, "91345");
+  assert.deepEqual([versDecision(ll, { insee: "91345" }).date, versDecision(ll, { insee: "91345" }).sujet], ["2018-02-01", "Création d'un poste"]);
+});

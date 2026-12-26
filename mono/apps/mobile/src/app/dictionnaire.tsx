@@ -18,7 +18,7 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, titreDuMot } from "@repere/core";
+import { GLOSSAIRE, referenceDuMot, titreDuMot } from "@repere/core";
 import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { Page, Question } from "../ui/page";
@@ -28,6 +28,7 @@ import { enfonce } from "../ui/mouvement";
    Rien n'y concerne une personne ni un parti. Un mot sans catégorie listée ici va dans « Institutions ». */
 import { CATEGORIES, CATEGORIE_DE, categorieDuMot, type Categorie } from "../lib/categories-mots";
 import { quizPossible } from "../lib/quiz";
+import { ouvrirLien } from "../lib/ouvrir-lien";
 import { Repliable } from "../ui/repliable";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
@@ -71,7 +72,7 @@ export default function Dictionnaire() {
 
   return (
     <Page>
-      <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" source="Définitions vérifiées par Repère." /> }} />
+      <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" /> }} />
       <Question etiquette="Les mots de la vie publique" question="Dictionnaire"
         sous="Les mots de la vie publique, expliqués simplement. Des définitions courtes, exactes sur le plan institutionnel." />
       <>
@@ -131,6 +132,13 @@ export default function Dictionnaire() {
             <Text style={TYPO.etiquette}>{CATEGORIE_DE[e.cle] || "Institutions"}</Text>
           </View>
           <Repliable texte={e.corps} />
+          {/* 26/12/2026 (porteur) : le texte officiel qui fonde la définition, quand il a été relu (references-mots.js). */}
+          {referenceDuMot(e.cle) ? (
+            <Pressable onPress={() => ouvrirLien(referenceDuMot(e.cle)!.url)} accessibilityRole="link" testID="dico-reference" accessibilityLabel={`Texte de référence : ${referenceDuMot(e.cle)!.texte}. Ouvrir le site officiel`}
+              style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", ...enfonce(pressed) })}>
+              <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {referenceDuMot(e.cle)!.texte}</Text>
+            </Pressable>
+          ) : null}
           {/* Du mot au quiz (porteur, 26/11/2026) : seulement si ce mot peut être posé, sinon le lien mentirait. */}
           {jouables.has(e.cle) ? (
             <Pressable onPress={() => router.push({ pathname: "/quiz", params: { mot: e.cle } })} accessibilityRole="link"

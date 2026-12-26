@@ -14,6 +14,7 @@ import { allegerPolices } from "./polices-web.mjs";
 import { miroir, verdictMiroir, chargerManifeste, conformite, FICHIERS, BASE_PUBLIQUE } from "./miroir-donnees.mjs";
 import { manifeste as calculerManifeste, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 import { writeFileSync } from "node:fs";
+import { ecrirePublication, noterDesynchro } from "./publication.mjs";
 import { ecrireSeo } from "./seo.mjs";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -59,11 +60,12 @@ console.log(`Donnees de la collecte : ${m.remplaces.length} fichier(s) extrait(s
   if (v.alteres.length) {
     console.error(`ECHEC : ${v.alteres.length} fichier(s) de ${BASE_PUBLIQUE} ne correspondent pas au manifeste de Git : `
       + v.alteres.slice(0, 8).map(a => `${a.chemin} (${a.raison})`).join(", ") + ". Rien n'est deploye.");
-    process.exit(1);
+    noterDesynchro(app); process.exit(1);
   }
+  /* Le témoin de désynchronisation n'est posé que si une empreinte DIFFÈRE : Netlify injoignable bloque aussi, mais n'est pas un désaccord. */
   if (v.perimes.length) {
     const msg = `${v.perimes.length} fichier(s) produit(s) avec les releves de la nuit n'ont pas pu etre pris de ${BASE_PUBLIQUE} (${v.perimes.slice(0, 5).join(", ")}) : la production partirait avec les donnees du bloc fige.`;
-    if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); process.exit(1); }
+    if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); if (v.perimes.some(x => /empreinte differente/.test(x))) noterDesynchro(app); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   }
   if (v.bloquant && !v.perimes.length) {
@@ -82,6 +84,8 @@ if (manifesteGit) {
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   } else console.log("Conformite a la collecte : index, departements et regions identiques au manifeste de Git, maires releves dates");
 }
+/* 25/12/2026 (porteur) : la date et l'heure de la derniere collecte enregistree, montrees par « Couverture des donnees ». */
+ecrirePublication(dist, manifesteGit);
 /* Le manifeste servi au client : TOUS les fichiers de dist/data (extraction + copies verifiees), lu par
    packages/data-utils/src/client.js pour refuser une copie corrompue ou d'une autre generation. */
 {

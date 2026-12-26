@@ -1,6 +1,6 @@
 /* LES RÉSEAUX DE LA FEUILLE DE PARTAGE (porteur, 03/12/2026, hotfix partage V1.2).
  *
- * - « lien » : X et WhatsApp acceptent un lien de partage direct (liensDePartage, @repere/core) : texte et adresse.
+ * - « lien » : X et WhatsApp acceptent un lien de partage direct (liensDePartage, @repere/core) : l'adresse seule.
  * - « story » : Instagram, TikTok et Snapchat n'acceptent rien de pré-rempli depuis le web. L'image passe par la
  *   feuille de partage du téléphone (le lecteur y choisit l'application) ; sans elle (ordinateur), elle est
  *   enregistrée et l'écran dit d'ouvrir l'application.

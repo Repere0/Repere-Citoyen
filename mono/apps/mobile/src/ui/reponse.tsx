@@ -9,33 +9,17 @@
  * `testID="reponse"` : le parcours mesure que les trois reponses tiennent dans
  * le premier ecran (tests/parcours-web.mjs). */
 import type { ReactNode } from "react";
-import { Platform, Pressable, Share, StyleSheet, Text, View } from "react-native";
-import { texteDePartage } from "@repere/core";
-import type { InfoSource } from "./source";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { feuille, ACCENTS, couleurs, CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, type Echelon } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
-function BoutonPartager({ titre, texte, source }: { titre: string; texte: string; source?: InfoSource | null }) {
-  const partager = async () => {
-    const lien = Platform.OS === "web" && typeof window !== "undefined" ? window.location.href : null;
-    const message = texteDePartage({ phrase: texte, producteur: source?.producteur, date: source?.maj || source?.releve || null, lien, urlSource: source?.url || null });
-    await Share.share({ message, title: titre });
-  };
-  return (
-    <Pressable onPress={partager} accessibilityRole="button" accessibilityLabel={`Partager : ${titre}`}
-      style={({ pressed }) => [s.rond, pressed && enfonce(true)]}>
-      <Ionicons name="share-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-    </Pressable>
-  );
-}
-
 /* Espace insecable devant « ? ! : ; € » : ni le point d'interrogation ni le
    symbole euro ne tombent seuls a la ligne (vu sur capture : « 332 372 / € »). */
 export const typo = (t: string) => t.replace(/ ([?!:;€»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
-export function Reponse({ phrase, preuve, note, sources, suite, annexe, partage, heros, sur }: {
+export function Reponse({ phrase, preuve, note, sources, suite, annexe, heros, sur }: {
   /* VARIANTE A (11/11/2026) : `heros` = la réponse principale de l'écran (le chiffre d'abord, la phrase
      dessous, le seul bouton plein) ; `sur` = l'étiquette au-dessus du chiffre. */
   heros?: boolean; sur?: string;
@@ -43,9 +27,8 @@ export function Reponse({ phrase, preuve, note, sources, suite, annexe, partage,
      (cartes blanches en palette B partiel) ; la PR « Chez vous » s'en servira. */
   echelon: Echelon; phrase: string; preuve?: ReactNode; note?: ReactNode;
   sources?: ReactNode; suite?: { texte: string; onPress: () => void };
-  /* 10/12/2026 (porteur) : une seconde action, courte, entre la suite et le partage (l'Explorateur sur la réponse héros). */
+  /* 10/12/2026 (porteur) : une seconde action, courte, après la suite (l'Explorateur sur la réponse héros). */
   annexe?: { etiquette: string; icone: keyof typeof Ionicons.glyphMap; onPress: () => void; testID?: string };
-  partage?: { titre: string; texte: string; source?: InfoSource | null };
 }) {
   /* Pas de rubrique au-dessus : la reponse vient d'abord (consigne du
      30/09/2026 : « une réponse », pas « une rubrique puis du texte »). La
@@ -63,7 +46,7 @@ export function Reponse({ phrase, preuve, note, sources, suite, annexe, partage,
       {heros ? null : preuve}
       {note ? (typeof note === "string" ? <Text style={TYPO.note}>{typo(note)}</Text> : note) : null}
       {sources ? <View style={{ flexDirection: "row", flexWrap: "wrap", marginVertical: -PAS * 2 }}>{sources}</View> : null}
-      {suite || partage ? (
+      {suite || annexe ? (
         <View style={s.pied}>
           {suite ? (
             <Pressable onPress={suite.onPress} accessibilityRole="button" accessibilityLabel={suite.texte}
@@ -74,12 +57,11 @@ export function Reponse({ phrase, preuve, note, sources, suite, annexe, partage,
           {annexe ? (
             <Pressable testID={annexe.testID} onPress={annexe.onPress} accessibilityRole="link" accessibilityLabel={annexe.etiquette}
               style={({ pressed }) => [s.rond, s.annexe, pressed && enfonce(true)]}>
-              {/* Rond, comme le partage : avec son mot, la pilule poussait « Où va cet argent ? » sur 2 lignes à 390 px
+              {/* Rond : avec son mot, la pilule poussait « Où va cet argent ? » sur 2 lignes à 390 px
                   et 3 à 360 (mesuré). Le mot reste dans le nom accessible (lecteur d'écran). */}
               <Ionicons name={annexe.icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </Pressable>
           ) : null}
-          {partage ? <BoutonPartager {...partage} /> : null}
         </View>
       ) : null}
     </View>

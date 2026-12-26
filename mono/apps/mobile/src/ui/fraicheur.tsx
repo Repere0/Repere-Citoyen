@@ -68,13 +68,11 @@ export function DatePublication({ flottant = false, compact = false, badge = fal
   /* Polish (25/11/2026) : à côté du logo de l'accueil, la phrase courte tient sur deux lignes. */
   /* 01/12/2026 (méga-bench UX v2, UX-37) : une seule formule pour la même date, celle de l'accueil d'une commune
      (« Publication Repère du … »). Avant : « Données du … », « Données Repère publiées le … » et « Publication Repère du … ». */
-  /* 16/12/2026 (porteur) : dans l'en-tête de l'accueil, un micro-badge d'une ligne, « Éd. 15 déc. 2026 ». Le lecteur d'écran
-     entend la formule complète (UX-37). Jamais « mis à jour » : refusé par le porteur le 28/11/2026. */
+  /* 26/12/2026 (porteur) : « Mise à jour le 26 décembre 2026 » remplace « Éd. 26 déc. 2026 » (et lève le refus du 28/11). C'est la date de
+     la publication de Repère, pas celle de chaque source : le lecteur d'écran l'entend, et chaque donnée garde la sienne (invariant 9). */
   if (badge) {
-    const [a, m, j] = jour.split("-");
-    const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-    return <Text role="group" testID="date-publication" numberOfLines={1} accessibilityLabel={`Publication Repère du ${dateFr(jour)}`}
-      style={[TYPO.micro, { fontSize: 12, lineHeight: 16, color: couleurs.sourd }]}>{`Éd. ${Number(j)} ${MOIS[Number(m) - 1]} ${a}`}</Text>;
+    return <Text role="group" testID="date-publication" accessibilityLabel={`Mise à jour de Repère le ${dateFr(jour)}`}
+      style={[TYPO.micro, { fontSize: 12, lineHeight: 15, color: couleurs.sourd }]}>{`Mise à jour le ${dateFr(jour)}`}</Text>;
   }
   return <Text testID="date-publication" style={style}>{compact ? `Publication Repère du ${dateFr(jour)}` : `Publication Repère du ${dateFr(jour)}.`}</Text>;
 }

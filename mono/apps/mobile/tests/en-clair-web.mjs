@@ -13,12 +13,12 @@ let page = await ctx.newPage();
 await page.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test" })));
 const erreurs = []; page.on("pageerror", e => erreurs.push(String(e)));
 
-await page.goto(BASE + "/actus#melun", { waitUntil: "networkidle" });
+await page.goto(BASE + "/scrutins#melun", { waitUntil: "networkidle" });
 await page.waitForTimeout(1800);
 await page.getByRole("button", { name: "Copier le lien de cette page" }).first().click();
 await page.getByText("Lien copié").first().waitFor({ timeout: 5000 });
 const presse = await page.evaluate(() => navigator.clipboard.readText());
-ok(presse === BASE + "/actus#melun", `le lien copié porte la commune après le « # » (${presse})`);
+ok(presse === BASE + "/scrutins#melun", `le lien copié porte la commune après le « # » (${presse})`);
 
 await page.goto(BASE + "/faq", { waitUntil: "networkidle" });
 /* 13/11/2026 : la FAQ est en accordéons ; la réponse s'ouvre d'un geste. */

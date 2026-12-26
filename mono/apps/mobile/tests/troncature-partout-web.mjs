@@ -15,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811";
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
-export const ECRANS = ["/", "/chez-vous", "/qui-decide", "/finances", "/a-venir", "/outils", "/elus", "/scrutins", "/semaine", "/deliberations", "/presidentielle-2027", "/actus", "/senat-travaux"];
+export const ECRANS = ["/", "/chez-vous", "/qui-decide", "/finances", "/a-venir", "/outils", "/elus", "/scrutins", "/semaine", "/deliberations", "/presidentielle-2027", "/senat-travaux"];
 const COMMUNE = { d: "77", c: "77288" };
 
 /* Dans la page : les textes coupés qui n'ont ni « Lire tout » ni nom complet sur leur lien. */

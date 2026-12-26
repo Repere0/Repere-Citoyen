@@ -144,7 +144,6 @@ export function versBrouillon(complet) {
     "",
     `Généré le ${complet.genere_le}. **Non publié** : la publication automatique est désactivée (D82).`,
     "",
-    "Procédure : le CEO relit chaque entrée contre sa page (D33), puis copie au plus une entrée par commune dans `data/actus-hebdo.json` (titre, resume, source, source_nom).",
     "",
   ];
   const communes = Object.entries(complet.communes);

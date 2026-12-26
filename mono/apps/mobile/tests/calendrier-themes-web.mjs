@@ -10,10 +10,13 @@ const CAP = process.argv[3] || null;
 let echecs = 0;
 const verifier = (ok, texte) => { console.log((ok ? "ok    " : "ECHEC ") + texte); if (!ok) echecs++; };
 const jourParis = d => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const J = k => jourParis(new Date(Date.now() + k * 864e5));
+/* Horloge au lundi à 10 h : l'écran montre la semaine en cours ; un samedi, « après-demain » n'y est plus (26/12/2026). */
+const lundi = new Date(); lundi.setUTCHours(9, 0, 0, 0); while (lundi.getUTCDay() !== 1) lundi.setUTCDate(lundi.getUTCDate() + 1);
+const J = k => jourParis(new Date(lundi.getTime() + k * 864e5));
 
 const nav = await chromium.launch();
 const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+await ctx.clock.setFixedTime(lundi);
 await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
   source: { producteur: "Assemblée nationale (ESSAI)", licence: "Licence ouverte", url: "https://www.assemblee-nationale.fr/dyn/agenda", releve_le: J(0) },
   evenements: [
@@ -61,6 +64,14 @@ await page.getByRole("button", { name: "Thème Écologie" }).click();
 await page.waitForTimeout(500);
 await deplierCalendrier(page, { officiels: true });
 verifier(await page.getByText("Rien dans les agendas relevés", { exact: false }).count() >= 1, "un thème sans rendez-vous le dit, sans rien inventer");
+/* 26/12/2026 : les jours du mois mesurent 44 px au moins des deux côtés, ceux de la semaine aussi, sans faire déborder la page. */
+const semaine = await page.getByTestId("semaine-jour").evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.left, r.right]; }));
+verifier(semaine.length === 7 && semaine.every(([l, h, g, d]) => l >= 44 && h >= 44 && g >= 0 && d <= 390), `semaine : 7 jours de 44 px au moins (${Math.min(...semaine.map(x => x[0])).toFixed(1)} px)`);
+await page.getByRole("button", { name: "Choisir un jour dans le mois" }).click(); await page.waitForTimeout(400);
+const jours = await page.getByTestId("calendrier-mois").getByRole("button").evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.left, r.right]; }));
+verifier(jours.length >= 28 && jours.every(([l, h, g, d]) => l >= 44 && h >= 44 && g >= 0 && d <= 390), `mois : ${jours.length} jours de 44 px au moins (${Math.min(...jours.map(x => x[0])).toFixed(1)} px)`);
+if (CAP) await page.screenshot({ path: `${CAP}/calendrier-mois.png` });
+
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `calendrier thèmes : ${echecs} échec(s)` : "calendrier thèmes : zéro échec");

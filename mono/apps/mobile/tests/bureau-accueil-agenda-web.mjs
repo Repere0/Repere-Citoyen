@@ -65,6 +65,18 @@ for (const [mode, chargee] of [["sombre", false], ["clair", false], ["sombre", t
   if (CAP) await page.screenshot({ path: `${CAP}/bureau-accueil-agenda-${mode}-${chargee ? "chargee" : "normale"}.png` });
   await ctx.close();
 }
+/* SANS COMMUNE (porteur, 26/12/2026) : l'agenda national s'affiche tout de suite, téléphone et ordinateur. */
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const ctx = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(semaine(true)) }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const texte = await page.getByTestId("semaine-parlement").innerText({ timeout: 10000 }).catch(() => "");
+  verifier(/3 votes solennels annoncés à l'Assemblée nationale cette semaine/.test(texte), `${w} px, sans commune : les votes solennels de la semaine sont annoncés (${texte.slice(0, 90).replace(/\n/g, " / ")})`);
+  if (CAP) { await page.getByTestId("semaine-parlement").scrollIntoViewIfNeeded(); await page.screenshot({ path: `${CAP}/agenda-sans-commune-${w}.png` }); }
+  await ctx.close();
+}
 await nav.close();
 if (echecs) { console.log(`${echecs} échec(s)`); process.exit(1); }
 console.log("accueil de l'ordinateur avec une semaine chargée : zéro échec");

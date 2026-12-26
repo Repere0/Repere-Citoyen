@@ -9,7 +9,6 @@
  * Les donnees d'une commune sont lues une fois (FournisseurCommune) et
  * partagees par les ecrans. La police de Repere est embarquee dans
  * l'application : aucune requete vers un hote tiers. */
-import { lire as lireCommune } from "../lib/memoire";
 import { LienEvitement } from "../ui/reperes-web";
 import { poserImpressionWeb } from "../lib/impression-web";
 import { contrasteDemande, poserAccessibiliteWeb } from "../lib/accessibilite-web";
@@ -117,10 +116,8 @@ export default function Coquille() {
   const cheminAvant = useRef<string | null>(null);
   const reduit = !!etatProfil.profil?.animationsReduites;
   useEffect(() => { fondreEcran(cheminAvant.current, chemin, reduit); cheminAvant.current = chemin; }, [chemin, reduit]);
-  /* La commune retenue À L'OUVERTURE (lue une fois) : une commune retenue pendant la session ne rouvre rien. */
-  const [sansCommune] = useState(() => lireCommune() === null);
-  /* 02/12/2026 (porteur, D-1) : le même parcours partout. Sur grand écran aussi, la première ouverture passe par l'étape 1. */
-  const dressee = bienvenueDressee(barriere, chemin, demandee, sansCommune);
+  /* 26/12/2026 (porteur) : l'accueil d'abord, toujours ; la question du prénom seulement à la demande (lib/bienvenue.tsx). */
+  const dressee = bienvenueDressee(barriere, demandee);
   /* 28/11/2026 (hotfix H2) : le premier chemin de la session dit si le lecteur est arrivé par un lien partagé. */
   const [premierChemin] = useState(chemin);
   const bienvenue = useMemo(() => ({ ouvrir: () => setDemandee(true), parLien: premierChemin !== "/" }), [premierChemin]);
@@ -171,7 +168,7 @@ export default function Coquille() {
                 <Stack.Screen name="dictionnaire" options={{ title: "Dictionnaire citoyen" }} />
                 <Stack.Screen name="procedure" options={{ title: "La procédure" }} />
                 <Stack.Screen name="annuaire-fiche" options={{ title: "Élu" }} />
-                <Stack.Screen name="actus" options={{ title: "Actualités" }} />
+                <Stack.Screen name="actus" options={{ title: "Parlement" }} />
                 <Stack.Screen name="confort-lecture" options={{ title: "Confort de lecture" }} />
                 <Stack.Screen name="reglages" options={{ title: "Réglages" }} />
                 <Stack.Screen name="avis" options={{ title: "Donner mon avis" }} />
@@ -193,9 +190,9 @@ export default function Coquille() {
               </Stack>
               </View>
               </View>
-              {barriere ? (
-                <View testID="barriere-bienvenue" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 10, backgroundColor: fonds.sol, display: dressee ? "flex" : "none" }}>
-                  <Bienvenue accueil={!demandee} />
+              {dressee ? (
+                <View testID="barriere-bienvenue" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 10, backgroundColor: fonds.sol }}>
+                  <Bienvenue />
                 </View>
               ) : null}
               <Demarrage />

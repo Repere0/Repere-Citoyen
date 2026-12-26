@@ -34,6 +34,12 @@ avertir() {
   echo "::warning::$*"
   echo "$*" >> "$REPERE_AVERTISSEMENTS" || true
 }
+# garder <famille> <sortie> (26/12/2026) : une source a echoue ; on reprend sa derniere version publiee, avec sa date de releve,
+# au lieu de la faire disparaitre du site. Se lance depuis mono/.
+garder() {
+  avertir "$1 : source en echec, derniere version publiee reprise si elle existe"
+  node scripts/reprendre-publication.mjs "$1" "$2" || avertir "$1 : aucune version precedente reprise - absente de cette publication"
+}
 annoter() {  # annoter <titre> <fichier> : une annotation d'erreur, lignes preservees
   local corps
   corps=$(sed -e 's/%/%25/g' "$2" | awk 'BEGIN{ORS="%0A"} {print}' | cut -c1-3900)
@@ -181,11 +187,11 @@ python3 outils/scrutins_an.py data/brut_Scrutins outils/scrutins_an.json 12 \
 # territorial : elle ne porte aucun code de commune.
 (
   cd mono
-  node scripts/scrutins-details.mjs ./scripts ../data/brut_Scrutins
+  node scripts/scrutins-details.mjs ./scripts ../data/brut_Scrutins || garder scrutins ./scripts
 node scripts/scrutins-details.mjs ./scripts ../data/brut_Questions_gouvernement qag \
-  || avertir "Questions au Gouvernement non rafraichies - le reste de l application continue"
+  || garder questions-gouvernement ./scripts
 node scripts/collecte-questions-ecrites.mjs ./scripts ../data/brut_Questions_ecrites/json \
-  || avertir "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue"
+  || garder questions-ecrites ./scripts
 # Deliberations d'Ile-de-France (09/12/2026) : portails ouverts au schema SCDL, un fichier par departement.
 node scripts/collecte-deliberations.mjs ./scripts/deliberations-sortie \
   || avertir "deliberations non rafraichies - le reste de l application continue"
@@ -416,6 +422,10 @@ rm -rf site_engendre
   echo "$groupes_bilan"
   echo "- $groupes_bilan" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
   rm -f "$groupes_log"
+  # RAPPORTS DES DEPUTES (26/12/2026) - hors ligne : l'archive des dossiers legislatifs et AMO30, deja depilees. Moins de
+  # 500 rapports : rien n'est ecrit, et la fiche dit que les rapports ne sont pas disponibles.
+  node scripts/rapports-deputes.mjs ../data/brut_Dossiers_Legislatifs ../data/brut_AMO30 ./data \
+    || garder rapports-deputes ./data
   # AGENDA ASSEMBLEE NATIONALE (23/09/2026) - pas de reseau ici, contrairement
   # au Senat : lit outils/agenda_an.json, deja produit par l'etape 2 de ce
   # meme script (agenda_an.py). Si ce fichier manque ou est mal forme, le
@@ -442,11 +452,6 @@ rm -rf site_engendre
   # Non bloquant : sans ce fichier, l'application recalcule a partir des departements.
   node scripts/agregats-regionaux.mjs ./data \
     || avertir "agregats regionaux non produits - l'application recalculera depuis les departements"
-  # ACTU LOCALE HEBDOMADAIRE (30/10/2026, D29-D31) - redigee par le CEO dans
-  # data/actus-hebdo.json (versionne, a la racine), recopiee telle quelle dans les donnees
-  # publiees. Aucune transformation, aucune generation. Absent : l'application n'affiche rien.
-  cp ../data/actus-hebdo.json ./data/actus-hebdo.json 2>/dev/null \
-    || avertir "data/actus-hebdo.json absent - aucune actu locale publiee"
   # PLAN DE L'HEMICYCLE (13/11/2026) - la place reelle de chaque depute dans la salle, relevee sur le plan
   # publie par l'Assemblee. Reseau requis. Page qui change de forme, moins de 500 sieges ou moins de 90 %
   # rattaches a un depute : rien n'est ecrit, et l'ecran retombe sur l'arc en disant qu'il est indicatif.
@@ -553,6 +558,8 @@ rm -rf site_engendre
   pnpm build
 )
 cp -r mono/apps/web/dist site_engendre
+# 26/12/2026 (porteur) : l'ancien site n'est plus publie. Netlify garde /data/ ; le reste mene au site actuel (301).
+node mono/scripts/ancien-site.mjs site_engendre
 echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichiers, $(du -sh site_engendre | cut -f1)"
 
 # ------------------------------------------------------------ 6. eprouver

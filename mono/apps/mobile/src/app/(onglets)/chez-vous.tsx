@@ -121,15 +121,15 @@ export default function ChezVous() {
           {/* VARIANTE A (porteur, 11/11/2026) : le nom de la commune en grand titre, le territoire au-dessus,
              la date de publication dessous. La barre haute ne répète plus le nom. */}
           <Stack.Screen options={{ title: "" }} />
-          {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le territoire en micro-badge et la date d'édition
-              (« Éd. 15 déc. 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
+          {/* 16/12/2026 (porteur, chantier 4.1) : en-tête compact. Le département en micro-badge (sans la région : la bêta n'en couvre qu'une, et la date tient alors sur la même ligne) et la date d'édition
+              (« Mise à jour le 15 décembre 2026 », la formule de l'accueil, ADR 0026) sur une ligne au-dessus du nom ; plus la date
               sur deux lignes. Les états « publication précédente » et « impossible à vérifier » restent dits par le
               bandeau de fraîcheur de la page (invariant 9). */}
           <View testID="en-tete-commune" style={{ gap: 2 }}>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: PAS * 2 }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
               {depIndex ? (
                 <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
-                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{[depIndex.nom, depIndex.region].filter(Boolean).join(" · ")}</Text>
+                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
                 </View>
               ) : null}
               <DatePublication badge />
@@ -171,11 +171,6 @@ export default function ChezVous() {
                 {parts ? <PastilleSource court source={srcComptes(d)} /> : null}
                 {maire ? <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} /> : null}
               </>}
-              partage={{
-                titre: `Les dépenses ${de(nom)}`,
-                texte: `À ${nom}, ${d.exercice.an}, la commune a dépensé ${hab.depenses.toLocaleString("fr-FR")} € par habitant. Le maire propose ce budget ; le conseil municipal le vote.`,
-                source: srcComptesPublies(d),
-              }}
               suite={{ texte: "Où va cet argent ?", onPress: () => router.navigate("/finances") }}
               /* 10/12/2026 (porteur, P1) : l'Explorateur à côté du chiffre qu'il compare, sans hauteur ajoutée (l'accueil
                  de Melun est à 1 683 px pour 1 688 : une carte de plus le ferait passer à environ 1 760). */
@@ -220,7 +215,7 @@ export default function ChezVous() {
           {/* 01/12/2026 (porteur, méga-bench UX : l'accueil en 2 écrans au plus) : la carte « ce que l'État finance ici »
               quitte l'accueil ; les projets aidés restent entiers dans Finances, à un geste (« Où va cet argent ? »). */}
           {/* D31 : l'actu locale de la semaine (communes pilotes), avec la commune. */}
-          {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
+          {choix ? <CetteSemaineCommune insee={choix.insee} /> : null}
           {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, une carte (le nombre, la dernière) vers l'écran
               « Délibérations » ; chargées seulement ici, à l'ouverture de la commune. */}
           {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
@@ -265,9 +260,7 @@ export default function ChezVous() {
               loin ») quittent l'accueil, ramené de 3,7 à moins de 2 hauteurs d'écran (mesure : apps/mobile/tests/ux-p0-web.mjs). */}
           </View>
 
-          {/* ALLER PLUS LOIN — liens simples. « Actualités » reste : c'est le seul acces a son
-             ecran (tests/parcours.test.mjs, aucune impasse), meme vide. Le retirer est une
-             decision produit (BLOCAGES.md, section 15). */}
+          {/* ALLER PLUS LOIN — liens simples. « Actualités » retirée le 26/12/2026 (porteur : un fil choisi à la main). */}
           <View style={{ gap: PAS * 2, marginTop: PAS * 2, marginBottom: PAS * 2 }}>
             <Etiquette texte="Aller plus loin" />
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
@@ -280,7 +273,6 @@ export default function ChezVous() {
                 { t: "Explorer", n: "Explorer les comptes et les décisions", i: "analytics-outline", o: () => router.push("/explorer") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },
                 { t: "Élus", i: "people-outline", o: () => router.push("/elus") },
-                { t: "Actualités", n: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },
                 { t: "Dictionnaire", n: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
                 { t: LIBELLES.sources, i: "link-outline", o: () => router.push("/sources") },
               ] as { t: string; n?: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (

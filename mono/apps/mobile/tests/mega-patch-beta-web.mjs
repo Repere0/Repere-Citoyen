@@ -25,7 +25,7 @@ const PROFIL = { prenom: "Test", prenomRepondu: true, animationsReduites: true, 
 /* 1. Clavier (P1) : clavier ouvert = fenêtre réduite à 390 x 420. Le champ prénom et « Commencer » restent atteignables. */
 {
   const { ctx, page } = await ouvrir(390, 420, null, false);
-  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.goto(BASE + "/reglages", { waitUntil: "networkidle" }); await page.getByTestId("changer-prenom").click(); await page.waitForTimeout(700);
   const bouton = page.getByTestId("continuer-1");
   await bouton.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
   const r = await bouton.boundingBox();

@@ -3,7 +3,7 @@
  *    « Plus de détails sur le budget » montre l'évolution, et la page (pas la carte) défile alors si besoin.
  * 2. Carte de l'Île-de-France : aucune liste défilante ; « Voir 24 communes de plus » allonge la liste.
  * 3. La barre : Réglages, Soutenir et le thème dans le menu « Options », fermé par Échap.
- * 4. L'onboarding de l'ordinateur : une introduction (promesse + 3 points) avant la question du prénom.
+ * 4. La première ouverture de l'ordinateur : la promesse et la recherche, aucune question.
  * 5. Les liens textuels ne sont jamais ambre : blancs en sombre, noirs en clair, soulignés.
  * Usage : node apps/mobile/tests/design-system-v3-web.mjs http://localhost:8811 [dossier de captures] */
 import { createRequire } from "node:module";
@@ -90,17 +90,12 @@ for (const mode of ["clair", "sombre"]) {
     await ctx.close();
   }
 
-  /* 4. L'onboarding de l'ordinateur */
+  /* 4. La première ouverture sur ordinateur (26/12/2026, ADR 0042) : la promesse et la recherche, sans question ni étape. */
   {
     const { ctx, page } = await ouvrir(mode, {}, null);
     await aller(page, "/");
-    verifier(await page.getByTestId("intro-bureau").count() === 1 && await page.getByTestId("intro-point").count() === 3, `${mode} : l'introduction et ses 3 points avant le prénom`);
-    verifier(await page.getByLabel("Votre prénom, facultatif").count() === 0, `${mode} : le prénom n'est pas encore demandé`);
-    if (CAP) await page.screenshot({ path: `${CAP}/v3-intro-${mode}.png` });
-    await page.getByTestId("intro-commencer").click(); await page.waitForTimeout(600);
-    verifier(await page.getByLabel("Votre prénom, facultatif").count() === 1, `${mode} : « Commencer » mène à la question du prénom`);
-    const stockage = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("repere.")).sort().join(","));
-    verifier(stockage === "repere.profil", `${mode} : aucune clé de stockage nouvelle (${stockage})`);
+    verifier(await page.getByTestId("promesse").isVisible().catch(() => false) && await page.getByLabel("Votre prénom, facultatif").count() === 0, `${mode} : la promesse d'abord, le prénom n'est pas demandé`);
+    if (CAP) await page.screenshot({ path: `${CAP}/v3-ouverture-${mode}.png` });
     await ctx.close();
   }
 }

@@ -43,8 +43,7 @@ import { PastilleSource } from "../../ui/source";
 import { Depli } from "../../ui/visuels";
 import { PartagerCarte } from "../../ui/partage/bouton-partage";
 import { AgendaStory, type RendezVousPartage } from "../../ui/partage/variantes/agenda.story";
-import { messageAgenda } from "../../ui/partage/messages";
-import { BoutonPartageTexte, ligneSource } from "../../ui/partage/partager-texte";
+import { BoutonPartageTexte } from "../../ui/partage/partager-texte";
 import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
@@ -185,6 +184,7 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
   const marges = useSafeAreaInsets();
   if (!g) return null;
   const heures = heuresDe(g);
+  const carte = pourPartage(g, resumes);
   const lien = g.url || (g.source && /^https:\/\//.test(g.source.url || "") ? g.source.url : null);
   const champ = (libelle: string, valeur?: string | null) => (valeur ? (
     <View style={{ gap: 2 }}><Text style={TYPO.micro}>{libelle}</Text><Text style={TYPO.corps}>{valeur}</Text></View>
@@ -195,8 +195,8 @@ function FicheRendezVous({ g, fermer, resumes }: { g: Groupe | null; fermer: () 
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
           <Text style={[TYPO.etiquette, { flex: 1 }]}>{g.institution}</Text>
           <PartagerCarte enTete etiquette={`Partager : ${g.titre}`}
-            repli={messageAgenda({ titre: g.titre, quand: [jourFr(g.jour), g.institution].filter(Boolean).join(", "), lien })}
-            rendu={ref => <AgendaStory refCarte={ref} {...pourPartage(g, resumes)} />} />
+            controle={{ source: carte.source, dateSource: g.source?.releve_le, dateFait: g.jour, textes: [carte.titre, carte.theme, carte.couvre, carte.cestQuoi, carte.explication] }}
+            rendu={ref => <AgendaStory refCarte={ref} {...carte} />} />
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
             style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
             <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -245,7 +245,7 @@ function Case({ iso, jour, nb, onPress, taille }: { iso: string; jour: string; n
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: choisi }} aria-pressed={choisi}
       accessibilityLabel={`${jourFr(iso) || numero}, ${nb} élément${nb > 1 ? "s" : ""}`}
-      style={({ pressed }) => ({ flex: 1, minHeight: grand ? 58 : 42, alignItems: "center", justifyContent: "center", gap: 4, ...enfonce(pressed) })}>
+      style={({ pressed }) => ({ flex: 1, minHeight: grand ? 58 : 44, alignItems: "center", justifyContent: "center", gap: 4, ...enfonce(pressed) })}>
       {grand ? <Text style={{ fontSize: 14, color: couleurs.sourd, fontWeight: "500" }}>{LETTRES[rangLundi(iso)]}</Text> : null}
       <View style={{ width: grand ? 40 : 34, height: grand ? 40 : 34, borderRadius: 999, alignItems: "center", justifyContent: "center",
         backgroundColor: choisi ? ACCENTS.autorite : "transparent" }}>
@@ -347,8 +347,7 @@ export default function AVenir() {
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir"
-            source={lues.map(x => ligneSource({ producteur: x.source.producteur_affiche || x.source.producteur, maj: x.source.releve_le })).filter(Boolean).join(" ")} /></DroiteEnTete> }} />
+          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir" /></DroiteEnTete> }} />
           {/* En-tête compact (porteur, 09/11/2026) : le titre, une ligne qui dit que l'agenda est national,
               puis directement la frise des jours. */}
           {/* 16/12/2026 (brief UI/UX, chantier 2) : un titre et une ligne ; « Ce qui a été publié cette semaine » descend avec
@@ -418,7 +417,7 @@ export default function AVenir() {
                 <Text style={secondaire.texte}>{mois ? "Masquer le mois" : "Choisir un jour"}</Text>
               </Pressable>
               {mois ? (
-                <View accessibilityRole="none" accessibilityLabel="Calendrier du mois" style={{ gap: 2 }}>
+                <View testID="calendrier-mois" accessibilityRole="none" accessibilityLabel="Calendrier du mois" style={{ gap: 2 }}>
                   <View style={{ flexDirection: "row" }}>
                     {LETTRES.map((l, i) => <Text key={i} style={{ flex: 1, textAlign: "center", color: couleurs.sourd, fontWeight: "500", fontSize: 14 }}>{l}</Text>)}
                   </View>
@@ -426,7 +425,7 @@ export default function AVenir() {
                     <View key={ligne} style={{ flexDirection: "row" }}>
                       {cases.slice(ligne * 7, ligne * 7 + 7).map((c, k) => c ? (
                         <Case key={c} iso={c} jour={jour} nb={compte[c] || 0} taille="mois" onPress={() => choisirJour(c)} />
-                      ) : <View key={"v" + k} style={{ flex: 1, minHeight: 42 }} />)}
+                      ) : <View key={"v" + k} style={{ flex: 1, minHeight: 44 }} />)}
                     </View>
                   ))}
                 </View>

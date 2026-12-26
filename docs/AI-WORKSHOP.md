@@ -1,6 +1,8 @@
 # Repère AI Workshop
 
-Une équipe d'agents autour de Repère : Claude Code développe et arbitre, deux renforts relisent, Mistral contredit. Mis en place le 23/12/2026.
+Une équipe d'agents autour de Repère : Claude Code développe et arbitre, deux renforts relisent, Mistral contredit. Mis en place le 23/12/2026, relu le 26/12/2026.
+
+C'est le seul document sur l'organisation des agents : il n'existe pas de « orchestration.md ».
 
 ## Lancer une mission
 
@@ -14,7 +16,7 @@ Claude cadre, consulte Mistral si le choix le mérite, développe sur une branch
 
 | Rôle | Où | Peut | Ne peut pas |
 |---|---|---|---|
-| CTO et développeur | la session principale, skill `mission` | tout le travail sur une branche | fusionner ou envoyer sans votre accord |
+| CTO et développeur | la session principale, skill `mission` | tout le travail sur une branche | fusionner ou envoyer sans votre accord, donné au cas par cas ou par un mandat daté |
 | QA indépendant | `.claude/agents/qa-independant.md` | lire, lancer les tests | modifier, commiter, envoyer |
 | Auditeur des données | `.claude/agents/auditeur-donnees.md` | lire, chercher sur le web | lancer une commande, modifier |
 | Contradicteur Mistral | `outils/mistral/`, outil `demander_avis` | lire les pièces envoyées | voir le reste du dépôt, agir |

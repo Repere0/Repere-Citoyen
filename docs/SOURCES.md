@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-38 sources : 34 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+41 sources : 37 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -22,11 +22,13 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Consultations publiques nationales (vie-publique.fr) | Direction de l'information légale et administrative (DILA) | Licence ouverte | quotidienne | Intégrée | https://www.data.gouv.fr/datasets/repertoire-des-debats-et-consultations-publics-vie-publique-fr |
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | Licence ouverte 2.0 | trimestrielle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne |
 | Découpage administratif | Etalab, DGCL, Insee | Licence ouverte | annuelle | Intégrée | https://www.npmjs.com/package/@etalab/decoupage-administratif |
+| Délibérations de Grand Paris Seine Ouest (conseil de territoire) | Grand Paris Seine Ouest (data.gouv.fr) | Licence Ouverte | à chaque conseil (jeu mis à jour le 15 décembre 2026) | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-de-territoire |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement |
 | Base officielle des codes postaux | La Poste | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux |
 | Communes et cantons par circonscription | Ministère de l'Intérieur | Licence ouverte | figée (découpage de 2010) | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4 |
 | Répertoire national des élus | Ministère de l'Intérieur | Licence ouverte | mensuelle (à vérifier) | Intégrée | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ |
 | Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | Licence ouverte | à chaque scrutin législatif | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b |
+| Compétences des intercommunalités (BANATIC) | Ministère de l'Intérieur, DGCL | Licence Ouverte 2.0 | relevé à la main, 26 décembre 2026 (outils/banatic_idf.py) | Intégrée | https://www.data.gouv.fr/datasets/base-nationale-sur-les-intercommunalites |
 | Comptes des communes | OFGL | Licence ouverte | annuelle | Intégrée | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ |
 | Aides de la Région (sept aides aux particuliers) | Région Île-de-France | Licence ouverte 2.0 | quotidienne | Intégrée | https://data.iledefrance.fr/explore/dataset/aides-appels-a-projets/ |
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
@@ -37,6 +39,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |
 | Délibérations de Cachan | Ville de Cachan (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cachan.opendatasoft.com |
 | Délibérations de Lisses | Ville de Lisses (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://lisses-grandparissud.opendatasoft.com |
+| Délibérations de Longjumeau (2018) | Ville de Longjumeau (data.gouv.fr) | Licence Ouverte | jeu figé au 4 janvier 2019 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-2018-du-conseil-municipal-de-longjumeau |
 | Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ |
 | Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault |
 | Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-23 |

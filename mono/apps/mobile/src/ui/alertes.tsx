@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { actusFlux, chargerActuellesRss, chargerCatalogueScrutins, chargerEvenements } from "../lib/donnees";
+import { actusFlux, chargerActuellesRss, chargerCatalogueScrutins } from "../lib/donnees";
 import { FENETRE_ALERTES_JOURS, LIBELLE_ALERTE, dateFr, jourParis, nouveautes, titreLisible } from "@repere/core";
 import { prochaineElection } from "../lib/elections";
 import { useProfil } from "../lib/profil";
@@ -51,14 +51,13 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
     if (!sujets || !sujets.length) return;
     let vivant = true;
     const jour = jourParis(new Date());
-    Promise.all([chargerCatalogueScrutins(), chargerEvenements(), sujets.includes("actus") && insee ? chargerActuellesRss() : Promise.resolve(null)])
-      .then(([c, e, r]) => {
+    Promise.all([chargerCatalogueScrutins(), sujets.includes("actus") && insee ? chargerActuellesRss() : Promise.resolve(null)])
+      .then(([c, r]) => {
         if (!vivant) return;
         const sc = c.donnees ? ((c.donnees as { scrutins?: { n: string; d: string; t: string }[] }).scrutins || []).map(x => ({ ...x, t: titreLisible(x.t) })) : [];
-        const ev = e.donnees ? ((e.donnees as { r?: { id: string; d: string; t: string }[] }).r || []) : [];
         const ac = r && insee ? (actusFlux(r.donnees, insee, jour) as { titre: string; date: string; lien: string }[]) : [];
         const pe = prochaineElection(new Date());
-        setListe(nouveautes({ sujets, aujourdhui: jour, scrutins: sc, evenements: ev, actus: ac, depuis,
+        setListe(nouveautes({ sujets, aujourdhui: jour, scrutins: sc, actus: ac, depuis,
           election: pe ? { nom: pe.election.titre, jours: pe.jours } : null }) as Nouveaute[]);
       }).catch(() => { if (vivant) setListe([]); });
     return () => { vivant = false; };

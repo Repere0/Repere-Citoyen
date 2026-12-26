@@ -9,10 +9,11 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#304](https://github.com/Repere0/Repere-Citoyen/pull/304) « Budget » et « Démarches », corps à 17 px, retour à la liste des votes
 
 ### Issues ouvertes
 
+- [#295](https://github.com/Repere0/Repere-Citoyen/issues/295) Janvier 2027 : collecter les textes manquants (décisions du Conseil constitutionnel)
 - [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
 - [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
 - [#282](https://github.com/Repere0/Repere-Citoyen/issues/282) Janvier 2027 : accessibilité, contrôle manuel
@@ -26,19 +27,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`ce69672`](https://github.com/Repere0/Repere-Citoyen/commit/ce69672918d61c8ddf03f5a43a0552343e4d81fc) 2026-12-25 — Merge pull request #286 from Repere0/fix/decisions-25-12
-- [`686d7e9`](https://github.com/Repere0/Repere-Citoyen/commit/686d7e965218fe4a1993e107b37833754e8f7082) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`f8e66f0`](https://github.com/Repere0/Repere-Citoyen/commit/f8e66f081e94d326c94f6525a3d0dd6c91e69c58) 2026-12-25 — Merge pull request #287 from Repere0/fix/collecte-tete-de-main
-- [`6d3f8cd`](https://github.com/Repere0/Repere-Citoyen/commit/6d3f8cde6c0646896a39e56c9c31d1aa67dd29d0) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`750fd97`](https://github.com/Repere0/Repere-Citoyen/commit/750fd97827d3e00b089f7aa2c9e87eb2d24cfd09) 2026-12-25 — Collecte du 25/12/2026
-- [`69c691a`](https://github.com/Repere0/Repere-Citoyen/commit/69c691a6ebfc8e2928b2d639091d43823d747a19) 2026-12-25 — Collecte en attente : elle repart de la tête de main ; provenance des aides et consultations dans l'état des données
-- [`c779c93`](https://github.com/Repere0/Repere-Citoyen/commit/c779c933023f95a7874829779385b4e90b17e526) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`823cfba`](https://github.com/Repere0/Repere-Citoyen/commit/823cfba08dd37808ae26b8300bab3d69758ff813) 2026-12-25 — [[0040-dictionnaire-point-d-interrogation|ADR 0040]] : portée exacte du « ? »
-- [`c5fbf30`](https://github.com/Repere0/Repere-Citoyen/commit/c5fbf30a30b845aa0cdce564ceea0df8992f4264) 2026-12-25 — Merge pull request #279 from Repere0/feat/territoire
-- [`9533724`](https://github.com/Repere0/Repere-Citoyen/commit/953372423e716173221d18c1bc94c80340107478) 2026-12-25 — Décisions du 25/12 : deux candidatures sourcées, six portraits aux initiales, « ? » du dictionnaire ([[0040-dictionnaire-point-d-interrogation|ADR 0040]]), plus de demande à l'élu, dates du Sénat nommées, un plafond par page
-- [`a0bed6b`](https://github.com/Repere0/Repere-Citoyen/commit/a0bed6be3e1664d38c92d2746715bee0e90d63bd) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`cd06ed6`](https://github.com/Repere0/Repere-Citoyen/commit/cd06ed607709716d318327de76f334599ff0f605) 2026-12-25 — Collecte du 25/12/2026
-- [`5a2804d`](https://github.com/Repere0/Repere-Citoyen/commit/5a2804d6abb5edd6aa6cd7c50500081417aee02c) 2026-12-25 — Dossiers du Sénat : découpage du titre au lieu d'une expression lente (alerte CodeQL), et contrôle
-- [`5c59012`](https://github.com/Repere0/Repere-Citoyen/commit/5c59012d3c2d45a588f7241d2c4bda7bc34e9cf1) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`9607c45`](https://github.com/Repere0/Repere-Citoyen/commit/9607c45532cf744df035f32edcc176116c9c81b6) 2026-12-25 — Merge pull request #278 from Repere0/feat/aides-consultations
+- [`aa3ee77`](https://github.com/Repere0/Repere-Citoyen/commit/aa3ee7722b45f747a55edee11a554ed014dc6da4) 2026-12-26 — Merge pull request #303 from Repere0/fix/quiz-sans-jeu
+- [`1a4b635`](https://github.com/Repere0/Repere-Citoyen/commit/1a4b63576364374ee80e54d18352169f8cd0582e) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
+- [`4280559`](https://github.com/Repere0/Repere-Citoyen/commit/4280559411fbf1f8a9dc6ca1d5fa64ff2d796e60) 2026-12-26 — Collecte du 26/12/2026
+- [`bdee96d`](https://github.com/Repere0/Repere-Citoyen/commit/bdee96d91d5fdc66f49e106e8c39de8e744d2daa) 2026-12-26 — Merge branch 'fix/accueil-sans-barriere' into fix/quiz-sans-jeu
+- [`61688fa`](https://github.com/Repere0/Repere-Citoyen/commit/61688fab7d07a9ba83d504fe4ff9da0b3e91af1b) 2026-12-26 — Page Commune : le département seul en badge, la date tient à côté
+- [`23aee21`](https://github.com/Repere0/Repere-Citoyen/commit/23aee21ae72afe36f0b6c93af452149610b6fd24) 2026-12-26 — Merge remote-tracking branch 'origin/main' into fix/accueil-sans-barriere
+- [`68a7902`](https://github.com/Repere0/Repere-Citoyen/commit/68a7902c0e6ea464d71beb100f8b89fe54b2d849) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
+- [`11b70eb`](https://github.com/Repere0/Repere-Citoyen/commit/11b70ebab9f852cf568bd455051c3bfcdac4a31d) 2026-12-26 — Quiz : sans points, sans rangs, sans partage ; l'explication et le texte officiel
+- [`3656d9e`](https://github.com/Repere0/Repere-Citoyen/commit/3656d9eef7527a6178bf547454daf6d54aed9bdd) 2026-12-26 — Merge pull request #301 from Repere0/fix/ancien-site-redirige
+- [`8a4321b`](https://github.com/Repere0/Repere-Citoyen/commit/8a4321b4d7e71170ee21decf6ea586663a59ed6a) 2026-12-26 — Test : l'agenda du Parlement sans commune, avec un agenda servi
+- [`179c8dc`](https://github.com/Repere0/Repere-Citoyen/commit/179c8dc5fa3720a48bf59d6a0d2813b7d07181d5) 2026-12-26 — Accueil : plus aucun écran avant, prénom à la demande, agenda du Parlement sans commune
+- [`b38f04f`](https://github.com/Repere0/Repere-Citoyen/commit/b38f04f45190939404259eb5adae95c107a62ea5) 2026-12-26 — Test de l'ancien site : le serveur d'essai ne sert que des fichiers nommés
+- [`951efdc`](https://github.com/Repere0/Repere-Citoyen/commit/951efdcc89251f24f7e9d064cbff2b50d6f229cc) 2026-12-26 — Ancien site : seules les données restent, le reste mène au site actuel (301)
+- [`7b0f627`](https://github.com/Repere0/Repere-Citoyen/commit/7b0f62792fe9f1da99908222aed336e738d6bf5a) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
+- [`b421ff7`](https://github.com/Repere0/Repere-Citoyen/commit/b421ff7ecb59b656ec60b103324458207daa58c7) 2026-12-26 — Collecte du 26/12/2026
 
