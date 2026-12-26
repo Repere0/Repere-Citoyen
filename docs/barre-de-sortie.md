@@ -30,7 +30,7 @@ Signé : ____________ le ____________
 
 Preuve : les deux pages relues par un juriste, et l'éditeur nommé.
 
-Où on en est : les deux pages sont en ligne. **L'éditeur n'y est pas nommé** : elles décrivent une personne physique non professionnelle, qui a donné son identité à l'hébergeur. L'association est en cours de création. Restent aussi à relire par un juriste : le onzième refus de la charte, les ADR 0036 et 0038, le modèle de convention.
+Où on en est : les deux pages sont en ligne. **L'éditeur n'est pas nommé** : les mentions légales décrivent une personne physique non professionnelle, qui a donné son identité à l'hébergeur. L'association est en cours de création. Restent aussi à relire par un juriste : le onzième refus de la charte, les ADR 0036 et 0038, le modèle de convention.
 
 Signé : ____________ le ____________
 
