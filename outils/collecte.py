@@ -19,7 +19,7 @@ Usage :
     python3 outils/collecte.py --liste    # affiche les sources sans rien telecharger
     python3 outils/collecte.py agenda_an  # une seule source
 """
-import sys, os, io, json, time, hashlib, urllib.request, urllib.error, zipfile
+import sys, os, io, json, time, hashlib, http.client, urllib.request, urllib.error, zipfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RACINE, "data")
@@ -212,6 +212,17 @@ TENTATIVE_MAX_S = 420
 ENSEMBLE_MAX_S = 600
 
 
+REPRISES_MAX = 6
+
+
+def lire_bloc(rep):
+    """Un bloc, ou rien quand l'envoi s'arrete (fin normale ou coupure)."""
+    try:
+        return rep.read(1 << 16)
+    except (http.client.IncompleteRead, ConnectionError) as e:
+        return getattr(e, "partial", b"")
+
+
 class TropLent(Exception):
     pass
 
@@ -251,8 +262,20 @@ def telecharger_une_fois(src, ouvrir=None):
         with ouvrir(req, timeout=180) as rep, open(dest, "wb") as f:
             rec["http"] = rep.status
             octets = 0
+            # ENVOI COUPE, REPRIS (26/12/2026) : l'archive des questions ecrites (55 Mo) est arrivee coupee a 19 puis 11 Mo. Le serveur accepte
+            # la reprise (« accept-ranges: bytes ») : on redemande la suite, au plus REPRISES_MAX fois, dans la meme limite de temps.
+            attendu = int((getattr(rep, "headers", None) or {}).get("Content-Length") or 0)
+            reprises = 0
             while True:
-                bloc = rep.read(1 << 16)
+                bloc = lire_bloc(rep)
+                if not bloc and octets < attendu and reprises < REPRISES_MAX and time.time() - debut <= TENTATIVE_MAX_S:
+                    reprises += 1
+                    suite = urllib.request.Request(src["url"], headers={**dict(req.header_items()), "Range": "bytes=%d-" % octets})
+                    rep = ouvrir(suite, timeout=180)
+                    if rep.status != 206:
+                        raise OSError("envoi coupe a %d octets sur %d, reprise refusee (HTTP %s)" % (octets, attendu, rep.status))
+                    rec["reprises"] = reprises
+                    continue
                 if not bloc:
                     break
                 if time.time() - debut > TENTATIVE_MAX_S:

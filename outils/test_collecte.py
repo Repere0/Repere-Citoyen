@@ -132,6 +132,31 @@ class Telechargement(unittest.TestCase):
         self.assertLess(r["secondes"], collecte.TENTATIVE_MAX_S + 200)
         self.assertFalse(os.path.exists(self.dest))
 
+    def test_envoi_coupe_repris_la_ou_il_s_arrete(self):
+        """26/12/2026 : 55 Mo annonces, 19 recus. La suite est demandee par « Range », et l'archive est entiere."""
+        tout = archive_valide()
+        class Coupee(Reponse):
+            headers = {"Content-Length": str(len(tout))}
+        demandes = []
+        def ouvrir(req, timeout=None):
+            plage = req.get_header("Range")
+            demandes.append(plage)
+            d = int(plage[6:-1]) if plage else 0
+            return Coupee(tout[d:d + 9000], 206 if plage else 200)
+        r = self.lancer(ouvrir)
+        self.assertTrue(r["ok"], r.get("erreur"))
+        self.assertEqual((r["octets"], r["reprises"]), (len(tout), len(demandes) - 1))
+        self.assertEqual(demandes[:2], [None, "bytes=9000-"])
+        self.assertEqual(open(self.dest, "rb").read(), tout)
+
+    def test_reprise_refusee_jamais_deux_debuts_colles(self):
+        tout = archive_valide()
+        class Coupee(Reponse):
+            headers = {"Content-Length": str(len(tout))}
+        r = self.lancer(lambda req, timeout=None: Coupee(tout[:9000], 200))
+        self.assertEqual((r["ok"], r["nature"]), (False, "echec"))
+        self.assertIn("reprise refusee", r["erreur"])
+
     def test_plus_de_relance_quand_le_temps_est_mange(self):
         o = reseau(OSError("timeout"))
         r = collecte.telecharger(SRC, o, dormir=lambda s: None, attentes=[0, 1, 1], debut=collecte.time.time() - collecte.ENSEMBLE_MAX_S - 1)

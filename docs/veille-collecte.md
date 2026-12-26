@@ -56,3 +56,10 @@ La collecte écrit le même manifeste d'empreintes à deux endroits : dans Git e
 **Que faire :** relancer « Collecte quotidienne » depuis `main`, puis vérifier que l'étape « Committer ce qui a change » est verte.
 
 **Prouvé :** `mono/apps/mobile/tests/desynchro.test.mjs` joue ces cas avec le vrai script de construction et les vraies commandes de `cloudflare.yml`, sur un dépôt miniature. **Non prouvé :** le cache de GitHub (la version gardée) et l'envoi à Cloudflare, qui n'existent qu'en ligne. À observer au premier cas réel.
+
+## Une source échoue, le reste se publie (26 décembre 2026)
+
+- **Envoi coupé** : si le serveur s'arrête avant la fin annoncée, la collecte redemande la suite (six fois au plus, sept minutes en tout).
+- **Source en échec malgré tout** : pour les scrutins, les questions au Gouvernement, les questions écrites et les rapports des députés, la dernière version publiée est reprise, avec sa date de relevé. Chaque fichier est contrôlé contre le manifeste commité ; toute la famille, ou rien (`mono/scripts/reprendre-publication.mjs`).
+- **Pourquoi** : dans la nuit du 25 au 26, l'archive des questions écrites est arrivée coupée. La collecte de 4 h 43 a publié le reste, et les questions écrites ont disparu du site jusqu'à la collecte suivante.
+- Dans ce cas, le lancement reste rouge sur GitHub même si le site est à jour : l'étape « Signaler les échecs de collecte » nomme la source.
