@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#299](https://github.com/Repere0/Repere-Citoyen/pull/299) Qui décide : ce que fait chaque intercommunalité
 
 ### Issues ouvertes
 
@@ -27,6 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6bdc267`](https://github.com/Repere0/Repere-Citoyen/commit/6bdc26716ae30c9d08dffe474075e3aef3efc30b) 2026-12-26 — Merge pull request #298 from Repere0/feat/rapports-deputes
+- [`81e70f5`](https://github.com/Repere0/Repere-Citoyen/commit/81e70f5933ae9d713a4bb1dcf8c051cbe67350a5) 2026-12-26 — Rapports : la page du dossier d'abord (68 liens essayés sur 68), commission mixte paritaire abrégée
+- [`24c2a86`](https://github.com/Repere0/Repere-Citoyen/commit/24c2a8695e84dd44b693b1f6b3816bf1c580f148) 2026-12-26 — Fiche d'un député : les rapports dont il est rapporteur
+- [`24b2052`](https://github.com/Repere0/Repere-Citoyen/commit/24b20524a99feb2b004352faad0c7c96a4a00072) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`bbb6555`](https://github.com/Repere0/Repere-Citoyen/commit/bbb65558c9cc5cbf077641c3ff988103ed921e19) 2026-12-26 — Merge pull request #297 from Repere0/fix/petits-points-26-12
 - [`633caf7`](https://github.com/Repere0/Repere-Citoyen/commit/633caf71d16ea49118446235585b75ceb7c15bb8) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`d2b8816`](https://github.com/Repere0/Repere-Citoyen/commit/d2b88165f39db58fa7515fb692eec681040c028c) 2026-12-26 — Merge pull request #296 from Repere0/feat/deliberations-territoire
@@ -38,8 +42,4 @@ genere: true
 - [`dfca874`](https://github.com/Repere0/Repere-Citoyen/commit/dfca874b66f8fa71b4ccb386df0093c97a0b7719) 2026-12-26 — Merge pull request #294 from Repere0/fix/retrait-actualites
 - [`7292d36`](https://github.com/Repere0/Repere-Citoyen/commit/7292d36f3c48d92c205e38286d5b1b75ba37b7de) 2026-12-26 — Collecte : une source trop lente est abandonnée au lieu de manger l'heure
 - [`16a8f51`](https://github.com/Repere0/Repere-Citoyen/commit/16a8f51bb937233d6b6f542cdf5e0401e493f46e) 2026-12-26 — Tests du calendrier : horloge figée à un lundi
-- [`978fd6b`](https://github.com/Repere0/Repere-Citoyen/commit/978fd6b7bc41ee155dced981fd1f7b657b9d7cb0) 2026-12-25 — Actualités : retire le fil choisi à la main
-- [`c0cb88f`](https://github.com/Repere0/Repere-Citoyen/commit/c0cb88f2d851037466fcd2ae00c70e156e8c298d) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`143eb31`](https://github.com/Repere0/Repere-Citoyen/commit/143eb315e2f7bbd0702d02956d611276c0ed4728) 2026-12-25 — Merge pull request #293 from Repere0/fix/cartes-image-regles
-- [`f750491`](https://github.com/Repere0/Repere-Citoyen/commit/f75049110ffa2b089ef221a5ad780a1c8c00b9b4) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 
