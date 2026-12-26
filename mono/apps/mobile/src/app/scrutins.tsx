@@ -401,9 +401,11 @@ export default function Scrutins() {
      de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
   const liste = index ? (<>
             <View style={s.resumeEntete}>
-              <Text style={TYPO.etiquette}>Dernier scrutin</Text>
+              <Text style={TYPO.etiquette}>Votes publics</Text>
               <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
               <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
+              {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
+              <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
             </View>
 
             <TextInput
