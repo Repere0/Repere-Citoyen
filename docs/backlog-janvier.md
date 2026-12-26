@@ -2,6 +2,10 @@
 
 Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une idée nouvelle s'ajoute à cette liste, elle ne se code pas.
 
+## Janvier : la phase de test d'abord
+
+Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. Pas de nouvelle fonction d'ici là. Navigation par besoins : mars. Stores : non.
+
 ## Déjà en tickets
 
 - #280 : tests avec cinq personnes, six tâches.
@@ -23,6 +27,8 @@ Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une i
 
 - 547 jeux examinés sur data.gouv.fr, 78 d'une collectivité francilienne, 18 producteurs ; plus le catalogue commun Opendatasoft. Résultat : 18 communes.
 - **À demander aux communes** : une licence déclarée. Roissy-en-Brie publie 22 séances sans licence, dans le bon format. Chelles, Jouarre, Nogent-sur-Marne et Champagne-sur-Seine publient sans licence aussi. C'est le gain le moins cher.
+- **Quatre communes déjà affichées ne déclarent pas de licence** sur leur portail : Moissy-Cramayel, Nandy, Grigny, Lisses. L'écran ne l'affirme pas. À leur demander, ou à retirer : décision du porteur.
+- **Rosny-sous-Bois** : 78 décisions lues, faute de numéros uniques d'une année à l'autre et d'un SIRET lisible ; le fichier en porte plusieurs centaines.
 - **Roissy-en-Brie, 10 décembre 2019** : sous licence, mais au codage DOS et avec des « ? » à la place des apostrophes. Non lu.
 - **Extraction de PDF par IA** : décidée (ADR 0041), non codée. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
 

@@ -39,7 +39,7 @@
 - **Les portraits** : ceux qui montraient un logo ou une scène de parti laissent la place aux initiales.
 - **La collecte** : une heure au lieu de trente minutes ; rien n'est publié sans être enregistré ; quatre essais pour les comptes des communes ; une source trop lente est abandonnée au lieu de tout bloquer (#287, #288, #291, #294).
 - **Le calendrier** : des jours plus larges à toucher au téléphone (#297).
-- **Délibérations** : 18 communes lisibles au lieu de 14, dont Les Lilas et Roissy-en-Brie ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes ; la licence de chaque commune est écrite (#296, #307 *à confirmer après la collecte du 27*).
+- **Délibérations** : 18 communes lisibles au lieu de 14, dont Les Lilas et Roissy-en-Brie ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes ; la licence est écrite quand la commune la déclare (#296, #307).
 
 ## Chiffres, avant et après
 
@@ -49,7 +49,7 @@
 | Familles de données suivies | 25 | 26, puis 27 avec les rapports des députés |
 | Candidatures déclarées sourcées | aucune | 34 |
 | Portraits relus à la main | non tenu | 737 |
-| Communes aux délibérations lisibles | 14 | 18 *(à confirmer)* |
+| Communes aux délibérations lisibles | 14 | 18 |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
 | Mots du dictionnaire avec un texte officiel relu | aucun | 35 |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
