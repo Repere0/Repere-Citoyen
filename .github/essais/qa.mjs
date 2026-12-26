@@ -1,4 +1,4 @@
-const N="https://repereapp.netlify.app";
-for (const c of ["/","/index.html","/finances","/un/chemin","/sw.js","/data/index.json","/data/deputes.json","/data/empreintes.json","/data/publication.json","/data/absent.json"]) { try { const r=await fetch(N+c+"?x="+Date.now(),{redirect:"manual"}); const t=r.status===200?(await r.text()):""; let json=""; if(c.endsWith(".json")&&t) try{JSON.parse(t);json="JSON"}catch{json="PAS JSON"}; console.log("S1",c,r.status,r.headers.get("location")||"",json,c==="/sw.js"?t.slice(0,90).replace(/\n/g," "):t.length); } catch(e){console.log("S1",c,"ERREUR",e.message)} }
-const B="https://repere-enq.pages.dev/data/"; const J=async u=>{const r=await fetch(B+u+"?x="+Date.now());return r.ok?r.json():{ko:r.status}};
-const E=await J("etat-donnees.json"); console.log("S1 familles",E.familles?.length,"pas ok",JSON.stringify(E.familles?.filter(f=>f.statut!=="ok").map(f=>[f.cle,f.statut]))); console.log("S1 publication",JSON.stringify(await J("publication.json")).slice(0,300));
+const B="https://repere-enq.pages.dev/"; const j=async u=>{const r=await fetch(B+u+"?x="+Date.now());return r.ok?r.json():{ko:r.status}};
+const d=await j("data/resumes-clairs.json"); console.log("S1 résumés",JSON.stringify(d).slice(0,900));
+const h=await (await fetch(B+"?x="+Date.now())).text(); console.log("S1 accueil",/La vie publique, près de chez vous/.test(h),/Quiz|quiz/.test(h));
+const s=await j("data/scrutins-index.json"); console.log("S1 scrutins",s.total_publics,JSON.stringify([...new Set((s.scrutins||[]).map(x=>x.s))].slice(0,5)));
