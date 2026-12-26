@@ -12,6 +12,6 @@ export function entreesDuQuizMots(entrees: EntreeQuiz[]): EntreeQuiz[];
 export function construireQuestionMot(entrees: EntreeQuiz[], cle: string, hasard?: () => number): QuestionQuiz | null;
 export function mancheDuQuiz(entrees: EntreeQuiz[], taille?: number, hasard?: () => number, premier?: string | null, parmi?: readonly string[] | null): QuestionQuiz[];
 export const TAILLE_QUIZ_DE_PAGE: number;
-export const MOTS_DE_PAGE: Readonly<Record<"parlement" | "loi" | "elections", readonly string[]>>;
+export const MOTS_DE_PAGE: Readonly<Record<"parlement" | "enquetes" | "loi" | "elections", readonly string[]>>;
 export function quizPossible(entrees: EntreeQuiz[], cle: string): boolean;
 export function donneLaReponse(texte: string, titre: string): boolean;

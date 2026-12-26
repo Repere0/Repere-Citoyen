@@ -45,7 +45,7 @@ for (let i = 0; i < n; i++) {
   await p.getByRole("button", { name: "Fermer", exact: true }).click(); await p.getByTestId("feuille-partage").waitFor({ state: "detached", timeout: 5000 });
 }
 ok(!mauvais.length, `aucune carte du dictionnaire ne se recouvre ${mauvais.join(" ; ")}`);
-for (const u of ["/procedure", "/elections"]) {
+for (const u of ["/procedure", "/elections", "/presidentielle-2027"]) {
   await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(800);
   ok(await p.getByRole("radio").count() === 0, `${u} : le quiz de page est replié`);
   await p.getByTestId("quiz-de-page").getByRole("button").first().click();

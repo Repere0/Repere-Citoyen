@@ -18,6 +18,8 @@ import { Page, Question } from "../ui/page";
 import { SectionsTexte } from "../ui/page-texte";
 import { Regles2027 } from "../ui/regles-2027";
 import { Onglets } from "../ui/stitch";
+import { FonduOnglet } from "../ui/entree";
+import { QuizDePage } from "../ui/quiz-de-page";
 import { niveauTitre } from "../ui/titre";
 
 const dater = (s: SectionTexte): SectionTexte => JSON.parse(JSON.stringify(s).replace(/\{(\w+)\}/g, (_, c) => dateFr(DATES[c as keyof typeof DATES]))) as SectionTexte;
@@ -50,12 +52,15 @@ export default function Presidentielle2027() {
           </View>
         ) : null}
         <Onglets etiquette="Les parties de cette page" valeurs={PARTIES} actif={partie} choisir={setPartie} />
-        <View testID={`hub-${p.cle}`} style={{ gap: PAS * 6 }}>
+        <View testID={`hub-${p.cle}`}>
+        <FonduOnglet cle={partie} style={{ gap: PAS * 6 }}>
           <SectionsTexte sections={p.sections} />
           {partie === "comprendre" ? (
             <View style={{ gap: PAS * 3 }}><Text style={TYPO.section} {...niveauTitre(2)}>Les règles du scrutin</Text><Regles2027 /></View>
           ) : null}
+        </FonduOnglet>
         </View>
+        <QuizDePage page="elections" />
         <GroupeLiens>
           <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats déclarés, liste non officielle" onPress={() => router.push("/candidats")} />
           <LienFleche testID="vers-passees" icone="time-outline" texte="La participation depuis 1965" onPress={() => router.push("/presidentielles-passees")} />
