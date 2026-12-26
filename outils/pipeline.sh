@@ -34,6 +34,12 @@ avertir() {
   echo "::warning::$*"
   echo "$*" >> "$REPERE_AVERTISSEMENTS" || true
 }
+# garder <famille> <sortie> (26/12/2026) : une source a echoue ; on reprend sa derniere version publiee, avec sa date de releve,
+# au lieu de la faire disparaitre du site. Se lance depuis mono/.
+garder() {
+  avertir "$1 : source en echec, derniere version publiee reprise si elle existe"
+  node scripts/reprendre-publication.mjs "$1" "$2" || avertir "$1 : aucune version precedente reprise - absente de cette publication"
+}
 annoter() {  # annoter <titre> <fichier> : une annotation d'erreur, lignes preservees
   local corps
   corps=$(sed -e 's/%/%25/g' "$2" | awk 'BEGIN{ORS="%0A"} {print}' | cut -c1-3900)
@@ -181,11 +187,11 @@ python3 outils/scrutins_an.py data/brut_Scrutins outils/scrutins_an.json 12 \
 # territorial : elle ne porte aucun code de commune.
 (
   cd mono
-  node scripts/scrutins-details.mjs ./scripts ../data/brut_Scrutins
+  node scripts/scrutins-details.mjs ./scripts ../data/brut_Scrutins || garder scrutins ./scripts
 node scripts/scrutins-details.mjs ./scripts ../data/brut_Questions_gouvernement qag \
-  || avertir "Questions au Gouvernement non rafraichies - le reste de l application continue"
+  || garder questions-gouvernement ./scripts
 node scripts/collecte-questions-ecrites.mjs ./scripts ../data/brut_Questions_ecrites/json \
-  || avertir "questions ecrites non rafraichies (09/12/2026) - le reste de l application continue"
+  || garder questions-ecrites ./scripts
 # Deliberations d'Ile-de-France (09/12/2026) : portails ouverts au schema SCDL, un fichier par departement.
 node scripts/collecte-deliberations.mjs ./scripts/deliberations-sortie \
   || avertir "deliberations non rafraichies - le reste de l application continue"
@@ -419,7 +425,7 @@ rm -rf site_engendre
   # RAPPORTS DES DEPUTES (26/12/2026) - hors ligne : l'archive des dossiers legislatifs et AMO30, deja depilees. Moins de
   # 500 rapports : rien n'est ecrit, et la fiche dit que les rapports ne sont pas disponibles.
   node scripts/rapports-deputes.mjs ../data/brut_Dossiers_Legislatifs ../data/brut_AMO30 ./data \
-    || avertir "rapports des deputes non produits - la fiche d'un depute dira qu'ils ne sont pas disponibles"
+    || garder rapports-deputes ./data
   # AGENDA ASSEMBLEE NATIONALE (23/09/2026) - pas de reseau ici, contrairement
   # au Senat : lit outils/agenda_an.json, deja produit par l'etape 2 de ce
   # meme script (agenda_an.py). Si ce fichier manque ou est mal forme, le
