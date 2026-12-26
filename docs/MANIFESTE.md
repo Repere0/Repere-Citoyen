@@ -41,7 +41,7 @@ elle-même (par exemple la position d'un groupe parlementaire : seule la positio
 *Contrôle : invariants 4 et 5.*
 
 **3. Aucun classement.** Ni élus, ni partis, ni territoires ne sont notés, triés ou mis en concurrence. Une comparaison
-n'est permise que si elle est factuelle (« comme 412 communes sur 1 264 ») et annoncée comme un calcul.
+n'est permise que si elle est factuelle (« comme 412 communes sur 1 266 ») et annoncée comme un calcul.
 *Contrôle : invariant 3, ADR 0002.*
 
 **4. Une interface qui ne prend pas parti.** Les couleurs des groupes politiques servent à reconnaître un élu, jamais à

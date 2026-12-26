@@ -9,9 +9,10 @@
  * Les couleurs de groupes servent uniquement à reconnaître les groupes.
  * Elles ne codent jamais Pour / Contre / Abstention.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
+import { poserPosition, positionLue } from "../ui/defiler";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -379,17 +380,20 @@ export default function Scrutins() {
     return source.slice().reverse();
   }, [qagIndex, qagRecherche]);
 
+  const { bureau: panneaux } = useBureau();
   const [ficheOuverte, setFicheOuverte] = useState(false);
   /* 15/12/2026 (V10.1) : choisir le scrutin DÉJÀ sélectionné (le dernier, ouvert d'office) vidait la fiche sur ordinateur :
      setDetail(null) sans changement de sélection, donc sans rechargement. Panneau vide, mesuré. La fiche ne se vide
      plus que pour un autre scrutin. */
-  const choisir = (n: string) => { if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
+  /* 26/12/2026 (porteur) : la position du fil est gardée quand un vote s'ouvre à sa place, et rendue au retour. */
+  const panneauVotes = useRef<ComponentRef<typeof View>>(null), positionDuFil = useRef(0);
+  useLayoutEffect(() => { if (panneaux) poserPosition(panneauVotes, ficheOuverte ? 0 : positionDuFil.current); }, [ficheOuverte, panneaux]);
+  const choisir = (n: string) => { if (!ficheOuverte) positionDuFil.current = positionLue(panneauVotes); if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
   /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
      gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
   /* LE PARLEMENT SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décision 8) : dès 1 024 px, l'hémicycle en
      grand à gauche (60 %), le fil des votes à droite (40 %) qui défile seul ; un vote cliqué s'ouvre DANS le panneau
      de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
-  const { bureau: panneaux } = useBureau();
   const liste = index ? (<>
             <View style={s.resumeEntete}>
               <Text style={TYPO.etiquette}>Dernier scrutin</Text>
@@ -614,6 +618,7 @@ export default function Scrutins() {
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
         <Panneau testID="panneau-votes">
+          <View ref={panneauVotes} style={{ marginBottom: -PAS * 4 }} />
           {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
             <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."

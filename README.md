@@ -12,7 +12,7 @@ Application civique française et neutre : pour une commune, **qui décide chez 
 
 - **Essayer la bêta** : https://repere-enq.pages.dev (Cloudflare Pages). Mode démonstration : « Laisser un avis » ouvre votre messagerie avec un message pré-rempli, rien n'est envoyé ailleurs.
 - Après le premier chargement, l'application fonctionne hors ligne et peut s'installer sur l'écran d'accueil (PWA).
-- La bêta couvre les 1 264 communes d'Île-de-France. L'application n'est pas encore publiée sur les magasins.
+- La bêta couvre les 1 266 communes d'Île-de-France. L'application n'est pas encore publiée sur les magasins.
 - **Le Manifeste** (huit principes, sept promesses vérifiables) : [`docs/MANIFESTE.md`](docs/MANIFESTE.md) ; ce que Repère refuse : [`docs/charte-de-refus.md`](docs/charte-de-refus.md), les règles qui ne bougent pas dans [`CLAUDE.md`](CLAUDE.md), les décisions dans [`docs/adr/`](docs/adr/).
 
 ## Architecture : deux hébergeurs, deux rôles
@@ -21,7 +21,7 @@ Application civique française et neutre : pour une commune, **qui décide chez 
 sources officielles ──► GitHub Actions (collecte.yml, chaque matin)
                               │
                               ├─► Netlify  (repereapp.netlify.app) : les DONNÉES publiées (/data),
-                              │            plus l'ancien site mono/apps/web
+                              │            l'ancien site y renvoie vers l'application
                               │
                               └─► crochet ─► Cloudflare Pages (repere-enq.pages.dev) : l'APPLICATION web
                                              (export Expo de mono/apps/mobile), qui recopie /data
@@ -38,7 +38,7 @@ sources officielles ──► GitHub Actions (collecte.yml, chaque matin)
 | Dossier | Rôle aujourd'hui |
 |---|---|
 | `mono/apps/mobile` | **L'application.** Expo (React Native, TypeScript). Son export web est ce que voient les testeurs sur Cloudflare ; le même code donnera les applications iOS et Android. Tout nouvel écran se fait ici. |
-| `mono/apps/web` | **Ancien site** (Vite/Preact), encore construit par `outils/pipeline.sh` et publié avec les données sur Netlify. Gelé : aucun développement nouveau. |
+| `mono/apps/web` | **Ancien site** (Vite/Preact), encore construit par `outils/pipeline.sh` pour ses contrôles, plus publié depuis le 26/12/2026 : son adresse renvoie vers l'application. Gelé : aucun développement nouveau. |
 
 ### Dette technique assumée : `app_repere_v18_20.html`
 

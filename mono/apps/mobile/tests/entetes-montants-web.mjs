@@ -7,7 +7,7 @@
  *     et l'espace avant « € » tombait dans le nombre ;
  *   - « ‹ Communes » se lisait comme un retour sur un écran d'onglet ;
  *   - Finances et le Calendrier perdaient la bascule clair / sombre et les réglages (trois en-têtes différents).
- * Ce contrôle vérifie, sur chacun des quatre onglets : la commune nommée à gauche, la bascule et les réglages à
+ * Ce contrôle vérifie, sur chacun des onglets : la commune nommée à gauche, la bascule et les réglages à
  * droite ; et sur Finances : un espace visible entre les milliers et avant « € ». */
 import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");
