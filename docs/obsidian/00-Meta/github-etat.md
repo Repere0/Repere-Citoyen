@@ -9,8 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#297](https://github.com/Repere0/Repere-Citoyen/pull/297) Calendrier : jours de 45 px au téléphone ; ADR 0041 proposée
-- [#290](https://github.com/Repere0/Repere-Citoyen/pull/290) Essai (à ne pas fusionner) : QA de la production (brouillon)
+- (rien)
 
 ### Issues ouvertes
 
@@ -28,9 +27,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`bbb6555`](https://github.com/Repere0/Repere-Citoyen/commit/bbb65558c9cc5cbf077641c3ff988103ed921e19) 2026-12-26 — Merge pull request #297 from Repere0/fix/petits-points-26-12
+- [`633caf7`](https://github.com/Repere0/Repere-Citoyen/commit/633caf71d16ea49118446235585b75ceb7c15bb8) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`d2b8816`](https://github.com/Repere0/Repere-Citoyen/commit/d2b88165f39db58fa7515fb692eec681040c028c) 2026-12-26 — Merge pull request #296 from Repere0/feat/deliberations-territoire
 - [`5de20d7`](https://github.com/Repere0/Repere-Citoyen/commit/5de20d7e79f92ac150928964aa0189d50b51aaf7) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`8dd4eb8`](https://github.com/Repere0/Repere-Citoyen/commit/8dd4eb830a9db9e631934309c3fac2b5b951804f) 2026-12-26 — Collecte du 26/12/2026
+- [`c8b2d83`](https://github.com/Repere0/Repere-Citoyen/commit/c8b2d83864a38ef148454f0b202dd37ec4af2685) 2026-12-26 — Calendrier : jours de 45 px au téléphone ; [[0041-extraction-par-ia-au-build|ADR 0041]] proposée ; AI-WORKSHOP relu
 - [`5ad70b7`](https://github.com/Repere0/Repere-Citoyen/commit/5ad70b78c5aaba35c2b9b93268cbd54c2c26381f) 2026-12-25 — Délibérations : lire Grand Paris Seine Ouest et Longjumeau
 - [`725cc36`](https://github.com/Repere0/Repere-Citoyen/commit/725cc36436ba85bddcf0fc504af29633582594c5) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`dfca874`](https://github.com/Repere0/Repere-Citoyen/commit/dfca874b66f8fa71b4ccb386df0093c97a0b7719) 2026-12-26 — Merge pull request #294 from Repere0/fix/retrait-actualites
@@ -40,7 +42,4 @@ genere: true
 - [`c0cb88f`](https://github.com/Repere0/Repere-Citoyen/commit/c0cb88f2d851037466fcd2ae00c70e156e8c298d) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 - [`143eb31`](https://github.com/Repere0/Repere-Citoyen/commit/143eb315e2f7bbd0702d02956d611276c0ed4728) 2026-12-25 — Merge pull request #293 from Repere0/fix/cartes-image-regles
 - [`f750491`](https://github.com/Repere0/Repere-Citoyen/commit/f75049110ffa2b089ef221a5ad780a1c8c00b9b4) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`a3d9960`](https://github.com/Repere0/Repere-Citoyen/commit/a3d9960066c7eb8e7e6c4ceb5e5714bd90a57a4b) 2026-12-25 — Cartes en image : mêmes règles pour toutes, plus de carte « Actualités » (décisions du porteur, 25/12/2026, 22 h 06)
-- [`dfe90c6`](https://github.com/Repere0/Repere-Citoyen/commit/dfe90c69ac0e149b40f781bbf79f431c15bc8065) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
-- [`0748740`](https://github.com/Repere0/Repere-Citoyen/commit/0748740e9a5db9a1b558f7dbd59fe0ec1b402a2b) 2026-12-25 — Coffre Obsidian : synchro du 25/12/2026
 
