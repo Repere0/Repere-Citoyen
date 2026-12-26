@@ -180,7 +180,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     catch (e) { erreurs.push({ source: "data.gouv.fr (recherche plein texte)", erreur: String(e.message || e) }); }
   }
   if (hub) {
-    try { for (const id of await decouvrirHub(lire, maxDecouvertes)) sources.push({ type: "hub", id, decouvert: "hub" }); }
+    try { for (const id of await decouvrirHub(lire, maxDecouvertes)) if (!sources.some(s => s.type === "hub" && s.id === id)) sources.push({ type: "hub", id, decouvert: "hub" }); }
     catch (e) { erreurs.push({ source: `${HUB} (découverte)`, erreur: String(e.message || e) }); }
   }
   const parDep = new Map(DEPS_IDF.map(d => [d, new Map()]));
@@ -188,7 +188,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
   for (const s of sources) {
     const nom = s.type === "opendatasoft" ? s.domaine : s.type === "hub" ? `${HUB}/${s.id}` : s.jeu;
     /* Découverte hors registre et hors zone francilienne : le nom ne rattache jamais, le SIREN seul. */
-    const sirenSeul = s.decouvert === "sans-zone" || s.decouvert === "hub" || s.decouvert === "texte";
+    const sirenSeul = s.siren_seul || s.decouvert === "sans-zone" || s.decouvert === "hub" || s.decouvert === "texte";
     try {
       const paquets = s.type === "opendatasoft" ? await lignesOpendatasoft(s.domaine, lire)
         : s.type === "hub" ? await lignesHub(s.id, lire)

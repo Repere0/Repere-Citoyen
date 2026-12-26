@@ -105,3 +105,12 @@ test("un classeur abîmé ou démesuré ne bloque pas la collecte", () => {
   assert.throws(() => lireClasseur(feuille("x".repeat(3e6))));
   assert.ok(Date.now() - debut < 3000, `${Date.now() - debut} ms`);
 });
+
+test("une source du registre marquée siren_seul garde la règle des sources découvertes : le SIREN et le nom, et vingt décisions", async () => {
+  const jeu = "deliberations-du-conseil-municipal-5", s = source(jeu), tete = "COLL_NOM,COLL_SIRET,DELIB_ID,DELIB_DATE,DELIB_OBJET\n";
+  const lignes = (nom, n) => tete + Array.from({ length: n }, (_, i) => `${nom},21940059500019,2017-${i},2017-03-30,Objet ${i}`).join("\n");
+  const compte = async csv => JSON.parse((await lancer({ [jeu]: { csv } }, [s])).fichiers["94.json"]).decisions.length;
+  assert.equal(await compte(lignes("Le Plessis-Trévise", 25)), 25);
+  assert.equal(await compte(lignes("Autre ville", 25)), 0);
+  assert.equal(await compte(lignes("Le Plessis-Trévise", 5)), 0);
+});
