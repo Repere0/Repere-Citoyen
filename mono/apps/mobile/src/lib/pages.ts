@@ -27,6 +27,9 @@ export const PAGES: Page[] = [
   { chemin: "/donnees-etat", titre: "Couverture des données", detail: "Ce que Repère a pour chaque commune", cles: "couverture etat sante donnees communes departement manque partielle", icone: "grid-outline" },
   { chemin: "/reglages", titre: "Réglages", detail: "Lecture, thème, alertes", cles: "reglages parametres theme sombre clair texte", icone: "settings-outline" },
   { chemin: "/manifeste", titre: "Manifeste", detail: "Les huit principes de Repère", cles: "manifeste principes neutralite gratuit valeurs", icone: "reader-outline" },
+  { chemin: "/correction", titre: "Corriger une erreur", detail: "Réponse sous 48 heures, même règle pour tous", cles: "correction erreur signaler faux", icone: "create-outline" },
+  { chemin: "/incidents", titre: "Le journal des corrections", detail: "Ce qui était faux, et ce qui a changé", cles: "incidents journal erreurs corrections transparence", icone: "list-outline" },
+  { chemin: "/accessibilite", titre: "Accessibilité", detail: "Vérifié, non vérifié, prévu", cles: "accessibilite handicap rgaa lecteur ecran", icone: "accessibility-outline" },
   { chemin: "/charte-de-refus", titre: "Ce que Repère refuse", detail: "La charte de refus", cles: "refus charte neutralite traceur", icone: "hand-left-outline" },
   { chemin: "/soutenir", titre: "Soutenir", detail: "Aider le projet", cles: "soutenir don aider", icone: "heart-outline" },
 ];

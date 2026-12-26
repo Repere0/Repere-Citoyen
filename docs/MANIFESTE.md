@@ -82,4 +82,4 @@ part, avec la méthode. Chacun peut les reprendre aux mêmes conditions. *Contr�
 ## Ce qui reste à faire (dit franchement)
 
 - **Le financement** : quand les dons seront ouverts, un relevé public des sommes reçues et de leur usage.
-- **Le journal des corrections** : promis, mais sa présence en production n'a pas été vérifiée au 28/11/2026.
+- **Le responsable des corrections et le tiers de recours** : à désigner ([`procedure-correction.md`](procedure-correction.md), [`regle-decision.md`](regle-decision.md)). Le journal des corrections est public à l'adresse `/incidents` depuis le 26/12/2026.

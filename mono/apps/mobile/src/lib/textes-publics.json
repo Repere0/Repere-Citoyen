@@ -4,7 +4,7 @@
     "etiquette": "Manifeste",
     "description": "Repère est un décodeur de données publiques, gratuit et neutre. Les huit principes qui guident chaque décision.",
     "pied": "Huit principes, une règle pour chacun",
-    "maj": "2026-12-25",
+    "maj": "2026-12-26",
     "intro": [
       "Repère est un décodeur de données publiques. Il est gratuit, neutre, ouvert à tous les âges et sans étiquette politique.",
       "Sa mission : rendre la vie publique compréhensible, pour que chaque citoyen puisse exercer son droit de savoir et de comprendre. Le local est le terrain le plus difficile, et le plus important."
@@ -64,6 +64,26 @@
           "Ces principes ont des règles écrites et des contrôles, publiés avec le code de Repère. Une erreur se signale depuis l'application et se corrige."
         ],
         "liens": [
+          {
+            "texte": "Comment Repère corrige une erreur",
+            "url": "/correction"
+          },
+          {
+            "texte": "Le journal des corrections",
+            "url": "/incidents"
+          },
+          {
+            "texte": "L'accessibilité de Repère",
+            "url": "/accessibilite"
+          },
+          {
+            "texte": "Qui décide, et comment contester",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+          },
+          {
+            "texte": "Aucun droit de regard pour un bailleur : la convention type",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/convention-subvention-type.md"
+          },
           {
             "texte": "Les promesses et leurs contrôles",
             "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/MANIFESTE.md"
@@ -158,6 +178,181 @@
         "titre": "Pas de changement sous la pression",
         "paragraphes": [
           "Repère ne modifie pas son application en réaction à une polémique. Une règle qui change est écrite, datée et vaut pour tous."
+        ]
+      }
+    ]
+  },
+  "correction": {
+    "titre": "Corriger une erreur",
+    "etiquette": "Corrections",
+    "description": "Comment Repère corrige une erreur : une réponse sous 48 heures, la même règle pour tous, une trace publique.",
+    "pied": "48 heures, la même règle pour tous",
+    "maj": "2026-12-26",
+    "intro": [
+      "Vous voyez un chiffre, un nom, une date ou un vote faux ? Dites-le. « Signaler une erreur », en bas de chaque page, prépare un message que vous envoyez vous-même."
+    ],
+    "sections": [
+      {
+        "titre": "Ce que Repère s'engage à faire",
+        "numeros": [
+          "Répondre sous 48 heures.",
+          "Corriger une erreur confirmée dans ce délai. Si le correctif demande plus de temps, retirer la donnée fausse, le dire et donner le lien officiel.",
+          "Appliquer la même règle à tous : élu, parti, commune ou citoyen.",
+          "Écrire chaque correction dans un journal public."
+        ]
+      },
+      {
+        "titre": "Ce que Repère ne fait pas",
+        "puces": [
+          "Retirer un fait public exact parce qu'on le lui demande.",
+          "Corriger une donnée officielle à la main : quand la source se trompe, Repère la prévient et l'écrit."
+        ]
+      },
+      {
+        "titre": "Qui répond",
+        "paragraphes": [
+          "L'équipe Repère. La personne responsable des corrections n'est pas encore désignée ; elle le sera sur cette page."
+        ]
+      },
+      {
+        "titre": "Pour aller plus loin",
+        "liens": [
+          {
+            "texte": "Le journal des corrections",
+            "url": "/incidents"
+          },
+          {
+            "texte": "La procédure entière",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/procedure-correction.md"
+          },
+          {
+            "texte": "Contester une réponse : la règle de décision",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+          }
+        ]
+      }
+    ]
+  },
+  "incidents": {
+    "titre": "Le journal des corrections",
+    "etiquette": "Journal",
+    "description": "Les erreurs de Repère, dites en public : ce qui était faux, combien de temps, ce qui a changé.",
+    "pied": "Ce qui était faux, et ce qui a changé",
+    "maj": "2026-12-26",
+    "intro": [
+      "Repère se trompe parfois. Cette page dit ce qui était faux, combien de temps, et ce qui a changé. Le plus récent d'abord."
+    ],
+    "sections": [
+      {
+        "titre": "26 décembre 2026 : le quiz était devenu un jeu",
+        "paragraphes": [
+          "Il donnait des points et des rangs depuis le 13 novembre, et une carte à partager. Notre Manifeste dit le contraire.",
+          "Tout cela est retiré. Le quiz explique chaque réponse et renvoie au texte officiel."
+        ]
+      },
+      {
+        "titre": "26 décembre 2026 : un écran avant l'accueil",
+        "paragraphes": [
+          "Depuis le 2 décembre, Repère demandait un prénom, facultatif, avant de montrer l'accueil. L'accès est promis sans condition.",
+          "L'accueil s'affiche d'abord. Le prénom se donne dans les réglages, si vous le voulez."
+        ]
+      },
+      {
+        "titre": "26 décembre 2026 : les questions écrites absentes",
+        "paragraphes": [
+          "Pendant environ 40 minutes, les questions écrites des députés ont disparu : l'archive officielle était arrivée incomplète.",
+          "Le téléchargement reprend désormais là où il s'est arrêté. À défaut, la dernière version reste en ligne, avec sa date."
+        ]
+      },
+      {
+        "titre": "26 décembre 2026 : des faits choisis à la main",
+        "paragraphes": [
+          "Une page Actualités, et l'ancien site de Repère, montraient des faits choisis à la main. Durée non établie.",
+          "La page est retirée et l'ancienne adresse mène à l'application."
+        ]
+      },
+      {
+        "titre": "25 décembre 2026 : les votes des députés",
+        "paragraphes": [
+          "Pour environ 570 députés sur 574, la fiche disait ne pas retrouver la personne, et un lien ouvrait les votes d'un autre député. Durée non établie.",
+          "Les votes sont cherchés par l'identifiant du député. Les 574 fiches ont été vérifiées une à une."
+        ]
+      },
+      {
+        "titre": "25 décembre 2026 : des photos d'élus",
+        "paragraphes": [
+          "Certaines ne respectaient pas nos critères de neutralité. Durée non établie.",
+          "737 photos relues : 13 remplacées, 13 retirées. Une photo nouvelle attend désormais sa relecture."
+        ]
+      },
+      {
+        "titre": "9 décembre 2026 : deux mises à jour en même temps",
+        "paragraphes": [
+          "Deux collectes se sont chevauchées. Les contrôles ont refusé la publication : aucune donnée fausse n'est partie, mais la mise à jour a pris du retard.",
+          "Une seule collecte tourne à la fois."
+        ]
+      },
+      {
+        "titre": "Une erreur à signaler ?",
+        "liens": [
+          {
+            "texte": "Comment Repère corrige",
+            "url": "/correction"
+          }
+        ]
+      }
+    ]
+  },
+  "accessibilite": {
+    "titre": "L'accessibilité de Repère",
+    "etiquette": "Accessibilité",
+    "description": "Ce qui est vérifié, ce qui ne l'est pas, et ce qui est prévu pour rendre Repère utilisable par tous.",
+    "pied": "Vérifié, non vérifié, prévu",
+    "maj": "2026-12-26",
+    "intro": [
+      "État : non évalué. Aucun audit complet selon le référentiel officiel (RGAA) n'a été fait. Repère n'affirme donc aucun niveau de conformité. Cette déclaration est volontaire."
+    ],
+    "sections": [
+      {
+        "titre": "Vérifié à chaque changement, par des contrôles automatiques",
+        "puces": [
+          "le contraste des textes, en clair et en sombre ;",
+          "la navigation au clavier ;",
+          "un nom pour chaque bouton et chaque lien ;",
+          "des zones tactiles de 44 pixels au moins ;",
+          "le texte agrandi et les écrans étroits ;",
+          "une information jamais portée par la couleur seule."
+        ]
+      },
+      {
+        "titre": "Non vérifié",
+        "puces": [
+          "un parcours complet avec un lecteur d'écran ;",
+          "un essai avec des personnes handicapées ;",
+          "les sites officiels ouverts par un lien, qui ne dépendent pas de Repère."
+        ]
+      },
+      {
+        "titre": "Prévu",
+        "puces": [
+          "2027 : parcours au lecteur d'écran, essais avec des personnes concernées, auto-évaluation publiée ;",
+          "2028 : correction des écarts, audit par un tiers si le budget le permet ;",
+          "2029 : nouvelle évaluation."
+        ],
+        "paragraphes": [
+          "Aucune de ces étapes n'est financée à ce jour. Une étape manquée s'écrira ici."
+        ]
+      },
+      {
+        "titre": "Un obstacle ?",
+        "paragraphes": [
+          "Écrivez-nous avec « Signaler une erreur », en bas de page. Réponse sous 48 heures."
+        ],
+        "liens": [
+          {
+            "texte": "Comment Repère corrige",
+            "url": "/correction"
+          }
         ]
       }
     ]
