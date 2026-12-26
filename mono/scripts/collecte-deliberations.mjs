@@ -11,14 +11,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { lignesDuClasseur } from "./deliberations/classeur.mjs";
 import { colonnesScdl, communesIdf, lireCsv, normaliserLigne, rattacher, versDecision } from "./deliberations/scdl.mjs";
 
 const DEPS_IDF = ["75", "77", "78", "91", "92", "93", "94", "95"];
 export const MIN_DECOUVERTE = 20;
 
-async function lireReseau(url) {
+async function lireReseau(url, { octets = false } = {}) {
   const r = await fetch(url, { headers: { "User-Agent": "Repere (collecte des deliberations ; repere0@protonmail.com)" }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
+  if (octets) return Buffer.from(await r.arrayBuffer());
   if (/json/.test(r.headers.get("content-type") || "")) return r.json();
   return decoder(await r.arrayBuffer());
 }
@@ -77,9 +79,18 @@ async function lignesHub(id, lire) {
   return [{ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${HUB}/explore/dataset/${id}/` }];
 }
 
-async function lignesDatagouv(jeu, lire) {
+async function lignesDatagouv(jeu, lire, s = {}) {
   const d = await lire(`https://www.data.gouv.fr/api/1/datasets/${jeu}/`);
   const res = [];
+  /* 26/12/2026 : un classeur Excel n'est lu que si le registre dit ses colonnes, une à une (Les Lilas, Rambouillet). */
+  if (s.colonnes) {
+    for (const r of (d.resources || []).filter(r => /^xlsx$/i.test(r.format || ""))) {
+      const lignes = lignesDuClasseur(await lire(r.url, { octets: true }), s.colonnes, { coll_nom: s.nom, coll_siret: s.siren });
+      if (!lignes.length) throw new Error(`classeur sans les colonnes attendues : ${r.title || r.url}`);
+      res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/` });
+    }
+    return res;
+  }
   for (const r of (d.resources || []).filter(r => /csv/i.test(r.format || "") && (!r.schema?.name || r.schema.name === "scdl/deliberations"))) {
     const lignes = lireCsv(await lire(r.url));
     if (lignes.length && colonnesScdl(Object.keys(lignes[0]))) res.push({ lignes, page: d.page || `https://www.data.gouv.fr/datasets/${jeu}/` });
@@ -176,7 +187,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     try {
       const paquets = s.type === "opendatasoft" ? await lignesOpendatasoft(s.domaine, lire)
         : s.type === "hub" ? await lignesHub(s.id, lire)
-        : await lignesDatagouv(s.jeu, lire);
+        : await lignesDatagouv(s.jeu, lire, s);
       /* Chaque rejet est compté avec sa raison et un exemple : on corrige le rattachement sur pièce, sans deviner. */
       let gardees = 0; const communesSource = new Set(); const attente = new Map();
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };

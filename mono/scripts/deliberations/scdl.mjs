@@ -62,6 +62,9 @@ function dateIso(v, jourDAbord = false) {
   const s = texte(v);
   let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  /* « 2019/06/24 » (Roissy-en-Brie, 26/12/2026) : l'année d'abord, une seule lecture possible. */
+  m = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(s);
+  if (m) return dateReelle(+m[1], +m[2], +m[3]) ? `${m[1]}-${m[2]}-${m[3]}` : null;
   m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
   if (!jourDAbord) return null;

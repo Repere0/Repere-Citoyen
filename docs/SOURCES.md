@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-41 sources : 37 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+44 sources : 40 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -42,7 +42,10 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Longjumeau (2018) | Ville de Longjumeau (data.gouv.fr) | Licence Ouverte | jeu figé au 4 janvier 2019 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-2018-du-conseil-municipal-de-longjumeau |
 | Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ |
 | Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault |
+| Délibérations de Rambouillet (2025, 2026) | Ville de Rambouillet (data.gouv.fr) | Licence Ouverte 2.0 | à chaque conseil (jeu mis à jour le 4 novembre 2026) | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-rambouillet-2026 |
+| Délibérations de Roissy-en-Brie (deux séances de 2019) | Ville de Roissy-en-Brie (data.gouv.fr) | Open Data Commons Attribution | jeux figés au 13 décembre 2019 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-du-30-septembre-2019 |
 | Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-23 |
+| Délibérations des Lilas (2016-2018) | Ville des Lilas (data.gouv.fr) | Licence Ouverte | jeux figés au 1er juillet 2022 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-2018 |
 | Délibérations du Pré-Saint-Gervais (2003-2021) | Ville du Pré-Saint-Gervais (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021 |
 | Photos d'élus et de candidats | Wikimedia Commons | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | https://commons.wikimedia.org |
 | Population des communes | Insee (via l'API Découpage administratif) | Licence ouverte | annuelle | À intégrer | https://geo.api.gouv.fr/communes |
