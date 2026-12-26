@@ -3,6 +3,8 @@
 - Date : 24 décembre 2026
 - Statut : **accepté** par le porteur le 24 décembre 2026, option A. Le public visé a souvent plus de 50 ans : 15 et 13 px
   dégraderaient la lecture.
+- **Amendé (porteur, 26 décembre 2026)** : le texte courant et les liens passent de 16 à 17 px, interligne 25. Les titres, les notes, les boutons et les
+  pages denses de l'ordinateur ne changent pas. Même raison qu'en A : la lisibilité d'abord.
 - Demande : mandat « Accessibilité et finition premium », P1 (échelle 12/13/15/17/21/26/34, surfaces, bordures, textes).
 
 ## Le constat
