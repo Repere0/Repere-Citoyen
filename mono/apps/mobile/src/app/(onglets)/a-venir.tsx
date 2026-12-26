@@ -245,7 +245,7 @@ function Case({ iso, jour, nb, onPress, taille }: { iso: string; jour: string; n
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: choisi }} aria-pressed={choisi}
       accessibilityLabel={`${jourFr(iso) || numero}, ${nb} élément${nb > 1 ? "s" : ""}`}
-      style={({ pressed }) => ({ flex: 1, minHeight: grand ? 58 : 42, alignItems: "center", justifyContent: "center", gap: 4, ...enfonce(pressed) })}>
+      style={({ pressed }) => ({ flex: 1, minHeight: grand ? 58 : 44, alignItems: "center", justifyContent: "center", gap: 4, ...enfonce(pressed) })}>
       {grand ? <Text style={{ fontSize: 14, color: couleurs.sourd, fontWeight: "500" }}>{LETTRES[rangLundi(iso)]}</Text> : null}
       <View style={{ width: grand ? 40 : 34, height: grand ? 40 : 34, borderRadius: 999, alignItems: "center", justifyContent: "center",
         backgroundColor: choisi ? ACCENTS.autorite : "transparent" }}>
@@ -417,7 +417,7 @@ export default function AVenir() {
                 <Text style={secondaire.texte}>{mois ? "Masquer le mois" : "Choisir un jour"}</Text>
               </Pressable>
               {mois ? (
-                <View accessibilityRole="none" accessibilityLabel="Calendrier du mois" style={{ gap: 2 }}>
+                <View testID="calendrier-mois" accessibilityRole="none" accessibilityLabel="Calendrier du mois" style={{ gap: 2 }}>
                   <View style={{ flexDirection: "row" }}>
                     {LETTRES.map((l, i) => <Text key={i} style={{ flex: 1, textAlign: "center", color: couleurs.sourd, fontWeight: "500", fontSize: 14 }}>{l}</Text>)}
                   </View>
@@ -425,7 +425,7 @@ export default function AVenir() {
                     <View key={ligne} style={{ flexDirection: "row" }}>
                       {cases.slice(ligne * 7, ligne * 7 + 7).map((c, k) => c ? (
                         <Case key={c} iso={c} jour={jour} nb={compte[c] || 0} taille="mois" onPress={() => choisirJour(c)} />
-                      ) : <View key={"v" + k} style={{ flex: 1, minHeight: 42 }} />)}
+                      ) : <View key={"v" + k} style={{ flex: 1, minHeight: 44 }} />)}
                     </View>
                   ))}
                 </View>

@@ -64,6 +64,14 @@ await page.getByRole("button", { name: "Thème Écologie" }).click();
 await page.waitForTimeout(500);
 await deplierCalendrier(page, { officiels: true });
 verifier(await page.getByText("Rien dans les agendas relevés", { exact: false }).count() >= 1, "un thème sans rendez-vous le dit, sans rien inventer");
+/* 26/12/2026 : les jours du mois mesurent 44 px au moins des deux côtés, ceux de la semaine aussi, sans faire déborder la page. */
+const semaine = await page.getByTestId("semaine-jour").evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.left, r.right]; }));
+verifier(semaine.length === 7 && semaine.every(([l, h, g, d]) => l >= 44 && h >= 44 && g >= 0 && d <= 390), `semaine : 7 jours de 44 px au moins (${Math.min(...semaine.map(x => x[0])).toFixed(1)} px)`);
+await page.getByRole("button", { name: "Choisir un jour dans le mois" }).click(); await page.waitForTimeout(400);
+const jours = await page.getByTestId("calendrier-mois").getByRole("button").evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.left, r.right]; }));
+verifier(jours.length >= 28 && jours.every(([l, h, g, d]) => l >= 44 && h >= 44 && g >= 0 && d <= 390), `mois : ${jours.length} jours de 44 px au moins (${Math.min(...jours.map(x => x[0])).toFixed(1)} px)`);
+if (CAP) await page.screenshot({ path: `${CAP}/calendrier-mois.png` });
+
 verifier(erreurs.length === 0, "aucune erreur JavaScript" + (erreurs[0] ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `calendrier thèmes : ${echecs} échec(s)` : "calendrier thèmes : zéro échec");
