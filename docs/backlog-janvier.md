@@ -35,3 +35,11 @@ Ouvert le 25/12/2026. Rien d'ici n'est codé avant le gel du 30 décembre. Une i
 - Après le décret de convocation, attendu fin janvier : relire toutes les dates de vote.
 - Chaque semaine : relire la liste des candidatures. En mars : passer à la liste officielle.
 - Transport et logement : à reprendre quand les licences seront confirmées.
+
+## Ouvert par le sprint du 26 décembre
+
+- **À désigner** : le responsable des corrections et le tiers de recours (`docs/regle-decision.md`).
+- **Trois questions en bas de page** : posées sur Parlement, Élections et Procédure. Budget et Qui décide sont à leur plafond de hauteur (1 900 et 1 950 px) : les y ajouter demande de relever le plafond.
+- **« En clair » sur les votes** : aucun résumé n'est validé à ce jour, et l'Assemblée ne publie que l'intitulé. La fiche s'ouvre donc sur « Ce vote a adopté : … ».
+- **Compte financier unique** : il remplace le compte administratif ; la définition du dictionnaire est à revoir avec la source.
+- **Ancien site** : `robots.txt` y renvoie maintenant celui de l'application ; un robot poli peut donc refuser de lire `/data/`. À décider.

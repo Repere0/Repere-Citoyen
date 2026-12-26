@@ -15,22 +15,29 @@
 ## Ce qui a été construit cette année
 
 - **Deux questions, une réponse par commune** : qui décide, et où va l'argent, pour les 1 266 communes d'Île-de-France. Paris est montré en 17 unités.
-- **Qui décide** : cinq niveaux, neuf sujets de la vie courante, et ce que fait chaque intercommunalité *(à confirmer)*.
-- **Élus** : votes publiés, questions écrites et rapports de commission des députés *(rapports à confirmer)* ; travaux des sénateurs. 737 portraits relus à la main.
+- **Qui décide** : cinq niveaux, neuf sujets de la vie courante, et ce que fait chaque intercommunalité.
+- **Élus** : votes publiés, questions écrites et rapports de commission des députés ; travaux des sénateurs. 737 portraits relus à la main.
 - **Présidentielle 2027** : les dates, les démarches pour voter, 34 candidatures déclarées avec date et source, l'histoire du scrutin depuis 1965. Ni photo, ni programme, ni sondage.
 - **Aides et consultations** : aides de la Région, consultations nationales ouvertes, élections.
-- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse.
+- **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction en 48 heures, un journal public des erreurs et une déclaration d'accessibilité *(à confirmer)*.
+- **Des mots expliqués** : « Ce que ça veut dire » se déplie sous le premier terme difficile, avec le texte officiel *(à confirmer)*.
 - **L'état des données, montré** : pour chaque commune, ce que Repère a trouvé, ce qui manque, et la date de la dernière collecte réussie.
 
 ## Ce qui a été corrigé cette semaine
+
+- **Plus rien avant l'accueil.** Repère demandait un prénom à la première ouverture. Il se donne maintenant dans Réglages, si vous le voulez (#302).
+- **Le quiz n'est plus un jeu.** Points, rangs et partage du résultat sont retirés. Chaque réponse est expliquée, avec le texte officiel qui la fonde (#303).
+- **L'ancien site renvoie vers l'application.** Il montrait encore des faits choisis à la main (#301).
+- **Une phrase d'abord** : la page du budget et la fiche d'un vote commencent par dire l'essentiel *(à confirmer)*.
+- **Des mots simples** : « Budget » et « Démarches » à la place de « Finances » et « Outils », et un texte un peu plus grand *(#304, à confirmer)*.
 
 - **La page « Actualités » est retirée.** Elle montrait huit textes choisis à la main, le dernier du 14 août. Une sélection est déjà un point de vue. Les votes qu'elle citait se lisent dans Parlement (#294).
 - **Le partage** : plus aucun texte préparé par Repère, plus de bouton sur la fiche d'un élu. On copie le lien, on écrit ses propres mots (#289, #292). Les cartes en image ne nomment ni élu, ni parti, ni vote (#293).
 - **Les députés** : un lien direct vers une fiche ouvre bien la fiche. Une donnée absente est dite avec sa raison.
 - **Les portraits** : ceux qui montraient un logo ou une scène de parti laissent la place aux initiales.
 - **La collecte** : une heure au lieu de trente minutes ; rien n'est publié sans être enregistré ; quatre essais pour les comptes des communes ; une source trop lente est abandonnée au lieu de tout bloquer (#287, #288, #291, #294).
-- **Le calendrier** : des jours plus larges à toucher au téléphone *(#297, à confirmer)*.
-- **Délibérations** : 16 communes lisibles au lieu de 14, et les actes de Grand Paris Seine Ouest pour ses huit communes *(#296, à confirmer après une collecte)*.
+- **Le calendrier** : des jours plus larges à toucher au téléphone (#297).
+- **Délibérations** : 16 communes lisibles au lieu de 14, et les actes de Grand Paris Seine Ouest pour ses huit communes (#296).
 
 ## Chiffres, avant et après
 
@@ -42,17 +49,20 @@
 | Portraits relus à la main | non tenu | 737 |
 | Communes aux délibérations lisibles | 14 | 16 |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
+| Mots du dictionnaire avec un texte officiel relu | aucun | 34 *(à confirmer)* |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
 | Intercommunalités et territoires décrits | aucun | 63 |
 
 ## Ce qui n'a pas marché
 
 - Le 25 décembre, sur huit collectes lancées à partir du début d'après-midi, quatre ont abouti. Les causes sont corrigées et écrites dans `docs/veille-collecte.md`.
+- Le 26 décembre, les questions écrites des députés ont disparu du site pendant environ 40 minutes : l'archive officielle était arrivée coupée (corrigé, #300).
+- Pendant six semaines, le quiz a contredit notre propre manifeste. Le journal public le dit.
 - Nous espérions les délibérations de 50 à 150 communes. Les données ouvertes n'en permettent que 16 : presque toutes les autres publient des PDF, ou rien.
 
 ## Ce qui n'est pas vérifié
 
-Safari sur iPhone, les lecteurs d'écran, et le comportement des quatre essais des comptes des communes quand la source tombe vraiment en panne.
+Safari sur iPhone et les lecteurs d'écran. Aucun niveau d'accessibilité n'est affirmé. Deux mécanismes de la collecte sont prouvés par des tests, pas encore par une vraie panne : les quatre essais des comptes des communes et la reprise d'un envoi coupé.
 
 ## Ce qui attend 2027
 
