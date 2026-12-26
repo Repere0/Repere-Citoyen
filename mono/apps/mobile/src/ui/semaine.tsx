@@ -120,7 +120,8 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
 
       {/* Sept colonnes egales : a 360 px, 44 px chacune. Le nombre est ecrit pour
           le lecteur d'ecran ; a l'oeil, des points (jamais plus de 4). */}
-      <View style={s.bande}>
+      {/* 26/12/2026 : touchables, les jours débordent de 8 px de chaque côté de la carte ; 45 px à 390 px d'écran (42,9 avant). */}
+      <View style={[s.bande, choisirJour ? { marginHorizontal: -PAS * 2 } : null]}>
         {sp.jours.map((j, i) => (
           <Pressable key={j.date} testID="semaine-jour" accessible disabled={!choisirJour} onPress={choisirJour ? () => choisirJour(j.date) : undefined}
             accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
