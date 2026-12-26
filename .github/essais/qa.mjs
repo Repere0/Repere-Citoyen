@@ -1,14 +1,21 @@
 import { createRequire } from "node:module";
 const { chromium } = createRequire(process.cwd() + "/mono/apps/mobile/tests/x.mjs")("playwright");
-const B="https://repere-enq.pages.dev"; let n=0; const dis=(ok,t)=>console.log(`S${++n} ${ok?"ok":"ECHEC"} ${t}`);
-const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
-await c.addInitScript(()=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"clair",animationsReduites:true}));localStorage.setItem("repere.departement",JSON.stringify({d:"77",c:"77288"}));});
-const p=await c.newPage(); const err=[]; p.on("pageerror",e=>err.push(e.message));
-const lire=async u=>{await p.goto(B+u,{waitUntil:"networkidle"});await p.waitForTimeout(2500);return p.locator("body").innerText();};
-const j=async f=>(await fetch(B+"/data/deliberations/"+f+"?x="+Date.now())).json(); const cs={},sl=[];
-for(const d of ["77","78","91","92","93","94"]){const f=await j(d+".json");sl.push(...(f.sans_licence||[]));for(const x of f.decisions)if(x.insee){const c=cs[x.insee]??={n:0,b:"0",l:(f.licences||{})[x.insee]};c.n++;if(x.date>c.b)c.b=x.date;}}
-dis(Object.keys(cs).length===16&&!cs["91340"]&&!cs["77326"],Object.keys(cs).length+" communes, sans Lisses ni Nandy"); dis(Object.values(cs).every(c=>c.l),"toutes ont une licence"); for(const k of ["94016","77296","91286","91086"])dis(!!cs[k],k+" "+JSON.stringify(cs[k])); dis(sl.length>0,"notées sans licence : "+sl.join(" "));
-const voir=async(d,c)=>{const x=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});await x.addInitScript(([d,c])=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"clair",animationsReduites:true}));localStorage.setItem("repere.departement",JSON.stringify({d,v:c,c}));},[d,c]);const q=await x.newPage();await q.goto(B+"/deliberations",{waitUntil:"networkidle"});await q.waitForTimeout(2500);const t=await q.locator("body").innerText();await x.close();return t;};
-let t=await voir("91","91340"); dis(/Lisses/.test(t)&&/sans déclarer de licence/.test(t),"Lisses : l'écran dit pourquoi"); t=await voir("94","94016"); dis(/d'autres en ligne sans déclarer/.test(t),"Cachan : "+(t.match(/\d+ délibérations du conseil[^\n]*/)||[""])[0]);
-t=await lire("/correction"); dis(/adresse est temporaire/.test(t),"/correction : adresse temporaire"); t=await lire("/mentions-legales"); dis(/adresse est temporaire/.test(t)&&!/Pinard/.test(t),"mentions légales : adresse temporaire, aucun nom"); t=await lire("/incidents"); dis(/Lisses et de Nandy/.test(t),"/incidents");
-dis(err.length===0,"erreurs JavaScript : "+err.length+" "+err.slice(0,2).join(" | ").slice(0,150)); await b.close();
+const B="https://repere-enq.pages.dev"; let n=0; const dis=t=>console.log(`S${++n} ${t}`);
+const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block",hasTouch:false});
+await c.addInitScript(()=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"sombre",animationsReduites:true}));if(!localStorage.getItem("repere.departement"))localStorage.setItem("repere.departement",JSON.stringify({d:"77",v:"77288",c:"77288"}));});
+const p=await c.newPage(); const va=async(u,t=2500)=>{await p.goto(B+u,{waitUntil:"networkidle"}).catch(()=>{});await p.waitForTimeout(t);};
+const h=()=>p.evaluate(()=>{const s=[...document.querySelectorAll("*")].filter(e=>e.scrollHeight>e.clientHeight+40&&e.clientHeight>500&&/auto|scroll/.test(getComputedStyle(e).overflowY)).sort((a,b)=>b.scrollHeight-a.scrollHeight)[0];return s?s.scrollHeight:document.body.scrollHeight;});
+const y=async s=>{const e=p.locator(s).filter({visible:true}).first();return await e.count()?Math.round((await e.boundingBox())?.y??-1):-1;};
+const deb=async(k=230)=>(await p.locator("main,[role=main]").filter({visible:true}).last().innerText().catch(()=>p.locator("body").innerText())).replace(/\s+/g," ").slice(0,k);
+const R=["/","/chez-vous","/finances","/a-venir","/outils","/qui-decide","/scrutins","/deliberations","/senat-travaux","/presidentielle-2027","/candidats","/elections","/elus?f=deputes","/elus?f=senateurs","/aides-consultations","/demarches","/dictionnaire","/procedure","/donnees-etat","/sources","/presidentielles-passees","/quiz","/recherche","/semaine","/repere-du-jour","/pour-vous","/groupe?g=RN","/elu?nom=Aude%20Luquet&echelon=france&niveau=Assembl%C3%A9e%20nationale&role=D%C3%A9put%C3%A9e&institution=Assembl%C3%A9e%20nationale"];
+for(const u of R){await va(u);dis(`${u.slice(0,40)} h=${await h()} :: ${await deb()}`);}
+await va("/senat-travaux");dis("SENAT titre "+await y('[data-testid="titre-senat-travaux"]')+" cat "+await y('[data-testid="categories-senat"]')+" filtres "+await y('[data-testid="barre-filtres"]')+" carte "+await y('[data-testid="carte-travail"],[data-testid="carte-dossier"]'));
+await p.getByTestId("cat-enquetes").click();await p.waitForTimeout(1500);dis("SENAT enquêtes carte "+await y('[data-testid="carte-travail"],[data-testid="carte-dossier"]'));
+await p.getByTestId("recherche-senat").fill("loi");await p.waitForTimeout(500);
+await va("/deliberations");dis("DELIB Melun "+await deb(400));
+await p.evaluate(()=>localStorage.setItem("repere.departement",JSON.stringify({d:"94",v:"94076",c:"94076"})));await va("/deliberations");dis("DELIB Villejuif premier "+await y('[data-testid="deliberation"]')+" recherche "+await y('[data-testid="deliberations-recherche"]')+" h "+await h());
+await p.evaluate(()=>localStorage.setItem("repere.departement",JSON.stringify({d:"77",v:"77288",c:"77288"})));await va("/finances");await p.getByTestId("voir-projets").click();await p.waitForTimeout(1200);dis("PROJETS premier "+await y('[data-testid="ligne-projet"]')+" recherche "+await y('[data-testid="recherche-projets"]'));
+// sénateurs : hauteur
+const s=await (await fetch(B+"/data/senateurs.json")).json();for(const x of s.senateurs.filter((_,i)=>i%60===7)){await va("/senateur?m="+x.id);dis("SENATEUR h="+await h()+" recents y="+await y('[data-testid="faits-recents"]')+" verifier y="+await y('[data-testid="ou-verifier"]'));}
+const d=await (await fetch(B+"/data/deputes.json")).json();for(const [k,x] of Object.entries(d.deputes).filter((_,i)=>i%140===9)){await va("/elu?"+new URLSearchParams({nom:x.prenom+" "+x.nom,echelon:"france",niveau:"Assemblée nationale",role:"Député",institution:"Assemblée nationale"}));const ov=await p.getByText("Où vérifier",{exact:true}).first().boundingBox().catch(()=>null);dis("DEPUTE "+k+" h="+await h()+" où vérifier y="+Math.round(ov?.y||-1)+" "+(await deb(500)));}
+await b.close();
