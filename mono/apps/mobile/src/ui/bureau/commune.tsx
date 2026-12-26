@@ -51,7 +51,7 @@ function Bouton({ texte, aller }: { texte: string; aller: () => void }) {
   return (
     <Pressable onPress={aller} accessibilityRole="button"
       style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: BOUTON.fond }, TRANSITION, pressed && enfonce(true)]}>
-      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: BOUTON.texte }]}>{texte}</Text>
+      <Text style={[TYPO.reponse, { fontFamily: POLICE.texteGras, color: BOUTON.texte }]}>{texte}</Text>
       <Ionicons name="arrow-forward" size={16} color={BOUTON.texte} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
@@ -164,8 +164,8 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
           <View style={{ gap: PAS * 2 }}>
             {/* La phrase des adjoints vient de @repere/core (une seule écriture, invariants.test.mjs « même vérité »). */}
-            {typeof d.fiche?.adjoints === "number" && maire ? <Text style={TYPO.corps}><Segments s={phraseAdjoints(d.fiche.adjoints, nomPropre(maire))} /></Text> : null}
-            {agglo ? <View style={{ flexDirection: "row", alignItems: "center", gap: PAS, flexWrap: "wrap" }}><Text style={TYPO.corps}>Intercommunalité : {agglo}.</Text><InfoBulle mot="intercommunalité" /></View> : null}
+            {typeof d.fiche?.adjoints === "number" && maire ? <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}><Segments s={phraseAdjoints(d.fiche.adjoints, nomPropre(maire))} /></Text> : null}
+            {agglo ? <View style={{ flexDirection: "row", alignItems: "center", gap: PAS, flexWrap: "wrap" }}><Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>Intercommunalité : {agglo}.</Text><InfoBulle mot="intercommunalité" /></View> : null}
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
           <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
@@ -186,7 +186,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               {budget.manque ? (
                 <Pressable testID="chiffre-manquant" onPress={() => router.push({ pathname: "/finances", params: { detail: "1" } })} accessibilityRole="link" accessibilityLabel={`${budget.manque} Voir le budget`}
                   style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]}>
-                  <Text style={TYPO.corps}>{budget.manque} <Text style={TYPO.lien}>Voir le budget</Text></Text>
+                  <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>{budget.manque} <Text style={TYPO.lien}>Voir le budget</Text></Text>
                 </Pressable>
               ) : null}
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
@@ -196,7 +196,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                 <PastilleSource court source={srcComptes(d)} />
               </View>
             </>
-          ) : <Text style={TYPO.corps}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
+          ) : <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>Les comptes {de(nom)} ne permettent pas de dire combien la commune dépense par habitant.</Text>}
           {/* 10/12/2026 (porteur : « jamais de barre de défilement dans une carte ») : mesuré à 1 440 x 900 sur Melun, le
               budget dépassait sa carte de 363 px. L'évolution, les projets aidés et « En clair » passent dans un accordéon. */}
           {/* 16/12/2026 (porteur, chantier 1) : les projets aidés ne restent plus cachés dans l'accordéon : une ligne visible,
@@ -207,7 +207,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2,
                 paddingHorizontal: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: hovered ? couleurs.voile : "transparent", ...enfonce(pressed) })}>
               <Ionicons name="construct-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-              <Text style={[TYPO.corps, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{`${tousProjets.length} projet${tousProjets.length > 1 ? "s" : ""} aidé${tousProjets.length > 1 ? "s" : ""} par l'État`}</Text>
+              <Text style={[TYPO.reponse, { fontFamily: POLICE.titre, color: couleurs.encre }]}>{`${tousProjets.length} projet${tousProjets.length > 1 ? "s" : ""} aidé${tousProjets.length > 1 ? "s" : ""} par l'État`}</Text>
               <Ionicons name="chevron-forward" size={16} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </Pressable>
           ) : null}>
@@ -223,7 +223,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                    abrégé à la fin d'un mot (extraitIntitule) ; le lecteur d'écran entend l'intitulé entier. */
                 const entier = titreProjet(String(x.p?.intitule || ""));
                 const suite = `${x.p?.annee ? ` (${x.p.annee})` : ""}${(() => { const c = f && f.cout ? montantCourt(f.cout) : null; return c ? ` · coût du projet ${c.arrondi ? "environ " : ""}${c.texte}` : ""; })()}`;
-                return <Text role="group" key={i} testID="projet-bureau" style={TYPO.corps} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
+                return <Text role="group" key={i} testID="projet-bureau" style={[TYPO.reponse, { fontFamily: POLICE.texte }]} accessibilityLabel={`${entier}${suite}`}>{extraitIntitule(entier, 80)}{suite}</Text>;
               })}
             </View>
           ) : null}
@@ -238,7 +238,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           <Titre texte="Au Parlement" />
           {vote && d.nbCircos <= 1 ? (
             <View {...CARTE} style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...filet }}>
-              <Text style={TYPO.corps}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
+              <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
               {/* Le « Wikipédia effect » (porteur, 03/12/2026, décision 8) : le nom du député mène à sa fiche ; au survol, un
                   aperçu (circonscription, groupe), tiré des mêmes données. */}
               <InfoBulle texte={[vote.circo ? `Élu dans la ${ordinal(vote.circo)} circonscription${depIndex ? ` (${depIndex.nom})` : ""}` : "Député", groupeDe(vote.ref, groupes) ? `groupe ${groupeDe(vote.ref, groupes)}` : null].filter(Boolean).join(", ") + "."}>
@@ -254,7 +254,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <PastilleSource court source={srcVote(d, vote.sc)} />
               <Bouton texte="Comprendre ce vote" aller={() => router.push("/vote")} />
             </View>
-          ) : <Text style={TYPO.corps}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Les votes du député de cette commune ne sont pas disponibles dans Repère."}</Text>}
+          ) : <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>{d.nbCircos > 1 ? `${nom} est partagée entre ${d.nbCircos} circonscriptions : votre député dépend de votre adresse.` : "Les votes du député de cette commune ne sont pas disponibles dans Repère."}</Text>}
           <Titre texte="Aller plus loin" />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
             {([["Présidentielle 2027", "/presidentielle-2027", "flag-outline"], ["Le Parlement", "/scrutins", "business-outline"], ["Tous les élus", "/elus", "people-outline"],
