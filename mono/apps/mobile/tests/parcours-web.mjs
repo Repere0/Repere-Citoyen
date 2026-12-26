@@ -415,7 +415,7 @@ async function ouvrirAvecPanne(motif, onglet = null) {
 }
 {
   /* 01/12/2026 : le projet aidé a quitté l'accueil ; sa phrase d'absence se lit dans Finances. */
-  const t = await ouvrirAvecPanne("**/data/projets/**", "Finances");
+  const t = await ouvrirAvecPanne("**/data/projets/**", "Budget");
   verifier(/projets financés par l'État sont momentanément indisponibles/.test(t) && !/Aucun projet financé/.test(t),
     "panne des projets : « pas arrivés », jamais « aucun projet »");
   verifier(/Sur 100 € dépensés/.test(t), "panne des projets : le reste de l'écran s'affiche");

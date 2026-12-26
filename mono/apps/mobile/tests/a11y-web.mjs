@@ -52,7 +52,7 @@ const reperes = page => page.evaluate(() => {
     if (onglet !== "Aujourd'hui") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
     const r = await reperes(page);
     verifier(r.mains === 1 && r.navOnglets, `${onglet} : un main visible (${r.mains}) et la barre des rubriques dans un repère navigation (${r.navOnglets})`);
-    if (onglet === "Finances") {
+    if (onglet === "Budget") {
       const autres = await page.evaluate(() => [...document.querySelectorAll('[role="navigation"]')].filter(n => !/Aujourd'hui/.test(n.textContent || "")).length);
       verifier(autres === 0, `${onglet} : les onglets de l'écran (vues du budget) ne deviennent pas un repère de navigation (${autres})`);
     }
