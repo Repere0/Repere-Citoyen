@@ -155,6 +155,15 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   }
   await ctx.close();
 }
+/* 26/12/2026 (porteur) : sans licence déclarée, rien n'est publié, et l'écran dit pourquoi ; une ville peut n'en déclarer que pour une partie. */
+for (const [d, c, decisions, attendu] of [["91", "91340", [], /en met en ligne, sans déclarer de licence/], ["94", "94016", [{ id: "x", insee: "94016", date: "2022-05-01", numero: "1", sujet: "Budget", matiere: null, lien_source: null, jeu: null }], /d'autres en ligne sans déclarer de licence/]]) {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  await ctx.addInitScript(([d, c]) => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d, v: c, c })); }, [d, c]);
+  await ctx.route(new RegExp(`/deliberations/${d}\\.json`), r => r.fulfill({ json: { v: 1, maj: "2026-12-26", source: {}, decisions, epci: {}, licences: decisions.length ? { [c]: ["Licence Ouverte"] } : {}, sans_licence: [c] } }));
+  const p = await ctx.newPage(); await p.goto(BASE + "/deliberations", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+  verifier(attendu.test(await p.locator("body").innerText()), `${c} : l'écran dit que la licence manque`);
+  await ctx.close();
+}
 await nav.close();
 console.log(echecs ? `délibérations : ${echecs} échec(s)` : "délibérations : zéro échec");
 process.exit(echecs ? 1 : 0);

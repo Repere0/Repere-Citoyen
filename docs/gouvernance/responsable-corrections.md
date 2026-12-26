@@ -4,7 +4,7 @@
 
 **Responsable des corrections : l'éditeur de Repère** (association loi 1901 en cours de création).
 
-- **Contact** : [adresse à créer par le porteur]. En attendant : `repere0@protonmail.com`.
+- **Contact** : [adresse à créer par le porteur]. En attendant : `repere0@protonmail.com`, adresse temporaire ; une adresse dédiée est prévue en janvier 2027.
 - **Délai** : sous 48 heures, un accusé de réception et une première analyse. Une erreur confirmée est corrigée dans ce délai ; sinon, la donnée est retirée de l'écran et la page le dit ([`procedure-correction.md`](../procedure-correction.md)).
 - **Trace** : chaque correction est écrite au journal, public à l'adresse `/incidents` ([`journal-incidents.md`](../journal-incidents.md)).
 - **Désaccord** : [`regle-decision.md`](../regle-decision.md). Le tiers de recours n'est pas encore désigné.

@@ -42,7 +42,7 @@ async function lancer(jeux, sources) {
   const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-classeur-"));
   const lire = async (url, o) => {
     const jeu = /datasets\/([^/?]+)\/$/.exec(url)?.[1];
-    if (jeu) return { page: `https://www.data.gouv.fr/datasets/${jeu}/`, license: jeux[jeu].licence, resources: [...(jeux[jeu].annexe ? [{ format: "xlsx", url: "f:annexe" }] : []), { format: jeux[jeu].csv ? "csv" : "xlsx", url: "f:" + jeu }] };
+    if (jeu) return { page: `https://www.data.gouv.fr/datasets/${jeu}/`, license: jeux[jeu].licence === undefined ? "lov2" : jeux[jeu].licence, resources: [...(jeux[jeu].annexe ? [{ format: "xlsx", url: "f:annexe" }] : []), { format: jeux[jeu].csv ? "csv" : "xlsx", url: "f:" + jeu }] };
     if (url === "f:annexe") return classeur([[["autre", "tableau"], ["a", "b"]]]);
     const j = jeux[url.slice(2)]; if (j.csv) return j.csv;
     assert.ok(o?.octets, "un classeur se lit en octets"); return j.xlsx;
@@ -120,4 +120,23 @@ test("Villejuif et Le Pré-Saint-Gervais : la commune vient du registre, le nom 
     const { fichiers } = await lancer({ [jeu]: { csv: `COLL_NOM,COLL_SIRET,DELIB_ID,DELIB_DATE,DELIB_OBJET\n${nom},,1,2021-03-30,Objet` } }, [source(jeu)]);
     assert.equal(JSON.parse(fichiers[f]).decisions[0]?.insee, insee, jeu);
   }
+});
+
+test("sans licence déclarée, rien n'est publié : jeu par jeu, sans exception, et la commune est notée (porteur, 26/12/2026)", async () => {
+  const SCDL = ["delib_id", "delib_date", "delib_objet"].map(name => ({ name })), jeu = (dataset_id, license) => ({ dataset_id, fields: SCDL, metas: { default: { license } } });
+  const catalogues = { "lisses.example": [jeu("2025", null)], "cachan.example": [jeu("ancien", "Licence Ouverte"), jeu("2026", null)] };
+  const lire = async url => {
+    const h = new URL(url).hostname;
+    if (url.includes("/datasets?")) return { total_count: catalogues[h].length, results: catalogues[h] };
+    const id = /datasets\/([^/]+)\/exports/.exec(url)[1]; return [{ delib_id: id, delib_date: "2025-01-02", delib_objet: "Objet " + id }];
+  };
+  const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "delib-licence-"));
+  try {
+    const b = await collecter({ registre: { sources: [{ type: "opendatasoft", domaine: "lisses.example", insee: "91340" }, { type: "opendatasoft", domaine: "cachan.example", insee: "94016" }] }, communes: COMMUNES, lire, sortie, jour: "2026-12-26", decouvrirDatagouv: false });
+    assert.deepEqual(b.communes, ["94016"]);
+    const f = d => JSON.parse(fs.readFileSync(path.join(sortie, d + ".json"), "utf8"));
+    assert.deepEqual([f("91").decisions.length, f("91").sans_licence], [0, ["91340"]]);
+    assert.deepEqual([f("94").decisions.map(d => d.numero), f("94").sans_licence], [["ancien"], ["94016"]]);
+    assert.equal(b.parSource[0].rejets.sans_licence, 1);
+  } finally { fs.rmSync(sortie, { recursive: true }); }
 });
