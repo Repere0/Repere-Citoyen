@@ -1,6 +1,6 @@
 # Journal des incidents et des corrections
 
-Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes-publics.json`). Le plus récent d'abord. Une entrée dit ce qui était faux, ce que le lecteur a vu, la durée si elle est connue, et ce qui a changé. Une durée non établie s'écrit ainsi.
+Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes-publics.json`). Le plus récent d'abord. Une entrée dit ce qui était faux, ce que le lecteur a vu, la durée si elle est connue, et ce qui a changé. Une durée non établie s'écrit ainsi. Le journal est tenu depuis le 26/12/2026 : les erreurs plus anciennes n'y sont pas toutes.
 
 | Date | Ce qui n'allait pas | Durée | Ce qui a changé | Preuve |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes-publics.json`
 | 26/12/2026 | Une page Actualités, et l'ancien site, montraient des faits choisis à la main. | durée non établie | Page retirée ; l'ancienne adresse renvoie vers l'application | #294, #301 |
 | 25/12/2026 | La fiche d'un député cherchait ses votes parmi ceux du député de la commune du lecteur. Pour environ 570 députés sur 574, elle disait ne pas retrouver la personne, et un lien ouvrait les votes d'un autre député. | durée non établie | Votes cherchés par l'identifiant du député ; les 574 fiches vérifiées une à une | #276 |
 | 25/12/2026 | Des photos d'élus ne respectaient pas les critères de neutralité. | durée non établie | 737 photos relues : 13 remplacées, 13 retirées ; toute photo nouvelle attend sa relecture | ADR 0039, #276 |
+| 15/12/2026 | Une motion de censure affichée « 166 pour, 0 contre », sans le résultat : on pouvait la croire adoptée. | durée non établie | Le résultat publié d'abord ; seuls les votes « pour » sont comptés, et c'est écrit | `issue-scrutin.test.mjs` |
 | 09/12/2026 | Deux collectes se sont chevauchées ; deux mises en ligne ont été refusées. Les contrôles ont bloqué la publication : aucune donnée fausse n'est partie. | une soirée | Une seule collecte à la fois | #110 |
 
 ## Tenir ce journal

@@ -81,7 +81,7 @@
             "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
           },
           {
-            "texte": "Aucun droit de regard pour un bailleur : la convention type",
+            "texte": "Aucun droit de regard pour un bailleur : le modèle de convention (aucune n'est signée)",
             "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/convention-subvention-type.md"
           },
           {
@@ -189,7 +189,7 @@
     "pied": "48 heures, la même règle pour tous",
     "maj": "2026-12-26",
     "intro": [
-      "Vous voyez un chiffre, un nom, une date ou un vote faux ? Dites-le. « Signaler une erreur », en bas de chaque page, prépare un message que vous envoyez vous-même."
+      "Vous voyez un chiffre, un nom, une date ou un vote faux ? Dites-le. « Signaler une erreur », en bas de page, prépare un message que vous envoyez vous-même. Vous pouvez aussi écrire à repere0@protonmail.com."
     ],
     "sections": [
       {
@@ -211,7 +211,8 @@
       {
         "titre": "Qui répond",
         "paragraphes": [
-          "L'équipe Repère. La personne responsable des corrections n'est pas encore désignée ; elle le sera sur cette page."
+          "L'équipe Repère. La personne responsable des corrections n'est pas encore désignée ; elle le sera sur cette page.",
+          "Cet engagement date du 26 décembre 2026. Il n'a pas encore été mis à l'épreuve par un signalement extérieur."
         ]
       },
       {
@@ -240,7 +241,8 @@
     "pied": "Ce qui était faux, et ce qui a changé",
     "maj": "2026-12-26",
     "intro": [
-      "Repère se trompe parfois. Cette page dit ce qui était faux, combien de temps, et ce qui a changé. Le plus récent d'abord."
+      "Repère se trompe parfois. Cette page dit ce qui était faux, combien de temps, et ce qui a changé. Le plus récent d'abord.",
+      "Le journal est tenu depuis le 26 décembre 2026. Les erreurs plus anciennes n'y sont pas toutes."
     ],
     "sections": [
       {
@@ -283,6 +285,13 @@
         "paragraphes": [
           "Certaines ne respectaient pas nos critères de neutralité. Durée non établie.",
           "737 photos relues : 13 remplacées, 13 retirées. Une photo nouvelle attend désormais sa relecture."
+        ]
+      },
+      {
+        "titre": "15 décembre 2026 : une motion de censure mal présentée",
+        "paragraphes": [
+          "Repère écrivait « 166 pour, 0 contre » sans dire le résultat. On pouvait croire la motion adoptée ; elle ne l'était pas. Durée non établie.",
+          "Le résultat publié par l'Assemblée est écrit d'abord. Pour une motion de censure, seuls les votes « pour » sont comptés, et Repère le dit."
         ]
       },
       {
@@ -346,7 +355,7 @@
       {
         "titre": "Un obstacle ?",
         "paragraphes": [
-          "Écrivez-nous avec « Signaler une erreur », en bas de page. Réponse sous 48 heures."
+          "Utilisez « Signaler une erreur », en bas de page, ou écrivez à repere0@protonmail.com. Réponse sous 48 heures."
         ],
         "liens": [
           {

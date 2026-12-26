@@ -32,4 +32,4 @@ Repère reste gratuit, sans compte, sans publicité et sans traceur. Le Manifest
 
 ## Article 6. Durée, fin, litiges
 
-Durée : [dates]. Chaque partie peut y mettre fin avec un préavis de [durée]. Tout désaccord passe d'abord par le tiers désigné dans la règle de décision de Repère, avant le tribunal compétent.
+Durée : [dates]. Chaque partie peut y mettre fin avec un préavis de [durée]. Si un tiers est désigné dans la règle de décision de Repère au jour de la signature, tout désaccord passe d'abord par lui, avant le tribunal compétent.

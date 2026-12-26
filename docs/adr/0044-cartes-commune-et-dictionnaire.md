@@ -12,6 +12,11 @@
 - Fond `#0A0A0A`, 1080 × 1920, logo. La carte ne se dessine qu'à l'ouverture de la feuille de partage.
 - Aucun texte pré-écrit n'accompagne l'image.
 
+## Exceptions
+
+- **Paris** : pas de carte-résumé. Commune et département à la fois, elle serait comparée à tort aux autres.
+- **« Suffrage universel »** : le contrôle des cartes prend « ont voté » pour un vote et refuse la carte. Le contrôle reste strict ; ce mot n'a pas d'image.
+
 ## Limite dite au porteur
 
 Une dépense par habitant placée à côté d'une médiane peut servir d'argument dans une campagne municipale, dans un sens ou dans l'autre. La carte ne

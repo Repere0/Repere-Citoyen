@@ -879,7 +879,7 @@ test("projet au code corrigé (#256) : l'écran dit le code publié et la correc
 test("phraseDuVote : le résultat publié, puis l'objet officiel ; illisible, le titre seul", async () => {
   const { phraseDuVote } = await import("../packages/core/src/votes.js");
   const t = "l'ensemble du projet de loi relatif à l'essai (première lecture).";
-  assert.equal(phraseDuVote({ s: "l'Assemblée nationale a adopté", t }), "Ce vote a adopté : l'ensemble du projet de loi relatif à l'essai");
+  assert.equal(phraseDuVote({ s: "l'Assemblée nationale a adopté", t }), "Ce vote a adopté : l'ensemble du projet de loi relatif à l'essai (première lecture)", "la lecture reste écrite : la loi n'est pas adoptée");
   assert.equal(phraseDuVote({ s: "L'Assemblée nationale n'a pas adopté", t: "la motion de censure déposée en application de l'article 49, alinéa 2." }), "Ce vote n'a pas adopté : la motion de censure déposée en application de l'article 49, alinéa 2");
   assert.equal(phraseDuVote({ s: "adopté", t }), "Projet de loi relatif à l'essai", "un résultat hors des deux formules officielles n'est pas deviné");
   assert.equal(phraseDuVote(null), "");

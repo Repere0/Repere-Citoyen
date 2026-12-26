@@ -145,7 +145,6 @@ export const MOTS_DE_PAGE = Object.freeze({
   parlement: ["amendement", "commission permanente", "scrutin", "scrutin solennel", "ordre du jour", "motion de censure", "procédure accélérée", "sénat", "assemblée nationale"],
   loi: ["navette parlementaire", "promulgation", "pjl", "ppl", "amendement", "commission permanente", "procédure accélérée", "ordonnance", "décret"],
   elections: ["suffrage universel", "vote blanc", "president de la republique", "referendum", "dissolution"],
-  budget: ["exercice", "investissement", "fonctionnement", "subvention", "plf"],
 });
 
 /* Une manche : TAILLE_MANCHE questions, tirées au hasard, sans répétition. `premier` (26/11/2026, lien depuis le

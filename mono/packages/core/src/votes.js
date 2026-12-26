@@ -258,10 +258,8 @@ export function issueDuScrutin(sc) {
 export function phraseDuVote(sc) {
   const issue = issueDuScrutin(sc);
   if (!issue || !(sc && sc.t)) return titreLisible(sc && sc.t);
-  /* L'objet garde son article (« l'ensemble du projet de loi … »), que titreLisible retire ; la mention de procédure part, comme dans le titre. */
-  let objet = String(sc.t).trim();
-  const suffixe = suffixeProcedure(objet);
-  if (suffixe) objet = objet.slice(0, suffixe.ouverture).trimEnd();
+  /* L'objet garde son article et sa mention de procédure : sans « (première lecture) », un texte encore en navette passerait pour une loi adoptée. */
+  const objet = String(sc.t).trim();
   return `Ce vote ${issue.adopte ? "a adopté" : "n'a pas adopté"} : ${objet.replace(/\.\s*$/, "")}`;
 }
 

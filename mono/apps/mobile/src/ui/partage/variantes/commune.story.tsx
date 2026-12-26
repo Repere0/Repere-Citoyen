@@ -27,7 +27,7 @@ export function CommuneStory({ refCarte, commune, an, parHabitant, mediane, stra
         ) : null}
         {fait ? (
           <View testID="carte-fait" style={{ paddingTop: 12, borderTopWidth: 1, borderTopColor: P.trait, gap: 2 }}>
-            <Text style={petit}>Projet aidé par l'État, {fait.annee}</Text>
+            <Text style={petit}>Aide de l'État à un projet, {fait.annee}</Text>
             <Text numberOfLines={2} style={{ fontFamily: POLICE.texteMoyen, color: P.encre, fontSize: 14, lineHeight: 19 }}>{`${fait.montant} : ${fait.titre}`}</Text>
           </View>
         ) : null}

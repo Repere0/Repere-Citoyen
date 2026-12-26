@@ -26,6 +26,13 @@ for (const [insee, nom] of [["77288", "Melun"], ["78551", "Saint-Germain-en-Laye
   if (CAP) await p.locator('[aria-label="Aperçu de la carte"]').screenshot({ path: `${CAP}/carte-${insee}.png` });
   await ctx.close();
 }
+{ /* Paris : commune et département, aucune carte. */
+  const c = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  await c.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "75", c: "75056" })); });
+  const p = await c.newPage(); await p.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+  ok(/Paris/.test(await p.locator("body").innerText()) && await p.getByRole("button", { name: /^Partager le résumé/ }).count() === 0, "Paris : pas de carte-résumé");
+  await c.close();
+}
 const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })));
 const p = await ctx.newPage(); await p.goto(BASE + "/dictionnaire", { waitUntil: "networkidle" }); await p.waitForTimeout(1000);
@@ -46,6 +53,7 @@ for (const u of ["/procedure", "/elections"]) {
     await p.getByTestId("quiz-reponses").getByRole("radio").first().click();
     ok(await p.getByTestId("quiz-reference").count() === 1 && await p.getByTestId("quiz-explication").getByRole("link", { name: /ouvrir le dictionnaire/ }).count() === 1, `${u}, question ${i + 1} : le texte officiel et le mot`);
     await p.getByTestId("quiz-de-page-suivante").click(); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => /^quiz-de-page-(question|fin)$/.test(document.activeElement?.getAttribute("data-testid") || "")), `${u}, question ${i + 1} : le focus suit, il ne retombe pas en haut de page`);
   }
   const t = await p.getByTestId("quiz-de-page-fin").innerText().catch(() => "");
   ok(t.length > 5 && !/\d\s*(\/|sur)\s*3|point|score|bravo/i.test(t), `${u} : la fin ne chiffre rien`);

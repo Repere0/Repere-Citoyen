@@ -643,7 +643,7 @@ export default function Scrutins() {
               </Pressable>
               <View testID="fiche-scrutin">{fiche}</View>
             </>
-          ) : <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>}
+          ) : <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}<QuizDePage page="parlement" /></View>}
         </Panneau>
       </Colonnes>
     </EcranBureau>

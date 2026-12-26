@@ -1,7 +1,7 @@
 /* TROIS QUESTIONS EN BAS D'UNE PAGE (porteur, 26/12/2026) : les mots que la page emploie. Une ligne repliée ; rien ne se charge ni ne se tire au sort
  * avant qu'on l'ouvre. Chaque réponse renvoie au mot et à son texte officiel. Aucun résultat chiffré, rien de gardé (ADR 0043). */
-import { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
+import { Platform, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { GLOSSAIRE } from "@repere/core";
 import { categorieDuMot } from "../lib/categories-mots";
@@ -11,6 +11,9 @@ import { enfonce } from "./mouvement";
 import { ExplicationQuiz, NotionsARevoir, ReponsesQuiz } from "./quiz";
 import { niveauTitre } from "./titre";
 
+/* Un bloc qui reçoit le focus par programme, jamais par Tab. */
+const FOCUS = (Platform.OS === "web" ? { tabIndex: -1 } : {}) as object;
+
 function Questions({ page }: { page: keyof typeof MOTS_DE_PAGE }) {
   const questions = useMemo<QuestionQuiz[]>(() => mancheDuQuiz(Object.entries(GLOSSAIRE as Record<string, { titre: string; corps: string }>)
     .map(([cle, m]) => ({ cle, titre: m.titre, corps: m.corps, categorie: categorieDuMot(cle) })), TAILLE_QUIZ_DE_PAGE, undefined, null, MOTS_DE_PAGE[page]), [page]);
@@ -18,14 +21,17 @@ function Questions({ page }: { page: keyof typeof MOTS_DE_PAGE }) {
   const [choix, setChoix] = useState<number | null>(null);
   const [aRevoir, setARevoir] = useState<QuestionQuiz[]>([]);
   const q = questions[rang];
+  /* Le bouton « Question suivante » disparaît quand on le touche : le clavier et le lecteur d'écran repartent de la question, pas du haut de la page. */
+  const bloc = useRef<ComponentRef<typeof View>>(null);
+  useEffect(() => { if (rang && Platform.OS === "web") (bloc.current as unknown as HTMLElement | null)?.focus?.(); }, [rang]);
   if (!q) return (
-    <View style={{ gap: PAS * 3 }} testID="quiz-de-page-fin">
+    <View ref={bloc} {...FOCUS} style={{ gap: PAS * 3 }} testID="quiz-de-page-fin">
       <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(3)}>{aRevoir.length ? "Revoir les notions mal comprises" : "Terminé"}</Text>
       <NotionsARevoir notions={aRevoir} />
     </View>
   );
   return (
-    <View style={{ gap: PAS * 3 }}>
+    <View ref={bloc} {...FOCUS} testID="quiz-de-page-question" style={{ gap: PAS * 3 }}>
       <Text style={TYPO.note}>Question {rang + 1} sur {questions.length}. Quel mot correspond à cette définition ?</Text>
       <Text style={TYPO.section} testID="quiz-de-page-enonce" {...niveauTitre(3)}>{q.enonce}</Text>
       <ReponsesQuiz q={q} choix={choix} repondre={i => { if (choix !== null) return; setChoix(i); if (!q.propositions[i].juste) setARevoir(l => [...l, q]); }} />
