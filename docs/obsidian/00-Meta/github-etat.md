@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#313](https://github.com/Repere0/Repere-Citoyen/pull/313) Phrases courtes : bandeau vide et minuscules après un nom
 
 ### Issues ouvertes
 
@@ -27,6 +27,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`2c5f18d`](https://github.com/Repere0/Repere-Citoyen/commit/2c5f18d56731af5dfc6d1df27264887c5fe8d34c) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`2f66b39`](https://github.com/Repere0/Repere-Citoyen/commit/2f66b39b2d8b49ae315ec2c226be45b4cfc04693) 2026-12-26 — Merge pull request #312 from Repere0/feat/micro
 - [`59e73b2`](https://github.com/Repere0/Repere-Citoyen/commit/59e73b21ccacaeccefac95d9b8320156cb430de4) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/micro
 - [`4c26e74`](https://github.com/Repere0/Repere-Citoyen/commit/4c26e7498a1e86ef66bc5fbce782ef6a2807ff02) 2026-12-26 — Écart à la médiane : « 8 fois » aussi dans Budget ; bouton de l'accueil sur une ligne pour un nom long
@@ -41,5 +42,4 @@ genere: true
 - [`098711b`](https://github.com/Repere0/Repere-Citoyen/commit/098711bd534cc0f7b48a7b6baf4b3ea0484f43ab) 2026-12-26 — Fiche d'élu : « D'où viennent ces informations » reste écrit, avec la source
 - [`b78bf0b`](https://github.com/Repere0/Repere-Citoyen/commit/b78bf0bae4836202c612494ac4ee57fa978982e6) 2026-12-26 — Listes, fiches et cartes : lignes pleine largeur, fiche d'élu plus courte, pied des cartes
 - [`e955627`](https://github.com/Repere0/Repere-Citoyen/commit/e9556278e2431b77b3fc4a4f4b6c069058609c2a) 2026-12-26 — Présidentielle : la mention « attendue en mars » s'éteint d'après le mois, sans date recopiée
-- [`5b142ee`](https://github.com/Repere0/Repere-Citoyen/commit/5b142eeafe1790430fbb9c524526ce70608341dd) 2026-12-26 — Lisibilité : trois rangs de surface, une phrase en tête, la commune dite une fois à l'accueil
 
