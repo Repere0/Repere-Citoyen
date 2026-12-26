@@ -96,7 +96,7 @@ export default function Recherche() {
   const cpTape = /^\d{5}$/.test(filtre.trim());
   /* Les décisions : à la première saisie, jamais à l'ouverture (le paquet d'un département pèse jusqu'à 157 Ko compressé,
      l'index des questions écrites davantage). */
-  const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null }>({ etat: EN_COURS, liste: [], pour: null });
+  const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null; sansLicence?: boolean }>({ etat: EN_COURS, liste: [], pour: null });
   const [ecrites, setEcrites] = useState<Charge<QuestionEcrite>>({ etat: EN_COURS, liste: [] });
   /* V10 P0-2 (15/12/2026) : les projets aidés par l'État de la commune choisie. Le paquet est départemental
      (adresseProjets) : aucune adresse ne dit au serveur quelle commune est cherchée. */
@@ -120,8 +120,8 @@ export default function Recherche() {
     setPaquet({ etat: EN_COURS, liste: [], pour: choix.insee });
     chargerDeliberations(choix.dep).then(r => {
       if (!vivant) return;
-      const p = r.donnees as { decisions?: Decision[] } | null;
-      setPaquet({ etat: p && Array.isArray(p.decisions) ? ETATS.SERVI : r.etat, liste: p && Array.isArray(p.decisions) ? p.decisions : [], pour: choix.insee });
+      const p = r.donnees as { decisions?: Decision[]; sans_licence?: string[] } | null;
+      setPaquet({ etat: p && Array.isArray(p.decisions) ? ETATS.SERVI : r.etat, liste: p && Array.isArray(p.decisions) ? p.decisions : [], pour: choix.insee, sansLicence: !!p?.sans_licence?.includes(choix.insee) });
     }, () => { if (vivant) setPaquet({ etat: ETATS.ECHEC, liste: [], pour: choix.insee }); });
     return () => { vivant = false; };
   }, [decisionsDemandees, choix]);
@@ -363,7 +363,7 @@ export default function Recherche() {
             ))}
           </Section>
         ) : !resultats.delibCommune ? (
-          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{(v => `${v.fait} ${v.raison} ${v.dementi}`)(deliberationsNonDisponibles(choix.nom, true))}</Text>
+          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{(v => `${v.fait} ${v.raison} ${v.dementi}`)(deliberationsNonDisponibles(choix.nom, true, paquet.sansLicence))}</Text>
         ) : null
       ) : null}
 

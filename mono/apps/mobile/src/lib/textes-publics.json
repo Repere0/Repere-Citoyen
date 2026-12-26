@@ -212,6 +212,7 @@
         "titre": "Qui répond",
         "paragraphes": [
           "Responsable des corrections : l'éditeur de Repère, à repere0@protonmail.com.",
+          "Cette adresse est temporaire. Une adresse dédiée est prévue en janvier 2027.",
           "Cet engagement date du 26 décembre 2026. Il n'a pas encore été mis à l'épreuve par un signalement extérieur."
         ]
       },
@@ -245,6 +246,13 @@
       "Le journal est tenu depuis le 26 décembre 2026. Les erreurs plus anciennes n'y sont pas toutes."
     ],
     "sections": [
+      {
+        "titre": "26 décembre 2026 : des délibérations sans licence déclarée",
+        "paragraphes": [
+          "Depuis le 9 décembre, Repère montrait les délibérations de Lisses et de Nandy, et une partie de celles de Cachan. Ces trois villes les mettent en ligne sans déclarer de licence de réutilisation. Notre règle est de ne publier que des données sous licence déclarée.",
+          "Elles sont retirées. Repère prépare une demande aux trois mairies. Leurs délibérations reviendront le jour où une licence sera déclarée."
+        ]
+      },
       {
         "titre": "26 décembre 2026 : le quiz était devenu un jeu",
         "paragraphes": [

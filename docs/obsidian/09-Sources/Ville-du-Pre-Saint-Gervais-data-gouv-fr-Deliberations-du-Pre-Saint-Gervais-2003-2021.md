@@ -4,7 +4,7 @@ source: "Délibérations du Pré-Saint-Gervais (2003-2021)"
 producteur: "Ville du Pré-Saint-Gervais (data.gouv.fr)"
 url: "https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "Licence Ouverte"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations du Pré-Saint-Gervais (2003-2021) (Ville du Pré-Saint-Gervais (data.gouv.fr))
 
 - Adresse : https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : Licence Ouverte · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

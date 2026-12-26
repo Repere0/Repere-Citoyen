@@ -13,10 +13,11 @@ export const STATUTS_COUVERTURE = { "complète": "Couverture complète", partiel
 export const ETATS_COMMUNE = { "complète": "Disponible", partielle: "Partiel", anomalie: "Non disponible", indisponible: "Non disponible" };
 /* L'absence de délibérations, en quatre temps : le fait, la raison, le démenti, la suite (l'appelant donne le lien).
  * `lu` : le fichier du département est arrivé ; sinon la raison reste ouverte. */
-export function deliberationsNonDisponibles(nom, lu) {
+/* `sansLicence` (26/12/2026) : la commune en publie, mais sans dire à quelles conditions les reprendre. */
+export function deliberationsNonDisponibles(nom, lu, sansLicence = false) {
   return {
     fait: `Les délibérations ${de(nom)} ne sont pas disponibles dans Repère.`,
-    raison: lu ? "La commune n'en publie pas en données ouvertes dans les sources que Repère consulte." : "La commune n'en publie pas en données ouvertes, ou le fichier n'est pas arrivé sur cet appareil.",
+    raison: sansLicence ? "La commune en met en ligne, sans déclarer de licence de réutilisation. Repère ne reprend que des données sous licence déclarée." : lu ? "La commune n'en publie pas en données ouvertes dans les sources que Repère consulte." : "La commune n'en publie pas en données ouvertes, ou le fichier n'est pas arrivé sur cet appareil.",
     dementi: "Cela ne signifie pas qu'aucune décision n'a été prise.",
     suite: "À partir de 3 500 habitants, une commune publie ses actes sur son site ; en dessous, elle peut choisir l'affichage (code général des collectivités territoriales, article L. 2131-1).",
   };

@@ -76,12 +76,15 @@ async function lignesOpendatasoft(domaine, lire) {
 
 async function lignesHub(id, lire) {
   const lignes = await lire(`https://${HUB}/api/explore/v2.1/catalog/datasets/${encodeURIComponent(id).replace(/%40/g, "@")}/exports/json`);
-  return [{ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${HUB}/explore/dataset/${id}/` }];
+  /* La licence vit dans la fiche du jeu, pas dans l'export : sans la lire, Moissy-Cramayel (ODbL) et Grigny (domaine public) passaient pour muettes. */
+  const fiche = await lire(`https://${HUB}/api/explore/v2.1/catalog/datasets/${encodeURIComponent(id).replace(/%40/g, "@")}`);
+  return [{ lignes: Array.isArray(lignes) ? lignes : [], page: `https://${HUB}/explore/dataset/${id}/`, licence: fiche?.metas?.default?.license || null }];
 }
 
+const LICENCES_REFUSEES = new Set(["notspecified", "other-closed", ""]);
 /* La licence que le producteur a déclarée, en clair ; null si la source n'en dit rien (invariant 4 : on ne la devine pas). Codes de data.gouv.fr. */
 const LICENCES = { "fr-lo": "Licence Ouverte", lov1: "Licence Ouverte", lov2: "Licence Ouverte 2.0", "odc-by": "Open Data Commons Attribution", "odc-odbl": "ODbL", "cc-by": "Creative Commons Attribution", "cc-by-sa": "Creative Commons Attribution, partage à l'identique" };
-const licenceDe = d => LICENCES[d.license] || null;
+const licenceDe = d => LICENCES[d.license] || (LICENCES_REFUSEES.has(String(d.license || "")) ? null : String(d.license));
 
 async function lignesDatagouv(jeu, lire, s = {}) {
   const d = await lire(`https://www.data.gouv.fr/api/1/datasets/${jeu}/`);
@@ -133,7 +136,6 @@ async function decouvrir(lire, epcisIdf, max = 20, maxSansZone = 200) {
    (des communes publient sans l'étiquette SCDL, ex. Les Lilas). Jamais un jeu sans licence déclarée (règle du porteur :
    aucune source sans licence vérifiée) ni un jeu dont la zone est hors d'Île-de-France ; les autres sont rattachés par
    SIREN seul ; au plus `max` jeux. Seules les ressources aux colonnes SCDL sont lues (lignesDatagouv). */
-const LICENCES_REFUSEES = new Set(["notspecified", "other-closed", ""]);
 async function decouvrirTexte(lire, max = 200, pages = 10) {
   const trouves = [];
   for (let p = 1; p <= pages && trouves.length < max; p++) {
@@ -168,7 +170,7 @@ async function decouvrirHub(lire, max = 200) {
 
 export async function collecter({ registre, communes, lire = lireReseau, sortie, jour, decouvrirDatagouv = true, decouvrirHub: hub = false, decouvrirTexte: texte = false, maxDecouvertes = 200 }) {
   const sources = [...registre.sources];
-  const erreurs = [], licencesEpci = new Map(), licencesCommune = new Map();
+  const erreurs = [], licencesEpci = new Map(), licencesCommune = new Map(), sansLicence = new Set();
   if (decouvrirDatagouv) {
     try {
       for (const t of await decouvrir(lire, communes.epciDep, 20, maxDecouvertes)) if (!sources.some(s => s.jeu === t.jeu))
@@ -198,11 +200,15 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
       const rejets = { non_rattachee: 0, incomplete: 0, doublon: 0 }, exemples = { non_rattachee: [], colonnes: null };
       const jeuxEpci = registre.jeux_epci || {};
       const ranger = ({ dep, deps, insee, epci }, d, licence) => { if (epci && s.licence) licencesEpci.set(epci, s.licence); for (const x of deps || [dep]) parDep.get(x).set(d.id, d); gardees++; if (insee) { communesSource.add(insee); if (licence) licencesCommune.set(insee, (licencesCommune.get(insee) || new Set()).add(licence)); } };
-      for (const { lignes, page, jeu, licence } of paquets) for (const brute of lignes) {
+      for (const { lignes, page, jeu, licence: declaree } of paquets) for (const brute of lignes) {
+        const licence = declaree || s.licence || null;
         const l = normaliserLigne(brute);
         if (!exemples.colonnes) exemples.colonnes = Object.keys(l).sort();
         const lieu = rattacher(l, communes, s.insee || null, { sirenSeul, epciDuJeu: (jeu && jeuxEpci[jeu]) || s.epci || null });
         if (!lieu) { rejets.non_rattachee++; const n = String(l.coll_nom ?? "(vide)"); if (exemples.non_rattachee.length < 3 && !exemples.non_rattachee.includes(n)) exemples.non_rattachee.push(n); continue; }
+        /* SANS LICENCE DÉCLARÉE, RIEN N'EST PUBLIÉ (porteur, 26/12/2026), jeu par jeu et sans exception. La commune est notée : l'écran dit pourquoi. Le
+           jour où elle déclare une licence, ses délibérations reviennent à la collecte suivante, sans rien changer ici. */
+        if (!licence) { rejets.sans_licence = (rejets.sans_licence || 0) + 1; if (lieu.insee && !sirenSeul) sansLicence.add(lieu.insee); continue; }
         const d = versDecision(l, { insee: lieu.insee, epci: lieu.epci, source: page });
         if (!d) { rejets.incomplete++; if (!exemples.incomplete) exemples.incomplete = { delib_id: l.delib_id ?? null, delib_date: l.delib_date ?? null, objet: l.delib_objet ? "présent" : "absent" }; continue; }
         if (parDep.get(lieu.dep).has(d.id)) { rejets.doublon++; continue; }
@@ -236,7 +242,7 @@ export async function collecter({ registre, communes, lire = lireReseau, sortie,
     /* Les intercommunalités de ce paquet : leur nom et leurs communes, pour l'écran d'une commune sans délibérations. */
     const epci = {};
     for (const x of decisions) if (x.epci && !epci[x.epci]) epci[x.epci] = { nom: communes.epciNom?.get(x.epci) || null, communes: communes.epciCommunes?.get(x.epci) || [], licence: licencesEpci.get(x.epci) || null };
-    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci, licences: Object.fromEntries([...licencesCommune].filter(([i]) => communes.parInsee.get(i)?.dep === dep).map(([i, l]) => [i, [...l].sort()])) }));
+    fs.writeFileSync(path.join(sortie, `${dep}.json`), JSON.stringify({ v: 1, maj: jour, source: SOURCE, decisions, epci, licences: Object.fromEntries([...licencesCommune].filter(([i]) => communes.parInsee.get(i)?.dep === dep).map(([i, l]) => [i, [...l].sort()])), sans_licence: [...sansLicence].filter(i => communes.parInsee.get(i)?.dep === dep).sort() }));
   }
   const communesCouvertes = [...toutes].sort();
   const epcisCouverts = [...new Set([...parDep.values()].flatMap(m => [...m.values()].map(d => d.epci).filter(Boolean)))].sort();

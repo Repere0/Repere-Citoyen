@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-44 sources : 40 intégrées, 3 à intégrer, 0 indisponibles, 1 refusées.
+46 sources : 40 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -16,8 +16,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Réunions et agenda | Assemblée nationale | Licence ouverte | quotidienne | Intégrée | https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip |
 | Scrutins publics | Assemblée nationale | Licence ouverte | quotidienne | Intégrée | https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip |
 | Délibérations de la CC du Val d'Essonne (2021) | Communauté de communes du Val d'Essonne (data.gouv.fr) | Creative Commons Attribution | jeu figé au 3 novembre 2021 | Intégrée | https://www.data.gouv.fr/datasets/liste-des-deliberations-du-conseil-communautaire-de-la-ccve-2021 |
-| Délibérations de Cesson | Commune de Cesson (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cesson-grandparissud.opendatasoft.com |
-| Délibérations de Nandy | Commune de Nandy (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://nandy-grandparissud.opendatasoft.com |
+| Délibérations de Cesson | Commune de Cesson (Opendatasoft) | Licence Ouverte | à chaque conseil | Intégrée | https://cesson-grandparissud.opendatasoft.com |
 | Annuaire de l'administration | DILA (Service-Public) | Licence ouverte | quotidienne | Intégrée | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration |
 | Consultations publiques nationales (vie-publique.fr) | Direction de l'information légale et administrative (DILA) | Licence ouverte | quotidienne | Intégrée | https://www.data.gouv.fr/datasets/repertoire-des-debats-et-consultations-publics-vie-publique-fr |
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | Licence ouverte 2.0 | trimestrielle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne |
@@ -25,6 +24,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Délibérations de Grand Paris Seine Ouest (conseil de territoire) | Grand Paris Seine Ouest (data.gouv.fr) | Licence Ouverte | à chaque conseil (jeu mis à jour le 15 décembre 2026) | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-de-territoire |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement |
 | Base officielle des codes postaux | La Poste | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux |
+| Délibérations de Grigny | Mairie de Grigny (Opendatasoft) | Domaine public | à chaque conseil | Intégrée | https://grigny91-grandparissud.opendatasoft.com |
 | Communes et cantons par circonscription | Ministère de l'Intérieur | Licence ouverte | figée (découpage de 2010) | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/4d0b70e1-7757-43cc-882b-5c3b04fe38b4 |
 | Répertoire national des élus | Ministère de l'Intérieur | Licence ouverte | mensuelle (à vérifier) | Intégrée | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ |
 | Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | Licence ouverte | à chaque scrutin législatif | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b |
@@ -34,24 +34,26 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
 | Sénateurs (base ODSEN) | Sénat | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv |
 | Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | Licence ouverte 2.0 | mensuelle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet |
-| Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://evrycourcouronnes-grandparissud.opendatasoft.com |
-| Délibérations d'Issy-les-Moulineaux | Ville d'Issy-les-Moulineaux (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://data.issy.com |
-| Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |
-| Délibérations de Cachan | Ville de Cachan (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://cachan.opendatasoft.com |
-| Délibérations de Lisses | Ville de Lisses (Opendatasoft) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://lisses-grandparissud.opendatasoft.com |
+| Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://evrycourcouronnes-grandparissud.opendatasoft.com |
+| Délibérations d'Issy-les-Moulineaux | Ville d'Issy-les-Moulineaux (Opendatasoft) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://data.issy.com |
+| Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | ODbL | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |
+| Délibérations de Cachan | Ville de Cachan (Opendatasoft) | selon le jeu ; aucune pour 2023 à 2026, non repris | à chaque conseil | Intégrée | https://cachan.opendatasoft.com |
 | Délibérations de Longjumeau (2018) | Ville de Longjumeau (data.gouv.fr) | Licence Ouverte | jeu figé au 4 janvier 2019 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-2018-du-conseil-municipal-de-longjumeau |
+| Délibérations de Moissy-Cramayel (2018-2021) | Ville de Moissy-Cramayel (Opendatasoft) | ODbL | jeux annuels, le dernier de 2021 | Intégrée | https://moissycramayel-grandparissud.opendatasoft.com |
 | Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ |
-| Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault |
+| Délibérations de Pontault-Combault | Ville de Pontault-Combault (data.gouv.fr) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault |
 | Délibérations de Rambouillet (2025, 2026) | Ville de Rambouillet (data.gouv.fr) | Licence Ouverte 2.0 | à chaque conseil (jeu mis à jour le 4 novembre 2026) | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-rambouillet-2026 |
 | Délibérations de Roissy-en-Brie (deux séances de 2019) | Ville de Roissy-en-Brie (data.gouv.fr) | Open Data Commons Attribution | jeux figés au 13 décembre 2019 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-du-30-septembre-2019 |
-| Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-23 |
+| Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-23 |
 | Délibérations des Lilas (2016-2018) | Ville des Lilas (data.gouv.fr) | Licence Ouverte | jeux figés au 1er juillet 2022 | Intégrée | https://www.data.gouv.fr/datasets/deliberations-2018 |
-| Délibérations du Pré-Saint-Gervais (2003-2021) | Ville du Pré-Saint-Gervais (data.gouv.fr) | celle du jeu, à vérifier | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021 |
+| Délibérations du Pré-Saint-Gervais (2003-2021) | Ville du Pré-Saint-Gervais (data.gouv.fr) | Licence Ouverte | à chaque conseil | Intégrée | https://www.data.gouv.fr/datasets/deliberations-de-la-ville-du-pre-saint-gervais-sur-la-periode-2003-2021 |
 | Photos d'élus et de candidats | Wikimedia Commons | variable, crédit affiché (ADR 0004) | à la demande | Intégrée | https://commons.wikimedia.org |
 | Population des communes | Insee (via l'API Découpage administratif) | Licence ouverte | annuelle | À intégrer | https://geo.api.gouv.fr/communes |
 | Marchés publics (données essentielles) | Ministère de l'Économie (via data.gouv.fr) | à vérifier | quotidienne | À intégrer | https://www.data.gouv.fr/api/1/datasets/r/2551ad40-584a-42fd-b3cc-e8906183287e |
 | Résultats électoraux | Ministère de l'Intérieur (via data.gouv.fr) | Licence ouverte (à vérifier) | à chaque scrutin | À intégrer | https://www.data.gouv.fr/datasets/donnees-des-elections-agregees |
+| Délibérations de Nandy | Commune de Nandy (Opendatasoft) | aucune déclarée (26/12/2026) | à chaque conseil | Refusée | https://nandy-grandparissud.opendatasoft.com |
 | Déclarations de patrimoine et d'intérêts | HATVP | Licence ouverte | continue | Refusée | https://www.hatvp.fr/open-data/ |
+| Délibérations de Lisses | Ville de Lisses (Opendatasoft) | aucune déclarée (26/12/2026) | à chaque conseil | Refusée | https://lisses-grandparissud.opendatasoft.com |
 
 ## Décisions de collecte
 

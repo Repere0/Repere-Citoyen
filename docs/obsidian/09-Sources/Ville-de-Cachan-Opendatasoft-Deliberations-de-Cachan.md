@@ -4,7 +4,7 @@ source: "Délibérations de Cachan"
 producteur: "Ville de Cachan (Opendatasoft)"
 url: "https://cachan.opendatasoft.com"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "selon le jeu ; aucune pour 2023 à 2026, non repris"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations de Cachan (Ville de Cachan (Opendatasoft))
 
 - Adresse : https://cachan.opendatasoft.com
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : selon le jeu ; aucune pour 2023 à 2026, non repris · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

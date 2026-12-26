@@ -99,6 +99,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
   const filtrees = useMemo(() => choisir(paquet, insee, { saisie, theme }).decisions, [paquet, insee, saisie, theme]);
   useEffect(() => { setNombre(PAR_PAGE); }, [saisie, theme, insee]);
 
+  const sansLicence = !!(paquet as { sans_licence?: string[] } | null)?.sans_licence?.includes(insee);
   const titre = <Text style={TYPO.section} {...niveauTitre(2)}>{epci ? "Délibérations de votre intercommunalité" : "Délibérations publiées"}</Text>;
   if (etat === "chargement") return <View testID="deliberations" style={{ gap: PAS * 3 }}>{titre}<SquelettesListe n={2} hauteur={56} /></View>;
   /* Sans délibérations ouvertes pour cette commune (la grande majorité) ou sans paquet : AUCUNE section (09/12/2026). Une
@@ -111,7 +112,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
      phrase que la recherche ; aucune page de mairie n'est lue (ADR 0005). */
   if (etat === "absent" || !toutes.length) {
     /* 25/12/2026 (porteur) : quatre temps — le fait, la raison, le démenti, la suite. Jamais « aucune délibération ». */
-    const v = deliberationsNonDisponibles(nom, etat === "pret");
+    const v = deliberationsNonDisponibles(nom, etat === "pret", sansLicence);
     return (
       <View testID="deliberations-absentes" style={{ gap: PAS * 2 }}>
         {titre}
@@ -133,7 +134,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
     <View testID="deliberations" style={{ gap: PAS * 3 }}>
       {titre}
       {epci ? <MentionEpci nom={epci.nom} commune={nom} /> : null}
-      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes. La plus récente : {dateFr(toutes[0].date)}.</Text>
+      <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} {epci ? "de l'intercommunalité" : "du conseil municipal"} dans les données ouvertes. La plus récente : {dateFr(toutes[0].date)}.{sansLicence && !epci ? " La commune en met d'autres en ligne sans déclarer de licence : Repère ne les reprend pas." : ""}</Text>
       <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
