@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ffe3f8f`](https://github.com/Repere0/Repere-Citoyen/commit/ffe3f8f50f247d0d732498733d0afd8852c31cff) 2026-12-26 — Collecte du 26/12/2026
+- [`f3ac551`](https://github.com/Repere0/Repere-Citoyen/commit/f3ac551d79cf1e323e24790ef1e9e5c150a5c3c5) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`c7d588b`](https://github.com/Repere0/Repere-Citoyen/commit/c7d588bb58e514ce862b309b7f9214461ab77b33) 2026-12-26 — Merge pull request #309 from Repere0/data/licences-declarees
 - [`6394d2b`](https://github.com/Repere0/Repere-Citoyen/commit/6394d2b78265fc83dcd048984a484af37a893926) 2026-12-26 — Sans licence déclarée, rien n'est publié : Lisses, Nandy et une partie de Cachan retirées
 - [`7909aed`](https://github.com/Repere0/Repere-Citoyen/commit/7909aedc979dfe7ac017fd498ac2985ccd6ed0dd) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
@@ -40,6 +42,4 @@ genere: true
 - [`c580a3b`](https://github.com/Repere0/Repere-Citoyen/commit/c580a3b3dd165b9411eecc56450c85f0a3545e2d) 2026-12-26 — Audit des fiches d'élus : un rapport par personne, sans compter les votes
 - [`603d44f`](https://github.com/Repere0/Repere-Citoyen/commit/603d44f3683bd1f2759d410349e9ef242898e425) 2026-12-26 — Villejuif et Le Pré-Saint-Gervais : rattachés par la zone du jeu, comme avant
 - [`d9685ca`](https://github.com/Repere0/Repere-Citoyen/commit/d9685ca8baac424a76414042a0610a6e5548aacd) 2026-12-26 — Délibérations : les sept communes trouvées par recherche automatique sont inscrites au registre
-- [`934e8c0`](https://github.com/Repere0/Repere-Citoyen/commit/934e8c0e5ea6d4f55638aeb44691414179bc33f9) 2026-12-26 — Délibérations : licence par commune, titre exact, classeurs bornés (relecture indépendante)
-- [`6a8d92a`](https://github.com/Repere0/Repere-Citoyen/commit/6a8d92a4ced53145316a6d4a846f69ccf57a3296) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into data/deliberations-classeurs
 
