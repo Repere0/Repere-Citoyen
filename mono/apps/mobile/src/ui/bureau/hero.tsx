@@ -29,7 +29,8 @@ export function HeroBureau({ actif, logo = false, compact = false, children }: {
   const { mode } = useTheme();
   const [tour, setTour] = useState<boolean | null>(null);
   if (!actif) return <>{children}</>;
-  const ouvert = tour ?? !profil;
+  /* 26/12/2026 : fermé à l'arrivée ; la promesse et la recherche d'abord. */
+  const ouvert = tour ?? false;
   /* LE COCKPIT (refonte desktop, porteur, 03/12/2026) : commune retenue, l'en-tête tient sur une ligne (salut,
      recherche, date) pour que les deux lignes de widgets restent entières à 1 440 x 900. */
   if (compact) return (
@@ -49,7 +50,7 @@ export function HeroBureau({ actif, logo = false, compact = false, children }: {
         {logo ? <View testID="hero-logo" style={{ marginBottom: PAS * 4 }}><Logo size={56} /></View> : null}
         {/* hors échelle : titre du bureau, 56 px (porteur : des titres plus grands sur ordinateur). */}
         {/* Refonte premium : grand mais fin (demi-gras), interlettrage serré. */}
-        <Text style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : titre du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.4, color: couleurs.encre }} {...niveauTitre(1)}>
+        <Text testID="promesse" style={{ fontFamily: POLICE.donneeForte, fontSize: 48 /* hors échelle : titre du bureau, porteur 25/11/2026 */, lineHeight: 56, letterSpacing: -1.4, color: couleurs.encre }} {...niveauTitre(1)}>
           {/* La promesse validée par le porteur (02/12/2026), la même que l'étape 1 de la bienvenue (ui/bienvenue.tsx). */}
           La vie publique, près de chez vous.
         </Text>

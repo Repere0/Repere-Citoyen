@@ -44,13 +44,13 @@ const quiDecide = async (dep, insee) => {
   verifier(textes.length > 0 && !textes.some(t => /politiques menées/.test(t)), `Montreuil : aucune pastille pour la Métropole (${textes.join(" | ")})`);
   await ctx.close();
 }
-/* 3. Grand écran : la première ouverture passe par l'étape 1 */
+/* 3. Grand écran : la première ouverture montre l'accueil (26/12/2026, ADR 0042) */
 {
   const ctx = await nav.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
-  verifier(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false), "grand écran : l'étape 1 couvre la première ouverture");
+  await page.getByTestId("promesse").waitFor({ timeout: 10000 }).catch(() => {});
+  verifier(await page.getByTestId("barriere-bienvenue").count() === 0, "grand écran : rien ne couvre la première ouverture");
   verifier(await page.getByTestId("promesse").isVisible().catch(() => false) && (await page.getByTestId("promesse").innerText()).trim() === "La vie publique, près de chez vous.", "grand écran : la promesse, visible");
   if (CAP) await page.screenshot({ path: `${CAP}/bureau-etape-1.png` });
   await ctx.close();

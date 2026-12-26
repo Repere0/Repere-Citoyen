@@ -11,10 +11,10 @@ const lire = f => fs.readFileSync(path.join(R, f), "utf8");
 test("ADR 0019 : deux plafonds nommés, et seulement eux", () => {
   assert.match(lire("src/lib/theme.ts"), /export const PLAFOND_TEXTE = \{ grandTitre: 1\.5, actionCritique: 2 \} as const;/);
 });
-test("ADR 0019 : les grands titres de l'accueil et de la bienvenue sont plafonnés", () => {
-  const b = lire("src/ui/bienvenue.tsx"), i = lire("src/app/index.tsx");
-  assert.match(b, /testID="promesse"[^>]*maxFontSizeMultiplier=\{PLAFOND_TEXTE\.grandTitre\}/);
-  assert.match(i, /testID="accroche"[^>]*maxFontSizeMultiplier=\{PLAFOND_TEXTE\.grandTitre\}/);
+test("ADR 0019 : les grands titres de l'accueil sont plafonnés", () => {
+  /* 26/12/2026 (ADR 0042) : la promesse est passée de la bienvenue à l'accueil, avec son plafond. */
+  const i = lire("src/app/index.tsx");
+  assert.match(i, /testID="promesse"[^>]*maxFontSizeMultiplier=\{PLAFOND_TEXTE\.grandTitre\}/);
   /* 24/12/2026 (accessibilité P0) : la marque n'est plus un titre, « Bonjour » est le seul titre principal ; son plafond reste. */
   assert.match(i, /style=\{s\.marque\} maxFontSizeMultiplier=\{PLAFOND_TEXTE\.grandTitre\}>Repère<\/Text>/);
 });

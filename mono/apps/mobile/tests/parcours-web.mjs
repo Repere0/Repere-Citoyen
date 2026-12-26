@@ -135,9 +135,9 @@ for (const largeur of [360, 390, 430]) {
      donne à la demande (onboarding-web.mjs le vérifie). */
   await page.getByTestId("accroche").waitFor({ timeout: 10000 });
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "premier lancement : pas de barrière, l'accueil d'abord");
-  /* 02/12/2026 (onboarding en 3 étapes) : après « Commencer », l'étape 2 ; seule la réponse au prénom est gardée. */
-  verifier((await page.getByTestId("accroche").innerText()).trim() === "Où habitez-vous ?", "accueil : l'étape 2, « Où habitez-vous ? »");
-  verifier(await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("repere.profil") || "null"); return !!p && p.prenom === "" && p.prenomRepondu === true && localStorage.getItem("repere.departement") === null; }), "premier lancement : ni prénom ni commune gardés, seulement la réponse à l'étape 1");
+  /* 26/12/2026 (ADR 0042) : l'accueil d'abord ; rien n'est gardé sur l'appareil. */
+  verifier((await page.getByTestId("accroche").innerText()).trim() === "Où habitez-vous ?", "accueil : « Où habitez-vous ? »");
+  verifier(await page.evaluate(() => localStorage.getItem("repere.profil") === null && localStorage.getItem("repere.departement") === null), "premier lancement : rien n'est gardé sur l'appareil");
 
   await chercher(page, COMMUNE.saisie);
   const resultat = page.getByRole("button", { name: new RegExp("^" + COMMUNE.nom + ",") }).first();
@@ -228,12 +228,12 @@ for (const largeur of [360, 390, 430]) {
      d'accent), et sur l'accueil seulement dans « Vos décideurs » (les étapes du budget sont dans Finances). */
   const nomFamille = MAIRE.split(" ").pop().toLowerCase();
   verifier(new RegExp(nomFamille, "i").test(mesure.texte) && !new RegExp(MAIRE).test(mesure.texte), `${largeur}px : le maire est nommé, en casse d'usage (${MAIRE})`);
-  /* 16/12/2026 (porteur, chantier 4.1) : l'en-tête de la commune porte la date en micro-badge « Éd. 15 déc. 2026 », comme
-     l'accueil (ADR 0026) ; le lecteur d'écran entend « Publication Repère du … » (formule unique, UX-37). La date reste
-     dite : à l'oeil par « Éd. », à l'oreille par la formule entière. */
+  /* 16/12/2026 (porteur, chantier 4.1) : l'en-tête de la commune porte la date en micro-badge « Mise à jour le 15 décembre 2026 », comme
+     l'accueil (ADR 0026) ; le lecteur d'écran entend « Mise à jour de Repère le … ». La date reste
+     dite : à l'oeil comme à l'oreille. */
   const badgeDate = await page.getByTestId("en-tete-commune").getByTestId("date-publication").first();
   const dateDite = /Publication Repère du \d/.test(mesure.texte)
-    || (await badgeDate.count() && /^Éd\. \d/.test(await badgeDate.innerText()) && /^Publication Repère du \d/.test(await badgeDate.getAttribute("aria-label") || ""));
+    || (await badgeDate.count() && /^Mise à jour le \d/.test(await badgeDate.innerText()) && /^Mise à jour de Repère le \d/.test(await badgeDate.getAttribute("aria-label") || ""));
   verifier(!!dateDite, `${largeur}px : la date de la publication affichée est dite`);
   verifier((mesure.etiquettes.match(/D'où vient cette information/g) || []).length >= 3, `${largeur}px : chaque réponse de l'accueil porte sa source`);
   verifier(/a voté (pour|contre|l'abstention)/.test(mesure.texte) && /députés ayant pris part au vote/.test(mesure.etiquettes),

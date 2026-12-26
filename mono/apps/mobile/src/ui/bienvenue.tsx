@@ -1,16 +1,8 @@
-/* LA BIENVENUE, COMPOSANT (14/11/2026, ADR 0011 ; 23/11/2026, ADR 0012 ; 02/12/2026, onboarding en 3 étapes).
+/* LA QUESTION DU PRÉNOM, À LA DEMANDE (14/11/2026, ADR 0011 ; 26/12/2026, ADR 0042 : plus jamais avant l'accueil).
  *
- * 02/12/2026 (porteur, après son test sur téléphone) : l'onboarding redevient un parcours, en trois étapes :
- *   1. CET ÉCRAN, à la première ouverture de l'accueil : le logo, la promesse, « Comment doit-on vous appeler ? »
- *      (facultatif), « Commencer » ;
- *   2. l'accueil devient « Où habitez-vous ? » : une illustration et la recherche ; la commune choisie, Repère propose
- *      de la retenir (cartes/CarteMemoire.tsx) ;
- *   3. l'accueil, tableau de bord : « Bonjour », la commune, les quatre cartes.
- * Ouvert à la demande (Réglages, « Personnaliser » sur un lien partagé), le même écran pose la seule question du prénom.
- *
- * « Commencer » sans prénom ne garde AUCUN prénom, seulement que la question a sa réponse (prenomRepondu, ADR 0017) :
- * plus de « Citoyen ». Les réglages déjà gardés ne sont pas remis à zéro. Le prénom reste sur l'appareil, jamais
- * transmis (invariant 2) ; ce qui n'est pas un prénom n'est pas gardé. */
+ * Ouverte par Réglages ou par « Personnaliser » (lien partagé), jamais d'elle-même. « Pas de prénom » ne garde AUCUN prénom, seulement que
+ * la question a sa réponse (prenomRepondu, ADR 0017). Les réglages déjà gardés ne sont pas remis à zéro. Le prénom reste sur l'appareil,
+ * jamais transmis (invariant 2) ; ce qui n'est pas un prénom n'est pas gardé. */
 import { useEffect, useRef, useState } from "react";
 import { Animated, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,26 +10,12 @@ import { nettoyerPrenom, PRENOM_MAX, PROFIL_DEFAUT } from "@repere/core";
 import { MODE_INITIAL, useProfil } from "../lib/profil";
 import { ACCENTS, CIBLE, couleurs, PAS, PLAFOND_TEXTE, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
-import { Logo } from "./logo";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { enfonce, useApparition } from "./mouvement";
 import { niveauTitre } from "./titre";
-import { useBureau } from "../lib/bureau";
-import Ionicons from "@expo/vector-icons/Ionicons";
 
-/* L'INTRODUCTION DE L'ORDINATEUR (porteur, 10/12/2026) : avant la question du prénom, la promesse et trois points clés.
-   Ordinateur seul (≥ 1 024 px) ; le téléphone garde son parcours en trois étapes. Rien n'est gardé (invariant 2) :
-   tant que la question du prénom n'a pas sa réponse, l'introduction revient. */
-const POINTS: { icone: keyof typeof Ionicons.glyphMap; titre: string; texte: string }[] = [
-  { icone: "business-outline", titre: "Qui décide chez vous", texte: "Le maire, l'intercommunalité, le département, la région et le Parlement, du plus proche au plus lointain." },
-  { icone: "wallet-outline", titre: "Où va l'argent public", texte: "Le budget de votre commune, par habitant, d'après les comptes publiés." },
-  { icone: "megaphone-outline", titre: "Ce que votent vos élus", texte: "Les scrutins de l'Assemblée nationale, la position de votre député écrite en toutes lettres." },
-];
-
-export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
+export function Bienvenue() {
   const { enregistrer, profil } = useProfil();
-  const { bureau } = useBureau();
-  const [introVue, setIntroVue] = useState(false);
   const marges = useSafeAreaInsets();
   const [saisie, setSaisie] = useState("");
   const apparition = useApparition();
@@ -105,45 +83,6 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
       <Animated.View testID="bienvenue-prenom" style={{ flexGrow: 1, paddingHorizontal: PAS * 6, paddingTop: marges.top + PAS * 6, paddingBottom: marges.bottom + PAS * 6,
         justifyContent: "center", gap: PAS * 6, maxWidth: 520, width: "100%", alignSelf: "center",
         opacity: Animated.multiply(apparition, sortie), transform: [{ translateY: apparition.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
-        {accueil && bureau && !introVue ? (
-          <View testID="intro-bureau" style={{ gap: PAS * 8 }}>
-            <View style={{ alignItems: "center", gap: PAS * 4 }}>
-              <Logo size={72} />
-              <Text testID="promesse" style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
-              <Text style={[TYPO.corps, { textAlign: "center", color: couleurs.sourd }]}>Chaque information avec sa source officielle et sa date. Aucune opinion.</Text>
-            </View>
-            <View style={{ gap: PAS * 4 }}>
-              {POINTS.map(p => (
-                <View key={p.titre} testID="intro-point" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start", padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
-                  <Ionicons name={p.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-                  <View style={{ flex: 1, gap: PAS }}>
-                    <Text style={[TYPO.reponse, { color: couleurs.encre }]} {...niveauTitre(2)}>{p.titre}</Text>
-                    <Text style={TYPO.note}>{p.texte}</Text>
-                  </View>
-                </View>
-              ))}
-            </View>
-            {bouton("Commencer", "Commencer", () => setIntroVue(true), "intro-commencer")}
-          </View>
-        ) : accueil ? (
-          <>
-            {/* ÉTAPE 1 : accueillir avant de demander. Le logo officiel, la promesse, puis une seule question, facultative. */}
-            <View style={{ alignItems: "center", gap: PAS * 4 }}>
-              <View testID="logo-bienvenue" style={{ padding: PAS * 4, borderRadius: 999, backgroundColor: couleurs.carte }}>
-                <Logo size={88} />
-              </View>
-              <Text testID="promesse" maxFontSizeMultiplier={PLAFOND_TEXTE.grandTitre} style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>La vie publique, près de chez vous.</Text>
-              <Text style={[TYPO.corps, { textAlign: "center", color: couleurs.sourd }]}>Qui décide dans votre commune, où va l'argent public, ce que votent vos élus. Chaque information avec sa source et sa date.</Text>
-            </View>
-            <View style={{ gap: PAS * 2 }}>
-              <Text style={[TYPO.corps, { textAlign: "center", fontFamily: POLICE.titre, color: couleurs.encre }]} nativeID="question-prenom">Comment doit-on vous appeler ?</Text>
-              {champ}
-              {aide}
-            </View>
-            {bouton("Commencer", prenom ? `Commencer, en tant que ${prenom}` : "Commencer", () => terminer(prenom), "continuer-1")}
-          </>
-        ) : (
-          <>
             <View style={{ alignItems: "center", gap: PAS * 4 }}>
               <Text style={[TYPO.affiche, { textAlign: "center" }]} {...niveauTitre(1)}>Comment doit-on vous appeler ?</Text>
             </View>
@@ -155,8 +94,6 @@ export function Bienvenue({ accueil = false }: { accueil?: boolean }) {
               {bouton("Continuer", "Continuer", () => terminer(prenom), "continuer-1")}
               {discret("Pas de prénom", "Continuer sans prénom", () => terminer(""))}
             </View>
-          </>
-        )}
       </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>

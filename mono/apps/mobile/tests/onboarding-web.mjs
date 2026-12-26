@@ -26,45 +26,27 @@ const nouveau = async () => {
 };
 const lireProfil = page => page.evaluate(() => JSON.parse(localStorage.getItem("repere.profil") || "null"));
 
-/* 1. ÉTAPE 1 (02/12/2026, porteur, onboarding en 3 étapes) : à la première ouverture, l'écran de bienvenue couvre
-   l'accueil : le logo, la promesse, « Comment doit-on vous appeler ? » (facultatif), « Commencer ». Rien n'est gardé
-   avant « Commencer ». ÉTAPE 2 : l'accueil devient « Où habitez-vous ? », avec une illustration et la recherche. */
-{
+/* 1. L'ACCUEIL D'ABORD (26/12/2026, porteur, ADR 0042) : rien ne couvre la première ouverture, téléphone et ordinateur ; un seul titre de niveau 1 ;
+   rien n'est gardé ; un exemple et l'agenda du Parlement sans choisir de commune. */
+for (const [w, h] of [[390, 844], [1440, 900]]) {
   const { contexte, page, erreurs } = await nouveau();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
-  verifier(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false), "étape 1 : la bienvenue couvre l'accueil à la première ouverture");
-  verifier((await page.getByTestId("promesse").innerText().catch(() => "")).trim() === "La vie publique, près de chez vous.", "étape 1 : la promesse");
-  verifier(await page.getByTestId("logo-bienvenue").count() === 1, "étape 1 : le logo");
-  verifier(await page.getByText("Comment doit-on vous appeler ?").count() === 1, "étape 1 : la question du prénom, facultative");
-  const commencer = await page.getByRole("button", { name: /^Commencer/ }).boundingBox({ timeout: 3000 }).catch(() => null);
-  verifier(commencer && commencer.height >= 48 && commencer.y + commencer.height <= 844, `étape 1 : « Commencer », 48 px au moins, dans le premier écran (${commencer && Math.round(commencer.height)} px, bas à ${commencer && Math.round(commencer.y + commencer.height)} px)`);
-  verifier(await lireProfil(page) === null, "étape 1 : rien n'est gardé avant « Commencer »");
-  if (CAP) await page.screenshot({ path: `${CAP}/etape-1.png` });
-  await page.getByRole("button", { name: /^Commencer/ }).click().catch(() => {});
-  await page.getByTestId("barriere-bienvenue").waitFor({ state: "detached", timeout: 10000 }).catch(() => {});
-  const p = await lireProfil(page);
-  verifier(p && p.prenom === "" && p.prenomRepondu === true, `« Commencer » sans prénom : aucun prénom gardé, la réponse gardée (${JSON.stringify(p && [p.prenom, p.prenomRepondu])})`);
-  await page.waitForTimeout(800);
-  verifier((await page.getByTestId("accroche").innerText().catch(() => "")).trim() === "Où habitez-vous ?", "étape 2 : « Où habitez-vous ? »");
-  verifier(await page.getByTestId("illustration-commune").isVisible().catch(() => false), "étape 2 : une illustration");
-  const champ = await page.getByLabel(/Où habitez-vous/).boundingBox({ timeout: 3000 }).catch(() => null);
-  verifier(champ && champ.y + champ.height <= 844, `étape 2 : la recherche dans le premier écran (bas à ${champ && Math.round(champ.y + champ.height)} px)`);
-  if (CAP) await page.screenshot({ path: `${CAP}/etape-2.png` });
-  verifier(!(await page.getByTestId("bandeau-decouverte").isVisible().catch(() => false)), "ouverture directe : pas de bandeau « Personnaliser » (réservé aux liens partagés)");
-  verifier(erreurs.length === 0, "première ouverture : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
-  await contexte.close();
-}
-
-/* 1 bis. Étape 1 avec un prénom : il est gardé, nettoyé, et l'étape 2 dit bonjour. */
-{
-  const { contexte, page } = await nouveau();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.getByTestId("barriere-bienvenue").waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
-  await page.getByLabel(/Votre prénom/).fill(" marie ").catch(() => {});
-  await page.getByRole("button", { name: /^Commencer/ }).click().catch(() => {});
-  await page.getByTestId("bonjour").waitFor({ timeout: 10000 }).catch(() => {});
-  verifier((await page.getByTestId("bonjour").innerText().catch(() => "")).trim() === "Bonjour marie", "étape 2 : « Bonjour marie »");
+  await page.setViewportSize({ width: w, height: h });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  verifier(await page.getByTestId("barriere-bienvenue").count() === 0, `${w} px : aucun écran avant l'accueil`);
+  verifier(await page.getByLabel(/Votre prénom/).count() === 0 && await page.getByText("Comment doit-on vous appeler ?").count() === 0, `${w} px : le prénom n'est pas demandé`);
+  const h1 = await page.getByRole("heading", { level: 1 }).allInnerTexts();
+  verifier(h1.length === 1 && h1[0].trim() === "La vie publique, près de chez vous.", `${w} px : un seul titre de niveau 1, la promesse (${h1.join(" | ")})`);
+  verifier((await page.locator("body").innerText()).split("La vie publique, près de chez vous.").length === 2, `${w} px : la promesse est écrite une seule fois`);
+  verifier(!/Étape \d sur 3/.test(await page.locator("body").innerText()), `${w} px : aucune étape à franchir`);
+  const champ = await page.getByLabel(/Où habitez-vous/).last().boundingBox({ timeout: 3000 }).catch(() => null);
+  verifier(champ && champ.y + champ.height <= h, `${w} px : la recherche dans le premier écran (bas à ${champ && Math.round(champ.y + champ.height)} px)`);
+  verifier(await page.getByTestId("semaine-parlement").count() === 1 && !/une fois votre commune choisie/.test(await page.locator("body").innerText()), `${w} px : « Cette semaine au Parlement » sans commune`);
+  verifier(await lireProfil(page) === null, `${w} px : rien n'est gardé sur l'appareil`);
+  if (CAP) await page.screenshot({ path: `${CAP}/accueil-${w}.png`, fullPage: false });
+  await page.getByTestId("voir-exemple").click(); await page.waitForTimeout(2500);
+  verifier(/\/chez-vous/.test(page.url()) && /Cachan/.test(await page.locator("body").innerText()), `${w} px : « Voir un exemple » ouvre Cachan`);
+  verifier(await page.evaluate(() => localStorage.getItem("repere.departement")) === null, `${w} px : l'exemple n'est pas retenu sur l'appareil`);
+  verifier(erreurs.length === 0, `${w} px : aucune erreur JavaScript` + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
   await contexte.close();
 }
 
