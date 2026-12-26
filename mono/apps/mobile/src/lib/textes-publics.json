@@ -78,11 +78,11 @@
           },
           {
             "texte": "Qui décide, et comment contester",
-            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+            "url": "/gouvernance"
           },
           {
             "texte": "Aucun droit de regard pour un bailleur : le modèle de convention (aucune n'est signée)",
-            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/convention-subvention-type.md"
+            "url": "/convention"
           },
           {
             "texte": "Les promesses et leurs contrôles",
@@ -211,7 +211,7 @@
       {
         "titre": "Qui répond",
         "paragraphes": [
-          "L'équipe Repère. La personne responsable des corrections n'est pas encore désignée ; elle le sera sur cette page.",
+          "Responsable des corrections : l'éditeur de Repère, à repere0@protonmail.com.",
           "Cet engagement date du 26 décembre 2026. Il n'a pas encore été mis à l'épreuve par un signalement extérieur."
         ]
       },
@@ -228,7 +228,7 @@
           },
           {
             "texte": "Contester une réponse : la règle de décision",
-            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+            "url": "/gouvernance"
           }
         ]
       }
@@ -361,6 +361,125 @@
           {
             "texte": "Comment Repère corrige",
             "url": "/correction"
+          }
+        ]
+      }
+    ]
+  },
+  "gouvernance": {
+    "titre": "Qui décide dans Repère",
+    "etiquette": "Gouvernance",
+    "description": "Qui décide quoi dans Repère, comment contester une décision, et les règles écrites du projet.",
+    "pied": "Une décision se conteste",
+    "maj": "2026-12-26",
+    "intro": [
+      "Repère dit qui décide dans votre commune. Voici qui décide dans Repère, et comment contester."
+    ],
+    "sections": [
+      {
+        "titre": "Qui décide quoi",
+        "puces": [
+          "Corriger une erreur : l'éditeur, sans attendre. Chaque correction va au journal.",
+          "Ajouter une donnée : l'éditeur, si le producteur, la licence et la date sont connus.",
+          "Changer une règle ou un principe : l'éditeur, par une décision écrite, datée et publique.",
+          "Accepter un financement : l'éditeur, par une convention publiée."
+        ]
+      },
+      {
+        "titre": "En cas d'urgence",
+        "paragraphes": [
+          "Une décision urgente peut seulement retirer une donnée douteuse. Elle n'ajoute jamais un contenu."
+        ]
+      },
+      {
+        "titre": "Contester une décision",
+        "numeros": [
+          "Écrivez à repere0@protonmail.com et dites ce que vous contestez.",
+          "L'éditeur répond sous 48 heures, avec la source et la règle appliquée.",
+          "Si le désaccord demeure, un tiers neutre examine les pièces et rend un avis écrit.",
+          "Repère publie cet avis. S'il ne le suit pas, il publie aussi pourquoi."
+        ]
+      },
+      {
+        "titre": "Le tiers neutre n'est pas encore désigné",
+        "paragraphes": [
+          "Il n'aura ni mandat électif, ni fonction dans un parti ou une campagne, ni lien d'argent avec Repère. Son nom ou sa fonction sera écrit ici. D'ici là, ce recours n'existe pas."
+        ]
+      },
+      {
+        "titre": "Les règles écrites",
+        "liens": [
+          {
+            "texte": "Corriger une erreur",
+            "url": "/correction"
+          },
+          {
+            "texte": "Le journal des corrections",
+            "url": "/incidents"
+          },
+          {
+            "texte": "L'accessibilité de Repère",
+            "url": "/accessibilite"
+          },
+          {
+            "texte": "Le modèle de convention avec un bailleur",
+            "url": "/convention"
+          },
+          {
+            "texte": "La règle de décision entière",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+          }
+        ]
+      }
+    ]
+  },
+  "convention": {
+    "titre": "Si quelqu'un finance Repère",
+    "etiquette": "Convention",
+    "description": "Le modèle de convention de Repère : un bailleur n'a aucun droit de regard sur le contenu.",
+    "pied": "Aucun droit de regard",
+    "maj": "2026-12-26",
+    "intro": [
+      "Aucune convention n'est signée à ce jour. Ce modèle doit être relu par un juriste avant toute signature.",
+      "Aucun bailleur n'obtient de droit de regard sur le contenu, pas même l'État."
+    ],
+    "sections": [
+      {
+        "titre": "Ce qu'un bailleur ne peut pas faire",
+        "puces": [
+          "Demander d'ajouter, de retirer, de modifier ou de retarder un contenu.",
+          "Voir un contenu avant le public.",
+          "Lier un versement au traitement d'un élu, d'un parti, d'une commune ou d'un sujet."
+        ]
+      },
+      {
+        "titre": "Ce qu'il reçoit",
+        "paragraphes": [
+          "Un compte rendu de l'emploi de l'argent, et rien d'autre. Ni donnée sur les lecteurs, que Repère ne collecte pas, ni logo dans l'application."
+        ]
+      },
+      {
+        "titre": "Ce que le public peut lire",
+        "paragraphes": [
+          "Le nom du bailleur, le montant, l'objet et la convention sont publiés dans le mois qui suit la signature. Une demande contraire à ces règles est refusée et inscrite au journal."
+        ]
+      },
+      {
+        "titre": "Ce qu'une subvention ne change pas",
+        "paragraphes": [
+          "Repère reste gratuit, sans compte, sans publicité et sans traceur."
+        ]
+      },
+      {
+        "titre": "Pour aller plus loin",
+        "liens": [
+          {
+            "texte": "Le modèle entier",
+            "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/convention-subvention-type.md"
+          },
+          {
+            "texte": "Qui décide dans Repère",
+            "url": "/gouvernance"
           }
         ]
       }

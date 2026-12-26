@@ -4,6 +4,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
+import { useBureau } from "../lib/bureau";
 import type { Signalement } from "../lib/pied";
 import { LienSignaler } from "./contact";
 import { enfonce } from "./mouvement";
@@ -15,12 +16,21 @@ export const TEXTES_PIED = [
   { chemin: "/manifeste", texte: "Manifeste", ouvrir: () => router.push("/manifeste") },
   { chemin: "/charte-de-refus", texte: "Nos refus", ouvrir: () => router.push("/charte-de-refus") },
   { chemin: "/neutralite-2027", texte: "Neutralité 2027", ouvrir: () => router.push("/neutralite-2027") },
+  { chemin: "/gouvernance", texte: "Nos règles", ouvrir: () => router.push("/gouvernance") },
+];
+/* 26/12/2026 (porteur) : les règles du projet, liées depuis le pied. Une ligne de plus tient sur ordinateur ; au téléphone, « Nos règles » mène aux quatre,
+   car chaque ligne de liens ajoute 48 px à des pages déjà à leur hauteur maximale. */
+export const REGLES_PIED = [
+  { chemin: "/correction", texte: "Corrections", ouvrir: () => router.push("/correction") },
+  { chemin: "/incidents", texte: "Journal des erreurs", ouvrir: () => router.push("/incidents") },
+  { chemin: "/accessibilite", texte: "Accessibilité", ouvrir: () => router.push("/accessibilite") },
+  { chemin: "/convention", texte: "Financement", ouvrir: () => router.push("/convention") },
 ];
 export function LiensTextes() {
-  const ici = usePathname();
+  const ici = usePathname(), { bureau } = useBureau();
   return (
-    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 6 }}>
-      {TEXTES_PIED.map(l => (
+    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: bureau ? PAS * 6 : PAS * 4 }}>
+      {[...TEXTES_PIED, ...(bureau ? REGLES_PIED : [])].map(l => (
         <Pressable key={l.chemin} onPress={l.ouvrir} accessibilityRole="link" accessibilityLabel={l.texte} aria-current={ici === l.chemin ? "page" : undefined}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
           <Text style={[TYPO.note, { color: couleurs.lien }]}>{l.texte}</Text>

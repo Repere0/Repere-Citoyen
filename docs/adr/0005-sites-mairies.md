@@ -1,7 +1,7 @@
 # ADR 0005 — Sites officiels des mairies, en lien externe
 
 - **Date :** 30/10/2026
-- **Statut :** appliqué le 30/10/2026 (décision D28 du CEO). Invariant 4 complété dans `CLAUDE.md` et `AGENTS.md`, puis scellé. **Amendé le 31/10/2026 par l'ADR 0007 (décision D81)** : un flux RSS officiel publié par une mairie peut être lu. Le HTML du site reste interdit.
+- **Statut :** appliqué le 30/10/2026 (décision D28 du CEO). Invariant 4 complété dans `CLAUDE.md` et `AGENTS.md`, puis scellé. **Amendé le 31/10/2026 par l'ADR 0007 (décision D81)** : un flux RSS officiel publié par une mairie peut être lu. Le HTML du site reste interdit. **Amendé le 26/12/2026 par l'ADR 0041** : un PDF déposé sur une plateforme de données ouvertes, sous licence ouverte, peut être lu à la construction pour en extraire des faits sourcés.
 
 ## Décision
 
