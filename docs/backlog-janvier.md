@@ -68,3 +68,4 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - Trois questions en bas de Finances et de Qui décide : ces pages sont à 4 et 2 px de leur plafond de hauteur.
 - Fondu de 150 ms entre les onglets de Finances : la page est rangée en colonnes sur ordinateur, le bloc serait à découper.
 - Dictionnaire : « DINUM » et « mission d'information » n'ont pas de définition relue sur un texte officiel.
+- Fiche d'élu sur ordinateur : une seule colonne, la moitié droite de l'écran reste vide. À traiter avec la restructuration de la fiche.
