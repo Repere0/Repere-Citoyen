@@ -34,6 +34,12 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Pied de page au téléphone** : deux lignes de liens compacts vers les cinq règles.
 - **Extraction de PDF par IA** : décidée (ADR 0041), non codée, reportée à février ou mars. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
 
+## Le jour où l'association est déclarée
+
+- Mentions légales (`docs/mentions-legales.md` et `mono/apps/mobile/src/app/mentions-legales.tsx`, ensemble) : remplacer l'éditeur par « Directeur de la publication : [Nom Prénom], président de l'association Repère », si c'est bien la fonction inscrite aux statuts.
+- Ajouter ce que la loi demande à une personne morale : dénomination, siège, téléphone. Liste à faire confirmer par un juriste.
+- Mettre à jour en même temps `/correction`, `/gouvernance`, `docs/gouvernance/responsable-corrections.md` et la porte 3 de `docs/barre-de-sortie.md`.
+
 ## À faire relire par un juriste
 
 - Charte de refus, point 11 (retrait d'un fait public exact).

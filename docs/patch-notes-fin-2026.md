@@ -9,6 +9,7 @@
 - [ ] Une collecte verte le 30 décembre, contrôlée entre 18 h et 19 h.
 - [ ] Production stable : ni désynchronisation, ni écran en erreur, ni retour arrière.
 - [x] Les lignes « à confirmer » vérifiées en production le 26 décembre.
+- [ ] Le porteur a vérifié que Cloudflare **et** Netlify ont son identité complète. Sinon, retirer « identité communiquée à l'hébergeur » ici et revoir les mentions légales avant de publier ce texte.
 - [ ] Les six photos toujours en initiales : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
 - [ ] Les chiffres du tableau relus.
 
@@ -68,6 +69,7 @@ Safari sur iPhone et les lecteurs d'écran. Aucun niveau d'accessibilité n'est 
 
 ## Ce qui attend 2027
 
+- **Mentions légales** : publiées. Éditeur : personne physique à titre non professionnel, identité communiquée à l'hébergeur (loi du 21 juin 2004, article 1-1, II). Association loi 1901 en cours de constitution (janvier 2027) ; les mentions seront mises à jour le jour de la déclaration.
 - **Fin janvier : les dates de vote et les délais seront relus après la publication du décret de convocation.** Les 11 et 25 avril 2027 sont les dates annoncées.
 - Chaque semaine : la liste des candidatures. En mars : la liste officielle du Conseil constitutionnel.
 - Un juriste relira trois points : le nom et l'étiquette des candidats, le onzième point de la charte, l'attribution des budgets d'arrondissement de Paris.
