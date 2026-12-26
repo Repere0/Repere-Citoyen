@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c7d588b`](https://github.com/Repere0/Repere-Citoyen/commit/c7d588bb58e514ce862b309b7f9214461ab77b33) 2026-12-26 — Merge pull request #309 from Repere0/data/licences-declarees
+- [`6394d2b`](https://github.com/Repere0/Repere-Citoyen/commit/6394d2b78265fc83dcd048984a484af37a893926) 2026-12-26 — Sans licence déclarée, rien n'est publié : Lisses, Nandy et une partie de Cachan retirées
+- [`7909aed`](https://github.com/Repere0/Repere-Citoyen/commit/7909aedc979dfe7ac017fd498ac2985ccd6ed0dd) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`6bb21b3`](https://github.com/Repere0/Repere-Citoyen/commit/6bb21b3ad4a65e04d7c9921f3b5c25ee9053887b) 2026-12-26 — Merge pull request #308 from Repere0/docs/phase-test
 - [`c10ce53`](https://github.com/Repere0/Repere-Citoyen/commit/c10ce5376cc0f9c690f7230b5f7d5217ab008157) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`2eab555`](https://github.com/Repere0/Repere-Citoyen/commit/2eab555e2bdd0c1b03c0f12181205d48de2f563c) 2026-12-26 — Collecte du 26/12/2026
@@ -39,7 +42,4 @@ genere: true
 - [`d9685ca`](https://github.com/Repere0/Repere-Citoyen/commit/d9685ca8baac424a76414042a0610a6e5548aacd) 2026-12-26 — Délibérations : les sept communes trouvées par recherche automatique sont inscrites au registre
 - [`934e8c0`](https://github.com/Repere0/Repere-Citoyen/commit/934e8c0e5ea6d4f55638aeb44691414179bc33f9) 2026-12-26 — Délibérations : licence par commune, titre exact, classeurs bornés (relecture indépendante)
 - [`6a8d92a`](https://github.com/Repere0/Repere-Citoyen/commit/6a8d92a4ced53145316a6d4a846f69ccf57a3296) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into data/deliberations-classeurs
-- [`bb898f6`](https://github.com/Repere0/Repere-Citoyen/commit/bb898f6796d1e1005e3525f74bce0b8c3ca9a84c) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`9945d3a`](https://github.com/Repere0/Repere-Citoyen/commit/9945d3ad0d5a09da46eeed06ad993f10774721e3) 2026-12-26 — Merge pull request #306 from Repere0/docs/gouvernance-decisions
-- [`7560fb0`](https://github.com/Repere0/Repere-Citoyen/commit/7560fb023df59f68bd1f78702166cec0bf64cb10) 2026-12-26 — Le test des classeurs est lancé aussi par le contrôle Mobile
 
