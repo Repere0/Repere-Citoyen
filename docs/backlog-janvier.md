@@ -63,8 +63,8 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 ## Finition du 26 au 30 décembre : ce qui n'est pas fait
 
-- Fiche d'élu en 1,2 écran, et sous-navigation collante (Qui, Rôle, Activité, Vérifier).
-- Graphique du budget : pilules d'année sélectionnables.
+- **Fiche d'élu : plus de deux écrans** (critère de 1,2 écran non tenu). Cause : la structure (photo, rôle, responsabilités, activité, où vérifier), pas le nombre de faits. Décision du porteur : sous-navigation collante à quatre pilules (Qui, Rôle, Activité, Vérifier) ; la photo de 64 px est déjà en place. À savoir : la sous-navigation aide à se repérer, elle ne raccourcit pas la page ; pour tenir 1,2 écran, il faudra aussi replier une partie des sections.
+- Graphique du budget : pilules d'année qui glissent.
 - Trois questions en bas de Finances et de Qui décide : ces pages sont à 4 et 2 px de leur plafond de hauteur.
 - Fondu de 150 ms entre les onglets de Finances : la page est rangée en colonnes sur ordinateur, le bloc serait à découper.
 - Dictionnaire : « DINUM » et « mission d'information » n'ont pas de définition relue sur un texte officiel.
