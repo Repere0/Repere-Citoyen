@@ -5,11 +5,11 @@ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390
 await c.addInitScript(()=>{localStorage.setItem("repere.profil",JSON.stringify({prenomRepondu:true,mode:"clair",animationsReduites:true}));localStorage.setItem("repere.departement",JSON.stringify({d:"77",c:"77288"}));});
 const p=await c.newPage(); const err=[]; p.on("pageerror",e=>err.push(e.message));
 const lire=async u=>{await p.goto(B+u,{waitUntil:"networkidle"});await p.waitForTimeout(2500);return p.locator("body").innerText();};
-let t=await lire("/correction"); dis(/48 heures/.test(t)&&/repere0@protonmail/.test(t)&&/Signaler une erreur/.test(t),"/correction, adresse et lien");
-t=await lire("/incidents"); dis(/motion de censure/.test(t)&&/n'y sont pas toutes/.test(t),"/incidents, journal partiel");
-t=await lire("/accessibilite"); dis(/accessib/i.test(t),"/accessibilite");
-t=await lire("/finances"); dis(/Budget/.test(t)&&/Démarches/.test(t),"onglets Budget et Démarches"); dis(/a dépensé/.test(t)&&/par mois/.test(t),"phrase du budget : "+(t.match(/En 20\d\d, Melun[^.]*/)||[""])[0].slice(0,160));
-t=await lire("/chez-vous"); dis(await p.getByRole("button",{name:/^Partager le résumé/}).count()>0,"carte-résumé proposée");
-t=await lire("/scrutins"); dis(/questions/i.test(t),"page Parlement, quiz de page");
-t=await lire("/dictionnaire"); dis(t.length>500,"dictionnaire");
+let t=await lire("/scrutins");
+const l=p.getByRole("button",{name:/projet de loi|proposition de loi|amendement|motion/i}).first(); dis(await l.count()>0,"une ligne de vote"); await l.click().catch(e=>dis(false,"clic "+e.message.slice(0,80))); await p.waitForTimeout(3000);
+t=await p.locator("body").innerText(); dis(/Ce vote (a|n'a)/.test(t),"phrase du vote : "+(t.match(/Ce vote (a|n'a)[^\n]*/)||[""])[0].slice(0,260));
+dis(/Ce que ça veut dire/i.test(t),"« Ce que ça veut dire » sur la fiche d'un vote");
+t=await lire("/finances"); dis(/Ce que ça veut dire/i.test(t),"« Ce que ça veut dire » sur Budget");
+dis(await p.getByTestId("phrase-budget").first().evaluate(e=>getComputedStyle(e.firstElementChild).fontSize)==="17px","corps à 17 px");
+await lire("/chez-vous"); await p.getByRole("button",{name:/^Partager le résumé/}).first().click(); await p.waitForTimeout(2000); t=await p.locator("body").innerText(); dis(/Aide de l'État à un projet/.test(t),"carte : "+(t.match(/Source : OFGL[^\n]*/)||[""])[0]);
 dis(err.length===0,"erreurs JavaScript : "+err.length+" "+err.slice(0,2).join(" | ").slice(0,150)); await b.close();
