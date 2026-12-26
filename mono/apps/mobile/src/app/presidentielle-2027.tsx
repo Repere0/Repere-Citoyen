@@ -13,7 +13,7 @@ import type { SectionTexte } from "../lib/textes-publics";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, surface, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
-import { LienFleche } from "../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../ui/liens-premium";
 import { Page, Question } from "../ui/page";
 import { SectionsTexte } from "../ui/page-texte";
 import { Regles2027 } from "../ui/regles-2027";
@@ -56,11 +56,11 @@ export default function Presidentielle2027() {
             <View style={{ gap: PAS * 3 }}><Text style={TYPO.section} {...niveauTitre(2)}>Les règles du scrutin</Text><Regles2027 /></View>
           ) : null}
         </View>
-        <View>
+        <GroupeLiens>
           <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats déclarés, liste non officielle" onPress={() => router.push("/candidats")} />
           <LienFleche testID="vers-passees" icone="time-outline" texte="La participation depuis 1965" onPress={() => router.push("/presidentielles-passees")} />
           <LienFleche icone="calendar-outline" texte="Dates et démarches pour voter" onPress={() => router.push("/elections")} />
-        </View>
+        </GroupeLiens>
       </View>
     </Page>
   );

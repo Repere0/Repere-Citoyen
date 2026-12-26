@@ -97,7 +97,7 @@ async function controler(nom, rang = -1) {
     const source = e.querySelector('[data-testid="carte-source"]')?.textContent.trim() || "";
     const pied = e.querySelector('[data-testid="carte-pied"]')?.textContent.trim() || "";
     const marque = e.querySelector('[data-testid="carte-marque"]')?.textContent.trim() || "";
-    const marqueEnHaut = (() => { const m = e.querySelector('[data-testid="carte-marque"]'), p = e.querySelector('[data-testid="carte-pied"]'); return !!m && !!p && m.getBoundingClientRect().top < p.getBoundingClientRect().top; })();
+    const marqueAuPied = (() => { const m = e.querySelector('[data-testid="carte-marque"]'), p = e.querySelector('[data-testid="carte-pied"]'); return !!m && !!p && p.contains(m); })();
     /* L'adresse ne doit jamais être coupée par une ellipse (vu le 23/11 : « repere-cit… »). */
     const adresse = textes.find(t => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(t.textContent.trim()));
     const adresseEntiere = !!adresse && adresse.scrollWidth <= adresse.clientWidth + 1;
@@ -107,7 +107,7 @@ async function controler(nom, rang = -1) {
     const hautSource = src ? src.getBoundingClientRect().top : Infinity;
     const chevauche = textes.filter(t => !t.closest('[data-testid="carte-source"]') && !t.closest('[data-testid="carte-pied"]'))
       .filter(t => t.getBoundingClientRect().bottom > hautSource + 1).map(t => t.textContent.trim().slice(0, 30));
-    return { tout: textes.map(t => t.textContent.trim()).join(" \n "), logo, faibles, mots, horsZone, source, pied, marque, marqueEnHaut, adresseEntiere, chevauche };
+    return { tout: textes.map(t => t.textContent.trim()).join(" \n "), logo, faibles, mots, horsZone, source, pied, marque, marqueAuPied, adresseEntiere, chevauche };
   });
   await p.evaluate(() => { const s = window.__story; document.getElementById("__story_style")?.remove(); s.c.removeAttribute("id"); s.c.setAttribute("style", s.style || ""); s.parent.insertBefore(s.c, s.suivant); });
   verifier(m.logo, `${nom} : logo present`);
@@ -119,10 +119,10 @@ async function controler(nom, rang = -1) {
   verifier(/^Source : /.test(m.source) && DATE.test(m.source), `${nom} : la source porte un nom et une date (« ${m.source.slice(0, 70)} »)`);
   verifier(/\b20\d\d\b/.test(nue), `${nom} : la date du fait est écrite hors de la source`);
   { const d = defautsDeCarte({ source: m.source, dateSource: "2026-01-01", dateFait: "2026", textes: [m.tout] }, NOMS); verifier(!d.length, `${nom} : ni élu, ni parti, ni vote, ton neutre${d.length ? " — " + d.join(", ") + " : " + m.tout.slice(0, 160) : ""}`); }
-  verifier(/source|définition/i.test(m.source), `${nom} : la source est écrite au-dessus du pied (« ${m.source.slice(0, 60)} »)`);
-  /* Step Up (porteur, 25/11/2026) : la marque en haut, l'appel à l'action (invitation et adresse) en pied. */
-  verifier(m.marque === "Repère" && m.marqueEnHaut, `${nom} : la marque est en haut de la carte (« ${m.marque} »)`);
-  verifier(/\.[a-z]{2,}→?$/.test(m.pied) && m.pied.length > 12, `${nom} : l'invitation et l'adresse sont en pied (« ${m.pied} »)`);
+  verifier(/source|définition/i.test(m.source), `${nom} : la source est écrite au pied (« ${m.source.slice(0, 60)} »)`);
+  /* 26/12/2026 (porteur) : la marque et l'adresse en pied à gauche, la source à droite ; plus de faux bouton. */
+  verifier(m.marque === "Repère" && m.marqueAuPied, `${nom} : la marque est au pied de la carte (« ${m.marque} »)`);
+  verifier(/\.[a-z]{2,}/.test(m.pied) && !/→/.test(m.pied), `${nom} : l'adresse est en pied, sans faux bouton (« ${m.pied} »)`);
   verifier(!m.chevauche.length, `${nom} : le contenu ne recouvre pas la source${m.chevauche.length ? " : " + JSON.stringify(m.chevauche) : ""}`);
   verifier(m.adresseEntiere, `${nom} : l'adresse publique est écrite en entier, sur sa propre ligne`);
   verifier(!m.horsZone.length, `${nom} : aucun texte dans les zones masquées par Instagram${m.horsZone.length ? " : " + JSON.stringify(m.horsZone) : ""}`);

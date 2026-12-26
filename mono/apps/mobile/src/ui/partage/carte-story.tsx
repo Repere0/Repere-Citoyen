@@ -5,8 +5,8 @@
  * Désormais :
  *   - ZONES SÛRES d'Instagram et de TikTok : rien d'écrit dans les 250 px du haut ni les 340 px du bas (sur 1920),
  *     soit HAUT_SUR et BAS_SUR ici ; garde : tests/partage-story-web.mjs ;
- *   - en haut, la marque (logo et « Repère ») ; en pied, un bouton dessiné : l'invitation et l'adresse publique (Step Up, 25/11/2026) ;
- *   - la source juste au-dessus du pied, toujours écrite (invariant 4).
+ *   - tout le haut est au contenu ; en pied (porteur, 26/12/2026), la marque et l'adresse à gauche, la source et sa date à droite. Le bouton dessiné
+ *     (« Et près de chez vous ? ») est retiré : sur une image, il ne s'ouvre pas. La carte se comprend sans l'application (invariant 4).
  * Deux fonds neutres (palette.ts, NEUTRES_CARTE), fixes quel que soit le thème du téléphone. */
 import type { ComponentRef, ReactNode, RefObject } from "react";
 import { Text, View } from "react-native";
@@ -20,10 +20,8 @@ export const LARGEUR_CARTE = 360, HAUTEUR_CARTE = 640;
 export const HAUT_SUR = 84, BAS_SUR = 114;
 export const HOTE_PUBLIC = ADRESSE_PUBLIQUE.replace(/^https?:\/\//, "");
 
-export function CarteStory({ refCarte, fond = "nuit", corps, source, invitation, etiquette, filet = false }: {
+export function CarteStory({ refCarte, fond = "nuit", corps, source, etiquette, filet = false }: {
   refCarte: RefObject<ComponentRef<typeof View> | null>; fond?: FondCarte; corps: ReactNode; source: string;
-  /* « Et chez vous ? », « Tapez votre commune », « Jouer »… : une invitation courte, avant l'adresse. */
-  invitation: string;
   /* La ligne du haut : « Melun · budget 2025 », « Ce qui s'est passé »… */
   etiquette?: ReactNode;
   /* Modèles « une » (B, D) : un filet d'encre sous l'étiquette et au-dessus du pied. */
@@ -32,27 +30,20 @@ export function CarteStory({ refCarte, fond = "nuit", corps, source, invitation,
   const P = NEUTRES_CARTE[fond];
   return (
     <View ref={refCarte} collapsable={false} testID="carte-story"
-      style={{ width: LARGEUR_CARTE, height: HAUTEUR_CARTE, backgroundColor: P.sol, paddingTop: HAUT_SUR, paddingBottom: BAS_SUR, paddingHorizontal: 30, overflow: "hidden" }}>
-      {/* Step Up (porteur, 25/11/2026) : la marque EN HAUT, juste sous la zone masquée par Instagram ; l'appel à
-          l'action EN BAS, dans un bouton dessiné (contour, pas d'aplat : le texte garde 4,5:1 sur le fond de la carte). */}
-      {/* 23/12/2026 (porteur : « moche et pas clair ») : les anneaux de fond passaient sous le texte, presque noirs sur l'ivoire.
-          Plus aucun décor : la typographie seule. La marque se fait petite, le contenu parle. */}
-      <View testID="carte-marque" style={{ flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 14 }}>
-        <Logo size={26} c={P} />
-        <Text style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 }}>Repère</Text>
-      </View>
+      style={{ width: LARGEUR_CARTE, height: HAUTEUR_CARTE, backgroundColor: P.sol, paddingTop: HAUT_SUR, paddingBottom: BAS_SUR, paddingHorizontal: 24, overflow: "hidden" }}>
+      {/* 23/12/2026 (porteur : « moche et pas clair ») : aucun décor, la typographie seule. */}
       {etiquette ? (
         <View testID="carte-etiquette" style={{ paddingBottom: 12, marginBottom: 8, borderBottomWidth: filet ? 1 : 0, borderBottomColor: P.trait }}>{etiquette}</View>
       ) : null}
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>{corps}</View>
-      <Text testID="carte-source" numberOfLines={2} style={{ color: P.sourd, fontSize: 12, lineHeight: 16, marginBottom: 12 }}>{source}</Text>
-      <View testID="carte-pied" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 18, borderRadius: 999, backgroundColor: P.encre }}>
-        <View style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ color: P.sol, fontFamily: POLICE.texteMoyen, fontSize: 14, lineHeight: 20 }}>{invitation}</Text>
+      <View testID="carte-pied" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: P.trait }}>
+        <Logo size={26} c={P} />
+        <View style={{ flexShrink: 0 }}>
+          <Text testID="carte-marque" style={{ color: P.encre, fontFamily: POLICE.affiche, fontSize: 15, lineHeight: 20, letterSpacing: -0.3 }}>Repère</Text>
           {/* L'adresse a sa ligne : elle ne doit jamais être coupée (vu le 23/11 : « repere-cit… »). */}
-          <Text numberOfLines={1} style={{ color: P.sol, fontFamily: POLICE.donneeForte, fontSize: 12, lineHeight: 16 }}>{HOTE_PUBLIC}</Text>
+          <Text numberOfLines={1} style={{ color: P.sourd, fontFamily: POLICE.texte, fontSize: 12, lineHeight: 16 }}>{HOTE_PUBLIC}</Text>
         </View>
-        <Text style={{ color: P.sol, fontFamily: POLICE.affiche, fontSize: 20, lineHeight: 24 }} accessible={false}>→</Text>
+        <Text testID="carte-source" style={{ flex: 1, minWidth: 0, color: P.sourd, fontSize: 12, lineHeight: 16, textAlign: "right" }}>{source}</Text>
       </View>
     </View>
   );

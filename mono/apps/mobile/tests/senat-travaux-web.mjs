@@ -202,6 +202,10 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   if (CAP) await page.screenshot({ path: `${CAP}/senateur-haut.png` });
   await page.getByTestId("autres-responsabilites").click();
   ok(await page.getByTestId("responsabilite").count() === 3 && /Commission permanente[\s\S]*Délégation[\s\S]*Mission/i.test(await page.getByTestId("appartenances").innerText()), "les autres se déplient, rangées par nature");
+  /* 26/12/2026 (porteur) : trois à l'arrivée au téléphone, les suivants à un geste. */
+  const cartesRecentes = page.getByTestId("faits-recents").locator('[data-testid="carte-travail"],[data-testid="carte-dossier"]');
+  ok(await cartesRecentes.count() === 3, `trois faits récents à l'arrivée (${await cartesRecentes.count()})`);
+  await page.getByTestId("recents-suite").click();
   const recents = await page.getByTestId("faits-recents").locator('[data-testid="carte-travail"],[data-testid="carte-dossier"]').evaluateAll(cs => cs.map(c => c.getAttribute("data-date").trim()));
   ok(recents.length === 5 && recents.every((d, i) => !i || recents[i - 1] >= d), "cinq faits récents, du plus récent au plus ancien : " + recents.join(", "));
   const types = new Set((await page.getByTestId("faits-recents").getByTestId("carte-travail").allInnerTexts()).map(t => t.split(" · ")[0].trim()));

@@ -9,11 +9,18 @@
 2. **Une phrase vraie en tête** : accueil, Ma commune, présidentielle, délibérations, projets aidés, calendrier. Calculée à l'affichage ; une date passée n'est jamais « prochaine ».
 3. **Accueil au téléphone** : l'en-tête nomme la commune et sert à en changer ; la carte répond sans redire le nom. Le champ s'ouvre en touchant le nom.
 
+4. **Une ligne qui se touche se voit** : au téléphone, une action secondaire est une ligne pleine largeur avec un chevron ; les suites se rangent dans une seule surface (`GroupeLiens`).
+5. **Fiche d'un élu** : photo de 64 px, crédit juste dessous, trois faits récents (cinq le 25/12), les suivants à un geste. La même règle pour tous.
+6. **Cartes à partager** : la marque et l'adresse au pied à gauche, la source et sa date à droite. Le faux bouton du 25/11 est retiré : une image ne s'ouvre pas.
+
 ## Ce qui a été demandé et n'est pas repris
 
 - « avec une dette maîtrisée » : un jugement (invariant 3).
 - « médiane Île-de-France » : la valeur est celle des communes de la même taille ; l'écran le dit.
 - Fonds `#0A0A0A` et `#151515` : la palette en place (`#09090B`, `#18181B`) est à quelques unités et ses contrastes sont mesurés.
+
+- Zone basse des cartes à 280 px : elle reste à 340 px, la zone que la réponse d'Instagram recouvre.
+- « Adoptés », « En séance » pour les travaux du Sénat : ces catégories n'existent pas dans ses données.
 
 ## Conséquence
 

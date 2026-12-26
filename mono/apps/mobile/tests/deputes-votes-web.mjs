@@ -25,17 +25,17 @@ for (const [cle, d] of panel) {
   await page.goto(BASE + "/elu?" + new URLSearchParams({ nom, echelon: "france", role: "Député", niveau: "Assemblée nationale" }), { waitUntil: "networkidle" });
   const bloc = page.getByTestId("votes-depute"); await bloc.waitFor({ timeout: 15000 }); await page.waitForTimeout(400);
   const t = await bloc.innerText(), cartes = await bloc.getByText("Comprendre ce vote").count();
-  ok(!/ne retrouve pas|pu être associés/.test(await page.locator("body").innerText()) && cartes === Math.min(5, n) && (n > 0 || /Aucun vote nominatif n'est disponible/.test(t)), `${cle} ${nom} : ${n} vote(s) publié(s), ${cartes} carte(s)`);
+  ok(!/ne retrouve pas|pu être associés/.test(await page.locator("body").innerText()) && cartes === Math.min(3, n) && (n > 0 || /Aucun vote nominatif n'est disponible/.test(t)), `${cle} ${nom} : ${n} vote(s) publié(s), ${cartes} carte(s)`);
   if (CAP && panel.indexOf(panel.find(x => x[0] === cle)) < 2) await page.screenshot({ path: `${CAP}/depute-${cle}.png` });
 }
-/* CHRONOLOGIE MÊLÉE (porteur, 25/12/2026) : votes et questions écrites, cinq faits au plus, du plus récent au plus ancien ; aucune ligne « Dernier vote ». */
+/* CHRONOLOGIE MÊLÉE (porteur, 25/12/2026) : votes et questions écrites, trois faits au plus, du plus récent au plus ancien ; aucune ligne « Dernier vote ». */
 { const [cle, d] = table.find(([c, x]) => { const dep = c.split("-")[0]; return pos[dep] && cat.scrutins.filter(s => pos[dep][s.n]?.[x.acteurRef]).length >= 3; }), nom = `${d.prenom} ${d.nom}`, dernier = cat.scrutins.map(s => s.d).sort().at(-1);
   const q = (i, jour) => ({ uid: `QANR5L17QE${i}`, n: String(i), d: jour, ministere: "Transports", analyse: `ESSAI sujet ${i}`, rep: i % 2 === 0 });
   await ctx.route("**/data/questions-recentes/*.json", r => r.fulfill({ json: { v: 1, source: {}, deputes: { [d.acteurRef]: [q(4, "2099-01-01"), q(3, dernier), q(2, "2020-02-02"), q(1, "2020-01-01")] } } }));
   await page.goto(BASE + "/elu?" + new URLSearchParams({ nom, echelon: "france", role: "Député", niveau: "Assemblée nationale" }), { waitUntil: "networkidle" });
   const bloc = page.getByTestId("votes-depute"); await bloc.getByTestId("carte-question").first().waitFor({ timeout: 15000 });
   const t = await bloc.innerText(), votes = await bloc.getByText("Comprendre ce vote").count(), qs = await bloc.getByTestId("carte-question").allInnerTexts();
-  ok(votes + qs.length === 5 && /ESSAI sujet 3/.test(qs[0]) && !/sujet 4/.test(t), `${cle} : cinq faits mêlés (${votes} votes, ${qs.length} questions), rien de daté du futur`);
+  ok(votes + qs.length === 3 && /ESSAI sujet 3/.test(qs[0]) && !/sujet 4/.test(t), `${cle} : trois faits mêlés (${votes} votes, ${qs.length} questions), rien de daté du futur`);
   ok(t.indexOf("Comprendre ce vote") < t.indexOf("ESSAI sujet 3") && !/Dernier vote/i.test(t) && !/\b\d+ (votes|questions)\b/i.test(t), `${cle} : du plus récent au plus ancien, ni « Dernier vote » ni compte`);
   const total = cat.scrutins.filter(s => pos[cle.split("-")[0]][s.n]?.[d.acteurRef]).length;
   if (total > votes) { await bloc.getByText("Voir tous ses votes publiés").click(); ok(await bloc.getByText("Comprendre ce vote").count() === total, `${cle} : tous ses votes se déplient sur place`); }
