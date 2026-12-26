@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#311](https://github.com/Repere0/Repere-Citoyen/pull/311) Listes, fiches et cartes : lignes pleine largeur, fiche d'élu plus courte
+- (rien)
 
 ### Issues ouvertes
 
@@ -27,7 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`fbd8d73`](https://github.com/Repere0/Repere-Citoyen/commit/fbd8d7319c672d80decddba393ebe8f58affad1b) 2026-12-26 — Merge pull request #311 from Repere0/feat/listes-et-fiches
+- [`7553b17`](https://github.com/Repere0/Repere-Citoyen/commit/7553b17e77a79c3f8351941369595657cac05728) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`28de79f`](https://github.com/Repere0/Repere-Citoyen/commit/28de79f5cd41d0e0f40758261ea90e849a783704) 2026-12-26 — Merge pull request #310 from Repere0/feat/lisibilite
+- [`098711b`](https://github.com/Repere0/Repere-Citoyen/commit/098711bd534cc0f7b48a7b6baf4b3ea0484f43ab) 2026-12-26 — Fiche d'élu : « D'où viennent ces informations » reste écrit, avec la source
+- [`b78bf0b`](https://github.com/Repere0/Repere-Citoyen/commit/b78bf0bae4836202c612494ac4ee57fa978982e6) 2026-12-26 — Listes, fiches et cartes : lignes pleine largeur, fiche d'élu plus courte, pied des cartes
 - [`e955627`](https://github.com/Repere0/Repere-Citoyen/commit/e9556278e2431b77b3fc4a4f4b6c069058609c2a) 2026-12-26 — Présidentielle : la mention « attendue en mars » s'éteint d'après le mois, sans date recopiée
 - [`5b142ee`](https://github.com/Repere0/Repere-Citoyen/commit/5b142eeafe1790430fbb9c524526ce70608341dd) 2026-12-26 — Lisibilité : trois rangs de surface, une phrase en tête, la commune dite une fois à l'accueil
 - [`aee5ae7`](https://github.com/Repere0/Repere-Citoyen/commit/aee5ae71b5cf5641552c8e916815f9fafb3cd18e) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
@@ -38,8 +42,4 @@ genere: true
 - [`7909aed`](https://github.com/Repere0/Repere-Citoyen/commit/7909aedc979dfe7ac017fd498ac2985ccd6ed0dd) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`6bb21b3`](https://github.com/Repere0/Repere-Citoyen/commit/6bb21b3ad4a65e04d7c9921f3b5c25ee9053887b) 2026-12-26 — Merge pull request #308 from Repere0/docs/phase-test
 - [`c10ce53`](https://github.com/Repere0/Repere-Citoyen/commit/c10ce5376cc0f9c690f7230b5f7d5217ab008157) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`2eab555`](https://github.com/Repere0/Repere-Citoyen/commit/2eab555e2bdd0c1b03c0f12181205d48de2f563c) 2026-12-26 — Collecte du 26/12/2026
-- [`21f56a4`](https://github.com/Repere0/Repere-Citoyen/commit/21f56a47a2522cc398502ca42de2e4a812cb87ff) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`c409f6c`](https://github.com/Repere0/Repere-Citoyen/commit/c409f6c2cc10389b2b7720f68b43425e9fdbf96b) 2026-12-26 — Merge pull request #307 from Repere0/data/deliberations-classeurs
-- [`f4298a9`](https://github.com/Repere0/Repere-Citoyen/commit/f4298a90cc62869f60243a1cd446fa1028ac7dac) 2026-12-26 — Barre de sortie : l'éditeur est décrit par les mentions légales seules
 
