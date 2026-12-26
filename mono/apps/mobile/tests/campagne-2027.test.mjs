@@ -73,3 +73,15 @@ test("« Copier le lien » reste au bas de chaque page, et sur le vote, le group
   for (const f of ["ui/pied-de-page.tsx", "app/vote.tsx", "app/groupe.tsx", "app/elus.tsx", "app/scrutins.tsx"]) assert.match(lu(f), /<BoutonCopierLien/, f);
   assert.match(lu("ui/partage/partager-texte.tsx"), /copier\(lienDeLaPage\(/);
 });
+/* 26/12/2026 (porteur) : « aucun flux éditorialisé (sélection manuelle) ». Le fichier evenements.json ne sert plus qu'à joindre une explication relue au
+   scrutin que le lecteur a sous les yeux ; aucune liste, aucun rappel, aucune carte n'en part. */
+test("aucun fil d'actualité choisi à la main", async () => {
+  const code = SOURCES.map(([f, t]) => [f, sansNotes(t)]);
+  assert.deepEqual(code.filter(([, t]) => /chargerEvenements|ActusHebdo|evenements\.json/.test(t)).map(([f]) => f), ["ui/votes-depute.tsx"], "un seul lecteur : l'explication d'un scrutin");
+  assert.deepEqual(code.filter(([, t]) => /["'`]\/actus/.test(t)).map(([f]) => f), [], "aucun lien vers l'ancienne page");
+  assert.match(code.find(([f]) => f === "app/actus.tsx")[1], /return <Redirect href="\/scrutins" \/>;/);
+  const client = readFileSync(new URL("../../../packages/data-utils/src/client.js", import.meta.url), "utf8"); assert.doesNotMatch(client, /actus-hebdo/);
+  const { briefingHebdo } = await import("../../../packages/core/src/briefing.js"), fil = [{ id: "x", d: "2026-12-26", t: "Le budget est voté" }];
+  assert.deepEqual(briefingHebdo({ aujourdhui: "2026-12-26", evenements: fil }).elements, []);
+  assert.deepEqual(nouveautes({ sujets: ["votes", "budgets", "actus"], aujourdhui: "2026-12-26", evenements: fil }), []);
+});

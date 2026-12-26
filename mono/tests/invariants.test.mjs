@@ -404,7 +404,7 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
   const client = lire("packages/data-utils/src/client.js");
   const composees = [...client.matchAll(/\$\{BASE_DONNEES\}(\/[A-Za-z0-9_${}./-]*)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(composees)].sort(),
-    ["/actuelles-rss.json", "/actus-hebdo.json", "/agenda-an.json", "/agregats-regionaux.json", "/aides-consultations.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/couverture-idf.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/demarches-etat.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/etat-donnees.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/paris-budgets.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/publication.json", "/questions-ecrites-index.json", "/questions-ecrites-tranches/${lotPadded}.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/questions-recentes/${fichier}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins-tranches/${lotPadded}.json", "/scrutins.json", "/scrutins/${d}.json", "/senat/photos/${m}.json", "/senat/senateurs/${m}.json", "/senat/travaux/${n}.json", "/senateurs.json", "/sites-etat.json"],
+    ["/actuelles-rss.json", "/agenda-an.json", "/agregats-regionaux.json", "/aides-consultations.json", "/calendrier-senat.json", "/codes-postaux.json", "/communes-beta.json", "/comptes-regions.json", "/couverture-idf.json", "/decoupage-idf.json", "/deliberations/${d}.json", "/demarches-etat.json", "/departments/${d}.json", "/deputes-groupes.json", "/deputes.json", "/elus-regions/${c}.json", "/empreintes.json", "/etat-donnees.json", "/evenements.json", "/hemicycle-plan.json", "/index.json", "/insee-idf.json", "/mairies-idf.json", "/paris-arrondissements.json", "/paris-budgets.json", "/photos-elus/${d}.json", "/presidentielle-2027/${fichier}.json", "/projets/${d}.json", "/publication.json", "/questions-ecrites-index.json", "/questions-ecrites-tranches/${lotPadded}.json", "/questions-ecrites/${lotPadded}.json", "/questions-gouvernement-index.json", "/questions-gouvernement/${lotPadded}.json", "/questions-recentes/${fichier}.json", "/resumes-clairs.json", "/scrutins-details/${lotPadded}.json", "/scrutins-index.json", "/scrutins-solennels-recents.json", "/scrutins-solennels.json", "/scrutins-tranches/${lotPadded}.json", "/scrutins.json", "/scrutins/${d}.json", "/senat/photos/${m}.json", "/senat/senateurs/${m}.json", "/senat/travaux/${n}.json", "/senateurs.json", "/sites-etat.json"],
     "client.js compose une adresse de donnees inattendue : " + composees.join(", "));
   const sources = existe("data/index.json") ? (JSON.parse(lire("data/index.json")).sources || {}) : {};
   /* /photos-elus/{dep}.json (D27, ADR 0004) : chaque photo porte son auteur et sa licence,
@@ -445,17 +445,6 @@ test("invariant 4 — aucune donnée n'est servie sans source déclarée", () =>
      collecte : meta avec source et date, aucune entree mal formee ni sans l'adresse de sa source. */
   const pres = controlerPresidentielle(path.join(RACINE, "..", "data", "presidentielle-2027"));
   assert.ok(pres.lu.meta && pres.lu.meta.source.producteur, "presidentielle-2027/meta.json sans source");
-  /* /actus-hebdo.json (D29-D31) : actu redigee par le CEO ; chaque entree remplie porte une
-     source officielle en https (invariant 4). Les entrees vides sont permises (rien n'est affiche). */
-  for (const f of ["data/actus-hebdo.json", "../data/actus-hebdo.json"]) {
-    if (!existe(f)) continue;
-    const h = JSON.parse(lire(f));
-    assert.ok(/^\d{4}-W\d{2}$/.test(h.semaine || "") && /^\d{4}-\d{2}-\d{2}$/.test(h.date_publication || ""), `${f} : semaine ou date_publication mal formee`);
-    for (const [insee, x] of Object.entries(h.communes || {})) {
-      if (!x.titre && !x.resume && !x.source) continue;
-      assert.ok(x.titre && x.resume && /^https:\/\//.test(x.source || ""), `${f} ${insee} : titre, resume et source https exiges`);
-    }
-  }
   /* Mandats termines tenus a la main (D32) : chaque entree porte une date passee et une source https. */
   {
     const m = lire("apps/mobile/src/lib/mandats-termines.ts");

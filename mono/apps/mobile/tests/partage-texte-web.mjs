@@ -22,7 +22,6 @@ const DEPARTEMENT = { d: "77", c: "77288" };
 const ECRANS = [
   /* La carte budget (03/12/2026) partage l'adresse publique de l'écran, « /finances » (adresse-web.mjs). */
   { chemin: "argent", lien: "finances" },
-  { chemin: "actus" },
   { chemin: "a-venir" },
 ];
 

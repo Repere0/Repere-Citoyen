@@ -204,13 +204,26 @@ def zip_valide(chemin):
 #   mais pas une archive), "refuse" (autre 4xx). Memes mots que ETATS dans
 #   mono/packages/data-utils/src/client.js.
 ATTENTES_S = [0, 20, 60]
+# UNE SOURCE LENTE NE MANGE PLUS LA COLLECTE — 26/12/2026. Dans la nuit, le site de l'Assemblee envoyait une archive de 19 Mo au
+# goutte a goutte : 25 min de telechargement contre une a dix d'habitude, puis une archive tronquee. Le `timeout` de
+# urlopen ne borne que le silence entre deux paquets, jamais la duree totale. Deux bornes : la duree d'une tentative, et la duree de
+# l'ensemble, au-dela de laquelle une source n'est plus relancee. L'echec est ecrit au journal, comme les autres.
+TENTATIVE_MAX_S = 420
+ENSEMBLE_MAX_S = 600
 
 
-def telecharger(src, ouvrir=None, dormir=time.sleep, attentes=None):
+class TropLent(Exception):
+    pass
+
+
+def telecharger(src, ouvrir=None, dormir=time.sleep, attentes=None, debut=None):
     """Tente le telechargement avec relances bornees ; retourne le journal de la derniere tentative."""
     essais = []
     rec = None
     for s in (ATTENTES_S if attentes is None else attentes):
+        if s and debut is not None and time.time() - debut > ENSEMBLE_MAX_S:
+            essais.append("pas de relance : %d min deja passees a telecharger" % (ENSEMBLE_MAX_S // 60))
+            break
         if s:
             dormir(s)
         rec = telecharger_une_fois(src, ouvrir)
@@ -239,9 +252,11 @@ def telecharger_une_fois(src, ouvrir=None):
             rec["http"] = rep.status
             octets = 0
             while True:
-                bloc = rep.read(1 << 20)
+                bloc = rep.read(1 << 16)
                 if not bloc:
                     break
+                if time.time() - debut > TENTATIVE_MAX_S:
+                    raise TropLent("plus de %d s pour %d octets recus : source trop lente, abandonnee" % (TENTATIVE_MAX_S, octets))
                 f.write(bloc)
                 octets += len(bloc)
         rec["octets"] = octets
@@ -269,6 +284,7 @@ def telecharger_une_fois(src, ouvrir=None):
         rec.update(ok=False, http=e.code, erreur="HTTP %s" % e.code, nature=nature, passagere=(nature == "echec"))
     except Exception as e:
         rec.update(ok=False, erreur="%s: %s" % (type(e).__name__, e), nature="echec", passagere=True)
+    rec.setdefault("secondes", round(time.time() - debut, 1))
     # Jamais une archive partielle laissee derriere un echec : elle passerait pour
     # celle du jour a l'etape de depilage.
     if not rec.get("ok") and os.path.exists(dest):
@@ -290,15 +306,16 @@ def main():
     choisies = [s for s in SOURCES if not args or s["cle"] in args]
     assert choisies, "aucune source ne correspond a %s" % args
 
+    debut = time.time()
     journal = {"execute_le": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "sources": [telecharger(s) for s in choisies]}
+               "sources": [telecharger(s, debut=debut) for s in choisies]}
     io.open(JOURNAL, "w", encoding="utf-8").write(
         json.dumps(journal, ensure_ascii=False, indent=1))
 
     echecs = [r for r in journal["sources"] if not r["ok"]]
     for r in journal["sources"]:
         marque = "  ok  " if r["ok"] else " ECHEC"
-        print("%s | %-16s %s" % (marque, r["cle"],
+        print("%s | %-16s %6s s  %s" % (marque, r["cle"], r.get("secondes", "?"),
               ("%d octets, empreinte %s" % (r["octets"], r["empreinte"])) if r["ok"]
               else r.get("erreur", "")))
     print("\n%d source(s), %d echec(s). Journal : data/journal_collecte.json"

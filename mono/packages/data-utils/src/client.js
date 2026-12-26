@@ -217,7 +217,6 @@ export function adresseAidesConsultations() { return `${BASE_DONNEES}/aides-cons
 export function adresseDemarches() { return `${BASE_DONNEES}/demarches-etat.json`; }
 export function adresseMairies() { return `${BASE_DONNEES}/mairies-idf.json`; }
 /* L'actu locale hebdomadaire des communes pilotes (D29-D31, 30/10/2026) : un seul fichier, les codes INSEE sont des cles internes. */
-export function adresseActusHebdo() { return `${BASE_DONNEES}/actus-hebdo.json`; }
 /* La présidentielle 2027 (09/11/2026) : quatre fichiers nationaux (candidats, débats, réunions, méta), et depuis le
    12/11/2026 (ADR 0008) les photos libres des candidats (scripts/collecte-photos-elus.mjs),
    produits par scripts/collecte-presidentielle.mjs. Un fichier vide est un état normal. */
@@ -805,9 +804,6 @@ export async function chargerEvenements({ delaiMs = 8000 } = {}) {
 }
 export async function chargerPhotosElus(dep, { delaiMs = 8000 } = {}) {
   return chargerSocle("photos:" + String(dep).toUpperCase(), adressePhotosElus(dep), delaiMs);
-}
-export async function chargerActusHebdo({ delaiMs = 8000 } = {}) {
-  return chargerSocle("socle:HEB", adresseActusHebdo(), delaiMs);
 }
 export async function chargerPresidentielle(fichier, { delaiMs = 8000 } = {}) {
   return chargerSocle("socle:" + FICHIERS_PRESIDENTIELLE[fichier], adressePresidentielle(fichier), delaiMs);

@@ -234,7 +234,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
         {/* 3. CE QUI SE PASSE (porteur, 08/12/2026 : l'actu à droite) : le Repère du jour d'abord, puis la ville, puis le Parlement. */}
         <Panneau nu statique testID="panneau-actus">
           <BandeauRepere faits={faits} sources={sources} onOuvrir={() => router.push("/repere-du-jour")} />
-          {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
+          {choix ? <CetteSemaineCommune insee={choix.insee} /> : null}
           <Titre texte="Au Parlement" />
           {vote && d.nbCircos <= 1 ? (
             <View {...CARTE} style={{ gap: PAS * 2, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, ...filet }}>
@@ -258,7 +258,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
           <Titre texte="Aller plus loin" />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
             {([["Présidentielle 2027", "/presidentielle-2027", "flag-outline"], ["Le Parlement", "/scrutins", "business-outline"], ["Tous les élus", "/elus", "people-outline"],
-              ["Actualités", "/actus", "newspaper-outline"], ["Dictionnaire", "/dictionnaire", "book-outline"], ["Sources", "/sources", "link-outline"]] as [string, string, keyof typeof Ionicons.glyphMap][]).map(([t, c, i]) => (
+              ["Dictionnaire", "/dictionnaire", "book-outline"], ["Sources", "/sources", "link-outline"]] as [string, string, keyof typeof Ionicons.glyphMap][]).map(([t, c, i]) => (
               <Pressable key={c} onPress={() => router.push(c as never)} accessibilityRole="link"
                 style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, backgroundColor: couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
                 <Ionicons name={i} size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />

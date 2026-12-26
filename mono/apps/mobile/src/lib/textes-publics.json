@@ -77,7 +77,7 @@
     "etiquette": "Charte de refus",
     "description": "Notes, conseils de vote, traceurs : ce que Repère refuse de faire, qui que ce soit qui demande.",
     "pied": "Les mêmes refus pour tout le monde",
-    "maj": "2026-12-25",
+    "maj": "2026-12-26",
     "intro": [
       "Ces refus découlent du manifeste. Ils valent pour tout le monde : élu, parti, collectivité, média, entreprise ou citoyen.",
       "Quand Repère refuse, il le dit, donne la règle et, s'il existe, le lien officiel qui répond."
@@ -94,11 +94,12 @@
           "un résumé écrit par une machine sans la source à côté et sans relecture humaine ;",
           "une donnée sans producteur, sans date ou sans licence claire ;",
           "un compte obligatoire, un traceur, une publicité, un accès payant ;",
-          "ce qui pousse à revenir : relances, pastilles, séries de visites, défilement sans fin."
+          "ce qui pousse à revenir : relances, pastilles, séries de visites, défilement sans fin ;",
+          "un fil d'actualité dont les sujets seraient choisis à la main."
         ]
       },
       {
-        "titre": "Un dixième point, à faire relire",
+        "titre": "Un onzième point, à faire relire",
         "paragraphes": [
           "Repère refuse aussi de retirer un fait public exact. Une erreur, elle, se corrige aussitôt et se dit.",
           "Ce point est à faire relire par un juriste avant sa publication définitive. Il ne limite aucun droit que la loi vous donne, comme le droit de réponse ou le droit d'opposition."

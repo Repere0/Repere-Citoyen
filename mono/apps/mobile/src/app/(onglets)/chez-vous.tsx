@@ -215,7 +215,7 @@ export default function ChezVous() {
           {/* 01/12/2026 (porteur, méga-bench UX : l'accueil en 2 écrans au plus) : la carte « ce que l'État finance ici »
               quitte l'accueil ; les projets aidés restent entiers dans Finances, à un geste (« Où va cet argent ? »). */}
           {/* D31 : l'actu locale de la semaine (communes pilotes), avec la commune. */}
-          {choix ? <CetteSemaineCommune insee={choix.insee} nom={nom} /> : null}
+          {choix ? <CetteSemaineCommune insee={choix.insee} /> : null}
           {/* 09/12/2026 (porteur) : les délibérations du conseil municipal, une carte (le nombre, la dernière) vers l'écran
               « Délibérations » ; chargées seulement ici, à l'ouverture de la commune. */}
           {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
@@ -260,9 +260,7 @@ export default function ChezVous() {
               loin ») quittent l'accueil, ramené de 3,7 à moins de 2 hauteurs d'écran (mesure : apps/mobile/tests/ux-p0-web.mjs). */}
           </View>
 
-          {/* ALLER PLUS LOIN — liens simples. « Actualités » reste : c'est le seul acces a son
-             ecran (tests/parcours.test.mjs, aucune impasse), meme vide. Le retirer est une
-             decision produit (BLOCAGES.md, section 15). */}
+          {/* ALLER PLUS LOIN — liens simples. « Actualités » retirée le 26/12/2026 (porteur : un fil choisi à la main). */}
           <View style={{ gap: PAS * 2, marginTop: PAS * 2, marginBottom: PAS * 2 }}>
             <Etiquette texte="Aller plus loin" />
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
@@ -275,7 +273,6 @@ export default function ChezVous() {
                 { t: "Explorer", n: "Explorer les comptes et les décisions", i: "analytics-outline", o: () => router.push("/explorer") },
                 { t: "Pour vous", i: "bookmark-outline", o: () => router.push("/pour-vous") },
                 { t: "Élus", i: "people-outline", o: () => router.push("/elus") },
-                { t: "Actualités", n: "Voir les actualités", i: "newspaper-outline", o: () => router.push("/actus") },
                 { t: "Dictionnaire", n: "Dictionnaire citoyen", i: "book-outline", o: () => router.push("/dictionnaire") },
                 { t: LIBELLES.sources, i: "link-outline", o: () => router.push("/sources") },
               ] as { t: string; n?: string; i: keyof typeof Ionicons.glyphMap; o: () => void }[]).map(x => (

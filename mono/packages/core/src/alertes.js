@@ -34,18 +34,19 @@ export function publieCesJours(iso, aujourdhui, jours = FENETRE_ALERTES_JOURS) {
 }
 
 /* Les nouveautés des sujets choisis. `aujourdhui` : la date du jour à Paris (AAAA-MM-JJ), donnée par l'appelant.
-   Entrées : scrutins [{n,d,t}], evenements [{id,d,t}], actus [{titre,date,lien}], election {nom,jours}|null.
+   Entrées : scrutins [{n,d,t}], actus [{titre,date,lien}], election {nom,jours}|null.
    Sortie : [{sujet, d, texte, lien?}], la plus récente d'abord. Rien n'est trié par importance (invariant 3). */
-/** @param {{ sujets: string[] | null | undefined, aujourdhui: string, scrutins?: {n: string, d: string, t: string}[], evenements?: {id: string, d: string, t: string}[], actus?: {titre: string, date: string, lien: string}[], election?: {nom: string, jours: number} | null, depuis?: string | null }} entree
+/** @param {{ sujets: string[] | null | undefined, aujourdhui: string, scrutins?: {n: string, d: string, t: string}[], actus?: {titre: string, date: string, lien: string}[], election?: {nom: string, jours: number} | null, depuis?: string | null }} entree
  *  @returns {{ sujet: string, d: string, texte: string, lien?: string }[]} */
-export function nouveautes({ sujets, aujourdhui, scrutins = [], evenements = [], actus = [], election = null, depuis = null }) {
+export function nouveautes({ sujets, aujourdhui, scrutins = [], actus = [], election = null, depuis = null }) {
   /* `depuis` : un jour passé (AAAA-MM-JJ). Illisible, futur ou absent : la fenêtre de 7 jours. */
   const fenetre = depuis && JOUR.test(depuis) && ecart(depuis, aujourdhui) > 0 ? ecart(depuis, aujourdhui) + 1 : FENETRE_ALERTES_JOURS;
   const recent = (iso, ref) => publieCesJours(iso, ref, fenetre);
   const s = nettoyerAlertes(sujets) || [];
   const out = [];
   if (s.includes("votes")) for (const x of scrutins) if (recent(x.d, aujourdhui)) out.push({ sujet: "votes", d: x.d, texte: x.t });
-  if (s.includes("budgets")) for (const x of evenements) if (recent(x.d, aujourdhui) && themesDuTexte(x.t).includes("Budget")) out.push({ sujet: "budgets", d: x.d, texte: x.t });
+  /* 26/12/2026 : plus de fil choisi à la main. « Budgets » suit les scrutins rangés au thème Budget ; déjà dits si le lecteur suit tous les votes. */
+  if (s.includes("budgets") && !s.includes("votes")) for (const x of scrutins) if (recent(x.d, aujourdhui) && themesDuTexte(x.t).includes("Budget")) out.push({ sujet: "budgets", d: x.d, texte: x.t });
   if (s.includes("actus")) for (const x of actus) if (recent(x.date, aujourdhui)) out.push({ sujet: "actus", d: String(x.date).slice(0, 10), texte: x.titre, lien: x.lien });
   out.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
   /* L'élection n'est pas une publication : un rappel, en tête, si elle tombe dans les 30 jours. */

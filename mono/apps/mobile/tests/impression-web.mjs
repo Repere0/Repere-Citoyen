@@ -43,7 +43,7 @@ for (const [nom, l, h] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
 /* États vides : données coupées, chaque phrase de vide finit par une action. */
 const c = await ouvrir(390, 844); await c.route("**/data/**", r => (/index\.json|communes-beta|departments/.test(r.request().url()) ? r.continue() : r.fulfill({ status: 404, body: "" })));
 let vides = 0;
-for (const u of ["/scrutins", "/a-venir", "/senat-travaux", "/pour-vous", "/actus", "/presidentielle-2027", "/groupe?g=X", "/demarches", "/elus"]) {
+for (const u of ["/scrutins", "/a-venir", "/senat-travaux", "/pour-vous", "/presidentielle-2027", "/groupe?g=X", "/demarches", "/elus"]) {
   const p = await c.newPage(); await p.goto(URL_ + u, { waitUntil: "networkidle" }); await p.waitForTimeout(900);
   const r = await p.evaluate(() => [...document.querySelectorAll('[data-testid="illustration-vide"]')].filter(e => e.getClientRects().length).map(e => e.parentElement).map(e => [e.textContent.slice(0, 60), !!e.querySelector('a,[role="link"],button,[role="button"]')]));
   vides += r.length; dire(r.every(x => x[1]), `${u} : ${r.length} état(s) vide(s), chacun avec une action ${JSON.stringify(r.filter(x => !x[1]))}`); await p.close();

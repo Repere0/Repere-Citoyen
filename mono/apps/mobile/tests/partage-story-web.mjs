@@ -43,10 +43,6 @@ await ctx.route("**/data/agenda-an.json", r => r.fulfill({ status: 200, contentT
   evenements: [{ debut: `${J(1)}T15:00`, titre: "ESSAI — séance construite pour le test", description: null, categorie: "Séance publique" }],
 }) }));
 await ctx.route("**/data/calendrier-senat.json", r => r.abort());
-await ctx.route("**/data/actus-hebdo.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-  semaine: "2026-W01", date_publication: J(0),
-  communes: { "77284": { titre: "ESSAI — actualité construite pour le test", resume: "Deux phrases d'essai. Ce n'est pas une donnée réelle.", source: "https://exemple.test/essai", source_nom: "Source d'essai" } },
-}) }));
 const p = await ctx.newPage();
 await p.addInitScript(() => { if (!localStorage.getItem("repere.profil")) localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", niveauZoom: "tout", tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false })); });  /* V26 : profil deja repondu, l'accueil ne pose pas les 3 questions */
 
@@ -138,7 +134,6 @@ await p.getByRole("button", { name: /^Meaux,/ }).first().click();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 
 /* 0. Actualités : aucune carte (porteur, 25/12/2026). Le fil est choisi à la main et fait de résultats de scrutins. */
-await p.getByText("Cette semaine à Meaux").first().waitFor({ timeout: 10000 });
 verifier(await p.getByRole("button", { name: /^Partager/ }).count() === 0, "actualité locale : aucune image à partager");
 
 
@@ -197,8 +192,8 @@ for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /^Partager mon s
   await ((await suite.count()) ? suite.first() : p.getByRole("radio").first()).click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(300);
 }
 verifier(await p.getByRole("button", { name: /^Partager mon score/ }).count() === 1, "quiz : la manche se termine, le score se partage"); await controler("quiz");
-await p.goto(BASE + "/actus", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
-verifier(await p.locator('[data-testid="carte-story"]').count() === 0, "actualités nationales : aucune image à partager");
+await p.goto(BASE + "/actus", { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+verifier(/\/scrutins/.test(p.url()) && await p.locator('[data-testid="carte-story"]').count() === 0, `l'ancienne adresse des actualités mène au Parlement (${p.url()})`);
 
 await b.close();
 console.log(echecs.length ? `${echecs.length} echec(s)` : "cartes de partage : zero echec");
