@@ -38,7 +38,7 @@ export function RapportsDepute({ refDepute, nom }: { refDepute: string; nom: str
         <View key={r.uid} testID="rapport-depute" style={{ gap: PAS }}>
           <Text style={TYPO.note}>{r.nature} · déposé le {dateFr(r.date)}{r.organe ? ` · ${r.organe}` : ""}</Text>
           <TitreDepliable texte={r.titre} style={TYPO.corps} />
-          <LienSortant url={r.url} texte={r.document ? "Lire le document, sur le site de l'Assemblée" : "Le dossier de ce texte, sur le site de l'Assemblée"} />
+          <LienSortant url={r.url} texte={r.document ? "Lire le document, sur le site de l'Assemblée" : "Le dossier, sur le site de l'Assemblée"} />
         </View>
       ))}
       {siens.length > MAX ? (

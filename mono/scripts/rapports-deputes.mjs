@@ -34,10 +34,11 @@ export function versRapport(doc, enExercice, organes) {
   /* Rapporteurs seulement : un document peut aussi nommer un président de commission ou de mission. */
   const refs = [...new Set(auteurs.filter(a => /^rapporteur/i.test(a?.acteur?.qualite || "")).map(a => a.acteur.acteurRef).filter(r => enExercice.has(r)))].sort();
   if (!refs.length) return null;
-  const organe = auteurs.map(a => a?.organe?.organeRef).map(r => organes.get(r)).find(Boolean) || null;
-  /* Le document lui-même pour un rapport d'information ; sinon la page du dossier (adresses vérifiées le 26/12/2026 ; le PDF d'un rapport récent manque parfois). */
+  /* Une commission mixte paritaire porte dans son nom le titre entier du texte, déjà écrit au-dessous. */
+  const organe = (auteurs.map(a => a?.organe?.organeRef).map(r => organes.get(r)).find(Boolean) || "").replace(/^(Commission mixte paritaire)\b.*$/s, "$1") || null;
+  /* La page du dossier d'abord : elle répondait pour les 68 rapports essayés le 26/12/2026, quand le PDF manquait pour des rapports récents. */
   const dossier = /^DLR5L\d+N\d+$/.test(doc.dossierRef || "") ? doc.dossierRef : null;
-  const direct = uid.startsWith("RINF") || !dossier;
+  const direct = !dossier;
   return { uid, nature: quoi, date, titre, organe, rapporteurs: refs, document: direct, url: direct ? `${SITE}/opendata/${uid}.pdf` : `${SITE}/${LEGISLATURE}/dossiers/${dossier}` };
 }
 

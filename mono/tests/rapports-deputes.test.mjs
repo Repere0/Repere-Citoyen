@@ -17,7 +17,8 @@ const ORG = new Map([["PO59048", "Commission des finances"]]), REFS = new Set([A
 test("un rapport : nature, date, titre publié, commission, rapporteur en exercice, adresse officielle", () => {
   assert.deepEqual(versRapport(doc("RAPPANR5L17B3615", "RAPP"), REFS, ORG), { uid: "RAPPANR5L17B3615", nature: "Rapport", date: "2026-12-09",
     titre: "Rapport sur la proposition de loi, modifiée", organe: "Commission des finances", rapporteurs: [A], document: false, url: "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54629" });
-  assert.equal(versRapport(doc("RINFANR5L17B3608", "RINF"), REFS, ORG).url, "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3608.pdf");
+  assert.equal(versRapport(doc("RINFANR5L17B3608", "RINF", { dossierRef: null }), REFS, ORG).url, "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3608.pdf");
+  assert.equal(versRapport(doc("RAPPANR5L17B0004", "RAPP"), REFS, new Map([["PO59048", "Commission mixte paritaire chargée de proposer un texte"]])).organe, "Commission mixte paritaire");
   assert.equal(nature({ type: { code: "RAPP" }, sousType: { code: "ENQU" } }), "Rapport de commission d'enquête");
 });
 test("écartés : Sénat, législature passée, texte de loi, élu sorti, président qui n'est pas rapporteur, auteur seul en objet", () => {
