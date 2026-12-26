@@ -35,7 +35,7 @@ export default function Presidentielle2027() {
       <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
       <View style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
-        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()) < "2027-04-01" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
+        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()).slice(0, 7) <= "2027-03" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
         {dates.length ? (
           <View testID="hub-dates" style={{ gap: PAS * 3 }}>
             <View style={{ flexDirection: "row", gap: PAS * 3 }}>
