@@ -46,5 +46,7 @@ L'accueil passe de 1 325 à 1 018 px à 390 px de large ; au pire cas (360 px, a
 ## Complément du 27/12/2026 (porteur)
 
 - **« Réduire le scrolling au max pour toutes les tâches »** : toute page modifiée doit être plus courte qu'avant au téléphone, ou dire pourquoi. Ce qui se replie garde son titre visible.
-- **Manifeste, Nos refus, Neutralité 2027** (`ui/engagements.tsx`) : une phrase en 34 px (hors échelle, pour ces trois pages seulement), puis des cartes numérotées qui se déplient. Aucun principe ni refus retiré ; la page sans JavaScript écrit tout. À 390 px : 2 298 → 1 107, 1 423 → 1 214 et 1 947 → 1 737 px.
+- **Manifeste, Nos refus, Neutralité 2027** (`ui/engagements.tsx`) : une phrase en 34 px (hors échelle, pour ces trois pages seulement), puis des cartes numérotées qui se déplient. Aucun principe ni refus retiré ; la page sans JavaScript écrit tout. À 390 px : 2 298 → 1 107, 1 423 → 1 412 (avec trois refus de plus) et 1 947 → 1 737 px.
 - **Cercles du logo** : les rayons se calculent d'après la hauteur des libellés ; garde `tests/hub-cercles-web.mjs`.
+- **Titres** (refus 13) : jamais coupés sans « Lire tout ». Un lien vers la fiche ne suffit plus. Gardes : `troncature-partout-web.mjs` (390, 1 024 et 1 440 px) et `titres-entiers.test.mjs`.
+- **Refus 11 et 12** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien n'est vendu aux collectivités documentées (`docs/charte-de-refus.md`).

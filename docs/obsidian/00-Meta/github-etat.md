@@ -27,6 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`558c0e3`](https://github.com/Repere0/Repere-Citoyen/commit/558c0e30a8ad1c334f0cf5177596334582bffe26) 2026-12-27 — Merge pull request #315 from Repere0/feat/refus-et-titres
+- [`12d64b7`](https://github.com/Repere0/Repere-Citoyen/commit/12d64b79790ad4e77043df7100fcca5dcc1f03ea) 2026-12-27 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/refus-et-titres
+- [`8aa2c63`](https://github.com/Repere0/Repere-Citoyen/commit/8aa2c63048782e6d5b6c2796e1e9874ff0ca0d18) 2026-12-27 — Merge remote-tracking branch 'origin/main' into feat/refus-et-titres
+- [`91f21fc`](https://github.com/Repere0/Repere-Citoyen/commit/91f21fc2e8de0239adbf81b9380fb14c32b0538d) 2026-12-27 — Trois refus de plus ; plus aucun titre coupé sans « Lire tout »
+- [`134f7c1`](https://github.com/Repere0/Repere-Citoyen/commit/134f7c1ad8b41bc0e5b6ee9ceab82c01933d8988) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`1e48e0e`](https://github.com/Repere0/Repere-Citoyen/commit/1e48e0e84418aa9e6f295d1ce88fc1ff7b36bf6d) 2026-12-27 — Merge pull request #314 from Repere0/feat/engagements
 - [`98a93f7`](https://github.com/Repere0/Repere-Citoyen/commit/98a93f71eae68d88e941f6259413752b04b328a9) 2026-12-27 — Retire un fichier créé par erreur
 - [`2637179`](https://github.com/Repere0/Repere-Citoyen/commit/263717931a5cbbd8b56238bddb495b7827eabc6b) 2026-12-27 — Manifeste, Nos refus, Neutralité 2027 : cartes numérotées qui se déplient ; cercles du logo sans trait sur les mots
@@ -37,9 +42,4 @@ genere: true
 - [`2c5f18d`](https://github.com/Repere0/Repere-Citoyen/commit/2c5f18d56731af5dfc6d1df27264887c5fe8d34c) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`2f66b39`](https://github.com/Repere0/Repere-Citoyen/commit/2f66b39b2d8b49ae315ec2c226be45b4cfc04693) 2026-12-26 — Merge pull request #312 from Repere0/feat/micro
 - [`59e73b2`](https://github.com/Repere0/Repere-Citoyen/commit/59e73b21ccacaeccefac95d9b8320156cb430de4) 2026-12-26 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/micro
-- [`4c26e74`](https://github.com/Repere0/Repere-Citoyen/commit/4c26e7498a1e86ef66bc5fbce782ef6a2807ff02) 2026-12-26 — Écart à la médiane : « 8 fois » aussi dans Budget ; bouton de l'accueil sur une ligne pour un nom long
-- [`23ae10e`](https://github.com/Repere0/Repere-Citoyen/commit/23ae10e8dba2645a1f722515d9d4fb8f1d3825e7) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`fbd8d73`](https://github.com/Repere0/Repere-Citoyen/commit/fbd8d7319c672d80decddba393ebe8f58affad1b) 2026-12-26 — Merge pull request #311 from Repere0/feat/listes-et-fiches
-- [`0fb53d2`](https://github.com/Repere0/Repere-Citoyen/commit/0fb53d2e9d9a770546b8305d5c6036cca9234cd0) 2026-12-26 — [[0045-trois-rangs-et-phrase-en-tete|ADR 0045]] : confirmations du porteur
-- [`d267c68`](https://github.com/Repere0/Repere-Citoyen/commit/d267c68024bb2ebb61c28388f32e99b0363dd5d0) 2026-12-26 — Écart à la médiane : un nombre de fois à partir du double ; numéro d'acte technique masqué ; Paris dite commune et département
 
