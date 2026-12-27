@@ -137,14 +137,18 @@ export default function ChezVous() {
               bandeau de fraîcheur de la page (invariant 9). */}
           <View testID="en-tete-commune" style={{ gap: 2 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
-              {depIndex ? (
-                <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
-                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{`${LIBELLES.maCommune} · ${depIndex.nom}`}</Text>
-                </View>
-              ) : null}
+              {/* 27/12/2026 (porteur) : le mot de l'onglet ; le département passe à côté du nom, sans ligne de plus. */}
+              <Text testID="mot-onglet" style={[TYPO.micro, { color: couleurs.encre, fontFamily: POLICE.titre }]}>{LIBELLES.maCommune}</Text>
               <DatePublication badge />
             </View>
-            <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 3 }}>
+              <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
+              {depIndex ? (
+                <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
+                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
+                </View>
+              ) : null}
+            </View>
           </View>
 
           <View style={{ gap: PAS * 3 }}>

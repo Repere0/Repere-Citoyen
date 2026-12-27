@@ -57,7 +57,7 @@ const etiquette = (texte: string) => ({ color }: { color: ColorValue }) => (
     /* 12 px au moins (porteur, 09/11/2026). Deux lignes au plus : rien n'est tronqué, même sur iOS
        où la taille reste fixe ; la largeur suit la colonne de l'onglet. */
     /* 27/12/2026 (porteur) : la police de Repère, et jamais de coupure DANS un mot (vu à 360 et 375 px : « Démarche / s »). Au besoin, « Ma commune » passe à la ligne entre ses deux mots. */
-    style={[{ color, fontSize: 12, lineHeight: 15, fontFamily: POLICE.texteMoyen, textAlign: "center" }, Platform.OS === "web" ? ({ whiteSpace: "normal", overflowWrap: "normal", wordBreak: "normal" } as object) : null]}>{texte}</Text>
+    style={[{ color, fontSize: 12, lineHeight: 15, fontFamily: POLICE.texteMoyen, textAlign: "center" }, Platform.OS === "web" ? ({ whiteSpace: "normal", overflowWrap: "normal", wordBreak: "normal", marginHorizontal: -5, maxWidth: "none" /* reprend la marge posée par la barre : à 320 px, elle coupait « Calendrier » */ } as object) : null]}>{texte}</Text>
 );
 
 export default function Onglets() {
