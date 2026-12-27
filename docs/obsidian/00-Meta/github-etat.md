@@ -27,6 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4f2e9e1`](https://github.com/Repere0/Repere-Citoyen/commit/4f2e9e1fe92a241ebf652819709a8a616c23bde9) 2026-12-27 — Merge pull request #323 from Repere0/fix/dictionnaire-sources
+- [`cab4775`](https://github.com/Repere0/Repere-Citoyen/commit/cab477583c7697b7faad505aa8121a2d25cf9419) 2026-12-27 — Fusion de main
+- [`c2b2714`](https://github.com/Repere0/Repere-Citoyen/commit/c2b271466088f80052636272e9bb15ba44608026) 2026-12-27 — Dictionnaire : douze définitions corrigées ou précisées, 73 mots sourcés sur 108, un mot neuf sans source fait échouer les tests
+- [`f691c39`](https://github.com/Repere0/Repere-Citoyen/commit/f691c39f90c529538751a60e4c4396cb003c7220) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`ae1ea79`](https://github.com/Repere0/Repere-Citoyen/commit/ae1ea79d651dbe42e571c8e1e1cd12bd4ab2ca1f) 2026-12-27 — Merge pull request #322 from Repere0/polish/theme-et-boutons
 - [`9236e65`](https://github.com/Repere0/Repere-Citoyen/commit/9236e65ff6eb563a4da07dd6c1a6f617944f6ce2) 2026-12-27 — Contrôle WebKit : l'appareil d'essai est en sombre, l'application le suit désormais
 - [`f9fa400`](https://github.com/Repere0/Repere-Citoyen/commit/f9fa40010a138d94a92125549959acae85432269) 2026-12-27 — Intercommunalité : définition raccourcie, l'accueil ordinateur tient sans défilement ; Qui décide sous 1 750 px
@@ -38,8 +42,4 @@ genere: true
 - [`f9e73bd`](https://github.com/Repere0/Repere-Citoyen/commit/f9e73bd6df367b2d18e267cde909545078926c9d) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`355875b`](https://github.com/Repere0/Repere-Citoyen/commit/355875b7d41b14197cc7712a3fa377eca38d76d0) 2026-12-27 — Merge pull request #320 from Repere0/polish/dessins-et-reglages
 - [`e32033c`](https://github.com/Repere0/Repere-Citoyen/commit/e32033c2304a7d839b76298b44c443fc1e1e8195) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
-- [`1b99646`](https://github.com/Repere0/Repere-Citoyen/commit/1b996464270db5343642b7791aa8904746a595e2) 2026-12-27 — Collecte du 27/12/2026
-- [`1d9ac66`](https://github.com/Repere0/Repere-Citoyen/commit/1d9ac66369c3d91507192f5f0bc47f5f35721073) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
-- [`86de779`](https://github.com/Repere0/Repere-Citoyen/commit/86de779f34cf93e64fd728ed1142d61dc1fd19fb) 2026-12-27 — Fusion de main
-- [`6439ae9`](https://github.com/Repere0/Repere-Citoyen/commit/6439ae9929ecb268ca489bccaf1dbad94d96261c) 2026-12-27 — Merge pull request #319 from Repere0/fix/accord-et-vocabulaire
 
