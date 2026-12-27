@@ -81,7 +81,7 @@ export function accorderFonction(fonction, sexe) {
   const brut = String(fonction ?? "").trim();
   if (!brut) return "";
   const f = sexe === "F", inconnu = sexe !== "F" && sexe !== "M";
-  const m = /^(\d+)\s*(?:er|ère|ere|re|ème|eme|e)\s+(.*)$/iu.exec(brut);
+  const m = /^(\d+)\s*(?:er|ère|ere|re|ème|eme|e)\s+(\S.*)$/iu.exec(brut);
   const rang = m ? (m[1] === "1" ? (f ? "1re " : "1er ") : `${m[1]}e `) : "";
   let reste = m ? m[2] : brut;
   for (const [re, mot, fem, deux] of FORMES) if (re.test(reste)) return rang + mot + (f ? fem : inconnu ? deux : "") + reste.replace(re, "").replace(/^ délégué(?![\p{L}(])/u, " délégué" + (f ? "e" : inconnu ? "(e)" : ""));
