@@ -401,13 +401,14 @@ export default function Scrutins() {
      grand à gauche (60 %), le fil des votes à droite (40 %) qui défile seul ; un vote cliqué s'ouvre DANS le panneau
      de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
   const liste = index ? (<>
-            <View style={s.resumeEntete}>
-              <Text style={TYPO.etiquette}>Votes publics</Text>
-              <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
-              <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
-              {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
-              <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
-            </View>
+            {/* 27/12/2026 : au téléphone, le nombre de scrutins est déjà dans la phrase d'en-tête ; il ne se répète plus dans une carte. */}
+            {panneaux ? <View style={s.resumeEntete}>
+                <Text style={TYPO.etiquette}>Votes publics</Text>
+                <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
+                <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
+                {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
+                <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
+              </View> : <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>}
 
             <TextInput
               value={recherche}

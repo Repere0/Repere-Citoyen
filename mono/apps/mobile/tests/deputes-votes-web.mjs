@@ -46,7 +46,7 @@ ok(await page.getByRole("tab", { name: "Députés", exact: true }).getAttribute(
 /* Table des groupes servie par le test : le lien ne dépend pas d'elle, l'hémicycle si. */
 await ctx.route("**/data/deputes-groupes.json", r => r.fulfill({ json: { source: { producteur: "Essai", licence: "Licence Ouverte 2.0", url: "https://exemple.invalid" }, genere_le: "2026-12-25", groupes: Object.fromEntries(table.map(([, d], i) => [d.acteurRef, { groupe: i % 2 ? "GDR" : "EPR", nom: `${d.prenom} ${d.nom}` }])) } }));
 await page.evaluate(async () => { for (const d of await indexedDB.databases()) await new Promise(r => { const q = indexedDB.deleteDatabase(d.name); q.onsuccess = q.onerror = q.onblocked = r; }); });
-await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" }); await page.getByTestId("tous-les-deputes").first().waitFor({ timeout: 15000 });
+await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" }); await page.waitForTimeout(1500); { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } } await page.getByTestId("tous-les-deputes").first().waitFor({ timeout: 15000 });
 await page.getByTestId("tous-les-deputes").first().click(); await page.waitForTimeout(1500);
 ok(new RegExp(`${table.length} élus affichés`).test(await page.locator("body").innerText()), `Parlement : « Tous les députés » en un geste, ${table.length} affichés`);
 await ctx.close();

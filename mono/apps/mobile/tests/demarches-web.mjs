@@ -33,7 +33,8 @@ for (const [w, h, present] of [[390, 844, true], [1440, 900, true], [390, 844, f
   await page.getByTestId("vers-demarches").click(); await page.waitForTimeout(1200);
   ok(/\/demarches\?q=passeport/.test(page.url()) && await page.getByTestId("demarche").count() === 1, `${t} : le mot tapé dans Outils suit le lecteur`);
   await page.getByTestId("demarches-recherche").fill(""); await page.waitForTimeout(300);
-  ok(await page.getByTestId("demarche").count() === 30, `${t} : 30 démarches d'abord`);
+  ok(await page.getByTestId("demarche").count() === 15, `${t} : 15 démarches d'abord`);
+  await page.getByTestId("demarches-suite").click(); await page.waitForTimeout(300);
   await page.getByTestId("demarches-suite").click(); await page.waitForTimeout(300);
   ok(await page.getByTestId("demarche").count() === 45 && await page.getByTestId("demarches-suite").count() === 0, `${t} : la suite montre tout, puis disparaît`);
   await page.getByRole("tab", { name: "Pros, assos" }).click(); await page.waitForTimeout(300);

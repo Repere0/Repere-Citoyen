@@ -24,7 +24,7 @@ type Demarche = { id: string; nom: string; domaine: string; usagers: string[]; s
 type Releve = { genere_le: string; edition: string; source: { producteur: string; jeu: string; licence: string; url: string; maj: string }; demarches: Demarche[] };
 type Pour = "tous" | "particulier" | "pro";
 const URL_SOURCE = "https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne";
-const PAS_LISTE = 30;
+const PAS_LISTE = 15;
 
 export default function Demarches() {
   useTheme();
