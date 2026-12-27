@@ -26,8 +26,8 @@ const coupes = () => {
 const nav = await pw.chromium.launch();
 const f = await (await fetch(B + "/data/senateurs.json")).json(); const L = Array.isArray(f) ? f : (f.senateurs || Object.values(f).find(Array.isArray));
 console.log("S1 sénateurs lus : " + L.length);
-const P = [0, 60, 120, 200, 300].filter(i => L[i]).map(i => "/senateur?m=" + encodeURIComponent(L[i].id));
-for (const [l, com] of [[390,"94076"],[1024,"94076"],[1440,"94076"],[390,"77288"],[1440,"75056"]]) {
+const P = ["/","/chez-vous","/qui-decide","/finances","/scrutins","/scrutins?chambre=senat","/scrutins?mode=qag","/scrutins?mode=qe","/a-venir","/semaine","/senat-travaux","/deliberations","/outils","/elus","/vote","/presidentielle-2027","/charte-de-refus"];
+for (const [l, com] of [[1440,"77288"],[390,"77288"],[1440,"94076"],[1024,"75056"]]) {
   const c = await nav.newContext({ viewport: { width: l, height: 900 }, timezoneId: "Europe/Paris", serviceWorkers: "block", reducedMotion: "reduce" });
   await c.addInitScript(com => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: com.slice(0,2), c: com })); }, com);
   const p = await c.newPage(); const err = []; p.on("pageerror", e => err.push(e.message.slice(0, 80)));
