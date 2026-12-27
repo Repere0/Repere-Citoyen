@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ee95432`](https://github.com/Repere0/Repere-Citoyen/commit/ee95432e517060ae7e91f3939f27babac506af7a) 2026-12-27 — Collecte du 27/12/2026
+- [`65fcac2`](https://github.com/Repere0/Repere-Citoyen/commit/65fcac27c1135ecdab63dab30e9336d26a30327b) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`3e9a10d`](https://github.com/Repere0/Repere-Citoyen/commit/3e9a10df1eb4e4853cddfcc881a273cab3fcd18f) 2026-12-27 — Merge pull request #318 from Repere0/polish/defilement-3
 - [`3902789`](https://github.com/Repere0/Repere-Citoyen/commit/3902789d10c1191288c837d7b10a6c7ed1d680d2) 2026-12-27 — Même vérité : le contrôle ouvre les sections repliées avant de lire
 - [`ff96235`](https://github.com/Repere0/Repere-Citoyen/commit/ff962353ce39074c00c0b1eb9a67c794b4e130f5) 2026-12-27 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into polish/defilement-3
@@ -40,6 +42,4 @@ genere: true
 - [`8c0cab6`](https://github.com/Repere0/Repere-Citoyen/commit/8c0cab6c9ac6e59b459917ba48c0b2934c7807a8) 2026-12-27 — Moins de défilement au téléphone : sections repliées sur les pages longues
 - [`1edf5fd`](https://github.com/Repere0/Repere-Citoyen/commit/1edf5fda627b6cfacef829e6119124f3695331af) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`558c0e3`](https://github.com/Repere0/Repere-Citoyen/commit/558c0e30a8ad1c334f0cf5177596334582bffe26) 2026-12-27 — Merge pull request #315 from Repere0/feat/refus-et-titres
-- [`12d64b7`](https://github.com/Repere0/Repere-Citoyen/commit/12d64b79790ad4e77043df7100fcca5dcc1f03ea) 2026-12-27 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/refus-et-titres
-- [`8aa2c63`](https://github.com/Repere0/Repere-Citoyen/commit/8aa2c63048782e6d5b6c2796e1e9874ff0ca0d18) 2026-12-27 — Merge remote-tracking branch 'origin/main' into feat/refus-et-titres
 
