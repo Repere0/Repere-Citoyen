@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { ChevronOuvrir } from "./details";
 import { dateFr, jourParis } from "@repere/core";
 import { TRANSITION, useBureau } from "../lib/bureau";
 import { STATUT_DATES } from "../lib/elections";
@@ -14,7 +15,7 @@ import { useTheme } from "../lib/themeChoix";
 import { Details } from "./details";
 import { Entree } from "./entree";
 import { LienFleche } from "./liens-premium";
-import { enfonce, useMouvementReduit } from "./mouvement";
+import { enfonce } from "./mouvement";
 import { insecable, Page } from "./page";
 import { SectionsTexte } from "./page-texte";
 import { niveauTitre } from "./titre";
@@ -48,7 +49,7 @@ const deuxChiffres = (n: number) => String(n).padStart(2, "0");
  * (porteur, 27/12/2026 : « réduire le scrolling au max »), et le titre dit déjà le principe ou le refus. */
 export function CarteNumerotee({ n, carte, genre, icone: dessin }: { n: number; carte: CarteTexte; genre: "principe" | "refus"; icone?: Icone }) {
   const [ouvert, setOuvert] = useState(false);
-  const { bureau } = useBureau(), reduit = useMouvementReduit();
+  const { bureau } = useBureau();
   const { lien } = carte, principe = carte.principe ? textePublic("manifeste").sections[0].cartes?.[carte.principe - 1] : undefined;
   const icone: Icone | undefined = genre === "refus" ? "close" : dessin;
   return (
@@ -65,9 +66,7 @@ export function CarteNumerotee({ n, carte, genre, icone: dessin }: { n: number; 
             <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{typo(carte.titre)}</Text>
             {bureau ? <Text style={TYPO.note}>{typo(carte.resume)}</Text> : null}
           </View>
-          <View style={[{ transform: ouvert ? [{ rotate: "45deg" }] : [] }, reduit ? null : TRANSITION]}>
-            <Ionicons name="add" size={bureau ? 24 : 20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
-          </View>
+          <ChevronOuvrir ouvert={ouvert} />
         </Pressable>
       </View>
       {ouvert ? (

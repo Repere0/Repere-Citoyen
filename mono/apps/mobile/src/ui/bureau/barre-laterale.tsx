@@ -25,7 +25,7 @@ type Icone = keyof typeof Ionicons.glyphMap;
 export const ENTREES: { chemin: string; texte: string; court: string; icone: Icone; actif?: (c: string) => boolean }[] = [
   { chemin: "/", texte: "Accueil", court: "Accueil", icone: "home-outline", actif: c => c === "/" },
   { chemin: "/chez-vous", texte: "Ma commune", court: "Ma commune", icone: "location-outline" },
-  /* 09/12/2026 : comptes et recherche dans les décisions ; 10/12/2026 : mis en avant (filet, icône ambre, ADR 0018). */
+  /* 09/12/2026 : comptes et recherche dans les décisions ; 10/12/2026 : mis en avant (icône ambre, ADR 0018 ; sans filet depuis le 27/12/2026). */
   { chemin: "/explorer", texte: "Explorer les données", court: "Explorer", icone: "analytics-outline" },
   { chemin: "/qui-decide", texte: "Qui décide", court: "Qui décide", icone: "business-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", court: "Parlement", icone: "megaphone-outline" },
@@ -55,7 +55,7 @@ function Pastille({ e, chemin, icones }: { e: (typeof ENTREES)[number]; chemin: 
       aria-current={actif ? "page" : undefined} testID={`barre-${e.chemin.replace(/\W/g, "") || "accueil"}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 8, flexDirection: "row", alignItems: "center", gap: PAS * 2,
         paddingHorizontal: icones ? PAS * 3 : PAS * 2, borderRadius: RAYON.pastille, borderWidth: 1,
-        borderColor: actif ? couleurs.encre : avant ? couleurs.trait : "transparent",
+        borderColor: actif ? couleurs.encre : "transparent" /* 27/12/2026 : seule la page ouverte a un contour ; celui d'« Explorer » la faisait croire sélectionnée */,
         backgroundColor: actif || hovered ? couleurs.voile : "transparent",
         /* Micro-interaction : la pastille monte d'un pixel au survol ; rien si mouvement réduit (profil ou système). */
         transform: hovered && !pressed && !reduit ? [{ translateY: -1 }] : undefined }, TRANSITION, pressed && enfonce(true)]}>

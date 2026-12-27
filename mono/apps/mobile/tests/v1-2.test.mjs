@@ -46,6 +46,16 @@ test("icônes décoratives de l'accueil : cachées à VoiceOver avec leurs enfan
   assert.match(i, /testID="illustration-commune" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"/);
   assert.match(i, /name="search-outline" size=\{22\} color=\{D\.encre\} accessible=\{false\} importantForAccessibility="no"/);
 });
-test("libellé « Réduire les animations » : le système est déjà pris en compte", () => {
-  assert.match(lire("src/app/reglages.tsx"), /texte="Réduire les animations supplémentaires \(le système est déjà pris en compte\)"/);
+test("libellé des animations : trois mots (porteur, 27/12/2026)", () => {
+  assert.match(lire("src/app/reglages.tsx"), /texte="Moins d'animations"/);
+});
+
+/* 27/12/2026 (porteur, revue UX n° 5) : un seul dessin pour « ouvrir », le chevron bas. Tout élément qui se déplie est relu. */
+test("aucun élément à déplier ne dessine « + » ni un chevron vers la droite", () => {
+  const src = path.join(R, "src"), fautes = [];
+  for (const f of fs.readdirSync(src, { recursive: true }).map(String).filter(n => n.endsWith(".tsx"))) {
+    const s = fs.readFileSync(path.join(src, f), "utf8");
+    if (/name=\{(ouvert|on|deplie) \? "(remove|add)"|name="add"|\{ouvert \? "−" : "\+"\}|rotate: ouvert \? "90deg"/.test(s)) fautes.push(f);
+  }
+  assert.deepEqual(fautes, []);
 });

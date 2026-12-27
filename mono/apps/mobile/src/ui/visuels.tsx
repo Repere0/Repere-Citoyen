@@ -22,6 +22,7 @@ import { useApparition, useCompteur } from "./mouvement";
 import { pointEchelon } from "../lib/niveaux";
 import { enfonce } from "./mouvement";
 import { Repliable } from "./repliable";
+import { ChevronOuvrir } from "./details";
 import { nomInterco, nomPropre } from "@repere/core";
 import { de, pourcentagesVote } from "@repere/core";
 
@@ -600,7 +601,7 @@ export function Depli({ titre, children }: { titre: string; children: ReactNode 
       <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
         accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} style={({ pressed }) => [s.depli, pressed && enfonce(true)]}>
         <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500", flex: 1 }]}>{titre.replace(/ ([?!:;])/g, "\u00a0$1")}</Text>
-        <Text style={[TYPO.note, { color: couleurs.lien }]} accessibilityElementsHidden importantForAccessibility="no">{ouvert ? "−" : "+"}</Text>
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? <View style={{ gap: PAS * 2, paddingBottom: PAS * 2 }}>{children}</View> : null}
     </View>
