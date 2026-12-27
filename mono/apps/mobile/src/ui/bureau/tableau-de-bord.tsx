@@ -96,7 +96,7 @@ export function EnClair({ mot, texte }: { mot: string; texte?: string }) {
 
 type Scrutin = { n: string; d: string; t: string; dl?: string; sl?: string; dec?: { pour?: string; contre?: string; abstentions?: string } };
 
-/* LES DERNIERS VOTES (refonte desktop, porteur, 03/12/2026) : quatre lignes compactes (cinq avant « Explorer »), du plus récent au plus ancien
+/* LES DERNIERS VOTES (refonte desktop, porteur, 03/12/2026) : trois lignes au titre entier (quatre avant le 27/12/2026), du plus récent au plus ancien
    (un ordre de date, jamais d'importance, invariant 3) : la date, l'intitulé, le résultat écrit, et une barre
    pour / contre / abstention aux couleurs des votes (elles codent un fait, le mot reste écrit, invariant 7). */
 /* « L'Assemblée nationale a adopté » → « Adopté » : le même fait, en un mot, pour tenir sur la ligne. */
@@ -111,7 +111,7 @@ function DerniersVotes() {
       if (!vivant) return;
       const d = r.donnees as { scrutins?: Scrutin[]; source?: { producteur?: string; maj?: string } } | null;
       setSrc(d?.source || null);
-      setListe((d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 4));
+      setListe((d?.scrutins || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.dec).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 3));
     }).catch(() => { if (vivant) setListe(null); });
     return () => { vivant = false; };
   }, []);
@@ -130,7 +130,8 @@ function DerniersVotes() {
               <Pressable key={x.n} testID="ligne-vote" onPress={() => router.push({ pathname: "/scrutins", params: { n: x.n } })} accessibilityRole="link"
                 accessibilityLabel={`${x.dl || titreLisible(x.t)}, ${dateFr(x.d)}${x.sl ? `, ${x.sl}` : ""}`}
                 style={({ pressed }) => [{ minHeight: CIBLE + 4, gap: PAS, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2, marginHorizontal: -PAS * 2, borderRadius: RAYON.bloc - 4 }, TRANSITION, pressed && enfonce(true)]}>
-                <Text numberOfLines={1} style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
+                {/* 27/12/2026 (porteur) : jamais un titre coupé sans « Lire tout ». Il s'écrit en entier ; trois votes au lieu de quatre. */}
+                <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
                   <Text style={[TYPO.micro, { width: 84, fontVariant: ["tabular-nums"] }]}>{x.d.split("-").reverse().join("/")}</Text>
                   <View style={{ flex: 1, flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", gap: 2 }}>
@@ -250,7 +251,7 @@ function LeSaviezVous() {
     <Widget testID="widget-mot" lu={`${def.titre} : ${def.corps}`} titre="Le saviez-vous ?" source="Dictionnaire citoyen de Repère : un mot par jour."
       lien={{ texte: "Tester ses connaissances au quiz", aller: () => router.push("/quiz") }}>
       <Text style={[TYPO.section, { fontFamily: POLICE.titre }]}>{def.titre}</Text>
-      <Text style={[TYPO.corps, { color: couleurs.sourd }]} numberOfLines={3}>{def.corps}</Text>
+      <Text style={TYPO.note}>{def.corps}</Text>
     </Widget>
   );
 }

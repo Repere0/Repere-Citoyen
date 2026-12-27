@@ -13,7 +13,6 @@ import { etatFraicheur, FRAICHEUR, surFraicheur } from "../lib/donnees";
 import { useMouvementReduit } from "./mouvement";
 import { faitsAffichables, type FaitDuJour, type SourcesDuJour } from "../lib/repere-jour";
 import { enfonce } from "./mouvement";
-import { useProfil } from "../lib/profil";
 
 const ZONE_TACTILE = 44;
 const HAUTEUR_VISIBLE = 32;
@@ -44,10 +43,6 @@ export function BandeauRepere({ faits, sources, onOuvrir }: {
 }) {
   const fraiche = useFraiche();
   const reduit = useMouvementReduit();
-  const { profil } = useProfil();
-  /* 01/12/2026 (lot UX-12) : aux grands caractères, aucune limite : le fait se lit en entier (avant, 4 lignes ; le fait
-     d'un autre jour, plus long, était coupé). À 16 px, deux lignes, comme la maquette. */
-  const lignes = (profil?.tailleTexte ?? 16) >= 22 ? undefined : 2;
   const lueur = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!fraiche) { lueur.setValue(0); return undefined; }
@@ -74,9 +69,8 @@ export function BandeauRepere({ faits, sources, onOuvrir }: {
             dessous, sur deux lignes au plus, et la bulle grandit avec lui. */}
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={s.etiquette}>REPÈRE DU JOUR</Text>
-          {/* 01/12/2026 (méga-bench UX, UX-08) : à 26 px, deux lignes coupaient « a augmenté de 4 … » : le chiffre
-              disparaissait. Le nombre de lignes suit la taille du texte choisie. */}
-          <Text numberOfLines={lignes} style={s.texte}>{`${PREFIXE}${premier.f.texte}`}</Text>
+          {/* Aucune limite de lignes : le fait se lit en entier. */}
+          <Text style={s.texte}>{`${PREFIXE}${premier.f.texte}`}</Text>
         </View>
         <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
       </Animated.View>

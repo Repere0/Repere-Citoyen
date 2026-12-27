@@ -182,7 +182,7 @@ function GroupeCellule({ groupe, ouvert, onPress, censure = false }: { groupe: G
       <View style={s.celluleTete}>
         <View style={[s.groupePoint, { backgroundColor: couleurGroupe(sigle) }]} />
         {/* 26/11/2026 : un nom sans sigle connu passe sur deux lignes au lieu d'être coupé. */}
-        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }, !censure && sigle !== GROUPE_INCONNU && { flex: 0 }]} numberOfLines={2}>{etiquette}</Text>
+        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }, !censure && sigle !== GROUPE_INCONNU && { flex: 0 }]}>{etiquette}</Text>
         {/* La micro-barre sur la ligne du sigle : une ligne de moins par tuile. Nom sans sigle connu : la barre passe dessous. */}
         {!censure && sigle !== GROUPE_INCONNU ? <View style={{ flex: 1 }}><MicroBarre groupe={groupe} /></View> : null}
       </View>
@@ -226,7 +226,7 @@ function PositionsDuGroupe({ groupe, onFermer, censure = false }: { groupe: Grou
       <Pressable onPress={onFermer} accessibilityRole="button" accessibilityLabel={`Fermer les positions du groupe ${groupe.nom}`}
         style={({ pressed }) => [s.positionsTete, pressed && enfonce(true)]}>
         <View style={[s.groupePoint, { backgroundColor: couleurGroupe(sigleDuNom(groupe.nom)) }]} />
-        <Text style={[s.groupeNom, { flex: 1 }]} numberOfLines={2}>{groupe.nom}</Text>
+        <Text style={[s.groupeNom, { flex: 1 }]}>{groupe.nom}</Text>
         <Text style={s.chevron}>−</Text>
       </Pressable>
       <Text style={[s.groupeStats, { paddingHorizontal: PAS * 4 }]}>{decompteDuGroupe(groupe, false, censure)}</Text>
@@ -449,7 +449,7 @@ export default function Scrutins() {
                   style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
                   <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}{issueDuScrutin(x) ? ` · ${issueDuScrutin(x)!.libelle}` : ""}</Text>
-                  <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
+                  <Text style={s.selectionTitre}>{titreLisible(x.t)}</Text>
                 </Pressable>
               ))}
             </ScrollView>

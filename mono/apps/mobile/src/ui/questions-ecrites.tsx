@@ -113,7 +113,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
                 <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} >{x.auteur.nom || "Auteur non identifié"}</Text>
                 <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"}</Text>
                 {/* La rubrique est écrite : la recherche la lit, le lecteur doit voir pourquoi une question est sortie. */}
-                {x.rubrique || x.analyse ? <Text style={TYPO.note} numberOfLines={on ? undefined : 2}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
+                {x.rubrique || x.analyse ? <Text style={TYPO.note}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
                 <Text style={TYPO.micro}>{x.rep ? "Réponse publiée" : "Sans réponse"} · n° {x.n}</Text>
               </View>
               <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />

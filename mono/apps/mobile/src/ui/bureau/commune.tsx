@@ -250,7 +250,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                   <Text style={[TYPO.lien, { flexShrink: 1 }]}>La fiche de {vote.qui}</Text>
                 </Pressable>
               </InfoBulle>
-              <Text style={[TYPO.note, { color: couleurs.encre }]} numberOfLines={3}>{titreLisible(vote.sc.t)}</Text>
+              <Text style={[TYPO.note, { color: couleurs.encre }]}>{titreLisible(vote.sc.t)}</Text>
               <PastilleSource court source={srcVote(d, vote.sc)} />
               <Bouton texte="Comprendre ce vote" aller={() => router.push("/vote")} />
             </View>

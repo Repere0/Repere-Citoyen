@@ -124,7 +124,7 @@ function heuresDe(g: Groupe): string {
 const enClair = (g: Groupe) => {
   const clair = titreEnClair(g.titre);
   return { style: clair ? TYPO.note : TYPO.reponse, nom: clair ? `${clair}. Titre officiel : ` : "",
-    ligne: clair ? <Text testID="cal-clair" style={TYPO.reponse} numberOfLines={2}>{clair}</Text> : null };
+    ligne: clair ? <TitreDepliable testID="cal-clair" texte={clair} style={TYPO.reponse} /> : null };
 };
 /* Un agenda qui n'est pas du jour (senat.fr muet, 22/12/2026) porte sa date sur chacun de ses rendez-vous. */
 const agendaDu = (g: Groupe) => (phraseAgendaAncien(g.institution, g.source?.releve_le) ? `agenda du ${(dateFr(g.source?.releve_le) || "").replace(/ \d{4}$/, "")}` : null);

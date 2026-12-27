@@ -175,8 +175,8 @@ function CarteVote({ etiquette, nom, acteur, ligne, position, dec, date, titre, 
       </View>
       {position ? <SensVote cle={position} texte={POSITION_MOT[position]} /> : <Text style={s.legende}>Le relevé de l'Assemblée ne donne pas de position vérifiable pour ce scrutin.</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}>
-        {/* 10/12/2026 (deux écrans) : trois lignes au plus ; le titre entier est dans « Tout voir ». */}
-        <Text style={[s.legende, { flex: 1 }]} numberOfLines={3}>{date} · {titre}</Text>
+        {/* 10/12/2026 (deux écrans) : le titre en entier (27/12/2026, porteur : jamais coupé). */}
+        <Text style={[s.legende, { flex: 1 }]}>{date} · {titre}</Text>
         <PourquoiJeVois etiquette={exemple ? "l'exemple de vote" : `le vote ${de(nom)}`} couleur={D.encre} fond={D.voile}
           p={{ source: { texte: exemple ? `Assemblée nationale, scrutin n° ${VOTE.n} du ${date}` : `Assemblée nationale, scrutin du ${date}`, lien },
             calcul: "Repère affiche la position du député et le décompte tels que l'Assemblée les publie pour ce scrutin. La position n'est retenue que si les deux relevés de l'Assemblée se correspondent ; sinon, aucune position n'est affichée.",

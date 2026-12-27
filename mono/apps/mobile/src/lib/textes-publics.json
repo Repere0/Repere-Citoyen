@@ -135,7 +135,7 @@
     ],
     "sections": [
       {
-        "titre": "Nos dix refus",
+        "titre": "Nos treize refus",
         "genre": "refus",
         "cartes": [
           {
@@ -160,7 +160,7 @@
           {
             "titre": "Aucun partage par élu",
             "resume": "Repère refuse une carte à partager sur un élu ou sur son vote.",
-            "pourquoi": "Une carte sur une personne devient vite un tract. Repère n'écrit pas non plus de message tout prêt à envoyer. Vous pouvez copier le lien d'une page.",
+            "pourquoi": "Une carte sur une personne peut servir de tract. Repère n'écrit pas non plus de message tout prêt à envoyer. Vous pouvez copier le lien d'une page.",
             "principe": 3
           },
           {
@@ -192,7 +192,7 @@
           {
             "titre": "Rien pour vous faire revenir",
             "resume": "Repère refuse ce qui pousse à revenir : relances, pastilles, séries de visites, défilement sans fin.",
-            "pourquoi": "Repère n'envoie aucune notification. Il est utile quand vous avez une question, pas quand il capte votre attention.",
+            "pourquoi": "Repère n'envoie aucune notification. On y vient avec une question, et on repart avec la réponse.",
             "principe": 4
           },
           {
@@ -200,11 +200,29 @@
             "resume": "Repère refuse un fil d'actualité dont les sujets seraient choisis à la main.",
             "pourquoi": "Choisir un sujet, c'est déjà dire ce qui compte. Une liste suit une règle écrite, par exemple la date.",
             "principe": 3
+          },
+          {
+            "titre": "Aucun vote aux couleurs d'un parti",
+            "resume": "Aucune couleur de parti sur un vote, un résultat ou une carte.",
+            "pourquoi": "Une couleur de parti ferait lire un vote comme un camp. Les couleurs de groupe servent seulement à reconnaître un groupe : son badge, la pastille d'un élu, sa place dans l'hémicycle. Repère les a choisies ; ce ne sont pas des couleurs officielles.",
+            "principe": 3
+          },
+          {
+            "titre": "Rien à vendre aux collectivités",
+            "resume": "Repère ne vend rien aux collectivités qu'il documente. Pas de SaaS, pas de prestation, pas de droit de regard.",
+            "pourquoi": "Un SaaS est un logiciel vendu par abonnement : son client pourrait peser sur ce qui est montré de lui. Une subvention reste possible, sans contrepartie, et sa convention est publiée. Lever ce refus demanderait une décision écrite et publique.",
+            "principe": 6
+          },
+          {
+            "titre": "Aucun titre coupé sans suite",
+            "resume": "Aucun titre tronqué sans bouton « Lire tout ».",
+            "pourquoi": "Un titre coupé peut changer de sens. Un contrôle automatique parcourt les écrans du téléphone et de l'ordinateur avant chaque mise en ligne.",
+            "principe": 2
           }
         ]
       },
       {
-        "titre": "Un onzième point, à faire relire",
+        "titre": "Un point de plus, à faire relire",
         "paragraphes": [
           "Repère refuse aussi de retirer un fait public exact. Une erreur, elle, se corrige aussitôt et se dit.",
           "Ce point est à faire relire par un juriste avant sa publication définitive. Il ne limite aucun droit que la loi vous donne, comme le droit de réponse ou le droit d'opposition."

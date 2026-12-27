@@ -100,7 +100,7 @@ export default function Groupe() {
           <View style={{ gap: PAS * 3, marginBottom: PAS * 3 }}>
             <Question etiquette="Groupe à l'Assemblée nationale" question={titre} />
             <View style={{ flexDirection: "row" }}>
-              <StatCard valeur={String(membres.length)} libelle={membres.length > 1 ? "députés" : "député"} couleur={couleurGroupe(g)} />
+              <StatCard valeur={String(membres.length)} libelle={membres.length > 1 ? "députés" : "député"} />
             </View>
             <Text style={TYPO.micro}>Ordre alphabétique des noms de famille.</Text>
           </View>
