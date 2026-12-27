@@ -153,7 +153,7 @@ export default function Coquille() {
                 <Stack.Screen name="index" options={{ headerShown: false, title: "Repère" }} />
                 <Stack.Screen name="(onglets)" options={{ headerShown: false }} />
                 <Stack.Screen name="argent" options={{ headerShown: false }} />
-                <Stack.Screen name="vote" options={{ title: "Votre député" }} />
+                <Stack.Screen name="vote" options={{ title: "Dernier vote" }} />
                 <Stack.Screen name="scrutins" options={{ title: "Le Parlement" }} />
                 <Stack.Screen name="sources" options={{ title: LIBELLES.sources }} />
                 <Stack.Screen name="donnees-etat" options={{ title: "Couverture des données" }} />
