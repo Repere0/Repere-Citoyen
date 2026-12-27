@@ -77,3 +77,4 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Ordinateur, Ma commune** : quatre boutons noirs pleins sur un écran ; un seul devrait être l'action principale.
 - **Ordinateur** : la moitié droite reste vide sur plusieurs pages à une colonne.
 - **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique.
+- **Fonctions encore écrites avec « (e) »** : 571 élus régionaux et départementaux sur 5 873, aucun en Île-de-France (mesuré le 27 décembre). Dix départements gardent la version d'août, faute de retrouver un canton dans le Répertoire : 17, 24, 43, 52, 54, 59, 62, 67, 68 et 85. Cause visible pour huit : l'écriture du nom (« Ile » ou « Île », « oe » ou « œ », article en tête).
