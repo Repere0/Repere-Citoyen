@@ -142,5 +142,5 @@ test("quiz de page : chaque page a trois questions, tirées de ses propres mots"
   }
 });
 test("dictionnaire : l'intercommunalité ne dit plus que ses élus ne sont pas élus directement (faux à partir de 1 000 habitants)", () => {
-  assert.doesNotMatch(GLOSSAIRE["intercommunalité"].corps, /pas élus directement/); assert.match(GLOSSAIRE["intercommunalité"].corps, /1 000 habitants et plus/);
+  assert.doesNotMatch(GLOSSAIRE["intercommunalité"].corps, /pas élus directement/); assert.match(GLOSSAIRE["intercommunalité"].corps, /À partir de 1 000 habitants/);
 });

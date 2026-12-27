@@ -97,7 +97,7 @@ export const GLOSSAIRE = {
   },
   intercommunalité: {
     titre: "Intercommunalité",
-    corps: "Regroupement de communes qui exerce ensemble certaines compétences (transports, déchets, eau…). Dans les communes de 1 000 habitants et plus, ses conseillers sont élus sur le même bulletin que le conseil municipal. Dans les autres, ce sont des conseillers municipaux qui y siègent.",
+    corps: "Regroupement de communes qui exerce ensemble certaines compétences (transports, déchets, eau…). À partir de 1 000 habitants, ses conseillers sont élus sur le bulletin des municipales ; en dessous, des conseillers municipaux y siègent.",
   },
   "conseil départemental": {
     titre: "Conseil départemental",
