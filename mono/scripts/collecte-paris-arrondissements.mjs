@@ -23,6 +23,7 @@
  * moins (une partie illisible aujourd'hui garde celle d'hier, avec sa date).
  *
  * Usage (depuis mono/) : node scripts/collecte-paris-arrondissements.mjs ./data ../data/circos_bureaux_de_vote.csv */
+import { accorderFonction } from "../packages/core/src/langue.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -124,7 +125,7 @@ export function mairesParArrondissement({ entete, lignes }) {
    municipaux ; un rapprochement de Repère, dit à l'écran. La date de naissance sert ici et n'est jamais gardée. */
 export function conseilsParSecteur({ entete, lignes }, municipaux) {
   const cols = e => ({ nom: colonne(e, ["nom", "elu"], ["prenom"]), pre: colonne(e, ["prenom"]), nai: colonne(e, ["date", "naissance"]) });
-  const c = cols(entete), cSect = colonne(entete, ["secteur"]), cFon = colonne(entete, ["libelle", "fonction"]);
+  const c = cols(entete), cSexe = colonne(entete, ["code", "sexe"]), cSect = colonne(entete, ["secteur"]), cFon = colonne(entete, ["libelle", "fonction"]);
   if (c.nom < 0 || c.pre < 0 || cSect < 0) return { par: null, raison: "colonnes non reconnues : " + JSON.stringify(entete) };
   const cle = (l, k) => (k.nai >= 0 && l[k.nai] ? [l[k.nom], l[k.pre], l[k.nai]].map(x => String(x || "").trim().toUpperCase()).join("|") : null);
   const paris = new Set();
@@ -132,7 +133,7 @@ export function conseilsParSecteur({ entete, lignes }, municipaux) {
   const par = {};
   for (const l of lignes) {
     const arr = arrondissementsDe("", l[cSect]); if (!arr) continue;
-    const nom = String(l[c.nom] || "").trim(), x = cle(l, c), fonction = cFon >= 0 ? String(l[cFon] || "").trim() : "";
+    const nom = String(l[c.nom] || "").trim(), x = cle(l, c), fonction = accorderFonction((cFon >= 0 && String(l[cFon] || "").trim()) || "Conseiller d'arrondissement", cSexe >= 0 ? String(l[cSexe] || "").trim().toUpperCase() : null);
     (par[arr[0]] ||= []).push({ tri: nom, v: { nom: `${String(l[c.pre] || "").trim()} ${nom}`.trim(), ...(fonction ? { fonction } : {}), ...(x && paris.has(x) ? { conseil_de_paris: true } : {}) } });
   }
   const n = Object.keys(par).length;

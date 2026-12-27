@@ -165,7 +165,7 @@ export default function QuiDecide() {
             lieu: partagee ? `${liste.length} circonscriptions` : n.lieu,
             note: partagee ? `${d.nomCommune} est partagée entre plusieurs circonscriptions. Repère ne peut pas dire lequel de ces députés est le vôtre sans votre adresse, que Repère ne demande pas.` : undefined,
             pied: partagee ? <ChoixCirconscription personnes={liste}
-                ouvrirFiche={p => router.push({ pathname: "/elu", params: { nom: p.nom, role: p.role || "Député", echelon: "france", niveau: n.niveau, institution: n.institution, lieu: `${ordinal(p.circo)} circonscription` } })} />
+                ouvrirFiche={p => router.push({ pathname: "/elu", params: { nom: p.nom, role: p.fonction || "Député(e)", echelon: "france", niveau: n.niveau, institution: n.institution, lieu: `${ordinal(p.circo)} circonscription` } })} />
               : n.personne && r.votesLus ? (
               /* Le vote affiche est le plus recent depuis le 07/10/2026 (ordreDesFaits,
                  @repere/core : date, puis numero de scrutin). On dit quand meme sa

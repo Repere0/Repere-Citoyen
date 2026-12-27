@@ -38,9 +38,9 @@ test("ADR 0020 (remplace C9) : aucune couleur d'échelon n'est une couleur de vo
   for (const [nom, hex] of Object.entries(ECHELONS)) assert.ok(!votes.includes(hex.toLowerCase()), `${nom} ${hex} est une couleur de vote`);
 });
 
-test("C10 : « Calendrier » dans la barre d'onglets, « Le calendrier » en titre de l'écran", async () => {
+test("C10 : « Calendrier » dans la barre d'onglets, et en titre de l'écran (27/12/2026)", async () => {
   const s = lire("app/(onglets)/_layout.tsx");
-  assert.match(s, /name="a-venir" options=\{\{ title: LIBELLES\.calendrier, tabBarLabel: etiquette\(LIBELLES\.calendrierOnglet\)/);
+  assert.match(s, /name="a-venir" options=\{\{ title: LIBELLES\.calendrierOnglet, tabBarLabel: etiquette\(LIBELLES\.calendrierOnglet\)/);
   assert.equal((await import("../../../packages/core/src/libelles.js")).LIBELLES.calendrierOnglet, "Calendrier");
 });
 

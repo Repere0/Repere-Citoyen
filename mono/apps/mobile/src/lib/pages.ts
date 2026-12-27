@@ -11,7 +11,7 @@ export const PAGES: Page[] = [
   { chemin: "/explorer", titre: "Explorer les données", detail: "Comptes par exercice, recherche dans les décisions", cles: "explorer donnees comparer budget comptes deliberations votes graphique", icone: "analytics-outline" },
   { chemin: "/qui-decide", titre: "Qui décide", detail: "Commune, intercommunalité, département, région", cles: "qui decide competences echelons departement region intercommunalite ecole college lycee dechets poubelles transports permis construire police aides sociales rsa", icone: "business-outline" },
   { chemin: "/scrutins", titre: "Le Parlement", detail: "Les votes de l'Assemblée nationale", cles: "parlement assemblee scrutins votes deputes", icone: "megaphone-outline" },
-  { chemin: "/a-venir", titre: "Le calendrier", detail: "Les séances annoncées", cles: "calendrier agenda seances semaine", icone: "calendar-outline" },
+  { chemin: "/a-venir", titre: "Calendrier", detail: "Les séances annoncées", cles: "calendrier agenda seances semaine", icone: "calendar-outline" },
   { chemin: "/semaine", titre: "Cette semaine", detail: "Ce qui a été publié ces 7 derniers jours", cles: "semaine briefing publications", icone: "newspaper-outline" },
   { chemin: "/presidentielle-2027", titre: "Présidentielle 2027", detail: "Comprendre, voter, vérifier", cles: "presidentielle election 2027 president voter institutions", icone: "flag-outline" },
   { chemin: "/candidats", titre: "Candidats déclarés", detail: "Liste non officielle, avec ses sources", cles: "candidats declares parrainages liste officielle conseil constitutionnel 2027", icone: "people-outline" },

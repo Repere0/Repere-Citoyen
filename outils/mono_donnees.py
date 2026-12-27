@@ -84,6 +84,8 @@ def lire_acteur(a):
         if not uid:                                   continue
         yield ("%s-%s" % (lieu["numDepartement"], lieu["numCirco"]),
                {"prenom": ident.get("prenom", ""), "nom": ident.get("nom", ""),
+                # 27/12/2026 (porteur, ADR 0046) : la civilite publiee par l'Assemblee accorde la fonction ; elle-meme n'est pas gardee.
+                "fonction": {"M.": "Député", "Mme": "Députée"}.get(str(ident.get("civ") or "").strip(), "Député(e)"),
                 "acteurRef": uid, "dateDebut": m.get("dateDebut"),
                 "legislatures": legislatures})
 

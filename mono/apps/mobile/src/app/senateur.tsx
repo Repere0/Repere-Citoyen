@@ -6,9 +6,9 @@
  * Ce qu'elle ne montre jamais : un nombre de travaux, une présence ou une absence, un patrimoine, un rang (invariants
  * 3 et 8). « Voir plus » ne dit pas combien il en reste. Le fichier du sénateur n'est demandé qu'à l'ouverture. */
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { dateFr, de, jourParis } from "@repere/core";
+import { nomPropre, dateFr, de, jourParis } from "@repere/core";
 import { useBureau } from "../lib/bureau";
 import { AideTerme } from "../ui/aide-terme";
 import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
@@ -62,6 +62,9 @@ export default function FicheSenateur() {
     }).catch(() => {});
     return () => { vivant = false; };
   }, [mat]);
+
+  /* L'adresse porte un matricule, pas un nom : le titre de l'onglet vient de la fiche lue. */
+  useEffect(() => { if (Platform.OS === "web" && fiche?.senateur) document.title = `${nomPropre([fiche.senateur.prenom, fiche.senateur.nom].filter(Boolean).join(" "))} - Repère`; }, [fiche]);
 
   const parCat = useMemo(() => {
     const ordre = ix ? ix.categories.map(c => c.cat) : ["textes", "rapports", "enquetes", "questions"];

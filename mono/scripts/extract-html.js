@@ -24,6 +24,7 @@
  *
  * Usage : node scripts/extract-html.js [chemin/app.html] [dossier/sortie]
  */
+import { accorderFonction } from "../packages/core/src/langue.js";
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
@@ -474,7 +475,7 @@ function rangFonction(lib) {
   const f = String(lib || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/-/g, " ");
   const exec = f.indexOf("organe executif") !== -1;
   if (f.indexOf("president") === 0) return exec ? 1 : 0;
-  const m = /^(\d+)\s*(?:er|ere|eme|e)?\s+vice/.exec(f);
+  const m = /^(\d+)\s*(?:er|re|ere|eme|e)?\s+vice/.exec(f);
   if (m) return 100 + parseInt(m[1], 10);
   if (f.indexOf("vice") !== -1) return exec ? 700 : 600;
   if (exec) return 800;
@@ -487,7 +488,7 @@ function rangFonction(lib) {
 function personneDe(RNE, ligne, dateIdx) {
   return {
     nom: [(RNE.p || [])[ligne[0]], (RNE.n || [])[ligne[1]]].filter(Boolean).join(" ") || "Nom non renseigné",
-    fonction: (RNE.f || [])[ligne[2]] || "",
+    fonction: accorderFonction((RNE.f || [])[ligne[2]] || "", null), /* bloc figé : il ne dit pas qui est une femme */
     debut: (dateIdx != null && dateIdx >= 0 && RNE.d) ? (RNE.d[dateIdx] || null) : null,
   };
 }
@@ -524,13 +525,15 @@ export function dateIso(t) {
   m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);
   return m ? m[3] + "-" + m[2] + "-" + m[1] : null;
 }
-const personneReleve = p => ({ nom: (p && p.nom) || "Nom non renseigné", fonction: (p && p.fonction) || "", debut: dateIso(p && p.debut) });
+/* `defaut` : une ligne sans fonction publiée est celle d'un membre du conseil, puisque la table est celle de ses conseillers. */
+const personneReleve = defaut => p => ({ nom: (p && p.nom) || "Nom non renseigné", fonction: accorderFonction((p && p.fonction) || defaut, p && p.sexe), debut: dateIso(p && p.debut) });
+const DEFAUT = { epci: "Conseiller communautaire", cd: "Conseiller départemental", cr: "Conseiller régional" };
 const parRang = (a, b) => rangFonction(a.fonction) - rangFonction(b.fonction);
 const exemples = (l, n = 5) => l.slice(0, n).join(", ") + (l.length > n ? ", ..." : "");
 
 export function intercoReleve(e) {
   if (!e || e.multiple || !Array.isArray(e.delegues) || !e.delegues.length) return null;
-  return { nom: e.epci || null, delegues: e.delegues.map(personneReleve).sort(parRang) };
+  return { nom: e.epci || null, delegues: e.delegues.map(personneReleve(DEFAUT.epci)).sort(parRang) };
 }
 
 /* cn : RNE.cn (noms) ; dcan : RNE.depcan[dep] (index de canton du bloc) ; releves : lignes du releve pour ce
@@ -552,7 +555,7 @@ export function conseilDepartementalReleve(cn, dcan, releves) {
     const i = k && !doublons.has(k) ? parNom.get(k) : undefined;
     if (i === undefined) { nonRetrouves.add(p.canton_nom || "(sans nom)"); continue; }
     vus.add(i);
-    conseil.push({ ...personneReleve(p), canton: i });
+    conseil.push({ ...personneReleve(DEFAUT.cd)(p), canton: i });
   }
   const sansElu = cantons.filter(i => !vus.has(i)).map(i => cn[i] || "(sans nom)");
   const raisons = [];
@@ -572,7 +575,7 @@ export function conseilRegionalReleve(bloc, releves) {
   if (!Array.isArray(releves) || !releves.length) return { garde: "absent du relevé" };
   const avant = (bloc || []).length;
   if (avant && releves.length < avant / 2) return { garde: "relevé maigre (" + releves.length + " élus, " + avant + " dans la version du 11/08)" };
-  return { elus: releves.map(personneReleve).sort(parRang) };
+  return { elus: releves.map(personneReleve(DEFAUT.cr)).sort(parRang) };
 }
 
 function releveElusLocaux() {

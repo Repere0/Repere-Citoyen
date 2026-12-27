@@ -139,7 +139,7 @@ export default function ChezVous() {
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
               {depIndex ? (
                 <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
-                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
+                  <Text style={[TYPO.micro, { color: couleurs.encre }]}>{`${LIBELLES.maCommune} · ${depIndex.nom}`}</Text>
                 </View>
               ) : null}
               <DatePublication badge />
@@ -234,7 +234,7 @@ export default function ChezVous() {
           {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
 
           {/* QUI DÉCIDE, À CHAQUE NIVEAU : les deux élus les plus proches, puis toute la chaîne à un geste. */}
-          <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
+          <Decideurs fonctionDepute={vote ? deputeParNom(r.deputes, vote.qui)?.fonction : undefined} maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />

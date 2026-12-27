@@ -25,13 +25,13 @@ test("la dernière année complète, budget primitif seul ; une année à 16 uni
   assert.equal(r.exercice, 2023); assert.deepEqual(r.unites["5"], { fonctionnement: 100, investissement: 7, total: 107 }); assert.equal(Object.keys(r.unites).length, 17);
   assert.deepEqual(r.ecartees, [2024]); assert.equal(budgetsParUnite([L("Mairie 5ème", 1)]), null);
 });
-test("conseils : par secteur, ordre alphabétique, fonction telle quelle, Conseil de Paris par nom ET date de naissance ; la date n'est pas gardée", () => {
+test("conseils : par secteur, ordre alphabétique, fonction accordée, Conseil de Paris par nom ET date de naissance ; la date n'est pas gardée", () => {
   const T = "Libellé du secteur;Nom de l'élu;Prénom de l'élu;Date de naissance;Libellé de la fonction";
   const c = lireCsv([T, ...Array.from({ length: 16 }, (_, i) => `Paris ${i + 5}Eme Secteur;MAIRE${i + 5};A;01/01/1960;Maire d'arrondissement`),
     "Paris 1Er Secteur;ZED;Bea;02/02/1970;", "Paris 1Er Secteur;ABEL;Cy;03/03/1980;Maire d'arrondissement", "Lyon 5Eme Secteur;X;Y;01/01/1990;"].join("\n"));
   const cp = lireCsv(["Code de la commune;Nom de l'élu;Prénom de l'élu;Date de naissance", "75056;ZED;Bea;02/02/1970", "75056;ABEL;Cy;09/09/1999", "77288;MAIRE5;A;01/01/1960"].join("\n"));
   const r = conseilsParSecteur(c, cp);
-  assert.deepEqual(r.par["1"], [{ nom: "Cy ABEL", fonction: "Maire d'arrondissement" }, { nom: "Bea ZED", conseil_de_paris: true }]);
+  assert.deepEqual(r.par["1"], [{ nom: "Cy ABEL", fonction: "Maire d'arrondissement" }, { nom: "Bea ZED", fonction: "Conseiller(ère) d'arrondissement", conseil_de_paris: true }]);
   assert.equal(Object.keys(r.par).length, 17); assert.ok(!/19[6-9]0/.test(JSON.stringify(r.par)));
   assert.equal(conseilsParSecteur(lireCsv(T + "\nParis 5Eme Secteur;A;B;01/01/1960;"), cp).par, null, "moins de 17 secteurs : rien");
 });

@@ -29,7 +29,7 @@ export const ENTREES: { chemin: string; texte: string; court: string; icone: Ico
   { chemin: "/explorer", texte: "Explorer les données", court: "Explorer", icone: "analytics-outline" },
   { chemin: "/qui-decide", texte: "Qui décide", court: "Qui décide", icone: "business-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", court: "Parlement", icone: "megaphone-outline" },
-  { chemin: "/a-venir", texte: "Le calendrier", court: "Calendrier", icone: "calendar-outline" },
+  { chemin: "/a-venir", texte: "Calendrier", court: "Calendrier", icone: "calendar-outline" },
   { chemin: "/quiz", texte: "Quiz", court: "Quiz", icone: "school-outline" },
   { chemin: "/outils", texte: "Démarches", court: "Démarches", icone: "apps-outline" },
 ];

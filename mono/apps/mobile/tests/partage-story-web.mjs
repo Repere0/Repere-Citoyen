@@ -170,7 +170,7 @@ else console.log("note  repere-du-jour : aucun fait ce jour, pas de carte");
 /* 03/12/2026 (porteur, hotfix partage V1.2) : la carte budget revient (BudgetStory, chiffre clé et jauge). */
 await p.goto(BASE + "/finances#meaux", { waitUntil: "networkidle" });
 await p.waitForTimeout(1500);
-if (await p.getByRole("button", { name: /^Partager : Où va l'argent/ }).count()) await controler("budget");
+if (await p.getByRole("button", { name: /^Partager : Budget/ }).count()) await controler("budget");
 else console.log("note  budget : pas de comptes publiés pour Meaux, pas de carte");
 
 /* 23/12/2026 (porteur) : chaque projet aidé a sa carte. */

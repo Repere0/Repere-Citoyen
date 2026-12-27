@@ -42,7 +42,7 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   await onglet.click(); await page.waitForTimeout(1200);
   ok(new URL(page.url()).pathname === "/outils", `l'onglet ouvre /outils (${new URL(page.url()).pathname})`);
   const t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-  ok(t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
+  ok(/Services publics\s*\n+\s*Démarches/i.test(t) && !t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
   for (const c of ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"])
     ok(t.toLowerCase().includes(c.toLowerCase()), `catégorie « ${c} » affichée`);
   /* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : trois entrées, un thème par ligne qui nomme ses services,

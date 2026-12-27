@@ -28,7 +28,7 @@ test("la population nommée redonne le montant par habitant publié (division br
 
 test("la phrase des dépenses par habitant porte la population du calcul", () => {
   const p = phraseDepensesParHabitant("Melun", "2025", 2495, melun2025);
-  assert.match(p, /2 495 € par habitant/);
+  assert.match(p, /2\u00a0495 € par habitant/, "espace insécable : le nombre ne se coupe pas");
   assert.match(p.replace(/[  ]/g, " "), /43 919 habitants/, `la phrase ne dit pas la population du calcul : ${p}`);
 });
 

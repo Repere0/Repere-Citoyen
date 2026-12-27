@@ -10,7 +10,7 @@
  * demande (lib/memoire.ts, inchangé). Sur mobile natif : aucun effet. */
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { usePathname } from "expo-router";
+import { useGlobalSearchParams, usePathname } from "expo-router";
 import { departementDe, estParis, inseeDepuisHash, PARIS, slugUnite, tableSlugs, titreOnglet, uniteDeLAncre } from "@repere/core";
 import { chargerCommunesBeta } from "./donnees";
 import { arrondissementCourant, choisirArrondissement } from "./arrondissement";
@@ -47,6 +47,7 @@ export function anneeDuLien(): string | null {
 function Pont() {
   const { choix, choisir } = useSelection();
   const chemin = usePathname();
+  const { nom, g, chambre } = useGlobalSearchParams<{ nom?: string; g?: string; chambre?: string }>();
   const [communes, setCommunes] = useState<Record<string, string> | null>(null);
   const [table, setTable] = useState<Table | null>(null);
   /* La commune demandée par le « # » et pas encore appliquée : l'écriture attend, sinon une commune gardée sur
@@ -99,7 +100,7 @@ function Pont() {
     return () => clearTimeout(t);
   }, [choix, chemin, table, relance]);
 
-  useEffect(() => { document.title = titreOnglet(chemin, choix?.nom); }, [chemin, choix]);
+  useEffect(() => { document.title = titreOnglet(chemin, choix?.nom, { nom, g, chambre }); }, [chemin, choix, nom, g, chambre]);
   return null;
 }
 

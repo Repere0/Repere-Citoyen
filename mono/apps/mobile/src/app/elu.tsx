@@ -88,7 +88,7 @@ export default function Elu() {
     let vivant = true;
     chargerDeputes().then(r => {
       const f = r.donnees as { deputes: Record<string, unknown>; source: { producteur: string; licence: string; url?: string; releve_le: string } } | null, d = f ? deputeParNom(f as never, nom) : null;
-      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
+      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom, fonction: d.fonction }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
     }, () => {});
     return () => { vivant = false; };
   }, [sansCommune, nom]);
@@ -107,11 +107,13 @@ export default function Elu() {
       const niveauDate = depute ? niveauDuDepute(niveau, r.deputes, nom) : niveau;
       const debutMandat = debutDeMandat(niveauDate, r.deputes && r.deputes.source);
       const parcours = niveauDate && niveauDate.echelon === "france" ? legislaturesDepute(niveauDate.personne, r.deputes && r.deputes.source) : { etat: "absent" as const };
-      const libelleRole = [p.role, p.lieu].filter(Boolean).join(" · ");
       /* La cle de la photo (D27) : l'identifiant de l'Assemblee pour un depute (nom complet
          identique dans deputes.json), « M » + INSEE pour le maire de la commune choisie. */
       const entreeDepute = depute ? deputeParNom(r.deputes, nom) : null;
       const refDepute = entreeDepute?.ref;
+      /* 27/12/2026 (porteur, ADR 0046) : la fonction accordée vient du fichier des députés, jamais de l'adresse (un ancien lien dit « Député » pour tous). */
+      const role = entreeDepute ? entreeDepute.fonction : p.role;
+      const libelleRole = [role, p.lieu].filter(Boolean).join(" · ");
       /* 07/11/2026 : la photo d'un député est rangée par SON département (clé « 94-10 »), pas par
          celui de la commune choisie : une fiche ouverte depuis un groupe la cherchait au mauvais endroit. */
       const depPhoto = entreeDepute ? entreeDepute.dep : r.d.dep;
@@ -144,7 +146,7 @@ export default function Elu() {
               </View>
               <CreditDe dep={depPhoto} cle={clePhoto} />
             </View>
-            {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée(?! ou)/.test(p.role || "") ? "Députée" : /^Député(?!e)/.test(p.role || "") ? "Député" : "Députée ou député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
+            {depute ? <Text style={TYPO.corps} testID="role-depute">{entreeDepute?.fonction ?? "Député(e)"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
             {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
                le repertoire des elus sinon), avec la source. */}
             {depute

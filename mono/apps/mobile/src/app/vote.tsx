@@ -13,7 +13,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { Pressable } from "react-native";
-import {
+import { accordElu,
   CONSTITUTION_45_URL, dateFr, ETAPES_LOI, etapeDuScrutin, ligneScrutin, motPosition,
   phraseCirconscription, phraseDenominateurVote, phrasePosition, POSITION_NON_PORTEE, procedure,
   repartitionVote, titreLisible, MOTS, chaineDecision, copieVoteVide, ETAT_VOTE, dossierDuScrutin, dossierReleve, etapesDuScrutin,
@@ -57,7 +57,10 @@ export default function Vote() {
       const vote: FaitVote | undefined = d.dernierVote;
       /* Commune partagée : le vote affiché est celui d'un exemple, pas « votre » député (invariant 3). */
       const partagee = d.nbCircos > 1;
-      const entete = <Question etiquette={partagee ? "Un député de votre commune" : "Votre député"} question={partagee ? "Qu'a voté un député de votre commune ?" : "Qu'a voté votre député ?"} />;
+      /* 27/12/2026 (ADR 0046) : accordé quand on sait de qui on parle ; sans vote lu, le mot générique. */
+      const fonction = vote ? (deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)") : "Député", mot0 = fonction.toLowerCase();
+      const un = fonction === "Députée" ? "une" : fonction === "Député" ? "un" : "un(e)";
+      const entete = <Question etiquette={partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`} question={partagee ? `Qu'a voté ${un} ${mot0} de votre commune ?` : `Qu'a voté votre ${mot0} ?`} />;
       if (!r.votesLus) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
       if (!r.votesFiables) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_INCOHERENT)} /></Page>;
       /* Un seul endroit décide du texte du vide : @repere/core (votesVides.js). */
@@ -87,7 +90,7 @@ export default function Vote() {
       return (
         <>
         <Page>
-          <Stack.Screen options={{ title: partagee ? "Un député de votre commune" : "Votre député", headerRight: () => <BoutonCopierLien icone /> }} />
+          <Stack.Screen options={{ title: partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`, headerRight: () => <BoutonCopierLien icone /> }} />
           {entete}
           {/* L'en-tête compact : le même avatar que sur la fiche (ui/avatar) ; une photo affichée a son
               crédit juste sous l'en-tête (D27). Nom, groupe, circonscription, date du scrutin.
@@ -176,11 +179,11 @@ export default function Vote() {
           </Volet> : null}
 
           {/* POURQUOI C'EST « VOTRE » DEPUTE */}
-          <Volet carte echelon="france" titre={d.nbCircos > 1 ? "Pourquoi ce député est pris en exemple" : "Pourquoi c'est votre député"}>
+          <Volet carte echelon="france" titre={d.nbCircos > 1 ? `Pourquoi ${fonction === "Députée" ? "cette députée est prise en exemple" : fonction === "Député" ? "ce député est pris en exemple" : "cet exemple"}` : `Pourquoi c'est votre ${mot0}`}>
             <Frise etiquette="De votre commune à l'Assemblée" jalons={[
               { cle: "c", titre: d.nomCommune, texte: "Votre commune.", echelon: "ville" },
               { cle: "ci", titre: `${vote.circo === 1 ? "1re" : vote.circo + "e"} circonscription${depIndex ? " · " + depIndex.nom : ""}`, texte: "Le territoire qui élit un député. Il regroupe plusieurs communes, ou une partie d'une grande ville.", echelon: "france" },
-              { cle: "d", titre: vote.qui, texte: "Élu par les électeurs de cette circonscription.", echelon: "france", actif: true },
+              { cle: "d", titre: vote.qui, texte: `${accordElu(fonction)} par les électeurs de cette circonscription.`, echelon: "france", actif: true },
               { cle: "an", titre: "Assemblée nationale", texte: "Au plus 577 députés y votent les lois et le budget de l'État, selon l'article 24 de la Constitution.", echelon: "france" },
             ]} />
             <PastilleSource source={{ producteur: "Constitution du 4 octobre 1958, article 24", court: "Constitution, art. 24", url: CONSTITUTION_45_URL }} />

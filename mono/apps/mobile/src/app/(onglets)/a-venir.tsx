@@ -348,7 +348,7 @@ export default function AVenir() {
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir" /></DroiteEnTete> }} />
+          <Stack.Screen options={{ title: LIBELLES.calendrierOnglet, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrierOnglet} chemin="a-venir" /></DroiteEnTete> }} />
           {/* En-tête compact (porteur, 09/11/2026) : le titre, une ligne qui dit que l'agenda est national,
               puis directement la frise des jours. */}
           {/* 16/12/2026 (brief UI/UX, chantier 2) : un titre et une ligne ; « Ce qui a été publié cette semaine » descend avec

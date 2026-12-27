@@ -228,8 +228,8 @@ async function texteApp(nav, { nom }) {
     }
     /* Qui décide et Le calendrier sont des onglets (13/10/2026) : retour par la barre basse. */
     /* 16/11/2026 : « Où va cet argent ? » ouvre l'onglet Finances (fusion de /argent). */
-    if (action === "Qui décide" || action === "Calendrier" || /argent/.test(action)) await p.getByText("Aujourd'hui", { exact: true }).last().click();
-    else await p.getByRole("button", { name: "Revenir à l'écran Aujourd'hui" }).last().click();
+    if (action === "Qui décide" || action === "Calendrier" || /argent/.test(action)) await p.getByText("Ma commune", { exact: true }).last().click();
+    else await p.getByRole("button", { name: "Revenir à l'écran Ma commune" }).last().click();
     await p.waitForTimeout(500);
   }
   await c.close();

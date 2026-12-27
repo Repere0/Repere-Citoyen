@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import { estParis, ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, troisChiffres, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
+import { LIBELLES, nomInterco, accordElu, estParis, ordinal, phraseAdjoints, dateFr, de, departementDeIndex, datePublication, nomPropre, parHabitant, phrasePosition, repartitionDepenses, troisChiffres, texteDe, titreLisible  , financementProjet, montantCourt, extraitIntitule, population as populationExercice } from "@repere/core";
 import { BOUTON, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { Segments } from "../../lib/composants";
 import type { EtatCommune } from "../../lib/useCommune";
@@ -152,20 +152,20 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
         {/* 1. QUI */}
         <Panneau nu statique testID="panneau-qui">
           <View>
-            <Text style={TYPO.etiquette}>{[depIndex && depIndex.nom, depIndex && depIndex.region].filter(Boolean).join(" · ")}</Text>
+            <Text style={TYPO.etiquette}>{[LIBELLES.maCommune, depIndex && depIndex.nom].filter(Boolean).join(" · ")}</Text>
             <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
             <DateDonnee quoi="Publication Repère" date={datePublication(r.index)} testID="date-donnee" />
             {/* 09/12/2026 (porteur, lot 2 de la V2) : population et chômage au sens du recensement, la France entière à côté. */}
             {choix ? <ContexteCommune code={choix.insee} france populationComptes={d.exercice ? populationExercice(d.exercice.ex) : null} /> : null}
           </View>
-          <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
+          <Decideurs fonctionDepute={vote ? deputeParNom(r.deputes, vote.qui)?.fonction : undefined} maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
           <View style={{ gap: PAS * 2 }}>
             {/* La phrase des adjoints vient de @repere/core (une seule écriture, invariants.test.mjs « même vérité »). */}
             {typeof d.fiche?.adjoints === "number" && maire ? <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}><Segments s={phraseAdjoints(d.fiche.adjoints, nomPropre(maire))} /></Text> : null}
-            {agglo ? <View style={{ flexDirection: "row", alignItems: "center", gap: PAS, flexWrap: "wrap" }}><Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>Intercommunalité : {agglo}.</Text><InfoBulle mot="intercommunalité" /></View> : null}
+            {agglo ? <View style={{ flexDirection: "row", alignItems: "center", gap: PAS }}><Text style={[TYPO.reponse, { fontFamily: POLICE.texte, flexShrink: 1 }]}>Intercommunalité : {nomInterco(agglo)}.</Text><InfoBulle mot="intercommunalité" /></View> : null}
             <PastilleSource court nom="Élus" source={srcElus(r.srcElus)} />
           </View>
           <Bouton texte="Qui décide quoi chez moi" aller={() => router.push("/qui-decide")} />
@@ -241,13 +241,13 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
               <Text style={[TYPO.reponse, { fontFamily: POLICE.texte }]}>Le {dateFr(vote.sc.d)}, {texteDe(phrasePosition(vote.position, vote.qui))}</Text>
               {/* Le « Wikipédia effect » (porteur, 03/12/2026, décision 8) : le nom du député mène à sa fiche ; au survol, un
                   aperçu (circonscription, groupe), tiré des mêmes données. */}
-              <InfoBulle texte={[vote.circo ? `Élu dans la ${ordinal(vote.circo)} circonscription${depIndex ? ` (${depIndex.nom})` : ""}` : "Député", groupeDe(vote.ref, groupes) ? `groupe ${groupeDe(vote.ref, groupes)}` : null].filter(Boolean).join(", ") + "."}>
-                <Pressable testID="lien-depute" accessibilityRole="link" accessibilityLabel={`Voir la fiche de ${vote.qui}`}
-                  onPress={() => router.push({ pathname: "/elu", params: { nom: vote.qui, role: "Député", echelon: "france", niveau: "Parlement", institution: "Assemblée nationale", lieu: vote.circo ? `${ordinal(vote.circo)} circonscription` : "" } })}
+              <InfoBulle texte={[vote.circo ? `${accordElu(deputeParNom(r.deputes, vote.qui)?.fonction)} dans la ${ordinal(vote.circo)} circonscription${depIndex ? ` (${depIndex.nom})` : ""}` : deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)", groupeDe(vote.ref, groupes) ? `groupe ${groupeDe(vote.ref, groupes)}` : null].filter(Boolean).join(", ") + "."}>
+                <Pressable testID="lien-depute" accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(vote.qui)}`}
+                  onPress={() => router.push({ pathname: "/elu", params: { nom: vote.qui, role: deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)", echelon: "france", niveau: "Parlement", institution: "Assemblée nationale", lieu: vote.circo ? `${ordinal(vote.circo)} circonscription` : "" } })}
                   style={({ pressed }) => [{ minHeight: CIBLE, maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: PAS * 2 }, pressed && enfonce(true)]}>
                   <Ionicons name="person-circle-outline" size={18} color={couleurs.accent} accessible={false} importantForAccessibility="no" />
                   {/* 09/12/2026 : la colonne s'est resserrée (budget élargi) ; le nom passe à la ligne au lieu de déborder. */}
-                  <Text style={[TYPO.lien, { flexShrink: 1 }]}>La fiche de {vote.qui}</Text>
+                  <Text style={[TYPO.lien, { flexShrink: 1 }]}>La fiche {de(vote.qui)}</Text>
                 </Pressable>
               </InfoBulle>
               <Text style={[TYPO.note, { color: couleurs.encre }]}>{titreLisible(vote.sc.t)}</Text>

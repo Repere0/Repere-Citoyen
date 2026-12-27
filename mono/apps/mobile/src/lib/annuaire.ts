@@ -6,7 +6,7 @@
  * chaque fichier en mémoire pour la session. */
 import { chargerComptesRegions, chargerDeputes, chargerElusRegion, chargerIndex, ETATS } from "./donnees";
 import type { Fiche } from "../types/annuaire";
-import { departementDeIndex } from "@repere/core";
+import { fonctionDepute, departementDeIndex } from "@repere/core";
 
 /* Les 14 régions dont l'exécutif est publié : les fichiers de data/elus-regions/. */
 export const REGIONS = ["01", "04", "11", "24", "27", "28", "32", "44", "52", "53", "75", "76", "84", "93"];
@@ -34,7 +34,7 @@ export function construire(
   for (const [cle, d] of Object.entries(deputes.deputes || {})) {
     const [code, circo] = cle.split("-");
     liste.push({
-      id: "dep-" + cle, nom: `${d.prenom} ${d.nom}`, fonction: "Député", lieu: `${nomDep(code)}, ${rang(circo)} circonscription`,
+      id: "dep-" + cle, nom: `${d.prenom} ${d.nom}`, fonction: fonctionDepute(d), lieu: `${nomDep(code)}, ${rang(circo)} circonscription`,
       depuis: d.dateDebut || "", producteur: sourceDeputes.producteur || "", licence: sourceDeputes.licence || "",
       maj: sourceDeputes.releve_le || "", url: sourceDeputes.url || "",
       /* 07/11/2026 : l'identifiant de l'Assemblée et le département du député, pour joindre
@@ -46,7 +46,7 @@ export function construire(
     if (!r || !r.elus) continue;
     const src = r.source || {};
     r.elus.forEach((e, i) => liste.push({
-      id: `reg-${r.code}-${i}`, nom: e.nom, fonction: e.fonction, lieu: `Région ${noms[r.code] || r.code}`,
+      id: `reg-${r.code}-${i}`, nom: e.nom, fonction: e.fonction || "Conseiller(ère) régional(e)", lieu: `Région ${noms[r.code] || r.code}`,
       depuis: e.debut || "", producteur: src.producteur || "", licence: src.licence || "", maj: src.maj || "", url: src.url || "",
     }));
   }

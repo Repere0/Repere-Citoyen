@@ -18,7 +18,9 @@
  * reste : c'est une etiquette de contenu, comme « Ce qui se passe prochainement »
  * sur le site, pas le nom de l'ecran. */
 export const LIBELLES = Object.freeze({
+  /* L'ancien site seulement. Dans l'application, l'onglet est « Ma commune » (porteur, 27/12/2026 ; docs/VOCABULAIRE.md) : le contenu est une commune, pas un jour. */
   aujourdhui: "Aujourd'hui",
+  maCommune: "Ma commune",
   decide: "Ce qui a été décidé",
   qui: "Qui décide",
   argent: "Où va l'argent",

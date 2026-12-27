@@ -19,7 +19,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
-import { mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
+import { fonctionDepute, mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
 import { chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
 import { Bouton, Carte, Texte, Vide } from "../lib/composants";
 import { useCommuneChoisie } from "../lib/useCommune";
@@ -81,7 +81,7 @@ type Index = { departements: { code: string; nom?: string }[]; agregats?: unknow
 type Argent = { nom: string; an: string; depenses: number; pop: number | null; avant: { an: string; depenses: number } | null; repartition: { sal: number; inv: number; aut: number } | null };
 /* D21 : le dernier vote publie du depute de la commune retenue. « partagee » : la commune
    est sur plusieurs circonscriptions, le depute depend de l'adresse (aucun n'est choisi). */
-type VoteVu = { depute: string; acteur: string; circo: number; position: string; d: string; t: string; dec?: Record<string, string>; lien?: string } | { partagee: number };
+type VoteVu = { depute: string; fonction: string; acteur: string; circo: number; position: string; d: string; t: string; dec?: Record<string, string>; lien?: string } | { partagee: number };
 
 /* V13 bloc C : une barre empilee, en vues (aucune bibliotheque). Trois gris de la palette
    sombre, jamais une couleur d'echelon ni de groupe (invariant 7) ; la legende en toutes
@@ -407,7 +407,7 @@ export default function Accueil() {
           if (d && d.acteurRef) {
             const tries = [...cat.scrutins].sort((a: { d: string; n: string }, b: { d: string; n: string }) => (b.d + b.n.padStart(6, "0")).localeCompare(a.d + a.n.padStart(6, "0")));
             const sc = tries.find((x: { n: string }) => POSITION_MOT[positionSur(pos, d.acteurRef, x.n) as string]);
-            if (sc) vu = { depute: [d.prenom, d.nom].filter(Boolean).join(" ") || d.nom, acteur: d.acteurRef, circo: Number(circos[0]), position: positionSur(pos, d.acteurRef, sc.n), d: sc.d, t: sc.t, dec: sc.dec, lien: srcVote(r.donnees as any, sc)?.url ?? undefined };
+            if (sc) vu = { depute: [d.prenom, d.nom].filter(Boolean).join(" ") || d.nom, fonction: fonctionDepute(d), acteur: d.acteurRef, circo: Number(circos[0]), position: positionSur(pos, d.acteurRef, sc.n), d: sc.d, t: sc.t, dec: sc.dec, lien: srcVote(r.donnees as any, sc)?.url ?? undefined };
           }
         }
       }
@@ -560,8 +560,8 @@ export default function Accueil() {
               ) : null}
               <View testID="carte-carrousel" style={{ width: larg }}>
                 {voteVu && "depute" in voteVu ? (
-                  <CarteVote etiquette="Le dernier vote publié de votre député" nom={voteVu.depute} acteur={voteVu.acteur}
-                    ligne={`Député de la ${ordinal(voteVu.circo)} circonscription · ${nomDep(departementDe(cible.insee) || "")}`}
+                  <CarteVote etiquette={`Le dernier vote publié de votre ${voteVu.fonction.toLowerCase()}`} nom={voteVu.depute} acteur={voteVu.acteur}
+                    ligne={`${voteVu.fonction} de la ${ordinal(voteVu.circo)} circonscription · ${nomDep(departementDe(cible.insee) || "")}`}
                     position={voteVu.position} dec={voteVu.dec} date={dateFr(voteVu.d)} titre={titreLisible(voteVu.t)} lien={voteVu.lien} />
                 ) : voteVu && "partagee" in voteVu ? (
                   <View style={s.carte}>

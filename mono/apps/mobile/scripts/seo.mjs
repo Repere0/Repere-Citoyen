@@ -18,11 +18,11 @@ import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
 /* `pied` : ce qu'écrit le bas de l'image d'aperçu (public/og/<chemin>.jpg, outils/og_image.py). */
 export const PAGES = [
-  { chemin: "finances", pied: "Sources : OFGL et DGCL", titre: "Où va l'argent de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
+  { chemin: "finances", pied: "Sources : OFGL et DGCL", titre: "Budget de ma commune", description: "Le budget de votre commune d'Île-de-France : dépenses, recettes, dette, projets. Chiffres officiels de l'OFGL, sourcés et datés." },
   { chemin: "qui-decide", pied: "Sources : Répertoire national des élus, ministère de l'Intérieur", titre: "Qui décide chez moi", description: "Maire, conseil municipal, intercommunalité, département, région, député : qui décide quoi pour votre commune d'Île-de-France." },
   { chemin: "chez-vous", pied: "Sources : OFGL, DGCL, ministère de l'Intérieur, Assemblée nationale", titre: "Ma commune", description: "Ce qui se passe chez vous : budget, élus, projets et votes, avec leurs sources officielles." },
   { chemin: "scrutins", pied: "Sources : Assemblée nationale et Sénat", titre: "Les votes du Parlement", description: "Les scrutins de l'Assemblée nationale et du Sénat : ce qui a été voté, par qui, avec le lien vers le texte officiel." },
-  { chemin: "a-venir", pied: "Sources : Agendas de l'Assemblée nationale et du Sénat", titre: "Le calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
+  { chemin: "a-venir", pied: "Sources : Agendas de l'Assemblée nationale et du Sénat", titre: "Calendrier", description: "Les séances du Parlement et les rendez-vous de la vie publique, semaine par semaine, d'après les agendas officiels." },
   { chemin: "presidentielle-2027", pied: HUB.pied, titre: HUB.titre, description: HUB.description },
   { chemin: "candidats", pied: "Liste non officielle, chaque ligne avec sa source", titre: "Candidats déclarés", description: "Qui se déclare candidat à la présidentielle de 2027 : liste non officielle, dans l'ordre des déclarations, chaque ligne avec sa source. Ni programme, ni commentaire." },
   { chemin: "presidentielles-passees", pied: "Source : décisions du Conseil constitutionnel", titre: "Présidentielles depuis 1965", description: "Inscrits, votants, abstention, blancs et nuls à chaque tour des élections présidentielles depuis 1965, d'après le Conseil constitutionnel." },

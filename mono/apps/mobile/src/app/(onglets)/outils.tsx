@@ -150,7 +150,7 @@ export default function Outils() {
      détail (compte, ce qui manque, d'où viennent les adresses, non-affiliation) est dans « À propos de cette liste ». */
   const tete = (
     <View style={{ gap: PAS * 2 }}>
-      <Question etiquette="Services publics" question="Les outils citoyens" sous="Les sites officiels de l'administration, au même endroit." />
+      <Question etiquette="Services publics" question="Démarches" sous="Les sites officiels de l'administration, au même endroit." />
       <Pressable testID="couverture-outils" onPress={() => setAPropos(true)} accessibilityRole="button"
         accessibilityLabel={`${OUTILS.length} services publics, liste non exhaustive. À propos de cette liste`}
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", ...enfonce(pressed) })}>
