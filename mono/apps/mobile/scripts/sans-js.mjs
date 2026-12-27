@@ -143,11 +143,15 @@ export function avecSansJs(html, contenu) {
 
 /* Les écrans qui ont une version lisible sans JavaScript. Un fichier absent se dit dans la page ; il n'arrête pas la construction. */
 /* LES TEXTES PUBLICS (25/12/2026) : le texte entier, le même que l'écran, avec sa date. Ils n'ont pas de donnée qui vieillit. */
+/* 27/12/2026 : ce qui se déplie à l'écran est écrit en entier ici. Un lien vers un écran sans version lisible sans JavaScript reste du texte. */
+const carte = (c, i) => `<h3>${i + 1}. ${echapper(c.titre)}</h3><p>${echapper(c.resume)}</p>` + (c.detail || []).map(p => `<p>${echapper(p)}</p>`).join("")
+  + (c.concret ? `<p><strong>Concrètement sur Repère :</strong> ${echapper(c.concret)}</p>` : "") + (c.pourquoi ? `<p><strong>Pourquoi ce refus :</strong> ${echapper(c.pourquoi)}</p>` : "")
+  + (c.lien && c.lien.url.slice(1) in TEXTES ? `<p>${lien(c.lien.url, c.lien.texte)}</p>` : "");
 export function textePublic(t) {
   const li = (l, b) => (l ? `<${b}>${l.map(x => `<li>${echapper(x)}</li>`).join("")}</${b}>` : "");
-  return `<main><h1>${echapper(t.titre)}</h1>` + t.intro.map(p => `<p>${echapper(p)}</p>`).join("")
-    + t.sections.map(s => `<h2>${echapper(s.titre)}</h2>` + li(s.puces, "ul") + li(s.numeros, "ol") + (s.paragraphes || []).map(p => `<p>${echapper(p)}</p>`).join("") + (s.liens || []).map(l => `<p>${lien(l.url, l.texte)}</p>`).join("")).join("")
-    + `<p>Texte mis à jour le ${echapper(dateFr(t.maj))}.</p>` + PIED;
+  return `<main><h1>${echapper(t.titre)}</h1>` + [t.phrase, t.exergue].filter(Boolean).map(p => `<p><strong>${echapper(p)}</strong></p>`).join("") + t.intro.map(p => `<p>${echapper(p)}</p>`).join("")
+    + t.sections.map(s => `<h2>${echapper(s.titre)}</h2>` + (s.cartes || []).map(carte).join("") + li(s.puces, "ul") + li(s.numeros, "ol") + (s.paragraphes || []).map(p => `<p>${echapper(p)}</p>`).join("") + (s.liens || []).map(l => `<p>${lien(l.url, l.texte)}</p>`).join("")).join("")
+    + (t.suite || []).map(l => `<p>${lien(l.url, l.texte)}</p>`).join("") + `<p>Texte mis à jour le ${echapper(dateFr(t.maj))}.</p>` + PIED;
 }
 
 /* LE HUB PRÉSIDENTIELLE 2027 : ses quatre parties à la suite, les dates prises dans elections-dates.json. */

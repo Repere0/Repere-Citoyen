@@ -1,7 +1,7 @@
 import { useTheme } from "../lib/themeChoix";
-import { PageTexte } from "../ui/page-texte";
+import { PageEngagement } from "../ui/engagements";
 
 export default function CharteDeRefus() {
   useTheme();
-  return <PageTexte cle="charte-de-refus" />;
+  return <PageEngagement cle="charte-de-refus" />;
 }

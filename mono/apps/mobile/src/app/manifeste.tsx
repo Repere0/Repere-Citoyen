@@ -1,7 +1,7 @@
 import { useTheme } from "../lib/themeChoix";
-import { PageTexte } from "../ui/page-texte";
+import { PageEngagement } from "../ui/engagements";
 
 export default function Manifeste() {
   useTheme();
-  return <PageTexte cle="manifeste" />;
+  return <PageEngagement cle="manifeste" />;
 }

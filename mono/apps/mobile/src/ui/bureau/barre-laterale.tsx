@@ -7,12 +7,13 @@
  *   C. Ctrl K (Cmd K) : la recherche globale, qui mène aussi aux pages (app/recherche.tsx).
  * L'entrée active est marquée par un fond neutre et aria-current, jamais par une couleur de vote ou de parti. Les
  * mouvements suivent le réglage « animations réduites » et la préférence du système (ui/mouvement.ts). */
-import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Platform, Pressable, Text, View, useWindowDimensions } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Animated, Easing, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { router, usePathname } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { CIBLE, OMBRE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
+import { CIBLE, ETAT, OMBRE, PAS, POLICE, RAYON, TYPO, couleurs } from "../../lib/theme";
 import { TRANSITION } from "../../lib/bureau";
+import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
 import { useTheme } from "../../lib/themeChoix";
 import { Logo } from "../logo";
 import { enfonce, useMouvementReduit } from "../mouvement";
@@ -136,61 +137,85 @@ function Recherche({ compacte }: { compacte: boolean }) {
 }
 
 /* B. LE HUB DES CERCLES : les échelons, du plus proche au plus lointain, dessinés comme le logo. Un rond par échelon,
-   chacun un lien ; le centre est votre commune. Aucune donnée, aucune couleur de parti : l'encre et le gris. */
-const ANNEAUX: { chemin: string; texte: string; sous: string; diametre: number }[] = [
-  { chemin: "/scrutins", texte: "Le pays", sous: "Le Parlement", diametre: 520 },
-  { chemin: "/qui-decide", texte: "Département et région", sous: "Qui décide", diametre: 380 },
-  { chemin: "/explorer", texte: "Les données", sous: "Explorer", diametre: 250 },
+   chacun un lien ; le centre est votre commune. Aucune donnée, aucune couleur de parti : l'encre et le gris.
+   27/12/2026 (porteur) : le trait du centre barrait « Explorer ». Les rayons se CALCULENT désormais : chaque anneau a la hauteur de son libellé
+   plus une marge des deux côtés, et suit la taille de texte choisie. Les traits ont une épaisseur fixe et les libellés un calque à eux,
+   au-dessus : ni le survol ni le focus ne peuvent recouvrir ou déplacer un texte. Ordre du document : du centre vers le bord. */
+const ECHELONS: { chemin: string; texte: string; sous: string }[] = [
+  { chemin: "/chez-vous", texte: "Votre commune", sous: "Ma commune" },
+  { chemin: "/explorer", texte: "Les données", sous: "Explorer" },
+  { chemin: "/qui-decide", texte: "Département et région", sous: "Qui décide" },
+  { chemin: "/scrutins", texte: "Le pays", sous: "Le Parlement" },
 ];
+const MARGE_ANNEAU = PAS * 4;
 function Hub({ fermer }: { fermer: () => void }) {
   const reduit = useMouvementReduit();
   const v = useRef(new Animated.Value(reduit ? 1 : 0)).current;
   const premier = useRef<unknown>(null);
+  const boite = useRef<unknown>(null);
+  const { height } = useWindowDimensions();
   useEffect(() => {
     if (!reduit) Animated.timing(v, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
     (premier.current as { focus?: () => void } | null)?.focus?.();
     if (Platform.OS !== "web" || typeof window === "undefined") return undefined;
-    const echap = (e: KeyboardEvent) => { if (e.key === "Escape") fermer(); };
-    window.addEventListener("keydown", echap);
-    return () => window.removeEventListener("keydown", echap);
+    /* Échap ferme ; Tab reste dans le dialogue (aria-modal le promet au lecteur d'écran). */
+    const touche = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { fermer(); return; }
+      if (e.key !== "Tab") return;
+      const l = [...((boite.current as HTMLElement | null)?.querySelectorAll<HTMLElement>("[data-hub]") ?? [])], k = l.indexOf(document.activeElement as HTMLElement);
+      if (!l.length) return;
+      if (k < 0 || (e.shiftKey ? k === 0 : k === l.length - 1)) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); }
+    };
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
   }, [fermer, reduit, v]);
   const aller = (c: string) => { fermer(); router.navigate(c as never); };
+  const libelle = TYPO.etiquette.lineHeight + TYPO.reponse.lineHeight;
+  const centre = Math.max(78, Math.round(TYPO.etiquette.lineHeight * 5.2)), dispo = (height - CIBLE - PAS * 8) / 2 - centre;
+  /* Écran bas : les anneaux se resserrent, jamais sous 12 px de marge, pour que tout tienne sans défiler. */
+  const bande = Math.max(libelle + 24, Math.min(libelle + MARGE_ANNEAU * 2, Math.floor(dispo / (ECHELONS.length - 1)))), marge = (bande - libelle) / 2;
+  const rayon = (k: number) => centre + bande * k, cote = rayon(ECHELONS.length - 1) * 2;
+  const arrivee = (k: number) => ({ dataSet: { hub: String(k) } } as object);
   return (
-    <View testID="hub-cercles" role={Platform.OS === "web" ? "dialog" : undefined} aria-modal aria-label="Les échelons, du plus proche au plus lointain"
-      style={{ position: Platform.OS === "web" ? ("fixed" as never) : "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 900, alignItems: "center", justifyContent: "center" }}>
-      <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer les échelons" testID="hub-fermer-fond"
-        style={({ pressed }) => ({ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: couleurs.sol, opacity: pressed ? 0.9 : 0.94 /* voile de fond */ })} />
-      <Animated.View style={{ width: 560, height: 560, alignItems: "center", justifyContent: "center", opacity: v,
-        transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] }}>
-        {ANNEAUX.map((a, i) => (
-          <Pressable key={a.chemin} ref={i === 0 ? (premier as never) : undefined} onPress={() => aller(a.chemin)} accessibilityRole="link"
-            accessibilityLabel={`${a.texte} : ${a.sous}`} testID={`hub-${a.chemin.replace(/\W/g, "")}`}
-            style={({ hovered, pressed }: { hovered?: boolean; pressed: boolean }) => [{ position: "absolute", width: a.diametre, height: a.diametre, borderRadius: a.diametre / 2,
-              borderWidth: hovered ? 2 : 1, borderColor: hovered ? couleurs.encre : couleurs.trait, backgroundColor: couleurs.carte,
-              alignItems: "center", justifyContent: "flex-start", paddingTop: PAS * 4 }, TRANSITION, pressed && enfonce(true)]}>
-            <Text style={[TYPO.etiquette, { color: couleurs.sourd }]}>{a.texte}</Text>
-            <Text style={[TYPO.reponse, { fontSize: 16 }]}>{a.sous}</Text>
+    <View ref={boite as never} testID="hub-cercles" role={Platform.OS === "web" ? "dialog" : undefined} aria-modal aria-label="Les échelons, du plus proche au plus lointain"
+      style={{ position: Platform.OS === "web" ? ("fixed" as never) : "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 900 }}>
+      {/* Le fond : la page n'est plus lisible derrière, flou compris ; sans flou possible, le voile seul suffit. */}
+      <View testID="hub-voile" style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: couleurs.sol, opacity: 0.94 /* voile de fond */ }]} />
+      <ScrollView {...MARQUE_DEFILEMENT} style={[{ flex: 1 }, Platform.OS === "web" && ({ backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" } as object)]} contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", paddingVertical: PAS * 2 }}>
+        <Pressable onPress={fermer} focusable={false} tabIndex={-1} accessibilityLabel="Fermer les échelons" aria-hidden testID="hub-fermer-fond"
+          style={({ pressed }) => [{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }, enfonce(pressed)]} />
+        <Animated.View style={{ width: cote, height: cote, opacity: v, transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] }}>
+          {ECHELONS.map((a, k) => (
+            <Pressable key={a.chemin} ref={k === 0 ? (premier as never) : undefined} onPress={() => aller(a.chemin)} accessibilityRole="link" {...arrivee(k)}
+              accessibilityLabel={`${a.texte} : ${a.sous}`} testID={`hub-${a.chemin.replace(/\W/g, "")}`}
+              style={({ hovered, pressed }: { hovered?: boolean; pressed: boolean }) => [{ position: "absolute", top: cote / 2 - rayon(k), left: cote / 2 - rayon(k), width: rayon(k) * 2, height: rayon(k) * 2,
+                borderRadius: rayon(k), zIndex: ECHELONS.length - k, borderWidth: k === 0 ? 8 : 2, borderColor: k === 0 || hovered ? couleurs.encre : couleurs.trait,
+                backgroundColor: hovered ? couleurs.voile : couleurs.carte }, TRANSITION, pressed && { opacity: ETAT.enfonce }]} />
+          ))}
+          <View aria-hidden pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: ECHELONS.length + 1 }}>
+            {ECHELONS.map((a, k) => (
+              <View key={a.chemin} testID={`hub-libelle-${k}`} style={{ position: "absolute", left: 0, right: 0, alignItems: "center",
+                top: k === 0 ? cote / 2 - libelle / 2 : cote / 2 - rayon(k) + marge }}>
+                {/* Le mot court en haut : l'arc y est plus étroit, « Département et région » en touchait le trait. */}
+                <Text style={TYPO.reponse}>{a.sous}</Text>
+                <Text style={[TYPO.etiquette, { color: couleurs.sourd }]}>{a.texte}</Text>
+              </View>
+            ))}
+          </View>
+        </Animated.View>
+        <View style={{ flexDirection: "row", gap: PAS * 3, marginTop: PAS * 4 }}>
+          <Pressable onPress={() => aller("/")} accessibilityRole="link" accessibilityLabel="Accueil" testID="hub-accueil" {...arrivee(4)}
+            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait,
+              justifyContent: "center", backgroundColor: hovered ? couleurs.voile : couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
+            <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.section }]}>Accueil</Text>
           </Pressable>
-        ))}
-        <Pressable onPress={() => aller("/chez-vous")} accessibilityRole="link" accessibilityLabel="Votre commune : Ma commune" testID="hub-chezvous"
-          style={({ hovered, pressed }: { hovered?: boolean; pressed: boolean }) => [{ width: 164, height: 164, borderRadius: 82, borderWidth: hovered ? 10 : 8, borderColor: couleurs.encre,
-            backgroundColor: couleurs.carte, alignItems: "center", justifyContent: "center" }, TRANSITION, pressed && enfonce(true)]}>
-          <Text style={[TYPO.etiquette, { color: couleurs.sourd }]}>Votre commune</Text>
-          <Text style={[TYPO.reponse, { fontSize: 16 }]}>Ma commune</Text>
-        </Pressable>
-      </Animated.View>
-      <View style={{ flexDirection: "row", gap: PAS * 3, marginTop: PAS * 6 }}>
-        <Pressable onPress={() => aller("/")} accessibilityRole="link" accessibilityLabel="Revenir à l'accueil" testID="hub-accueil"
-          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait,
-            justifyContent: "center", backgroundColor: hovered ? couleurs.voile : couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
-          <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.section }]}>Accueil</Text>
-        </Pressable>
-        <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer (Échap)" testID="hub-fermer"
-          style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait,
-            justifyContent: "center", backgroundColor: hovered ? couleurs.voile : couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
-          <Text style={[TYPO.note, { color: couleurs.encre }]}>Fermer (Échap)</Text>
-        </Pressable>
-      </View>
+          <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer (Échap)" testID="hub-fermer" {...arrivee(5)}
+            style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE, paddingHorizontal: PAS * 6, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: couleurs.trait,
+              justifyContent: "center", backgroundColor: hovered ? couleurs.voile : couleurs.carte }, TRANSITION, pressed && enfonce(true)]}>
+            <Text style={[TYPO.note, { color: couleurs.encre }]}>Fermer (Échap)</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -201,6 +226,9 @@ export function BarreNavigation() {
   const { width } = useWindowDimensions();
   const [hub, setHub] = useState(false);
   const reduit = useMouvementReduit();
+  const logo = useRef<unknown>(null);
+  /* Fermé sans changer de page, le hub rend le focus au logo. */
+  const fermerHub = useCallback(() => { setHub(false); (logo.current as { focus?: () => void } | null)?.focus?.(); }, []);
   /* Sous 1 440 px, les pastilles perdent leur icône, la recherche son mot, le logo son nom : tout tient sur une ligne
      dès 1 024 (mesuré : à 1 280 px, avec les icônes, les pastilles débordaient sur le logo et la recherche). */
   const large = width >= LARGE_NAV;
@@ -212,7 +240,7 @@ export function BarreNavigation() {
            lancement dès que la tablette prenait cette barre (#90). Le rôle n'existe que sur le web. */
         style={{ height: HAUTEUR_BARRE, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingHorizontal: PAS * 6,
           borderBottomWidth: 1, borderBottomColor: couleurs.trait, backgroundColor: couleurs.carte, zIndex: 10, ...OMBRE }}>
-        <Pressable onPress={() => setHub(true)} accessibilityRole="button" accessibilityLabel={`Repère${MODE_DEMO ? ", version de démonstration" : ""} : ouvrir les échelons, du plus proche au plus lointain`} testID="barre-logo"
+        <Pressable ref={logo as never} onPress={() => setHub(true)} accessibilityRole="button" accessibilityLabel={`Repère${MODE_DEMO ? ", version de démonstration" : ""} : ouvrir les échelons, du plus proche au plus lointain`} testID="barre-logo"
           style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE, paddingRight: PAS * 2 }, pressed && enfonce(true)]}>
           {(etat) => { const hovered = !reduit && (etat as { hovered?: boolean }).hovered; return (<>
           {/* Micro-interaction : au survol, les cercles du logo grossissent un peu (rien si mouvement réduit). */}
@@ -231,7 +259,7 @@ export function BarreNavigation() {
         <Recherche compacte={!large} />
         <MenuOptions />
       </View>
-      {hub ? <Hub fermer={() => setHub(false)} /> : null}
+      {hub ? <Hub fermer={fermerHub} /> : null}
     </>
   );
 }
