@@ -76,7 +76,7 @@ t = await page.locator("body").innerText();
 ok(/LE MOT DU JOUR|Le mot du jour/.test(t), "Repère du jour : le mot du jour est là");
 if (/LE FAIT DU JOUR|Le fait du jour/.test(t)) {
   /* Hotfix partage (03/12/2026) : X et WhatsApp sont dans la feuille de partage, à un geste du bouton. */
-  await page.getByRole("button", { name: "Partager en image, pour une story" }).click();
+  await page.getByRole("button", { name: "Partager le fait du jour en image, pour une story" }).click();
   ok(await page.getByRole("link", { name: /Partager sur X/ }).count() === 1 && await page.getByRole("link", { name: /Partager sur WhatsApp/ }).count() === 1, "Repère du jour : X et WhatsApp à un geste");
   await page.getByRole("button", { name: "Fermer", exact: true }).click();
   const tiers = await page.evaluate(() => [...document.querySelectorAll("script[src],iframe[src]")].map(e => e.src).filter(s => !s.startsWith(location.origin)));

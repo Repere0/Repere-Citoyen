@@ -8,6 +8,8 @@ export function faitsDuTour(t) {
     `${n(t.exprimes)} suffrages exprimés\u00a0; ${n(t.votants - t.exprimes)} blancs et nuls${t.blancs === null ? "" : `, dont ${n(t.blancs)} blancs`}.`,
   ];
 }
+/* La ligne d'une année, repliée : la participation des deux tours. */
+export const participationAnnee = tours => `Participation : ${tours.map(t => pc(t.votants / t.inscrits)).join(", puis ")}`;
 /* De la plus récente à la plus ancienne ; dans une année, le premier tour d'abord. */
 export function parAnnee(tours) {
   return [...new Set(tours.map(t => t.annee))].sort((a, b) => b - a).map(annee => ({ annee, tours: tours.filter(t => t.annee === annee).sort((a, b) => a.tour - b.tour) }));

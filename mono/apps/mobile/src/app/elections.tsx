@@ -13,6 +13,7 @@ import { GuideVote } from "../ui/guide-vote";
 import { Page, Question } from "../ui/page";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { EcheanceStory } from "../ui/partage/variantes/echeance.story";
+import { Details } from "../ui/details";
 import { Timeline } from "../ui/timeline";
 
 export default function Elections() {
@@ -39,8 +40,8 @@ export default function Elections() {
           <Text style={TYPO.note}>{STATUT_DATES}</Text>
           <LienSortant url={INSCRIPTION.url} texte="Les cas particuliers d'inscription, sur service-public.fr" />
           <LienSortant url={ELECTIONS_SOURCE.url} texte="Les dates du scrutin, sur service-public.fr" />
+          <Details titre="Partager une date, en image">
           <View testID="cartes-echeances" style={{ gap: PAS * 2 }}>
-            <Text style={TYPO.note}>Partager une date, en image</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
               {cartes.map(c => (
                 <PartagerCarte key={c.date} libelle={dateFr(c.date).replace(/ \d{4}$/, "")} etiquette={`Partager : ${dateFr(c.date)}, ${c.fait}`} lien={lienPublic("/elections", null)}
@@ -49,6 +50,7 @@ export default function Elections() {
               ))}
             </View>
           </View>
+          </Details>
           <Text style={TYPO.micro}>Source : {ELECTIONS_SOURCE.producteur}, vérifié le {dateFr(ELECTIONS_VERIFIEES_LE)}.</Text>
         </Carte>
       ) : null}

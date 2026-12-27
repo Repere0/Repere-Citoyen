@@ -3,11 +3,11 @@
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { LienSortant } from "../lib/composants";
-import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, TITRE_PASSEES } from "../lib/presidentielles-passees";
+import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, participationAnnee, TITRE_PASSEES } from "../lib/presidentielles-passees";
 import { FILET, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { Page, Question } from "../ui/page";
-import { niveauTitre } from "../ui/titre";
+import { Volet, Volets } from "../ui/volet";
 
 export default function PresidentiellesPassees() {
   useTheme();
@@ -17,9 +17,9 @@ export default function PresidentiellesPassees() {
       <View testID="presidentielles-passees" style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette="Présidentielles" question={TITRE_PASSEES} sous={INTRO_PASSEES} />
         <Text style={TYPO.corps}>{MODE_PASSEES}</Text>
+        <Volets>
         {ANNEES.map(({ annee, tours }) => (
-          <View key={annee} testID="annee" style={{ gap: PAS * 3 }}>
-            <Text style={TYPO.section} {...niveauTitre(2)}>{annee}</Text>
+          <Volet key={annee} testID="annee" titre={String(annee)} sous={participationAnnee(tours)}>
             {tours.map(t => (
               <View key={t.tour} testID="tour" style={{ padding: PAS * 4, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
                 <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "Premier tour" : "Second tour"}</Text>
@@ -27,8 +27,9 @@ export default function PresidentiellesPassees() {
                 <LienSortant url={t.url} texte={`Décision ${t.decision}`} />
               </View>
             ))}
-          </View>
+          </Volet>
         ))}
+        </Volets>
         <Text style={TYPO.note}>{METHODE_PASSEES}</Text>
       </View>
     </Page>

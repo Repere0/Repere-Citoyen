@@ -6,6 +6,7 @@ import { Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { dateFr, jourParis } from "@repere/core";
 import { aVenirAu, ECHEANCES_ELECTION } from "../lib/echeances";
+import { useBureau } from "../lib/bureau";
 import DATES from "../lib/elections-dates.json";
 import HUB from "../lib/hub-2027.json";
 import { joursAvant, STATUT_DATES } from "../lib/elections";
@@ -20,13 +21,14 @@ import { Regles2027 } from "../ui/regles-2027";
 import { Onglets } from "../ui/stitch";
 import { FonduOnglet } from "../ui/entree";
 import { QuizDePage } from "../ui/quiz-de-page";
-import { niveauTitre } from "../ui/titre";
+import { Volet } from "../ui/volet";
 
 const dater = (s: SectionTexte): SectionTexte => JSON.parse(JSON.stringify(s).replace(/\{(\w+)\}/g, (_, c) => dateFr(DATES[c as keyof typeof DATES]))) as SectionTexte;
 const PARTIES = HUB.parties.map(p => ({ cle: p.cle, texte: p.titre, sections: (p.sections as SectionTexte[]).map(dater) }));
 
 export default function Presidentielle2027() {
   useTheme();
+  const { bureau } = useBureau();
   const [partie, setPartie] = useState(PARTIES[0].cle);
   const p = PARTIES.find(x => x.cle === partie) ?? PARTIES[0];
   /* 26/12/2026 (porteur) : la page s'ouvre sur ce qui vient, calculé chaque jour ; une date passée ne reste jamais « prochaine ». */
@@ -53,10 +55,10 @@ export default function Presidentielle2027() {
         ) : null}
         <Onglets etiquette="Les parties de cette page" valeurs={PARTIES} actif={partie} choisir={setPartie} />
         <View testID={`hub-${p.cle}`}>
-        <FonduOnglet cle={partie} style={{ gap: PAS * 6 }}>
-          <SectionsTexte sections={p.sections} />
+        <FonduOnglet cle={partie} style={bureau ? { gap: PAS * 6 } : undefined}>
+          <SectionsTexte volets sections={p.sections} />
           {partie === "comprendre" ? (
-            <View style={{ gap: PAS * 3 }}><Text style={TYPO.section} {...niveauTitre(2)}>Les règles du scrutin</Text><Regles2027 /></View>
+            <Volet titre="Les règles du scrutin"><Regles2027 /></Volet>
           ) : null}
         </FonduOnglet>
         </View>

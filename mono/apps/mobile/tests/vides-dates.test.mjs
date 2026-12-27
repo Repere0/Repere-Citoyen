@@ -195,7 +195,7 @@ test("E — chaque réponse sur le conseil municipal porte sa source officielle"
 
 test("F — la carte n'affirme une absence de dossier que si le relevé a lu le champ", () => {
   const v = lire("src", "app", "vote.tsx");
-  assert.match(v, /\{dossier \|\| dossierReleve\(vote\.sc\) \? <Carte echelon="france" titre="De quoi parle ce texte \?">/, "la carte doit être conditionnée par dossierReleve");
+  assert.match(v, /\{dossier \|\| dossierReleve\(vote\.sc\) \? <Volet carte echelon="france" titre="De quoi parle ce texte \?">/, "la carte doit être conditionnée par dossierReleve");
   assert.match(v, /dossierDuScrutin\(vote\.sc\)/, "l'intitulé vient de la règle partagée de @repere/core");
 });
 
@@ -213,8 +213,8 @@ test("G — Timeline ne rend rien pour une liste vide, sans plafond de taille ni
 test("G — la section n'existe que si le relevé porte des étapes ; sinon le parcours général reste", () => {
   const v = lire("src", "app", "vote.tsx");
   assert.match(v, /const etapes = etapesDuScrutin\(vote\.sc\);/, "les étapes viennent de la règle partagée de @repere/core");
-  assert.match(v, /\{etapes\.length \? \(\s*<Carte echelon="france" titre="Les étapes de ce texte">/, "section conditionnée par etapes.length");
-  assert.match(v, /\{!etapes\.length \? <Carte echelon="france" titre="Où en est ce texte \?">/, "parcours général seulement sans étapes");
+  assert.match(v, /\{etapes\.length \? \(\s*<Volet carte echelon="france" titre="Les étapes de ce texte" sous=/, "section conditionnée par etapes.length");
+  assert.match(v, /\{!etapes\.length \? <Volet carte echelon="france" titre="Où en est ce texte \?">/, "parcours général seulement sans étapes");
 });
 
 /* 24/12/2026 (porteur, sur iPhone : « problème des étapes, trop de scrolling ») : une ligne par lecture, à déplier. */

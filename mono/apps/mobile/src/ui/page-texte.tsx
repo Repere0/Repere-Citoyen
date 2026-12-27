@@ -1,4 +1,4 @@
-/* UN TEXTE PUBLIC DE REPÈRE (25/12/2026) : correction, journal, gouvernance… Des phrases courtes, un titre par idée, rien à déplier.
+/* UN TEXTE PUBLIC DE REPÈRE (25/12/2026) : correction, journal, gouvernance… Des phrases courtes, un titre par idée. Depuis le 27/12/2026, au téléphone, la première section est ouverte et les autres se déplient.
  * Les trois pages d'engagement ont leur propre mise en page depuis le 27/12/2026 (ui/engagements.tsx). */
 import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
@@ -10,6 +10,7 @@ import { useTheme } from "../lib/themeChoix";
 import { LienFleche } from "./liens-premium";
 import { Page, Question } from "./page";
 import { niveauTitre } from "./titre";
+import { Volet, Volets } from "./volet";
 
 /* Les textes publics qui se renvoient l'un à l'autre (26/12/2026). Écrits en toutes lettres : tests/parcours.test.mjs lit ces adresses. */
 const INTERNES: Record<string, () => void> = {
@@ -26,19 +27,28 @@ function Entree({ signe, texte }: { signe: string; texte: string }) {
   );
 }
 
-/* Les sections d'un texte, partagées avec le hub Présidentielle 2027. */
-export function SectionsTexte({ sections, sansTitre = false }: { sections: SectionTexte[]; sansTitre?: boolean }) {
+function Contenu({ s }: { s: SectionTexte }) {
   return (
     <>
-      {sections.map(s => (
-        <View key={s.titre} style={{ gap: PAS * 2 }}>
-          {sansTitre ? null : <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>}
           {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
           {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
           {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
           {s.liens?.map(l => (INTERNES[l.url]
             ? <LienFleche key={l.url} texte={l.texte} onPress={INTERNES[l.url]} />
             : <LienSortant key={l.url} url={l.url} texte={l.texte} />))}
+    </>
+  );
+}
+
+/* Les sections d'un texte, partagées avec le hub Présidentielle 2027. `volets` : une ligne par section ; celles qui ne portent que des liens restent ouvertes. */
+export function SectionsTexte({ sections, sansTitre = false, volets = false }: { sections: SectionTexte[]; sansTitre?: boolean; volets?: boolean }) {
+  if (volets) return <Volets>{sections.map((s, i) => <Volet key={s.titre} titre={s.titre} ouvert={i === 0 || !(s.puces || s.numeros || s.paragraphes)}><Contenu s={s} /></Volet>)}</Volets>;
+  return (
+    <>
+      {sections.map(s => (
+        <View key={s.titre} style={{ gap: PAS * 2 }}>
+          {sansTitre ? null : <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>}
+          <Contenu s={s} />
         </View>
       ))}
     </>
@@ -54,7 +64,7 @@ export function PageTexte({ cle }: { cle: CleTexte }) {
       <View testID={`texte-${cle}`} style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={t.etiquette} question={t.titre} />
         {t.intro.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
-        <SectionsTexte sections={t.sections} />
+        <SectionsTexte volets sections={t.sections} />
         <Text style={TYPO.micro}>{`Texte mis à jour le ${dateFr(t.maj)}.`}</Text>
       </View>
     </Page>

@@ -73,7 +73,7 @@ export function GuideVote({ sansDates = false }: { sansDates?: boolean }) {
   const datees = ELECTIONS.filter(e => e.date).sort((a, b) => (a.date as string).localeCompare(b.date as string));
   return (
     <View style={{ gap: PAS * 4 }}>
-      <Carte>{GUIDE.map((g, k) => <Accordeon key={g.titre} e={g} premier={k === 0} />)}</Carte>
+      <Carte><View>{GUIDE.map((g, k) => <Accordeon key={g.titre} e={g} premier={k === 0} />)}</View></Carte>
       <Carte titre="Faire la démarche en ligne">
         {DEMARCHES.map(d => <LienSortant key={d.url} url={d.url} texte={d.texte} />)}
         <Text style={TYPO.note}>
