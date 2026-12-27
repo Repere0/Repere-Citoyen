@@ -1,0 +1,23 @@
+{
+ "dossier": "DLR5L17N53267",
+ "scrutins": [],
+ "source": {
+  "producteur": "Assemblée nationale",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53267",
+  "releve_le": "2026-12-27",
+  "sha256": "1c870d49201eba129b8b15f98bf5b65a1d9f532d7222be327a1e28892a669b78"
+ },
+ "titre_officiel": "Suite de la discussion de la proposition de loi visant à prévenir l’utilisation de contrats d’énergie pour légitimer des occupations illicites",
+ "resume": "Le texte explique que le terme \"gens du voyage\" regroupe plusieurs groupes, comme les Manouches ou les Gitans, avec des modes de vie variés : certains sont sédentaires, d'autres nomades ou semi-nomades. La République reconnaît leur liberté de circulation et leur droit à des aires d'accueil, mais leur mise en place reste difficile pour les collectivités locales. Des lois existent pour encadrer ces situations, comme des sanctions en cas d'installation illicite ou des obligations pour les communes.",
+ "methode": {
+  "voie": "ia:mistral-small-latest",
+  "controles": [
+   "nombres",
+   "noms",
+   "vocabulaire",
+   "longueur"
+  ]
+ },
+ "valide": false,
+ "valide_le": null
+}

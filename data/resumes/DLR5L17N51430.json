@@ -1,0 +1,23 @@
+{
+ "dossier": "DLR5L17N51430",
+ "scrutins": [],
+ "source": {
+  "producteur": "Assemblée nationale",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N51430",
+  "releve_le": "2026-12-27",
+  "sha256": "492192d096f050e388b393fe2fd877f3497df6a8a52ea4bfc20c7716d347160f"
+ },
+ "titre_officiel": "Suite de la discussion de la proposition de loi visant à prévenir l’utilisation de contrats d’énergie pour légitimer des occupations illicites",
+ "resume": "La France n'a pas eu de budget équilibré depuis longtemps, ce qui crée un déficit chaque année et augmente la dette. Une proposition de loi veut ajouter une règle dans la Constitution pour obliger les budgets à être équilibrés, comme dans d'autres pays européens. Cette règle limiterait les dépenses et empêcherait de compenser les déficits par des emprunts.",
+ "methode": {
+  "voie": "ia:mistral-small-latest",
+  "controles": [
+   "nombres",
+   "noms",
+   "vocabulaire",
+   "longueur"
+  ]
+ },
+ "valide": false,
+ "valide_le": null
+}

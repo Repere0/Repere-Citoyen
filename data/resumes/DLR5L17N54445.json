@@ -1,0 +1,25 @@
+{
+ "dossier": "DLR5L17N54445",
+ "scrutins": [
+  "10426"
+ ],
+ "source": {
+  "producteur": "Assemblée nationale",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54445",
+  "releve_le": "2026-12-27",
+  "sha256": "5f13e8f884c8f52c390d910ca18c1137468a97ec42f6564bd3d4fd50ef017b87"
+ },
+ "titre_officiel": "Moderniser et rééquilibrer le fonctionnement du titre-restaurant",
+ "resume": "Les habitudes de repas des salariés ont changé, avec plus de télétravail et de repas préparés à la maison, ce qui a modifié l'utilisation des titres-restaurant. Une loi a élargi l'usage de ces titres pour acheter des produits alimentaires de base comme les pâtes ou la farine, et cette mesure a été prolongée plusieurs fois. Une nouvelle proposition de loi veut rendre les titres-restaurant uniquement dématérialisés, interdire certaines pratiques commerciales entre émetteurs et employeurs, et permettre aux salariés de donner leurs titres à des associations.",
+ "methode": {
+  "voie": "ia:mistral-small-latest",
+  "controles": [
+   "nombres",
+   "noms",
+   "vocabulaire",
+   "longueur"
+  ]
+ },
+ "valide": false,
+ "valide_le": null
+}

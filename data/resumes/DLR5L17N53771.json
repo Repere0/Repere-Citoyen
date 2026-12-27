@@ -1,0 +1,23 @@
+{
+ "dossier": "DLR5L17N53771",
+ "scrutins": [],
+ "source": {
+  "producteur": "Assemblée nationale",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53771",
+  "releve_le": "2026-12-27",
+  "sha256": "c781dc6ffaf4d751751ea7f72aa3262a46f585777be802abee4e7eef1388b3b9"
+ },
+ "titre_officiel": "Suite de la discussion de la proposition de loi visant à prévenir l’utilisation de contrats d’énergie pour légitimer des occupations illicites",
+ "resume": "Des logements peuvent être occupés sans autorisation, ce qui pose problème aux propriétaires car cela va à l'encontre de leurs droits. Des lois existent pour protéger les propriétaires et faciliter les expulsions, mais les procédures restent parfois longues et compliquées. Certains occupants sans droit utilisent des contrats d'énergie pour retarder leur départ, ce qui pousse à modifier les règles pour éviter ces abus.",
+ "methode": {
+  "voie": "ia:mistral-small-latest",
+  "controles": [
+   "nombres",
+   "noms",
+   "vocabulaire",
+   "longueur"
+  ]
+ },
+ "valide": false,
+ "valide_le": null
+}

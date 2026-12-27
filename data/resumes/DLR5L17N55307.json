@@ -1,0 +1,23 @@
+{
+ "dossier": "DLR5L17N55307",
+ "scrutins": [],
+ "source": {
+  "producteur": "Assemblée nationale",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N55307",
+  "releve_le": "2026-12-27",
+  "sha256": "412c15b15002f17873688e0e3d130fc94537ff9c5bd5245904ca0f1c60a73db2"
+ },
+ "titre_officiel": "Suite de la discussion de la proposition de loi visant à prévenir l’utilisation de contrats d’énergie pour légitimer des occupations illicites",
+ "resume": "Une grande partie des amendes données en France ne sont pas payées, surtout celles liées aux stupéfiants, ce qui fait qu'elles n'ont pas d'effet réel. Pour récupérer cet argent, l'État peut prendre une partie des aides sociales (comme le revenu de solidarité active ou les allocations familiales), mais pas tout, et seulement après avoir payé les pensions alimentaires ou les dettes déjà existantes. L'idée est que si tout le monde paie ses amendes, même partiellement, cela rend la justice plus juste et plus efficace.",
+ "methode": {
+  "voie": "ia:mistral-small-latest",
+  "controles": [
+   "nombres",
+   "noms",
+   "vocabulaire",
+   "longueur"
+  ]
+ },
+ "valide": false,
+ "valide_le": null
+}
