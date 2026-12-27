@@ -106,3 +106,8 @@ test("les conseillers communautaires se replient, quelle que soit la forme de le
   const l = [["Présidente du conseil communautaire", "P"], ...["Conseiller", "Conseillère", "Conseiller(ère)"].flatMap(c => [1, 2, 3].map(i => [`${c} communautaire`, c + i]))].map(([fonction, nom]) => ({ nom, fonction }));
   assert.deepEqual(delegationIntercommunalite(l).visibles.map(x => x.nom), ["P"]);
 });
+/* CodeQL sur #319 : l'expression des rangs ralentissait sur une longue suite d'espaces. */
+test("accorderFonction reste rapide sur une chaîne d'espaces", () => {
+  const t = performance.now(); accorderFonction("0e" + " ".repeat(100000) + "\nx", "F");
+  assert.ok(performance.now() - t < 500);
+});
