@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5ec92f2`](https://github.com/Repere0/Repere-Citoyen/commit/5ec92f220ea26ff5c47c21ad44082088d6ce2afe) 2026-12-27 — Merge pull request #321 from Repere0/fix/titre-vote
+- [`b82fe3a`](https://github.com/Repere0/Repere-Citoyen/commit/b82fe3a89275072582ced18c19fe978ccb8b8778) 2026-12-27 — Titre d'onglet du vote : « Dernier vote à l'Assemblée », sans genre
+- [`f9e73bd`](https://github.com/Repere0/Repere-Citoyen/commit/f9e73bd6df367b2d18e267cde909545078926c9d) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`355875b`](https://github.com/Repere0/Repere-Citoyen/commit/355875b7d41b14197cc7712a3fa377eca38d76d0) 2026-12-27 — Merge pull request #320 from Repere0/polish/dessins-et-reglages
 - [`e32033c`](https://github.com/Repere0/Repere-Citoyen/commit/e32033c2304a7d839b76298b44c443fc1e1e8195) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`1b99646`](https://github.com/Repere0/Repere-Citoyen/commit/1b996464270db5343642b7791aa8904746a595e2) 2026-12-27 — Collecte du 27/12/2026
@@ -39,7 +42,4 @@ genere: true
 - [`e975454`](https://github.com/Repere0/Repere-Citoyen/commit/e975454a95ed248adeca0c72fba6489e85cad7cb) 2026-12-27 — Rang d'un élu : expression sans retour arrière coûteux (alerte CodeQL)
 - [`d4ffbc2`](https://github.com/Repere0/Repere-Citoyen/commit/d4ffbc29b92bd5211903d547d36df14cee73fbc5) 2026-12-27 — Fusion de la PR A
 - [`f2d7d7d`](https://github.com/Repere0/Repere-Citoyen/commit/f2d7d7d1304a645beb0bae7f170225d37eeaae7d) 2026-12-27 — Accord : le champ fonction est contrôlé, les conseillers communautaires se replient sous toutes leurs formes, bilan au journal de la collecte
-- [`02567cc`](https://github.com/Repere0/Repere-Citoyen/commit/02567cc9d178bec00f09cc02d51320c206ea136d) 2026-12-27 — Fusion de la PR A
-- [`902229a`](https://github.com/Repere0/Repere-Citoyen/commit/902229a65abf8992e27c4652c49235c20de44365) 2026-12-27 — Ma commune : le mot de l'onglet à côté de la date, le département à côté du nom (1 503 px, contre 1 507)
-- [`6b254fa`](https://github.com/Repere0/Repere-Citoyen/commit/6b254fa08362404b3a68eb2491a61eb693206ec9) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 
