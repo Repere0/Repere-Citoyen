@@ -1,0 +1,24 @@
+/* CHAQUE DÉFINITION DU DICTIONNAIRE PORTE SA SOURCE (porteur, 27/12/2026, P0 vérité). « Intercommunalité » disait faux pendant des semaines, en texte libre. Un test ne juge pas si
+ * une phrase est vraie ; il empêche qu'une définition entre sans page officielle, et il compte ce qui reste à faire. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { GLOSSAIRE, MOTS_SANS_SOURCE, REFERENCES_DICO, REFERENCES_MOTS, sourceDuMot } from "../packages/core/src/index.js";
+const OFFICIELS = /^https:\/\/([a-z0-9-]+\.)*(gouv\.fr|vie-publique\.fr|assemblee-nationale\.fr|senat\.fr|conseil-constitutionnel\.fr|conseil-etat\.fr|insee\.fr|ccomptes\.fr|ofgl\.fr|ameli\.fr|caf\.fr|sante\.fr|hatvp\.fr|cnil\.fr|europa\.eu|oecd\.org)\//;
+
+test("chaque mot a une source officielle, ou figure dans la liste de ce qui reste à sourcer", () => {
+  const sans = Object.keys(GLOSSAIRE).filter(m => !sourceDuMot(m) && !MOTS_SANS_SOURCE.includes(m));
+  assert.deepEqual(sans, [], "définition sans source : ajouter la page officielle dans references-mots.js, après l'avoir relue");
+});
+test("la liste à sourcer ne peut que raccourcir, et ne garde pas un mot déjà sourcé ou disparu", () => {
+  assert.ok(MOTS_SANS_SOURCE.length <= 35, `${MOTS_SANS_SOURCE.length} mots sans source`);
+  assert.deepEqual(MOTS_SANS_SOURCE.filter(m => sourceDuMot(m) || !GLOSSAIRE[m]), []);
+});
+test("les sources sont des sites officiels, et visent un mot du dictionnaire, une seule fois", () => {
+  for (const [m, r] of [...Object.entries(REFERENCES_MOTS), ...Object.entries(REFERENCES_DICO)]) { assert.ok(GLOSSAIRE[m], `source sans mot : ${m}`); assert.match(r.url, OFFICIELS, m); assert.ok(r.texte.length > 5, m); }
+  assert.deepEqual(Object.keys(REFERENCES_DICO).filter(m => Object.hasOwn(REFERENCES_MOTS, m)), []);
+});
+/* Les erreurs trouvées à la relecture du 27/12/2026 : elles ne reviennent pas. */
+test("les définitions corrigées le 27/12/2026 ne reviennent pas à leur version fausse", () => {
+  for (const [m, faux] of [["intercommunalité", /pas élus directement/], ["bp", /avant le début de l'exercice/], ["rsa", /versement relève des départements/], ["cpam", /assurance maladie des salariés/], ["csg", /proportionnel aux revenus/]]) assert.doesNotMatch(GLOSSAIRE[m].corps, faux, m);
+  assert.match(GLOSSAIRE.ca.corps, /compte financier unique/);
+});

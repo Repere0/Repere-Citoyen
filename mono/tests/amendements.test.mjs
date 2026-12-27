@@ -103,6 +103,7 @@ test("volume réel : 160 000 fichiers dans un sous-dossier se listent sans dépa
   /* Le job de mesure est tombé sur « Maximum call stack size exceeded » : push(...tableau) de 159 838 chemins.
      Fichiers vides : comptés illisibles, jamais lus comme des amendements. */
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), "am-gros-"));
+  try {
   for (let i = 0; i < 160; i++) {
     const d = path.join(racine, "json", "t" + i); fs.mkdirSync(d, { recursive: true });
     for (let j = 0; j < 1000; j++) fs.writeFileSync(path.join(d, j + ".json"), "");
@@ -110,4 +111,5 @@ test("volume réel : 160 000 fichiers dans un sous-dossier se listent sans dépa
   const r = lireAmendements(racine, new Map());
   assert.equal(r.amendements.length, 0);
   assert.equal(r.illisibles, 160000);
+  } finally { fs.rmSync(racine, { recursive: true, force: true }); } /* 27/12/2026 : le dossier restait, 160 000 fichiers par passage */
 });

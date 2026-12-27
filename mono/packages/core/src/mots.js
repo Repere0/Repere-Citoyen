@@ -45,7 +45,7 @@ export const GLOSSAIRE = {
   },
   procuration: {
     titre: "Procuration",
-    corps: "Démarche qui permet à un électeur absent le jour de l'élection de confier son choix à un autre électeur, qui votera à sa place. Elle se demande en ligne, au commissariat, à la gendarmerie ou au consulat.",
+    corps: "Démarche qui permet à un électeur absent le jour de l'élection de confier son choix à un autre électeur, qui votera à sa place. Elle se demande en ligne, puis se valide au commissariat, à la gendarmerie ou au consulat ; avec une identité numérique certifiée, tout se fait en ligne.",
   },
   dissolution: {
     titre: "Dissolution",
@@ -73,7 +73,7 @@ export const GLOSSAIRE = {
   },
   circonscription: {
     titre: "Circonscription",
-    corps: "Territoire dans lequel les électeurs élisent un député à l'Assemblée nationale. La France en compte 577 ; le découpage actuel date de 2010. Une commune peut être partagée entre plusieurs circonscriptions.",
+    corps: "Territoire dans lequel les électeurs élisent un député à l'Assemblée nationale. La France en compte 577. Une commune peut être partagée entre plusieurs circonscriptions.",
   },
   mandat: {
     titre: "Mandat",
@@ -216,7 +216,7 @@ export const GLOSSAIRE = {
   },
   ce: {
     titre: "CE (Conseil d'État)",
-    corps: "Juridiction administrative suprême, qui conseille aussi le gouvernement. Il donne son avis sur les projets de loi et sur les décrets.",
+    corps: "Juridiction administrative suprême, qui conseille aussi le gouvernement. Il donne son avis sur les projets de loi et d'ordonnance.",
   },
   cese: {
     titre: "CESE (Conseil économique, social et environnemental)",
@@ -244,7 +244,7 @@ export const GLOSSAIRE = {
   },
   "décret": {
     titre: "Décret",
-    corps: "Texte réglementaire pris par le Premier ministre ou par le président de la République. Il précise l'application d'une loi, et ne peut pas la contredire.",
+    corps: "Texte réglementaire pris par le Premier ministre ou par le président de la République. Il précise l'application d'une loi, ou porte sur une matière que la Constitution ne réserve pas à la loi.",
   },
   rapporteur: {
     titre: "Rapporteur",
@@ -268,11 +268,11 @@ export const GLOSSAIRE = {
   },
   bp: {
     titre: "BP (budget primitif)",
-    corps: "Premier budget voté pour une année par la collectivité, avant le début de l'exercice. Il peut être modifié ensuite par des décisions modificatives.",
+    corps: "Budget voté par la collectivité pour une année : au plus tard le 15 avril de cette année, ou le 30 avril quand le conseil vient d'être renouvelé. Il peut être modifié ensuite par des décisions modificatives.",
   },
   ca: {
     titre: "CA (compte administratif)",
-    corps: "Bilan de l'année écoulée, établi par l'exécutif de la collectivité. Il constate ce qui a été réellement dépensé et encaissé, et il est voté par le conseil.",
+    corps: "Bilan de l'année écoulée : ce que la collectivité a réellement dépensé et encaissé, voté par son conseil. À partir des comptes 2026, le compte financier unique le remplace, avec le compte de gestion du comptable public.",
   },
   dgf: {
     titre: "DGF (dotation globale de fonctionnement)",
@@ -284,11 +284,11 @@ export const GLOSSAIRE = {
   },
   crc: {
     titre: "CRC (chambre régionale des comptes)",
-    corps: "Juridiction financière qui contrôle les comptes des collectivités et des établissements publics de sa région.",
+    corps: "Juridiction financière qui contrôle les comptes et la gestion des collectivités et des établissements publics de sa région. Elle ne se prononce pas sur l'opportunité de leurs choix.",
   },
   ofgl: {
     titre: "OFGL (Observatoire des finances et de la gestion publique locales)",
-    corps: "Organisme qui publie des données sur les finances des collectivités locales, à partir des comptes que celles-ci transmettent.",
+    corps: "Organisme qui publie des données sur les finances des collectivités locales, à partir des comptes publiés par la direction générale des Finances publiques.",
   },
   insee: {
     titre: "INSEE (Institut national de la statistique et des études économiques)",
@@ -304,7 +304,7 @@ export const GLOSSAIRE = {
   },
   csg: {
     titre: "CSG (contribution sociale généralisée)",
-    corps: "Prélèvement sur la plupart des revenus, qui finance la protection sociale. Il est proportionnel aux revenus.",
+    corps: "Prélèvement sur la plupart des revenus, qui finance la protection sociale. Son taux varie selon le type de revenu et la situation de la personne.",
   },
   crds: {
     titre: "CRDS (contribution pour le remboursement de la dette sociale)",
@@ -328,11 +328,11 @@ export const GLOSSAIRE = {
   },
   rsa: {
     titre: "RSA (revenu de solidarité active)",
-    corps: "Prestation sociale qui complète les revenus des personnes sans ressources suffisantes. Son versement relève des départements et son financement est partagé avec l'État.",
+    corps: "Prestation sociale qui complète les revenus des personnes sans ressources suffisantes. Il est versé par la caisse d'allocations familiales ou la Mutualité sociale agricole, et financé par les départements, sauf dans quelques-uns où l'État a pris le relais, comme la Seine-Saint-Denis.",
   },
   apl: {
     titre: "APL (aide personnalisée au logement)",
-    corps: "Aide versée pour réduire le loyer ou la mensualité d'un prêt immobilier, selon les revenus et la situation du ménage.",
+    corps: "Aide versée pour réduire le loyer, ou la redevance d'un logement en établissement, selon les revenus et la situation du ménage.",
   },
   caf: {
     titre: "CAF (caisse d'allocations familiales)",
@@ -340,7 +340,7 @@ export const GLOSSAIRE = {
   },
   cpam: {
     titre: "CPAM (caisse primaire d'assurance maladie)",
-    corps: "Organisme de la sécurité sociale qui rembourse les soins et gère l'assurance maladie des salariés, dans chaque département.",
+    corps: "Organisme de la sécurité sociale qui rembourse les soins des salariés, des indépendants et des autres assurés du régime général, dans chaque département.",
   },
   urssaf: {
     titre: "URSSAF (Unions de recouvrement des cotisations de sécurité sociale et d'allocations familiales)",
