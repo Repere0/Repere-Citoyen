@@ -27,6 +27,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`be8fc0c`](https://github.com/Repere0/Repere-Citoyen/commit/be8fc0c05017c35cb3f357d228b73017042d25e8) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`4f2e9e1`](https://github.com/Repere0/Repere-Citoyen/commit/4f2e9e1fe92a241ebf652819709a8a616c23bde9) 2026-12-27 — Merge pull request #323 from Repere0/fix/dictionnaire-sources
 - [`cab4775`](https://github.com/Repere0/Repere-Citoyen/commit/cab477583c7697b7faad505aa8121a2d25cf9419) 2026-12-27 — Fusion de main
 - [`c2b2714`](https://github.com/Repere0/Repere-Citoyen/commit/c2b271466088f80052636272e9bb15ba44608026) 2026-12-27 — Dictionnaire : douze définitions corrigées ou précisées, 73 mots sourcés sur 108, un mot neuf sans source fait échouer les tests
@@ -41,5 +42,4 @@ genere: true
 - [`b82fe3a`](https://github.com/Repere0/Repere-Citoyen/commit/b82fe3a89275072582ced18c19fe978ccb8b8778) 2026-12-27 — Titre d'onglet du vote : « Dernier vote à l'Assemblée », sans genre
 - [`f9e73bd`](https://github.com/Repere0/Repere-Citoyen/commit/f9e73bd6df367b2d18e267cde909545078926c9d) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`355875b`](https://github.com/Repere0/Repere-Citoyen/commit/355875b7d41b14197cc7712a3fa377eca38d76d0) 2026-12-27 — Merge pull request #320 from Repere0/polish/dessins-et-reglages
-- [`e32033c`](https://github.com/Repere0/Repere-Citoyen/commit/e32033c2304a7d839b76298b44c443fc1e1e8195) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 
