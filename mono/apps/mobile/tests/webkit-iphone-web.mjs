@@ -31,7 +31,7 @@ console.log(`== DIAGNOSTIC WEBKIT (Safari) — ${IPHONE.viewport.width}x${IPHONE
 const nav = await webkit.launch();
 const PROFIL = { tailleTexte: 16, espacement: 1.5, contraste: "normal", policeDyslexie: false, animationsReduites: false, modeDaltonien: false, masquerImages: false, themes: [], mode: "clair", prenom: "Test", points: 0 };
 const neuf = async (init) => {
-  const ctx = await nav.newContext({ ...IPHONE });
+  const ctx = await nav.newContext({ ...IPHONE, colorScheme: "dark" /* 27/12/2026 : l'application suit l'appareil ; les couleurs contrôlées ici sont celles du sombre */ });
   const page = await ctx.newPage();
   const erreurs = [];
   page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 200)));
