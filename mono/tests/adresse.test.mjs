@@ -57,6 +57,8 @@ test("chaque écran de l'application a son titre d'onglet", () => {
   const noms = d => readdirSync(new URL(d, app)).filter(f => f.endsWith(".tsx") && !/^[_+]/.test(f)).map(f => f.replace(".tsx", ""));
   const sans = [...noms("./"), ...noms("(onglets)/")].map(n => (n === "index" ? "/" : `/${n}`)).filter(c => titreOnglet(c, "") === "Repère");
   assert.deepEqual(sans, []);
+  /* Vu en production le 27/12 : « Votre député » en titre d'onglet au-dessus de « Qu'a voté votre députée ? ». Un titre fixe ne dit pas le genre d'une personne. */
+  assert.deepEqual(["/vote", "/partager"].filter(c => /votre député/i.test(titreOnglet(c, ""))), []);
 });
 
 /* V1.1 RECODÉE (porteur, 08/12/2026 ; décision du 28/11 : liens « #melun-77/2025 », les anciens « #melun » restent bons). */

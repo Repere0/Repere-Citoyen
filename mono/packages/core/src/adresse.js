@@ -86,14 +86,14 @@ const ECRANS = {
 };
 /* 27/12/2026 (porteur, WCAG 2.4.2) : chaque écran a son titre ; quatorze sur vingt s'appelaient « Repère ». Un écran sans titre ici fait échouer adresse.test.mjs. */
 const FIXES = {
-  "/": "Accueil", "/vote": "Votre député", "/elus": "Élus", "/elu": "Fiche d'élu", "/annuaire-fiche": "Fiche d'élu", "/senateur": "Fiche de sénateur", "/groupe": "Groupe politique",
+  "/": "Accueil", "/vote": "Dernier vote à l'Assemblée", "/elus": "Élus", "/elu": "Fiche d'élu", "/annuaire-fiche": "Fiche d'élu", "/senateur": "Fiche de sénateur", "/groupe": "Groupe politique",
   "/presidentielle-2027": "Présidentielle 2027", "/presidentielles-passees": "Présidentielles depuis 1965", "/candidats": "Candidats déclarés", "/elections": "Élections",
   "/dictionnaire": "Dictionnaire citoyen", "/sources": "Sources", "/a-propos": "À propos", "/faq": "Questions fréquentes", "/confidentialite": "Confidentialité",
   "/outils": "Démarches", "/demarches": "Démarches de l'État", "/aides-consultations": "Aides et consultations", "/recherche": "Recherche", "/reglages": "Réglages", "/confort-lecture": "Confort de lecture",
   "/quiz": "Quiz", "/explorer": "Explorer", "/deliberations": "Délibérations", "/semaine": "Cette semaine", "/pour-vous": "Pour vous", "/repere-du-jour": "Repère du jour", "/procedure": "Comment une loi devient loi",
   "/senat-travaux": "Travaux du Sénat", "/donnees-etat": "Couverture des données", "/manifeste": "Manifeste", "/charte-de-refus": "Nos refus", "/neutralite-2027": "Neutralité 2027",
   "/correction": "Corriger une erreur", "/incidents": "Journal des corrections", "/accessibilite": "Accessibilité", "/gouvernance": "Gouvernance", "/convention": "Convention de financement",
-  "/mentions-legales": "Mentions légales", "/soutenir": "Soutenir Repère", "/installer": "Installer Repère", "/avis": "Donner mon avis", "/partager": "Votre député", "/actus": "Parlement", "/dev-impact": "Impact",
+  "/mentions-legales": "Mentions légales", "/soutenir": "Soutenir Repère", "/installer": "Installer Repère", "/avis": "Donner mon avis", "/partager": "Dernier vote à l'Assemblée", "/actus": "Parlement", "/dev-impact": "Impact",
 };
 /* `p` : les paramètres de l'adresse. Une fiche porte le nom de la personne, le Parlement la chambre affichée. */
 export function titreOnglet(chemin, nomCommune, p = {}) {
