@@ -380,7 +380,7 @@ verif("elus locaux — le conseiller departemental DU CANTON d'Ustaritz est nomm
   /Philippe ECHEVERRIA|Bénédicte LUBERRIAGA/.test(avecElus),
   avecElus.slice(avecElus.indexOf("département"), avecElus.indexOf("département") + 300).replace(/\n+/g, " / "));
 verif("elus locaux — le conseil regional est nomme (Alain Rousset, president, en tete par son rang)",
-  /Alain ROUSSET/.test(avecElus) && /Président du conseil régional/i.test(avecElus),
+  /Alain ROUSSET/.test(avecElus) && /Président(e|\(e\))? du conseil régional/i.test(avecElus),
   avecElus.slice(avecElus.indexOf("région"), avecElus.indexOf("région") + 300).replace(/\n+/g, " / "));
 /* 08/10/2026 : aucun delegue n'est mis en avant par le seul ordre du fichier.
    Ustaritz en envoie trois, tous conseillers : les trois sont VISIBLES, au meme

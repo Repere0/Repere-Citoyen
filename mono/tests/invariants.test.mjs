@@ -575,7 +575,9 @@ test("invariant 4 — le fichier des députés emporte sa source avec lui", () =
      serait passe inapercu. */
   /* 14/11/2026 : `legislatures`, les législatures où le député a eu un mandat (source AN). Des mandats, pas une
      présence ni un vote : l'invariant 8 n'est pas touché. Le champ doit être une liste d'entiers, rien d'autre. */
-  const attendus = new Set(["prenom", "nom", "acteurRef", "dateDebut", "legislatures"]);
+  /* 27/12/2026 (porteur, ADR 0046) : `fonction`, accordée d'après la civilité publiée par l'Assemblée. Trois formes, rien d'autre. */
+  const attendus = new Set(["prenom", "nom", "acteurRef", "dateDebut", "legislatures", "fonction"]);
+  for (const [k, v] of Object.entries(f.deputes)) assert.ok(v.fonction === undefined || ["Député", "Députée", "Député(e)"].includes(v.fonction), `fonction inattendue sur ${k} : ${v.fonction}`);
   for (const [k, v] of Object.entries(f.deputes)) {
     if ("legislatures" in v) assert.ok(Array.isArray(v.legislatures) && v.legislatures.every(Number.isInteger), `legislatures mal formé sur ${k}`);
   }

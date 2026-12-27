@@ -108,6 +108,8 @@ def deputes():
     if len(sortie) < 500:
         manques.append("deputes : seulement %d circonscriptions relevees, on n'ecrase pas" % len(sortie))
         return
+    formes = [f["fonction"] for f in sortie.values()]
+    print("::notice title=accord-deputes::" + ", ".join("%s : %d" % (x, formes.count(x)) for x in ("Députée", "Député", "Député(e)")))
     ecrire(chemin("mono", "scripts", "deputes.json"), {
         "v": 1,
         "source": {
