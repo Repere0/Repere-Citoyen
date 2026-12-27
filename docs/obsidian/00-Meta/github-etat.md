@@ -27,7 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`467f3e2`](https://github.com/Repere0/Repere-Citoyen/commit/467f3e2d66cbb9bb09d2cbe2b13f42e1df8f8c7f) 2026-12-27 — Merge pull request #317 from Repere0/polish/defilement-2
+- [`5d2783b`](https://github.com/Repere0/Repere-Citoyen/commit/5d2783b0294f1a3b60462408f128bfa7c50a2596) 2026-12-27 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into polish/defilement-2
+- [`9dbaabf`](https://github.com/Repere0/Repere-Citoyen/commit/9dbaabfe2a648c8363bd4b217ee1c26137ddfa8a) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`e8c7d70`](https://github.com/Repere0/Repere-Citoyen/commit/e8c7d70f98d252ecb3dcb695f2c110b530a2bd25) 2026-12-27 — Merge pull request #316 from Repere0/polish/defilement
+- [`2f20b35`](https://github.com/Repere0/Repere-Citoyen/commit/2f20b35e8db6d68e818d840cb0a786222dc7a268) 2026-12-27 — Parlement, Sénat, démarches, sources : listes courtes d'abord, légende repliée au téléphone
 - [`8c0cab6`](https://github.com/Repere0/Repere-Citoyen/commit/8c0cab6c9ac6e59b459917ba48c0b2934c7807a8) 2026-12-27 — Moins de défilement au téléphone : sections repliées sur les pages longues
 - [`1edf5fd`](https://github.com/Repere0/Repere-Citoyen/commit/1edf5fda627b6cfacef829e6119124f3695331af) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`558c0e3`](https://github.com/Repere0/Repere-Citoyen/commit/558c0e30a8ad1c334f0cf5177596334582bffe26) 2026-12-27 — Merge pull request #315 from Repere0/feat/refus-et-titres
@@ -38,8 +42,4 @@ genere: true
 - [`1e48e0e`](https://github.com/Repere0/Repere-Citoyen/commit/1e48e0e84418aa9e6f295d1ce88fc1ff7b36bf6d) 2026-12-27 — Merge pull request #314 from Repere0/feat/engagements
 - [`98a93f7`](https://github.com/Repere0/Repere-Citoyen/commit/98a93f71eae68d88e941f6259413752b04b328a9) 2026-12-27 — Retire un fichier créé par erreur
 - [`2637179`](https://github.com/Repere0/Repere-Citoyen/commit/263717931a5cbbd8b56238bddb495b7827eabc6b) 2026-12-27 — Manifeste, Nos refus, Neutralité 2027 : cartes numérotées qui se déplient ; cercles du logo sans trait sur les mots
-- [`323aff5`](https://github.com/Repere0/Repere-Citoyen/commit/323aff5fc5a113d1cb2be1f21ee6dbd1c0953836) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`539866b`](https://github.com/Repere0/Repere-Citoyen/commit/539866b53d9144cc2b1331c3adfdef2ff749b7b3) 2026-12-26 — Merge pull request #313 from Repere0/fix/phrases-courtes
-- [`90f7035`](https://github.com/Repere0/Repere-Citoyen/commit/90f7035a5927ed678f81ca430937edac1a4db62b) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`acb8c5e`](https://github.com/Repere0/Repere-Citoyen/commit/acb8c5e416ecd4436d356839edc965a8e47e84c8) 2026-12-26 — Ma commune et Qui décide : une phrase vide dite une fois et entière, pas de majuscule au milieu d'une phrase
 
