@@ -432,7 +432,7 @@ export function parHabitant(ex) {
  * L'ordre est celui de l'extraction (par fonction, puis celui du RNE), et l'ecran
  * le dit : c'est Repere qui range par fonction, pas la source. */
 export const REPLI_DELEGUES = 8;
-const CONSEILLER = /^conseill[eè]re? communautaire$/i;
+const CONSEILLER = /^conseill(er|ère|ere|er\(ère\)) communautaire$/i;
 export function delegationIntercommunalite(delegues) {
   const tous = Array.isArray(delegues) ? delegues : [];
   if (tous.length <= REPLI_DELEGUES) return { visibles: tous, replies: [], total: tous.length };

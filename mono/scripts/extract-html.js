@@ -1278,6 +1278,13 @@ async function extraire() {
       + " ; regions : " + bilanLocaux.regions.length + " du releve, " + Object.keys(bilanLocaux.regionsGardees).length + " gardees"
       + (Object.keys(bilanLocaux.regionsGardees).length ? " (" + Object.entries(bilanLocaux.regionsGardees).map(([c, r]) => c + " : " + r).join(" | ") + ")" : ""));
   }
+  /* Bilan de l'accord (ADR 0046), au journal seulement. */
+  {
+    const l = [...regionsAEcrire.flatMap(([, e]) => e), ...[...paquets.values()].flatMap(p => p.conseil_departemental || [])];
+    const idf = (regionsAEcrire.find(([c]) => c === "11") || [null, []])[1][0];
+    console.log("::notice title=accord-elus::conseils regionaux et departementaux : " + l.filter(e => /^(\S+ )?(Vice-présidente|Présidente|Conseillère)/.test(e.fonction)).length + " au feminin, "
+      + l.filter(e => e.fonction.includes("(")).length + " sans indication, " + l.length + " en tout" + (idf ? " ; Ile-de-France : " + idf.nom + ", " + idf.fonction : ""));
+  }
   for (const [code, elus] of regionsAEcrire) {
     const octets = ecrire(path.join(SORTIE, "elus-regions", code + ".json"), {
       v: 1,

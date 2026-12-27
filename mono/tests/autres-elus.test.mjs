@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { normCanton, dateIso, conseilDepartementalReleve, conseilRegionalReleve, intercoReleve, cantonsAJour } from "../scripts/extract-html.js";
-import { accorderFonction, accordElu, fonctionDepute } from "../packages/core/src/index.js";
+import { accorderFonction, accordElu, delegationIntercommunalite, fonctionDepute } from "../packages/core/src/index.js";
 
 const CN = ["Melun", "Fontainebleau", "Savigny-le-Temple", "Mitry-Mory"];
 const p = (nom, fonction, canton_nom, debut = "01/07/2021") => ({ nom, fonction, debut, canton: "99", canton_nom });
@@ -100,4 +100,9 @@ test("accorderFonction : « Maire » ne change pas, une forme déjà accordée n
     assert.equal(accorderFonction(f, s), a);
   assert.equal(fonctionDepute({ prenom: "A" }), "Député(e)"); assert.equal(fonctionDepute({ fonction: "Députée" }), "Députée");
   assert.deepEqual(["Députée", "Député", "Député(e)"].map(accordElu), ["Élue", "Élu", "Élu(e)"]);
+});
+/* Trouvé en relisant #319 : « Conseiller(ère) communautaire » n'était pas reconnu, toute la liste se serait dépliée. */
+test("les conseillers communautaires se replient, quelle que soit la forme de leur fonction", () => {
+  const l = [["Présidente du conseil communautaire", "P"], ...["Conseiller", "Conseillère", "Conseiller(ère)"].flatMap(c => [1, 2, 3].map(i => [`${c} communautaire`, c + i]))].map(([fonction, nom]) => ({ nom, fonction }));
+  assert.deepEqual(delegationIntercommunalite(l).visibles.map(x => x.nom), ["P"]);
 });
