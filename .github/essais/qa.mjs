@@ -1,15 +1,22 @@
 import { createRequire } from "node:module";
 let pw; try { pw = createRequire(process.cwd() + "/")("playwright"); } catch { pw = createRequire(process.cwd() + "/mono/")("playwright"); }
-const B = "https://repere-enq.pages.dev", dis = (...a) => console.log("S1 " + a.join(" | "));
+const B = "https://repere-enq.pages.dev";
+const d = await (await fetch(B + "/data/deputes.json")).json(), f = Object.values(d.deputes).map(x => x.fonction);
+console.log("S1 deputes.json " + JSON.stringify(f.reduce((o, x) => ({ ...o, [x]: (o[x] || 0) + 1 }), {})));
+const brut = await (await fetch(B + "/data/elus-regions/11.json")).text(); const r = JSON.parse(brut);
+console.log("S1 region 11 : " + (r.elus || r).slice(0, 4).map(e => e.nom + ", " + e.fonction).join(" | ") + " | sexe publié : " + /"sexe"/.test(brut));
 const nav = await pw.chromium.launch();
-for (const [ch, com, mode] of [["/","77288","sombre"],["/","75056","sombre"],["/","94076","sombre"],["/","95527","clair"],["/","77014","sombre"],["/chez-vous","77288","sombre"],["/chez-vous","94076","sombre"],["/deliberations","94076","sombre"],["/a-venir","77288","sombre"],["/presidentielle-2027",null,"sombre"],["/finances","77288","sombre"],["/qui-decide","77288","sombre"],["/senat-travaux",null,"sombre"],["/","95527","sombre"],["/elu?nom=Arnaud%20Saint-Martin&role=D%C3%A9put%C3%A9&echelon=france&niveau=Parlement&institution=Assembl%C3%A9e%20nationale","77288","sombre"],["/chez-vous","95527","sombre"],["/finances","95527","sombre"],["/senat-travaux?cat=enquetes",null,"sombre"],["/manifeste",null,"sombre"],["/charte-de-refus",null,"clair"],["/neutralite-2027",null,"sombre"],["/candidats",null,"sombre"],["/scrutins",null,"sombre"]]) {
-  const c = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Paris" });
-  await c.addInitScript(([com, mode]) => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode, animationsReduites: true, alertes: [] })); if (com) localStorage.setItem("repere.departement", JSON.stringify({ d: com.slice(0,2), c: com })); }, [com, mode]);
-  const p = await c.newPage(), err = []; p.on("pageerror", e => err.push(e.message.slice(0, 80)));
-  await p.goto(B + ch, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(4000);
-  const r = await p.evaluate(() => { const g = id => { const e = document.querySelector(`[data-testid="${id}"]`); return e ? (e.innerText || "").replace(/\s+/g, " ").slice(0, 260) + " @" + Math.round(e.getBoundingClientRect().y) : null; };
-    const h = Math.max(...[...document.querySelectorAll("*")].filter(e => e.clientHeight > 400 && e.scrollHeight > e.clientHeight).map(e => e.scrollHeight), 0);
-    return { h, ...Object.fromEntries(["selecteur-commune","synthese-commune","comparaison-commune","phrase-deliberations","deliberation","phrase-calendrier","prochaine-date","carte-travail","tete-elu","voir-aussi","comparaison-strate","quiz-de-page","phrase-hero","bandeau-semaine","niveau-replie"].map(k => [k, g(k)]).filter(x => x[1])) }; });
-  dis(ch, com, JSON.stringify(r), "erreurs " + err.length, err[0] || ""); await c.close();
+for (const [l, com] of [[390, "77288"], [1440, "77288"], [390, "94076"], [390, "78551"], [390, "75056"]]) {
+  const c = await nav.newContext({ viewport: { width: l, height: 900 }, timezoneId: "Europe/Paris", serviceWorkers: "block", reducedMotion: "reduce" });
+  await c.addInitScript(com => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair" })); localStorage.setItem("repere.departement", JSON.stringify({ d: com.slice(0, 2), c: com })); }, com);
+  const p = await c.newPage(); let e = 0; p.on("pageerror", () => e++);
+  for (const u of ["/chez-vous", "/qui-decide", "/vote"]) {
+    await p.goto(B + u, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(2500);
+    const t = await p.evaluate(() => [...document.querySelectorAll("[aria-label],h1,h2")].map(x => x.getAttribute("aria-label") || x.textContent).concat(document.body.innerText.split("\n")).filter(x => /D[ée]put[ée]|Pr[ée]siden(t|te)\b|Pr[ée]sident\(|Conseill[eè]re? |votre député/i.test(x)).map(x => x.trim().slice(0, 110)));
+    console.log(`S1 ${l} ${com} ${u} [${await p.title()}] erreurs ${e} : ${[...new Set(t)].slice(0, 9).join(" / ")}`);
+  }
+  await c.close();
 }
+const c = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const p = await c.newPage();
+for (const u of ["/scrutins?chambre=senat", "/reglages", "/recherche"]) { await p.goto(B + u, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(1500); console.log("S1 titre " + u + " = " + await p.title()); }
 await nav.close();
