@@ -50,3 +50,4 @@ L'accueil passe de 1 325 à 1 018 px à 390 px de large ; au pire cas (360 px, a
 - **Cercles du logo** : les rayons se calculent d'après la hauteur des libellés ; garde `tests/hub-cercles-web.mjs`.
 - **Titres** (refus 13) : jamais coupés sans « Lire tout ». Un lien vers la fiche ne suffit plus. Gardes : `troncature-partout-web.mjs` (390, 1 024 et 1 440 px) et `titres-entiers.test.mjs`.
 - **Refus 11 et 12** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien n'est vendu aux collectivités documentées (`docs/charte-de-refus.md`).
+- **Volets** (`ui/volet.tsx`, 27/12) : au téléphone, les sections d'une page longue se replient, la première ouverte ; sur ordinateur rien ne change. Hauteurs à 390 px : Hub 3 049 → 1 450, participation depuis 1965 7 053 → 1 389, vote 3 657 → 1 459, sources 3 178 → 1 173, confidentialité 2 749 → 844, journal 2 895 → 1 519. Plafonds dans `hauteurs-web.mjs`.
