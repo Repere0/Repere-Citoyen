@@ -69,3 +69,4 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - Fondu de 150 ms entre les onglets de Finances : la page est rangée en colonnes sur ordinateur, le bloc serait à découper.
 - Dictionnaire : « DINUM » et « mission d'information » n'ont pas de définition relue sur un texte officiel.
 - Fiche d'élu sur ordinateur : une seule colonne, la moitié droite de l'écran reste vide. À traiter avec la restructuration de la fiche.
+- Neutralité 2027 : quand l'association sera créée et le directeur de la publication nommé, « écrit et daté » pourra redevenir « signé et daté ».
