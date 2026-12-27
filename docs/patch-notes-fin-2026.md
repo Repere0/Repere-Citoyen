@@ -68,7 +68,7 @@
 - Le 26 décembre, les questions écrites des députés ont disparu du site pendant environ 40 minutes : l'archive officielle était arrivée coupée (corrigé, #300).
 - Pendant six semaines, le quiz a contredit notre propre manifeste. Le journal public le dit.
 - Nous espérions les délibérations de 50 à 150 communes. Après l'examen de 547 jeux de données, 18 étaient lisibles, 16 sous licence déclarée : presque toutes les autres publient des PDF sans licence déclarée, ou rien en données ouvertes.
-- 571 élus régionaux et départementaux sur 5 873 gardent une fonction écrite avec « (e) », aucun en Île-de-France : dix départements ne se rapprochent pas encore du Répertoire.
+- 491 conseillers départementaux gardent une fonction écrite avec « (e) », aucun en Île-de-France : dix départements ne se rapprochent pas encore du Répertoire.
 
 ## Ce qui n'est pas vérifié
 

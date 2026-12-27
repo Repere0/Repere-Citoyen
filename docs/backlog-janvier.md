@@ -73,8 +73,8 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 ## Revue UX du 27 décembre : reporté à janvier (décision du porteur)
 
-- **Lenteur en 4G lente** : 4,5 s sans contenu utile, Ma commune à 6,3 s, 1,3 Mo (mesuré en simulation). Première cause : les photos de tout le département partent avec la page.
+- **Lenteur en 4G lente** : 4,5 s sans contenu utile, Ma commune à 6,3 s, 1,3 Mo (mesuré en simulation). Première cause : les photos de tout le département partent avec la page. Piste retenue : charger les photos par élu.
 - **Ordinateur, Ma commune** : quatre boutons noirs pleins sur un écran ; un seul devrait être l'action principale.
 - **Ordinateur** : la moitié droite reste vide sur plusieurs pages à une colonne.
-- **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique.
-- **Fonctions encore écrites avec « (e) »** : 571 élus régionaux et départementaux sur 5 873, aucun en Île-de-France (mesuré le 27 décembre). Dix départements gardent la version d'août, faute de retrouver un canton dans le Répertoire : 17, 24, 43, 52, 54, 59, 62, 67, 68 et 85. Cause visible pour huit : l'écriture du nom (« Ile » ou « Île », « oe » ou « œ », article en tête).
+- **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique. À faire : un réglage « Suivre le système ».
+- **Fonctions encore écrites avec « (e) »** : 491 conseillers départementaux, aucun conseiller régional, aucun en Île-de-France (571 lignes dans les fichiers, car les 80 élus d'Alsace servent au 67 et au 68). Dix départements gardent la version d'août, faute de retrouver un canton dans le Répertoire : 17, 24, 43, 52, 54, 59, 62, 67, 68 et 85. Cause visible pour huit : l'écriture du nom (« Ile » ou « Île », « oe » ou « œ », article en tête). La civilité, elle, est déjà publiée par le Répertoire (« Code sexe ») : il n'y a rien à demander aux collectivités, le correctif est chez nous.
