@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#320](https://github.com/Repere0/Repere-Citoyen/pull/320) Un seul dessin pour « ouvrir », boutons d'info de 24 px, réglages raccourcis
 
 ### Issues ouvertes
 
@@ -27,6 +27,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1b99646`](https://github.com/Repere0/Repere-Citoyen/commit/1b996464270db5343642b7791aa8904746a595e2) 2026-12-27 — Collecte du 27/12/2026
+- [`1d9ac66`](https://github.com/Repere0/Repere-Citoyen/commit/1d9ac66369c3d91507192f5f0bc47f5f35721073) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`6439ae9`](https://github.com/Repere0/Repere-Citoyen/commit/6439ae9929ecb268ca489bccaf1dbad94d96261c) 2026-12-27 — Merge pull request #319 from Repere0/fix/accord-et-vocabulaire
 - [`f1be2d2`](https://github.com/Repere0/Repere-Citoyen/commit/f1be2d2955815a945914b6aa7495750d3ddb3114) 2026-12-27 — Contrôle de lenteur vu rouge sur l'ancienne expression
 - [`e975454`](https://github.com/Repere0/Repere-Citoyen/commit/e975454a95ed248adeca0c72fba6489e85cad7cb) 2026-12-27 — Rang d'un élu : expression sans retour arrière coûteux (alerte CodeQL)
@@ -40,6 +42,4 @@ genere: true
 - [`3e9a10d`](https://github.com/Repere0/Repere-Citoyen/commit/3e9a10df1eb4e4853cddfcc881a273cab3fcd18f) 2026-12-27 — Merge pull request #318 from Repere0/polish/defilement-3
 - [`4ab184a`](https://github.com/Repere0/Repere-Citoyen/commit/4ab184a0cb5d16758defeb83509a17f4c9d602ed) 2026-12-27 — Fonctions des élus accordées, un seul mot par rubrique, titres d'onglet
 - [`3902789`](https://github.com/Repere0/Repere-Citoyen/commit/3902789d10c1191288c837d7b10a6c7ed1d680d2) 2026-12-27 — Même vérité : le contrôle ouvre les sections repliées avant de lire
-- [`ff96235`](https://github.com/Repere0/Repere-Citoyen/commit/ff962353ce39074c00c0b1eb9a67c794b4e130f5) 2026-12-27 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into polish/defilement-3
-- [`5c41054`](https://github.com/Repere0/Repere-Citoyen/commit/5c41054ce34a83703e8213e41cc4185efcc4109b) 2026-12-27 — Ma commune, Qui décide, Finances : sections repliées au téléphone
 
