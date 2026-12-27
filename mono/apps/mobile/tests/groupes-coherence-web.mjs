@@ -54,6 +54,7 @@ for (const [plateforme, W, H, mobile] of [["téléphone", 390, 844, true], ["ord
   const ordre = (await page.getByTestId("hemicycle-ordre").innerText().catch(() => "")).replace(/\s+/g, " ");
   verifier(/^12 députés\./.test(ordre), `${plateforme} : l'hémicycle annonce 12 députés, l'effectif du fichier (« ${ordre} »)`);
   verifier(/11 sont dessinés à leur place réelle/.test(ordre) && /1 n'y figure pas encore/.test(ordre), `${plateforme} : l'écart entre le plan et le fichier est écrit`);
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
   const legende = await page.locator('[aria-label*="députés. "]').evaluateAll(es => es.map(e => e.getAttribute("aria-label")));
   verifier(legende.some(l => /^EPR, 3 députés/.test(l)), `${plateforme} : la légende dit « EPR, 3 », l'effectif officiel (${legende.filter(l => /^EPR/.test(l)).join(" | ")})`);
 

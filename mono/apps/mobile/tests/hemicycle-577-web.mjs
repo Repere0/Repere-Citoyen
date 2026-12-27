@@ -25,6 +25,7 @@ for (const [w, h] of [[390, 844], [360, 640], [1440, 900]]) {
     return { bas: Math.round(b.bottom), n: pts.length, hors: pts.filter(p => p.left < b.left - 1 || p.right > b.right + 1 || p.bottom > b.bottom + 1 || p.top < b.top - 1).length }; });
   ok(m.n === 577 && !m.hors, `${w} x ${h} : 577 points dessinés, aucun rogné par le cadre (${m.n}, ${m.hors} rogné(s))`);
   ok(m.bas <= h - BARRE, `${w} x ${h} : l'hémicycle est entier à l'arrivée, sans défiler (bas à ${m.bas} px, limite ${h - BARRE})`);
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
   ok(await page.getByRole("button", { name: /^ESSAI-.* députés\./ }).count() === GROUPES.length, `${w} x ${h} : chaque groupe est écrit dans la légende`);
   /* 24/12/2026 (P0) : sans la couleur, la forme distingue deux groupes voisins ; le tableau dit les mêmes nombres que la légende. */
   const formes = await page.getByRole("button", { name: /^ESSAI-.* députés\./ }).evaluateAll(l => l.map(e => { const c = getComputedStyle(e.firstElementChild); return c.borderRadius + c.transform; }));

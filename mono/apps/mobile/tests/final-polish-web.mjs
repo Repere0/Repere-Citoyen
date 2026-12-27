@@ -77,6 +77,7 @@ await photo("1-prefet");
 await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" });
 await page.getByText("La composition de l'Assemblée").first().waitFor({ timeout: 15000 });
 await page.waitForTimeout(900);
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
 verifier(await page.getByRole("button", { name: /^RN, 123 députés/ }).count() === 1, "hémicycle : la légende porte les groupes et leurs sièges");
 const points = await page.evaluate(() => [...document.querySelectorAll("div")].filter(d => d.style.position === "absolute" && d.style.width && d.style.width === d.style.height && parseFloat(d.style.width) < 20 && d.style.borderRadius).length);
 verifier(points >= 570, `hémicycle : un point par député (${points})`);

@@ -7,6 +7,7 @@ import { Carte } from "../lib/composants";
 import { TRANSITION, useBureau } from "../lib/bureau";
 import type { Echelon } from "../lib/theme";
 import { CIBLE, couleurs, DUREE, FILET, PAS, POLICE, TYPO } from "../lib/theme";
+import { Details } from "./details";
 import { Entree } from "./entree";
 import { enfonce, useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
@@ -42,4 +43,9 @@ export function Volet({ titre, sous, ouvert: depart = false, carte = false, eche
       {ouvert ? <Entree montee={0} duree={DUREE.onglet}><View testID="volet-contenu" style={{ gap: PAS * 2, paddingBottom: PAS * 4 }}>{children}</View></Entree> : null}
     </View>
   );
+}
+
+/* Dans une carte : replié au téléphone, tel quel sur ordinateur. */
+export function RepliTelephone({ titre, children }: { titre: string; children: ReactNode }) {
+  return useBureau().bureau ? <>{children}</> : <Details titre={titre}><View style={{ gap: PAS * 4 }}>{children}</View></Details>;
 }

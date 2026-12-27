@@ -25,7 +25,7 @@ import { SquelettesListe } from "../ui/squelette";
 import { DetailTravail, LigneTravail, SourceSenat } from "../ui/senat-travaux";
 import { estDossier, filtrer, ordonner, organismeLisible, organismesDe, phraseFenetre, regrouper, sourceDe, themesDe, type Entree, type IndexSenat } from "../lib/senat-travaux";
 
-const PAR_PAGE = 30;
+const PAR_PAGE = 10;
 const plat = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function Puce({ texte, on, onPress, etiquette, testID }: { texte: string; on: boolean; onPress: () => void; etiquette?: string; testID?: string }) {

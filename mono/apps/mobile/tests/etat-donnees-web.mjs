@@ -12,6 +12,7 @@ for (const [nom, jour, present, largeur] of [["le jour même", "2026-12-24", tru
   await ctx.route("**/data/etat-donnees.json", r => (present ? r.fulfill({ json: etat }) : r.fulfill({ status: 404, body: "" })));
   const p = await ctx.newPage(); await p.goto(URL_ + "/sources");
   if (!present) { await p.getByTestId("etat-donnees-absent").waitFor({ timeout: 20000 }); dire(!(await p.getByTestId("etat-famille").count()), "tableau absent : une phrase, aucune forme vide"); await ctx.close(); continue; }
+  { const v = p.getByRole("button", { name: /^L'état de chaque donnée\. \d+ familles? sur \d+/ }); await p.waitForTimeout(2500); if (await v.count()) await v.click(); }
   const resume = p.getByTestId("etat-donnees-resume"); await resume.waitFor({ timeout: 20000 });
   const attendu = jour === "2026-12-24" ? 2 : 1, lignes = p.getByTestId("etat-famille");
   dire(new RegExp(`^${attendu} familles de données sur 3`).test(await resume.innerText()), `${nom} : ${attendu} sur 3 à temps`);

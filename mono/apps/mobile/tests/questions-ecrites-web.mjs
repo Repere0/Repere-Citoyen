@@ -36,6 +36,8 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   verifier(await page.getByRole("tab", { name: "Questions au Gouvernement" }).count() === 1, `${nom} : « Questions au Gouvernement » reste à côté`);
   await onglet.click(); await page.waitForTimeout(1200);
   const items = page.getByTestId("qe-item");
+  /* 27/12/2026 : au téléphone, dix à la fois ; la suite d'un geste. */
+  const suite = page.getByTestId("qe-suite"); if (await suite.count()) { verifier(await items.count() === 10 && /^Voir 2 questions de plus/.test(await suite.innerText()), `${nom} : dix questions d'abord`); await suite.click(); await page.waitForTimeout(300); }
   verifier(await items.count() === 12, `${nom} : les 12 questions de l'échantillon sont listées (${await items.count()})`);
   const premier = await items.first().innerText();
   verifier(/Anne Durand|Bruno Martin|Chloé Petit/.test(premier) && /\d{4}/.test(premier) && /(Santé|Éducation nationale|Intérieur|Transports)/.test(premier), `${nom} : chaque ligne dit le député, le ministère et la date (${premier.replace(/\n/g, " | ")})`);
