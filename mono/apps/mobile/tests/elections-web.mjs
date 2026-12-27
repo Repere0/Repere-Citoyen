@@ -37,6 +37,7 @@ async function accueilA(navigateur, [annee, mois, jour]) {
   /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Aujourd'hui ». */
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
   await page.waitForTimeout(2500);
+  await page.getByRole("button", { name: /^Aller plus loin/ }).first().click(); await page.waitForTimeout(400);
   const texte = await page.locator("body").innerText();
   return { contexte, texte, erreurs };
 }

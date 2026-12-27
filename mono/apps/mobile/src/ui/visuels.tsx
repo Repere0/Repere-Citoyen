@@ -424,14 +424,20 @@ export function pastillesDecide(decide: string | undefined): string[] {
 function Pastilles({ decide, compacte }: { decide: string; compacte?: boolean }) {
   const items = pastillesDecide(decide);
   if (!items.length) return null;
+  /* 27/12/2026 (porteur, « réduire le scrolling ») : au téléphone, une phrase courte au lieu de deux ou trois rangées de pastilles ; les mêmes mots. */
+  if (compacte) return (
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`}>
+      <Text style={TYPO.note}>Décide : {items.map((x, i) => <Text key={x}>{i ? ", " : ""}<Text testID="pastille-decide" style={{ color: couleurs.encre }}>{x.charAt(0).toLowerCase() + x.slice(1)}</Text></Text>)}</Text>
+    </View>
+  );
   return (
-    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
-      {compacte ? null : <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: compacte ? PAS : PAS * 2 }}>
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: PAS }}>
+      <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         {items.map(x => {
           const icone = (ICONES_COMPETENCE.find(([re]) => re.test(x)) || [null, "ellipse-outline"])[1] as keyof typeof Ionicons.glyphMap;
           return (
-            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: compacte ? PAS * 2 : PAS * 3, minHeight: compacte ? 26 : 32,
+            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 3, minHeight: 32,
               borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
               <Ionicons name={icone} size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               <Text style={[TYPO.note, { color: couleurs.encre }]}>{x.charAt(0).toUpperCase() + x.slice(1)}</Text>
@@ -523,7 +529,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
             )}
             {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: repliCourt ? 1 : Math.max(1, 5 - i) }]} /> : null}
           </View>
-          <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
+          <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : repliCourt ? PAS * 4 : PAS * 8, gap: compact ? 2 : PAS }}>
             {/* La couleur d'echelon est portee par le maillon, pas par le texte :
                 en 13 px, l'intercommunalite (ancien cyan) faisait 3,21:1 sur le fond
                 et le departement 4,38:1 — sous le seuil AA de 4,5:1 (mesure du

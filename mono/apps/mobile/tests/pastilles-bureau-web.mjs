@@ -32,8 +32,8 @@ const quiDecide = async (dep, insee) => {
   const parBloc = await blocs.evaluateAll(es => es.map(e => e.querySelectorAll('[data-testid="pastille-decide"]').length));
   verifier(parBloc.length > 0 && parBloc.every(k => k >= 1 && k <= 3), `Melun : trois pastilles au plus par niveau (${parBloc.join(", ")})`);
   const textes = (await page.locator('[data-testid="pastille-decide"]:visible').allInnerTexts()).map(t => t.replace(/[^\p{L}\p{N} ',]/gu, " ").replace(/\s+/g, " ").trim());
-  verifier(textes.includes("Les déchets") && !textes.some(t => /^Les transports/.test(t)), `Melun : « Les déchets », pas « Les transports » (Île-de-France Mobilités) — ${textes.join(" | ")}`);
-  verifier(textes.includes("Les collèges"), "Melun : le département, « Les collèges »");
+  verifier(textes.includes("les déchets") && !textes.some(t => /^les transports/i.test(t)), `Melun : « Les déchets », pas « Les transports » (Île-de-France Mobilités) — ${textes.join(" | ")}`);
+  verifier(textes.includes("les collèges"), "Melun : le département, « Les collèges »");
   if (CAP) await page.screenshot({ path: `${CAP}/pastilles-melun.png` });
   await ctx.close();
 }

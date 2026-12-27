@@ -121,7 +121,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     const proposee = await r.page.locator('[data-testid="alertes-proposition"]:visible').count() === 1;
     console.log(`info  accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, rouvert, proposition d'alertes affichée : ${avec} px`);
     verifier(proposee, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, commune retenue et rouverte : la proposition d'alertes est là`);
-    if (proposee) { await r.page.locator('[data-testid="alertes-refuser"]:visible').first().click(); await r.page.waitForTimeout(500); }
+    if (proposee) { await r.page.getByRole("button", { name: "Être prévenu de ce qui change ?" }).filter({ visible: true }).first().click(); await r.page.waitForTimeout(400); await r.page.locator('[data-testid="alertes-refuser"]:visible').first().click(); await r.page.waitForTimeout(500); }
     const h = (await contenu(r.page)).h;
     verifier(h > 0 && h <= 2 * 844, `accueil ${nom === "Amponville" ? "d'" : "de "}${nom}, commune retenue et rouverte, alertes répondues : ${h} px, pour ${2 * 844} au plus`);
     await r.ctx.close();
@@ -163,6 +163,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   await choisir(page, "Melun");
   verifier(!(await page.getByTestId("etapes-budget").first().isVisible().catch(() => false)), "accueil : les étapes du budget n'y sont plus");
   await onglet(page, "Budget");
+  await page.getByRole("button", { name: /^Détail\. / }).filter({ visible: true }).first().click(); await page.waitForTimeout(400);
   verifier(/Le maire propose le budget/.test((await contenu(page)).texte), "Finances : « Le maire propose le budget », avec le nom du maire");
   await ctx.close();
 }

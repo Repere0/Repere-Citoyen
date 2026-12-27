@@ -18,7 +18,7 @@ const ICI = path.dirname(fileURLToPath(import.meta.url));
    plus loin » elle-meme : le commentaire d'en-tete porte la meme expression. */
 test("le dictionnaire est atteignable depuis « Aujourd'hui », dans « Aller plus loin »", () => {
   const src = fs.readFileSync(path.join(ICI, "..", "src", "app", "(onglets)", "chez-vous.tsx"), "utf8");
-  const debut = src.indexOf('<Etiquette texte="Aller plus loin"');
+  const debut = src.indexOf('titre="Aller plus loin"');
   /* 01/12/2026 : la carte « Retenir » est montée en tête ; la section se termine au lien du site de la mairie. */
   const fin = src.indexOf("{choix ? <SiteMairie");
   assert.ok(debut > 0 && fin > debut, "section « Aller plus loin » introuvable : le garde ne prouve rien");

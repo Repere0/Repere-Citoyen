@@ -153,6 +153,12 @@ async function texteSite(nav, { dep, nom }) {
    et le calcul vivent desormais dans la feuille « D'où vient cette
    information ? » et dans « Détails du calcul »). */
 async function toutLire(p) {
+  /* 27/12/2026 (porteur, « réduire le scrolling ») : au téléphone, des sections sont des lignes à ouvrir. On les ouvre d'abord ; « Aller plus loin »
+     porte l'entrée « Sources », sans quoi cet écran serait sauté sans un mot. */
+  for (const n of [/^Aller plus loin/, /^Détail\. /, /^Le conseil municipal\. Voir plus/]) {
+    const v = p.locator('[aria-expanded="false"]').and(p.getByRole("button", { name: n })).filter({ visible: true });
+    if (await v.count()) { await v.first().click(); await p.waitForTimeout(400); }
+  }
   for (const depli of await p.getByRole("button", { name: /Ce que ça ne veut pas dire|Détails du calcul/ }).filter({ visible: true }).all()) await depli.click();
   let t = await p.evaluate(() => document.body.innerText);
   const pastilles = p.getByRole("button", { name: /D'où vient cette information/ }).filter({ visible: true });

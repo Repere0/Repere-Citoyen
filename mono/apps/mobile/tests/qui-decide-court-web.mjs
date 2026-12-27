@@ -30,12 +30,14 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
        AU-DESSUS du plafond de l'ADR 0025 (2,5 écrans, 2 110 px) : écart documenté dans l'ADR, D-3 gardée. Cette garde
        empêche seulement de revenir en arrière ; elle ne dit PAS que le plafond est tenu. */
     /* 23/12/2026 (ADR 0030) : sans le grand dessin, 1 875 px ; le plafond de l'ADR 0025 est de nouveau tenu. */
-    verifier(h <= 1950, `${plateforme} : Qui décide tient sous 1 950 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
+    /* 27/12/2026 (porteur, « réduire le scrolling ») : préfet et conseil municipal repliés, compétences en une phrase. */
+    verifier(h <= 1750, `${plateforme} : Qui décide tient sous 1 750 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
+    await page.getByRole("button", { name: /^L'État : préfet de région\. / }).click(); await page.waitForTimeout(400);
     /* Le préfet de région tient sur une ligne (porteur, 15/12/2026, 23 h 48) : la ligne qui ouvre sa fiche porte son nom
        et son titre, et ne dépasse pas une cible tactile ; du haut du bloc (étiquette comprise) au bas de « Source et
        contrôle », 150 px au plus (mesuré : 200 px avec la carte d'élu, 144 px sur une ligne). La source reste à un geste. */
     const prefet = await page.evaluate(() => {
-      const ligne = [...document.querySelectorAll("[aria-label]")].find(e => /préfet de la région/i.test(e.getAttribute("aria-label")));
+      const ligne = [...document.querySelectorAll("[aria-label]")].find(e => /^Voir la fiche.*préfet de la région/i.test(e.getAttribute("aria-label")));
       if (!ligne) return null;
       const src = [...document.querySelectorAll("[aria-expanded]")].find(e => /Source et contrôle/.test(e.textContent || ""));
       let bloc = ligne; while (bloc.parentElement && !(src && bloc.contains(src))) bloc = bloc.parentElement;
@@ -44,7 +46,7 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
       const coupe = [...ligne.querySelectorAll("*")].some(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).textOverflow === "ellipsis");
       return { ligne: Math.round(r.height), bloc: Math.round(b.height), texte: (ligne.textContent || "").replace(/\s+/g, " ").trim(), source: !!src, coupe };
     });
-    verifier(prefet && prefet.ligne <= 64 && /Préfet de région/.test(prefet.texte) && prefet.bloc <= 150 && prefet.source && !prefet.coupe,
+    verifier(prefet && prefet.ligne <= 64 && /Préfet de région/.test(prefet.texte) && prefet.bloc <= 180 /* déplié */ && prefet.source && !prefet.coupe,
       `${plateforme} : préfet sur une ligne, source à un geste (${prefet ? `ligne ${prefet.ligne} px, bloc ${prefet.bloc} px, « ${prefet.texte} », source ${prefet.source}, coupé ${prefet.coupe}` : "ligne du préfet introuvable"})`);
     /* D-3 et parcours direct (porteur, 16/12/2026) : replié, un niveau garde ses pastilles (trois au plus) et le nom de
        son élu est un LIEN vers sa fiche, frère du bouton d'accordéon (jamais imbriqué) ; aucun texte coupé. */

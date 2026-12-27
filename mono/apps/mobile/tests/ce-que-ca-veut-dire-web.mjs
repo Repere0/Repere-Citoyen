@@ -11,6 +11,7 @@ await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.strin
   localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
 const p = await ctx.newPage();
 await p.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+await p.getByRole("button", { name: /^Le conseil municipal\. Voir plus/ }).click(); await p.waitForTimeout(400);
 const terme = p.getByTestId("ce-que-ca-veut-dire").first(), bouton = terme.getByRole("button");
 ok(await bouton.getAttribute("aria-label") === "Ce que ça veut dire : Adjoint au maire", "Qui décide : le terme est nommé dans le lien");
 ok(await bouton.getAttribute("aria-expanded") === "false" && await p.getByTestId("ce-que-ca-veut-dire-fiche").count() === 0, "replié à l'arrivée");

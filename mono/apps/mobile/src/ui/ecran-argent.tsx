@@ -13,7 +13,9 @@
 import { VoirAussi } from "./voir-aussi";
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useBureau } from "../lib/bureau";
+import { Volet } from "./volet";
 import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien } from "../lib/adresse-web";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -166,6 +168,10 @@ const variation = (m1: number, m2: number) => {
   return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
 };
 
+function DetailBudget({ children }: { children: ReactNode }) {
+  return useBureau().bureau ? <>{children}</> : <Volet testID="detail-budget" titre="Détail" sous="En clair, qui le vote, méthode de calcul"><View style={{ gap: PAS * 3 }}>{children}</View></Volet>;
+}
+
 export default function Argent() {
   const { profil } = useProfil();
   const grandTexte = (profil?.tailleTexte ?? 16) >= 22;
@@ -315,14 +321,6 @@ export default function Argent() {
 
               {projetsEnHaut ? apercu : null}
 
-              {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
-                  Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
-              {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). */}
-              <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
-              {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
-              <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
-
-
               {/* 12/11/2026 (audit des doublons) : le « Zoom : un projet cofinancé » est retiré. Il répétait, chiffre pour
                   chiffre, la première carte de « Les projets aidés par l'État », plus bas sur la même page. */}
 
@@ -411,6 +409,14 @@ export default function Argent() {
                 </Carte>
               ) : null}
 
+              {/* 27/12/2026 (porteur) : la phrase de lecture et le graphique restent visibles ; seule la section « Détail » se replie, au téléphone. */}
+              <DetailBudget>
+              {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
+                  Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
+              {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). */}
+              <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
+              {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
+              <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
               {/* NIVEAU 3 : le calcul, pour qui veut aller au bout. 01/12/2026 (C11, 2 écrans au plus) : la moyenne par
                   jour, un calcul, y entre ; sa carte prenait un demi-écran pour un chiffre dérivé. */}
               <Depli titre="Détails du calcul">
@@ -441,6 +447,7 @@ export default function Argent() {
                   </View>
                 ))}
               </Depli>
+              </DetailBudget>
             </>
           )}
 
