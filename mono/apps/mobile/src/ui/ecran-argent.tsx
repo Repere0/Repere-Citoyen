@@ -44,6 +44,7 @@ import { useSelection } from "../lib/selection";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreBudget, BarrePart, Compteur, DeuxAnnees, Depli, Financement, Mois, RepartitionCent, Tendance, VariationAnnuelle } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
+import { QuizDePage } from "./quiz-de-page";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
@@ -526,6 +527,7 @@ export default function Argent() {
             { cle: "vers-deliberations", icone: "document-text-outline", texte: "Délibérations", aller: () => router.push("/deliberations") },
             { cle: "vers-elus-budget", icone: "people-outline", texte: "Qui vote ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
           ]} />
+          <QuizDePage page="budget" />
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>
       );

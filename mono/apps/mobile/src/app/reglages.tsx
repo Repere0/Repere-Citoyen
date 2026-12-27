@@ -6,13 +6,12 @@ import type { ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { CIBLE, PAS, RAYON, TYPO, OMBRE, couleurs, feuille } from "../lib/theme";
+import { CIBLE, PAS, POLICE, RAYON, TYPO, OMBRE, couleurs, feuille } from "../lib/theme";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { useProfil } from "../lib/profil";
 import { useBienvenue } from "../lib/bienvenue";
-import { useBureau } from "../lib/bureau";
 import { useBasSur } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
@@ -47,29 +46,38 @@ function Ligne({ icone, texte, onPress, testID, role = "link", etiquette }: { ic
   );
 }
 
+const THEMES_AFFICHAGE = [{ cle: "systeme", texte: "Automatique", nom: "Automatique (système)" }, { cle: "clair", texte: "Clair", nom: "Clair" }, { cle: "sombre", texte: "Sombre", nom: "Sombre" }] as const;
 const Filet = () => <View style={{ height: 1, backgroundColor: couleurs.trait }} />;
 
 export default function Reglages() {
-  const { choix, mode, setChoix } = useTheme();
+  const { choix, setChoix } = useTheme();
   const { profil, modifier } = useProfil();
   const { choix: commune, retenue, oublier } = useSelection();
   const { ouvrir: ouvrirBienvenue } = useBienvenue();
-  const bas = useBasSur(), { bureau } = useBureau();
-  const systeme = choix === "systeme";
+  const bas = useBasSur();
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }}
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 6, maxWidth: 640, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Réglages" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Réglages</Text>
 
-      <Groupe titre="Apparence">
-        {/* 27/12/2026 (porteur) : « Suivre le téléphone » n'a pas de sens sur ordinateur ; le mode sombre s'y règle directement. */}
-        {bureau ? null : <><Interrupteur icone="phone-portrait-outline" texte="Suivre le téléphone" aide="Clair ou sombre, comme le reste de l'appareil."
-          actif={systeme} onPress={() => setChoix(systeme ? mode : "systeme")} />
-        <Filet /></>}
-        <Interrupteur icone="moon-outline" texte="Mode sombre" actif={mode === "sombre"} desactive={systeme && !bureau}
-          onPress={() => setChoix(mode === "sombre" ? "clair" : "sombre")} />
-      </Groupe>
+      {/* 27/12/2026 (porteur) : un seul réglage à trois valeurs, le même partout. « Suivre le téléphone » n'avait pas de sens sur ordinateur, et sans lui
+          on ne revenait plus au réglage automatique. */}
+      <View style={{ gap: PAS * 2 }}>
+        <Text style={[TYPO.etiquette, { paddingHorizontal: PAS }]} {...niveauTitre(2)}>Thème</Text>
+        <View testID="choix-theme" accessibilityRole="radiogroup" accessibilityLabel="Thème" style={[s.carte, { flexDirection: "row", flexWrap: "wrap", gap: PAS, paddingVertical: PAS * 2, paddingHorizontal: PAS * 2 }]}>
+          {THEMES_AFFICHAGE.map(t => {
+            const on = choix === t.cle;
+            return (
+              <Pressable key={t.cle} onPress={() => setChoix(t.cle)} accessibilityRole="radio" accessibilityState={{ checked: on }} aria-checked={on} accessibilityLabel={t.nom}
+                style={({ pressed }) => [{ flexGrow: 1, minHeight: CIBLE, paddingHorizontal: PAS * 3, alignItems: "center", justifyContent: "center", borderRadius: RAYON.bloc, borderWidth: 1, borderColor: on ? couleurs.encre : "transparent", backgroundColor: on ? couleurs.voile : "transparent" }, pressed && enfonce(true)]}>
+                <Text style={[TYPO.corps, on ? { fontFamily: POLICE.titre } : null]}>{t.texte}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={[TYPO.note, { paddingHorizontal: PAS }]}>Automatique : comme votre appareil.</Text>
+      </View>
 
       <Groupe titre="Confort de lecture">
         <Interrupteur icone="pause-circle-outline" texte="Moins d'animations" actif={!!profil?.animationsReduites}

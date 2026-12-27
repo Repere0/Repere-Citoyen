@@ -71,7 +71,7 @@ export default function Coquille() {
   const lu = etatProfil.profil ?? PROFIL_DEFAUT;
   /* D67 (V35) : le mode vit dans repere.profil. Sans profil (accueil pas encore répondu),
      le choix reste en mémoire : écrire un profil à ce moment sauterait l'accueil. */
-  const [choixSession, setChoixSession] = useState<ChoixTheme>(Platform.OS === "web" ? "sombre" : "systeme"); /* web : sombre par défaut (12/11/2026, porteur). Téléphone : le système (bench du 08/12/2026, Léa : l'étape 1 restait claire en mode sombre ; MODE_INITIAL du profil disait déjà « auto »). */
+  const [choixSession, setChoixSession] = useState<ChoixTheme>("systeme"); /* automatique par défaut partout (porteur, 27/12/2026 ; le site était sombre depuis le 12/11) */
   const choix: ChoixTheme = etatProfil.profil ? (lu.mode === "clair" || lu.mode === "sombre" ? lu.mode : "systeme") : choixSession;
   const setChoix = (c: ChoixTheme) => {
     if (etatProfil.profil) etatProfil.modifier({ mode: c === "systeme" ? "auto" : c });

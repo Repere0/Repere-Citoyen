@@ -640,7 +640,7 @@ export default function QuiDecide({ paquet, index, commune }) {
           (Ile-de-France, Metropole du Grand Paris) - competencesIntercommunalite,
           @repere/core, la meme regle que le mobile. */}
       <Carte echelon="agglo" titre={<>Votre <Mot cle="intercommunalité">intercommunalité</Mot></>}
-        sousTitre={ciAgglo.decide.charAt(0).toUpperCase() + ciAgglo.decide.slice(1) + ". Vous ne l'élisez pas directement : ce sont les conseillers municipaux qui y siègent."}
+        sousTitre={ciAgglo.decide.charAt(0).toUpperCase() + ciAgglo.decide.slice(1) + ". Dans les communes de 1 000 habitants et plus, ses conseillers sont élus sur le même bulletin que le conseil municipal ; dans les autres, ce sont des conseillers municipaux."}
         tag={c.agglo ? "Donnée officielle" : undefined}>
         <Agglo c={c} src={src} />
         {ciAgglo.precisions.length ? (

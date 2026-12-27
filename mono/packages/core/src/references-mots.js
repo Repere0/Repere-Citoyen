@@ -32,6 +32,9 @@ export const REFERENCES_MOTS = Object.freeze({
   "ordre du jour": article(48),
   "motion de censure": article(49),
   "préfet": article(72),
+  /* Relues le 27/12/2026, pour les questions de « Qui décide ». */
+  maire: { texte: "Le maire, chef de l'administration municipale, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/node/501", relu: "2026-12-27" },
+  "intercommunalité": { texte: "La coopération intercommunale et les EPCI, vie-publique.fr", url: "https://www.vie-publique.fr/fiches/20118-la-cooperation-intercommunale-et-les-epci", relu: "2026-12-27" },
   "vote blanc": { texte: "Code électoral, article L. 65 (loi du 21 février 2014)", url: "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE54552.pdf" },
   scrutin: { texte: "Règlement de l'Assemblée nationale, article 63", url: REGLEMENT },
   "scrutin solennel": { texte: "Règlement de l'Assemblée nationale, article 65", url: REGLEMENT },
@@ -46,4 +49,6 @@ export const REFERENCES_MOTS = Object.freeze({
 });
 /* Le jour où les références et les définitions ont été relues sur leurs sources : écrit sur les cartes à partager. */
 export const REFERENCES_RELUES_LE = "2026-12-26";
+/* Un mot relu plus tard porte sa propre date (`relu`). */
+export const dateDeRelecture = cle => REFERENCES_MOTS[cle]?.relu ?? REFERENCES_RELUES_LE;
 export const referenceDuMot = cle => (Object.hasOwn(REFERENCES_MOTS, cle) ? REFERENCES_MOTS[cle] : null);

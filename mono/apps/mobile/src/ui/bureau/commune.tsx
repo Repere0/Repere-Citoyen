@@ -45,14 +45,16 @@ type Pret = Extract<EtatCommune, { pret: true }>;
 
 const Titre = ({ texte }: { texte: string }) => <Text style={TYPO.etiquette} {...niveauTitre(2)}>{texte}</Text>;
 
-/* LES ACTIONS SONT DE VRAIS BOUTONS (porteur, 08/12/2026) : fond plein gris très foncé en clair (palette.ts), ivoire en
-   sombre, texte gras ; 48 px de haut. Ils remplacent les liens d'action ambre. */
-function Bouton({ texte, aller }: { texte: string; aller: () => void }) {
+/* UNE SEULE ACTION PRINCIPALE (porteur, 27/12/2026) : « Voir les élus qui votent ce budget » garde le fond plein ; les trois autres gardent
+   leur taille et leur flèche, avec un simple contour. Avant, quatre boutons pleins se disputaient l'écran (08/12/2026). */
+function Bouton({ texte, aller, principal = false }: { texte: string; aller: () => void; principal?: boolean }) {
+  const encre = principal ? BOUTON.texte : couleurs.encre;
   return (
     <Pressable onPress={aller} accessibilityRole="button"
-      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: BOUTON.fond }, TRANSITION, pressed && enfonce(true)]}>
-      <Text style={[TYPO.reponse, { fontFamily: POLICE.texteGras, color: BOUTON.texte }]}>{texte}</Text>
-      <Ionicons name="arrow-forward" size={16} color={BOUTON.texte} accessible={false} importantForAccessibility="no" />
+      style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", paddingHorizontal: PAS * 4, borderRadius: principal ? RAYON.pastille : RAYON.bloc,
+        borderWidth: 1, borderColor: principal ? BOUTON.fond : couleurs.sourd, backgroundColor: principal ? BOUTON.fond : "transparent" }, TRANSITION, pressed && enfonce(true)]}>
+      <Text style={[TYPO.reponse, { fontFamily: principal ? POLICE.texteGras : POLICE.texteMoyen, color: encre }]}>{texte}</Text>
+      <Ionicons name="arrow-forward" size={16} color={encre} accessible={false} importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -190,7 +192,7 @@ export function CommuneBureau({ r, choix }: { r: Pret; choix: Choix }) {
                 </Pressable>
               ) : null}
               <Text style={TYPO.note}>Le maire propose le budget ; le conseil municipal le vote.</Text>
-              <Bouton texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
+              <Bouton principal texte="Voir les élus qui votent ce budget" aller={() => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } })} />
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                 <PastilleSource court nom="Budget" source={srcComptesPublies(d)} />
                 <PastilleSource court source={srcComptes(d)} />

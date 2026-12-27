@@ -39,6 +39,7 @@ import { useDecoupage } from "../../lib/decoupage";
 import { nommerEpt } from "../../lib/intercos";
 import { CompetencesInterco } from "../../ui/interco-competences";
 import { SignalerErreur } from "../../ui/contact";
+import { QuizDePage } from "../../ui/quiz-de-page";
 import { ChoixCirconscription } from "../../ui/choix-circonscription";
 import { enfonce, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
@@ -334,6 +335,8 @@ export default function QuiDecide() {
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}
           {blocPrefetCourt}
+          {/* 27/12/2026 : la ligne reprend le blanc de sa zone tactile ; la page reste sous 1 750 px. */}
+          <View style={{ marginVertical: -PAS }}><QuizDePage page="qui-decide" /></View>
           <SignalerErreur contexte={`qui décide pour ${d.nomCommune}`} donnee={`Qui décide : ${d.nomCommune}`} />
         </Page>
       );

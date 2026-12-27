@@ -93,7 +93,8 @@ const mesurer = (page, fn, arg) => page.evaluate(([src, a]) => { (0, eval)("(" +
     const r = e.getBoundingClientRect();
     return { n, fond: hex(rgb(getComputedStyle(e).backgroundColor)), h: Math.round(r.height) };
   }), actions);
-  verifier(b.every(x => !x.absent && x.fond === "#18181B" && x.h >= 44), `Ma commune : les actions sont des boutons #18181B d'au moins 44 px (${JSON.stringify(b)})`);
+  /* 27/12/2026 (porteur) : une seule action pleine ; les trois autres en contour, même taille. */
+  verifier(b.every(x => !x.absent && x.h >= 44) && b.filter(x => x.fond === "#18181B").map(x => x.n).join() === "Voir les élus qui votent ce budget", `Ma commune : une seule action pleine (#18181B), toutes à 44 px au moins (${JSON.stringify(b)})`);
 
   /* Ordre des colonnes : Ville/Maire à gauche, Budget au centre, Actu à droite ; le Repère du jour est dans l'actu. */
   const o = await mesurer(page, () => {
