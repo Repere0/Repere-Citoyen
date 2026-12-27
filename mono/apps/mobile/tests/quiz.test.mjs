@@ -122,7 +122,7 @@ test("quiz : chaque question posée porte une référence officielle, et chaque 
   const { REFERENCES_MOTS } = await import("../../../packages/core/src/references-mots.js");
   for (const [cle, r] of Object.entries(REFERENCES_MOTS)) {
     assert.ok(GLOSSAIRE[cle], `référence sans mot : ${cle}`);
-    assert.ok(r.texte.length > 5 && /^https:\/\/(www\.conseil-constitutionnel|www\.collectivites-locales\.gouv|(www|questions)\.assemblee-nationale|conseil-etat)\.fr\//.test(r.url), `${cle} : site officiel (${r.url})`);
+    assert.ok(r.texte.length > 5 && /^https:\/\/(www\.conseil-constitutionnel|www\.collectivites-locales\.gouv|www\.vie-publique|(www|questions)\.assemblee-nationale|conseil-etat)\.fr\//.test(r.url), `${cle} : site officiel (${r.url})`);
   }
   for (let g = 1; g <= 40; g++) for (const q of mancheDuQuiz(entrees, 5, graine(g))) assert.ok(q.reference && q.reference.url, `${q.cle} : sans référence`);
 });
@@ -132,4 +132,15 @@ test("quiz : ni points, ni rangs, ni série, ni partage du résultat", async () 
   const ecran = lire("../src/ui/quiz.tsx");
   for (const interdit of [/\bpoints?\b/i, /RANGS|rangPour/, /flame|trophy|ribbon|medal/, /PartagerCarte|CartePartage/, /score|justes\b/i, /modifier\(/, /Bien joué|Bravo/i]) assert.doesNotMatch(ecran, interdit, String(interdit));
   assert.doesNotMatch(lire("../../../packages/core/src/profil.js"), /\bpoints\b|RANGS/, "le profil ne garde plus aucun total");
+});
+/* 27/12/2026 : les mots d'une page doivent TOUS être posables, et toujours en donner trois. */
+test("quiz de page : chaque page a trois questions, tirées de ses propres mots", async () => {
+  const { MOTS_DE_PAGE } = await import("../src/lib/quiz.js");
+  for (const page of ["budget", "qui-decide"]) {
+    for (const mot of MOTS_DE_PAGE[page]) assert.ok(quizPossible(entrees, mot), `${page} : « ${mot} » n'est pas posable`);
+    for (let g = 1; g <= 40; g++) { const m = mancheDuQuiz(entrees, 3, graine(g), null, MOTS_DE_PAGE[page]); assert.equal(m.length, 3, page); assert.ok(m.every(q => MOTS_DE_PAGE[page].includes(q.cle))); }
+  }
+});
+test("dictionnaire : l'intercommunalité ne dit plus que ses élus ne sont pas élus directement (faux à partir de 1 000 habitants)", () => {
+  assert.doesNotMatch(GLOSSAIRE["intercommunalité"].corps, /pas élus directement/); assert.match(GLOSSAIRE["intercommunalité"].corps, /1 000 habitants et plus/);
 });

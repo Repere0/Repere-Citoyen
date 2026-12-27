@@ -7,6 +7,7 @@ import { GLOSSAIRE } from "@repere/core";
 import { categorieDuMot } from "../lib/categories-mots";
 import { MOTS_DE_PAGE, mancheDuQuiz, TAILLE_QUIZ_DE_PAGE, type QuestionQuiz } from "../lib/quiz";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { ChevronOuvrir } from "./details";
 import { enfonce } from "./mouvement";
 import { ExplicationQuiz, NotionsARevoir, ReponsesQuiz } from "./quiz";
 import { niveauTitre } from "./titre";
@@ -56,7 +57,7 @@ export function QuizDePage({ page }: { page: keyof typeof MOTS_DE_PAGE }) {
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
         <Ionicons name="school-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.reponse, { flex: 1 }]}>Trois questions sur cette page</Text>
-        <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? <Questions page={page} /> : null}
     </View>

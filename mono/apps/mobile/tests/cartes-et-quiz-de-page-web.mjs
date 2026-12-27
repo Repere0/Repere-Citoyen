@@ -45,9 +45,9 @@ for (let i = 0; i < n; i++) {
   await p.getByRole("button", { name: "Fermer", exact: true }).click(); await p.getByTestId("feuille-partage").waitFor({ state: "detached", timeout: 5000 });
 }
 ok(!mauvais.length, `aucune carte du dictionnaire ne se recouvre ${mauvais.join(" ; ")}`);
-for (const u of ["/procedure", "/elections", "/presidentielle-2027"]) {
-  await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(800);
-  ok(await p.getByRole("radio").count() === 0, `${u} : le quiz de page est replié`);
+for (const u of ["/procedure", "/elections", "/presidentielle-2027", "/finances#melun", "/qui-decide#melun"]) {
+  await p.goto(BASE + "/sources"); await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(u.includes("#") ? 3000 : 800);
+  ok(await p.getByTestId("quiz-reponses").count() === 0, `${u} : le quiz de page est replié`);
   await p.getByTestId("quiz-de-page").getByRole("button").first().click();
   for (let i = 0; i < 3; i++) {
     await p.getByTestId("quiz-reponses").getByRole("radio").first().click();
@@ -58,7 +58,7 @@ for (const u of ["/procedure", "/elections", "/presidentielle-2027"]) {
   const t = await p.getByTestId("quiz-de-page-fin").innerText().catch(() => "");
   ok(t.length > 5 && !/\d\s*(\/|sur)\s*3|point|score|bravo/i.test(t), `${u} : la fin ne chiffre rien`);
 }
-ok(await p.evaluate(() => Object.keys(localStorage).join()) === "repere.profil", "rien de plus n'est gardé sur l'appareil");
+ok(await p.evaluate(() => Object.keys(localStorage).every(k => k === "repere.profil" || k === "repere.departement")), "rien de plus n'est gardé sur l'appareil");
 await nav.close();
 console.log(echecs ? `${echecs} échec(s)` : "cartes et quiz de page : zéro échec");
 process.exit(echecs ? 1 : 0);

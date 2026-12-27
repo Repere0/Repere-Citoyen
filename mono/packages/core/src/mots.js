@@ -97,7 +97,7 @@ export const GLOSSAIRE = {
   },
   intercommunalité: {
     titre: "Intercommunalité",
-    corps: "Regroupement de communes qui exerce ensemble certaines compétences (transports, déchets, eau…). Ses élus ne sont pas élus directement par vous : ce sont vos conseillers municipaux qui y siègent.",
+    corps: "Regroupement de communes qui exerce ensemble certaines compétences (transports, déchets, eau…). Dans les communes de 1 000 habitants et plus, ses conseillers sont élus sur le même bulletin que le conseil municipal. Dans les autres, ce sont des conseillers municipaux qui y siègent.",
   },
   "conseil départemental": {
     titre: "Conseil départemental",
