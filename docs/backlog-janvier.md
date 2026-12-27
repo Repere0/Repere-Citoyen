@@ -42,7 +42,7 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 ## À faire relire par un juriste
 
-- Charte de refus, point 11 (retrait d'un fait public exact).
+- Demande de retrait d'un fait public exact (note sous la liste de la charte de refus).
 - ADR 0038, nom et étiquette des candidats.
 - ADR 0036, attribution ODbL des budgets d'arrondissement.
 

@@ -1,6 +1,6 @@
 # Notes de fin d'année 2026 (brouillon)
 
-État au 26 décembre 2026. Base de travail pour le porteur, qui publie lui-même. Les chiffres viennent du dépôt et de la production ; ceux qui ne sont pas mesurés sont écrits comme tels.
+État au 27 décembre 2026. Base de travail pour le porteur, qui publie lui-même. Les chiffres viennent du dépôt et de la production ; ceux qui ne sont pas mesurés sont écrits comme tels.
 
 > **Avant d'écrire « dernière mise à jour de l'année »** : vérifier la ligne « Dernière collecte réussie » sur la page Couverture des données. Sans collecte réussie récente, parler de « ce qui a été construit cette année ».
 
@@ -42,6 +42,12 @@
 - **Le calendrier** : des jours plus larges à toucher au téléphone (#297).
 - **Délibérations** : 16 communes lisibles au lieu de 14, dont Les Lilas, Roissy-en-Brie et Le Plessis-Trévise ; Rambouillet va jusqu'en 2026 ; les actes de Grand Paris Seine Ouest pour ses huit communes (#296, #307). Sans licence déclarée, rien n'est publié : Lisses, Nandy et une partie de Cachan sont retirées, une lettre est prête (#309).
 
+- **Les élues ne sont plus écrites au masculin.** Repère recopiait « Président » et « Député » pour tout le monde. La fonction s'accorde d'après la source officielle : 221 députées, 353 députés. Sans indication, il écrit « Député(e) » (#319).
+- **Un seul mot par rubrique** : Ma commune, Qui décide, Budget, Calendrier, Démarches. Le mot de l'onglet est aussi dans le titre de la page (#319).
+- **Moins de défilement au téléphone** : le détail est replié et s'ouvre d'un geste, toujours avec le même dessin. La page des votes du Sénat passe de 55 268 à 2 562 pixels de haut (#316, #317, #318, #320).
+- **Plus de titre coupé sans suite** : 93 mesures d'écran en production le 27 décembre, aucun texte coupé sans « Lire tout » (#315).
+- **Trois refus de plus** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien de vendu aux collectivités ; pas de titre tronqué sans « Lire tout » (#315).
+
 ## Chiffres, avant et après
 
 | | 24 décembre | 30 décembre (à relire) |
@@ -62,17 +68,18 @@
 - Le 26 décembre, les questions écrites des députés ont disparu du site pendant environ 40 minutes : l'archive officielle était arrivée coupée (corrigé, #300).
 - Pendant six semaines, le quiz a contredit notre propre manifeste. Le journal public le dit.
 - Nous espérions les délibérations de 50 à 150 communes. Après l'examen de 547 jeux de données, 18 étaient lisibles, 16 sous licence déclarée : presque toutes les autres publient des PDF sans licence déclarée, ou rien en données ouvertes.
+- 571 élus régionaux et départementaux sur 5 873 gardent une fonction écrite avec « (e) », aucun en Île-de-France : dix départements ne se rapprochent pas encore du Répertoire.
 
 ## Ce qui n'est pas vérifié
 
-Safari sur iPhone et les lecteurs d'écran. Aucun niveau d'accessibilité n'est affirmé. Deux mécanismes de la collecte sont prouvés par des tests, pas encore par une vraie panne : les quatre essais des comptes des communes et la reprise d'un envoi coupé.
+Safari sur iPhone et les lecteurs d'écran. La vitesse en 4G n'est mesurée qu'en simulation, et elle est lente (6,3 s pour Ma commune) : premier chantier de janvier. Aucun niveau d'accessibilité n'est affirmé. Deux mécanismes de la collecte sont prouvés par des tests, pas encore par une vraie panne : les quatre essais des comptes des communes et la reprise d'un envoi coupé.
 
 ## Ce qui attend 2027
 
 - **Mentions légales** : publiées. Éditeur : personne physique à titre non professionnel, identité communiquée à l'hébergeur (loi du 21 juin 2004, article 1-1, II). Association loi 1901 en cours de constitution (janvier 2027) ; les mentions seront mises à jour le jour de la déclaration.
 - **Fin janvier : les dates de vote et les délais seront relus après la publication du décret de convocation.** Les 11 et 25 avril 2027 sont les dates annoncées.
 - Chaque semaine : la liste des candidatures. En mars : la liste officielle du Conseil constitutionnel.
-- Un juriste relira trois points : le nom et l'étiquette des candidats, le onzième point de la charte, l'attribution des budgets d'arrondissement de Paris.
+- Un juriste relira trois points : le nom et l'étiquette des candidats, le retrait d'un fait public exact, l'attribution des budgets d'arrondissement de Paris.
 
 ## Message de bonne année (proposition)
 
