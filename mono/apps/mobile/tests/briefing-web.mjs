@@ -31,7 +31,7 @@ for (const avec of [true, false]) {
     await ctx.route(/\/data\/deliberations\/77\.json/, r => r.fulfill({ status: 404, body: "" }));
     await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(3000);
     const b = await page.getByTestId("bandeau-semaine").innerText().catch(() => "");
-    verifier(/^CETTE SEMAINE · 4 PUBLICATIONS\nVote à l'Assemblée, /.test(b), `accueil : le bandeau « Cette semaine » en tête (${b.replace(/\n/g, " | ")})`);
+    verifier(/^CETTE SEMAINE · 4 PUBLICATIONS\nVote à l'Assemblée, \d+\s\S+\s20\d\d(?! :)/.test(b), `accueil : le bandeau « Cette semaine » en tête (${b.replace(/\n/g, " | ")})`);
     verifier(await page.getByRole("button", { name: "Ouvrir le Repère du jour" }).count() === 0, "accueil du téléphone : plus de bandeau du Repère du jour");
     const h = await page.evaluate(() => { let e = document.elementFromPoint(195, 420); while (e && !(/(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight)) e = e.parentElement; return e ? e.scrollHeight : 0; });
     verifier(h > 0 && h <= 2 * 844, `accueil de Melun avec 4 publications : 2 écrans au plus (${h} px)`);

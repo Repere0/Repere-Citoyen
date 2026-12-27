@@ -255,14 +255,14 @@ export default function ChezVous() {
               preuve={rep && d.nbCircos <= 1 ? <View style={{ gap: PAS }}>{contexteVote}<Repartition compact segments={rep.segments} total={rep.total} position={vote.position} qui={vote.qui} /></View> : contexteVote}
               note={d.nbCircos > 1
                 /* 01/12/2026 : trois lignes au plus sur l'accueil ; le texte entier est sur « Comprendre ce vote ». */
-                ? <Text style={TYPO.note} numberOfLines={2}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
+                ? <Text style={TYPO.note}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
                 /* DEUX LIGNES AU PLUS SUR L'ACCUEIL — 07/10/2026. Le vote affiche est
                    desormais le plus recent ; pour Meaux, son intitule officiel est plus
                    long et repoussait la troisieme reponse sous le pli (mesure CI : 861 px
                    pour 844). Le resultat et le decompte viennent EN TETE, jamais coupes ;
                    l'intitule suit, non reecrit, et peut etre coupe : le texte entier est
                    sur « Comprendre ce vote », a un geste. */
-                : <Text style={TYPO.note} numberOfLines={2}>{typo(`${ordinal(vote.circo)} circonscription · ${vote.sc.s.charAt(0).toUpperCase()}${vote.sc.s.slice(1)}, ${decompte(vote.sc.dec)}`)}</Text>}
+                : <Text style={TYPO.note}>{typo(`${ordinal(vote.circo)} circonscription · ${vote.sc.s.charAt(0).toUpperCase()}${vote.sc.s.slice(1)}, ${decompte(vote.sc.dec)}`)}</Text>}
               sources={<PastilleSource court source={srcVote(d, vote.sc)} />}
               suite={{ texte: "Comprendre ce vote", onPress: () => router.push("/vote") }} />
           ) : (

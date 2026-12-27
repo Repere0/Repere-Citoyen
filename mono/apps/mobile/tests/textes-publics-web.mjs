@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:8811", CAP = process.argv[3];
 /* 27/12/2026 (porteur : « réduire le scrolling au max ») : hauteurs repliées à 360 px. Avant la refonte, à 390 px : 2 298, 1 423 et 1 947. */
-const PLAFOND = { manifeste: 1250, "charte-de-refus": 1350, "neutralite-2027": 1900 };
+const PLAFOND = { manifeste: 1250, "charte-de-refus": 1560, "neutralite-2027": 1900 };
 let echecs = 0;
 const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
 const nav = await chromium.launch();
@@ -25,11 +25,11 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
     const hauteur = (await l.boundingBox())?.height ?? 999; ok(hauteur <= (w >= 1024 ? 50 : 100), `${t} : les liens du pied tiennent (${Math.round(hauteur)} px)`); }
   await a("/neutralite-2027"); const n = await page.getByTestId("texte-neutralite-2027").innerText();
   ok(/Ce que Repère fera[\s\S]*Ce que Repère ne fera jamais[\s\S]*Comment Repère corrige[\s\S]*Si un candidat cite Repère/.test(n), `${t} : l'engagement de neutralité, en entier`);
-  await a("/charte-de-refus"); await page.getByRole("button", { name: /^Un onzième point/ }).click(); await page.waitForTimeout(300); const c = await page.getByTestId("texte-charte-de-refus").innerText();
-  ok(/(^|\n)10(\n|$)/.test(c) && !/(^|\n)11(\n|$)/.test(c) && /juriste avant sa publication définitive/.test(c), `${t} : dix refus, le onzième à part`);
+  await a("/charte-de-refus"); await page.getByRole("button", { name: /^Un point de plus/ }).click(); await page.waitForTimeout(300); const c = await page.getByTestId("texte-charte-de-refus").innerText();
+  ok(/(^|\n)13(\n|$)/.test(c) && !/(^|\n)14(\n|$)/.test(c) && /juriste avant sa publication définitive/.test(c), `${t} : treize refus, le point à relire à part`);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${t} : rien ne déborde`);
   /* 27/12/2026 (porteur) : les cartes numérotées. Clavier, état annoncé, détail montré puis retiré ; la phrase clé en 34 px ; deux colonnes sur ordinateur. */
-  for (const [u, n, liens] of [["manifeste", 8, ["charte-de-refus", "neutralite-2027"]], ["charte-de-refus", 10, ["manifeste", "neutralite-2027"]], ["neutralite-2027", 16, ["charte-de-refus", "manifeste"]]]) {
+  for (const [u, n, liens] of [["manifeste", 8, ["charte-de-refus", "neutralite-2027"]], ["charte-de-refus", 13, ["manifeste", "neutralite-2027"]], ["neutralite-2027", 16, ["charte-de-refus", "manifeste"]]]) {
     await a("/" + u); const cartes = page.getByTestId("tete-carte"), z = page.getByTestId("phrase-hero").getByRole("heading", { level: 1 });
     ok(await cartes.count() === n && await z.evaluate(e => getComputedStyle(e).fontSize) === "34px", `${t} : /${u}, ${n} cartes (${await cartes.count()}) et une phrase en 34 px`);
     const b = page.getByRole("button", { name: /^Numéro \d\d, / }).first(), avant = await page.getByTestId("detail-carte").count();

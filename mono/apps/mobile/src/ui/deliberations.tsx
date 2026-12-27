@@ -74,17 +74,14 @@ export function CarteDeliberations({ insee, dep, nom }: { insee: string; dep: st
   const derniere = toutes[0];
   const qui = epci ? `Délibérations de votre intercommunalité` : "Délibérations du conseil municipal";
   return (
-    <Pressable testID="carte-deliberations" onPress={() => router.push("/deliberations")} accessibilityRole="link"
-      accessibilityLabel={`${qui}${epci ? ", " + epci.nom : ""} : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations.`}
-      style={({ pressed }) => [{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }, pressed && enfonce(true)]}>
+    <View testID="carte-deliberations" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
       <Text style={TYPO.etiquette}>{qui}</Text>
-      {epci ? <Text style={TYPO.note} numberOfLines={2}>Votées par {epci.nom}, pas par la commune.</Text> : null}
-      <Text style={TYPO.corps} numberOfLines={2}><Text style={{ fontFamily: POLICE.texteGras }}>{dateFr(derniere.date)}</Text> · {derniere.sujet}</Text>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: PAS * 2 }}>
-        <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} en données ouvertes</Text>
-        <Text style={TYPO.lien}>Voir →</Text>
-      </View>
-    </Pressable>
+      {epci ? <Text style={TYPO.note}>Votées par {epci.nom}, pas par la commune.</Text> : null}
+      {/* 27/12/2026 (porteur) : un sujet long se replie avec « Lire tout », jamais coupé sans suite. */}
+      <TitreDepliable texte={derniere.sujet} style={TYPO.corps} lien={{ onPress: () => router.push("/deliberations"),
+        etiquette: `${qui}${epci ? ", " + epci.nom : ""} : ${toutes.length} dans les données ouvertes. La dernière, le ${dateFr(derniere.date)} : ${derniere.sujet}. Voir les délibérations.`,
+        avant: <Text style={TYPO.note}>{toutes.length.toLocaleString("fr-FR")} délibération{toutes.length > 1 ? "s" : ""} · la plus récente, {dateFr(derniere.date)}</Text> }} />
+    </View>
   );
 }
 

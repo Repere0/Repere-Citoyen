@@ -37,6 +37,7 @@ import { AvatarElu, CreditPhotoElu } from "../ui/avatar";
 import { libelleGroupe } from "../ui/badge-groupe";
 import { deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useCouleurVote } from "../lib/couleur-vote";
+import { TitreDepliable } from "../ui/titre-depliable";
 import { enfonce } from "../ui/mouvement";
 import { de } from "@repere/core";
 import { useTheme } from "../lib/themeChoix";
@@ -47,7 +48,6 @@ export default function Vote() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const { reessayer } = useCommuneChoisie();
-  const [titreEntier, setTitreEntier] = useState(false);
   const COULEUR = useCouleurVote();
   const groupes = useGroupes();
   return (
@@ -124,13 +124,8 @@ export default function Vote() {
             </View>
             <Text style={TYPO.section}><Segments s={phrasePosition(vote.position, vote.qui)} /></Text>
             <View style={{ gap: PAS }}>
-              {/* Deux lignes au plus ; le titre officiel entier reste lisible d'un geste (jamais réécrit). */}
-              <Pressable onPress={() => setTitreEntier(v => !v)} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]} accessibilityRole="button" accessibilityState={{ expanded: titreEntier }} aria-expanded={titreEntier}
-                accessibilityLabel={`${dossier ? dossier.intitule : titreLisible(vote.sc.t)}. ${titreEntier ? "Réduire le titre" : "Afficher le titre entier"}`}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 23 }]} numberOfLines={titreEntier ? undefined : 2}>
-                  {dossier ? dossier.intitule : titreLisible(vote.sc.t)}
-                </Text>
-              </Pressable>
+              {/* 27/12/2026 (porteur) : replié, le titre officiel porte « Lire tout » ; avant, rien ne disait qu'il s'ouvrait. */}
+              <TitreDepliable texte={dossier ? dossier.intitule : titreLisible(vote.sc.t)} style={TYPO.reponse} />
               {dossier ? <Text style={TYPO.note}>Objet du scrutin : {titreLisible(vote.sc.t)}</Text> : null}
               <Text style={TYPO.note}>{metaScrutin(vote.sc)}</Text>
             </View>

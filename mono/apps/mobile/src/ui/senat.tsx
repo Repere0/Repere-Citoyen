@@ -162,7 +162,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{x.prenom} {x.nom}</Text>
-              <Text style={TYPO.note} numberOfLines={2}>
+              <Text style={TYPO.note}>
                 {[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(" · ")}
               </Text>
             </View>
