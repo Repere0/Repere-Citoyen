@@ -7,9 +7,11 @@
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { dateFr, datePublication, LIBELLES } from "@repere/core";
-import { Carte, LienSortant } from "../lib/composants";
+import { LienSortant } from "../lib/composants";
+import { useBureau } from "../lib/bureau";
 import { PAS, TYPO } from "../lib/theme";
 import { AvecDonnees, Page, Question } from "../ui/page";
+import { Volet, Volets } from "../ui/volet";
 import { EtatDonnees } from "../ui/etat-donnees";
 import { useTheme } from "../lib/themeChoix";
 
@@ -18,6 +20,7 @@ type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string
 export default function Sources() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
+  const { bureau } = useBureau();
   return (
     <AvecDonnees rendu={r => {
       const s = (r.index && r.index.sources) || {};
@@ -38,17 +41,18 @@ export default function Sources() {
           <Stack.Screen options={{ title: LIBELLES.sources }} />
           <Question etiquette="Sources" question="D'où viennent ces informations ?"
             sous={traite ? `Repère a traité ces fichiers le ${dateFr(traite)}. Chaque source a sa propre date, écrite ci-dessous : c'est celle de la donnée.` : undefined} />
+          <Volets>
           {lignes.map(l => (
-            <Carte key={l.quoi} titre={l.quoi}>
-              <Text style={[TYPO.corps, { fontWeight: "700" }]}>{l.producteur}</Text>
-              {l.maj ? <Text style={TYPO.note}>Données publiées le {dateFr(l.maj)}</Text>
-                : l.releve ? <Text style={TYPO.note}>Données relevées le {dateFr(l.releve)}</Text>
-                : <Text style={TYPO.note}>Ce fichier ne porte pas de date de publication que Repère puisse afficher.</Text>}
-              {l.licence ? <Text style={TYPO.note}>Licence : {l.licence}</Text> : null}
+            <Volet carte key={l.quoi} titre={l.quoi} sous={[l.producteur, l.maj ? `Données publiées le ${dateFr(l.maj)}` : l.releve ? `Données relevées le ${dateFr(l.releve)}` : null, l.licence ? `Licence : ${l.licence}` : null].filter(Boolean).join(". ")}>
+              {bureau ? <Text style={[TYPO.corps, { fontWeight: "700" }]}>{l.producteur}</Text> : null}
+              {bureau && l.maj ? <Text style={TYPO.note}>Données publiées le {dateFr(l.maj)}</Text> : bureau && l.releve ? <Text style={TYPO.note}>Données relevées le {dateFr(l.releve)}</Text> : null}
+              {l.maj || l.releve ? null : <Text style={TYPO.note}>Ce fichier ne porte pas de date de publication que Repère puisse afficher.</Text>}
+              {bureau && l.licence ? <Text style={TYPO.note}>Licence : {l.licence}</Text> : null}
               <Text style={TYPO.corps}>{l.usage}</Text>
               {l.url ? <View style={{ marginTop: PAS }}><LienSortant url={l.url} texte="Voir la donnée originale" etiquette={`Voir la donnée originale : ${l.quoi}`} /></View> : null}
-            </Carte>
+            </Volet>
           ))}
+          </Volets>
           <EtatDonnees />
           <Text style={TYPO.note}>Aucune donnée n'est modifiée. Quand Repère calcule, il le dit, à côté du chiffre.</Text>
         </Page>

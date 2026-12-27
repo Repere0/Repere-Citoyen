@@ -46,17 +46,17 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
   const COULEUR_VOTE = useCouleurVote();
   const pos = f.position as string;
   return (
-    <View role="group" style={{ gap: PAS, padding: PAS * 4, paddingBottom: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
+    <View role="group" style={{ gap: PAS, padding: PAS * 4, paddingBottom: PAS * 3, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}
       accessibilityLabel={`${dateFr(f.sc.d)} : ${POSITION[pos]} sur ${titreLisible(f.sc.t)}`}>
       {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <DataBadge texte={POSITION[pos]} couleur={COULEUR_VOTE[pos as keyof typeof COULEUR_VOTE]} />
         <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
       </View>
-      <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }} />
+      <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }}
+        action={<Lien texte="Comprendre ce vote" etiquette={`Comprendre ce vote : ${titreLisible(f.sc.t)}`} onPress={onComprendre} />} />
       {/* 26/12/2026 (porteur) : la barre du scrutin est dans « Comprendre ce vote » ; ici, son décompte écrit suffit. */}
       {f.sc.dec ? <Text style={TYPO.micro}>L'Assemblée : {decompte(f.sc.dec)}.</Text> : null}
-      <Lien texte="Comprendre ce vote" etiquette={`Comprendre ce vote : ${titreLisible(f.sc.t)}`} onPress={onComprendre} />
     </View>
   );
 }

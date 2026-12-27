@@ -51,7 +51,7 @@ async function scenario(nom, mode) {
   page.on("console", m => { if (/Content Security Policy|Refused/.test(m.text())) erreurs.push("CSP : " + m.text().slice(0, 160)); });
   page.on("pageerror", e => erreurs.push(e.message));
   await page.goto(`${BASE}/repere-du-jour`, { waitUntil: "networkidle" });
-  const bouton = page.getByRole("button", { name: "Partager en image, pour une story" });
+  const bouton = page.getByRole("button", { name: "Partager le fait du jour en image, pour une story" });
   try { await bouton.waitFor({ state: "visible", timeout: 15000 }); } catch { verifier(false, `${nom} : le bouton « En image » est visible`); await ctx.close(); return; }
   const attente = mode === "aucun" ? page.waitForEvent("download", { timeout: 15000 }).catch(() => null) : null;
   /* Hotfix partage (03/12/2026) : le bouton ouvre la feuille ; « Autres » passe par la même chaîne de partage. */

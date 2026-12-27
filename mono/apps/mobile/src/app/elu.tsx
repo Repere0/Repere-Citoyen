@@ -158,6 +158,7 @@ export default function Elu() {
               <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
             )}
 
+            <View>
             {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
                 n'est demandé qu'à l'ouverture. */}
             {depute && refDepute ? (
@@ -199,6 +200,7 @@ export default function Elu() {
                 </Carte>
               ) : null}
             </Details>
+            </View>
             {/* NIVEAU 3 (« Tout voir ») : méthode, dates de relevé, source officielle. */}
             <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nomVu} : méthode, sources, lien officiel`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
@@ -233,7 +235,6 @@ export default function Elu() {
               { icone: "git-branch-outline", texte: `Qui décide quoi pour ${r.d.nomCommune}`, aller: () => router.push({ pathname: "/qui-decide", params: echelon ? { niveau: echelon } : {} }) },
             ]} />
 
-            <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
             <Details titre="D'où viennent ces informations">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />

@@ -179,6 +179,7 @@ else console.log("note  projet : aucun projet publié pour Meaux, pas de carte")
 
 /* 25/12/2026 (porteur) : les trois dates de la présidentielle, une carte chacune ; passées, elles n'existent plus. */
 await p.clock.setFixedTime(new Date("2026-12-26T10:00:00+01:00")); await p.goto(BASE + "/elections", { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+await p.getByRole("button", { name: /^Partager une date, en image/ }).click(); await p.waitForTimeout(500);
 verifier(await p.locator('[data-testid="carte-story"]').count() === 3, "élections : trois cartes");
 for (const [i, attendu] of [/5 mars[\s\S]*inscription/, /11 avril[\s\S]*Premier tour/, /25 avril[\s\S]*Second tour/].entries()) {
   const c = await p.locator('[data-testid="carte-story"]').nth(i).textContent(); verifier(attendu.test(c) && /Date provisoire/.test(c) && /Service-public\.gouv\.fr/.test(c), `échéance ${i + 1} : la date, le fait, provisoire, la source`);

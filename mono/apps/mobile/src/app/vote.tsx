@@ -30,6 +30,7 @@ import { ResumeClairDuVote } from "../ui/resume-clair";
 import MascotteRepere from "../ui/mascotte-repere";
 import { Frise } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
+import { Volet, Volets } from "../ui/volet";
 import { PhasesTexte } from "../ui/timeline";
 import { DataBadge } from "../ui/donnees";
 import { VoteBarTricolor } from "../ui/stitch";
@@ -157,10 +158,11 @@ export default function Vote() {
           {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour ce texte. */}
           <ResumeClairDuVote dossier={dossier ? dossier.ref : null} scrutin={vote.sc.n} lienOfficiel={dossier && dossier.url && /^https:\/\//.test(dossier.url) ? dossier.url : undefined} />
 
+          <Volets>
           {/* DE QUOI PARLE CE TEXTE (05/11/2026) : l'intitulé officiel du dossier et qui a demandé
               le scrutin public, tels que l'Assemblée les publie dans le scrutin. Aucun résumé écrit
               par Repère. Dossier lu et absent : une phrase vraie. Champ pas encore relevé : rien. */}
-          {dossier || dossierReleve(vote.sc) ? <Carte echelon="france" titre="De quoi parle ce texte ?">
+          {dossier || dossierReleve(vote.sc) ? <Volet carte echelon="france" titre="De quoi parle ce texte ?">
             {dossier ? (
               <>
                 <Text style={TYPO.note}>Le titre du vote, plus haut, est l'intitulé de ce dossier à l'Assemblée nationale.</Text>
@@ -171,10 +173,10 @@ export default function Vote() {
               <Text style={TYPO.note}>L'Assemblée ne rattache ce scrutin à aucun dossier législatif dans ses données. Le détail est sur la page officielle du scrutin.</Text>
             )}
             <PastilleSource source={srcVote(d, vote.sc)} />
-          </Carte> : null}
+          </Volet> : null}
 
           {/* POURQUOI C'EST « VOTRE » DEPUTE */}
-          <Carte echelon="france" titre={d.nbCircos > 1 ? "Pourquoi ce député est pris en exemple" : "Pourquoi c'est votre député"}>
+          <Volet carte echelon="france" titre={d.nbCircos > 1 ? "Pourquoi ce député est pris en exemple" : "Pourquoi c'est votre député"}>
             <Frise etiquette="De votre commune à l'Assemblée" jalons={[
               { cle: "c", titre: d.nomCommune, texte: "Votre commune.", echelon: "ville" },
               { cle: "ci", titre: `${vote.circo === 1 ? "1re" : vote.circo + "e"} circonscription${depIndex ? " · " + depIndex.nom : ""}`, texte: "Le territoire qui élit un député. Il regroupe plusieurs communes, ou une partie d'une grande ville.", echelon: "france" },
@@ -182,21 +184,21 @@ export default function Vote() {
               { cle: "an", titre: "Assemblée nationale", texte: "Au plus 577 députés y votent les lois et le budget de l'État, selon l'article 24 de la Constitution.", echelon: "france" },
             ]} />
             <PastilleSource source={{ producteur: "Constitution du 4 octobre 1958, article 24", court: "Constitution, art. 24", url: CONSTITUTION_45_URL }} />
-          </Carte>
+          </Volet>
 
           {/* LES ETAPES DE CE TEXTE (05/11/2026) : les actes datés du dossier législatif, tels que
               l'Assemblée les publie. Sans étape dans le relevé, la section n'existe pas et le
               parcours général ci-dessous reste le repère. */}
           {etapes.length ? (
-            <Carte echelon="france" titre="Les étapes de ce texte">
+            <Volet carte echelon="france" titre="Les étapes de ce texte" sous={`Dernière étape publiée : ${etapes[etapes.length - 1].l}`}>
               {/* 24/12/2026 (porteur) : rangées par lecture, à déplier ; avant, 6 étapes sur 18 remplissaient l'écran. */}
               <PhasesTexte etapes={etapes} />
               <PastilleSource source={{ producteur: "Assemblée nationale — dossiers législatifs", court: "Assemblée nationale", url: dossier && dossier.url ? dossier.url : "https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs" }} />
-            </Carte>
+            </Volet>
           ) : null}
 
           {/* NIVEAU 3 : ou en est le texte */}
-          {!etapes.length ? <Carte echelon="france" titre="Où en est ce texte ?">
+          {!etapes.length ? <Volet carte echelon="france" titre="Où en est ce texte ?">
             {etape ? (
               <Text style={TYPO.note}>Ce vote porte sur l'étape surlignée ; les autres étapes expliquent le parcours général d'une loi.</Text>
             ) : (
@@ -206,11 +208,11 @@ export default function Vote() {
               cle: e.cle, titre: e.titre, texte: e.texte, echelon: "france", actif: e.cle === etape,
             }))} />
             <PastilleSource source={{ producteur: "Constitution du 4 octobre 1958 (articles 10, 39 et 45)", court: "Constitution, art. 39 et 45", url: CONSTITUTION_45_URL }} />
-          </Carte> : null}
+          </Volet> : null}
 
           {/* SES AUTRES VOTES, dans l'ordre du temps */}
           {autres.length ? (
-            <Carte echelon="france" titre="Ses votes précédents">
+            <Volet carte echelon="france" titre="Ses votes précédents">
               <View style={{ gap: PAS * 3 }}>
               {autres.map(a => (
                 <View role="group" key={a.cle} style={{ flexDirection: "row", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}
@@ -226,8 +228,9 @@ export default function Vote() {
               ))}
               </View>
               <Text style={TYPO.micro}>Derniers votes solennels récupérés par Repère : des scrutins publics, généralement sur le vote d'ensemble d'un texte majeur, c'est-à-dire le vote sur le texte entier. Du plus récent au plus ancien.</Text>
-            </Carte>
+            </Volet>
           ) : null}
+          </Volets>
 
           <Pressable accessibilityRole="button" accessibilityLabel="Voir les scrutins publics et les votes détaillés" onPress={() => router.push("/scrutins")} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", marginTop: PAS * 2 }, pressed && enfonce(true)]}><Text style={{ color: couleurs.lien, fontWeight: "600" }}>Voir les scrutins publics et les votes détaillés ›</Text></Pressable>
           <PastilleSource source={srcScrutins(d)} />
