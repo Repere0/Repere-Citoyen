@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, referenceDuMot } from "@repere/core";
+import { GLOSSAIRE, sourceDuMot } from "@repere/core";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
@@ -14,7 +14,7 @@ export function CeQueCaVeutDire({ mot }: { mot: string | null | undefined }) {
   const [ouvert, setOuvert] = useState(false);
   const def = mot && Object.hasOwn(GLOSSAIRE, mot) ? (GLOSSAIRE as Record<string, { titre: string; corps: string }>)[mot] : null;
   if (!mot || !def) return null;
-  const ref = referenceDuMot(mot);
+  const ref = sourceDuMot(mot);
   const lien = (texte: string, dit: string, ouvrir: () => void) => (
     <Pressable onPress={ouvrir} accessibilityRole="link" accessibilityLabel={dit} style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
       <Text style={[TYPO.note, { color: couleurs.lien }]}>{texte}</Text>
