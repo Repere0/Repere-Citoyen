@@ -137,14 +137,18 @@ export default function ChezVous() {
               bandeau de fraîcheur de la page (invariant 9). */}
           <View testID="en-tete-commune" style={{ gap: 2 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
+              {/* 27/12/2026 (porteur) : le mot de l'onglet ; le département passe à côté du nom, sans ligne de plus. */}
+              <Text testID="mot-onglet" style={[TYPO.micro, { color: couleurs.encre, fontFamily: POLICE.titre }]}>{LIBELLES.maCommune}</Text>
+              <DatePublication badge />
+            </View>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 3 }}>
+              <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
               {depIndex ? (
                 <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
                   <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
                 </View>
               ) : null}
-              <DatePublication badge />
             </View>
-            <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
           </View>
 
           <View style={{ gap: PAS * 3 }}>
@@ -234,7 +238,7 @@ export default function ChezVous() {
           {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
 
           {/* QUI DÉCIDE, À CHAQUE NIVEAU : les deux élus les plus proches, puis toute la chaîne à un geste. */}
-          <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
+          <Decideurs fonctionDepute={vote ? deputeParNom(r.deputes, vote.qui)?.fonction : undefined} maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />

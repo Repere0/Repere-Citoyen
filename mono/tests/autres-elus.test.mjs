@@ -7,6 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { normCanton, dateIso, conseilDepartementalReleve, conseilRegionalReleve, intercoReleve, cantonsAJour } from "../scripts/extract-html.js";
+import { accorderFonction, accordElu, delegationIntercommunalite, fonctionDepute } from "../packages/core/src/index.js";
 
 const CN = ["Melun", "Fontainebleau", "Savigny-le-Temple", "Mitry-Mory"];
 const p = (nom, fonction, canton_nom, debut = "01/07/2021") => ({ nom, fonction, debut, canton: "99", canton_nom });
@@ -70,7 +71,7 @@ test("région : le relevé remplace le bloc ; maigre (moins de la moitié) -> ve
 
 test("intercommunalité : les délégués de la commune ; une commune sous deux intercommunalités -> null (version figée)", () => {
   const r = intercoReleve({ epci: "CA ESSAI", delegues: [{ nom: "Jean J", fonction: "", debut: "" }, { nom: "Anne A", fonction: "Président", debut: "15/07/2020" }] });
-  assert.deepEqual(r, { nom: "CA ESSAI", delegues: [{ nom: "Anne A", fonction: "Président", debut: "2020-07-15" }, { nom: "Jean J", fonction: "", debut: null }] });
+  assert.deepEqual(r, { nom: "CA ESSAI", delegues: [{ nom: "Anne A", fonction: "Président(e)", debut: "2020-07-15" }, { nom: "Jean J", fonction: "Conseiller(ère) communautaire", debut: null }] });
   assert.equal(intercoReleve({ epci: "CA", delegues: [{ nom: "A" }], multiple: ["CA", "EPT"] }), null);
   assert.equal(intercoReleve({ epci: "CA", delegues: [] }), null);
   assert.equal(intercoReleve(undefined), null);
@@ -83,4 +84,30 @@ test("canton renommé par décret (Évry, 2021-213) : retrouvé dans le relevé 
   assert.equal(r.garde, undefined);
   assert.deepEqual(r.conseil.map(x => x.canton), [0, 1]);
   assert.deepEqual(cantonsAJour(["Évry", "Évry-Nord", "Massy"]), ["Évry-Courcouronnes", "Évry-Nord", "Massy"]);
+});
+
+/* 27/12/2026 (porteur, ADR 0046) : la fonction s'accorde d'après la source ; le « Code sexe » n'est jamais publié. */
+test("la fonction s'accorde, le rang s'écrit « 2e », et le sexe ne sort pas", () => {
+  const e = intercoReleve({ epci: "CA ESSAI", delegues: [{ nom: "Jean M", fonction: "", debut: "", sexe: "M" }, { nom: "Anne D", fonction: "2eme Vice-président du conseil communautaire", debut: "", sexe: "F" }, { nom: "X Y", fonction: "Président du conseil communautaire", debut: "" }] });
+  assert.deepEqual(e.delegues.map(x => x.fonction), ["Président(e) du conseil communautaire", "2e Vice-présidente du conseil communautaire", "Conseiller communautaire"], "présidence d'abord ; sans fonction publiée, un membre du conseil");
+  assert.ok(!JSON.stringify(e).includes("sexe"));
+  const r = conseilRegionalReleve([], [{ nom: "Valérie P", fonction: "Président du conseil régional", debut: "", sexe: "F" }, { nom: "Paul Q", fonction: "1er Vice-président du conseil régional", debut: "", sexe: "M" }, { nom: "Léa R", fonction: "1er Vice-président du conseil régional", debut: "", sexe: "F" }, { nom: "Zoé S", fonction: "", debut: "", sexe: "F" }]);
+  assert.deepEqual(r.elus.map(x => x.fonction), ["Présidente du conseil régional", "1er Vice-président du conseil régional", "1re Vice-présidente du conseil régional", "Conseillère régionale"]);
+});
+test("accorderFonction : « Maire » ne change pas, une forme déjà accordée non plus ; sans sexe publié, « (e) »", () => {
+  for (const [f, s, a] of [["Maire", "F", "Maire"], ["Maire d'arrondissement", "F", "Maire d'arrondissement"], ["Présidente du conseil régional", "F", "Présidente du conseil régional"], ["Conseiller départemental", "F", "Conseillère départementale"],
+    ["Conseiller départemental", null, "Conseiller(ère) départemental(e)"], ["12ème Vice-président du conseil départemental", "M", "12e Vice-président du conseil départemental"], ["", "F", ""], ["Vice-président délégué du conseil départemental", "F", "Vice-présidente déléguée du conseil départemental"], ["Membre de l'assemblée", "F", "Membre de l'assemblée"]])
+    assert.equal(accorderFonction(f, s), a);
+  assert.equal(fonctionDepute({ prenom: "A" }), "Député(e)"); assert.equal(fonctionDepute({ fonction: "Députée" }), "Députée");
+  assert.deepEqual(["Députée", "Député", "Député(e)"].map(accordElu), ["Élue", "Élu", "Élu(e)"]);
+});
+/* Trouvé en relisant #319 : « Conseiller(ère) communautaire » n'était pas reconnu, toute la liste se serait dépliée. */
+test("les conseillers communautaires se replient, quelle que soit la forme de leur fonction", () => {
+  const l = [["Présidente du conseil communautaire", "P"], ...["Conseiller", "Conseillère", "Conseiller(ère)"].flatMap(c => [1, 2, 3].map(i => [`${c} communautaire`, c + i]))].map(([fonction, nom]) => ({ nom, fonction }));
+  assert.deepEqual(delegationIntercommunalite(l).visibles.map(x => x.nom), ["P"]);
+});
+/* CodeQL sur #319 : l'expression des rangs ralentissait sur une longue suite d'espaces. */
+test("accorderFonction reste rapide sur une chaîne d'espaces", () => {
+  const t = performance.now(); accorderFonction("0e" + " ".repeat(100000) + "\nx\ny", "F");
+  assert.ok(performance.now() - t < 500);
 });

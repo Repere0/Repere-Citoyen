@@ -223,7 +223,7 @@ for (const largeur of [360, 390, 430]) {
 
   /* L'ACCUEIL « AUJOURD'HUI » (« Chez vous » avant le 07/10/2026) : cinq questions, chacune avec sa source */
   const mesure = await mesurer();
-  communs(mesure, "Aujourd'hui");
+  communs(mesure, "Ma commune");
   /* 01/12/2026 : le nom en casse d'usage (« Copé » publié « COPE » : la source n'accentue pas, Repère n'invente pas
      d'accent), et sur l'accueil seulement dans « Vos décideurs » (les étapes du budget sont dans Finances). */
   const nomFamille = MAIRE.split(" ").pop().toLowerCase();
@@ -273,37 +273,36 @@ for (const largeur of [360, 390, 430]) {
   /* LES QUESTIONS SUIVANTES : trois depuis les reponses, deux depuis « Aller plus loin » */
   for (const [action, question, preuve] of [
     /* Phrase issue de rapports() de @repere/core (V50-A, 03/11/2026) : « X € de salaires ». */
-    ["Où va cet argent ?", /Où va l'argent de Meaux/, /Sur 100 € dépensés : \d+ € de salaires/],
+    ["Où va cet argent ?", /Budget de Meaux/, /Sur 100 € dépensés : \d+ € de salaires/],
     /* 07/11/2026 : quand l'Assemblée publie le dossier, la frise « Les étapes de ce texte » répond à la place. */
     ["Comprendre ce vote", /Qu'a voté votre député/, /Le parcours d'une loi|Où en est ce texte|Les étapes de ce texte/],
     /* 09/11/2026 : ce que décide la commune est une grille (« Décide », puis un élément par case). */
     ["Qui décide", /Qui décide pour Meaux/, /Décide[\s\S]*La cantine/],
     /* L'écran du calendrier porte, depuis le canevas du 13/10/2026, le titre « Calendrier »
        et la phrase « Les séances annoncées… » : c'est elle qui répond à la question. */
-    ["Le calendrier", /Les séances annoncées à l'Assemblée nationale/, /concernent tout le pays/],
+    ["Calendrier", /Les séances annoncées à l'Assemblée nationale/, /concernent tout le pays/],
     ["Sources", /Repère a traité ces fichiers/, /Repère a traité ces fichiers le \d.*Données publiées le \d.*Données relevées le \d/s],
   ]) {
     /* 11/11/2026 : « Qui décide » et « Le calendrier » sont des onglets ; leurs tuiles, qui les doublaient
        dans « Aller plus loin », sont retirées. Le geste du lecteur est l'onglet de la barre basse. */
-    const onglet = action === "Qui décide" || action === "Le calendrier";
-    /* 01/12/2026 (C10) : dans la barre, l'onglet s'appelle « Calendrier » ; l'écran garde « Le calendrier ». */
+    const onglet = action === "Qui décide" || action === "Calendrier";
     /* 27/12/2026 : « Aller plus loin » est une ligne à ouvrir. */
     if (!onglet) { const v = page.locator('[aria-expanded="false"]').filter({ hasText: /^Aller plus loin/ }).filter({ visible: true }); if (await v.count()) { await v.first().click(); await page.waitForTimeout(400); } }
-    await page.getByRole(onglet ? "tab" : "button", { name: action === "Le calendrier" ? "Calendrier" : action, exact: !onglet }).first().click();
+    await page.getByRole(onglet ? "tab" : "button", { name: action, exact: !onglet }).first().click();
     await page.getByText(question).first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(800);
     const m = await mesurer();
     communs(m, action);
-    if (action === "Le calendrier") {
+    if (action === "Calendrier") {
       /* PAR JOURNEE (07/10/2026) : autant de lignes que de groupes calcules par le
          socle sur les fichiers servis, pour les deux prochaines semaines. */
       /* 13/11/2026 : la liste s'ouvre sur trois jours ; « Voir les N jours suivants » montre le reste. */
       const voirSuite = page.getByRole("button", { name: /^Voir les \d+ jours suivants$/ });
       if (await voirSuite.count()) { await voirSuite.first().click(); await page.waitForTimeout(400); }
       const lignes = await page.evaluate(() => document.querySelectorAll('[data-testid="cal-ligne"]').length);
-      verifier(lignes === CAL.lignes, `${largeur}px · Le calendrier : une ligne par texte et par jour (${lignes} affichées, ${CAL.lignes} attendues)`);
+      verifier(lignes === CAL.lignes, `${largeur}px · Calendrier : une ligne par texte et par jour (${lignes} affichées, ${CAL.lignes} attendues)`);
       verifier(CAL.vieux.every(x => new RegExp("Agenda " + x.de + ", dernière mise à jour\\s*: .+ \\(il y a " + x.age + " jours\\)").test(m.brut)),
-        `${largeur}px · Le calendrier : un relevé ancien le dit, avec sa date ${JSON.stringify(CAL.vieux)}`);
+        `${largeur}px · Calendrier : un relevé ancien le dit, avec sa date ${JSON.stringify(CAL.vieux)}`);
     }
     if (action === "Qui décide") {
       /* 15/12/2026 (V10.1 P1-3, accordéon) : sur téléphone, l'intercommunalité est repliée par défaut ; sa phrase sur les
@@ -331,10 +330,10 @@ for (const largeur of [360, 390, 430]) {
     /* Qui décide et Le calendrier sont des onglets (13/10/2026) : on y revient par la
        barre basse, pas par un bouton « Revenir ». Les autres écrans gardent le bouton. */
     /* 16/11/2026 (audit UI, vague 2) : « Où va cet argent ? » ouvre l'onglet Finances, plus un écran empilé. */
-    if (action === "Qui décide" || action === "Le calendrier" || /argent/.test(action)) {
-      await page.getByText("Aujourd'hui", { exact: true }).last().click();
+    if (action === "Qui décide" || action === "Calendrier" || /argent/.test(action)) {
+      await page.getByText("Ma commune", { exact: true }).last().click();
     } else {
-      await page.getByRole("button", { name: "Revenir à l'écran Aujourd'hui" }).last().click();
+      await page.getByRole("button", { name: "Revenir à l'écran Ma commune" }).last().click();
     }
     await page.getByText("Aller plus loin").first().waitFor({ timeout: 5000 });
   }
@@ -362,7 +361,7 @@ for (const largeur of [360, 390, 430]) {
   await page.getByRole("button", { name: /^Bassevelle,/ }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await page.getByRole("button", { name: "Où va cet argent ?", exact: true }).first().click();
-  await page.getByText(/Où va l'argent de Bassevelle/).first().waitFor({ timeout: 10000 });
+  await page.getByText(/Budget de Bassevelle/).first().waitFor({ timeout: 10000 });
   /* 09/11/2026 (maquette Stitch) : la dette vit dans la vue « Recettes » du budget. */
   await page.getByRole("tab", { name: /^Recettes/ }).first().click();
   await page.waitForTimeout(800);

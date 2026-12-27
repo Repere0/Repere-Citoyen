@@ -73,7 +73,7 @@ const dep = page => page.evaluate(() => localStorage.getItem("repere.departement
   await page.getByRole("button", { name: "Pas maintenant" }).click(); await page.waitForTimeout(400);
   verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : « Pas maintenant » retire la question");
   verifier(await dep(page) === null, "C1 : « Pas maintenant » ne garde rien");
-  await onglet(page, "Budget"); await onglet(page, "Aujourd'hui");
+  await onglet(page, "Budget"); await onglet(page, "Ma commune");
   verifier(!(await page.getByTestId("question-retenir").isVisible().catch(() => false)), "C1 : la question ne revient pas dans la session");
   await ctx.close();
 }
@@ -102,7 +102,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     const chiffreF = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
     verifier(!!chiffreF && chiffreF.y + chiffreF.height <= 777, `Finances ${nom === "Amponville" ? "d'" : "de "}${nom} : le chiffre héros est dans le premier écran (bas à ${chiffreF ? Math.round(chiffreF.y + chiffreF.height) : "?"} px)`);
     if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-finances-${nom.toLowerCase()}.png` });
-    await onglet(page, "Aujourd'hui");
+    await onglet(page, "Ma commune");
   }
   /* Le lecteur qui revient (le cas le plus long) : commune retenue, prénom gardé, la proposition d'alertes affichée. */
   {
@@ -130,7 +130,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
     verifier(!/\bde Amponville|que Amponville/i.test(c.texte), "élision : jamais « de Amponville » ni « que Amponville » sur l'accueil");
     await onglet(page, "Budget");
     const f = (await contenu(page)).texte;
-    verifier(/d'Amponville/i.test(f) && !/\bde Amponville/i.test(f), "élision : « Où va l'argent d'Amponville ? »");
+    verifier(/d'Amponville/i.test(f) && !/\bde Amponville/i.test(f), "élision : « Budget d'Amponville »");
     /* 01/12/2026 (C11) : le titre « Ce qu'Amponville a dépensé » devient « Dépenses 2025 » ; l'élision reste gardée par la
        question de l'écran, ci-dessus, et par voix-web.mjs sur tous les écrans. */
   }
@@ -188,7 +188,7 @@ for (const nom of ["Melun", "Paris", "Amponville"]) {
   await onglet(page, "Budget");
   const f26 = await page.locator("[aria-label*='par habitant et par an']").filter({ visible: true }).first().boundingBox().catch(() => null);
   verifier(!!f26 && f26.y + f26.height <= 777, `26 px · Finances : le chiffre héros est dans le premier écran (bas à ${f26 ? Math.round(f26.y + f26.height) : "?"} px)`);
-  await onglet(page, "Aujourd'hui");
+  await onglet(page, "Ma commune");
   verifier(m.coupe === false, "26 px : le bandeau « Cette semaine » n'est pas coupé");
   if (CAP) await page.screenshot({ path: `${CAP}/ux-p0-a26.png` });
   await ctx.close();

@@ -44,7 +44,7 @@ async function ouvrir(nom, { largeur, telephone }) {
 for (const [nom, opts] of [["téléphone 390", { largeur: 390, telephone: true }], ["ordinateur 1440", { largeur: 1440, telephone: false }]]) {
   const { ctx, page, erreurs } = await ouvrir(nom, opts);
   await page.goto(BASE + "/finances", { waitUntil: "networkidle" });
-  const bouton = page.getByRole("button", { name: /^Partager : Où va l'argent/ }).first();
+  const bouton = page.getByRole("button", { name: /^Partager : Budget/ }).first();
   try { await bouton.waitFor({ state: "visible", timeout: 20000 }); } catch { verifier(false, `${nom} : l'icône de partage de Finances`); await ctx.close(); continue; }
   await bouton.click();
   const feuille = page.getByTestId("feuille-partage");

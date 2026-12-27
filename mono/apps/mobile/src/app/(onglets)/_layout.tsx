@@ -1,8 +1,8 @@
 /* LA BARRE BASSE (13/10/2026 ; cinq onglets depuis le 27/11/2026, renommés le 26/12/2026).
  *
- * Aujourd'hui  -> chez-vous   (les trois reponses du jour)
+ * Ma commune   -> chez-vous   (« Aujourd'hui » jusqu'au 27/12/2026)
  * Qui décide   -> qui-decide  (la chaine de decision de la commune)
- * Budget       -> finances    (l'ecran « Où va l'argent », en onglet)
+ * Budget       -> finances    (les comptes de la commune)
  * Calendrier   -> a-venir     (le Parlement, semaine et mois)
  * Démarches    -> outils      (les services publics officiels)
  * L'annuaire des élus (elus) reste une route, sans onglet : « Trouver mes élus » et « Aller plus loin » y mènent.
@@ -21,7 +21,7 @@ import { BARRE_FLOTTANTE, HauteurOnglets } from "../../lib/onglets-flottants";
 import { translucide } from "../../lib/palette";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LIBELLES } from "@repere/core";
-import { ACCENTS, couleurs } from "../../lib/theme";
+import { ACCENTS, CIBLE, couleurs, POLICE } from "../../lib/theme";
 import { useTheme } from "../../lib/themeChoix";
 import { ChangerCommune } from "../../ui/retour";
 import { BoutonReglages } from "../../ui/reglages";
@@ -30,7 +30,7 @@ import { useState } from "react";
 /* Une icone par onglet (@expo/vector-icons, Ionicons, brief V47 bloc 1) : pleine quand l'onglet
  * est actif, contour sinon. L'icone est decorative : le nom de l'onglet la porte. Ionicons n'a pas
  * « landmark » ni « users » en contour : « business » (un batiment) et « calendar » font l'affaire. */
-type NomIcone = "newspaper" | "business" | "calendar" | "person-circle" | "wallet" | "apps";
+type NomIcone = "location" | "business" | "calendar" | "person-circle" | "wallet" | "apps";
 /* Audit V4 (R9, 15/12/2026) : `aria-hidden` sur le web, où `accessible={false}` ne retire pas le glyphe de la police
    d'icônes du nom de l'onglet (U+F473 avant « Aujourd'hui », mesuré). Gardé par tests/onglets-noms-web.mjs. */
 const icone = (nom: NomIcone) => ({ color, focused }: { color: ColorValue; focused: boolean }) => (
@@ -56,7 +56,8 @@ const etiquette = (texte: string) => ({ color }: { color: ColorValue }) => (
   <Text numberOfLines={2} allowFontScaling={Platform.OS !== "ios"} maxFontSizeMultiplier={TAILLE_MAX_LIBELLE_ONGLET}
     /* 12 px au moins (porteur, 09/11/2026). Deux lignes au plus : rien n'est tronqué, même sur iOS
        où la taille reste fixe ; la largeur suit la colonne de l'onglet. */
-    style={{ color, fontSize: 12, lineHeight: 15, fontWeight: "500", textAlign: "center" }}>{texte}</Text>
+    /* 27/12/2026 (porteur) : la police de Repère, et jamais de coupure DANS un mot (vu à 360 et 375 px : « Démarche / s »). Au besoin, « Ma commune » passe à la ligne entre ses deux mots. */
+    style={[{ color, fontSize: 12, lineHeight: 15, fontFamily: POLICE.texteMoyen, textAlign: "center" }, Platform.OS === "web" ? ({ whiteSpace: "normal", overflowWrap: "normal", wordBreak: "normal", marginHorizontal: -5, maxWidth: "none" /* reprend la marge posée par la barre : à 320 px, elle coupait « Calendrier » */ } as object) : null]}>{texte}</Text>
 );
 
 export default function Onglets() {
@@ -86,6 +87,8 @@ export default function Onglets() {
         animation: "fade", /* changement d'onglet : fondu court, sans glissement */
         tabBarActiveTintColor: ACCENTS.texteAccent,
         tabBarInactiveTintColor: couleurs.sourd,
+        /* 27/12/2026 : chaque onglet prend la place de son mot (« Ma commune » 78 px, « Budget » 41 px) au lieu d'un cinquième : les cinq tiennent sur une ligne dès 320 px. */
+        tabBarItemStyle: { flexGrow: 1, flexShrink: 1, flexBasis: "auto", minWidth: CIBLE, paddingHorizontal: 0 },
         /* Filet de séparation d'un demi-pixel, pas d'ombre (refonte « légère »). */
         tabBarStyle: [{ backgroundColor: couleurs.carte, borderTopColor: couleurs.trait, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0, shadowOpacity: 0, minHeight: 72 + marges.bottom, paddingTop: 4 },
           /* Polish (25/11/2026) : sur le web, translucide et floutée, collée en bas ; le contenu défile dessous. */
@@ -103,16 +106,16 @@ export default function Onglets() {
       <Tabs.Screen
         name="chez-vous"
         options={{
-          title: LIBELLES.aujourdhui,
-          tabBarLabel: etiquette(LIBELLES.aujourdhui),
-          tabBarIcon: icone("newspaper"),
+          title: LIBELLES.maCommune,
+          tabBarLabel: etiquette(LIBELLES.maCommune),
+          tabBarIcon: icone("location"),
         }}
       />
       <Tabs.Screen name="qui-decide" options={{ title: LIBELLES.qui, tabBarLabel: etiquette(LIBELLES.qui), tabBarIcon: icone("business") }} />
-      <Tabs.Screen name="finances" options={{ title: LIBELLES.argent, tabBarLabel: etiquette(LIBELLES.finances), tabBarIcon: icone("wallet") }} />
-      {/* 01/12/2026 (porteur, décision C10) : « Calendrier » dans la barre (le seul libellé sur deux lignes) ; l'écran garde « Le calendrier ». */}
-      <Tabs.Screen name="a-venir" options={{ title: LIBELLES.calendrier, tabBarLabel: etiquette(LIBELLES.calendrierOnglet), tabBarIcon: icone("calendar") }} />
-      {/* 27/11/2026 (porteur) : le Hub des outils citoyens, cinquième onglet. */}
+      <Tabs.Screen name="finances" options={{ title: LIBELLES.finances, tabBarLabel: etiquette(LIBELLES.finances), tabBarIcon: icone("wallet") }} />
+      {/* 01/12/2026 (porteur, décision C10) : « Calendrier » dans la barre ; depuis le 27/12/2026, le même mot en titre d'écran. */}
+      <Tabs.Screen name="a-venir" options={{ title: LIBELLES.calendrierOnglet, tabBarLabel: etiquette(LIBELLES.calendrierOnglet), tabBarIcon: icone("calendar") }} />
+      {/* 27/11/2026 (porteur) : le Hub des services publics, cinquième onglet. */}
       <Tabs.Screen name="outils" options={{ title: LIBELLES.outils, tabBarLabel: etiquette(LIBELLES.outils), tabBarIcon: icone("apps") }} />
     </Tabs>
     {/* Installer sur l'écran d'accueil (27/11/2026) : au-dessus de la barre d'onglets, téléphone et navigateur seulement. */}

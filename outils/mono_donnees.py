@@ -84,6 +84,8 @@ def lire_acteur(a):
         if not uid:                                   continue
         yield ("%s-%s" % (lieu["numDepartement"], lieu["numCirco"]),
                {"prenom": ident.get("prenom", ""), "nom": ident.get("nom", ""),
+                # 27/12/2026 (porteur, ADR 0046) : la civilite publiee par l'Assemblee accorde la fonction ; elle-meme n'est pas gardee.
+                "fonction": {"M.": "Député", "Mme": "Députée"}.get(str(ident.get("civ") or "").strip(), "Député(e)"),
                 "acteurRef": uid, "dateDebut": m.get("dateDebut"),
                 "legislatures": legislatures})
 
@@ -106,6 +108,8 @@ def deputes():
     if len(sortie) < 500:
         manques.append("deputes : seulement %d circonscriptions relevees, on n'ecrase pas" % len(sortie))
         return
+    formes = [f["fonction"] for f in sortie.values()]
+    print("::notice title=accord-deputes::" + ", ".join("%s : %d" % (x, formes.count(x)) for x in ("Députée", "Député", "Député(e)")))
     ecrire(chemin("mono", "scripts", "deputes.json"), {
         "v": 1,
         "source": {

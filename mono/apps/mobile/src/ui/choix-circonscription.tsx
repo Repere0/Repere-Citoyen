@@ -16,7 +16,7 @@ import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { de } from "@repere/core";
 
-export type DeputeCirco = { nom: string; circo: number; role?: string };
+export type DeputeCirco = { fonction?: string; nom: string; circo: number; role?: string };
 
 export function ChoixCirconscription({ personnes, ouvrirFiche }: { personnes: DeputeCirco[]; ouvrirFiche: (p: DeputeCirco) => void }) {
   const [ouvert, setOuvert] = useState(false);
@@ -50,10 +50,10 @@ export function ChoixCirconscription({ personnes, ouvrirFiche }: { personnes: De
         </View>
       ) : null}
       {elu ? (
-        <Pressable onPress={() => ouvrirFiche(elu)} accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(elu.nom)}, député de la ${ordinal(elu.circo)} circonscription`}
+        <Pressable onPress={() => ouvrirFiche(elu)} accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(elu.nom)}, ${(elu.fonction || "Député(e)").toLowerCase()} de la ${ordinal(elu.circo)} circonscription`}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", gap: 2, ...enfonce(pressed) })}>
           <Text style={TYPO.reponse}>{elu.nom}</Text>
-          <Text style={TYPO.note}>Député, {ordinal(elu.circo)} circonscription ›</Text>
+          <Text style={TYPO.note}>{elu.fonction || "Député(e)"}, {ordinal(elu.circo)} circonscription ›</Text>
         </Pressable>
       ) : (
         <Text style={TYPO.note}>Choisissez la circonscription que vous connaissez : Repère n'en désigne aucune.</Text>

@@ -17,10 +17,11 @@ for (const [d, c, nom] of [["77", "77288", "Melun"], ["78", "78551", "Saint-Germ
   const page = await ctx.newPage();
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
   const tete = page.getByTestId("en-tete-commune");
-  const badge = page.getByTestId("badge-territoire"), date = tete.getByTestId("date-publication");
-  const [bb, bd] = [await badge.boundingBox().catch(() => null), await date.boundingBox().catch(() => null)];
+  const badge = page.getByTestId("badge-territoire"), mot = tete.getByTestId("mot-onglet"), date = tete.getByTestId("date-publication");
+  const [bb, bd] = [await mot.boundingBox().catch(() => null), await date.boundingBox().catch(() => null)];
   /* 26/12/2026 (porteur) : la date en toutes lettres ne tient pas toujours à côté du territoire ; à côté ou juste dessous, jamais coupée. */
-  verifier(!!bb && !!bd && bd.y - bb.y < 32 && bd.height <= 20, `${nom} : la date à côté du territoire ou juste dessous, entière`);
+  verifier(!!bb && !!bd && Math.abs(bd.y - bb.y) < 6 && bd.height <= 20 && (await mot.innerText()) === "Ma commune", `${nom} : « Ma commune » et la date sur une ligne, entières (27/12/2026)`);
+  verifier(await badge.count() === 1, `${nom} : le département est écrit`);
   verifier(/^Mise à jour le \d{1,2}(er)? [a-zéû]+ 20\d\d$/.test(await date.innerText().catch(() => "")) && /^Mise à jour de Repère le /.test(await date.getAttribute("aria-label") || ""), `${nom} : « Éd. … », et le lecteur d'écran entend « Publication Repère du … »`);
   verifier(!/mis à jour/i.test(await tete.innerText()), `${nom} : jamais « mis à jour »`);
   const h = (await tete.boundingBox()).height;

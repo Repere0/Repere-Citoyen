@@ -40,11 +40,11 @@ class RneElus(unittest.TestCase):
         out, n = rne_elus.lire_epci(EPCI, iter(lignes))
         self.assertEqual(n, 2)
         self.assertEqual(out["77288"]["epci"], "CA ESSAI")
-        self.assertEqual(out["77288"]["delegues"][0], {"nom": "Anne DUPONT", "fonction": "Président", "debut": "15/07/2020"})
+        self.assertEqual(out["77288"]["delegues"][0], {"nom": "Anne DUPONT", "fonction": "Président", "debut": "15/07/2020", "sexe": "F"},
+                         "le Code sexe passe dans le fichier de travail, pour accorder la fonction ; extract-html.js ne le publie pas (ADR 0046)")
         self.assertEqual(out["77288"]["delegues"][1]["debut"], None, "une date vide n'est pas inventée")
         texte = repr(out)
         self.assertNotIn("1960", texte, "la date de naissance n'est jamais gardée")
-        self.assertNotIn("'F'", texte, "le sexe n'est jamais gardé")
         self.assertNotIn("Cadre", texte, "la profession n'est jamais gardée")
         self.assertNotIn("multiple", out["77288"], "une seule intercommunalité : rien à signaler")
 
@@ -59,7 +59,7 @@ class RneElus(unittest.TestCase):
         out, n = rne_elus.lire_cd(CD, iter([["77", "Seine-et-Marne", "12", "Melun", "PETIT", "Léa", "F", "01/01/1980", "38", "Cadre", "01/07/2021", "Président du conseil départemental", "01/07/2021"]]))
         self.assertEqual(n, 1)
         self.assertEqual(out["77"][0], {"nom": "Léa PETIT", "fonction": "Président du conseil départemental", "debut": "01/07/2021",
-                                        "canton": "12", "canton_nom": "Melun"},
+                                        "canton": "12", "canton_nom": "Melun", "sexe": "F"},
                          "le NOM du canton est gardé : le bloc figé ne connaît les cantons que par leur nom (RNE.cn)")
 
     def test_cr_par_region(self):

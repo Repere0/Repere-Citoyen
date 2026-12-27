@@ -120,7 +120,7 @@ for (const [saisie, quoi] of [[null, "« Passer »"], ["12345", "une saisie refu
   await page.waitForTimeout(1800);
   verifier(page.url().includes("/finances"), "lien partagé sans profil : l'adresse demandée n'est pas détournée");
   verifier(!(await page.getByTestId("barriere-bienvenue").isVisible().catch(() => false)), "lien partagé sans profil : aucune bienvenue ne couvre la page");
-  verifier(/Où va l'argent de Melun/.test(await page.locator("body").innerText()), "lien partagé sans profil : le contenu (Finances de Melun) est lu tout de suite");
+  verifier(/Budget de Melun/.test(await page.locator("body").innerText()), "lien partagé sans profil : le contenu (Finances de Melun) est lu tout de suite");
   verifier(await page.getByTestId("bandeau-decouverte").isVisible(), "lien partagé sans profil : un bandeau propose de personnaliser");
   verifier(await lireProfil(page) === null, "lien partagé : rien n'est gardé sur l'appareil sans que le lecteur le demande");
   await page.getByRole("button", { name: /^Personnaliser Repère/ }).click();

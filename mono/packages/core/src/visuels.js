@@ -1,4 +1,5 @@
 import { departementDeIndex } from "./aujourdhui.js";
+import { fonctionDepute } from "./langue.js";
 import { memeNom } from "./noms.js";
 /* @repere/core — CE QUE LES INFOGRAPHIES MONTRENT, CALCULE UNE SEULE FOIS
  * (30/09/2026, refonte de l'experience mobile).
@@ -291,7 +292,7 @@ export function chaineDecision({ fiche, paquet, index, deputes, elusRegion, dep 
   const dd = deputes && deputes.deputes ? circos.map(c => ({ circo: c, d: deputes.deputes[dep + "-" + c] })) : [];
   const ed = elusDepartement(paquet, fiche);
   const region = elusRegion && Array.isArray(elusRegion.elus) && elusRegion.elus.length ? elusRegion.elus[0] : null;
-  const tousDeputes = dd.filter(x => x.d).map(x => ({ nom: [x.d.prenom, x.d.nom].filter(Boolean).join(" "), role: "À l'Assemblée nationale pour votre circonscription", debut: x.d.dateDebut || null, legislatures: x.d.legislatures || null, circo: x.circo }));
+  const tousDeputes = dd.filter(x => x.d).map(x => ({ nom: [x.d.prenom, x.d.nom].filter(Boolean).join(" "), role: "À l'Assemblée nationale pour votre circonscription", fonction: fonctionDepute(x.d), debut: x.d.dateDebut || null, legislatures: x.d.legislatures || null, circo: x.circo }));
   return [
     { echelon: "ville", niveau: "Commune", institution: "Conseil municipal", lieu: fiche.nom,
       personne: fiche.maire && fiche.maire.nom ? { nom: fiche.maire.nom, role: "Maire" } : null,
@@ -431,7 +432,7 @@ export function parHabitant(ex) {
  * L'ordre est celui de l'extraction (par fonction, puis celui du RNE), et l'ecran
  * le dit : c'est Repere qui range par fonction, pas la source. */
 export const REPLI_DELEGUES = 8;
-const CONSEILLER = /^conseill[eè]re? communautaire$/i;
+const CONSEILLER = /^conseill(er|ère|ere|er\(ère\)) communautaire$/i;
 export function delegationIntercommunalite(delegues) {
   const tous = Array.isArray(delegues) ? delegues : [];
   if (tous.length <= REPLI_DELEGUES) return { visibles: tous, replies: [], total: tous.length };

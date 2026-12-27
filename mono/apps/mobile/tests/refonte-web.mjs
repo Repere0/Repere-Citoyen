@@ -54,7 +54,7 @@ await aller("/finances#meaux");
 const entete = await page.evaluate(() => {
   const commune = [...document.querySelectorAll('[role="button"]')].filter(e => /^Changer de commune/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
   const partage = [...document.querySelectorAll('[role="button"]')].filter(e => /^Partager/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
-  const titre = [...document.querySelectorAll("*")].filter(e => !e.children.length && (e.innerText || "").trim() === "Où va l'argent" && e.getBoundingClientRect().top < 70).length;
+  const titre = [...document.querySelectorAll("*")].filter(e => !e.children.length && (e.innerText || "").trim() === "Budget" && e.getBoundingClientRect().top < 70).length;
   return commune && partage ? { fin: Math.round(commune.getBoundingClientRect().right), debut: Math.round(partage.getBoundingClientRect().left), titre } : null;
 });
 ok(entete && entete.fin <= entete.debut && entete.titre === 0, `Finances : la commune finit avant le bouton de partage, aucun titre dessous ${JSON.stringify(entete)}`);

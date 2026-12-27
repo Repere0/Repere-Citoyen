@@ -68,3 +68,31 @@ export function modeElectionInterco({ interco, population }) {
   if (p >= 900 && p < 1100) return `${FLECHAGE} ${TABLEAU}`;
   return p >= 1000 ? FLECHAGE : TABLEAU;
 }
+
+/* L'ACCORD D'UNE FONCTION D'ÉLU (porteur, 27/12/2026, ADR 0046). Les sources écrivent toute fonction au masculin (« Président du conseil régional »
+ * pour Valérie Pécresse). `sexe` : « F » ou « M » (« Code sexe » du Répertoire, civilité de l'Assemblée) ; sinon la forme « Président(e) ». Jamais
+ * deviné d'après un prénom. « Maire » et « Membre » ne changent pas. Les rangs s'écrivent « 2e », « 1er » ou « 1re ». */
+const FORMES = [
+  [/^Vice-président(?![\p{L}(])/iu, "Vice-président", "e", "(e)"], [/^Président(?![\p{L}(])/iu, "Président", "e", "(e)"],
+  [/^Député(?![\p{L}(])/iu, "Député", "e", "(e)"], [/^adjoint(?![\p{L}(])/iu, "adjoint", "e", "(e)"],
+];
+const CONSEILLER = /^Conseiller (départemental|régional|municipal|communautaire|métropolitain|d'arrondissement|de Paris)(?![\p{L}(])/iu;
+export function accorderFonction(fonction, sexe) {
+  const brut = String(fonction ?? "").trim();
+  if (!brut) return "";
+  const f = sexe === "F", inconnu = sexe !== "F" && sexe !== "M";
+  const m = /^(\d+)\s*(?:er|ère|ere|re|ème|eme|e)\s+(\S.*)$/iu.exec(brut);
+  const rang = m ? (m[1] === "1" ? (f ? "1re " : "1er ") : `${m[1]}e `) : "";
+  let reste = m ? m[2] : brut;
+  for (const [re, mot, fem, deux] of FORMES) if (re.test(reste)) return rang + mot + (f ? fem : inconnu ? deux : "") + reste.replace(re, "").replace(/^ délégué(?![\p{L}(])/u, " délégué" + (f ? "e" : inconnu ? "(e)" : ""));
+  const c = CONSEILLER.exec(reste);
+  if (c) {
+    const adj = c[1].toLowerCase().replace("paris", "Paris"), varie = /(al|ain)$/.test(adj);
+    reste = `${f ? "Conseillère" : inconnu ? "Conseiller(ère)" : "Conseiller"} ${adj}${varie ? (f ? "e" : inconnu ? "(e)" : "") : ""}${reste.slice(c[0].length)}`;
+  }
+  return rang + reste;
+}
+/* La fonction d'un député, telle que deputes.json la porte ; un fichier d'avant l'accord ne la porte pas. */
+export const fonctionDepute = d => (d && d.fonction) || "Député(e)";
+/* « Élue », « Élu » ou « Élu(e) », d'après la fonction accordée. */
+export const accordElu = fonction => (/^(Députée|Sénatrice|Conseillère|Présidente)(?!\()/.test(fonction || "") ? "Élue" : /^(Député|Sénateur|Conseiller|Président)(?![\p{L}(])/u.test(fonction || "") ? "Élu" : "Élu(e)");

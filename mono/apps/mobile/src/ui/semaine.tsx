@@ -188,9 +188,9 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
 
 function Suite({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={LIBELLES.calendrier}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={LIBELLES.calendrierOnglet}
       style={({ pressed }) => [s.suite, pressed && enfonce(true)]}>
-      <Text style={s.suiteTexte}>{LIBELLES.calendrier} ›</Text>
+      <Text style={s.suiteTexte}>{LIBELLES.calendrierOnglet} ›</Text>
     </Pressable>
   );
 }

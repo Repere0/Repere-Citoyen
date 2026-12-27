@@ -281,7 +281,9 @@ export default function Scrutins() {
   const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string; q?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === "qag" ? "qag" : params.mode === "qe" ? "qe" : "votes");
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */
-  const [chambre, setChambre] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
+  const [chambre, setChambreBrut] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
+  /* 27/12/2026 : l'adresse suit la chambre affichée, et avec elle le titre de l'onglet du navigateur. */
+  const setChambre = (c: Chambre) => { setChambreBrut(c); router.setParams({ chambre: c === "senat" ? "senat" : undefined }); };
   const [etat, setEtat] = useState(ETATS.EN_COURS);
   const [qagIndex, setQagIndex] = useState<QagIndex | null>(null);
   const [qagDetail, setQagDetail] = useState<Qag | null>(null);

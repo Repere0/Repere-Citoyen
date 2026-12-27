@@ -8,6 +8,7 @@
  * Le nom se réduit à des lettres et des tirets sans accent. Quatre noms de la bêta existent dans deux
  * départements (Blandy, Marolles-en-Brie, Mondreville, Saint-Martin-des-Champs) : ceux-là, et seulement
  * ceux-là, prennent le département en suffixe (« blandy-77 », « blandy-91 »). */
+import { nomPropre } from "./langue.js";
 import { departementDe } from "./recherche.js";
 import { de } from "./phrases.js";
 import { dateFr } from "./format.js";
@@ -77,26 +78,32 @@ export function ancreBloc(insee, table, annee = null) {
 /* Le titre de l'onglet : « Finances de Melun - Repère ». Sans commune (ou pour un écran qui n'en dépend pas),
    le titre ne la nomme pas. */
 const ECRANS = {
-  "/chez-vous": nom => (nom ? `Aujourd'hui à ${nom}` : "Aujourd'hui"),
+  "/chez-vous": nom => (nom ? `Ma commune : ${nom}` : "Ma commune"),
   "/qui-decide": nom => (nom ? `Qui décide à ${nom}` : "Qui décide"),
   "/finances": nom => (nom ? `Budget ${de(nom)}` : "Budget"),
   "/a-venir": nom => (nom ? `Calendrier, ${nom}` : "Calendrier"),
-  "/argent": nom => (nom ? `Où va l'argent à ${nom}` : "Où va l'argent"),
-  "/vote": () => "Votre député",
-  "/scrutins": () => "Les votes de l'Assemblée",
-  "/elus": () => "Élus",
-  "/presidentielle-2027": () => "Présidentielle 2027",
-  "/dictionnaire": () => "Dictionnaire citoyen",
-  "/sources": () => "Sources",
-  "/a-propos": () => "À propos",
-  "/faq": () => "Questions fréquentes",
-  "/confidentialite": () => "Confidentialité",
+  "/argent": nom => (nom ? `Budget ${de(nom)}` : "Budget"),
 };
-export function titreOnglet(chemin, nomCommune) {
+/* 27/12/2026 (porteur, WCAG 2.4.2) : chaque écran a son titre ; quatorze sur vingt s'appelaient « Repère ». Un écran sans titre ici fait échouer adresse.test.mjs. */
+const FIXES = {
+  "/": "Accueil", "/vote": "Votre député", "/elus": "Élus", "/elu": "Fiche d'élu", "/annuaire-fiche": "Fiche d'élu", "/senateur": "Fiche de sénateur", "/groupe": "Groupe politique",
+  "/presidentielle-2027": "Présidentielle 2027", "/presidentielles-passees": "Présidentielles depuis 1965", "/candidats": "Candidats déclarés", "/elections": "Élections",
+  "/dictionnaire": "Dictionnaire citoyen", "/sources": "Sources", "/a-propos": "À propos", "/faq": "Questions fréquentes", "/confidentialite": "Confidentialité",
+  "/outils": "Démarches", "/demarches": "Démarches de l'État", "/aides-consultations": "Aides et consultations", "/recherche": "Recherche", "/reglages": "Réglages", "/confort-lecture": "Confort de lecture",
+  "/quiz": "Quiz", "/explorer": "Explorer", "/deliberations": "Délibérations", "/semaine": "Cette semaine", "/pour-vous": "Pour vous", "/repere-du-jour": "Repère du jour", "/procedure": "Comment une loi devient loi",
+  "/senat-travaux": "Travaux du Sénat", "/donnees-etat": "Couverture des données", "/manifeste": "Manifeste", "/charte-de-refus": "Nos refus", "/neutralite-2027": "Neutralité 2027",
+  "/correction": "Corriger une erreur", "/incidents": "Journal des corrections", "/accessibilite": "Accessibilité", "/gouvernance": "Gouvernance", "/convention": "Convention de financement",
+  "/mentions-legales": "Mentions légales", "/soutenir": "Soutenir Repère", "/installer": "Installer Repère", "/avis": "Donner mon avis", "/partager": "Votre député", "/actus": "Parlement", "/dev-impact": "Impact",
+};
+/* `p` : les paramètres de l'adresse. Une fiche porte le nom de la personne, le Parlement la chambre affichée. */
+export function titreOnglet(chemin, nomCommune, p = {}) {
   const brut = String(chemin || "/");
   let fin = brut.length;
   while (fin > 0 && brut[fin - 1] === "/") fin--;
   const c = brut.slice(0, fin) || "/";
-  const f = ECRANS[c];
-  return f ? `${f(nomCommune || "")} - Repère` : "Repère";
+  const un = v => (Array.isArray(v) ? v[0] : v) || "";
+  const t = c === "/scrutins" ? (un(p.chambre) === "senat" ? "Le Sénat" : "Les votes de l'Assemblée")
+    : (c === "/elu" || c === "/annuaire-fiche") && un(p.nom) ? nomPropre(un(p.nom))
+      : c === "/groupe" && un(p.g) ? `Groupe ${un(p.g)}` : ECRANS[c] ? ECRANS[c](nomCommune || "") : FIXES[c];
+  return t ? `${t} - Repère` : "Repère";
 }

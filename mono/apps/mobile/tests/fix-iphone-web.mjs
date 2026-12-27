@@ -51,7 +51,7 @@ verifier(await page.getByRole("link", { name: /député de la/ }).count() === 0,
 await selecteur.click();
 verifier(await page.getByRole("button", { name: /^\d+(re|e) circonscription$/ }).count() === 18, "Paris : 18 circonscriptions proposées en puces");
 await page.getByRole("button", { name: /^5e circonscription$/ }).click();
-verifier(await page.getByRole("link", { name: /député de la 5e circonscription/ }).count() === 1, "Paris : après le choix, un seul député, celui de la 5e");
+verifier(await page.getByRole("link", { name: /député(e|\(e\))? de la 5e circonscription/i }).count() === 1, "Paris : après le choix, un seul député, celui de la 5e");
 
 /* 2. Calendrier : Matin, Après-midi, Soir, dans cet ordre */
 await page.getByRole("tab", { name: /Calendrier/i }).first().click();
