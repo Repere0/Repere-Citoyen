@@ -13,6 +13,7 @@ import { Carte, LienSortant } from "../lib/composants";
 import { Timeline } from "./timeline";
 import { DEMARCHES, DEMARCHES_VERIFIEES_LE, ELECTIONS, ELECTIONS_SOURCE, ELECTIONS_VERIFIEES_LE, INSCRIPTION, STATUT_DATES } from "../lib/elections";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
+import { ChevronOuvrir } from "./details";
 import { enfonce } from "./mouvement";
 
 const JOUR = 86400000;
@@ -56,7 +57,7 @@ function Accordeon({ e, premier }: { e: Entree; premier?: boolean }) {
           <Ionicons name={e.icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
         <Text style={[TYPO.corps, { flex: 1, fontWeight: "700", color: couleurs.encre }]}>{e.titre}</Text>
-        <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? (
         <View style={{ gap: PAS, paddingBottom: PAS * 3 }}>

@@ -50,7 +50,9 @@ export function InfoBulle({ mot, texte, children }: { mot?: string; texte?: stri
       <Pressable onHoverIn={() => setOuverte(true)} onHoverOut={() => setOuverte(false)} onFocus={() => setOuverte(true)} onBlur={() => setOuverte(false)}
         accessibilityRole={children ? undefined : "button"} accessibilityLabel={children ? undefined : `Définition : ${contenu}`} testID="info-bulle"
         onPress={() => setOuverte(o => !o)}
-        style={({ pressed }) => [{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: PAS }, pressed && enfonce(true)]}>
+        style={({ pressed }) => [{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: PAS },
+          /* 27/12/2026 (WCAG 2.5.8) : 24 px au moins, au lieu de 16 x 17 ; la marge négative garde la hauteur de la ligne. */
+          children ? null : { width: 24, height: 24, justifyContent: "center", marginVertical: -4 }, pressed && enfonce(true)]}>
         {children}
         {children ? null : <Ionicons name="information-circle-outline" size={16} color={couleurs.accent} accessible={false} importantForAccessibility="no" />}
       </Pressable>

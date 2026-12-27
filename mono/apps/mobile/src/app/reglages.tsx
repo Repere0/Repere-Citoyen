@@ -12,6 +12,7 @@ import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { useProfil } from "../lib/profil";
 import { useBienvenue } from "../lib/bienvenue";
+import { useBureau } from "../lib/bureau";
 import { useBasSur } from "../ui/page";
 import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
@@ -53,7 +54,7 @@ export default function Reglages() {
   const { profil, modifier } = useProfil();
   const { choix: commune, retenue, oublier } = useSelection();
   const { ouvrir: ouvrirBienvenue } = useBienvenue();
-  const bas = useBasSur();
+  const bas = useBasSur(), { bureau } = useBureau();
   const systeme = choix === "systeme";
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }}
@@ -62,15 +63,16 @@ export default function Reglages() {
       <Text style={TYPO.question} {...niveauTitre(1)}>Réglages</Text>
 
       <Groupe titre="Apparence">
-        <Interrupteur icone="phone-portrait-outline" texte="Suivre le téléphone" aide="Clair ou sombre, comme le reste de l'appareil."
+        {/* 27/12/2026 (porteur) : « Suivre le téléphone » n'a pas de sens sur ordinateur ; le mode sombre s'y règle directement. */}
+        {bureau ? null : <><Interrupteur icone="phone-portrait-outline" texte="Suivre le téléphone" aide="Clair ou sombre, comme le reste de l'appareil."
           actif={systeme} onPress={() => setChoix(systeme ? mode : "systeme")} />
-        <Filet />
-        <Interrupteur icone="moon-outline" texte="Mode sombre" actif={mode === "sombre"} desactive={systeme}
+        <Filet /></>}
+        <Interrupteur icone="moon-outline" texte="Mode sombre" actif={mode === "sombre"} desactive={systeme && !bureau}
           onPress={() => setChoix(mode === "sombre" ? "clair" : "sombre")} />
       </Groupe>
 
       <Groupe titre="Confort de lecture">
-        <Interrupteur icone="pause-circle-outline" texte="Réduire les animations supplémentaires (le système est déjà pris en compte)" actif={!!profil?.animationsReduites}
+        <Interrupteur icone="pause-circle-outline" texte="Moins d'animations" actif={!!profil?.animationsReduites}
           onPress={() => modifier({ animationsReduites: !profil?.animationsReduites })} />
         <Filet />
         <Interrupteur icone="color-palette-outline" texte="Couleurs pour daltoniens" actif={!!profil?.modeDaltonien}

@@ -9,6 +9,7 @@ import { useBasSur } from "../ui/page";
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { ChevronOuvrir } from "../ui/details";
 import { Stack, router } from "expo-router";
 import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { Bouton } from "../lib/composants";
@@ -107,7 +108,7 @@ function Question({ q, ouvert, basculer, children }: { q: string; ouvert: boolea
       <Pressable onPress={basculer} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel={q}
         style={({ pressed }) => ({ minHeight: CIBLE + 8, flexDirection: "row", alignItems: "center", gap: PAS * 3, paddingVertical: PAS * 3, ...enfonce(pressed) })}>
         <Text style={[TYPO.reponse, { flex: 1, fontFamily: POLICE.titre }]}>{q}</Text>
-        <Ionicons name={ouvert ? "remove" : "add"} size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? <View style={{ gap: PAS * 3, paddingBottom: PAS * 4 }}>{children}</View> : null}
     </View>
