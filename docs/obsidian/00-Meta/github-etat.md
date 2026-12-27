@@ -27,6 +27,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ae1ea79`](https://github.com/Repere0/Repere-Citoyen/commit/ae1ea79d651dbe42e571c8e1e1cd12bd4ab2ca1f) 2026-12-27 — Merge pull request #322 from Repere0/polish/theme-et-boutons
+- [`9236e65`](https://github.com/Repere0/Repere-Citoyen/commit/9236e65ff6eb563a4da07dd6c1a6f617944f6ce2) 2026-12-27 — Contrôle WebKit : l'appareil d'essai est en sombre, l'application le suit désormais
+- [`f9fa400`](https://github.com/Repere0/Repere-Citoyen/commit/f9fa40010a138d94a92125549959acae85432269) 2026-12-27 — Intercommunalité : définition raccourcie, l'accueil ordinateur tient sans défilement ; Qui décide sous 1 750 px
+- [`007542a`](https://github.com/Repere0/Repere-Citoyen/commit/007542ab68614078d3ea5975bc15d2fe9000f3cc) 2026-12-27 — Test : import manquant
+- [`c2c2760`](https://github.com/Repere0/Repere-Citoyen/commit/c2c2760d06f0cf0f0291c4db49ca123e6ff2b78c) 2026-12-27 — Thème automatique, une seule action principale sur ordinateur, trois questions sur Budget et Qui décide
+- [`9980d00`](https://github.com/Repere0/Repere-Citoyen/commit/9980d00b88f0c51b86e6f7538269a81a0390e2cb) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`5ec92f2`](https://github.com/Repere0/Repere-Citoyen/commit/5ec92f220ea26ff5c47c21ad44082088d6ce2afe) 2026-12-27 — Merge pull request #321 from Repere0/fix/titre-vote
 - [`b82fe3a`](https://github.com/Repere0/Repere-Citoyen/commit/b82fe3a89275072582ced18c19fe978ccb8b8778) 2026-12-27 — Titre d'onglet du vote : « Dernier vote à l'Assemblée », sans genre
 - [`f9e73bd`](https://github.com/Repere0/Repere-Citoyen/commit/f9e73bd6df367b2d18e267cde909545078926c9d) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
@@ -36,10 +42,4 @@ genere: true
 - [`1d9ac66`](https://github.com/Repere0/Repere-Citoyen/commit/1d9ac66369c3d91507192f5f0bc47f5f35721073) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`86de779`](https://github.com/Repere0/Repere-Citoyen/commit/86de779f34cf93e64fd728ed1142d61dc1fd19fb) 2026-12-27 — Fusion de main
 - [`6439ae9`](https://github.com/Repere0/Repere-Citoyen/commit/6439ae9929ecb268ca489bccaf1dbad94d96261c) 2026-12-27 — Merge pull request #319 from Repere0/fix/accord-et-vocabulaire
-- [`617e190`](https://github.com/Repere0/Repere-Citoyen/commit/617e1904143ace3120f3f5010d90db32cc859ebd) 2026-12-27 — Fusion de la PR A
-- [`f1be2d2`](https://github.com/Repere0/Repere-Citoyen/commit/f1be2d2955815a945914b6aa7495750d3ddb3114) 2026-12-27 — Contrôle de lenteur vu rouge sur l'ancienne expression
-- [`654d190`](https://github.com/Repere0/Repere-Citoyen/commit/654d1903be551d356fd00a1d5a560ff422c68ea9) 2026-12-27 — Fusion de la PR A
-- [`e975454`](https://github.com/Repere0/Repere-Citoyen/commit/e975454a95ed248adeca0c72fba6489e85cad7cb) 2026-12-27 — Rang d'un élu : expression sans retour arrière coûteux (alerte CodeQL)
-- [`d4ffbc2`](https://github.com/Repere0/Repere-Citoyen/commit/d4ffbc29b92bd5211903d547d36df14cee73fbc5) 2026-12-27 — Fusion de la PR A
-- [`f2d7d7d`](https://github.com/Repere0/Repere-Citoyen/commit/f2d7d7d1304a645beb0bae7f170225d37eeaae7d) 2026-12-27 — Accord : le champ fonction est contrôlé, les conseillers communautaires se replient sous toutes leurs formes, bilan au journal de la collecte
 
