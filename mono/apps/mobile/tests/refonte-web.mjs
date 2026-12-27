@@ -32,7 +32,7 @@ const bulle = await page.getByRole("button", { name: "Ouvrir le Repère du jour"
 ok(!bulle || (!bulle.coupe && !/…$/.test(bulle.texte)), "commune : la bulle du Repère du jour montre le fait entier" + (bulle ? ` (« ${bulle.texte.slice(0, 50)} »)` : " (aucun fait ce jour)"));
 
 /* 01/12/2026 : les deux étapes du budget sont dans Finances (ui/etape-budget.tsx). */
-await aller("/finances#meaux");
+await aller("/finances#meaux"); await page.getByRole("button", { name: /^Détail\. / }).first().click(); await page.waitForTimeout(400);
 t = await page.locator("body").innerText();
 ok(/Le maire propose le budget/.test(t) && /Le conseil municipal vote ce budget/.test(t) && !/Le conseil municipal le vote/.test(t), "Finances : qui décide du budget se lit en deux étapes claires");
 

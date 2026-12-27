@@ -153,6 +153,7 @@ await p.goBack();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 
 /* 4. Annuaire, fiche d'un élu : aucune carte à partager (porteur, 24/12/2026, elle servirait de tract). */
+await p.getByRole("button", { name: /^Aller plus loin/ }).first().click(); await p.waitForTimeout(400);
 await p.getByRole("button", { name: "Élus", exact: true }).first().click();
 await p.getByPlaceholder(/Nom, département/).first().waitFor({ timeout: 10000 });
 await p.waitForTimeout(800);

@@ -2,6 +2,8 @@
  * Aucune notification poussée, aucun serveur : à l'ouverture, on compare les fichiers publics déjà publiés
  * aux sujets choisis (core/alertes.js). Une seule demande, douce et refusable, tant que `alertes` vaut null ;
  * « Non merci » écrit [] et la demande ne revient pas. Sans nouveauté : une phrase vraie, pas de cadre vide. */
+import { Volet } from "./volet";
+import { useBureau } from "../lib/bureau";
 import { TitreDepliable } from "./titre-depliable";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -37,6 +39,7 @@ function Action({ texte, onPress, plein = false, testID }: { texte: string; onPr
 
 export function BandeauAlertes({ insee }: { insee?: string | null }) {
   const { profil, modifier } = useProfil();
+  const { bureau } = useBureau();
   const sujets = profil ? profil.alertes ?? null : null;
   const [liste, setListe] = useState<Nouveaute[] | null>(null);
   const cle = (sujets || []).join(",");
@@ -65,20 +68,25 @@ export function BandeauAlertes({ insee }: { insee?: string | null }) {
 
   if (!profil) return null;
   /* Jamais demandé : une proposition, refusable en un geste. Rien ne bloque l'accueil. */
-  if (sujets === null) return (
-    <View style={carteAlerte()} testID="alertes-proposition">
-      {/* 01/12/2026 (accueil en 2 écrans) : l'icône sur la ligne du titre, le texte sur toute la largeur. */}
-      <View style={{ flexDirection: "row", gap: PAS * 2, alignItems: "center" }}>
-        <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-        <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>Être prévenu de ce qui change ?</Text>
-      </View>
+  if (sujets === null) {
+    const corps = (<>
       <Text style={TYPO.note}>À chaque ouverture, Repère vous dit ce qui est paru sur vos sujets. Rien n'est envoyé.</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         <Action plein texte="Choisir mes sujets" testID="alertes-choisir" onPress={() => { modifier({ alertes: ["votes", "budgets", "elections", "actus"] }); router.push("/reglages"); }} />
         <Action texte="Non merci" testID="alertes-refuser" onPress={() => modifier({ alertes: [] })} />
       </View>
-    </View>
-  );
+    </>);
+    /* 27/12/2026 : une ligne à ouvrir au téléphone ; la bannière reste entière sur ordinateur. */
+    return bureau ? (
+      <View style={carteAlerte()} testID="alertes-proposition">
+        <View style={{ flexDirection: "row", gap: PAS * 2, alignItems: "center" }}>
+          <Ionicons name="notifications-outline" size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+          <Text style={[TYPO.corps, { fontFamily: POLICE.titre, flex: 1 }]} {...niveauTitre(2)}>Être prévenu de ce qui change ?</Text>
+        </View>
+        {corps}
+      </View>
+    ) : <Volet testID="alertes-proposition" titre="Être prévenu de ce qui change ?">{corps}</Volet>;
+  }
   if (!sujets.length || liste === null) return null;
   const faits = liste.filter(x => x.sujet !== "elections").length, quand = depuis ? ` depuis votre dernière visite le ${depuis.slice(8)}/${depuis.slice(5, 7)}` : " sur vos sujets";
   return (

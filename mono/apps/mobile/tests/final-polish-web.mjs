@@ -60,6 +60,9 @@ await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 /* 1. Qui décide : le préfet en carte */
 await page.getByText("Qui décide", { exact: true }).last().click();
 await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
+const volet = page.getByRole("button", { name: /^L'État : préfet de région\. / });
+verifier(await volet.count() === 1 && await page.getByText("Ce n'est pas le préfet de votre département", { exact: false }).count() === 1, "qui décide : le préfet sur une ligne à ouvrir, la précision déjà écrite");
+await volet.click(); await page.waitForTimeout(400);
 const carte = page.getByRole("link", { name: /Voir la fiche (de |d').*, préfet de la région/ });
 verifier(await carte.count() === 1, "qui décide : le préfet est une carte cliquable");
 await carte.scrollIntoViewIfNeeded();

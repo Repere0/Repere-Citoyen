@@ -49,6 +49,7 @@ const lignes = p => p.getByTestId("ligne-projet");
   await p.goto(BASE + "/finances", { waitUntil: "networkidle" }); await p.waitForTimeout(3000);
   const apercu = p.getByTestId("apercu-projets");
   verifier(await apercu.count() === 1, "téléphone : un aperçu « Projets aidés par l'État » dans Finances");
+  await p.getByRole("button", { name: /^Détail\. / }).first().click(); await p.waitForTimeout(400);
   const yA = (await apercu.boundingBox().catch(() => null))?.y ?? 1e9;
   const yD = (await p.getByRole("button", { name: /^Détails du calcul/ }).first().boundingBox().catch(() => null))?.y ?? -1;
   verifier(yA < yD, `téléphone : l'aperçu est remonté au-dessus de « Détails du calcul » (${Math.round(yA)} < ${Math.round(yD)} px)`);

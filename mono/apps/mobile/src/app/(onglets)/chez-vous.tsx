@@ -26,6 +26,7 @@
  * cette information ? » ; celle du traitement par Repere en en-tete.
  *
  * RIEN N'EST CALCULE ICI : @repere/core derive, lib/absences.ts dit les absences. */
+import { Volet } from "../../ui/volet";
 import { TitreDepliable } from "../../ui/titre-depliable";
 import { ContexteCommune } from "../../ui/contexte-commune";
 import { CarteDeliberations } from "../../ui/deliberations";
@@ -274,7 +275,8 @@ export default function ChezVous() {
 
           {/* ALLER PLUS LOIN — liens simples. « Actualités » retirée le 26/12/2026 (porteur : un fil choisi à la main). */}
           <View style={{ gap: PAS * 2, marginTop: PAS * 2, marginBottom: PAS * 2 }}>
-            <Etiquette texte="Aller plus loin" />
+            {/* 27/12/2026 (porteur, « réduire le scrolling ») : une ligne à ouvrir ; l'ordinateur a sa propre page (ui/bureau/commune.tsx). */}
+            <Volet testID="aller-plus-loin" titre="Aller plus loin" sous="Présidentielle, Parlement, élus, sources">
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
               {([
                 /* 01/12/2026 : le rappel de l'élection (V37) a quitté l'accueil ; le lien le garde, dans la même règle
@@ -298,6 +300,7 @@ export default function ChezVous() {
               ))}
             </View>
             {choix ? <SiteMairie insee={choix.insee} /> : null}
+            </Volet>
           </View>
 
           {/* 01/12/2026 (méga-bench UX, UX-03 ; porteur) : « et ne compare jamais deux communes » retiré. Finances montre la

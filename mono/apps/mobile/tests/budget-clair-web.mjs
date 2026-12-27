@@ -18,6 +18,7 @@ async function page(largeur = 390) {
 
 { const p = await page();
   await p.goto(BASE + "/finances#melun", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
+  await p.getByRole("button", { name: /^Détail\. / }).first().click(); await p.waitForTimeout(400);
   const b = p.getByRole("button", { name: "Expliquer simplement" });
   ok(await b.count() === 1, "Finances de Melun : un bouton « Expliquer simplement »");
   if (await b.count()) {

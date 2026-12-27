@@ -287,6 +287,8 @@ for (const largeur of [360, 390, 430]) {
        dans « Aller plus loin », sont retirées. Le geste du lecteur est l'onglet de la barre basse. */
     const onglet = action === "Qui décide" || action === "Le calendrier";
     /* 01/12/2026 (C10) : dans la barre, l'onglet s'appelle « Calendrier » ; l'écran garde « Le calendrier ». */
+    /* 27/12/2026 : « Aller plus loin » est une ligne à ouvrir. */
+    if (!onglet) { const v = page.locator('[aria-expanded="false"]').filter({ hasText: /^Aller plus loin/ }).filter({ visible: true }); if (await v.count()) { await v.first().click(); await page.waitForTimeout(400); } }
     await page.getByRole(onglet ? "tab" : "button", { name: action === "Le calendrier" ? "Calendrier" : action, exact: !onglet }).first().click();
     await page.getByText(question).first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(800);
@@ -321,6 +323,7 @@ for (const largeur of [360, 390, 430]) {
       /* 01/12/2026 (C11) : « Où vont 100 € dépensés » devient « Répartition » ; la moyenne par jour entre dans le détail du calcul. */
       const titres = (m.brut.match(/(Dépenses \d{4}|Répartition, comptes|Où vont 100 € dépensés|D'où vient l'argent|Sa dette|Chaque jour, en moyenne)[^\n]*/g) || []);
       verifier(titres.length > 0 && titres.every(t => /\d{4}/.test(t)), `${largeur}px · ${action} : chaque carte de chiffres porte l'année de ses comptes ${JSON.stringify(titres)}`);
+      await page.getByRole("button", { name: /^Détail\. / }).first().click(); await page.waitForTimeout(400);
       await page.getByRole("button", { name: "Détails du calcul" }).first().click();
       await page.getByText(/ce n'est pas un chiffre publié/).first().waitFor({ timeout: 5000 });
       verifier(true, `${largeur}px · ${action} : le détail du calcul s'ouvre`);
@@ -376,6 +379,7 @@ for (const largeur of [360, 390, 430]) {
   await chercher(page, "bassevelle");
   await page.getByRole("button", { name: /^Bassevelle,/ }).first().click();
   await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
+  await page.getByRole("button", { name: /^Aller plus loin/ }).first().click(); await page.waitForTimeout(400);
   await page.getByRole("button", { name: "Dictionnaire citoyen", exact: true }).first().click();
   /* 12/11/2026 : le quiz a son propre écran (/quiz) ; le dictionnaire ne montre que la liste des mots. */
   const champ = page.getByLabel("Rechercher un mot du dictionnaire").first();
