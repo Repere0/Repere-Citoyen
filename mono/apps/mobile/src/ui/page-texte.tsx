@@ -1,4 +1,5 @@
-/* UN TEXTE PUBLIC DE REPÈRE (25/12/2026) : manifeste, charte de refus. Des phrases courtes, un titre par idée, rien à déplier. */
+/* UN TEXTE PUBLIC DE REPÈRE (25/12/2026) : correction, journal, gouvernance… Des phrases courtes, un titre par idée, rien à déplier.
+ * Les trois pages d'engagement ont leur propre mise en page depuis le 27/12/2026 (ui/engagements.tsx). */
 import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { dateFr } from "@repere/core";
@@ -26,12 +27,12 @@ function Entree({ signe, texte }: { signe: string; texte: string }) {
 }
 
 /* Les sections d'un texte, partagées avec le hub Présidentielle 2027. */
-export function SectionsTexte({ sections }: { sections: SectionTexte[] }) {
+export function SectionsTexte({ sections, sansTitre = false }: { sections: SectionTexte[]; sansTitre?: boolean }) {
   return (
     <>
       {sections.map(s => (
         <View key={s.titre} style={{ gap: PAS * 2 }}>
-          <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>
+          {sansTitre ? null : <Text style={TYPO.section} {...niveauTitre(2)}>{s.titre}</Text>}
           {s.puces?.map(p => <Entree key={p} signe="•" texte={p} />)}
           {s.numeros?.map((p, i) => <Entree key={p} signe={`${i + 1}.`} texte={p} />)}
           {s.paragraphes?.map(p => <Text key={p} style={TYPO.corps}>{p}</Text>)}
