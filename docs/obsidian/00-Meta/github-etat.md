@@ -27,6 +27,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1e48e0e`](https://github.com/Repere0/Repere-Citoyen/commit/1e48e0e84418aa9e6f295d1ce88fc1ff7b36bf6d) 2026-12-27 — Merge pull request #314 from Repere0/feat/engagements
+- [`98a93f7`](https://github.com/Repere0/Repere-Citoyen/commit/98a93f71eae68d88e941f6259413752b04b328a9) 2026-12-27 — Retire un fichier créé par erreur
+- [`2637179`](https://github.com/Repere0/Repere-Citoyen/commit/263717931a5cbbd8b56238bddb495b7827eabc6b) 2026-12-27 — Manifeste, Nos refus, Neutralité 2027 : cartes numérotées qui se déplient ; cercles du logo sans trait sur les mots
+- [`323aff5`](https://github.com/Repere0/Repere-Citoyen/commit/323aff5fc5a113d1cb2be1f21ee6dbd1c0953836) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`539866b`](https://github.com/Repere0/Repere-Citoyen/commit/539866b53d9144cc2b1331c3adfdef2ff749b7b3) 2026-12-26 — Merge pull request #313 from Repere0/fix/phrases-courtes
 - [`90f7035`](https://github.com/Repere0/Repere-Citoyen/commit/90f7035a5927ed678f81ca430937edac1a4db62b) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
 - [`acb8c5e`](https://github.com/Repere0/Repere-Citoyen/commit/acb8c5e416ecd4436d356839edc965a8e47e84c8) 2026-12-26 — Ma commune et Qui décide : une phrase vide dite une fois et entière, pas de majuscule au milieu d'une phrase
@@ -38,8 +42,4 @@ genere: true
 - [`fbd8d73`](https://github.com/Repere0/Repere-Citoyen/commit/fbd8d7319c672d80decddba393ebe8f58affad1b) 2026-12-26 — Merge pull request #311 from Repere0/feat/listes-et-fiches
 - [`0fb53d2`](https://github.com/Repere0/Repere-Citoyen/commit/0fb53d2e9d9a770546b8305d5c6036cca9234cd0) 2026-12-26 — [[0045-trois-rangs-et-phrase-en-tete|ADR 0045]] : confirmations du porteur
 - [`d267c68`](https://github.com/Repere0/Repere-Citoyen/commit/d267c68024bb2ebb61c28388f32e99b0363dd5d0) 2026-12-26 — Écart à la médiane : un nombre de fois à partir du double ; numéro d'acte technique masqué ; Paris dite commune et département
-- [`7553b17`](https://github.com/Repere0/Repere-Citoyen/commit/7553b17e77a79c3f8351941369595657cac05728) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`28de79f`](https://github.com/Repere0/Repere-Citoyen/commit/28de79f5cd41d0e0f40758261ea90e849a783704) 2026-12-26 — Merge pull request #310 from Repere0/feat/lisibilite
-- [`c258bfa`](https://github.com/Repere0/Repere-Citoyen/commit/c258bfa1af45e2bbf5a66ad6136f72f351416652) 2026-12-26 — Contrôle d'enfoncement : 0,985
-- [`bc67d36`](https://github.com/Repere0/Repere-Citoyen/commit/bc67d36aa33937e06646da41cd3d780f01bc61ea) 2026-12-26 — Micro-interactions : une courbe, des durées courtes, trois questions sur le Hub et les commissions d'enquête
 
