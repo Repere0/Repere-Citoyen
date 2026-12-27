@@ -70,3 +70,10 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - Dictionnaire : « DINUM » et « mission d'information » n'ont pas de définition relue sur un texte officiel.
 - Fiche d'élu sur ordinateur : une seule colonne, la moitié droite de l'écran reste vide. À traiter avec la restructuration de la fiche.
 - Neutralité 2027 : quand l'association sera créée et le directeur de la publication nommé, « écrit et daté » pourra redevenir « signé et daté ».
+
+## Revue UX du 27 décembre : reporté à janvier (décision du porteur)
+
+- **Lenteur en 4G lente** : 4,5 s sans contenu utile, Ma commune à 6,3 s, 1,3 Mo (mesuré en simulation). Première cause : les photos de tout le département partent avec la page.
+- **Ordinateur, Ma commune** : quatre boutons noirs pleins sur un écran ; un seul devrait être l'action principale.
+- **Ordinateur** : la moitié droite reste vide sur plusieurs pages à une colonne.
+- **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique.
