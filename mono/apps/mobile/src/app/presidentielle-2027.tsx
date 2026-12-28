@@ -22,6 +22,7 @@ import { Onglets } from "../ui/stitch";
 import { FonduOnglet } from "../ui/entree";
 import { QuizDePage } from "../ui/quiz-de-page";
 import { Volet } from "../ui/volet";
+import { DeuxColonnes } from "../ui/sous-nav";
 
 const dater = (s: SectionTexte): SectionTexte => JSON.parse(JSON.stringify(s).replace(/\{(\w+)\}/g, (_, c) => dateFr(DATES[c as keyof typeof DATES]))) as SectionTexte;
 const PARTIES = HUB.parties.map(p => ({ cle: p.cle, texte: p.titre, sections: (p.sections as SectionTexte[]).map(dater) }));
@@ -34,13 +35,7 @@ export default function Presidentielle2027() {
   /* 26/12/2026 (porteur) : la page s'ouvre sur ce qui vient, calculé chaque jour ; une date passée ne reste jamais « prochaine ». */
   const prochaine = aVenirAu(ECHEANCES_ELECTION, jourParis(new Date())).find(e => e.date);
   const dates = ([["Premier tour", DATES.tour1], ["Second tour", DATES.tour2]] as [string, string][]).filter(([, d]) => joursAvant(d) >= 0);
-  return (
-    <Page colonnes={false}>
-      <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
-      <View style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
-        <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
-        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()).slice(0, 7) <= "2027-03" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
-        {dates.length ? (
+  const lesDates = dates.length ? (
           <View testID="hub-dates" style={{ gap: PAS * 3 }}>
             <View style={{ flexDirection: "row", gap: PAS * 3 }}>
               {dates.map(([l, d]) => (
@@ -52,7 +47,16 @@ export default function Presidentielle2027() {
             </View>
             <Text style={TYPO.note}>{STATUT_DATES}</Text>
           </View>
-        ) : null}
+        ) : null;
+  return (
+    <Page colonnes={false}>
+      <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
+      <View style={[{ width: "100%", gap: PAS * 6 }, bureau ? null : { maxWidth: 720 }]}>
+        <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
+        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()).slice(0, 7) <= "2027-03" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
+        {/* 28/12/2026 (porteur) : sur ordinateur, les dates, le quiz et les suites passent à droite ; au téléphone, l'ordre ne change pas. */}
+        {bureau ? null : lesDates}
+        <DeuxColonnes gap={PAS * 6} principal={<>
         <Onglets etiquette="Les parties de cette page" valeurs={PARTIES} actif={partie} choisir={setPartie} />
         <View testID={`hub-${p.cle}`}>
         <FonduOnglet cle={partie} style={bureau ? { gap: PAS * 6 } : undefined}>
@@ -62,12 +66,15 @@ export default function Presidentielle2027() {
           ) : null}
         </FonduOnglet>
         </View>
+        </>} cote={<>
+        {bureau ? lesDates : null}
         <QuizDePage page="elections" />
         <GroupeLiens>
           <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats déclarés, liste non officielle" onPress={() => router.push("/candidats")} />
           <LienFleche testID="vers-passees" icone="time-outline" texte="La participation depuis 1965" onPress={() => router.push("/presidentielles-passees")} />
           <LienFleche icone="calendar-outline" texte="Dates et démarches pour voter" onPress={() => router.push("/elections")} />
         </GroupeLiens>
+        </>} />
       </View>
     </Page>
   );

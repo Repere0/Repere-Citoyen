@@ -17,6 +17,8 @@ import { Details } from "../ui/details";
 import { RapportsDepute } from "../ui/rapports-depute";
 import { VotesDepute } from "../ui/votes-depute";
 import { VoirAussi } from "../ui/voir-aussi";
+import { DeuxColonnes, SectionFiche, SectionsFiche, SousNav } from "../ui/sous-nav";
+import { useBureau } from "../lib/bureau";
 import { PastilleSource } from "../ui/source";
 import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
@@ -46,12 +48,15 @@ export default function AnnuaireFiche() {
   ].filter(Boolean) as string[];
   const source = p.producteur ? `Source : ${p.producteur}${p.maj ? `, relevé le ${dateFr(p.maj)}` : ""}.` : "";
   const bas = useBasSur();
+  const { bureau } = useBureau();
   return (
-    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, ...(bureau ? { paddingHorizontal: PAS * 12, maxWidth: 1600, width: "100%", alignSelf: "center" } : null) }}>
       <Stack.Screen options={{ title: "Élu" }} />
       <DatePublication />
       <Entree style={{ gap: PAS * 4 }}>
         {p.ref ? <FilAriane chambre="deputes" nom={nom} /> : null}
+        <SectionsFiche>
+        <SectionFiche cle="qui">
         <View style={{ alignItems: "center", gap: PAS * 3 }}>
           <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
@@ -60,10 +65,18 @@ export default function AnnuaireFiche() {
           {depuis ? <Text style={[TYPO.note, { textAlign: "center" }]}>{depuis}</Text> : null}
           {p.ref ? <BadgeGroupe groupe={groupe} /> : null}
         </View>
+        </SectionFiche>
+        {p.ref ? <SousNav /> : null}
+        <DeuxColonnes principal={<>
+        <SectionFiche cle="role">
         {p.ref ? <Text style={TYPO.corps} testID="role-depute">Membre de l'Assemblée nationale : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
+        {depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>}
+        </SectionFiche>
+        <SectionFiche cle="activite">
         {p.ref ? <VotesDepute nom={nom} /> : null}
         {p.ref ? <Details titre="Rapports de commission"><RapportsDepute refDepute={p.ref} nom={nom} /></Details> : null}
-        {depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>}
+        </SectionFiche>
+        </>} cote={<>
         <VoirAussi suites={p.ref ? [
           groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
           { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
@@ -72,6 +85,7 @@ export default function AnnuaireFiche() {
           { icone: "people-outline", texte: "Tous les élus", aller: () => router.push("/elus") },
           { icone: "git-branch-outline", texte: "Qui décide quoi chez vous", aller: () => router.push("/qui-decide") },
         ]} />
+        <SectionFiche cle="verifier">
         {/* 07/11/2026 : la phrase dit ce qui manque VRAIMENT pour cet élu (avant : « ni photo, ni
             parti » pour tous, faux depuis la table des groupes et les photos libres). */}
         {manque.length ? (
@@ -81,6 +95,9 @@ export default function AnnuaireFiche() {
         ) : null}
         {photo ? <CreditPhoto photo={photo} /> : null}
         {p.producteur ? <PastilleSource source={{ producteur: p.producteur, licence: p.licence, maj: p.maj, url: p.url }} /> : null}
+        </SectionFiche>
+        </>} />
+        </SectionsFiche>
       </Entree>
       {/* Aucune carte à partager par élu (porteur, 24/12/2026) : elle servirait de tract. */}
       <LiensTextes />

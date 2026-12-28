@@ -14,6 +14,7 @@ import { AideTerme } from "../ui/aide-terme";
 import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
 import { Details } from "../ui/details";
 import { VoirAussi } from "../ui/voir-aussi";
+import { SectionFiche, SectionsFiche, SousNav } from "../ui/sous-nav";
 import { chargerFicheSenateur, chargerTravauxSenat } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
@@ -128,7 +129,9 @@ export default function FicheSenateur() {
     <Page colonnes={false}>
       <Stack.Screen options={{ title: nom }} />
       <FilAriane chambre="senateurs" nom={nom} />
+      <SectionsFiche>
       {/* 1. QUI : une ligne par fait, rien de replié. */}
+      <SectionFiche cle="qui">
       <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
         <Avatar nom={nom} taille={64} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
         <View style={{ flex: 1, gap: PAS }}>
@@ -139,11 +142,16 @@ export default function FicheSenateur() {
         </View>
       </View>
       {photo ? <CreditPhoto photo={photo} /> : null}
+      </SectionFiche>
+      <SousNav />
+      <SectionFiche cle="role" gap={PAS * 8}>
       <Text style={TYPO.corps} testID="role-senateur">{titre} : participe au vote des lois et au contrôle du Gouvernement.</Text>
+      {bureau ? null : aujourdhui}
+      </SectionFiche>
       <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 10 } : { gap: PAS * 8 }}>
-        {bureau ? null : aujourdhui}
         <View style={[{ gap: PAS * 8 }, bureau && { flex: 2, minWidth: 0 }]}>
           {/* 3. CE QU'IL OU ELLE A FAIT RÉCEMMENT : trois faits datés, puis deux à un geste, tous types mêlés, la même règle pour chacun ; aucun compte. */}
+          <SectionFiche cle="activite" gap={PAS * 8}>
           <View style={{ gap: PAS * 3 }} testID="faits-recents">
             <Text style={TYPO.section} {...niveauTitre(2)}>Publié récemment</Text>
             {recents.length ? recents.slice(0, bureau || tousRecents ? undefined : 3).map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />) : (
@@ -176,7 +184,9 @@ export default function FicheSenateur() {
               })}
             </Details>
           ) : null}
+          </SectionFiche>
           {/* 4. OÙ VÉRIFIER. */}
+          <SectionFiche cle="verifier">
           <View style={{ gap: PAS }} testID="ou-verifier">
             <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
             <Pressable onPress={() => ouvrirLien(officielle || "https://www.senat.fr/senateurs/senatl.html")} accessibilityRole="link"
@@ -186,6 +196,7 @@ export default function FicheSenateur() {
             </Pressable>
             <SourceSenat source={srcSen} releveLe={ix?.genere_le} />
           </View>
+          </SectionFiche>
           {/* VOIR AUSSI : deux suites nommées, dans le même sujet. */}
           <VoirAussi suites={[
             { cle: "vers-travaux", icone: "business-outline", texte: `Les travaux du Sénat ${de(nom)}`, aller: () => router.push({ pathname: "/senat-travaux", params: { m: fiche.matricule } }) },
@@ -195,6 +206,7 @@ export default function FicheSenateur() {
         </View>
         {bureau ? <View testID="colonne-responsabilites" role="complementary" aria-label="Ses responsabilités" style={{ flex: 1, minWidth: 0, padding: PAS * 6, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>{aujourdhui}</View> : null}
       </View>
+      </SectionsFiche>
       <DetailTravail e={detail} fermer={() => setDetail(null)} noms={ix?.noms || {}} source={detail && ix ? ix.sources[SOURCE_DE[detail.cat]] : null} enquete={detail?.cat === "enquetes"} />
     </Page>
   );

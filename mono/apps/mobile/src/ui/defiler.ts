@@ -19,7 +19,7 @@ export function defilerVers(cible: RefObject<unknown>, reduit: boolean) {
 }
 
 /* LE RETOUR À LA LISTE (porteur, 26/12/2026) : lire et rendre la position du bloc qui défile autour d'un élément. Web seulement ; ailleurs, rien. */
-function defilant(cible: RefObject<unknown>): HTMLElement | null {
+export function defilant(cible: RefObject<unknown>): HTMLElement | null {
   let n = Platform.OS === "web" ? (cible.current as HTMLElement | null) : null;
   while (n && !/auto|scroll/.test(getComputedStyle(n).overflowY)) n = n.parentElement;
   return n;
