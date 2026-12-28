@@ -69,7 +69,7 @@ export default function AnnuaireFiche() {
         <SectionsFiche>
         <SectionFiche cle="qui">
         <View style={{ alignItems: "center", gap: PAS * 3 }}>
-          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
+          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : p.id?.startsWith("mai-") ? "ville" : p.id?.startsWith("cd-") ? "dept" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
           {p.fonction ? <Text style={[TYPO.corps, { textAlign: "center" }]}>{p.fonction}</Text> : null}
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}

@@ -111,6 +111,34 @@ try {
   verifier(false, "parcours interrompu : " + e.message.split("\n")[0]);
 }
 
+/* LES ÉLUS (porteur, 28/12/2026). Mesuré en production : « gondard », « jean-michel arnaud », « valetoux » ne rendaient rien. Le Sénat n'est pas dans
+   le jeu du dépôt : un fichier d'essai de la même forme ; les maires et conseillers viennent du vrai fichier du département. */
+const SENATEURS = { genere_le: "2026-12-28", senateurs: [{ id: "19034P", nom: "Arnaud", prenom: "Jean-Michel", civilite: "M.", groupe: "UC" }] };
+for (const [vue, w, commune] of [["téléphone, Fontainebleau", 390, true], ["ordinateur, Fontainebleau", 1440, true], ["téléphone, sans commune", 390, false]]) {
+  const ctx = await navigateur.newContext({ viewport: { width: w, height: 844 }, serviceWorkers: "block" });
+  await ctx.addInitScript(avec => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] }));
+    if (avec) localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77186" })); }, commune);
+  await ctx.route("**/data/senateurs.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(SENATEURS) }));
+  const p = await ctx.newPage(), adresses = []; p.on("pageerror", e => erreurs.push(e.message)); p.on("request", r => adresses.push(new URL(r.url()).pathname));
+  const chercher = async mots => { await p.goto(BASE + "/recherche", { waitUntil: "networkidle" }); await p.getByLabel(CHAMP).fill(mots); await p.waitForTimeout(1500); return p.locator("body").innerText(); };
+  const bouton = nom => p.getByRole("button", { name: nom }).first();
+  const ouvre = async (nom, chemin, attendu) => { await bouton(nom).click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(1200);
+    verifier(p.url().includes(chemin) && attendu.test(await p.locator("body").innerText()), `${vue} : ${nom} ouvre ${chemin}`); };
+  await chercher("jean-michel arnaud"); await ouvre(/^Jean-Michel Arnaud, Sénateur/, "/senateur?m=19034P", /./);
+  let x = await chercher("valetoux");
+  verifier(/élus au nom proche/i.test(x) && await bouton(/^Frédéric Valletoux, Député/).count() === 1 && !/Aucun résultat/.test(x), `${vue} : « valetoux » propose Frédéric Valletoux, comme un nom proche`);
+  x = await chercher("gondard");
+  if (commune) {
+    await ouvre(/^Julien Gondard, Maire, Fontainebleau/, "/annuaire-fiche", /Julien Gondard[\s\S]*Maire[\s\S]*Fontainebleau/);
+    verifier(/Ministère de l'Intérieur|Source/.test(await p.locator("body").innerText()), `${vue} : la fiche du maire porte sa source`);
+    await chercher("parigi"); verifier(await bouton(/^Jean-François Parigi, Président\(e\) du conseil départemental/).count() === 1 && !/Vouliez-vous dire/.test(await p.locator("body").innerText()), `${vue} : « parigi » trouve le président du conseil départemental`);
+    x = await chercher("melun"); verifier(await bouton(/^Commune : Melun,/).count() === 1 && await bouton(/, Maire, Melun\. /).count() === 1 && !/nom proche/i.test(x), `${vue} : « melun » donne la commune et son maire, sans nom approché`);
+  } else verifier(!/Gondard/.test(x) && /Choisissez une commune pour chercher aussi les maires/.test(x), `${vue} : « gondard » dit pourquoi le maire n'est pas trouvé`);
+  x = await chercher("dictionnaire"); verifier(await bouton(/^Page : Dictionnaire citoyen/).count() === 1, `${vue} : la page Dictionnaire se trouve toujours`);
+  verifier(!adresses.some(a => /77186/.test(a)), `${vue} : aucune adresse ne porte le code de la commune`);
+  await ctx.close();
+}
+
 verifier(erreurs.length === 0, "recherche : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs.join(" | ") + ")" : ""));
 await navigateur.close();
 console.log(echecs === 0 ? "recherche : zéro échec" : `recherche : ${echecs} échec(s)`);
