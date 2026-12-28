@@ -49,6 +49,17 @@ export default function AnnuaireFiche() {
   const source = p.producteur ? `Source : ${p.producteur}${p.maj ? `, relevé le ${dateFr(p.maj)}` : ""}.` : "";
   const bas = useBasSur();
   const { bureau } = useBureau();
+  const sansDate = depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>;
+  const voirAussi = (
+        <VoirAussi suites={p.ref ? [
+          groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
+          { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
+          { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+        ] : [
+          { icone: "people-outline", texte: "Tous les élus", aller: () => router.push("/elus") },
+          { icone: "git-branch-outline", texte: "Qui décide quoi chez vous", aller: () => router.push("/qui-decide") },
+        ]} />
+  );
   return (
     <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, ...(bureau ? { paddingHorizontal: PAS * 12, maxWidth: 1600, width: "100%", alignSelf: "center" } : null) }}>
       <Stack.Screen options={{ title: "Élu" }} />
@@ -68,23 +79,21 @@ export default function AnnuaireFiche() {
         </SectionFiche>
         {p.ref ? <SousNav /> : null}
         <DeuxColonnes principal={<>
-        <SectionFiche cle="role">
-        {p.ref ? <Text style={TYPO.corps} testID="role-depute">Membre de l'Assemblée nationale : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
-        {depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>}
-        </SectionFiche>
-        <SectionFiche cle="activite">
-        {p.ref ? <VotesDepute nom={nom} /> : null}
-        {p.ref ? <Details titre="Rapports de commission"><RapportsDepute refDepute={p.ref} nom={nom} /></Details> : null}
-        </SectionFiche>
+        {/* Un élu sans vote au Parlement : ni « Rôle » ni « Activité » vides, les suites tiennent la colonne principale. */}
+        {p.ref ? (
+          <>
+            <SectionFiche cle="role">
+              <Text style={TYPO.corps} testID="role-depute">Membre de l'Assemblée nationale : participe au vote des lois et au contrôle du Gouvernement.</Text>
+              {sansDate}
+            </SectionFiche>
+            <SectionFiche cle="activite">
+              <VotesDepute nom={nom} />
+              <Details titre="Rapports de commission"><RapportsDepute refDepute={p.ref} nom={nom} /></Details>
+            </SectionFiche>
+          </>
+        ) : <>{sansDate}{voirAussi}</>}
         </>} cote={<>
-        <VoirAussi suites={p.ref ? [
-          groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
-          { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
-          { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
-        ] : [
-          { icone: "people-outline", texte: "Tous les élus", aller: () => router.push("/elus") },
-          { icone: "git-branch-outline", texte: "Qui décide quoi chez vous", aller: () => router.push("/qui-decide") },
-        ]} />
+        {p.ref ? voirAussi : null}
         <SectionFiche cle="verifier">
         {/* 07/11/2026 : la phrase dit ce qui manque VRAIMENT pour cet élu (avant : « ni photo, ni
             parti » pour tous, faux depuis la table des groupes et les photos libres). */}

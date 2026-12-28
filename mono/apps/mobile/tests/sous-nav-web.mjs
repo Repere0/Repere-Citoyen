@@ -47,6 +47,13 @@ for (const [nom, chemin] of FICHES) for (const [l, h] of [[390, 844], [320, 640]
   verifier(f.haut === 0 && f.actives.join() === "Vérifier", `${nom}, ${l} px : en bas de page, les pilules restent collées et « Vérifier » est active (${f.haut}, ${f.actives.join()})`);
   await p.context().close();
 }
+/* Le rôle est plus près de ses responsabilités que du bloc suivant (l'inverse a été livré puis corrigé, 28/12/2026). */
+{
+  const p = await ouvrir(FICHES[1][1], 390, 844);
+  const [dedans, apres] = await p.evaluate(() => { const b = t => document.querySelector(`[data-testid="${t}"]`).getBoundingClientRect(); return [b("appartenances").top - b("role-senateur").bottom, b("faits-recents").top - b("section-role").bottom].map(Math.round); });
+  verifier(dedans > 0 && apres >= 2 * dedans, `sénatrice : ${dedans} px entre le rôle et ses responsabilités, ${apres} px avant « Publié récemment »`);
+  await p.context().close();
+}
 /* Le saut est immédiat si l'appareil demande moins de mouvement ; animé sinon. */
 for (const reduites of [true, false]) {
   const p = await ouvrir(FICHES[0][1], 390, 844, reduites);
@@ -55,12 +62,14 @@ for (const reduites of [true, false]) {
   await p.context().close();
 }
 /* Ordinateur : pas de pilules, et la moitié droite sert. */
-for (const l of [1280, 1440]) for (const [nom, chemin] of [...FICHES, ["hub 2027", "/presidentielle-2027"]]) {
+for (const l of [1280, 1440]) for (const [nom, chemin] of [...FICHES, ["hub 2027", "/presidentielle-2027"],
+  ["maire dans l'annuaire", "/annuaire-fiche" + q({ nom: maire.nom, fonction: "Maire", lieu: "Melun", depuis: "2026-03-20", producteur: "Ministère de l'Intérieur" })]]) {
   const p = await ouvrir(chemin, l, 900);
   const r = await p.evaluate(() => { const m = [...document.querySelectorAll('[role="main"]')].pop(), milieu = innerWidth / 2 + 40;
-    const t = [...m.querySelectorAll("*")].filter(e => !e.children.length && e.textContent.trim()).map(e => e.getBoundingClientRect()).filter(b => b.width > 2 && b.left > milieu && b.top > 150 && b.top < 1200);
-    return { droite: t.length, nav: !!document.querySelector('[data-testid="sous-nav"]'), large: m.scrollWidth > m.clientWidth + 1 }; });
-  verifier(r.droite >= 3 && !r.nav && !r.large, `${nom}, ${l} px : la moitié droite n'est pas vide (${r.droite} textes), sans pilules ni débordement`);
+    const t = [...m.querySelectorAll("*")].filter(e => !e.children.length && e.textContent.trim()).map(e => e.getBoundingClientRect()).filter(b => b.width > 2 && b.top > 60 && b.top < 1200);
+    const vides = [...m.querySelectorAll('[role="region"], [data-testid="deux-colonnes"] > *')].filter(e => !e.textContent.trim()).length;
+    return { vides, gauche: t.filter(b => b.left < innerWidth / 2 - 300).length, droite: t.filter(b => b.left > milieu && b.top > 150).length, nav: !!document.querySelector('[data-testid="sous-nav"]'), large: m.scrollWidth > m.clientWidth + 1 }; });
+  verifier(r.droite >= (chemin.startsWith("/annuaire") ? 1 : 3) && r.gauche >= 2 && !r.vides && !r.nav && !r.large, `${nom}, ${l} px : ni colonne ni section vide (${r.gauche} textes à gauche, ${r.droite} à droite, ${r.vides} vide), sans pilules ni débordement`);
   await p.context().close();
 }
 /* Retour : on revient à l'onglet d'où l'on vient, pas à Ma commune. */

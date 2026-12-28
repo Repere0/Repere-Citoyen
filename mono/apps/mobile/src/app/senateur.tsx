@@ -144,11 +144,11 @@ export default function FicheSenateur() {
       {photo ? <CreditPhoto photo={photo} /> : null}
       </SectionFiche>
       <SousNav />
-      <SectionFiche cle="role" gap={PAS * 8}>
+      <SectionFiche cle="role">
       <Text style={TYPO.corps} testID="role-senateur">{titre} : participe au vote des lois et au contrôle du Gouvernement.</Text>
       {bureau ? null : aujourdhui}
       </SectionFiche>
-      <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 10 } : { gap: PAS * 8 }}>
+      <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 10 } : { gap: PAS * 8, marginTop: PAS * 4 }}>
         <View style={[{ gap: PAS * 8 }, bureau && { flex: 2, minWidth: 0 }]}>
           {/* 3. CE QU'IL OU ELLE A FAIT RÉCEMMENT : trois faits datés, puis deux à un geste, tous types mêlés, la même règle pour chacun ; aucun compte. */}
           <SectionFiche cle="activite" gap={PAS * 8}>
