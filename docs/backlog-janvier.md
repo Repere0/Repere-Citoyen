@@ -84,3 +84,59 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **#324 (Dependabot)** : `actions/cache` passe de la v5 à la v6 dans la publication Cloudflare. Version majeure sur la chaîne de publication, sans urgence : à lire et à fusionner après le gel.
 - **Dates de création des partis et des groupes** : retirées pour les treize sigles. Elles reviennent le jour où une source officielle les donne, pour tous de la même façon. Piste pour les groupes : les déclarations publiées au Journal officiel du 19 juillet 2024, à lire en entier.
 - **Audit technique du 28 décembre** : six priorités classées dans `docs/audit-decembre-2026.md`.
+
+## Ingénierie des données (28 décembre)
+
+Fait en décembre ou prêt à relire : catalogue par famille, contrats de sources, provenance (`_lineage.json`), anomalies de volume, audit
+des dépendances. Reste ce qui suit. Aucun de ces points n'est commencé.
+
+### G. Découper les jeux lourds
+
+- **Concerne** : discours (231 Mo à la source, 154 195 notices), rapports (67 Mo à la source), et tout jeu publié de plus de 5 Mo.
+- **Déjà fait** : les rapports sont découpés par année, avec un index et un chargement à la demande. Les votes et les questions aussi, par tranches.
+- **Discours** : un fichier par année et par type d'émetteur. Une année entière pèse environ 800 Ko : trop pour un téléphone en une fois.
+- **Index** : `discours/index.json`, moins de 20 Ko : la liste des fichiers, l'année, l'émetteur, la première et la dernière date. Pas de
+  nombre affiché au lecteur.
+- **Périodes à l'écran** : 1974-1999, 2000-2009, 2010-2019, 2020 à aujourd'hui. Une période ouvre ses années, une année ouvre ses fichiers.
+- **Cache** : une année close ne change presque jamais. Mettre l'empreinte dans le nom du fichier (`1998-ab12cd.json`), puis un cache
+  d'un an, `immutable`. L'index et l'année en cours gardent le cache court d'aujourd'hui. Sans empreinte dans le nom, pas de cache
+  long : une correction de la source resterait invisible un an.
+- **À prévoir** : le service worker et le contrôle par empreintes connaissent les noms de fichiers actuels ; les deux sont à adapter ensemble.
+- **Fini quand** : aucun fichier demandé d'un coup ne dépasse 300 Ko compressé, et un test le vérifie.
+
+### H. Quarantaine
+
+- **Concerne** : l'extraction de PDF par IA (ADR 0041, non codée), et toute donnée dont la lecture n'est pas sûre.
+- **Règle** : deux lectures indépendantes. Identiques sur la date, le numéro et le titre : publiable. Une différence, un champ vide ou un texte
+  introuvable dans le PDF : quarantaine. Pas de « pourcentage de confiance » donné par le modèle : il ne se vérifie pas.
+- **Où** : `data/quarantaine/<famille>/<identifiant>.json` : les deux lectures, la raison, l'adresse du PDF, la date. Jamais dans
+  `mono/data`, donc jamais publié. Un test le garantit.
+- **Attention** : le dépôt est public. Un acte en quarantaine peut nommer un particulier. Tant qu'un juriste n'a pas répondu, garder ces
+  fichiers hors de Git (fichier attaché au run, effacé après 7 jours).
+- **Relecture** : une personne compare avec le PDF, puis valide ou écarte. Le nom du relecteur et la date sont gardés.
+- **Bilan du run** : une ligne par famille : entrées, sorties, en attente, la plus ancienne en attente.
+- **Fini quand** : une erreur glissée exprès dans un PDF d'essai finit en quarantaine.
+
+### I. Prévenir en cas d'anomalie
+
+Recommandation du porteur suivie : l'étape 1 est prête à relire, l'étape 2 attend de prouver son utilité.
+
+1. **Dans le tableau** : l'étiquette « Anomalie » sur l'écran « Sources » et dans le bilan du run. Pas de rouge : à l'écran, le mot suffit et reste
+   lisible par tous.
+2. **Commentaire dans l'issue de collecte** : seulement si une anomalie a été vue trop tard en janvier. L'outil existe
+   (`outils/alerte_collecte.mjs`), aucun service à ajouter. Attendre deux jours de suite : l'agenda du Parlement chute à chaque vacance.
+3. **Slack ou Discord** : non. Service externe, donc décision du porteur.
+
+À faire avant : relire les seuils après trois semaines d'historique. Une moyenne de 2 événements qui tombe à 0 fait « - 100 % » sans que rien ne soit cassé.
+
+### J. Audit continu des dépendances
+
+- **Prêt** : `security-audit.yml`, sur chaque PR, à chaque arrivée sur `main` (donc après chaque collecte enregistrée) et chaque lundi.
+- **À vérifier en janvier** : que la collecte du matin le déclenche bien. C'est le cas quand l'App l'enregistre, pas quand c'est le jeton de secours.
+- **À traiter** : les deux failles « élevées » (`ws`, `http-cache-semantics`), dans des outils de développement, absentes de l'application publiée.
+
+### Écarts trouvés dans les sources
+
+- **Répertoire national des élus** : Repère affiche « ODbL 1.0 », la fiche officielle dit « Licence Ouverte 2.0 ». À corriger dans le fichier autonome.
+- **Circonscriptions** : la page donnée comme source répond 404. Le fichier est toujours servi. Trouver la nouvelle page du ministère.
+- **Pages sources** : aucun contrôle ne vérifie qu'elles existent encore. `outils/verifier_liens.py` sait le faire pour les mairies : l'étendre.
