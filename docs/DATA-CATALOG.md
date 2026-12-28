@@ -68,6 +68,63 @@ Règles de tenue :
 | Résultats électoraux | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/datasets/donnees-des-elections-agregees | CSV | Licence ouverte (à vérifier) | à chaque scrutin | À intégrer | |
 | Déclarations de patrimoine et d'intérêts | HATVP | https://www.hatvp.fr/open-data/ | XML | Licence ouverte | continue | Refusée | |
 
+## Par famille : script, fichiers, état
+
+Ajouté le 28/12/2026 (demande du porteur). Le tableau du haut décrit les **sources** ; celui-ci décrit ce que Repère en
+**fait**. Producteur, licence et adresse sont dans le tableau du haut, sauf quand la famille n'y est pas.
+
+L'état du jour n'est pas recopié ici : il vieillirait. Il est calculé à chaque collecte, et se lit à trois endroits : l'écran
+« Sources » de l'application, `data/etat-donnees.json`, et `data/_lineage.json` (date du relevé, script et sa version, licence,
+empreinte, nombre de lignes). La colonne **État** dit ce qu'on savait le 28/12/2026 : `actif`, `dégradé`, `bloqué` ou `à la main`.
+« Dernière collecte » : le 27/12/2026 veut dire « relevé du 27 lu dans les fichiers ou le journal » ; « à vérifier » veut dire que la date n'est
+pas gardée dans Git et n'a pas été relue ici. Fichiers : sous `mono/data/`, publiés sous `/data/`.
+
+| Famille | Script de collecte | Fichiers publiés | Rythme de Repère | Dernière collecte | État au 28/12/2026 |
+|---|---|---|---|---|---|
+| Députés, groupes | `outils/collecte.py`, `outils/mono_donnees.py`, `mono/scripts/collecte-groupes.mjs` | `deputes.json`, `deputes-groupes.json` | chaque jour | 27/12/2026 | actif, 574 députés |
+| Sénateurs | `mono/scripts/collecte-senat.mjs` | `senateurs.json` | chaque jour | à vérifier | actif |
+| Maires et adjoints | `outils/rne.py` | `departments/` | chaque jour | à vérifier | actif, 34 637 maires |
+| Intercommunalités, départements, régions : les élus | `outils/rne_elus.py` | `departments/`, `elus-regions/` | chaque jour | à vérifier | actif ; un territoire illisible garde sa version précédente, et l'écran le dit |
+| Comptes des communes | `outils/ofgl.py` | `departments/`, `agregats-regionaux.json` | chaque jour, source annuelle | à vérifier | actif, édition du 29/07/2026 |
+| Comptes des départements et des régions | `outils/ofgl.py` | `departments/`, `comptes-regions.json` | chaque jour, source annuelle | à vérifier | actif, 2012 à 2025 |
+| Projets aidés (DETR, DSIL, DPV, DSID) | `outils/projets_etat.py` | `projets/` | chaque jour, source annuelle | 27/12/2026 | actif, 7 489 projets en Île-de-France, 2018 à 2025 |
+| Budgets d'arrondissement de Paris | `mono/scripts/collecte-paris-budgets.mjs` | `paris-budgets.json` | chaque jour | à vérifier | dégradé : dernier exercice publié, 2023 |
+| Délibérations | `mono/scripts/collecte-deliberations.mjs` | `deliberations/` | chaque jour | à vérifier | actif, quelques communes seulement |
+| Scrutins de l'Assemblée | `outils/scrutins_an.py`, `mono/scripts/scrutins-details.mjs`, `scrutins-solennels.mjs` | `scrutins*.json`, `scrutins-details/`, `scrutins-tranches/`, `scrutins/` | chaque jour | 27/12/2026 | actif, 10 506 scrutins à la source |
+| Dossiers législatifs, rapports des députés | `mono/scripts/rapports-deputes.mjs` | `rapports-deputes.json` | chaque jour | 27/12/2026 | actif |
+| Textes en clair (résumés de scrutins) | relus à la main, publiés par `mono/scripts/resumes-clairs.mjs` | `resumes-clairs.json` | à la main | sans objet | à la main |
+| Travaux du Sénat | `mono/scripts/collecte-senat-travaux.mjs` | `senat/travaux/`, `senat/senateurs/` | chaque jour | à vérifier | actif |
+| Questions au Gouvernement | `mono/scripts/scrutins-details.mjs` (`qag`) | `questions-gouvernement*` | chaque jour | 27/12/2026 | actif |
+| Questions écrites | `mono/scripts/collecte-questions-ecrites.mjs` | `questions-ecrites*`, `questions-recentes/` | chaque jour | 27/12/2026 | actif ; archive arrivée coupée le 26/12, reprise de la veille depuis |
+| Agendas (Assemblée, Sénat) | `mono/scripts/agenda-an.mjs`, `calendrier-senat.mjs` | `agenda-an.json`, `calendrier-senat.json` | chaque jour | Assemblée : 27/12/2026 ; Sénat : à vérifier | actif |
+| Plan de l'hémicycle | `mono/scripts/collecte-hemicycle.mjs` | `hemicycle-plan.json` | chaque jour | à vérifier | actif |
+| Rapports publics (vie-publique.fr) | `mono/scripts/collecte-rapports-publics.mjs` | `rapports-publics/` | chaque jour | en cours le 28/12/2026 (première collecte) | actif, 19 653 rapports attendus |
+| Discours publics (vie-publique.fr) | aucun | aucun | sans objet | jamais | pas encore collecté |
+| Intercommunalités : compétences (BANATIC) | `outils/banatic_idf.py`, lancé à la main | dans l'application (`src/lib/intercos-idf.json`) | à la main | 26/12/2026 | à la main, 63 intercommunalités, 1 266 communes |
+| HATVP (lien vers la fiche) | prêt, non publié | aucun | sans objet | jamais | non publié ; ni patrimoine ni intérêts, quelle que soit la suite |
+| Communes et codes postaux | `outils/noms_communes.py`, `mono/scripts/collecte-codes-postaux.mjs` | `communes-beta.json`, `decoupage-idf.json`, `codes-postaux.json` | chaque jour | communes : 27/12/2026 ; codes postaux : à vérifier | actif |
+| Circonscriptions | `outils/circos.py`, `outils/circos_injecter.py` | `departments/` | chaque jour, source figée | 27/12/2026 | actif ; lien source mort, voir plus bas |
+| Paris par arrondissement | `mono/scripts/collecte-paris-arrondissements.mjs` | `paris-arrondissements.json` | chaque jour | à vérifier | actif |
+| Sites des mairies | `mono/scripts/collecte-sites-mairies.mjs` | `mairies-idf.json` | chaque jour | à vérifier | actif |
+| Chômage au sens du recensement | `mono/scripts/collecte-insee.mjs` | `insee-idf.json` | chaque jour, source annuelle | à vérifier | actif |
+| Démarches de l'État (DINUM) | `mono/scripts/collecte-demarches.mjs` | `demarches-etat.json` | chaque jour, source trimestrielle | à vérifier | actif |
+| Sites de l'État (SIG) | `mono/scripts/collecte-sites-etat.mjs` | `sites-etat.json` | chaque jour | à vérifier | actif |
+| Aides de la Région, consultations | `mono/scripts/collecte-aides-consultations.mjs` | `aides-consultations.json` | chaque jour | à vérifier | actif |
+| Photos d'élus et de candidats | `mono/scripts/collecte-photos-elus.mjs` | `photos-elus/`, `senat/photos/`, `presidentielle-2027/photos.json` | chaque jour | à vérifier | actif |
+| Candidats 2027 | relevé à la main, publié par `mono/scripts/collecte-presidentielle.mjs` | `presidentielle-2027/` | à la main | chaque fait porte sa date | à la main |
+| Présidentielles passées | relevé à la main (Conseil constitutionnel) | dans l'application (`src/lib/presidentielles-passees.json`) | à la main | 25/12/2026 | à la main |
+| Dictionnaire | écrit à la main, sources dans `packages/core/src/references-mots.js` | dans l'application (`packages/core/src/mots.js`) | à la main | chaque référence porte sa source | à la main |
+| Dictionnaire : partis (CNCCFP) et groupes | écrit à la main, publication des comptes 2024 (PDF) | dans l'application (`mots.js`) | à la main | exercice 2024 | à la main ; licence du PDF à vérifier |
+
+### Écarts trouvés en remplissant ce tableau (28/12/2026)
+
+- **Répertoire national des élus : la licence affichée n'est pas celle de la fiche.** Repère écrit « ODbL 1.0 » ; la fiche
+  data.gouv.fr annonce la Licence Ouverte 2.0 (`lov2`, lue le 28/12/2026). Les deux obligent à citer la source : personne n'est
+  lésé, mais la mention est à corriger. Non corrigé ici : le texte vit dans le fichier autonome.
+- **Circonscriptions : le lien « source » ne mène plus nulle part.** La page
+  `circonscriptions-legislatives-table-de-correspondance` répond 404. Le fichier lui-même est toujours servi : la donnée arrive,
+  c'est le lien proposé au lecteur qui est mort.
+
 ## Pourquoi « Refusée »
 
 - **HATVP** : invariant 8 du produit, « jamais le patrimoine d'un élu ».
