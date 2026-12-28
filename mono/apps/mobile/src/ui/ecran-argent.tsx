@@ -170,7 +170,7 @@ const variation = (m1: number, m2: number) => {
 };
 
 function DetailBudget({ children }: { children: ReactNode }) {
-  return useBureau().bureau ? <>{children}</> : <Volet testID="detail-budget" titre="Détail" sous="En clair, qui le vote, méthode de calcul"><View style={{ gap: PAS * 3 }}>{children}</View></Volet>;
+  return useBureau().bureau ? <>{children}</> : <Volet testID="detail-budget" titre="Détail" sous="En clair, qui le vote, budget du département"><View style={{ gap: PAS * 3 }}>{children}</View></Volet>;
 }
 
 export default function Argent() {
@@ -418,6 +418,8 @@ export default function Argent() {
               <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
               {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
               <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
+              {/* 28/12/2026 (porteur) : ici et dans « Qui décide » ; dans « Voir aussi », un troisième lien prenait une ligne de plus (hauteurs-web, 1 850 px). */}
+              <LienFleche testID="vers-budget-departement" icone="wallet-outline" texte="Budget du département et de la région" onPress={() => router.push("/budget-territoire")} />
               {/* NIVEAU 3 : le calcul, pour qui veut aller au bout. 01/12/2026 (C11, 2 écrans au plus) : la moyenne par
                   jour, un calcul, y entre ; sa carte prenait un demi-écran pour un chiffre dérivé. */}
               <Depli titre="Détails du calcul">

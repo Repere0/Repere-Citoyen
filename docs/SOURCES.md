@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-47 sources : 41 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
+49 sources : 43 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -30,6 +30,8 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Bureaux de vote et circonscriptions | Ministère de l'Intérieur (via data.gouv.fr) | Licence ouverte | à chaque scrutin législatif | Intégrée | https://www.data.gouv.fr/api/1/datasets/r/ed6c2f24-2b83-4a26-a1a2-14c928b58b0b |
 | Compétences des intercommunalités (BANATIC) | Ministère de l'Intérieur, DGCL | Licence Ouverte 2.0 | relevé à la main, 26 décembre 2026 (outils/banatic_idf.py) | Intégrée | https://www.data.gouv.fr/datasets/base-nationale-sur-les-intercommunalites |
 | Comptes des communes | OFGL | Licence ouverte | annuelle | Intégrée | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ |
+| Comptes des départements | OFGL | Licence ouverte 2.0 | annuelle | Intégrée | https://www.data.gouv.fr/datasets/comptes-des-departements-2012-2025/ |
+| Comptes des régions | OFGL | Licence ouverte 2.0 | annuelle | Intégrée | https://www.data.gouv.fr/datasets/comptes-des-regions-2012-2025/ |
 | Aides de la Région (sept aides aux particuliers) | Région Île-de-France | Licence ouverte 2.0 | quotidienne | Intégrée | https://data.iledefrance.fr/explore/dataset/aides-appels-a-projets/ |
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
 | Sénateurs (base ODSEN) | Sénat | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv |

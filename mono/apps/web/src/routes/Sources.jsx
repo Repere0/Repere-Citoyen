@@ -22,6 +22,10 @@ export default function Sources({ index, paquet }) {
           url="https://www.data.gouv.fr/fr/datasets/repertoire-national-des-elus-1/" /> : null}
         {s.comptes ? <Source producteur={"Comptes — " + s.comptes.producteur} licence={s.comptes.licence} maj={s.comptes.maj}
           url="https://data.ofgl.fr/" /> : null}
+        {s.comptes_departement ? <Source producteur={"Comptes des départements — " + s.comptes_departement.producteur} licence={s.comptes_departement.licence}
+          maj={s.comptes_departement.maj} url={s.comptes_departement.url} /> : null}
+        {s.comptes_region ? <Source producteur={"Comptes des régions — " + s.comptes_region.producteur} licence={s.comptes_region.licence}
+          maj={s.comptes_region.maj} url={s.comptes_region.url} /> : null}
         {s.circonscriptions ? <Source producteur={"Circonscriptions — " + s.circonscriptions.producteur}
           licence={s.circonscriptions.licence} mention={"découpage de " + s.circonscriptions.decoupage} url={s.circonscriptions.url} /> : null}
         {/* Le decoupage dit dans quelle circonscription vote une commune ; le

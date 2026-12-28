@@ -33,6 +33,8 @@ Règles de tenue :
 | Répertoire national des élus | Ministère de l'Intérieur | https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/ | CSV | Licence ouverte | mensuelle (à vérifier) | Intégrée | |
 | Budgets votés des arrondissements de Paris | Ville de Paris (Open Data Paris) | https://opendata.paris.fr/explore/dataset/budgets-votes-etats-speciaux-darrondissements-m57-ville/ | JSON (API Opendatasoft) | ODbL (ADR 0036, à faire relire par un juriste) | irrégulière (dernier exercice : 2023) | Intégrée | |
 | Comptes des communes | OFGL | https://data.ofgl.fr/explore/dataset/ofgl-base-communes/ | JSON (API Opendatasoft) | Licence ouverte | annuelle | Intégrée | |
+| Comptes des départements | OFGL | https://www.data.gouv.fr/datasets/comptes-des-departements-2012-2025/ | JSON (API Opendatasoft) | Licence ouverte 2.0 | annuelle | Intégrée | |
+| Comptes des régions | OFGL | https://www.data.gouv.fr/datasets/comptes-des-regions-2012-2025/ | JSON (API Opendatasoft) | Licence ouverte 2.0 | annuelle | Intégrée | |
 | Base officielle des codes postaux | La Poste | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux | CSV | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | |
 | Découpage administratif | Etalab, DGCL, Insee | https://www.npmjs.com/package/@etalab/decoupage-administratif | JSON (paquet npm 6.0.0) | Licence ouverte | annuelle | Intégrée | |
 | Annuaire de l'administration | DILA (Service-Public) | https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration | JSON (API Opendatasoft) | Licence ouverte | quotidienne | Intégrée | |

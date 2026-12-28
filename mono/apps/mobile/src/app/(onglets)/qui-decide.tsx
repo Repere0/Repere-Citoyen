@@ -178,6 +178,11 @@ export default function QuiDecide() {
               </Pressable>
             ) : undefined };
         }
+        /* 28/12/2026 (porteur) : le budget de ce niveau, au pied de sa carte. */
+        if (n.echelon === "dept" || n.echelon === "region") {
+          const niveau = n.echelon;
+          return { ...n, pied: <LienFleche testID={`budget-${niveau}`} icone="wallet-outline" texte={niveau === "dept" ? "Budget du département" : "Budget de la région"} onPress={() => router.push({ pathname: "/budget-territoire", params: { niveau } })} /> };
+        }
         return n;
       });
       const visibles = niveaux;
