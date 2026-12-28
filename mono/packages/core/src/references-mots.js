@@ -49,6 +49,9 @@ export const REFERENCES_MOTS = Object.freeze({
 });
 /* LES AUTRES MOTS DU DICTIONNAIRE (porteur, 27/12/2026, P0 vérité). Même règle : définition comparée à la page officielle avant d'écrire la ligne. Ces mots ne
  * passent pas au quiz ni en carte : leurs définitions n'ont pas été éprouvées comme questions (« CSG » et « CRDS » se ressemblent trop). */
+const RELU_28 = "2026-12-28";
+const PARTI = Object.freeze({ texte: "Publication des comptes des partis, exercice 2024, CNCCFP", url: "https://cnccfp.fr/wp-content/uploads/2026/02/CNCCFP_DP_Avis_2024.pdf", relu: RELU_28 });
+const GROUPE = Object.freeze({ texte: "Assemblée nationale, groupes politiques", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques", relu: RELU_28 });
 export const REFERENCES_DICO = Object.freeze({
   "an": article(24),
   "ue": article("88-1"),
@@ -86,14 +89,49 @@ export const REFERENCES_DICO = Object.freeze({
   "sdis": { texte: "Le financement des services d'incendie et de secours, vie-publique.fr", url: "https://www.vie-publique.fr/files/rapport/pdf/288276.pdf" },
   "scot": { texte: "Le SCoT, ecologie.gouv.fr", url: "https://www.ecologie.gouv.fr/politiques-publiques/scot-projet-strategique-partage-lamenagement-dun-territoire" },
   "plu": { texte: "Les plans locaux d'urbanisme, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/animer-les-territoires/environnement-et-urbanisme/les-regles-durbanisme/les-documents-durbanisme-et-les-regles-generales-durbanisme/les-plans-locaux-durbanisme" },
+  "journal officiel": { texte: "Entrée en vigueur des lois, legifrance.gouv.fr", url: "https://www.legifrance.gouv.fr/contenu/menu/autour-de-la-loi/legislatif-et-reglementaire/application-des-lois", relu: RELU_28 },
+  "abstention": { texte: "La signification de l'abstention, vie-publique.fr (et fiche n° 56 de l'Assemblée nationale pour les députés)", url: "https://www.vie-publique.fr/fiches/23958-quelle-est-la-signification-de-labstention", relu: RELU_28 },
+  "mandat": { texte: "Les différentes élections en France, vie-publique.fr", url: "https://www.vie-publique.fr/fiches/23949-quelles-sont-les-differentes-elections-en-france", relu: RELU_28 },
+  "encours de dette": { texte: "Dette et trésorerie des communes, data.ofgl.fr", url: "https://data.ofgl.fr/pages/analyse-communes-4/", relu: RELU_28 },
+  "groupe parlementaire": { texte: "Les groupes politiques (fiche n° 8 de l'Assemblée nationale)", url: "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/les-groupes-politiques", relu: RELU_28 },
+  "adjoint au maire": { texte: "Les adjoints au maire, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/elus-locaux/les-adjoints-au-maire", relu: RELU_28 },
+  "séance": { texte: "La séance plénière (fiche n° 50 de l'Assemblée nationale)", url: "https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629125/file/Fiche%2050%20-%20La%20s%C3%A9ance%20pl%C3%A9ni%C3%A8re.pdf", relu: RELU_28 },
+  "plfr": { texte: "La loi de finances rectificative, vie-publique.fr", url: "https://www.vie-publique.fr/fiches/21865-quest-ce-quun-collectif-budgetaire-une-loi-de-finances-rectificative", relu: RELU_28 },
+  "lolf": { texte: "Guide pratique de la LOLF, budget.gouv.fr", url: "https://www.budget.gouv.fr/documentation/file-download/522", relu: RELU_28 },
+  "cmp": { texte: "La commission mixte paritaire, vie-publique.fr", url: "https://www.vie-publique.fr/fiches/19529-procedure-legislative-vote-bloque-493-commission-mixte-paritaire-cmp", relu: RELU_28 },
+  "qe": { texte: "Les questions (fiche n° 63 de l'Assemblée nationale)", url: "https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/evaluation-politiques-publiques-controle-gouvernement/les-questions", relu: RELU_28 },
+  "cnil": { texte: "La CNIL, c'est quoi ?, cnil.fr", url: "https://www.cnil.fr/fr/cnil-direct/question/la-cnil-cest-quoi", relu: RELU_28 },
+  "rapporteur": { texte: "L'examen des textes en commission (fiche n° 49 de l'Assemblée nationale)", url: "https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/travail-legislatif/l-examen-des-textes-en-commission", relu: RELU_28 },
+  "conseiller municipal": { texte: "Le conseil municipal, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/structures-territoriales/les-communes/le-conseil-municipal", relu: RELU_28 },
+  "insee": { texte: "Connaître l'Insee, insee.fr", url: "https://www.insee.fr/fr/information/1302198", relu: RELU_28 },
+  "hatvp": { texte: "Publicité des déclarations, hatvp.fr", url: "https://www.hatvp.fr/la-haute-autorite/la-diffusion-dune-culture-de-lintegrite/promouvoir-la-transparence/", relu: RELU_28 },
+  "tva": { texte: "Tout savoir sur la TVA, economie.gouv.fr", url: "https://economie.gouv.fr/facileco/tva-taxe-valeur-ajoutee-definition", relu: RELU_28 },
+  "ocde": { texte: "L'OCDE, oecd.org", url: "https://www.oecd.org/fr.html", relu: RELU_28 },
+  "pac": { texte: "La politique agricole commune en bref, Commission européenne", url: "https://agriculture.ec.europa.eu/common-agricultural-policy/cap-overview/cap-glance_fr", relu: RELU_28 },
+  "ter": { texte: "Les TER et l'ouverture à la concurrence, Cour des comptes", url: "https://www.ccomptes.fr/sites/default/files/2024-09/20240920-S2024-0663-TER-et-ouverture-a-concurrence.pdf", relu: RELU_28 },
+  "fctva": { texte: "Le fonds de compensation pour la TVA, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/gerer-les-finances-publiques-locales/execution-des-recettes-et-des-depenses-locales/recettes-locales/dotations/soutien-linvestissement-local-dpv-detr-fctva/fonds-de-compensation-pour-la-taxe-sur-la", relu: RELU_28 },
+  "plh": { texte: "Le programme local de l'habitat, collectivites-locales.gouv.fr", url: "https://www.collectivites-locales.gouv.fr/animer-les-territoires/services-la-population/les-services-publics-locaux/lhabitat-et-le-logement/le-programme-local-de-lhabitat-plh", relu: RELU_28 },
+  /* Sigles (porteur, 27/12/2026) : même règle pour tous. Un parti : son nom dans la publication de la CNCCFP. Un groupe : son nom à l'Assemblée. Aucune date de création, faute de source officielle lue pour chacun. */
+  "ps": PARTI,
+  "lr": PARTI,
+  "rn": PARTI,
+  "lfi": PARTI,
+  "eelv": PARTI,
+  "pcf": PARTI,
+  "modem": PARTI,
+  "udi": PARTI,
+  "epr": GROUPE,
+  "hor": GROUPE,
+  "dem": GROUPE,
+  "gdr": GROUPE,
+  "liot": GROUPE,
 });
 /* Ce qui reste à sourcer. La liste ne peut que raccourcir : un mot neuf sans source fait échouer references-mots.test.mjs. */
-export const MOTS_SANS_SOURCE = Object.freeze(["journal officiel", "abstention", "mandat", "encours de dette", "groupe parlementaire", "adjoint au maire", "séance", "plfr", "lolf", "cmp", "qe",
-  "cnil", "rapporteur", "conseiller municipal", "insee", "hatvp", "tva", "ocde", "pac", "ter", "fctva", "plh", "ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"]);
+export const MOTS_SANS_SOURCE = Object.freeze([]);
 /* Le jour où les références et les définitions ont été relues sur leurs sources : écrit sur les cartes à partager. */
 export const REFERENCES_RELUES_LE = "2026-12-26";
 /* Un mot relu plus tard porte sa propre date (`relu`). */
-export const dateDeRelecture = cle => REFERENCES_MOTS[cle]?.relu ?? (Object.hasOwn(REFERENCES_DICO, cle) ? "2026-12-27" : REFERENCES_RELUES_LE);
+export const dateDeRelecture = cle => REFERENCES_MOTS[cle]?.relu ?? (Object.hasOwn(REFERENCES_DICO, cle) ? REFERENCES_DICO[cle].relu ?? "2026-12-27" : REFERENCES_RELUES_LE);
 /* `referenceDuMot` : le quiz et les cartes. `sourceDuMot` : le dictionnaire, tous les mots sourcés. */
 export const referenceDuMot = cle => (Object.hasOwn(REFERENCES_MOTS, cle) ? REFERENCES_MOTS[cle] : null);
 export const sourceDuMot = cle => referenceDuMot(cle) ?? (Object.hasOwn(REFERENCES_DICO, cle) ? REFERENCES_DICO[cle] : null);

@@ -3,14 +3,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GLOSSAIRE, MOTS_SANS_SOURCE, REFERENCES_DICO, REFERENCES_MOTS, sourceDuMot } from "../packages/core/src/index.js";
-const OFFICIELS = /^https:\/\/([a-z0-9-]+\.)*(gouv\.fr|vie-publique\.fr|assemblee-nationale\.fr|senat\.fr|conseil-constitutionnel\.fr|conseil-etat\.fr|insee\.fr|ccomptes\.fr|ofgl\.fr|ameli\.fr|caf\.fr|sante\.fr|hatvp\.fr|cnil\.fr|europa\.eu|oecd\.org)\//;
+const OFFICIELS = /^https:\/\/([a-z0-9-]+\.)*(gouv\.fr|vie-publique\.fr|assemblee-nationale\.fr|senat\.fr|conseil-constitutionnel\.fr|conseil-etat\.fr|insee\.fr|ccomptes\.fr|ofgl\.fr|ameli\.fr|caf\.fr|sante\.fr|hatvp\.fr|cnil\.fr|europa\.eu|oecd\.org|cnccfp\.fr)\//;
 
 test("chaque mot a une source officielle, ou figure dans la liste de ce qui reste à sourcer", () => {
   const sans = Object.keys(GLOSSAIRE).filter(m => !sourceDuMot(m) && !MOTS_SANS_SOURCE.includes(m));
   assert.deepEqual(sans, [], "définition sans source : ajouter la page officielle dans references-mots.js, après l'avoir relue");
 });
 test("la liste à sourcer ne peut que raccourcir, et ne garde pas un mot déjà sourcé ou disparu", () => {
-  assert.ok(MOTS_SANS_SOURCE.length <= 35, `${MOTS_SANS_SOURCE.length} mots sans source`);
+  assert.ok(MOTS_SANS_SOURCE.length <= 0, `${MOTS_SANS_SOURCE.length} mots sans source`);
   assert.deepEqual(MOTS_SANS_SOURCE.filter(m => sourceDuMot(m) || !GLOSSAIRE[m]), []);
 });
 test("les sources sont des sites officiels, et visent un mot du dictionnaire, une seule fois", () => {
@@ -21,4 +21,13 @@ test("les sources sont des sites officiels, et visent un mot du dictionnaire, un
 test("les définitions corrigées le 27/12/2026 ne reviennent pas à leur version fausse", () => {
   for (const [m, faux] of [["intercommunalité", /pas élus directement/], ["bp", /avant le début de l'exercice/], ["rsa", /versement relève des départements/], ["cpam", /assurance maladie des salariés/], ["csg", /proportionnel aux revenus/]]) assert.doesNotMatch(GLOSSAIRE[m].corps, faux, m);
   assert.match(GLOSSAIRE.ca.corps, /compte financier unique/);
+});
+/* Sigles politiques (porteur, 27/12/2026) : symétrie absolue. Une date ou un ancien nom chez un seul serait un traitement à part. */
+const PARTIS = ["ps", "lr", "rn", "lfi", "eelv", "pcf", "modem", "udi"], GROUPES = ["epr", "hor", "dem", "gdr", "liot"];
+test("partis et groupes : même source, même phrase, aucune date de création", () => {
+  for (const [liste, domaine] of [[PARTIS, /cnccfp\.fr/], [GROUPES, /assemblee-nationale\.fr/]]) {
+    assert.equal(new Set(liste.map(m => sourceDuMot(m).url)).size, 1);
+    for (const m of liste) { assert.match(sourceDuMot(m).url, domaine, m); assert.doesNotMatch(GLOSSAIRE[m].corps, /\b(19|20)\d\d\b|fondé|créé|renommé|s'appelait/, m); assert.match(GLOSSAIRE[m].corps, /deux choses différentes/, m); }
+  }
+  assert.equal(new Set(PARTIS.map(m => GLOSSAIRE[m].corps.split(". ")[0])).size, 1);
 });
