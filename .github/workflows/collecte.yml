@@ -410,6 +410,17 @@ jobs:
           echo "crochet de deploiement Cloudflare Pages : HTTP $CODE"
           [ "$CODE" = "200" ] || echo "::warning::Cloudflare Pages n'a pas accepte le crochet de deploiement (HTTP $CODE)."
 
+      # COUTS (28/12/2026, porteur) : requetes a l'API GitHub deja comptees dans l'heure pour ce depot. Lire ce compteur
+      # n'en consomme pas. Un chiffre indisponible s'ecrit comme tel ; rien ne bloque.
+      - name: Requetes GitHub de l'heure
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n="$(gh api rate_limit --jq '"\(.resources.core.used) sur \(.resources.core.limit)"')" || n="non lu"
+          echo "- Requetes a l'API GitHub de tout le depot dans l'heure, jeton du workflow : $n" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Dire si l'enregistrement a abouti
         if: always()
         run: |
