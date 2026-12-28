@@ -103,11 +103,11 @@ test("le workflow de veille : deux crons distincts de la collecte, permissions m
   assert.match(w, /node outils\/veille_collecte\.mjs/);
 });
 
-test("Netlify et Git portent des collectes différentes : alerte « desynchro » ; les mêmes, ou l'un illisible : aucune (25/12/2026)", () => {
-  const d = diagnostic({ ...sain, manifesteGit: ilYa(30), manifesteNetlify: ilYa(5) });
+test("Le site et Git portent des collectes différentes : alerte « desynchro » ; les mêmes, ou l'un illisible : aucune (25/12/2026)", () => {
+  const d = diagnostic({ ...sain, manifesteGit: ilYa(30), collecteEnLigne: ilYa(5) });
   assert.deepEqual(d.raisons.map(r => r.code), ["desynchro"]);
-  assert.match(d.raisons[0].phrase, /mise en ligne suivante est bloquée/);
-  assert.equal(diagnostic({ ...sain, manifesteGit: ilYa(5), manifesteNetlify: ilYa(5) }).alerte, false);
-  const x = diagnostic({ ...sain, manifesteGit: ilYa(5), manifesteNetlify: null });
-  assert.equal(x.alerte, false); assert.ok(x.constats.some(c => /Accord entre Netlify et Git : impossible à vérifier/.test(c)));
+  assert.match(d.raisons[0].phrase, /Cloudflare Pages/);
+  assert.equal(diagnostic({ ...sain, manifesteGit: ilYa(5), collecteEnLigne: ilYa(5) }).alerte, false);
+  const x = diagnostic({ ...sain, manifesteGit: ilYa(5), collecteEnLigne: null });
+  assert.equal(x.alerte, false); assert.ok(x.constats.some(c => /Accord entre le site et Git : impossible à vérifier/.test(c)));
 });

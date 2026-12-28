@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { appliquer } from "./pwa.mjs";
 import { allegerPolices } from "./polices-web.mjs";
 import { miroir, verdictMiroir, chargerManifeste, conformite, FICHIERS, BASE_PUBLIQUE } from "./miroir-donnees.mjs";
+import { BASE_DOSSIER, lecteurDossier } from "./artefact-collecte.mjs";
 import { manifeste as calculerManifeste, NOM_MANIFESTE } from "../../../scripts/empreintes.mjs";
 import { writeFileSync } from "node:fs";
 import { ecrirePublication, noterDesynchro } from "./publication.mjs";
@@ -51,25 +52,30 @@ cpSync(donnees, join(dist, "data"), { recursive: true });
 // La presidentielle est publiee dans data/ a la racine du depot (pas produite par l'extraction).
 const pres = join(app, "..", "..", "..", "data", "presidentielle-2027");
 if (existsSync(pres) && !existsSync(join(dist, "data", "presidentielle-2027"))) cpSync(pres, join(dist, "data", "presidentielle-2027"), { recursive: true });
-const m = await miroir(join(dist, "data"), { manifeste: manifesteGit });
+/* 28/12/2026 : REPERE_DONNEES_COLLECTE = le dossier de l'artefact de la collecte (artefact-collecte.mjs). Sans lui : Netlify, comme avant.
+   Dans les deux cas, le manifeste de Git décide de ce qui est accepté. */
+const collecte = process.env.REPERE_DONNEES_COLLECTE;
+const origine = collecte ? "l'artefact de la collecte" : BASE_PUBLIQUE;
+console.log("Donnees de la collecte lues dans : " + origine);
+const m = await miroir(join(dist, "data"), { manifeste: manifesteGit, ...(collecte ? { base: BASE_DOSSIER, fetchFn: lecteurDossier(collecte) } : {}) });
 console.log(`Donnees publiques completees : ${m.copies.length} fichier(s) copie(s)` + (m.manquants.length ? `, ${m.manquants.length} introuvable(s) : ${m.manquants.slice(0, 8).join(", ")}` : ""));
 console.log(`Donnees de la collecte : ${m.remplaces.length} fichier(s) extrait(s) remplace(s) par ceux de la collecte (verifies par le manifeste de Git)`
   + (m.perimes.length ? `, ${m.perimes.length} NON remplace(s) : ${m.perimes.slice(0, 8).join(", ")}` : ""));
 {
   const v = verdictMiroir(m);
   if (v.alteres.length) {
-    console.error(`ECHEC : ${v.alteres.length} fichier(s) de ${BASE_PUBLIQUE} ne correspondent pas au manifeste de Git : `
+    console.error(`ECHEC : ${v.alteres.length} fichier(s) de ${origine} ne correspondent pas au manifeste de Git : `
       + v.alteres.slice(0, 8).map(a => `${a.chemin} (${a.raison})`).join(", ") + ". Rien n'est deploye.");
     noterDesynchro(app); process.exit(1);
   }
   /* Le témoin de désynchronisation n'est posé que si une empreinte DIFFÈRE : Netlify injoignable bloque aussi, mais n'est pas un désaccord. */
   if (v.perimes.length) {
-    const msg = `${v.perimes.length} fichier(s) produit(s) avec les releves de la nuit n'ont pas pu etre pris de ${BASE_PUBLIQUE} (${v.perimes.slice(0, 5).join(", ")}) : la production partirait avec les donnees du bloc fige.`;
+    const msg = `${v.perimes.length} fichier(s) produit(s) avec les releves de la nuit n'ont pas pu etre pris de ${origine} (${v.perimes.slice(0, 5).join(", ")}) : la production partirait avec les donnees du bloc fige.`;
     if (process.env.CI) { console.error("ECHEC : " + msg + " Rien n'est deploye."); if (v.perimes.some(x => /empreinte differente/.test(x))) noterDesynchro(app); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   }
   if (v.bloquant && !v.perimes.length) {
-    const msg = `${v.manquent.length} fichiers publics sur ${FICHIERS.length} introuvables (${v.manquent.slice(0, 5).join(", ")}…) : ${BASE_PUBLIQUE} est-il joignable ?`;
+    const msg = `${v.manquent.length} fichiers publics sur ${FICHIERS.length} introuvables (${v.manquent.slice(0, 5).join(", ")}…) : ${origine} est-il joignable ?`;
     if (process.env.CI) { console.error("ECHEC : l'application partirait sans ses donnees. " + msg); process.exit(1); }
     console.warn("ATTENTION (hors CI, le build continue) : " + msg);
   }

@@ -320,12 +320,28 @@ jobs:
             done
           fi
 
+      # LA REMISE A CLOUDFLARE (28/12/2026, docs/collecte-cloudflare.md). Les donnees publiees, deposees dans un artefact que
+      # cloudflare.yml prend a la fin de ce run. JAMAIS sans l'enregistrement : le manifeste de Git doit decrire ces fichiers.
+      # C'est cette etape, et non Netlify, qui dit si la collecte est publiee.
+      - name: Remettre les donnees a Cloudflare
+        id: remise
+        if: env.HORS_MAIN != 'true' && steps.commit.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: donnees-collecte
+          path: site_engendre/data
+          if-no-files-found: error
+          retention-days: 90
+
+      # NETLIFY, POUR L'APPLICATION SUR TELEPHONE SEULEMENT (28/12/2026) : un echec avertit, il ne bloque plus le site.
+      # Variable du depot PUBLIER_NETLIFY = non : l'etape est sautee.
       - name: Publier sur Netlify
         id: deploy
         # 25/12/2026 (porteur) : JAMAIS sans l'enregistrement. Depuis Cloudflare, la production exige que Netlify et le manifeste de Git
         # disent la meme chose : publier apres un commit refuse les desaccordait, et bloquait la mise en ligne suivante. L'ancienne
         # independance (20/08) datait du temps ou Netlify ETAIT la production.
-        if: steps.secrets.outputs.netlify == 'oui' && env.HORS_MAIN != 'true' && steps.commit.outcome == 'success'
+        if: vars.PUBLIER_NETLIFY != 'non' && steps.secrets.outputs.netlify == 'oui' && env.HORS_MAIN != 'true' && steps.commit.outcome == 'success'
         # continue-on-error : on veut que l'etape suivante puisse LIRE le resultat et
         # le dire. Le job est quand meme mis au rouge, plus bas, si la publication a
         # echoue — mais apres avoir explique pourquoi.
@@ -401,7 +417,7 @@ jobs:
       # donnees du jour. Sans le secret CLOUDFLARE_DEPLOY_HOOK, l'etape est sautee. L'adresse du crochet est un
       # secret : elle n'est jamais affichee.
       - name: Reconstruire l'application sur Cloudflare Pages
-        if: steps.secrets.outputs.crochet == 'oui' && steps.deploy.outcome == 'success' && env.HORS_MAIN != 'true'
+        if: steps.secrets.outputs.crochet == 'oui' && steps.remise.outcome == 'success' && env.HORS_MAIN != 'true'
         continue-on-error: true
         env:
           CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
@@ -431,7 +447,7 @@ jobs:
           elif [ "${{ steps.commit.outcome }}" = "skipped" ]; then
             echo "::warning::Rien n'a ete enregistre dans le depot : l'etape n'a pas ete tentee, une etape precedente a echoue (voir la croix rouge plus haut)."
           else
-            echo "::warning::L'enregistrement dans le depot a echoue : chemin hors liste blanche ou push refuse, l'erreur de l'etape « Committer » dit lequel. Rien n'est publie sur Netlify : les deux doivent rester d'accord."
+            echo "::warning::L'enregistrement dans le depot a echoue : chemin hors liste blanche ou push refuse, l'erreur de l'etape « Committer » dit lequel. Rien n'est remis a Cloudflare : les donnees et le manifeste de Git doivent rester d'accord."
           fi
 
       - name: Dire ce qui a ete publie, ou pourquoi rien ne l'a ete
@@ -443,14 +459,13 @@ jobs:
         # elle fait perdre le temps qu'on aurait passe a chercher.
         if: always()
         run: |
-          if [ "${{ steps.secrets.outputs.netlify }}" != "oui" ]; then
-            echo "::notice::Site reconstruit mais NON publie : les secrets NETLIFY_AUTH_TOKEN et/ou NETLIFY_SITE_ID sont absents."
-          elif [ "${{ steps.deploy.outcome }}" = "success" ]; then
-            echo "::notice::Site reconstruit, eprouve par le banc, et publie sur Netlify."
-          elif [ "${{ steps.deploy.outcome }}" = "skipped" ]; then
-            echo "::error::La publication n'a PAS ETE TENTEE : une etape precedente a echoue et GitHub a saute celle-ci. Cherche la croix rouge plus haut, pas ici."
-          else
-            echo "::error::La publication sur Netlify a ECHOUE (le site en ligne est inchange). Lis la ligne « sonde Netlify » de l'etape : HTTP 200 = ni le jeton ni le site ne sont en cause, HTTP 401 = jeton, HTTP 403 = jeton d'un autre compte, HTTP 404 = identifiant du site."
+          case "${{ steps.remise.outcome }}" in
+            success) echo "::notice::Donnees eprouvees par le banc et remises a Cloudflare ; le workflow « Cloudflare Pages » dit si elles sont en ligne." ;;
+            skipped) echo "::error::Les donnees n'ont PAS ETE REMISES a Cloudflare : une etape precedente a echoue. Cherche la croix rouge plus haut, pas ici." ;;
+            *)       echo "::error::La remise des donnees a Cloudflare a ECHOUE (le site en ligne est inchange) : lis l'etape « Remettre les donnees a Cloudflare »." ;;
+          esac
+          if [ "${{ steps.deploy.outcome }}" = "failure" ]; then
+            echo "::warning::Netlify a refuse la publication : l'application sur telephone garde les donnees precedentes. Le site n'est pas concerne."
           fi
 
       - name: Mettre a jour l'etat de sante visible (issue GitHub)
@@ -469,7 +484,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.deploy.outcome }}" = "success" ]; then
+          if [ "${{ steps.remise.outcome }}" = "success" ]; then
             bash outils/sante_publique.sh succes "${{ github.sha }}" \
               "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           else
@@ -484,12 +499,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.chaine.outcome }}" = "success" ] && [ "${{ steps.commit.outcome }}" != "failure" ] && [ "${{ steps.deploy.outcome }}" != "failure" ] && [ "${{ steps.collecte.outcome }}" != "failure" ]; then ETAT=succes; else ETAT=echec; fi
+          if [ "${{ steps.chaine.outcome }}" = "success" ] && [ "${{ steps.commit.outcome }}" != "failure" ] && [ "${{ steps.remise.outcome }}" != "failure" ] && [ "${{ steps.collecte.outcome }}" != "failure" ]; then ETAT=succes; else ETAT=echec; fi
           node outils/alerte_collecte.mjs --run "$ETAT" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Mettre le job au rouge si quelque chose a echoue
         # Apres les explications, pas avant : un job rouge sans phrase est une enigme.
-        if: steps.deploy.outcome == 'failure' || steps.commit.outcome == 'failure'
+        if: steps.remise.outcome == 'failure' || steps.commit.outcome == 'failure'
         run: exit 1
 
       - name: Signaler les echecs de collecte

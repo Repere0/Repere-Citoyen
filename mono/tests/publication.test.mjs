@@ -37,6 +37,13 @@ test("la collecte ne publie jamais sur Netlify sans l'enregistrement dans Git", 
   assert.match(y.slice(i, y.indexOf("run: |", i)), /\n        if: .*steps\.commit\.outcome == 'success'/);
   assert.ok(y.indexOf("- name: Committer ce qui a change") < i);
 });
+test("la remise à Cloudflare suit l'enregistrement, et c'est elle, pas Netlify, qui décide du rouge (28/12/2026)", () => {
+  const y = readFileSync(new URL("../../.github/workflows/collecte.yml", import.meta.url), "utf8"), i = y.indexOf("- name: Remettre les donnees a Cloudflare");
+  assert.ok(y.indexOf("- name: Committer ce qui a change") < i && i > 0);
+  const bloc = y.slice(i, y.indexOf("- name: Publier sur Netlify"));
+  assert.match(bloc, /if: env\.HORS_MAIN != 'true' && steps\.commit\.outcome == 'success'/); assert.match(bloc, /name: donnees-collecte\n\s+path: site_engendre\/data\n\s+if-no-files-found: error/);
+  assert.match(y, /if: steps\.remise\.outcome == 'failure' \|\| steps\.commit\.outcome == 'failure'\n\s+run: exit 1/);
+});
 test("Cloudflare : une version bloquée n'est jamais gardée comme cohérente, et le job finit rouge", () => {
   const y = readFileSync(new URL("../../.github/workflows/cloudflare.yml", import.meta.url), "utf8");
   assert.match(y, /Garder cette version coherente\n        if: .*steps\.construire\.outcome == 'success'/);
