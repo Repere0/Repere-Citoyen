@@ -30,6 +30,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
+- [`486940d`](https://github.com/Repere0/Repere-Citoyen/commit/486940d8fb3ab07faae867fd4850400a72ee459c) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`d804a9d`](https://github.com/Repere0/Repere-Citoyen/commit/d804a9df3b3489a52064a245e9b244db94a5f9d1) 2026-12-28 — Merge pull request #342 from Repere0/feat/collecte-cloudflare
 - [`9587c78`](https://github.com/Repere0/Repere-Citoyen/commit/9587c78343ae9adeb78d83ec5fe804458c603b65) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`2c3eba8`](https://github.com/Repere0/Repere-Citoyen/commit/2c3eba807d1c03ca5234753419474c3253f7fce8) 2026-12-28 — Merge pull request #341 from Repere0/fix/controles-avant-gel
@@ -43,6 +45,4 @@ genere: true
 - [`90ae8fd`](https://github.com/Repere0/Repere-Citoyen/commit/90ae8fdc012a51c32f345c02770f75bd1c869718) 2026-12-28 — fix(accueil) : les dons ouvriront quand l'association sera créée, sans délai promis
 - [`5e66916`](https://github.com/Repere0/Repere-Citoyen/commit/5e669166ba0016055b2f82ad7ed27d096dca3886) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`d495c88`](https://github.com/Repere0/Repere-Citoyen/commit/d495c886faab76799ac905b248d1ed8ecfd5f544) 2026-12-28 — Merge pull request #336 from Repere0/fix/petits-fixes-nav
-- [`8f1b2ca`](https://github.com/Repere0/Repere-Citoyen/commit/8f1b2caeee5416928f35f59d4505c8d7d6d66294) 2026-12-28 — fix(accessibilité) : pannes annoncées comme alertes, PDF dit avant l'ouverture, titres des pages sans issue
-- [`1109b6b`](https://github.com/Repere0/Repere-Citoyen/commit/1109b6b2e2c41f15dd77a53f0e8a4bef3083ce6c) 2026-12-28 — Collecte : remettre les données à Cloudflare sans passer par Netlify
 
