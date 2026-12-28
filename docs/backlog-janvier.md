@@ -144,3 +144,12 @@ Recommandation du porteur suivie : l'étape 1 est prête à relire, l'étape 2 a
 - **Pages sources** : aucun contrôle ne vérifie qu'elles existent encore. `outils/verifier_liens.py` sait le faire pour les mairies : l'étendre.
 - **L'épreuve ne joue pas la garde du bot.** Le 28/12, une PR verte a fait échouer la collecte suivante : une copie découpée n'avait pas été
   régénérée, et le bot a refusé le chemin (corrigé dans la #335). Rejouer `garde-commit-bot.mjs` à la fin de l'épreuve, pour le voir avant la fusion.
+
+### K. Le bot et les fichiers découpés (décision du porteur attendue)
+
+Le bot n'a pas le droit d'enregistrer les fichiers découpés des élus et des comptes. Le jour où ces données changeront, la collecte s'arrêtera
+sur ce blocage (protection voulue de `main`). À trancher en janvier, décision porteur :
+
+1. **Autoriser ces fichiers dans la liste du bot** (`mono/scripts/garde-commit-bot.mjs`), avec un test de cohérence copie ↔ fichier principal,
+   comme dans la #335. Préférable, mais demande un ADR. Chemins concernés : `site_donnees/rne/*.json` et `site_donnees/ofgl/*.json`, rien de plus large.
+2. **Garder la protection** et accepter un arrêt manuel : une PR régénère les copies avec `outils/decouper.py`.
