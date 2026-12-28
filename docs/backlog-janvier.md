@@ -83,3 +83,4 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 
 - **#324 (Dependabot)** : `actions/cache` passe de la v5 à la v6 dans la publication Cloudflare. Version majeure sur la chaîne de publication, sans urgence : à lire et à fusionner après le gel.
 - **Dates de création des partis et des groupes** : retirées pour les treize sigles. Elles reviennent le jour où une source officielle les donne, pour tous de la même façon. Piste pour les groupes : les déclarations publiées au Journal officiel du 19 juillet 2024, à lire en entier.
+- **Audit technique du 28 décembre** : six priorités classées dans `docs/audit-decembre-2026.md`.
