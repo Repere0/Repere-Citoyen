@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#331](https://github.com/Repere0/Repere-Citoyen/pull/331) Budget du département et de la région : les comptes publiés ont leur écran
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
@@ -27,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0c9127b`](https://github.com/Repere0/Repere-Citoyen/commit/0c9127b78f0bdbc7a3103b36dee5f0fcf913459b) 2026-12-28 — Collecte du 28/12/2026
+- [`e76d790`](https://github.com/Repere0/Repere-Citoyen/commit/e76d790abbd7b2cd463f0a34b88b90edbd75f5d3) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`27a05e7`](https://github.com/Repere0/Repere-Citoyen/commit/27a05e7e39a245f6c705dd8554c825fbc57fb779) 2026-12-28 — Merge pull request #330 from Repere0/feat/ai-workshop
 - [`02b94b2`](https://github.com/Repere0/Repere-Citoyen/commit/02b94b2051a9f8b6673ea62ef5a7f8f591f03ba5) 2026-12-28 — Rapports publics : le test côté lecteur ne bloque plus la collecte
 - [`8d2f98a`](https://github.com/Repere0/Repere-Citoyen/commit/8d2f98a92af457221e2862e3018107da87963447) 2026-12-28 — Rapports publics : une phrase de lecture en tête
@@ -40,6 +43,4 @@ genere: true
 - [`9641d00`](https://github.com/Repere0/Repere-Citoyen/commit/9641d006086fe39feac96e032d76db9d246b1af3) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`61cc740`](https://github.com/Repere0/Repere-Citoyen/commit/61cc7403ce9c942e5ec1f5dbd4adf71d4d5bc94f) 2026-12-28 — Merge pull request #328 from Repere0/feat/ai-workshop
 - [`0f6b0a3`](https://github.com/Repere0/Repere-Citoyen/commit/0f6b0a33fc144152c54d41c959f492c36be5e5a1) 2026-12-28 — Dictionnaire : les onze groupes de l'Assemblée, et aucun parti en mot du jour
-- [`66b5fbd`](https://github.com/Repere0/Repere-Citoyen/commit/66b5fbd5aedaa3b39de0395d579f2636609c41f1) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/ai-workshop
-- [`5a9d709`](https://github.com/Repere0/Repere-Citoyen/commit/5a9d7090336fa41ac7d0403707cf09729bd23112) 2026-12-28 — Feuille de route : les reports de janvier sont tenus dans docs/backlog-janvier.md
 
