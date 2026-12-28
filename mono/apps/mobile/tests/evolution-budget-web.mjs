@@ -106,6 +106,17 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
   verifier(await page.getByTestId("evolution-absentes").count() === 0, `${plateforme} : plus de ligne « pas encore repris »`);
   const debord = await page.getByTestId("evolution-budget-dessin").evaluate(e => e.scrollWidth > e.clientWidth + 1);
   verifier(!debord, `${plateforme} : les cinq colonnes tiennent dans la carte, sans débordement`);
+  /* 27/12/2026 (porteur) : une pilule par année dessinée ; un appui change le panneau « Détail pour … », rien ne flotte. */
+  const panneau = async () => (await page.getByTestId("detail-annee-panneau").innerText().catch(() => "")).replace(/\s+/g, " ");
+  const pilules = page.getByTestId("detail-annee-pilules").getByRole("tab");
+  verifier((await pilules.allInnerTexts()).join(" ") === "2021 2022 2023 2024 2025", `${plateforme} : cinq pilules, une par année dessinée`);
+  verifier(/^Détail pour 2025 /.test(await panneau()), `${plateforme} : la dernière année est ouverte (« ${await panneau()} »)`);
+  const tailles = await pilules.evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+  verifier(tailles.length === 5 && tailles.every(t => t >= 44), `${plateforme} : chaque pilule fait 44 px au moins (${tailles.map(Math.round).join(", ")})`);
+  if (tailles.length) await pilules.nth(1).click(); await page.waitForTimeout(300);
+  const p22 = await panneau();
+  const n = p22.replace(/Médiane.*/, "").replace(/^Détail pour \d{4}/, "").match(/\d[\d ]*(?= €)/g)?.map(x => Number(x.replace(/ /g, ""))) ?? [];
+  verifier(/^Détail pour 2022 2 231 €/.test(p22) && n.length === 4 && n[1] + n[2] + n[3] === n[0], `${plateforme} : 2022 choisi, les trois parts font le total (${n.join(" ; ")})`);
   if (CAP) { await page.getByTestId("evolution-budget").scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${CAP}/evolution-5-ans-${W}.png` }); }
   await ctx.close();
 }
