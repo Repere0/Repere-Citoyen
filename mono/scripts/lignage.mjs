@@ -17,7 +17,7 @@ import { REGISTRE, etatDonnees } from "./etat-donnees.mjs";
 import { sha256 } from "./empreintes.mjs";
 
 export const NOM = "_lineage.json", FENETRE = 7, RELEVES_MIN = 3, CHUTE = -0.5, HAUSSE = 2;
-const PUBLIEE = "https://repereapp.netlify.app/data/" + NOM, GARDES = 14;
+const PUBLIEE = "https://repere-enq.pages.dev/data/" + NOM, GARDES = 14;
 
 const n = x => (Array.isArray(x) ? x.length : x && typeof x === "object" ? Object.keys(x).length : 0);
 const somme = (l, f) => l.reduce((a, x) => a + f(x), 0);

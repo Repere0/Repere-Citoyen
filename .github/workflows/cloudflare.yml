@@ -30,6 +30,8 @@ on:
 
 permissions:
   contents: read
+  # 28/12/2026 : lire l'artefact de la collecte. Aucun nouveau secret : le jeton du workflow suffit.
+  actions: read
 
 concurrency:
   group: cloudflare-pages
@@ -81,6 +83,19 @@ jobs:
       # MODE DEMO ET AVIS (17/11/2026, src/lib/avis.ts). Variables du depot (Settings > Secrets and variables >
       # Actions > Variables), pas des secrets : elles finissent dans le code servi. Par defaut : demo, et l'adresse
       # deja publiee du projet. FEEDBACK_EMAIL ne doit nommer qu'une adresse dont le porteur detient le domaine.
+      # LES DONNEES DE LA COLLECTE, SANS NETLIFY (28/12/2026, docs/collecte-cloudflare.md). Aucun artefact garde (90 jours) :
+      # la construction lit Netlify, comme avant. Le manifeste de Git verifie chaque fichier dans les deux cas.
+      - name: Prendre les donnees de la collecte
+        if: steps.secrets.outputs.pret == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DOSSIER="$RUNNER_TEMP/donnees-collecte"
+          REPONSE="$(node scripts/artefact-collecte.mjs "$DOSSIER")"
+          echo "$REPONSE"
+          if [ "$REPONSE" = "absent" ]; then echo "::warning::Aucun artefact de collecte : les donnees sont prises sur Netlify."
+          else echo "REPERE_DONNEES_COLLECTE=$DOSSIER" >> "$GITHUB_ENV"; fi
+
       - name: Construire (export web, donnees publiees, PWA, regles de routage)
         id: construire
         if: steps.secrets.outputs.pret == 'oui'
@@ -104,7 +119,7 @@ jobs:
           [ -f .desynchro ] || { echo "::error::La construction a echoue, sans desaccord de donnees : lire l'etape Construire."; exit 1; }
           # Un push tombe parfois entre l'enregistrement et la publication d'une collecte en cours : desaccord de quelques minutes, que la
           # construction de fin de collecte tranche. On bloque, sans l'annoncer au lecteur.
-          if [ "${{ github.event_name }}" = "push" ]; then echo "::error::Netlify et Git different (collecte en cours ?). Rien n'est mis en ligne ; la fin de la collecte tranchera."; exit 1; fi
+          if [ "${{ github.event_name }}" = "push" ]; then echo "::error::Les donnees de la collecte et Git different (collecte en cours ?). Rien n'est mis en ligne ; la fin de la collecte tranchera."; exit 1; fi
           echo "oui=1" >> "$GITHUB_OUTPUT"
           rm -rf dist
       - name: Reprendre la derniere version coherente
@@ -118,7 +133,7 @@ jobs:
       - name: La marquer « desynchro »
         if: steps.desaccord.outputs.oui == '1'
         run: |
-          [ -f dist/index.html ] || { echo "::error::Netlify et Git different, et aucune version coherente n'est gardee : le site en ligne reste tel quel."; exit 1; }
+          [ -f dist/index.html ] || { echo "::error::Les donnees de la collecte et Git different, et aucune version coherente n'est gardee : le site en ligne reste tel quel."; exit 1; }
           node scripts/publication.mjs --desynchro dist
 
       # Le projet est cree au premier passage s'il n'existe pas (type « envoi direct »). Les fois suivantes, la
@@ -153,5 +168,5 @@ jobs:
       - name: Rouge si la nouvelle version est bloquee
         if: steps.construire.outcome == 'failure'
         run: |
-          echo "::error::DESYNCHRO : Netlify et le manifeste de Git different. La nouvelle version n'est PAS en ligne. Relancer la collecte depuis main."
+          echo "::error::DESYNCHRO : les donnees de la collecte et le manifeste de Git different. La nouvelle version n'est PAS en ligne. Relancer la collecte depuis main."
           exit 1

@@ -19,6 +19,8 @@ export const FICHIERS = [
   "sites-etat.json",
   /* 24/12/2026 : l'état de chaque famille de données (écran « Sources »). */
   "etat-donnees.json",
+  /* 28/12/2026 : la provenance de chaque famille ; la collecte suivante y relit son historique (lignage.mjs). */
+  "_lineage.json",
   /* 24/12/2026 : ce que Repère a pour chaque commune (écran « La couverture des données »). */
   "couverture-idf.json",
   /* 17/11/2026 : Paris par arrondissement (circonscriptions et maires d'arrondissement). */

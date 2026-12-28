@@ -23,7 +23,7 @@ ETAT="$1"
 SHA="$2"
 URL_RUN="$3"
 TITRE_BASE="etat de la collecte quotidienne"
-URL_SITE="https://repereapp.netlify.app"
+URL_SITE="https://repere-enq.pages.dev"
 
 NUM=$(gh issue list --search "in:title \"$TITRE_BASE\"" --state all --json number --jq '.[0].number // empty' 2>/dev/null || echo "")
 

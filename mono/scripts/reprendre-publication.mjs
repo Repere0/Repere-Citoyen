@@ -18,7 +18,7 @@ export const FAMILLES = {
   hatvp: ["hatvp.json"],
   "rapports-publics": ["rapports-publics/index.json", "rapports-publics/"],
 };
-const PUBLIEE = "https://repereapp.netlify.app/data";
+const PUBLIEE = "https://repere-enq.pages.dev/data";
 
 export async function reprendre({ famille, sortie, manifeste, lire }) {
   const ou = FAMILLES[famille];
