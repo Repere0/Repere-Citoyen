@@ -27,6 +27,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`27a05e7`](https://github.com/Repere0/Repere-Citoyen/commit/27a05e7e39a245f6c705dd8554c825fbc57fb779) 2026-12-28 — Merge pull request #330 from Repere0/feat/ai-workshop
+- [`02b94b2`](https://github.com/Repere0/Repere-Citoyen/commit/02b94b2051a9f8b6673ea62ef5a7f8f591f03ba5) 2026-12-28 — Rapports publics : le test côté lecteur ne bloque plus la collecte
+- [`8d2f98a`](https://github.com/Repere0/Repere-Citoyen/commit/8d2f98a92af457221e2862e3018107da87963447) 2026-12-28 — Rapports publics : une phrase de lecture en tête
+- [`d04b90d`](https://github.com/Repere0/Repere-Citoyen/commit/d04b90db08dc90bff568084b390d3ad86734c32f) 2026-12-28 — Rapports publics : corrections de la relecture et de la CI
+- [`b4af770`](https://github.com/Repere0/Repere-Citoyen/commit/b4af770fe2d2c734207e952aab3dd488748ed08c) 2026-12-28 — Rapports publics : le catalogue de vie-publique.fr, année par année
+- [`9bff001`](https://github.com/Repere0/Repere-Citoyen/commit/9bff001d73a7d964c279f0387eecf344cbaa5c34) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`debc6a0`](https://github.com/Repere0/Repere-Citoyen/commit/debc6a0a76b5d9a55e76161f76e0229603287321) 2026-12-28 — Merge pull request #329 from Repere0/feat/ai-workshop
 - [`3ea6c20`](https://github.com/Repere0/Repere-Citoyen/commit/3ea6c2093bd83cd57402b29dbd26b2221ff9c166) 2026-12-28 — Ancien site : le dictionnaire ne part plus avec le premier écran
 - [`edeaf49`](https://github.com/Repere0/Repere-Citoyen/commit/edeaf497536c32d88461a3cb6491d7fcfa4eb1d2) 2026-12-28 — Dictionnaire : une entrée à part pour les groupes RN et LFI-NFP
@@ -36,10 +42,4 @@ genere: true
 - [`0f6b0a3`](https://github.com/Repere0/Repere-Citoyen/commit/0f6b0a33fc144152c54d41c959f492c36be5e5a1) 2026-12-28 — Dictionnaire : les onze groupes de l'Assemblée, et aucun parti en mot du jour
 - [`66b5fbd`](https://github.com/Repere0/Repere-Citoyen/commit/66b5fbd5aedaa3b39de0395d579f2636609c41f1) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/ai-workshop
 - [`5a9d709`](https://github.com/Repere0/Repere-Citoyen/commit/5a9d7090336fa41ac7d0403707cf09729bd23112) 2026-12-28 — Feuille de route : les reports de janvier sont tenus dans docs/backlog-janvier.md
-- [`e90b390`](https://github.com/Repere0/Repere-Citoyen/commit/e90b3906085fb294dfef4e3d5d0c8bdcb058c590) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`29b7555`](https://github.com/Repere0/Repere-Citoyen/commit/29b75557da8f35d31111524403dbbdb5bcfe5f85) 2026-12-28 — Merge pull request #327 from Repere0/feat/budget-detail-annee
-- [`b0e7ea2`](https://github.com/Repere0/Repere-Citoyen/commit/b0e7ea2fab0a5bd731692e79ac01e4f102da0ed2) 2026-12-28 — Premier chargement : cinq textes publics lus par leur seule page
-- [`35e4213`](https://github.com/Repere0/Repere-Citoyen/commit/35e4213e91212b4db169c5b548703164ba35e312) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/ai-workshop
-- [`750fe10`](https://github.com/Repere0/Repere-Citoyen/commit/750fe107f9a626ed4c6423875ea2cc593f296857) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`02d5f10`](https://github.com/Repere0/Repere-Citoyen/commit/02d5f10388ecae7f42061e7b2953600023e10b1a) 2026-12-28 — Merge pull request #326 from Repere0/feat/ai-workshop
 
