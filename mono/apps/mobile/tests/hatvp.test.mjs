@@ -9,6 +9,7 @@ test("page, absent, indisponible, autre", () => {
   assert.deepEqual(etatHatvp(f, "deputes", "PA2"), { etat: "absent", maj: "2026-12-23" });
   assert.equal(etatHatvp(f, "deputes", "constructor").etat, "absent");
   for (const [x, m, id] of [[null, "deputes", "PA1"], [f, "senateurs", "1X"], [f, "deputes", null]]) assert.equal(etatHatvp(x, m, id).etat, "indisponible", "pas cherché n'est pas « non trouvé »");
+  assert.equal(etatHatvp({ ...f, deputes: { PA3: "" } }, "deputes", "PA3").etat, "indisponible", "un rapprochement refusé n'est pas « non trouvé »");
   assert.equal(etatHatvp(f, null).etat, "autre");
   assert.equal(adresseHatvpDe("echaniz-iñaki-2"), "https://www.hatvp.fr/fiche-nominative/?declarant=echaniz-i%C3%B1aki-2");
 });

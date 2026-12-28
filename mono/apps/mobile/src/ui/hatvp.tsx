@@ -29,7 +29,7 @@ export function LigneHatvp({ mandat, id }: { mandat: MandatHatvp | null; id?: st
         <Text style={TYPO.lien}>{texte} ↗</Text>
       </Pressable>
       {e.etat === "absent" ? <Text style={TYPO.note}>Non trouvé dans la liste, ce qui ne prouve rien.</Text>
-        : e.etat === "indisponible" ? <Text style={TYPO.note}>Adresse exacte indisponible : liste non lue.</Text>
+        : e.etat === "indisponible" ? <Text style={TYPO.note}>Adresse exacte indisponible pour cette fiche.</Text>
         : e.etat === "autre" ? <Text style={TYPO.note}>Repère donne l'adresse exacte pour les députés et les sénateurs seulement. Toutes les fonctions ne sont pas concernées par ces déclarations.</Text> : null}
       <Text style={TYPO.micro}>{f && e.etat !== "indisponible" ? `Source : ${f.source.producteur} — ${f.source.licence} — liste du ${dateFr(f.source.maj)}. ` : `${NOM}. `}{e.etat === "page" ? "Repère n'affiche jamais le contenu d'une déclaration." : ""}</Text>
     </View>

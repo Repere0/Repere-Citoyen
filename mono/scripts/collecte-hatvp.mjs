@@ -31,15 +31,18 @@ export function lireListe(csv) {
 
 /* personnes : [{cle, id, nom, prenom}] -> { cle: page }. */
 export function rapprocher(liste, mandat, personnes) {
-  const L = liste.filter(x => x.mandat === mandat), pages = {}, bilan = { total: personnes.length, id: 0, nom: 0, sans: 0, discordants: 0 };
+  const L = liste.filter(x => x.mandat === mandat), pages = {}, bilan = { total: personnes.length, id: 0, nom: 0, sans: 0, refus: 0 };
   const seule = xs => { const s = new Set(xs.map(x => x.page)); return s.size === 1 ? [...s][0] : null; };
   for (const p of personnes) {
     const parId = L.filter(x => x.id && x.id === p.id), concordants = parId.filter(x => plat(x.nom) === plat(p.nom));
+    const memeNom = L.filter(x => plat(x.nom) === plat(p.nom) && plat(x.prenom) === plat(p.prenom));
     const homonymes = personnes.filter(q => plat(q.nom) === plat(p.nom) && plat(q.prenom) === plat(p.prenom)).length > 1;
     let page = seule(concordants);
     if (page) bilan.id++;
-    else if (parId.length) bilan.discordants++;
-    else if (!homonymes && (page = seule(L.filter(x => plat(x.nom) === plat(p.nom) && plat(x.prenom) === plat(p.prenom))))) bilan.nom++;
+    /* Une ligne du même nom qui porte un AUTRE identifiant est celle d'une autre personne : elle ferme le repli par le nom. */
+    else if (!parId.length && !homonymes && memeNom.every(x => !x.id) && (page = seule(memeNom))) bilan.nom++;
+    /* Le nom ou l'identifiant est dans la liste, mais le lien n'est pas sûr : "" (l'écran dit « adresse indisponible », pas « non trouvé »). */
+    else if (parId.length || memeNom.length) { bilan.refus++; pages[p.cle] = ""; continue; }
     if (page) pages[p.cle] = page; else bilan.sans++;
   }
   return { pages, bilan };
@@ -64,7 +67,7 @@ async function principal() {
     if (!x) { console.log("::warning::HATVP : pas de liste des sénateurs, rapprochement non fait pour eux"); continue; }
     console.log(`HATVP, ${n} : ${JSON.stringify(x.bilan)}`);
     /* Un rapprochement casse dirait « non trouvé » de presque tous : rien n'est écrit. */
-    if (Object.keys(x.pages).length < x.bilan.total * PART) throw new Error(`${n} : ${Object.keys(x.pages).length} pages sur ${x.bilan.total}, rapprochement douteux`);
+    if (x.bilan.id + x.bilan.nom < x.bilan.total * PART) throw new Error(`${n} : ${x.bilan.id + x.bilan.nom} pages sur ${x.bilan.total}, rapprochement douteux`);
   }
   const fichier = { v: 1, genere_le: jourParis(new Date()), source: { producteur: "Haute Autorité pour la transparence de la vie publique", licence: fiche.license === "lov2" ? "Licence Ouverte 2.0" : "Licence Ouverte", url: LISTE, maj: jourParis(modifie) },
     deputes: deputes.pages, ...(senat ? { senateurs: senat.pages } : {}) };

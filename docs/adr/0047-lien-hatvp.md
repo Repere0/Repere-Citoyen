@@ -11,6 +11,7 @@
   - autre fonction : le lien vers la recherche officielle, sans rapprochement, car la liste n'a pas d'identifiant et les homonymes sont nombreux.
 - **Pourquoi pas « déclaration : oui / non »** : la liste contient des lignes « En cours », « dispense » et « Déclaration non déposée ». Y figurer ne
   prouve pas une déclaration, et ne pas y figurer ne prouve pas un manquement.
-- **Rapprochement** : l'identifiant de l'Assemblée ou du Sénat, et le même nom. Sans identifiant publié : nom et prénom exacts, si une seule page répond.
+- **Rapprochement** : l'identifiant de l'Assemblée ou du Sénat, et le même nom. Sans identifiant publié : nom et prénom exacts, si une seule page répond et si aucune ligne
+  du même nom ne porte un autre identifiant. Nom trouvé mais lien incertain : « Adresse exacte indisponible », jamais « non trouvé ».
 - **Jamais** : un compte, un filtre, une liste ou une couleur tirés de ce fichier.
 - **Licence** : la fiche data.gouv.fr dit « Licence Ouverte », sans numéro de version ; l'écran l'écrit ainsi.

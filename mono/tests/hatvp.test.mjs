@@ -19,13 +19,14 @@ test("seuls le nom, le mandat, l'identifiant et la page sont lus : ni type, ni s
 test("par l'identifiant et le même nom ; sans identifiant, par le nom exact ; jamais au hasard", () => {
   const { pages, bilan } = rapprocher(lireListe(CSV), "depute", [p("A", "101", "Ana", "Dupont"), p("B", "102", "Léo", "Martin (Gironde)"), p("C", "103", "Iñaki", "Echa"), p("D", "104", "Elise", "Borne"),
     p("E", "105", "Zoé", "Différente"), p("F", "106", "Paul", "Double"), p("G", "107", "Marc", "Senat")]);
-  assert.deepEqual(pages, { A: "dupont-ana-1", B: "martin-(gironde)-leo-2", C: "echa-iñaki-3", D: "borne-elise" });
-  assert.deepEqual(bilan, { total: 7, id: 3, nom: 1, sans: 3, discordants: 1 });
-  assert.deepEqual(rapprocher(lireListe(CSV), "depute", [p("D", "1", "Élise", "Borne"), p("H", "2", "Elise", "Borne")]).pages, {}, "deux homonymes : aucun lien");
+  assert.deepEqual(rapprocher(lireListe(CSV), "depute", [p("X", "999", "Ana", "Dupont")]).pages, { X: "" }, "même nom, autre identifiant : une autre personne");
+  assert.deepEqual(pages, { A: "dupont-ana-1", B: "martin-(gironde)-leo-2", C: "echa-iñaki-3", D: "borne-elise", E: "", F: "" });
+  assert.deepEqual(bilan, { total: 7, id: 3, nom: 1, sans: 1, refus: 2 });
+  assert.deepEqual(rapprocher(lireListe(CSV), "depute", [p("D", "1", "Élise", "Borne"), p("H", "2", "Elise", "Borne")]).pages, { D: "", H: "" }, "deux homonymes : aucun lien");
 });
 test("le fichier publié ne contient que des adresses", { skip: !fs.existsSync(new URL("../data/hatvp.json", import.meta.url)) }, () => {
   const f = JSON.parse(fs.readFileSync(new URL("../data/hatvp.json", import.meta.url), "utf8"));
   assert.deepEqual(Object.keys(f).filter(k => k !== "senateurs").sort(), ["deputes", "genere_le", "source", "v"]);
   assert.ok(f.source.producteur && f.source.licence && f.source.maj && f.source.url);
-  for (const m of ["deputes", "senateurs"]) for (const [id, page] of Object.entries(f[m] || {})) { assert.match(id, /^(PA\d+|\d+[A-Z])$/); assert.match(page, /^[\p{L}0-9()'._-]+$/u); }
+  for (const m of ["deputes", "senateurs"]) for (const [id, page] of Object.entries(f[m] || {})) { assert.match(id, /^(PA\d+|\d+[A-Z])$/); assert.match(page, /^[\p{L}0-9()'._-]*$/u); }
 });
