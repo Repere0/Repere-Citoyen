@@ -49,7 +49,7 @@
 - **Le dictionnaire, relu mot par mot.** « Intercommunalité » portait une définition fausse ; quatre autres étaient fausses ou périmées (budget primitif, RSA, CPAM, compte administratif). Elles sont corrigées, et les 108 mots renvoient à une page officielle (#323, #325).
 - **Partis et groupes, la même règle pour tous** : le nom relevé dans une publication officielle, aucune date de création (#325).
 - **Clair ou sombre, comme votre appareil** : Repère suit le réglage du téléphone ou de l'ordinateur. Vous pouvez toujours choisir (#322).
-- **Le budget, année par année** : sous le graphique, une année choisie montre ses montants écrits (PR D, à confirmer après fusion).
+- **Le budget, année par année** : sous le graphique, une année choisie montre ses montants écrits (#327).
 - **Trois refus de plus** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien de vendu aux collectivités ; pas de titre tronqué sans « Lire tout » (#315).
 
 ## Chiffres, avant et après
