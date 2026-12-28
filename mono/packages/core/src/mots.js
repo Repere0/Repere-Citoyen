@@ -407,11 +407,11 @@ export const GLOSSAIRE = {
   },
   rn: {
     titre: "RN (Rassemblement national)",
-    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ». Le même sigle désigne aussi le groupe « Rassemblement National » à l'Assemblée nationale (17e législature).",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   lfi: {
     titre: "LFI (La France insoumise)",
-    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ». Le même sigle désigne aussi le groupe « La France insoumise - Nouveau Front Populaire » à l'Assemblée nationale (17e législature). Le sigle LFI désigne aussi, dans le budget de l'État, la loi de finances initiale : le contexte indique lequel est visé.",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ». Le sigle LFI désigne aussi, dans le budget de l'État, la loi de finances initiale : le contexte indique lequel est visé.",
   },
   eelv: {
     titre: "EELV (Europe Écologie Les Verts)",
@@ -448,6 +448,14 @@ export const GLOSSAIRE = {
     titre: "LIOT (Libertés, indépendants, outre-mer et territoires)",
     corps: "Sigle du groupe parlementaire « Libertés, indépendants, outre-mer et territoires » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
   },
+  "groupe rn": {
+    titre: "RN (groupe Rassemblement National)",
+    corps: "Sigle du groupe parlementaire « Rassemblement National » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+  },
+  "lfi-nfp": {
+    titre: "LFI-NFP (La France insoumise - Nouveau Front Populaire)",
+    corps: "Sigle du groupe parlementaire « La France insoumise - Nouveau Front Populaire » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+  },
   soc: {
     titre: "SOC (Socialistes et apparentés)",
     corps: "Sigle du groupe parlementaire « Socialistes et apparentés » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
@@ -472,7 +480,7 @@ export const GLOSSAIRE = {
 
 /* Les sigles de partis et de groupes (28/12/2026) : la seule liste. Le mot du jour, le quiz et l'accueil de l'ordinateur ne tirent jamais un de ces mots.
  * Avant, le mot du jour les reconnaissait à leur première phrase ; elle a changé, et un parti pouvait redevenir le mot du jour. */
-export const SIGLES_POLITIQUES = Object.freeze(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "soc", "dr", "ecos", "udr", "udi"]);
+export const SIGLES_POLITIQUES = Object.freeze(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "soc", "dr", "ecos", "udr", "groupe rn", "lfi-nfp", "udi"]);
 
 /* MOTS_ALIAS : au cas ou un texte affiche emploie une variante du mot (au
  * pluriel, ou avec un article) — la cle de recherche dans MOTS reste unique,
