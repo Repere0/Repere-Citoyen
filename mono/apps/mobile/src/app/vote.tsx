@@ -17,7 +17,7 @@ import { accordElu,
   CONSTITUTION_45_URL, dateFr, ETAPES_LOI, etapeDuScrutin, ligneScrutin, motPosition,
   phraseCirconscription, phraseDenominateurVote, phrasePosition, POSITION_NON_PORTEE, procedure,
   repartitionVote, titreLisible, MOTS, chaineDecision, copieVoteVide, ETAT_VOTE, dossierDuScrutin, dossierReleve, etapesDuScrutin,
-  metaScrutin, resultatScrutin, dateCourte, ordinal, departementDeIndex } from "@repere/core";
+  metaScrutin, resultatScrutin, ordinal, departementDeIndex } from "@repere/core";
 import { Carte, LienSortant, Segments, Vide } from "../lib/composants";
 import { srcScrutins, srcVote } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
@@ -105,7 +105,7 @@ export default function Vote() {
                   onPress={() => { if (parametresFiche) router.push({ pathname: "/elu", params: parametresFiche }); }}>
                   <Text style={[TYPO.corps, { fontFamily: POLICE.titre }, null]}>{vote.qui}</Text>
                 </Pressable>
-                <DataBadge texte={dateCourte(vote.sc.d)} />
+                <DataBadge texte={dateFr(vote.sc.d)} />
               </View>
               <Text style={TYPO.micro}>{libelleGroupe(groupe)}</Text>
               <Text style={TYPO.micro}>{ordinal(vote.circo)} circonscription{d.nomDep ? " · " + d.nomDep : ""}</Text>

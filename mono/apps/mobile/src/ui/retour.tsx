@@ -15,7 +15,7 @@ import { enfonce } from "./mouvement";
    fait router.back() : sur 11 écrans, il pouvait mentir. Il est lu dans l'état de la pile ; un écran
    inconnu donne « Retour », jamais un nom deviné. Ouvert par un lien direct (rien derrière) : « Accueil ». */
 const NOMS: Record<string, string> = {
-  index: "Accueil", "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
+  "+not-found": "Page introuvable", index: "Accueil", "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
   "a-venir": LIBELLES.calendrierOnglet, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
   vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
   "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources, "donnees-etat": "Couverture des données",

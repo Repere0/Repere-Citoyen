@@ -10,7 +10,7 @@ import { readdirSync, readFileSync } from "node:fs";
 const ici = new URL("../src/", import.meta.url);
 const source = readFileSync(new URL("ui/retour.tsx", ici), "utf8");
 const table = source.slice(source.indexOf("const NOMS"), source.indexOf("};", source.indexOf("const NOMS")));
-const cles = new Set([...table.matchAll(/(?:"([a-z0-9-]+)"|\b([a-z0-9]+))\s*:/g)].map(m => m[1] || m[2]));
+const cles = new Set([...table.matchAll(/(?:"([+a-z0-9-]+)"|\b([a-z0-9]+))\s*:/g)].map(m => m[1] || m[2]));
 const ecrans = d => readdirSync(new URL(d, ici)).filter(f => f.endsWith(".tsx") && !f.startsWith("_")).map(f => f.replace(/\.tsx$/, ""));
 /* dev-impact : rien hors développement (__DEV__), jamais une destination de retour en production. */
 const HORS_PRODUCTION = new Set(["dev-impact"]);

@@ -41,6 +41,14 @@ export const PAGES = [
   ...Object.entries(TEXTES).map(([chemin, t]) => ({ chemin, pied: t.pied, titre: t.titre, description: t.description })),
 ];
 
+/* LES FICHES (28/12/2026) : ouvertes par un lien partagé, elles montraient l'aperçu de l'accueil. Un titre et une phrase vrais pour toute fiche ; jamais
+   un nom ni une image par élu (porteur, 24/12/2026). Hors du plan du site ; sans og:url, qui ramènerait à l'accueil. */
+export const FICHES = [
+  { fiche: "elu", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles et datées." },
+  { fiche: "annuaire-fiche", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles et datées." },
+  { fiche: "senateur", titre: "Fiche d'un sénateur ou d'une sénatrice", description: "Sa circonscription, son groupe et ses travaux publiés par le Sénat, avec les sources officielles." },
+];
+
 const echapper = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* index.html -> la page d'un écran : titre, description, og:title, og:description remplacés. Échoue si une balise manque :
@@ -92,6 +100,7 @@ export function ecrireSeo(dist, { adresse = process.env.ADRESSE_SITE || "", jour
     const page = pageEcran(index, p);
     writeFileSync(join(dist, `${p.chemin}.html`), sansJs[p.chemin] ? avecSansJs(page, sansJs[p.chemin]) : page);
   }
+  for (const f of FICHES) writeFileSync(join(dist, `${f.fiche}.html`), pageEcran(index, f).replace(/<meta property="og:url"[^>]*>\n?/, ""));
   /* L'accueil en dernier : les autres pages partent de l'index nu. */
   writeFileSync(join(dist, "index.html"), avecSansJs(index, sansJs[""]));
   const senateurs = ecrireSenateurs(dist);

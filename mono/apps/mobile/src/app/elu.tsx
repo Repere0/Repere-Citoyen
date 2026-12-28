@@ -29,7 +29,7 @@ import { Animated, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { chaineDecision, dateFr, debutDeMandat, legislaturesDepute, niveauDuDepute, LIBELLES, memeNom, nomPropre } from "@repere/core";
-import { Carte } from "../lib/composants";
+import { Carte, Vide } from "../lib/composants";
 import { srcElus } from "../lib/sources";
 import { couleurs, CIBLE, PAS, TYPO, type Echelon } from "../lib/theme";
 import { ContacterElu, SignalerErreur } from "../ui/contact";
@@ -63,9 +63,9 @@ const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le dédu
 
 
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
-function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
+function PhotoOuInitiales({ nom, dep, cle, groupe, echelon, qualite }: { qualite: string; nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
   /* 09/11/2026 : l'avatar unique (ui/avatar), le même que dans les listes. */
-  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
+  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={["Portrait " + de(nom), qualite].filter(Boolean).join(", ")} />;
 }
 function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
   const photo = usePhotoElu(dep, cle);
@@ -79,7 +79,8 @@ export default function Elu() {
   const nom = p.nom || "Élu";
   /* 01/12/2026 (porteur) : le nom AFFICHÉ en casse d'usage ; `nom` reste la clé de recherche (memeNom, deputeParNom). */
   const nomVu = nomPropre(nom);
-  const echelon = p.echelon || "";
+  /* Un échelon inconnu dans l'adresse (lien recopié à la main) faisait planter la fiche : il est ignoré. */
+  const echelon = p.echelon && ["ville", "agglo", "dept", "region", "france"].includes(p.echelon) ? p.echelon : "";
   const apparition = useApparition(0);
   const { choix, restauration } = useSelection();
   /* 25/12/2026 (QA de la production) : un lien vers la fiche d'un député, ouvert sans commune choisie, tombait sur « Aucune commune
@@ -97,6 +98,14 @@ export default function Elu() {
   const [tout, setTout] = useState(false);
   /* V62 : la table des groupes, lue une fois ; le rendu ci-dessous la reçoit par fermeture. */
   const groupes = useGroupes();
+  /* 28/12/2026 (lien partagé) : une fiche locale se lit avec sa commune, que « Copier le lien » joint et que la barre d'adresse n'a pas. On le dit. */
+  if (!choix && restauration === "aucune" && !sansCommune) return (
+    <Page sansDate colonnes={false}>
+      <Stack.Screen options={{ title: "Fiche" }} />
+      <Vide icone="location-outline" titre="Cette fiche s'ouvre avec sa commune." corps={`Le lien reçu ne la précise pas. Choisissez ${p.lieu ? "« " + p.lieu + " »" : "la commune"} depuis l'accueil, puis ouvrez « Qui décide ».`}
+        action="Choisir une commune" onAction={() => router.replace("/")} />
+    </Page>
+  );
   return (
     <AvecDonnees rendu={r => {
       const niveaux = chaineDecision({ fiche: r.d.fiche, paquet: r.paquet, index: r.index, deputes: r.deputes, elusRegion: r.elusRegion, dep: r.d.dep });
@@ -123,7 +132,7 @@ export default function Elu() {
       const clePhoto = refDepute || (estMaire && choix ? "M" + choix.insee : null);
       /* Le groupe du depute, par son identifiant ; « Inconnu » pour un maire ou sans entree dans la table. */
       const groupe = groupeDe(refDepute, groupes);
-      const echelonAvatar = (["ville", "agglo", "dept", "region", "france"].includes(echelon) ? echelon : null) as Echelon | null;
+      const echelonAvatar = (echelon || null) as Echelon | null;
       const releveVotes = r.index?.sources?.scrutins?.releve_le;
       const lienElus = srcElus(r.srcElus ?? null)?.url ?? null;
 
@@ -139,7 +148,7 @@ export default function Elu() {
             {/* 26/12/2026 (porteur) : la photo à gauche, tout ce qui identifie à droite, le crédit juste dessous. */}
             <View style={{ gap: PAS }}>
               <View testID="tete-elu" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
-                <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
+                <PhotoOuInitiales qualite={[role, p.lieu].filter(Boolean).join(", ")} nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
                 <View style={{ flex: 1, minWidth: 0, gap: PAS }}>
                   <Text style={TYPO.question} {...niveauTitre(1)}>{nomVu}</Text>
                   <Text style={TYPO.note}>{libelleRole && (p.niveau || "") && !libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? `${libelleRole} · ${p.niveau}` : libelleRole || p.niveau || LIBELLES.qui}</Text>
@@ -158,7 +167,7 @@ export default function Elu() {
             {/* NIVEAU 2 (V28, bloc 5) : la fonction et ce que ce niveau décide. Fermé pour un député
                 (ses votes sont au niveau 1) ; ouvert pour les autres fonctions, qui n'ont que cela. */}
             <Details titre="Fonction et mandat" ouvertParDefaut={!depute}>
-              <Carte echelon={echelon as Echelon} titre="Fonction" niveau={1}>
+              <Carte echelon={(echelon || undefined) as Echelon} titre="Fonction" niveau={1}>
                 {p.institution ? <Text style={TYPO.corps}>{p.institution}</Text> : null}
                 {p.lieu ? <Text style={TYPO.note}>{p.lieu}</Text> : null}
                 {debutMandat.etat === "date" ? (

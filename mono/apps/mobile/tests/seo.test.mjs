@@ -63,3 +63,17 @@ test("chaque écran a son image d'aperçu, à jour, et son adresse ; sans adress
   const sans = pageEcran(index.replace(/<meta (property="og:(url|image)|name="twitter:image)[^>]*>/g, ""), PAGES[0]);
   assert.ok(!/og:image"|og:url/.test(sans));
 });
+
+test("les fiches (28/12/2026) : un aperçu à elles, sans nom ni image par élu, sans og:url, hors du plan", async () => {
+  const { FICHES } = await import("../scripts/seo.mjs"), { injecterBalises } = await import("../scripts/pwa.mjs");
+  const app = JSON.parse(fs.readFileSync(new URL("../app.json", import.meta.url), "utf8")), d = fs.mkdtempSync(path.join(os.tmpdir(), "seo-"));
+  fs.writeFileSync(path.join(d, "index.html"), injecterBalises('<html><head><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><title>Repère</title><meta name="description" content="x" /></head><body><noscript>JS</noscript></body></html>', app));
+  ecrireSeo(d, { adresse: "https://repere-enq.pages.dev", jour: "2026-12-28" });
+  assert.deepEqual(FICHES.map(f => f.fiche), ["elu", "annuaire-fiche", "senateur"]);
+  for (const f of FICHES) {
+    const h = fs.readFileSync(path.join(d, `${f.fiche}.html`), "utf8");
+    assert.match(h, /<title>Fiche d'un/); assert.match(h, /property="og:title" content="Fiche d'un/); assert.match(h, /og:image" content="[^"]*\/og-image\.jpg"/);
+    assert.doesNotMatch(h, /og:url/, f.fiche);
+    assert.doesNotMatch(fs.readFileSync(path.join(d, "sitemap.xml"), "utf8"), new RegExp(`/${f.fiche}<`));
+  }
+});

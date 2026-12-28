@@ -55,6 +55,15 @@ const lignes = corps.split("\n"), sep = lignes.indexOf("--- Ne pas modifier en d
 verifier(sep > 0 && lignes.length - sep - 1 === 1 && /^Repère .+ · \d{4}-\d{2}-\d{2} · web/.test(lignes[sep + 1]), "infos techniques séparées : une ligne, sous la ligne de tirets, tout en bas");
 verifier(lignes.slice(0, sep).join("\n").includes("Très clair") && !corps.includes("Mozilla/5.0"), "le texte du lecteur est au-dessus ; plus de chaîne de navigateur entière");
 verifier((await page.getByTestId("avis-aide").innerText()).includes("Vous pourrez y joindre une capture d'écran si besoin."), "l'aide sous le bouton parle de la capture d'écran");
+/* SIGNALER UNE ERREUR (porteur, 28/12/2026), depuis trois écrans : le message nomme l'écran, et le geste se confirme à l'écran. */
+for (const chemin of ["/outils", "/scrutins", "/rapports-publics"]) {
+  navigations.length = 0;
+  await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+  await page.getByRole("link", { name: /^Signaler une erreur sur/ }).last().click(); await page.waitForTimeout(400);
+  const m = decodeURIComponent(navigations.find(l => l.startsWith("mailto:")) || "");
+  verifier(/^mailto:\S+@\S+\?subject=Erreur sur /.test(m) && m.includes("Ce qui est exact, et la source"), `${chemin} : « Signaler une erreur » prépare le message (${m.slice(0, 80)})`);
+  verifier(/Rien ne s'ouvre \? Écrivez à \S+@\S+/.test(await page.getByTestId("signaler-suite").last().innerText().catch(() => "")), `${chemin} : le geste se confirme, l'adresse reste lisible`);
+}
 verifier(erreurs.length === 0, "avis : aucune erreur JavaScript" + (erreurs.length ? " (" + erreurs[0] + ")" : ""));
 await navigateur.close();
 console.log(echecs === 0 ? "avis : zéro échec" : `avis : ${echecs} échec(s)`);

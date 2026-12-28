@@ -4,7 +4,7 @@
  * questions, jamais un député. */
 import { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
-import { chronologieDepute, copieVoteVide, dateCourte, dateFr, decompte, ETAT_VOTE, fichierQuestions, jourParis, lienScrutin, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible, votesDuDepute } from "@repere/core";
+import { chronologieDepute, copieVoteVide, dateFr, decompte, ETAT_VOTE, fichierQuestions, jourParis, lienScrutin, nomPropre, normaliserSautsDeLigne, repartitionVote, titreLisible, votesDuDepute } from "@repere/core";
 import { LienSortant, Vide } from "../lib/composants";
 import { useCouleurVote } from "../lib/couleur-vote";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
@@ -51,7 +51,7 @@ function CarteVote({ f, onComprendre }: { f: FaitElu; onComprendre: () => void }
       {/* 07/11/2026 : la position dans un badge écrit, la date en chiffres (forme commune des listes). */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <DataBadge texte={POSITION[pos]} couleur={COULEUR_VOTE[pos as keyof typeof COULEUR_VOTE]} />
-        <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(f.sc.d)}</Text>
+        <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateFr(f.sc.d)}</Text>
       </View>
       <TitreDepliable texte={titreLisible(f.sc.t)} style={{ ...TYPO.corps, fontFamily: POLICE.titre }}
         action={<Lien texte="Comprendre ce vote" etiquette={`Comprendre ce vote : ${titreLisible(f.sc.t)}`} onPress={onComprendre} />} />
@@ -67,7 +67,7 @@ function CarteQuestion({ q }: { q: QuestionRecente }) {
     <View testID="carte-question" role="group" style={{ gap: PAS, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, ...OMBRE }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <DataBadge texte="Question écrite" />
-        <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateCourte(q.d)}</Text>
+        <Text style={[TYPO.donnee, { marginLeft: "auto" }]}>{dateFr(q.d)}</Text>
       </View>
       <Text style={{ ...TYPO.corps, fontFamily: POLICE.titre }}>{q.analyse || `Question n° ${q.n}`}</Text>
       <Text style={TYPO.note}>{[q.ministere, q.rep ? "réponse publiée" : null].filter(Boolean).join(" · ")}</Text>

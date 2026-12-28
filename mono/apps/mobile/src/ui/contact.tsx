@@ -16,7 +16,7 @@ import { useBureau } from "../lib/bureau";
 import { LienSortant } from "../lib/composants";
 import { enfonce } from "./mouvement";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ContextePied } from "../lib/pied";
 
 const CONTACT = process.env.EXPO_PUBLIC_CONTACT_EMAIL || null;
@@ -43,11 +43,14 @@ export function ContacterElu({ nom, courriel, lienSource, sourceNom }: {
 /* Le lien seul, compact (pied de page, 09/12/2026). */
 export function LienSignaler({ contexte, donnee }: { contexte: string; donnee: string }) {
   const { bureau } = useBureau();
+  /* 28/12/2026 : sans messagerie réglée, le geste ne produisait rien à l'écran. Il se confirme, et l'adresse reste lisible. */
+  const [ouvert, setOuvert] = useState(false);
   if (!CONTACT) return null;
   const sujet = encodeURIComponent(`Erreur sur ${contexte}`);
   const corps = encodeURIComponent(`Ce que j'ai vu dans Repère :\n${donnee}\n\nCe qui est exact, et la source :\n`);
   return (
-    <Pressable onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`)} accessibilityRole="link"
+    <View style={{ flexShrink: 1 }}>
+    <Pressable onPress={() => { ouvrirLien(`mailto:${CONTACT}?subject=${sujet}&body=${corps}`); setOuvert(true); }} accessibilityRole="link"
       accessibilityLabel={`Signaler une erreur sur ${contexte}. Ouvre la messagerie.`}
       style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -56,6 +59,10 @@ export function LienSignaler({ contexte, donnee }: { contexte: string; donnee: s
         <Text style={[TYPO.note, { color: couleurs.sourd, fontWeight: "500" }, bureau && { color: couleurs.lien, fontFamily: POLICE.texteGras, fontWeight: "700" }]}>Signaler une erreur</Text>
       </View>
     </Pressable>
+    <View accessibilityLiveRegion="polite">
+      {ouvert ? <Text style={TYPO.micro} selectable testID="signaler-suite">Votre messagerie s'ouvre : relisez, puis envoyez. Rien ne s'ouvre ? Écrivez à {CONTACT}.</Text> : null}
+    </View>
+    </View>
   );
 }
 
