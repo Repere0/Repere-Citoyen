@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#332](https://github.com/Repere0/Repere-Citoyen/pull/332) Sources : la bonne licence du Répertoire des élus, et un lien qui s'ouvre
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
@@ -27,6 +28,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4ebd932`](https://github.com/Repere0/Repere-Citoyen/commit/4ebd932abe376335a03477cc6623cf031a0419fd) 2026-12-28 — Collecte du 28/12/2026
+- [`1d0086c`](https://github.com/Repere0/Repere-Citoyen/commit/1d0086c7cf69638a342a9f352efb587d49320628) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`0fd95a7`](https://github.com/Repere0/Repere-Citoyen/commit/0fd95a72f0efde6f2049431e808845053163c1ee) 2026-12-28 — Merge pull request #331 from Repere0/feat/ai-workshop
 - [`1703314`](https://github.com/Repere0/Repere-Citoyen/commit/1703314e6de286c9c37f17a9ed1cdde91bf12e4d) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`0c9127b`](https://github.com/Repere0/Repere-Citoyen/commit/0c9127b78f0bdbc7a3103b36dee5f0fcf913459b) 2026-12-28 — Collecte du 28/12/2026
@@ -40,6 +43,4 @@ genere: true
 - [`b4af770`](https://github.com/Repere0/Repere-Citoyen/commit/b4af770fe2d2c734207e952aab3dd488748ed08c) 2026-12-28 — Rapports publics : le catalogue de vie-publique.fr, année par année
 - [`9bff001`](https://github.com/Repere0/Repere-Citoyen/commit/9bff001d73a7d964c279f0387eecf344cbaa5c34) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`debc6a0`](https://github.com/Repere0/Repere-Citoyen/commit/debc6a0a76b5d9a55e76161f76e0229603287321) 2026-12-28 — Merge pull request #329 from Repere0/feat/ai-workshop
-- [`3ea6c20`](https://github.com/Repere0/Repere-Citoyen/commit/3ea6c2093bd83cd57402b29dbd26b2221ff9c166) 2026-12-28 — Ancien site : le dictionnaire ne part plus avec le premier écran
-- [`edeaf49`](https://github.com/Repere0/Repere-Citoyen/commit/edeaf497536c32d88461a3cb6491d7fcfa4eb1d2) 2026-12-28 — Dictionnaire : une entrée à part pour les groupes RN et LFI-NFP
 
