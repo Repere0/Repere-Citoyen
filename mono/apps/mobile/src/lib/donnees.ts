@@ -20,3 +20,6 @@ configurerBase(process.env.EXPO_PUBLIC_REPERE_DONNEES || PRODUCTION);
 brancherCacheDisque();
 
 export * from "@repere/data-utils";
+
+/* La couverture de la bêta, dite partout avec les mêmes mots quand une commune ne se trouve pas (28/12/2026). */
+export const COUVERTURE_BETA = "Repère couvre l'Île-de-France en bêta : les communes des autres régions n'y sont pas encore.";

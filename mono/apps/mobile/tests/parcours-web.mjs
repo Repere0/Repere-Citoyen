@@ -395,7 +395,7 @@ for (const largeur of [360, 390, 430]) {
   await chercher(page, "Lyon");
   await page.waitForTimeout(800);
   const t = await page.evaluate(() => document.body.innerText);
-  verifier(/Aucune commune d'Île-de-France ne correspond à «\s?Lyon\s?»/.test(t) && /pas encore disponibles ici/.test(t) && !/Rien ne correspond/.test(t),
+  verifier(/Aucune commune trouvée pour «\s?Lyon\s?»/.test(t) && /les communes des autres régions n'y sont pas encore/.test(t) && !/Rien ne correspond/.test(t),
     "recherche : hors d'Île-de-France, la couverture de la bêta est dite, jamais une absence");
   await page.close();
 }

@@ -20,7 +20,7 @@ import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollVi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { fonctionDepute, mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
-import { chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
+import { COUVERTURE_BETA, chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
 import { Bouton, Carte, Texte, Vide } from "../lib/composants";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { useSelection } from "../lib/selection";
@@ -285,11 +285,13 @@ export default function Accueil() {
   /* V29 bloc 2a : la position de l'exemple, lue du relevé de l'Assemblée (null si non lisible). */
   const [positionExemple, setPositionExemple] = useState<string | null>(null);
   const [tout, setTout] = useState(false);
+  /* 28/12/2026 (porteur) : après une recherche sans résultat, la liste complète peut se limiter à un département. */
+  const [depListe, setDepListe] = useState<string | null>(null);
   /* V37 bloc 3 : « Voir toutes les communes » (recherche globale) ouvre la liste complète.
      Le paramètre porte un horodatage : une nouvelle demande est toujours prise en compte. */
   const params = useLocalSearchParams<{ toutes?: string }>();
   useEffect(() => {
-    if (params.toutes) { setFiltre(""); setTout(true); }
+    if (params.toutes) { setFiltre(""); setDepListe(null); setTout(true); }
   }, [params.toutes]);
   const [recentes, setRecentes] = useState(() => [...RECENTES]);
   /* Une carte occupe toute la largeur de lecture ; la suivante commence apres un ecart. */
@@ -319,7 +321,9 @@ export default function Accueil() {
   );
   const cherches = mots(filtre);
   /* Toutes les communes de la beta, de A a Z : l'issue d'une recherche sans resultat. */
-  const toutes = useMemo(() => (tout ? [...communes].sort((a, b) => a[1].localeCompare(b[1], "fr")) : []), [tout, communes]);
+  const toutes = useMemo(() => (tout ? communes.filter(c => !depListe || departementDe(c[0]) === depListe).sort((a, b) => a[1].localeCompare(b[1], "fr")) : []), [tout, communes, depListe]);
+  /* Les départements couverts, lus dans la liste publiée, dans l'ordre de leur code. */
+  const depsCouverts = useMemo(() => [...new Set(communes.map(c => departementDe(c[0])))].filter((d): d is string => !!d && !!departementDeIndex(index, d)?.nom).sort(), [communes, index]);
   /* 12/11/2026 (porteur) : code postal, « st denis », faute de frappe (« melum » -> « Vouliez-vous dire Melun ? »). */
   const [codesPostaux, setCodesPostaux] = useState<Record<string, string[]> | null>(null);
   const cpTape = /^\d{5}$/.test(filtre.trim());
@@ -899,7 +903,7 @@ export default function Accueil() {
             ) : null}
             {tout && !cherches.length ? (
               <View style={{ gap: PAS * 2 }}>
-                <Text style={s.question} {...niveauTitre(1)}>Les {communes.length} communes de la bêta, de A à Z</Text>
+                <Text style={s.question} {...niveauTitre(1)}>{depListe ? `${nomDep(depListe)} : ${toutes.length} ${toutes.length > 1 ? "communes" : "commune"}, de A à Z` : `Les ${communes.length} communes de la bêta, de A à Z`}</Text>
                 <Bouton texte="Fermer la liste" discret onPress={() => setTout(false)} />
               </View>
             ) : null}
@@ -932,6 +936,8 @@ export default function Accueil() {
               <View accessibilityLiveRegion="polite" style={{ gap: PAS * 2 }}>
                 <Text style={s.legende}>Aucune commune ne s'écrit ainsi. Vouliez-vous dire…</Text>
                 {suggestions.map(([insee, nom]) => <Bouton key={insee} texte={nom} discret onPress={() => setFiltre(nom)} />)}
+                {/* 28/12/2026 (relecture) : « Rouen » proposait trois « Saint-Ouen » sans dire que la bêta s'arrête à l'Île-de-France. */}
+                <Text style={s.legende}>{COUVERTURE_BETA}</Text>
               </View>
             ) : null}
             {beta && recherche.codePostal && trouvees.length === 0 && !manquante ? (
@@ -947,12 +953,17 @@ export default function Accueil() {
               /* 08/10/2026 : « Rien ne correspond » laissait croire que la commune
                  n'existe pas. L'application ne couvre que l'Ile-de-France pendant la
                  beta : c'est une limite de couverture, pas une absence de donnees. */
-              <Vide icone="location-outline" titre={`Aucune commune d'Île-de-France ne correspond à « ${filtre.trim()} ».`}
-                corps="Pendant la bêta, l'application ne couvre que l'Île-de-France : pour une commune d'ailleurs, les données ne sont pas encore disponibles ici. Sinon, vérifiez l'orthographe du début du nom."
+              <Vide icone="location-outline" titre={`Aucune commune trouvée pour «\u00a0${filtre.trim()}\u00a0».`}
+                corps={`Vérifiez l'orthographe ou choisissez un département. ${COUVERTURE_BETA}`}
                 action="Effacer la recherche" onAction={() => setFiltre("")} />
             ) : null}
-            {rien && !recherche.codePostal ? (
-              <Bouton texte="Voir toutes les communes d'Île-de-France" discret onPress={() => { setFiltre(""); setTout(true); }} />
+            {(rien || suggestions.length > 0) && !recherche.codePostal ? (
+              <>
+                <View testID="choix-departement" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
+                  {depsCouverts.map(d => <Bouton key={d} texte={`${nomDep(d)} (${d})`} discret onPress={() => { setFiltre(""); setDepListe(d); setTout(true); }} />)}
+                </View>
+                <Bouton texte="Voir toutes les communes d'Île-de-France" discret onPress={() => { setFiltre(""); setDepListe(null); setTout(true); }} />
+              </>
             ) : null}
 
           </View>
