@@ -73,3 +73,11 @@ Elle cherche les pages, les communes, les députés, les élus régionaux, les s
 - [ ] VoiceOver et TalkBack sur de vrais téléphones (porteur). Les états d'erreur sont en zone annoncée, mais aucun lecteur d'écran réel n'a été essayé.
 - [ ] Catégorie des magasins : « Références » ou « Éducation », jamais « News ».
 - [ ] Cinq parcours complets, du lien reçu au retour. Le lien partagé est couvert par #338.
+
+### 5. ADR récapitulatif des plafonds de hauteur (porteur, 28/12/2026)
+
+- [ ] Une seule ADR pour l'accueil, Finances, Qui décide et Ma commune : la liste des plafonds et la justification de chacun.
+- [ ] La règle pour les modifier : qui décide, quel test garde le plafond, à partir de quel écart une justification écrite est exigée.
+- [ ] Mesurer sur le pire cas, pas sur une commune de test. Constat du 28/12/2026 sur « Qui décide » (390 px de large, données réelles, avec la ligne
+      d'accès de #336) : 1 812 px à Melun, mais jusqu'à 1 881 px à Saint-Germain-en-Laye, et 348 communes sur 1 266 au-dessus de 1 820 px.
+      Les autres pages ne sont mesurées que sur Melun.
