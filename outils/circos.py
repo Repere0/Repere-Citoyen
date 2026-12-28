@@ -216,7 +216,7 @@ paquet = {
     "source": ("Ministere de l'Interieur — communes et cantons par circonscription "
                "legislative" if source_est_xlsx
                else "Bureaux de vote et circonscription (republie par un tiers)"),
-    "source_url": "https://www.data.gouv.fr/datasets/circonscriptions-legislatives-table-de-correspondance/",
+    "source_url": "https://www.data.gouv.fr/datasets/circonscriptions-legislatives-table-de-correspondance-des-communes-et-des-cantons-pour-les-elections-legislatives-de-2012-et-sa-mise-a-jour-pour-les-elections-legislatives-2017/",
     "licence": "Licence Ouverte",
     "decoupage": "2010",
     "communes": table,

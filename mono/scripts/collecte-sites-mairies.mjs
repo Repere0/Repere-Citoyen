@@ -3,7 +3,7 @@
  *
  * Usage : node scripts/collecte-sites-mairies.mjs ./data
  *
- * Source : Annuaire de l'administration (DILA, Service-Public), Licence Ouverte 2.0,
+ * Source : Annuaire de l'administration (DILA, Service-Public), Licence Ouverte,
  * API Explore v2.1 :
  *   https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration
  * Ecrit data/mairies-idf.json : { v, genere_le, source, communes: { "77288": { nom, site } } }.
@@ -96,7 +96,7 @@ for (const dep of DEPS_IDF) {
 const sortie = {
   v: 1,
   genere_le: new Date().toISOString().slice(0, 10),
-  source: { producteur: "DILA — Annuaire de l'administration (Service-Public)", licence: "Licence Ouverte 2.0", url: API, releve_le: new Date().toISOString().slice(0, 10) },
+  source: { producteur: "DILA — Annuaire de l'administration (Service-Public)", licence: "Licence Ouverte", url: API, releve_le: new Date().toISOString().slice(0, 10) },
   couverture: { communes_beta: Object.keys(beta).length, avec_site: Object.keys(communes).length },
   communes,
 };
