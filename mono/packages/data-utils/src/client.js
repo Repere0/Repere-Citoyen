@@ -674,6 +674,11 @@ export async function chargerDeputesGroupes({ delaiMs = 8000 } = {}) {
 export async function chargerHemicyclePlan({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:HPLAN", adresseHemicyclePlan(), delaiMs);
 }
+/* 28/12/2026 (ADR 0047) : l'adresse de la page HATVP des parlementaires, un seul fichier pour tous. */
+export function adresseHatvp() { return `${BASE_DONNEES}/hatvp.json`; }
+export async function chargerHatvp({ delaiMs = 8000 } = {}) {
+  return chargerSocle("socle:HAT", adresseHatvp(), delaiMs);
+}
 export async function chargerSenateurs({ delaiMs = 8000 } = {}) {
   return chargerSocle("socle:SEN", adresseSenateurs(), delaiMs);
 }

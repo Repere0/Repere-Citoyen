@@ -53,6 +53,7 @@ export const LIGNES = {
   "agenda-an": { scripts: ["mono/scripts/agenda-an.mjs", "outils/agenda_an.py"], ...un("agenda-an.json", ["evenements", "événements"]) },
   "agenda-senat": { scripts: ["mono/scripts/calendrier-senat.mjs"], ...un("calendrier-senat.json", ["evenements", "événements"]) },
   senateurs: { scripts: ["mono/scripts/collecte-senat.mjs"], ...un("senateurs.json", ["senateurs", "sénateurs"]) },
+  hatvp: { scripts: ["mono/scripts/collecte-hatvp.mjs"], unite: "adresses de page", compter: ({ lire }) => { const h = lire("hatvp.json"); return n(h.deputes) + n(h.senateurs); } },
   "travaux-senat": { scripts: ["mono/scripts/collecte-senat-travaux.mjs"], ...dossier("senat/travaux/", "travaux", (d, c) => (c.endsWith("/index.json") ? 0 : n(d.entrees))) },
   photos: { scripts: ["mono/scripts/collecte-photos-elus.mjs"], unite: "photos",
     compter: o => dossier("photos-elus/", "", d => n(d.photos)).compter(o) + o.lister("senat/photos/").filter(c => !c.endsWith("/index.json")).length + somme(o.lister("presidentielle-2027/photos.json"), c => n(o.lire(c).photos)) },

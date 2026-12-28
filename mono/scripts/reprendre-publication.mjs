@@ -15,6 +15,7 @@ export const FAMILLES = {
   "questions-gouvernement": ["questions-gouvernement-index.json", "questions-gouvernement/"],
   "scrutins": ["scrutins-index.json", "scrutins-details/", "scrutins-tranches/"],
   "rapports-deputes": ["rapports-deputes.json"],
+  hatvp: ["hatvp.json"],
   "rapports-publics": ["rapports-publics/index.json", "rapports-publics/"],
 };
 const PUBLIEE = "https://repereapp.netlify.app/data";

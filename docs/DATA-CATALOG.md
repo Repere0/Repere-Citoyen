@@ -66,6 +66,7 @@ Règles de tenue :
 | Délibérations de Villejuif | Ville de Villejuif (data.gouv.fr) | https://www.data.gouv.fr/datasets/deliberations-23 | CSV ou JSON (schéma SCDL) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | |
 | Marchés publics (données essentielles) | Ministère de l'Économie (via data.gouv.fr) | https://www.data.gouv.fr/api/1/datasets/r/2551ad40-584a-42fd-b3cc-e8906183287e | JSON | à vérifier | quotidienne | À intégrer | |
 | Résultats électoraux | Ministère de l'Intérieur (via data.gouv.fr) | https://www.data.gouv.fr/datasets/donnees-des-elections-agregees | CSV | Licence ouverte (à vérifier) | à chaque scrutin | À intégrer | |
+| Page d'un parlementaire à la HATVP (adresse seule) | HATVP | https://www.data.gouv.fr/datasets/liste-des-responsables-publics-ayant-effectue-des-declarations-de-situation-patrimoniale-et-dinterets | CSV | Licence Ouverte | continue | Intégrée | |
 | Déclarations de patrimoine et d'intérêts | HATVP | https://www.hatvp.fr/open-data/ | XML | Licence ouverte | continue | Refusée | |
 
 ## Par famille : script, fichiers, état
@@ -94,6 +95,7 @@ Netlify, avec la collecte : le site de production n'en a pas besoin, l'écran li
 | Scrutins de l'Assemblée | `outils/scrutins_an.py`, `mono/scripts/scrutins-details.mjs`, `scrutins-solennels.mjs` | `scrutins*.json`, `scrutins-details/`, `scrutins-tranches/`, `scrutins/` | chaque jour | 27/12/2026 | actif, 10 506 scrutins à la source |
 | Dossiers législatifs, rapports des députés | `mono/scripts/rapports-deputes.mjs` | `rapports-deputes.json` | chaque jour | 27/12/2026 | actif |
 | Textes en clair (résumés de scrutins) | relus à la main, publiés par `mono/scripts/resumes-clairs.mjs` | `resumes-clairs.json` | à la main | sans objet | à la main |
+| Pages HATVP (adresse seule) | `mono/scripts/collecte-hatvp.mjs` | `hatvp.json` | chaque jour | à la fusion | adresses seules, mesuré le 28/12 : 348 sénateurs sur 348, 573 députés sur 574 |
 | Travaux du Sénat | `mono/scripts/collecte-senat-travaux.mjs` | `senat/travaux/`, `senat/senateurs/` | chaque jour | à vérifier | actif |
 | Questions au Gouvernement | `mono/scripts/scrutins-details.mjs` (`qag`) | `questions-gouvernement*` | chaque jour | 27/12/2026 | actif |
 | Questions écrites | `mono/scripts/collecte-questions-ecrites.mjs` | `questions-ecrites*`, `questions-recentes/` | chaque jour | 27/12/2026 | actif ; archive arrivée coupée le 26/12, de nouveau complète le 27/12 |
@@ -131,7 +133,7 @@ MIT ; celle des données qu'il contient reste à vérifier.
 
 ## Pourquoi « Refusée »
 
-- **HATVP** : invariant 8 du produit, « jamais le patrimoine d'un élu ».
+- **HATVP, contenu des déclarations** : invariant 8 du produit, « jamais le patrimoine d'un élu ». Seule l'adresse de la page est reprise (ADR 0047).
 - Les sites HTML des mairies ne figurent pas ici : leur lecture est interdite (D28, ADR 0005). Seuls leurs flux RSS
   officiels sont lus (ADR 0007), un par mairie, recensés par `mono/scripts/collecte-rss-mairies.mjs`.
 
