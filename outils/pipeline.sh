@@ -471,6 +471,10 @@ rm -rf site_engendre
   # travaux du Senat : un rapport qui y est deja n'est pas repete (numero officiel). Reseau requis. Non bloquant.
   node scripts/collecte-rapports-publics.mjs ./data \
     || garder rapports-publics ./data
+  # HATVP (28/12/2026, ADR 0047) - l'adresse de la page officielle d'un depute ou d'un senateur, rien d'autre. Apres deputes.json et
+  # senateurs.json, qu'il lit. Reseau requis. Non bloquant.
+  node scripts/collecte-hatvp.mjs ./data \
+    || garder hatvp ./data
   # RESUMES « EN CLAIR » (12/11/2026) - hors ligne : publie les seuls resumes valides par le porteur
   # (data/resumes/*.json), recontroles contre leur texte officiel. Un resume valide qui ne passe plus n'est pas
   # publie, et l'etape avertit.

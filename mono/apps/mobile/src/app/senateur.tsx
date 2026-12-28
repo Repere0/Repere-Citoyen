@@ -5,6 +5,7 @@
  * travaux rattachés, par catégorie dans un ordre fixe, les plus récents d'abord ; le lien vers sa fiche officielle.
  * Ce qu'elle ne montre jamais : un nombre de travaux, une présence ou une absence, un patrimoine, un rang (invariants
  * 3 et 8). « Voir plus » ne dit pas combien il en reste. Le fichier du sénateur n'est demandé qu'à l'ouverture. */
+import { LigneHatvp } from "../ui/hatvp";
 import { useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
@@ -195,6 +196,7 @@ export default function FicheSenateur() {
               <Text style={TYPO.lien}>{officielle ? "Sa fiche officielle sur senat.fr ↗" : "La liste des sénateurs sur senat.fr ↗"}</Text>
             </Pressable>
             <SourceSenat source={srcSen} releveLe={ix?.genere_le} />
+            <LigneHatvp mandat="senateurs" id={fiche.matricule} />
           </View>
           </SectionFiche>
           {/* VOIR AUSSI : deux suites nommées, dans le même sujet. */}
