@@ -20,6 +20,7 @@ import { VoirAussi } from "../ui/voir-aussi";
 import { DeuxColonnes, SectionFiche, SectionsFiche, SousNav } from "../ui/sous-nav";
 import { useBureau } from "../lib/bureau";
 import { PastilleSource } from "../ui/source";
+import { LigneHatvp } from "../ui/hatvp";
 import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
 import type { Fiche } from "../types/annuaire";
@@ -69,7 +70,7 @@ export default function AnnuaireFiche() {
         <SectionsFiche>
         <SectionFiche cle="qui">
         <View style={{ alignItems: "center", gap: PAS * 3 }}>
-          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
+          <Avatar nom={nom} taille={88} photo={photo} groupe={groupe} echelon={p.ref ? "france" : p.id?.startsWith("mai-") ? "ville" : p.id?.startsWith("cd-") ? "dept" : "region"} portrait={["Portrait " + de(nom), p.fonction, p.lieu].filter(Boolean).join(", ")} />
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
           {p.fonction ? <Text style={[TYPO.corps, { textAlign: "center" }]}>{p.fonction}</Text> : null}
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}
@@ -102,6 +103,7 @@ export default function AnnuaireFiche() {
             <Text style={TYPO.note}>{manque.join(" ")}</Text>
           </Carte>
         ) : null}
+        <LigneHatvp mandat={p.ref ? "deputes" : null} id={p.ref} />
         {photo ? <CreditPhoto photo={photo} /> : null}
         {p.producteur ? <PastilleSource source={{ producteur: p.producteur, licence: p.licence, maj: p.maj, url: p.url }} /> : null}
         </SectionFiche>

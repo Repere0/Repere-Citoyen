@@ -1,5 +1,5 @@
 import { useTheme } from "../lib/themeChoix";
-import { PageEngagement } from "../ui/engagements";
+import { PageEngagement } from "../ui/engagement-differe";
 
 export default function Neutralite2027() {
   useTheme();
