@@ -81,3 +81,12 @@ Elle cherche les pages, les communes, les députés, les élus régionaux, les s
 - [ ] Mesurer sur le pire cas, pas sur une commune de test. Constat du 28/12/2026 sur « Qui décide » (390 px de large, données réelles, avec la ligne
       d'accès de #336) : 1 812 px à Melun, mais jusqu'à 1 881 px à Saint-Germain-en-Laye, et 348 communes sur 1 266 au-dessus de 1 820 px.
       Les autres pages ne sont mesurées que sur Melun.
+
+### 6. Restes des contrôles avant gel (porteur, 28/12/2026)
+
+- [ ] Pied de page du téléphone : « Nos règles » mène à Accessibilité, Mentions légales et Confidentialité, faute de hauteur. Voir s'il faut les liens directs.
+- [ ] Aperçu partagé d'une fiche d'élu : générique, sans le nom de la personne.
+- [ ] PDF : ouvrir un vrai document sur téléphone et vérifier le retour vers Repère.
+- [ ] Porteur : essai avec un vrai lecteur d'écran (VoiceOver, TalkBack).
+- [ ] Porteur : aperçu réel d'un lien dans WhatsApp.
+- [ ] Application sur téléphone : elle lit encore Netlify, qui n'est plus alimenté. La faire lire Cloudflare et corriger la page Confidentialité en même temps.
