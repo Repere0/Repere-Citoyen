@@ -55,9 +55,9 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 ## Ouvert par le sprint du 26 décembre
 
 - **À désigner** : le tiers de recours (`docs/regle-decision.md`). Le responsable des corrections est l'éditeur.
-- **Trois questions en bas de page** : posées sur Parlement, Élections et Procédure. Budget et Qui décide sont à leur plafond de hauteur (1 900 et 1 950 px) : les y ajouter demande de relever le plafond.
+- **Trois questions en bas de page** : faites aussi sur Budget et Qui décide le 27/12 (#322).
 - **« En clair » sur les votes** : aucun résumé n'est validé à ce jour, et l'Assemblée ne publie que l'intitulé. La fiche s'ouvre donc sur « Ce vote a adopté : … ».
-- **Compte financier unique** : il remplace le compte administratif ; la définition du dictionnaire est à revoir avec la source.
+- **Compte financier unique** : définition revue avec sa source le 27/12 (#323).
 - **Ancien site** : `robots.txt` autorise de nouveau `/data/` (#305) ; effectif après la collecte du 27 décembre, à contrôler.
 - **Carte du mot « suffrage universel »** : absente, le contrôle des cartes prend « ont voté » pour un vote (ADR 0044).
 
@@ -78,3 +78,8 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Ordinateur** : la moitié droite reste vide sur plusieurs pages à une colonne.
 - **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique. À faire : un réglage « Suivre le système ».
 - **Fonctions encore écrites avec « (e) »** : 491 conseillers départementaux, aucun conseiller régional, aucun en Île-de-France (571 lignes dans les fichiers, car les 80 élus d'Alsace servent au 67 et au 68). Dix départements gardent la version d'août, faute de retrouver un canton dans le Répertoire : 17, 24, 43, 52, 54, 59, 62, 67, 68 et 85. Cause visible pour huit : l'écriture du nom (« Ile » ou « Île », « oe » ou « œ », article en tête). La civilité, elle, est déjà publiée par le Répertoire (« Code sexe ») : il n'y a rien à demander aux collectivités, le correctif est chez nous.
+
+## Ajouté le 28 décembre
+
+- **#324 (Dependabot)** : `actions/cache` passe de la v5 à la v6 dans la publication Cloudflare. Version majeure sur la chaîne de publication, sans urgence : à lire et à fusionner après le gel.
+- **Mesure des visites** : question ouverte, rien n'est activé. Le Manifeste dit « aucune mesure d'audience ». Un total côté Cloudflare demanderait un nom de domaine et une promesse réécrite d'abord. Décision du porteur.

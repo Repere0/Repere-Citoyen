@@ -1,6 +1,6 @@
 # Notes de fin d'année 2026 (brouillon)
 
-État au 27 décembre 2026. Base de travail pour le porteur, qui publie lui-même. Les chiffres viennent du dépôt et de la production ; ceux qui ne sont pas mesurés sont écrits comme tels.
+État au 28 décembre 2026. Base de travail pour le porteur, qui publie lui-même. Les chiffres viennent du dépôt et de la production ; ceux qui ne sont pas mesurés sont écrits comme tels.
 
 > **Avant d'écrire « dernière mise à jour de l'année »** : vérifier la ligne « Dernière collecte réussie » sur la page Couverture des données. Sans collecte réussie récente, parler de « ce qui a été construit cette année ».
 
@@ -23,7 +23,7 @@
 - **Des engagements écrits** : un manifeste, un engagement de neutralité pour 2027, une charte de ce que Repère refuse. S'y ajoutent une règle de correction (réponse sous 48 heures, pas encore éprouvée), un journal public des erreurs tenu depuis le 26 décembre, une déclaration d'accessibilité qui n'affirme aucun niveau (#305), et deux pages qui disent qui décide dans Repère et ce qu'un bailleur ne peut pas faire (#306).
 - **Des mots expliqués** : « Ce que ça veut dire » se déplie sous des termes difficiles, sur la fiche d'un vote par exemple, avec le texte officiel quand il a été relu (#305).
 - **Deux nouvelles cartes en image** : le résumé d'une commune (sauf Paris) et un mot du dictionnaire. Ni élu, ni parti, ni vote (#305).
-- **Trois questions en bas de page**, sans points, sur Parlement, Élections et Procédure (#305).
+- **Trois questions en bas de page**, sans points, sur Parlement, Élections, Procédure, Budget et Qui décide (#305, #322).
 - **L'état des données, montré** : pour chaque commune, ce que Repère a trouvé, ce qui manque, et la date de la dernière collecte réussie.
 
 ## Ce qui a été corrigé cette semaine
@@ -46,6 +46,10 @@
 - **Un seul mot par rubrique** : Ma commune, Qui décide, Budget, Calendrier, Démarches. Le mot de l'onglet est aussi dans le titre de la page (#319).
 - **Moins de défilement au téléphone** : le détail est replié et s'ouvre d'un geste, toujours avec le même dessin. La page des votes du Sénat passe de 55 268 à 2 562 pixels de haut (#316, #317, #318, #320).
 - **Plus de titre coupé sans suite** : 93 mesures d'écran en production le 27 décembre, aucun texte coupé sans « Lire tout » (#315).
+- **Le dictionnaire, relu mot par mot.** « Intercommunalité » portait une définition fausse ; quatre autres étaient fausses ou périmées (budget primitif, RSA, CPAM, compte administratif). Elles sont corrigées, et les 108 mots renvoient à une page officielle (#323, #325).
+- **Partis et groupes, la même règle pour tous** : le nom relevé dans une publication officielle, aucune date de création (#325).
+- **Clair ou sombre, comme votre appareil** : Repère suit le réglage du téléphone ou de l'ordinateur. Vous pouvez toujours choisir (#322).
+- **Le budget, année par année** : sous le graphique, une année choisie montre ses montants écrits (PR D, à confirmer après fusion).
 - **Trois refus de plus** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien de vendu aux collectivités ; pas de titre tronqué sans « Lire tout » (#315).
 
 ## Chiffres, avant et après
@@ -58,7 +62,7 @@
 | Portraits relus à la main | non tenu | 737 |
 | Communes aux délibérations lisibles | 14 | 16 |
 | Intercommunalités délibérantes lisibles | 1 | 2 |
-| Mots du dictionnaire avec un texte officiel relu | aucun | 35 |
+| Mots du dictionnaire avec une source officielle | aucun | 108 sur 108 |
 | Rapports de députés | aucun | 806 (compte du 26 décembre) |
 | Intercommunalités et territoires décrits | aucun | 63 |
 
