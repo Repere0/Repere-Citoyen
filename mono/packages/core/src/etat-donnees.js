@@ -4,6 +4,7 @@
  *   bloqué  : rien de publié, aucune date de relevé, relevé plus vieux que le délai, ou un territoire de la bêta resté ancien ;
  *   dégradé : servie, mais une partie est ancienne, la source dépasse son rythme, ou une information de provenance manque ;
  *             (plusieurs sources, `sources_multiples` : l'adresse est sur chaque ligne, pas dans l'en-tête) ;
+ * Un volume inhabituel (`anomalie`, écrite par scripts/lignage.mjs) ne change PAS le statut : la famille a été relevée à temps.
  *   ok      : le reste. « ok » veut dire « relevée à temps », jamais « exacte » ni « complète ». */
 const JOUR = 864e5;
 const age = (d, auj) => { const n = d ? Math.floor((Date.parse(auj) - Date.parse(d)) / JOUR) : NaN; return Number.isFinite(n) ? n : null; };

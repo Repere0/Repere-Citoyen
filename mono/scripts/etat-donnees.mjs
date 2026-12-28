@@ -49,6 +49,7 @@ export const REGISTRE = [
 /* Servis, mais sans délai de collecte : la raison est écrite. Un fichier servi qui n'est ni ici ni au registre fait échouer un test. */
 export const SANS_DELAI = {
   "index.json": "sommaire des autres familles", "empreintes.json": "contrôle technique des fichiers", "etat-donnees.json": "ce tableau",
+  "_lineage.json": "provenance de chaque famille, écrite par scripts/lignage.mjs",
   "publication.json": "heure de la dernière collecte, écrite à la mise en ligne",
   "couverture-idf.json": "refait à chaque publication à partir des autres familles",
   "evenements.json": "fil éditorial, relu à la main", "resumes-clairs.json": "textes relus à la main",
@@ -65,11 +66,11 @@ const JOURNAL = { circonscriptions: "circos_min", deputes: "organes_an", scrutin
 
 /* `lire(fichier)` rend l'objet, ou lève ENOENT. `volume(prefixes)` rend { fichiers, octets }. */
 /* `schemas` : { famille: { raison, releve } }, les familles refusées par valider-donnees.mjs et reprises de la publication précédente. */
-export function etatDonnees({ lire, volume, journal = null, aujourdhui, schemas = {} }) {
+export function etatDonnees({ lire, volume, journal = null, anomalies = {}, aujourdhui, schemas = {} }) {
   const essayer = f => { try { return { o: lire(f) }; } catch (e) { return { erreur: e.code === "ENOENT" ? "absente de cette publication" : "fichier illisible" }; } };
   const ix = essayer("index.json");
   const familles = REGISTRE.map(({ cle, nom, de, delai, delai_source = null, sources_multiples, ou }) => {
-    const base = { cle, nom, delai, delai_source, sources_multiples, volume: volume(ou) };
+    const base = { cle, nom, delai, delai_source, sources_multiples, volume: volume(ou), ...(anomalies[cle] ? { anomalie: anomalies[cle] } : {}) };
     const lu = de.index ? { o: ix.o?.sources?.[de.index] || null, erreur: ix.erreur || (ix.o?.sources?.[de.index] ? null : "absente de cette publication") } : essayer(de.fichier);
     if (lu.erreur || !lu.o) return { ...base, producteur: null, licence: null, url: null, source: null, releve: null, absente: lu.erreur || "fichier vide" };
     const o = lu.o;
@@ -101,7 +102,7 @@ export function resume(e) {
   const n = s => e.familles.filter(f => f.statut === s).length;
   return [`### État des données (${e.genere_le}) : ${n("ok")} à temps, ${n("dégradé")} dégradées, ${n("bloqué")} bloquées`, "",
     "| Famille | Statut | Source | Relevé | Délai (jours) | Raisons |", "|---|---|---|---|---|---|",
-    ...e.familles.map(f => `| ${f.nom} | ${f.statut} | ${f.source || "non publiée"} | ${f.releve || "?"} | ${f.delai} | ${f.raisons.join(" ; ")} |`)].join("\n");
+    ...e.familles.map(f => `| ${f.nom} | ${f.statut} | ${f.source || "non publiée"} | ${f.releve || "?"} | ${f.delai} | ${[...f.raisons, ...(f.anomalie ? [`anomalie : ${f.anomalie}`] : [])].join(" ; ")} |`)].join("\n");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -111,7 +112,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const volume = ou => tous.filter(([c]) => ou.some(p => (p.endsWith("/") ? c.startsWith(p) : c === p))).reduce((a, [, n]) => ({ fichiers: a.fichiers + 1, octets: a.octets + n }), { fichiers: 0, octets: 0 });
   let journal = null; try { journal = JSON.parse(fs.readFileSync(path.join(ici, "../../data/journal_collecte.json"), "utf8")); } catch { /* sans journal : la date manque et se dit */ }
   let schemas = {}; try { schemas = JSON.parse(fs.readFileSync(process.env.REPERE_SCHEMAS, "utf8")); } catch { /* aucun contrôle lancé avant : rien à signaler */ }
-  const e = etatDonnees({ schemas, lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, aujourdhui });
+  /* Les anomalies de volume, seulement si le fichier de provenance est du jour. */
+  let anomalies = {}; try { const l = JSON.parse(fs.readFileSync(path.join(d, "_lineage.json"), "utf8")); if (l.genere_le === aujourdhui) anomalies = Object.fromEntries(Object.entries(l.familles).map(([c, f]) => [c, f.anomalie])); } catch { /* sans lui : aucun signal */ }
+  const e = etatDonnees({ schemas, lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, anomalies, aujourdhui });
   fs.writeFileSync(path.join(d, "etat-donnees.json"), JSON.stringify(e));
   const t = resume(e); console.log(t);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${t}\n`);
