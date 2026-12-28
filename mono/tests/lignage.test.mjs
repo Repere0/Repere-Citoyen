@@ -44,7 +44,7 @@ test("anomalie : au-delà de - 50 % ou + 200 %, contre la moyenne des 7 jours, t
   assert.equal(anomalie(50, h(100), J), null); assert.equal(anomalie(300, h(100), J), null);
   assert.equal(anomalie(1, h(100).slice(1), J), null, "deux relevés : rien n'est dit");
   assert.equal(anomalie(1, [8, 9, 10].map(n => [jour(n), 100]), J), null, "plus vieux que sept jours : hors calcul");
-  assert.equal(anomalie(null, h(100), J), null); assert.equal(anomalie(5, h(0), J), null);
+  assert.match(anomalie(null, h(100), J), /^aucune ligne lisible/); assert.equal(anomalie(null, [], J), null); assert.equal(anomalie(5, h(0), J), null);
 });
 
 test("l'historique se prolonge, un jour ne compte qu'une fois, quatorze relevés gardés", () => {
@@ -61,10 +61,18 @@ test("la version de la veille n'est reprise que si le manifeste de Git la conna�
   await assert.rejects(versionPrecedente({ manifeste: { fichiers: {} }, lire: async () => b }), /aucune version/);
 });
 
-test("une anomalie rend la famille « dégradée » avec sa raison, jamais « bloquée »", () => {
+test("une famille disparue reste écrite, avec son historique et une anomalie ; les délégués intercommunaux comptent", () => {
+  const h = [1, 2, 3].map(n => [jour(n), 100]), d = faire({ precedent: { familles: { mairies: { historique: h } } } }).familles.mairies;
+  assert.deepEqual([d.fichiers, d.checksum, d.row_count, d.historique], [0, null, null, h]); assert.match(d.anomalie, /^aucune ligne lisible/);
+  const dep = { "departments/77.json": { conseil_departemental: [1], communes: { a: { agglo: { delegues: [1, 2] } }, b: { agglo: null } } }, "elus-regions/11.json": { elus: [1] } };
+  assert.equal(LIGNES["elus-locaux"].compter({ lire: f => dep[f], lister: p => Object.keys(dep).filter(c => c.startsWith(p)) }), 4);
+});
+
+test("une anomalie ne change pas le statut : la famille a bien été relevée à temps", () => {
   const etat = etatDonnees({ lire, volume: () => ({ fichiers: 1, octets: 1 }), aujourdhui: J, anomalies: { "sites-etat": "volume en chute de 63 % sur 7 jours" } });
   const f = etat.familles.find(x => x.cle === "sites-etat");
-  assert.deepEqual([f.statut, f.raisons, statutFamille(f, J).statut], ["dégradé", ["anomalie : volume en chute de 63 % sur 7 jours"], "dégradé"]);
+  assert.equal(f.anomalie, "volume en chute de 63 % sur 7 jours");
+  assert.deepEqual([f.statut, f.raisons, statutFamille(f, J).statut], ["ok", [], "ok"]);
 });
 
 test("en ligne de commande : aucun fichier de données n'est touché, et la chaîne le lance sans pouvoir s'arrêter", () => {

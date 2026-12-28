@@ -29,7 +29,7 @@ export function EtatDonnees() {
   const lignes = useMemo(() => (etat?.familles || []).map(f => ({ ...f, ...(statutFamille(f, jourParis(new Date())) as { statut: Statut; raisons: string[] }) })), [etat]);
   if (!charge) return null;
   if (!etat) return <Carte titre="L'état de chaque donnée"><Text testID="etat-donnees-absent" style={TYPO.note}>Le tableau n'est pas arrivé sur cet appareil. Chaque source garde sa date, écrite plus haut.</Text></Carte>;
-  const ecarts = lignes.filter(l => l.statut !== "ok"), visibles = toutes ? lignes : ecarts;
+  const ecarts = lignes.filter(l => l.statut !== "ok"), visibles = toutes ? lignes : lignes.filter(l => l.statut !== "ok" || l.anomalie);
   return (
     <Volet carte titre="L'état de chaque donnée" sous={`${lignes.length - ecarts.length} familles sur ${lignes.length} relevées à temps`}>
       <Text testID="etat-donnees-resume" style={TYPO.corps}>{lignes.length - ecarts.length} familles de données sur {lignes.length} ont été relevées à temps.{ecarts.length ? " Les autres sont écrites ici, avec la raison." : ""}</Text>
@@ -38,7 +38,7 @@ export function EtatDonnees() {
         <View key={l.cle} testID="etat-famille" style={{ gap: PAS, paddingTop: PAS * 3, marginTop: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait }}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{l.nom}</Text>
           {l.anomalie ? <Text testID="etat-anomalie" style={[TYPO.note, { alignSelf: "flex-start", borderWidth: 1, borderColor: couleurs.encre, borderRadius: PAS * 2, paddingHorizontal: PAS * 2 }]}>Anomalie</Text> : null}
-          <Text style={TYPO.note}>{LIBELLE_STATUT[l.statut]}{l.raisons.length ? ` : ${l.raisons.join(" ; ")}` : ""}.</Text>
+          <Text style={TYPO.note}>{LIBELLE_STATUT[l.statut]}{l.raisons.length ? ` : ${l.raisons.join(" ; ")}` : ""}.{l.anomalie ? ` Anomalie : ${l.anomalie}.` : ""}</Text>
           <Text style={TYPO.note}>{l.releve ? `Relevée le ${dateFr(l.releve)}` : "Date du relevé inconnue"}, délai de {l.delai} jours. {l.source ? `Édition de la source : ${dateFr(l.source)}.` : "La source ne publie pas de date d'édition que Repère lise."}</Text>
           <Text style={TYPO.note}>{l.producteur || "Producteur non écrit"} · licence : {l.licence || "non écrite"}{l.volume.fichiers ? ` · ${l.volume.fichiers.toLocaleString("fr-FR")} fichier${l.volume.fichiers > 1 ? "s" : ""}, ${taille(l.volume.octets)}` : ""}</Text>
           {l.url && /^https:\/\//.test(l.url) ? <LienSortant url={l.url} texte="Voir la source" etiquette={`Voir la source : ${l.nom}`} /> : null}

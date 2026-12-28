@@ -419,7 +419,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           n="$(gh api rate_limit --jq '"\(.resources.core.used) sur \(.resources.core.limit)"')" || n="non lu"
-          echo "- Requetes a l'API GitHub dans l'heure : $n" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requetes a l'API GitHub de tout le depot dans l'heure, jeton du workflow : $n" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dire si l'enregistrement a abouti
         if: always()

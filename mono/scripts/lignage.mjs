@@ -6,6 +6,7 @@
  * ANOMALIES : le nombre de lignes du jour est comparé à la moyenne des relevés des 7 jours précédents (3 relevés au moins,
  * sinon rien n'est dit). Chute de plus de 50 % ou hausse de plus de 200 % : signalée ici, dans le bilan du run et sur l'écran
  * « Sources ». Rien n'est bloqué : une chute peut être vraie (l'agenda pendant les vacances du Parlement).
+ * La moyenne glisse : après quelques jours au nouveau niveau, l'écart rentre dans les seuils et le signal s'éteint seul.
  * L'historique est porté par ce fichier : la version publiée la veille est relue, contrôlée par le manifeste de Git.
  * Usage : node scripts/lignage.mjs ./data [AAAA-MM-JJ] */
 import fs from "node:fs";
@@ -29,8 +30,8 @@ const EXTRAIRE = "mono/scripts/extract-html.js", COLLECTE = "outils/collecte.py"
 /* Une entrée par famille du registre : les scripts qui l'écrivent, et ce qu'on y compte. Une famille sans entrée fait échouer un test. */
 export const LIGNES = {
   maires: { scripts: ["outils/rne.py", EXTRAIRE], ...dep("maires", (_, cs) => cs.filter(c => c.maire).length) },
-  "elus-locaux": { scripts: ["outils/rne_elus.py", EXTRAIRE], unite: "conseillers départementaux et régionaux",
-    compter: o => dep("", d => n(d.conseil_departemental)).compter(o) + dossier("elus-regions/", "", d => n(d.elus)).compter(o) },
+  "elus-locaux": { scripts: ["outils/rne_elus.py", EXTRAIRE], unite: "élus départementaux et régionaux, et délégués intercommunaux par commune",
+    compter: o => dep("", (d, cs) => n(d.conseil_departemental) + somme(cs, c => n(c.agglo?.delegues))).compter(o) + dossier("elus-regions/", "", d => n(d.elus)).compter(o) },
   comptes: { scripts: ["outils/ofgl.py", EXTRAIRE], ...dep("exercices de communes et de départements", (d, cs) => somme(cs, c => n(c.comptes)) + n(d.comptes_departement)) },
   projets: { scripts: ["outils/projets_etat.py", EXTRAIRE], ...dossier("projets/", "projets", d => somme(Object.values(d.communes || {}), n)) },
   communes: { scripts: ["outils/noms_communes.py", "outils/mono_donnees.py", EXTRAIRE], ...un("communes-beta.json", ["communes", "communes d'Île-de-France"]) },
@@ -66,7 +67,9 @@ const fenetre = (historique, aujourdhui) => (historique || []).filter(([j]) => {
 /* `historique` : [[jour, lignes], …]. Rend la phrase, ou null. */
 export function anomalie(lignes, historique, aujourdhui) {
   const avant = fenetre(historique, aujourdhui);
-  if (!Number.isFinite(lignes) || avant.length < RELEVES_MIN) return null;
+  if (avant.length < RELEVES_MIN) return null;
+  /* Fichiers disparus ou illisibles alors que la famille avait des lignes : c'est la plus forte des chutes, dite sans inventer un zéro. */
+  if (!Number.isFinite(lignes)) return avant.some(([, x]) => x > 0) ? "aucune ligne lisible aujourd'hui, alors que la famille en avait les jours précédents" : null;
   const moyenne = somme(avant, ([, x]) => x) / avant.length;
   if (!moyenne) return null;
   const ecart = (lignes - moyenne) / moyenne, pc = Math.round(Math.abs(ecart) * 100);
@@ -78,13 +81,13 @@ export function lignage({ lire, lister, empreinte, version, etat, precedent = nu
   for (const r of REGISTRE) {
     const f = etat.familles.find(x => x.cle === r.cle), d = LIGNES[r.cle];
     const fichiers = [...new Set(r.ou.length ? r.ou.flatMap(lister) : lister("departments/"))].sort();
-    if (!fichiers.length) continue;
-    let lignes = null; try { lignes = d.compter({ lire, lister }); } catch { /* un fichier manque ou a changé de forme : compte inconnu, écrit null */ }
     const passe = (precedent?.familles?.[r.cle]?.historique || []).filter(([j]) => j < aujourdhui);
+    if (!fichiers.length && !passe.length) continue;   /* jamais publiée : rien à dire ; disparue : elle reste, avec son historique */
+    let lignes = null; if (fichiers.length) try { lignes = d.compter({ lire, lister }); } catch { /* un fichier manque ou a changé de forme : compte inconnu, écrit null */ }
     familles[r.cle] = {
       source_url: f.url, producteur: f.producteur, licence: f.licence, collected_at: f.releve, source_maj: f.source,
       scripts: d.scripts.map(s => ({ nom: s, version: version(s) })),
-      fichiers: fichiers.length, checksum: createHash("sha256").update(fichiers.map(c => `${c} ${empreinte(c)}\n`).join("")).digest("hex"),
+      fichiers: fichiers.length, checksum: !fichiers.length ? null : createHash("sha256").update(fichiers.map(c => `${c} ${empreinte(c)}\n`).join("")).digest("hex"),
       row_count: lignes, unite: d.unite, anomalie: anomalie(lignes, passe, aujourdhui),
       historique: [...passe, ...(lignes === null ? [] : [[aujourdhui, lignes]])].slice(-GARDES),
     };

@@ -77,7 +77,8 @@ L'état du jour n'est pas recopié ici : il vieillirait. Il est calculé à chaq
 « Sources » de l'application, `data/etat-donnees.json`, et `data/_lineage.json` (date du relevé, script et sa version, licence,
 empreinte, nombre de lignes). La colonne **État** dit ce qu'on savait le 28/12/2026 : `actif`, `dégradé`, `bloqué` ou `à la main`.
 « Dernière collecte » : le 27/12/2026 veut dire « relevé du 27 lu dans les fichiers ou le journal » ; « à vérifier » veut dire que la date n'est
-pas gardée dans Git et n'a pas été relue ici. Fichiers : sous `mono/data/`, publiés sous `/data/`.
+pas gardée dans Git et n'a pas été relue ici. Fichiers : sous `mono/data/`, publiés sous `/data/`. `_lineage.json` n'est publié que sur
+Netlify, avec la collecte : le site de production n'en a pas besoin, l'écran lit `etat-donnees.json`.
 
 | Famille | Script de collecte | Fichiers publiés | Rythme de Repère | Dernière collecte | État au 28/12/2026 |
 |---|---|---|---|---|---|

@@ -14,10 +14,10 @@ for (const [nom, jour, present, largeur] of [["le jour même", "2026-12-24", tru
   if (!present) { await p.getByTestId("etat-donnees-absent").waitFor({ timeout: 20000 }); dire(!(await p.getByTestId("etat-famille").count()), "tableau absent : une phrase, aucune forme vide"); await ctx.close(); continue; }
   { const v = p.getByRole("button", { name: /^L'état de chaque donnée\. \d+ familles? sur \d+/ }); await p.waitForTimeout(2500); if (await v.count()) await v.click(); }
   const resume = p.getByTestId("etat-donnees-resume"); await resume.waitFor({ timeout: 20000 });
-  const attendu = jour === "2026-12-24" ? 2 : 1, lignes = p.getByTestId("etat-famille");
+  const attendu = jour === "2026-12-24" ? 3 : 2, lignes = p.getByTestId("etat-famille");
   dire(new RegExp(`^${attendu} familles de données sur 4`).test(await resume.innerText()), `${nom} : ${attendu} sur 4 à temps`);
-  dire(await lignes.count() === 4 - attendu && /Essonne : version du/.test((await lignes.allInnerTexts()).join(" ")), `${nom} : les écarts se voient sans geste, avec la raison`);
-  { const b = p.getByTestId("etat-anomalie"); dire(await b.count() === 1 && await b.innerText() === "Anomalie" && /Questions ESSAI[\s\S]*Dégradée : anomalie : volume en chute de 63 % sur 7 jours/.test((await lignes.allInnerTexts()).join("\n")), `${nom} : l'anomalie a son étiquette et sa raison`); }
+  dire(await lignes.count() === 4 - attendu + 1 && /Essonne : version du/.test((await lignes.allInnerTexts()).join(" ")), `${nom} : les écarts se voient sans geste, avec la raison`);
+  { const b = p.getByTestId("etat-anomalie"); dire(await b.count() === 1 && await b.innerText() === "Anomalie" && /Questions ESSAI[\s\S]*Relevée à temps\. Anomalie : volume en chute de 63 % sur 7 jours/.test((await lignes.allInnerTexts()).join("\n")), `${nom} : l'anomalie a son étiquette et sa raison`); }
   await p.getByTestId("etat-donnees-toutes").click();
   const t = (await lignes.allInnerTexts()).join("\n");
   dire(await lignes.count() === 4 && /Licence Ouverte 2\.0 · 3 fichiers, 1,2 Mo/.test(t) && /Relevée le 24 décembre 2026, délai de 30 jours/.test(t), `${nom} : toutes les familles, avec relevé, délai, licence et volume`);

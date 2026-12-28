@@ -97,7 +97,7 @@ export function resume(e) {
   const n = s => e.familles.filter(f => f.statut === s).length;
   return [`### État des données (${e.genere_le}) : ${n("ok")} à temps, ${n("dégradé")} dégradées, ${n("bloqué")} bloquées`, "",
     "| Famille | Statut | Source | Relevé | Délai (jours) | Raisons |", "|---|---|---|---|---|---|",
-    ...e.familles.map(f => `| ${f.nom} | ${f.statut} | ${f.source || "non publiée"} | ${f.releve || "?"} | ${f.delai} | ${f.raisons.join(" ; ")} |`)].join("\n");
+    ...e.familles.map(f => `| ${f.nom} | ${f.statut} | ${f.source || "non publiée"} | ${f.releve || "?"} | ${f.delai} | ${[...f.raisons, ...(f.anomalie ? [`anomalie : ${f.anomalie}`] : [])].join(" ; ")} |`)].join("\n");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
