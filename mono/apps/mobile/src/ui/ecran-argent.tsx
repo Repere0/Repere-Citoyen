@@ -418,6 +418,7 @@ export default function Argent() {
               <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
               {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
               <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
+              <LienFleche testID="vers-deliberations" icone="document-text-outline" texte="Délibérations" onPress={() => router.push("/deliberations")} />
               {/* NIVEAU 3 : le calcul, pour qui veut aller au bout. 01/12/2026 (C11, 2 écrans au plus) : la moyenne par
                   jour, un calcul, y entre ; sa carte prenait un demi-écran pour un chiffre dérivé. */}
               <Depli titre="Détails du calcul">
@@ -524,7 +525,7 @@ export default function Argent() {
           {/* 12/11/2026 : « Repère ne compare jamais deux communes » retiré : la même page montre la médiane d'Île-de-France
               (comparaison factuelle permise, D23, ADR 0002). La phrase était devenue fausse. */}
           <VoirAussi ligne suites={[
-            { cle: "vers-deliberations", icone: "document-text-outline", texte: "Délibérations", aller: () => router.push("/deliberations") },
+            { cle: "vers-budget-departement", icone: "wallet-outline", texte: "Département", aller: () => router.push("/budget-territoire") },
             { cle: "vers-elus-budget", icone: "people-outline", texte: "Qui vote ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
           ]} />
           <QuizDePage page="budget" />

@@ -662,7 +662,7 @@ async function extraire() {
        dit (voir `comptes` dans index.json plus bas). */
     OFGL.ech.commune.terr = Object.fromEntries(Object.entries(releveOfgl.terr).map(([c, ex]) => [c, { ex }]));
     OFGL.ech.commune.exercices = releveOfgl.exercices;
-    OFGL.meta = { ...OFGL.meta, maj: releveOfgl.source.modifie, releve_le: releveOfgl.source.releve_le,
+    OFGL.meta = { ...OFGL.meta, maj_bloc: OFGL.meta.maj, maj: releveOfgl.source.modifie, releve_le: releveOfgl.source.releve_le,
       source: releveOfgl.source.url, communes_relevees: true };
   } else if (OFGL && OFGL.meta) {
     OFGL.meta = { ...OFGL.meta, communes_relevees: false };
@@ -673,7 +673,7 @@ async function extraire() {
       if (!OFGL.ech[ech]) continue;
       OFGL.ech[ech].terr = Object.fromEntries(Object.entries(releveTerr.echelons[ech].terr).map(([c, ex]) => [c, { ex }]));
     }
-    OFGL.meta = { ...OFGL.meta, territoires_releves_le: releveTerr.source.releve_le };
+    OFGL.meta = { ...OFGL.meta, territoires_releves_le: releveTerr.source.releve_le, maj_departement: releveTerr.echelons.departement.modifie, maj_region: releveTerr.echelons.region.modifie };
   }
   const communesOfgl = (OFGL && OFGL.ech && OFGL.ech.commune && OFGL.ech.commune.terr) || {};
   const circos = (CIRCOS && CIRCOS.communes) || {};
@@ -968,6 +968,8 @@ async function extraire() {
     financiere: "financière", publiques: "publiques",
   };
   const reaccentuer = t => String(t || "").replace(/[A-Za-z]+/g, m => ACCENTS[m] || m);
+  const sourceTerritoire = (echelon, jeu) => (OFGL && OFGL.meta ? { producteur: reaccentuer(OFGL.meta.producteur), licence: OFGL.meta.licence,
+    maj: OFGL.meta["maj_" + echelon] || OFGL.meta.maj_bloc || OFGL.meta.maj, url: "https://www.data.gouv.fr/datasets/" + jeu + "/" } : null);
 
   const noms = nomsTerritoires();
   const deputes = relevesDeputes();
@@ -1013,6 +1015,10 @@ async function extraire() {
           : (OFGL.ech && OFGL.ech.commune && OFGL.ech.commune.source) ? { url: OFGL.ech.commune.source } : {}),
         ...(OFGL.meta.communes_relevees ? { releve_le: OFGL.meta.releve_le } : {}),
         ...(OFGL.meta.territoires_releves_le ? { territoires_releves_le: OFGL.meta.territoires_releves_le } : {}) }) || null,
+      /* 28/12/2026 : les comptes des departements et des regions viennent de deux AUTRES jeux de l'OFGL, avec leur date. Sans releve du
+         jour (bloc fige), la date reste celle du bloc. */
+      comptes_departement: sourceTerritoire("departement", "comptes-des-departements-2012-2025"),
+      comptes_region: sourceTerritoire("region", "comptes-des-regions-2012-2025"),
       circonscriptions: (CIRCOS && { producteur: reaccentuer(CIRCOS.source), licence: CIRCOS.licence, decoupage: CIRCOS.decoupage,
         ...(CIRCOS.source_url ? { url: CIRCOS.source_url } : {}) }) || null,
       territoires: (noms && noms.sources) || null,
@@ -1215,7 +1221,7 @@ async function extraire() {
   const nomsRegions = (noms && noms.regions) || {};
   const octetsComptesRegions = ecrire(path.join(SORTIE, "comptes-regions.json"), {
     v: 1,
-    source: index.sources.comptes,
+    source: index.sources.comptes_region || index.sources.comptes,
     regions: Object.fromEntries(Object.entries(comptesReg).map(([code, v]) => [code, v.comptes])),
     noms_regions: nomsRegions,
   });

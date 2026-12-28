@@ -91,7 +91,7 @@ const FIXES = {
   "/dictionnaire": "Dictionnaire citoyen", "/sources": "Sources", "/a-propos": "À propos", "/faq": "Questions fréquentes", "/confidentialite": "Confidentialité",
   "/outils": "Démarches", "/demarches": "Démarches de l'État", "/aides-consultations": "Aides et consultations", "/recherche": "Recherche", "/reglages": "Réglages", "/confort-lecture": "Confort de lecture",
   "/quiz": "Quiz", "/explorer": "Explorer", "/deliberations": "Délibérations", "/semaine": "Cette semaine", "/pour-vous": "Pour vous", "/repere-du-jour": "Repère du jour", "/procedure": "Comment une loi devient loi",
-  "/senat-travaux": "Travaux du Sénat", "/rapports-publics": "Rapports publics", "/donnees-etat": "Couverture des données", "/manifeste": "Manifeste", "/charte-de-refus": "Nos refus", "/neutralite-2027": "Neutralité 2027",
+  "/senat-travaux": "Travaux du Sénat", "/rapports-publics": "Rapports publics", "/budget-territoire": "Budget du département et de la région", "/donnees-etat": "Couverture des données", "/manifeste": "Manifeste", "/charte-de-refus": "Nos refus", "/neutralite-2027": "Neutralité 2027",
   "/correction": "Corriger une erreur", "/incidents": "Journal des corrections", "/accessibilite": "Accessibilité", "/gouvernance": "Gouvernance", "/convention": "Convention de financement",
   "/mentions-legales": "Mentions légales", "/soutenir": "Soutenir Repère", "/installer": "Installer Repère", "/avis": "Donner mon avis", "/partager": "Dernier vote à l'Assemblée", "/actus": "Parlement", "/dev-impact": "Impact",
 };

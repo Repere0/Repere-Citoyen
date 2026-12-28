@@ -15,7 +15,7 @@ import { Volet, Volets } from "../ui/volet";
 import { EtatDonnees } from "../ui/etat-donnees";
 import { useTheme } from "../lib/themeChoix";
 
-type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string; releve?: string; url?: string; usage: string };
+type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string; releve?: string; url?: string; usage: string; aussi?: { quoi: string; producteur?: string; licence?: string; maj?: string; url?: string }[] };
 
 export default function Sources() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -27,7 +27,9 @@ export default function Sources() {
       const d = r.d;
       const lignes: Ligne[] = [
         { quoi: "Les élus", ...pick(s.elus), usage: "Le maire, les adjoints, l'intercommunalité, le département et la région." },
-        { quoi: "Les comptes de la commune", ...pick(s.comptes), usage: "Ce que la commune dépense, encaisse et doit ; Repère en tire des parts « sur 100 € », annoncées comme des calculs." },
+        { quoi: "Les comptes des collectivités", ...pick(s.comptes), usage: "Ce que la commune dépense, encaisse et doit ; Repère en tire des parts « sur 100 € », annoncées comme des calculs.",
+          /* 28/12/2026 : deux autres jeux du même producteur, dans la même rubrique (l'écran tient en 1 300 px). */
+          aussi: [{ quoi: "Département", ...pick(s.comptes_departement) }, { quoi: "Région", ...pick(s.comptes_region) }].filter(x => x.url) },
         { quoi: "Les projets aidés par l'État", ...pick(d.srcProjets ? { ...d.srcProjets, maj: d.srcProjets.mis_a_jour_le } : s.projets), usage: "L'aide de l'État et le coût annoncé de chaque projet." },
         { quoi: "Les votes de l'Assemblée", ...pick(d.srcScrutins ? { ...d.srcScrutins, releve: d.srcScrutins.releve_le } : null), usage: "La position de votre député et le décompte de chaque vote, tels que l'Assemblée les publie." },
         { quoi: "Les Questions au Gouvernement", ...pick(s.questionsGouvernement), usage: "Les questions posées au Gouvernement et les réponses publiées par l'Assemblée nationale." },
@@ -50,6 +52,9 @@ export default function Sources() {
               {bureau && l.licence ? <Text style={TYPO.note}>Licence : {l.licence}</Text> : null}
               <Text style={TYPO.corps}>{l.usage}</Text>
               {l.url ? <View style={{ marginTop: PAS }}><LienSortant url={l.url} texte="Voir la donnée originale" etiquette={`Voir la donnée originale : ${l.quoi}`} /></View> : null}
+              {l.aussi?.map(x => <View key={x.quoi} style={{ marginTop: PAS }}>
+                <Text style={TYPO.note}>{`${x.quoi} : ${x.producteur}. Données publiées le ${x.maj ? dateFr(x.maj) : "(date non publiée)"}. Licence : ${x.licence}`}</Text>
+                <LienSortant url={x.url!} texte={`Voir les comptes : ${x.quoi.toLowerCase()}`} /></View>)}
             </Volet>
           ))}
           </Volets>
