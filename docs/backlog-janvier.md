@@ -76,10 +76,10 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Lenteur en 4G lente** : 4,5 s sans contenu utile, Ma commune à 6,3 s, 1,3 Mo (mesuré en simulation). Première cause : les photos de tout le département partent avec la page. Piste retenue : charger les photos par élu.
 - **Ordinateur, Ma commune** : quatre boutons noirs pleins sur un écran ; un seul devrait être l'action principale.
 - **Ordinateur** : la moitié droite reste vide sur plusieurs pages à une colonne.
-- **Réglages sur ordinateur** : « Suivre le téléphone » n'y est plus. Qui a choisi clair ou sombre ne peut donc plus y revenir au réglage automatique. À faire : un réglage « Suivre le système ».
+- **Réglages, thème automatique** : fait le 27/12 (#322).
 - **Fonctions encore écrites avec « (e) »** : 491 conseillers départementaux, aucun conseiller régional, aucun en Île-de-France (571 lignes dans les fichiers, car les 80 élus d'Alsace servent au 67 et au 68). Dix départements gardent la version d'août, faute de retrouver un canton dans le Répertoire : 17, 24, 43, 52, 54, 59, 62, 67, 68 et 85. Cause visible pour huit : l'écriture du nom (« Ile » ou « Île », « oe » ou « œ », article en tête). La civilité, elle, est déjà publiée par le Répertoire (« Code sexe ») : il n'y a rien à demander aux collectivités, le correctif est chez nous.
 
 ## Ajouté le 28 décembre
 
 - **#324 (Dependabot)** : `actions/cache` passe de la v5 à la v6 dans la publication Cloudflare. Version majeure sur la chaîne de publication, sans urgence : à lire et à fusionner après le gel.
-- **Mesure des visites** : question ouverte, rien n'est activé. Le Manifeste dit « aucune mesure d'audience ». Un total côté Cloudflare demanderait un nom de domaine et une promesse réécrite d'abord. Décision du porteur.
+- **Dates de création des partis et des groupes** : retirées pour les treize sigles. Elles reviennent le jour où une source officielle les donne, pour tous de la même façon. Piste pour les groupes : les déclarations publiées au Journal officiel du 19 juillet 2024, à lire en entier.

@@ -50,6 +50,7 @@
 - **Partis et groupes, la même règle pour tous** : le nom relevé dans une publication officielle, aucune date de création (#325).
 - **Clair ou sombre, comme votre appareil** : Repère suit le réglage du téléphone ou de l'ordinateur. Vous pouvez toujours choisir (#322).
 - **Le budget, année par année** : sous le graphique, une année choisie montre ses montants écrits (#327).
+- **Une commune introuvable n'est plus une impasse** : Repère dit que la bêta couvre l'Île-de-France et propose les communes par département (#326).
 - **Trois refus de plus** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien de vendu aux collectivités ; pas de titre tronqué sans « Lire tout » (#315).
 
 ## Chiffres, avant et après
