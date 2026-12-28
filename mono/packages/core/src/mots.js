@@ -65,7 +65,7 @@ export const GLOSSAIRE = {
   },
   abstention: {
     titre: "Abstention",
-    corps: "Fait de ne pas prendre parti dans un vote. Pour un député, c'est ne voter ni pour ni contre ; pour un électeur, c'est ne pas aller voter.",
+    corps: "À une élection, fait de ne pas aller voter quand on est inscrit sur les listes électorales. Pour un député, c'est ne voter ni pour ni contre : l'une des trois positions de vote à l'Assemblée nationale.",
   },
   "conseil des ministres": {
     titre: "Conseil des ministres",
@@ -77,7 +77,7 @@ export const GLOSSAIRE = {
   },
   mandat: {
     titre: "Mandat",
-    corps: "Période pendant laquelle un élu exerce la fonction pour laquelle il a été élu. Sa durée et ses conditions de fin sont fixées par la loi, pas par l'élu lui-même.",
+    corps: "Durée pendant laquelle un élu exerce la fonction pour laquelle il a été élu. Elle est fixée par la Constitution ou par la loi, pas par l'élu lui-même.",
   },
   exercice: {
     titre: "Exercice budgétaire",
@@ -85,7 +85,7 @@ export const GLOSSAIRE = {
   },
   "encours de dette": {
     titre: "Encours de dette",
-    corps: "Capital restant à rembourser par la collectivité à une date donnée, hors intérêts déjà payés. Rapporté aux recettes de fonctionnement, il donne un ordre de grandeur, pas une alerte.",
+    corps: "Montant des emprunts et des dettes qu'une collectivité doit encore rembourser à la fin de l'année. Rapporté aux recettes de fonctionnement, il donne un ordre de grandeur, pas une alerte.",
   },
   "scrutin solennel": {
     titre: "Scrutin solennel",
@@ -93,7 +93,7 @@ export const GLOSSAIRE = {
   },
   "groupe parlementaire": {
     titre: "Groupe parlementaire",
-    corps: "Formation qui réunit des parlementaires déclarés ensemble, à partir d'un seuil de membres. Un groupe parlementaire n'est pas un parti : il peut en réunir plusieurs, et des députés y siègent sans appartenir à aucun.",
+    corps: "Formation qui réunit des parlementaires par affinités politiques, à partir d'un seuil de membres : quinze députés à l'Assemblée nationale. Un groupe est distinct d'un parti, et un parlementaire n'est pas obligé d'en rejoindre un.",
   },
   intercommunalité: {
     titre: "Intercommunalité",
@@ -109,7 +109,7 @@ export const GLOSSAIRE = {
   },
   "adjoint au maire": {
     titre: "Adjoint au maire",
-    corps: "Conseiller municipal élu par le conseil pour exercer des fonctions déléguées par le maire. Leur nombre est plafonné à 30 % de l'effectif du conseil.",
+    corps: "Conseiller municipal élu par le conseil pour exercer des fonctions déléguées par le maire. Le nombre d'adjoints ne peut pas dépasser 30 % de l'effectif légal du conseil, sauf exception dans les grandes villes.",
   },
   "assemblée nationale": {
     titre: "Assemblée nationale",
@@ -248,7 +248,7 @@ export const GLOSSAIRE = {
   },
   rapporteur: {
     titre: "Rapporteur",
-    corps: "Parlementaire chargé d'examiner un texte au nom de sa commission, et de présenter ses conclusions en séance.",
+    corps: "Parlementaire désigné par sa commission pour étudier un texte et présenter un rapport. Il peut aussi proposer des amendements.",
   },
   referendum: {
     titre: "Référendum",
@@ -292,7 +292,7 @@ export const GLOSSAIRE = {
   },
   insee: {
     titre: "INSEE (Institut national de la statistique et des études économiques)",
-    corps: "Institut public qui produit les statistiques officielles sur la population et l'économie, dont les codes officiels des communes.",
+    corps: "Direction générale du ministère de l'Économie et des Finances. Il collecte, analyse et publie des statistiques sur l'économie, la société et les territoires français, dont le recensement de la population.",
   },
   hatvp: {
     titre: "HATVP (Haute Autorité pour la transparence de la vie publique)",
@@ -300,7 +300,7 @@ export const GLOSSAIRE = {
   },
   tva: {
     titre: "TVA (taxe sur la valeur ajoutée)",
-    corps: "Impôt indirect payé à chaque étape de la production et de la vente, et répercuté sur le prix payé par le consommateur.",
+    corps: "Impôt indirect sur la consommation. Les entreprises le collectent et le reversent à l'État ; c'est l'acheteur final qui le supporte, dans le prix payé.",
   },
   csg: {
     titre: "CSG (contribution sociale généralisée)",
@@ -320,11 +320,11 @@ export const GLOSSAIRE = {
   },
   ocde: {
     titre: "OCDE (Organisation de coopération et de développement économiques)",
-    corps: "Organisation internationale d'États, qui publie des études et des statistiques comparées sur les économies et les politiques publiques.",
+    corps: "Organisation internationale d'États, qui publie des analyses et des statistiques comparées sur l'économie et les politiques publiques.",
   },
   pac: {
     titre: "PAC (politique agricole commune)",
-    corps: "Politique de l'Union européenne qui encadre l'agriculture et soutient les revenus des agriculteurs, en partie par des aides financées par le budget européen.",
+    corps: "Politique commune aux pays de l'Union européenne. Elle soutient l'agriculture, en particulier le revenu des agriculteurs, avec des aides financées par le budget européen.",
   },
   rsa: {
     titre: "RSA (revenu de solidarité active)",
@@ -352,7 +352,7 @@ export const GLOSSAIRE = {
   },
   ter: {
     titre: "TER (train express régional)",
-    corps: "Train régional, organisé et financé par la région. Ses tarifs et ses dessertes sont décidés au niveau régional.",
+    corps: "Transport régional, par train ou par car, organisé par la région, qui décide des dessertes et des tarifs. En Île-de-France, les trains régionaux portent le nom de Transilien.",
   },
   ccas: {
     titre: "CCAS (centre communal d'action sociale)",
@@ -376,7 +376,7 @@ export const GLOSSAIRE = {
   },
   fctva: {
     titre: "FCTVA (fonds de compensation pour la TVA)",
-    corps: "Remboursement d'une partie de la TVA payée par les collectivités sur leurs dépenses d'investissement. Il est versé par l'État.",
+    corps: "Aide de l'État aux collectivités. Elle compense, à un taux fixe, la TVA payée sur leurs dépenses d'investissement et qu'elles ne peuvent pas récupérer autrement.",
   },
   sdis: {
     titre: "SDIS (service départemental d'incendie et de secours)",
@@ -384,7 +384,7 @@ export const GLOSSAIRE = {
   },
   plh: {
     titre: "PLH (programme local de l'habitat)",
-    corps: "Document par lequel une intercommunalité programme la construction et la rénovation de logements sur son territoire, pour plusieurs années.",
+    corps: "Document par lequel une intercommunalité programme sa politique du logement : logements à construire, amélioration du parc existant, réponses aux personnes mal logées.",
   },
   scot: {
     titre: "SCOT (schéma de cohérence territoriale)",
@@ -399,58 +399,58 @@ export const GLOSSAIRE = {
      Le sigle LFI et le sigle EPR ont aussi un autre sens : la définition le dit. */
   ps: {
     titre: "PS (Parti socialiste)",
-    corps: "Parti politique français fondé en 1969 pour succéder à la SFIO. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   lr: {
     titre: "LR (Les Républicains)",
-    corps: "Parti politique français fondé en 2002 sous le nom d'UMP, et renommé Les Républicains en 2015. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   rn: {
     titre: "RN (Rassemblement national)",
-    corps: "Parti politique français fondé en 1972 sous le nom de Front national, et renommé Rassemblement national en 2018. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   lfi: {
     titre: "LFI (La France insoumise)",
-    corps: "Mouvement politique français créé en 2016. Le sigle LFI désigne aussi, dans le budget de l'État, la loi de finances initiale : le contexte indique lequel est visé.",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ». Le sigle LFI désigne aussi, dans le budget de l'État, la loi de finances initiale : le contexte indique lequel est visé.",
   },
   eelv: {
     titre: "EELV (Europe Écologie Les Verts)",
-    corps: "Parti politique français né en novembre 2010 de la transformation de la coalition Europe Écologie, lancée en 2008, avec Les Verts. Il s'appelle Les Écologistes depuis le 14 octobre 2023.",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Elle y figure aussi sous le nom « Les Écologistes ». Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   epr: {
     titre: "EPR (Ensemble pour la République)",
-    corps: "Sigle du groupe parlementaire « Ensemble pour la République » à l'Assemblée nationale, formé le 18 juillet 2024, au début de la 17e législature. Sous la législature précédente, le groupe correspondant s'appelait Renaissance. Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ». Le sigle EPR désigne aussi, dans un autre domaine, un type de réacteur nucléaire : le contexte indique lequel est visé.",
+    corps: "Sigle du groupe parlementaire « Ensemble pour la République » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ». Le sigle EPR désigne aussi, dans un autre domaine, un type de réacteur nucléaire : le contexte indique lequel est visé.",
   },
   pcf: {
     titre: "PCF (Parti communiste français)",
-    corps: "Parti politique français fondé en 1920 au congrès de Tours, à la suite d'une scission de la SFIO. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   modem: {
     titre: "MoDem (Mouvement démocrate)",
-    corps: "Parti politique français créé en 2007. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   /* SIGLES DE GROUPES DE L'ASSEMBLEE (30/10/2026, sprint v10, bloc F). Verifies sur
      datan.fr (pages des groupes de la 17e legislature) le 30/10/2026. Meme regle : nom,
      date de formation, nom precedent ; aucun qualificatif, aucun dirigeant. */
   hor: {
     titre: "HOR (Horizons & Indépendants)",
-    corps: "Sigle du groupe parlementaire « Horizons & Indépendants » à l'Assemblée nationale, formé le 18 juillet 2024 (17e législature). Sous la législature précédente, il s'appelait « Horizons et apparentés ». Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Sigle du groupe parlementaire « Horizons & Indépendants » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   dem: {
     titre: "DEM (Les Démocrates)",
-    corps: "Sigle du groupe parlementaire « Les Démocrates » à l'Assemblée nationale, formé le 18 juillet 2024 (17e législature). Sous la législature précédente, il s'appelait « Démocrate (MoDem et Indépendants) ». Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Sigle du groupe parlementaire « Les Démocrates » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   gdr: {
     titre: "GDR (Gauche démocrate et républicaine)",
-    corps: "Sigle du groupe parlementaire « Gauche démocrate et républicaine » à l'Assemblée nationale, formé pour la 17e législature le 18 juillet 2024. Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Sigle du groupe parlementaire « Gauche démocrate et républicaine » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   liot: {
     titre: "LIOT (Libertés, indépendants, outre-mer et territoires)",
-    corps: "Sigle du groupe parlementaire « Libertés, indépendants, outre-mer et territoires » à l'Assemblée nationale, formé pour la 17e législature le 18 juillet 2024. Un groupe du même nom existait sous la législature précédente. Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Sigle du groupe parlementaire « Libertés, indépendants, outre-mer et territoires » à l'Assemblée nationale (17e législature). Un groupe et un parti sont deux choses différentes : voir « Groupe parlementaire ».",
   },
   udi: {
     titre: "UDI (Union des démocrates et indépendants)",
-    corps: "Parti politique français créé en 2012, né d'une union de formations du centre et de la droite. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
+    corps: "Formation politique française. La commission des comptes de campagne et des financements politiques (CNCCFP) publie ses comptes chaque année. Un parti et un groupe parlementaire sont deux choses différentes : voir « Groupe parlementaire ».",
   },
 };
 
