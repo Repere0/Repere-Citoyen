@@ -49,6 +49,7 @@ export const REGISTRE = [
 /* Servis, mais sans délai de collecte : la raison est écrite. Un fichier servi qui n'est ni ici ni au registre fait échouer un test. */
 export const SANS_DELAI = {
   "index.json": "sommaire des autres familles", "empreintes.json": "contrôle technique des fichiers", "etat-donnees.json": "ce tableau",
+  "_lineage.json": "provenance de chaque famille, écrite par scripts/lignage.mjs",
   "publication.json": "heure de la dernière collecte, écrite à la mise en ligne",
   "couverture-idf.json": "refait à chaque publication à partir des autres familles",
   "evenements.json": "fil éditorial, relu à la main", "resumes-clairs.json": "textes relus à la main",
@@ -64,11 +65,11 @@ const jourDe = d => {
 const JOURNAL = { circonscriptions: "circos_min", deputes: "organes_an", scrutins: "scrutins_an" };
 
 /* `lire(fichier)` rend l'objet, ou lève ENOENT. `volume(prefixes)` rend { fichiers, octets }. */
-export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
+export function etatDonnees({ lire, volume, journal = null, anomalies = {}, aujourdhui }) {
   const essayer = f => { try { return { o: lire(f) }; } catch (e) { return { erreur: e.code === "ENOENT" ? "absente de cette publication" : "fichier illisible" }; } };
   const ix = essayer("index.json");
   const familles = REGISTRE.map(({ cle, nom, de, delai, delai_source = null, sources_multiples, ou }) => {
-    const base = { cle, nom, delai, delai_source, sources_multiples, volume: volume(ou) };
+    const base = { cle, nom, delai, delai_source, sources_multiples, volume: volume(ou), ...(anomalies[cle] ? { anomalie: anomalies[cle] } : {}) };
     const lu = de.index ? { o: ix.o?.sources?.[de.index] || null, erreur: ix.erreur || (ix.o?.sources?.[de.index] ? null : "absente de cette publication") } : essayer(de.fichier);
     if (lu.erreur || !lu.o) return { ...base, producteur: null, licence: null, url: null, source: null, releve: null, absente: lu.erreur || "fichier vide" };
     const o = lu.o;
@@ -105,7 +106,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const tous = []; const parcourir = r => { for (const x of fs.readdirSync(path.join(d, r), { withFileTypes: true })) { const c = r ? `${r}/${x.name}` : x.name; if (x.isDirectory()) parcourir(c); else if (c.endsWith(".json")) tous.push([c, fs.statSync(path.join(d, c)).size]); } }; parcourir("");
   const volume = ou => tous.filter(([c]) => ou.some(p => (p.endsWith("/") ? c.startsWith(p) : c === p))).reduce((a, [, n]) => ({ fichiers: a.fichiers + 1, octets: a.octets + n }), { fichiers: 0, octets: 0 });
   let journal = null; try { journal = JSON.parse(fs.readFileSync(path.join(ici, "../../data/journal_collecte.json"), "utf8")); } catch { /* sans journal : la date manque et se dit */ }
-  const e = etatDonnees({ lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, aujourdhui });
+  /* Les anomalies de volume, seulement si le fichier de provenance est du jour. */
+  let anomalies = {}; try { const l = JSON.parse(fs.readFileSync(path.join(d, "_lineage.json"), "utf8")); if (l.genere_le === aujourdhui) anomalies = Object.fromEntries(Object.entries(l.familles).map(([c, f]) => [c, f.anomalie])); } catch { /* sans lui : aucun signal */ }
+  const e = etatDonnees({ lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, anomalies, aujourdhui });
   fs.writeFileSync(path.join(d, "etat-donnees.json"), JSON.stringify(e));
   const t = resume(e); console.log(t);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${t}\n`);

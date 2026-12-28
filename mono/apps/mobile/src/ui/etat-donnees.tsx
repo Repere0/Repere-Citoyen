@@ -12,7 +12,7 @@ import { router } from "expo-router";
 import { LienFleche } from "./liens-premium";
 import { enfonce } from "./mouvement";
 
-type Famille = { cle: string; nom: string; producteur: string | null; licence: string | null; url: string | null; source: string | null; releve: string | null; delai: number; volume: { fichiers: number; octets: number } };
+type Famille = { cle: string; nom: string; producteur: string | null; licence: string | null; url: string | null; source: string | null; releve: string | null; delai: number; volume: { fichiers: number; octets: number }; anomalie?: string | null };
 type Etat = { genere_le: string; familles: Famille[] };
 type Statut = keyof typeof LIBELLE_STATUT;
 const taille = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} Mo` : `${Math.max(1, Math.round(n / 1e3))} Ko`);
@@ -37,6 +37,7 @@ export function EtatDonnees() {
       {visibles.map(l => (
         <View key={l.cle} testID="etat-famille" style={{ gap: PAS, paddingTop: PAS * 3, marginTop: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait }}>
           <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]}>{l.nom}</Text>
+          {l.anomalie ? <Text testID="etat-anomalie" style={[TYPO.note, { alignSelf: "flex-start", borderWidth: 1, borderColor: couleurs.encre, borderRadius: PAS * 2, paddingHorizontal: PAS * 2 }]}>Anomalie</Text> : null}
           <Text style={TYPO.note}>{LIBELLE_STATUT[l.statut]}{l.raisons.length ? ` : ${l.raisons.join(" ; ")}` : ""}.</Text>
           <Text style={TYPO.note}>{l.releve ? `Relevée le ${dateFr(l.releve)}` : "Date du relevé inconnue"}, délai de {l.delai} jours. {l.source ? `Édition de la source : ${dateFr(l.source)}.` : "La source ne publie pas de date d'édition que Repère lise."}</Text>
           <Text style={TYPO.note}>{l.producteur || "Producteur non écrit"} · licence : {l.licence || "non écrite"}{l.volume.fichiers ? ` · ${l.volume.fichiers.toLocaleString("fr-FR")} fichier${l.volume.fichiers > 1 ? "s" : ""}, ${taille(l.volume.octets)}` : ""}</Text>

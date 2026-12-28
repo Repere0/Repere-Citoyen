@@ -1,0 +1,38 @@
+name: Audit des dependances
+
+# 28/12/2026 (porteur) : la revue des dependances (dependency-review.yml) ne voit que les paquets AJOUTES par une PR ;
+# une faille publiee plus tard sur un paquet deja la passait inapercue. Ici : chaque PR, chaque arrivee sur main (donc
+# chaque collecte du matin, enregistree par l'App), et chaque lundi. Lecture seule, aucun paquet installe, aucun secret.
+# Rouge pour une faille critique seulement ; les autres sont signalees (outils/audit_dependances.mjs).
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Interroger le registre des failles (npm, pnpm)
+        # Un code non nul veut dire « des failles existent » : c'est l'etape suivante qui juge le rapport.
+        run: |
+          (cd mono/apps/mobile && npm audit --package-lock-only --json > "$RUNNER_TEMP/mobile.json") || true
+          corepack enable pnpm
+          (cd mono && pnpm audit --json > "$RUNNER_TEMP/mono.json") || true
+
+      - name: Juger les rapports
+        run: node outils/audit_dependances.mjs "application (npm)" "$RUNNER_TEMP/mobile.json" "monorepo (pnpm)" "$RUNNER_TEMP/mono.json"
