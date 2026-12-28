@@ -142,3 +142,5 @@ Recommandation du porteur suivie : l'étape 1 est prête à relire, l'étape 2 a
 - **À relire sur place** : licences de l'Assemblée, des travaux du Sénat et des données du paquet « découpage administratif ».
 - **BANATIC** : la fiche a changé le 27/12, au lendemain de notre relevé. Comparer les deux éditions.
 - **Pages sources** : aucun contrôle ne vérifie qu'elles existent encore. `outils/verifier_liens.py` sait le faire pour les mairies : l'étendre.
+- **L'épreuve ne joue pas la garde du bot.** Le 28/12, une PR verte a fait échouer la collecte suivante : une copie découpée n'avait pas été
+  régénérée, et le bot a refusé le chemin (corrigé dans la #335). Rejouer `garde-commit-bot.mjs` à la fin de l'épreuve, pour le voir avant la fusion.
