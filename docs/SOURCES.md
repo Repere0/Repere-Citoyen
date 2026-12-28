@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-49 sources : 43 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
+50 sources : 44 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -22,6 +22,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Démarches de l'État (« Vos démarches essentielles ») | Direction interministérielle du numérique (DINUM) | Licence ouverte 2.0 | trimestrielle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-la-qualite-des-demarches-en-ligne |
 | Découpage administratif | Etalab, DGCL, Insee | Licence ouverte | annuelle | Intégrée | https://www.npmjs.com/package/@etalab/decoupage-administratif |
 | Délibérations de Grand Paris Seine Ouest (conseil de territoire) | Grand Paris Seine Ouest (data.gouv.fr) | Licence Ouverte | à chaque conseil (jeu mis à jour le 15 décembre 2026) | Intégrée | https://www.data.gouv.fr/datasets/deliberations-du-conseil-de-territoire |
+| Page d'un parlementaire à la HATVP (adresse seule) | HATVP | Licence Ouverte | continue | Intégrée | https://www.data.gouv.fr/datasets/liste-des-responsables-publics-ayant-effectue-des-declarations-de-situation-patrimoniale-et-dinterets |
 | Taux de chômage au sens du recensement | Insee (via data.gouv.fr) | ODbL (relecture juridique en cours) | annuelle (2012, 2017, 2023) | Intégrée | https://www.data.gouv.fr/datasets/taux-de-chomage-au-sens-du-recensement |
 | Base officielle des codes postaux | La Poste | Licence ouverte (à vérifier) | à chaque mise à jour | Intégrée | https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux |
 | Délibérations de Grigny | Mairie de Grigny (Opendatasoft) | Domaine public | à chaque conseil | Intégrée | https://grigny91-grandparissud.opendatasoft.com |
@@ -60,7 +61,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 
 ## Décisions de collecte
 
-- **HATVP** : donnée disponible mais non collectée par décision (invariant 8 : jamais le patrimoine d'un élu). À réévaluer en V2 après ADR spécifique. (Porteur, 15/12/2026.)
+- **HATVP** : seule l'adresse de la page officielle d'un député ou d'un sénateur est collectée (ADR 0047). Le contenu des déclarations reste refusé (invariant 8 : jamais le patrimoine d'un élu). (Porteur, 28/12/2026.)
 - **Subventions des communes aux associations** : données hétérogènes, non collectées. À évaluer en V2. Pour la V1, les projets aidés suffisent. (Porteur, 15/12/2026.)
 - **Marchés publics** : reporté. Il faut un pipeline d'agrégation : les données brutes sont trop volumineuses. (Porteur, 15/12/2026.)
 - **Taux de chômage au sens du recensement (Insee, ODbL)** : collecté et affiché, **pas suspendu** (porteur, 15/12/2026). La licence est en **cours de relecture juridique**.

@@ -471,6 +471,10 @@ rm -rf site_engendre
   # travaux du Senat : un rapport qui y est deja n'est pas repete (numero officiel). Reseau requis. Non bloquant.
   node scripts/collecte-rapports-publics.mjs ./data \
     || garder rapports-publics ./data
+  # HATVP (28/12/2026, ADR 0047) - l'adresse de la page officielle d'un depute ou d'un senateur, rien d'autre. Apres deputes.json et
+  # senateurs.json, qu'il lit. Reseau requis. Non bloquant.
+  node scripts/collecte-hatvp.mjs ./data \
+    || garder hatvp ./data
   # RESUMES « EN CLAIR » (12/11/2026) - hors ligne : publie les seuls resumes valides par le porteur
   # (data/resumes/*.json), recontroles contre leur texte officiel. Un resume valide qui ne passe plus n'est pas
   # publie, et l'etape avertit.
@@ -556,14 +560,21 @@ rm -rf site_engendre
   # COUVERTURE (24/12/2026, porteur, Bloc 3) : ce que Repere a pour chaque commune, relu dans les fichiers a publier.
   node scripts/couverture-idf.mjs ./data \
     || avertir "couverture des communes non refaite - la publication continue"
+  # 28/12/2026 : provenance et volume de chaque famille, dans un fichier a cote des donnees. Ne bloque jamais.
+  node scripts/lignage.mjs ./data \
+    || avertir "provenance des donnees non ecrite (_lineage.json) - la publication continue"
   node scripts/etat-donnees.mjs ./data \
     || avertir "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run"
   npx playwright install --with-deps chromium
+  debut_construction=$SECONDS
   pnpm build
+  echo "- Construction du site : $((SECONDS - debut_construction)) s" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 )
 cp -r mono/apps/web/dist site_engendre
 # 26/12/2026 (porteur) : l'ancien site n'est plus publie. Netlify garde /data/ ; le reste mene au site actuel (301).
 node mono/scripts/ancien-site.mjs site_engendre
+# COUTS (28/12/2026, porteur) : poids de ce qui est publie, dans le bilan du run. Rien ne bloque.
+echo "- Poids publie : $(du -sm site_engendre | cut -f1) Mo, $(find site_engendre -type f | wc -l) fichiers ; chaine lancee depuis $SECONDS s" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 echo "site engendre depuis mono/ : $(find site_engendre -type f | wc -l) fichiers, $(du -sh site_engendre | cut -f1)"
 
 # ------------------------------------------------------------ 6. eprouver
