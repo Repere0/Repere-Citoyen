@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#331](https://github.com/Repere0/Repere-Citoyen/pull/331) Budget du département et de la région : les comptes publiés ont leur écran
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
@@ -28,7 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`0fd95a7`](https://github.com/Repere0/Repere-Citoyen/commit/0fd95a72f0efde6f2049431e808845053163c1ee) 2026-12-28 — Merge pull request #331 from Repere0/feat/ai-workshop
+- [`1703314`](https://github.com/Repere0/Repere-Citoyen/commit/1703314e6de286c9c37f17a9ed1cdde91bf12e4d) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`0c9127b`](https://github.com/Repere0/Repere-Citoyen/commit/0c9127b78f0bdbc7a3103b36dee5f0fcf913459b) 2026-12-28 — Collecte du 28/12/2026
+- [`6552ffc`](https://github.com/Repere0/Repere-Citoyen/commit/6552ffc5fcbda185a3ecd61dba6bfd23b2975e4b) 2026-12-28 — Budget du département et de la région : corrections des relectures
+- [`f939236`](https://github.com/Repere0/Repere-Citoyen/commit/f939236ea6d97485dd508eb1678d1801c7e1c6fc) 2026-12-28 — Budget du département et de la région : les comptes publiés ont enfin leur écran
 - [`e76d790`](https://github.com/Repere0/Repere-Citoyen/commit/e76d790abbd7b2cd463f0a34b88b90edbd75f5d3) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`27a05e7`](https://github.com/Repere0/Repere-Citoyen/commit/27a05e7e39a245f6c705dd8554c825fbc57fb779) 2026-12-28 — Merge pull request #330 from Repere0/feat/ai-workshop
 - [`02b94b2`](https://github.com/Repere0/Repere-Citoyen/commit/02b94b2051a9f8b6673ea62ef5a7f8f591f03ba5) 2026-12-28 — Rapports publics : le test côté lecteur ne bloque plus la collecte
@@ -39,8 +42,4 @@ genere: true
 - [`debc6a0`](https://github.com/Repere0/Repere-Citoyen/commit/debc6a0a76b5d9a55e76161f76e0229603287321) 2026-12-28 — Merge pull request #329 from Repere0/feat/ai-workshop
 - [`3ea6c20`](https://github.com/Repere0/Repere-Citoyen/commit/3ea6c2093bd83cd57402b29dbd26b2221ff9c166) 2026-12-28 — Ancien site : le dictionnaire ne part plus avec le premier écran
 - [`edeaf49`](https://github.com/Repere0/Repere-Citoyen/commit/edeaf497536c32d88461a3cb6491d7fcfa4eb1d2) 2026-12-28 — Dictionnaire : une entrée à part pour les groupes RN et LFI-NFP
-- [`e8ffad2`](https://github.com/Repere0/Repere-Citoyen/commit/e8ffad20efd071b5a7299ebe8da555f4152a3620) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/ai-workshop
-- [`9641d00`](https://github.com/Repere0/Repere-Citoyen/commit/9641d006086fe39feac96e032d76db9d246b1af3) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`61cc740`](https://github.com/Repere0/Repere-Citoyen/commit/61cc7403ce9c942e5ec1f5dbd4adf71d4d5bc94f) 2026-12-28 — Merge pull request #328 from Repere0/feat/ai-workshop
-- [`0f6b0a3`](https://github.com/Repere0/Repere-Citoyen/commit/0f6b0a33fc144152c54d41c959f492c36be5e5a1) 2026-12-28 — Dictionnaire : les onze groupes de l'Assemblée, et aucun parti en mot du jour
 
