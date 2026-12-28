@@ -32,6 +32,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6e2304b`](https://github.com/Repere0/Repere-Citoyen/commit/6e2304b0c3436d2ddd536835cfc773a36aff0517) 2026-12-28 — Collecte du 28/12/2026
+- [`291ee26`](https://github.com/Repere0/Repere-Citoyen/commit/291ee26c1b5140b9576bd304d34f38e030b31b64) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`bbeb1e6`](https://github.com/Repere0/Repere-Citoyen/commit/bbeb1e6a2ddf40c485903be9465ce633b50bfa43) 2026-12-28 — Merge pull request #335 from Repere0/feat/ai-workshop
 - [`0d64cdd`](https://github.com/Repere0/Repere-Citoyen/commit/0d64cdd536de971ddb72766d69c2d9810d468681) 2026-12-28 — Collecte : la copie découpée du Répertoire porte aussi la bonne licence
 - [`9d0dc40`](https://github.com/Repere0/Repere-Citoyen/commit/9d0dc40aeb8e3f8f4c3ab74f05249e1923910ce5) 2026-12-28 — HATVP : lien externe sans soulignement, comme les autres
@@ -45,6 +47,4 @@ genere: true
 - [`b56c6be`](https://github.com/Repere0/Repere-Citoyen/commit/b56c6befdda71989df6c1c301f33c64d502e3f48) 2026-12-28 — Provenance : une famille disparue se signale, une anomalie ne dit plus « en retard »
 - [`756c2cc`](https://github.com/Repere0/Repere-Citoyen/commit/756c2cc46db0e35e11e0e83d38a37cb8825a5672) 2026-12-28 — Provenance par famille, anomalies de volume, audit des dépendances, coûts dans le bilan
 - [`42356ef`](https://github.com/Repere0/Repere-Citoyen/commit/42356ef6dc455037d3f4dc17ab3d32f3169f4f93) 2026-12-28 — Catalogue par famille et contrats des sources critiques
-- [`822032b`](https://github.com/Repere0/Repere-Citoyen/commit/822032bd1ee24ecb3e88094f0bb074c15a7bc83c) 2026-12-28 — Merge pull request #332 from Repere0/feat/ai-workshop
-- [`22074a3`](https://github.com/Repere0/Repere-Citoyen/commit/22074a3741ff8f5fb8052805b6d1fd50d5edb985) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 
