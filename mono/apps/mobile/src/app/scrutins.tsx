@@ -538,7 +538,7 @@ export default function Scrutins() {
      carrousel horizontal). Ouverte, une question montre d'abord la Question, avec le nom du député, puis la Réponse. */
   const questionsBureau = !qagIndex ? (
     qagCharge ? (
-      <Vide titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
+      <Vide panne titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
         corps="Repère les republie chaque jour ; elles restent consultables sur le site officiel."
         lien={{ texte: "Voir la source des questions (Assemblée nationale)", url: "https://data.assemblee-nationale.fr/questions/questions-au-gouvernement" }} />
     ) : <SquelettesListe n={3} hauteur={88} />
@@ -639,7 +639,7 @@ export default function Scrutins() {
             <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{PHRASE_DEUX_CHAMBRES}</Text>
             <Text style={TYPO.micro}>Constitution, article 45.</Text>
           </View>
-          <Hemicycle largeurMax={LARGEUR_HEMICYCLE_BUREAU} siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
+          <Hemicycle largeurMax={LARGEUR_HEMICYCLE_BUREAU} siVide={<Vide panne icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
             corps="Repère dessine l'hémicycle d'après la liste officielle des groupes de l'Assemblée ; elle n'a pas pu être chargée cette fois-ci."
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
@@ -647,7 +647,7 @@ export default function Scrutins() {
           <View ref={panneauVotes} style={{ marginBottom: -PAS * 4 }} />
           {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
-            <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
+            <Vide panne icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )
@@ -706,7 +706,7 @@ export default function Scrutins() {
         !qagIndex ? (
           /* Avant le 11/11/2026 : « Chargement » restait affiché pour toujours quand le relevé n'arrivait pas. */
           qagCharge ? (
-            <Vide titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
+            <Vide panne titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
               corps="Repère les republie chaque jour ; elles restent consultables sur le site officiel."
               lien={{ texte: "Voir la source des questions (Assemblée nationale)", url: "https://data.assemblee-nationale.fr/questions/questions-au-gouvernement" }} />
           ) : <SquelettesListe n={3} hauteur={88} />
@@ -779,7 +779,7 @@ export default function Scrutins() {
       ) : mode === "qe" ? null : (
         !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
-            <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
+            <Vide panne icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )

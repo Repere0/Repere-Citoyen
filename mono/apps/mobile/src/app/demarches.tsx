@@ -47,7 +47,7 @@ export default function Demarches() {
       <Question etiquette="Services publics" question="Démarches de l'État (DINUM)"
         sous="La liste publiée par la DINUM, avec les adresses officielles. Repère ne vous connecte à rien." />
       {!releve ? (charge ? (
-        <Vide titre="La liste des démarches n'est pas encore sur cet appareil." corps="Repère la reprend de la Direction interministérielle du numérique ; elle reste consultable sur le site officiel."
+        <Vide panne titre="La liste des démarches n'est pas encore sur cet appareil." corps="Repère la reprend de la Direction interministérielle du numérique ; elle reste consultable sur le site officiel."
           lien={{ texte: "Voir la liste sur data.gouv.fr", url: URL_SOURCE }} />
       ) : <SquelettesListe n={4} hauteur={72} />) : (
         <>

@@ -11,3 +11,8 @@ export function lienSur(url) {
   if (p.protocol === "mailto:") return /^mailto:[^@\s]+@[^@\s]+/.test(u) ? u : null;
   return null;
 }
+
+/* 28/12/2026 (porteur) : un PDF se dit avant de s'ouvrir. L'adresse seule en décide ; un PDF servi sans « .pdf » n'est pas reconnu. */
+export function mentionPdf(url) {
+  try { return /\.pdf$/i.test(new URL(String(url)).pathname) ? " (PDF)" : ""; } catch { return ""; }
+}

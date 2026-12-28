@@ -102,7 +102,7 @@ export default function Elu() {
   if (!choix && restauration === "aucune" && !sansCommune) return (
     <Page sansDate colonnes={false}>
       <Stack.Screen options={{ title: "Fiche" }} />
-      <Vide icone="location-outline" titre="Cette fiche s'ouvre avec sa commune." corps={`Le lien reçu ne la précise pas. Choisissez ${p.lieu ? "« " + p.lieu + " »" : "la commune"} depuis l'accueil, puis ouvrez « Qui décide ».`}
+      <Vide principal icone="location-outline" titre="Cette fiche s'ouvre avec sa commune." corps={`Le lien reçu ne la précise pas. Choisissez ${p.lieu ? "« " + p.lieu + " »" : "la commune"} depuis l'accueil, puis ouvrez « Qui décide ».`}
         action="Choisir une commune" onAction={() => router.replace("/")} />
     </Page>
   );

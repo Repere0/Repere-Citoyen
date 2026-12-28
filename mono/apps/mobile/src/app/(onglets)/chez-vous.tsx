@@ -247,7 +247,7 @@ export default function ChezVous() {
           {/* 3. A L'ASSEMBLEE NATIONALE — une position, jamais une presence ; une
              date, jamais « dernier » ; plusieurs circonscriptions, jamais UN depute. */}
           {!r.votesLus ? (
-            <Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} />
+            <Vide panne icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} />
           ) : !r.votesFiables ? (
             <Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_INCOHERENT)} />
           ) : vote ? (

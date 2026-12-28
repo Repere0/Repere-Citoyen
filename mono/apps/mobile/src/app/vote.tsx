@@ -61,7 +61,7 @@ export default function Vote() {
       const fonction = vote ? (deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)") : "Député", mot0 = fonction.toLowerCase();
       const un = fonction === "Députée" ? "une" : fonction === "Député" ? "un" : "un(e)";
       const entete = <Question etiquette={partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`} question={partagee ? `Qu'a voté ${un} ${mot0} de votre commune ?` : `Qu'a voté votre ${mot0} ?`} />;
-      if (!r.votesLus) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
+      if (!r.votesLus) return <Page>{entete}<Vide panne icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
       if (!r.votesFiables) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_INCOHERENT)} /></Page>;
       /* Un seul endroit décide du texte du vide : @repere/core (votesVides.js). */
       if (!vote) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(d.etatVote, { nom: d.nomCommune, releve: srcScrutins(d)?.releve, portee: d.srcScrutins && d.srcScrutins.portee })} /></Page>;

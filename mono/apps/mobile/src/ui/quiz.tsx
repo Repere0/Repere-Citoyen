@@ -18,6 +18,7 @@ import { COULEURS_QUIZ } from "../lib/palette";
 import { FILET, ACCENTS, CIBLE, ETAT, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { mentionPdf } from "../lib/lien-sur.js";
 import { enfonce, useMouvementReduit } from "./mouvement";
 import { niveauTitre } from "./titre";
 
@@ -71,9 +72,9 @@ export function ExplicationQuiz({ q, choix, dico = false }: { q: QuestionQuiz; c
       </Text>
       <Text style={TYPO.corps}>{q.explication}</Text>
       {q.reference ? (
-        <Pressable onPress={() => ouvrirLien(q.reference!.url)} accessibilityRole="link" testID="quiz-reference" accessibilityLabel={`Texte de référence : ${q.reference.texte}. Ouvrir le site officiel`}
+        <Pressable onPress={() => ouvrirLien(q.reference!.url)} accessibilityRole="link" testID="quiz-reference" accessibilityLabel={`Texte de référence : ${q.reference.texte}${mentionPdf(q.reference.url)}. Ouvrir le site officiel`}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-          <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {q.reference.texte}</Text>
+          <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {q.reference.texte}{mentionPdf(q.reference.url)}</Text>
         </Pressable>
       ) : null}
       {dico ? <Pressable onPress={() => router.push({ pathname: "/dictionnaire", params: { mot: q.cle } })} accessibilityRole="link" accessibilityLabel={`${q.titre} : ouvrir le dictionnaire`}

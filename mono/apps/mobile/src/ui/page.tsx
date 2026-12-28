@@ -98,7 +98,7 @@ export function AvecDonnees({ rendu }: { rendu: (r: Extract<EtatCommune, { pret:
   if (!choix && restauration === "echec") {
     return (
       <View style={[s.page, { paddingTop: PAS * 6 }]}>
-        <Vide icone="location-outline" titre="Repère n'a pas pu retrouver votre commune." corps="La liste des communes n'a pas pu être chargée. Vérifiez votre connexion, puis réessayez."
+        <Vide panne icone="location-outline" titre="Repère n'a pas pu retrouver votre commune." corps="La liste des communes n'a pas pu être chargée. Vérifiez votre connexion, puis réessayez."
           action="Réessayer" onAction={relancer} />
         <Bouton texte="Choisir une autre commune" onPress={() => router.replace("/")} discret />
       </View>
