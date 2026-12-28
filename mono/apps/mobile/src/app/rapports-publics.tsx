@@ -57,7 +57,7 @@ function Fiche({ x, ix, fermer }: { x: Rapport; ix: IndexRapports; fermer: () =>
     <Modal aria-label={`Rapport : ${x.t}`} visible animationType="slide" onRequestClose={fermer}>
       <View testID="fiche-rapport" style={{ flex: 1, backgroundColor: couleurs.sol, paddingTop: marges.top + PAS * 3, paddingBottom: marges.bottom }}>
         <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, gap: PAS * 3 }}>
-          <Text style={[TYPO.etiquette, { flex: 1 }]}>{typeLisible(x.k) || "Rapport"}</Text>
+          <Text style={[TYPO.etiquette, { flex: 1 }]}>{x.k?.map(typeLisible).join(", ") || "Rapport"}</Text>
           <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Fermer la fiche"
             style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
             <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -78,6 +78,8 @@ function Fiche({ x, ix, fermer }: { x: Rapport; ix: IndexRapports; fermer: () =>
   );
 }
 
+const nombreFr = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
+
 export default function RapportsPublics() {
   useTheme();
   const { bureau } = useBureau();
@@ -92,6 +94,8 @@ export default function RapportsPublics() {
   const [n, setN] = useState(PAR_PAGE);
   const [fiche, setFiche] = useState<Rapport | null>(null);
   const [feuille, setFeuille] = useState(false);
+  /* Retoucher une année qui n'est pas arrivée la redemande. */
+  const [essai, setEssai] = useState(0);
 
   useEffect(() => {
     let vivant = true;
@@ -103,9 +107,9 @@ export default function RapportsPublics() {
     let vivant = true; setEntrees(undefined);
     chargerRapportsPublics(String(annee)).then(r => { if (vivant) setEntrees((r.donnees as { entrees?: Rapport[] } | null)?.entrees || null); }).catch(() => { if (vivant) setEntrees(null); });
     return () => { vivant = false; };
-  }, [annee]);
+  }, [annee, essai]);
   /* Un type ou un éditeur absent de la nouvelle année mènerait à une liste vide : les deux se vident avec elle. */
-  const changerAnnee = (a: number) => { setAnnee(a); setType(null); setEditeur(null); setQEd(""); setN(PAR_PAGE); };
+  const changerAnnee = (a: number) => { setAnnee(a); if (a === annee && !entrees) setEssai(v => v + 1); setType(null); setEditeur(null); setQEd(""); setN(PAR_PAGE); };
   const visibles = useMemo(() => (entrees ? filtrerRapports(entrees, { q, origine, type, editeur }) : []), [entrees, q, origine, type, editeur]);
   const types = useMemo(() => (entrees ? typesDe(entrees) : []), [entrees]);
   const editeurs = useMemo(() => (entrees ? editeursPour(entrees, qEd) : []), [entrees, qEd]);
@@ -147,7 +151,7 @@ export default function RapportsPublics() {
     <Page colonnes={false}>
       <Stack.Screen options={{ title: "Rapports publics" }} />
       {titre}
-      <Rangee testID="origines-rapports">
+      <Rangee testID="origines-rapports" plie={bureau}>
         <Puce texte="Tous" on={!origine} onPress={() => { setOrigine(null); setN(PAR_PAGE); }} etiquette="Tous les rapports, toutes origines" />
         {ORIGINES.map(([c, l]) => <Puce key={c} texte={l} on={origine === c} onPress={() => { setOrigine(origine === c ? null : c); setN(PAR_PAGE); }} testID={`origine-${c}`} />)}
       </Rangee>
@@ -168,10 +172,9 @@ export default function RapportsPublics() {
           {editeur ? <Puce texte={`${editeur} ✕`} on onPress={() => setEditeur(null)} etiquette={`Retirer l'éditeur ${editeur}`} /> : null}
         </Rangee>
       ) : null}
-      {origine === "senat" && ix.deja_senat ? (
+      {(!origine || origine === "senat") && ix.deja_senat ? (
         <View testID="renvoi-senat">
-          <Text style={TYPO.note}>Les rapports du Sénat déjà présents dans « Travaux du Sénat » ne sont pas répétés ici.</Text>
-          <LienFleche icone="business-outline" texte="Les rapports, dans Travaux du Sénat" onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
+          <LienFleche icone="business-outline" texte={`${nombreFr(ix.deja_senat)} autres dans Travaux du Sénat`} etiquette={`${nombreFr(ix.deja_senat)} autres rapports du Sénat, toutes années : ouvrir Travaux du Sénat`} onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
         </View>
       ) : null}
       <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 8 } : undefined}>
@@ -195,7 +198,7 @@ export default function RapportsPublics() {
           )}
         </View>
       </View>
-      <Text style={TYPO.micro}>Tous les rapports du catalogue, du plus récent au plus ancien : Repère n'en choisit aucun. Le rangement par origine est fait par Repère d'après l'éditeur et les auteurs publiés.</Text>
+      <Text style={TYPO.micro}>{`Le catalogue de vie-publique.fr, du plus récent au plus ancien, sans sélection.${ix.deja_senat ? ` Déjà dans Travaux du Sénat (rapports et commissions d'enquête), donc non répétés ici : ${nombreFr(ix.deja_senat)}.` : ""}${ix.sans_date ? ` Sans date exploitable, donc écartés : ${nombreFr(ix.sans_date)}.` : ""}`} Le rangement par origine est fait par Repère d'après l'éditeur et les auteurs publiés.</Text>
       <Attribution ix={ix} testID="source-rapports" />
       <FeuilleFiltres visible={feuille} fermer={() => setFeuille(false)}>{filtres}</FeuilleFiltres>
       {fiche ? <Fiche x={fiche} ix={ix} fermer={() => setFiche(null)} /> : null}

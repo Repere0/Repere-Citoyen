@@ -15,6 +15,7 @@ export const FAMILLES = {
   "questions-gouvernement": ["questions-gouvernement-index.json", "questions-gouvernement/"],
   "scrutins": ["scrutins-index.json", "scrutins-details/", "scrutins-tranches/"],
   "rapports-deputes": ["rapports-deputes.json"],
+  "rapports-publics": ["rapports-publics/index.json", "rapports-publics/"],
 };
 const PUBLIEE = "https://repereapp.netlify.app/data";
 
@@ -29,7 +30,8 @@ export async function reprendre({ famille, sortie, manifeste, lire }) {
   if (faux.length) throw new Error(`${famille} : ${faux.length} fichier(s) différent(s) du manifeste, dont ${faux[0].chemin} ; rien n'est repris`);
   for (const o of ou) fs.rmSync(path.join(sortie, o), { recursive: true, force: true });
   for (const [c, t] of Object.entries(contenus)) { fs.mkdirSync(path.dirname(path.join(sortie, c)), { recursive: true }); fs.writeFileSync(path.join(sortie, c), t); }
-  return { fichiers: chemins.length, releve: JSON.parse(contenus[ou[0]].toString()).source?.releve_le || null };
+  const tete = JSON.parse(contenus[ou[0]].toString());
+  return { fichiers: chemins.length, releve: tete.source?.releve_le || tete.genere_le || null };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -661,7 +661,6 @@ export default function Scrutins() {
           côte à côte sans les comparer (invariant 3 : aucun rang, aucune note). */}
       <SegmentsStitch valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
         actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
-      <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
 
       {chambre === "senat" ? (
         <>
@@ -670,6 +669,7 @@ export default function Scrutins() {
             <Text style={TYPO.note}>348 sièges. Les sénateurs sont élus par environ 160 000 grands électeurs, par moitié tous les trois ans.</Text>
           </View>
           <PanneauSenat />
+          <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
         </>
       ) : (
       <>
@@ -686,6 +686,8 @@ export default function Scrutins() {
       <Onglets mode={mode} setMode={setMode} />
 
       {mode === "votes" ? <Hemicycle /> : null}
+      {/* 28/12/2026 : sous l'hémicycle, qui reste entier au premier écran d'un petit téléphone (hemicycle-577-web, 360 x 640). */}
+      <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
       {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : null}
 
       {mode === "qag" ? (

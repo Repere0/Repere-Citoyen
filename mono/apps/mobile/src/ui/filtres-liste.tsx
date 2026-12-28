@@ -16,7 +16,8 @@ export function Puce({ texte, on, onPress, etiquette, testID }: { texte: string;
     </Pressable>
   );
 }
-export const Rangee = ({ children, testID }: { children: React.ReactNode; testID?: string }) => (
+/* `plie` (ordinateur) : à la souris, une rangée qui défile cache ses dernières pastilles sans le dire ; elles passent à la ligne. */
+export const Rangee = ({ children, testID, plie = false }: { children: React.ReactNode; testID?: string; plie?: boolean }) => plie ? <View testID={testID} style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{children}</View> : (
   <ScrollView horizontal testID={testID} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }}>{children}</ScrollView>
 );
 export const Groupe = ({ titre, children, testID }: { titre: string; children: React.ReactNode; testID?: string }) => (

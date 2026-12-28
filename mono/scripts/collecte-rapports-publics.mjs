@@ -27,14 +27,18 @@ const liste = v => (Array.isArray(v) ? v : v ? [v] : []).map(net).filter(Boolean
 
 /* Le rangement par origine : un calcul de Repère sur l'éditeur et les auteurs publiés. Un rapport peut en avoir deux (Sénat et Assemblée). */
 const FAMILLES = [
-  ["an", /^assembl[ée]e nationale/i], ["senat", /^s[ée]nat(?![a-zé])/i], ["cdc", /^cour des comptes/i], ["inspection", /^inspection g[ée]n[ée]rale/i],
-  ["gouv", /^(minist[èe]re|premier ministre|pr[ée]sidence de la r[ée]publique|secr[ée]tariat d'[ée]tat)/i],
+  ["an", /^assembl[ée]e nationale/i], ["senat", /^s[ée]nat(?![a-zé])/i], ["cdc", /^cour des comptes/i], ["inspection", /^(inspection|conseil|contr[ôo]le) g[ée]n[ée]rale?(?![a-zé])/i],
+  ["gouv", /^(?:france\. )?(minist[èe]re|ministre|premier ministre|pr[ée]sidence de la r[ée]publique|secr[ée]tariat d'[ée]tat)/i],
 ];
 export function familles(noms) {
   const morceaux = noms.flatMap(n => n.split(" : ")), f = FAMILLES.filter(([, re]) => morceaux.some(m => re.test(m))).map(([c]) => c);
   return f.length ? f : ["autres"];
 }
-export const numeroSenat = url => /^https?:\/\/(?:www\.)?senat\.fr\/.*?\/([rl]\d{2}-\d+)/.exec(String(url ?? ""))?.[1] ?? null;
+/* Le numéro officiel, tome compris : « r19-535-2 » est un autre document que « r19-535 » ; le tome 1 est le rapport lui-même. */
+export function numeroSenat(url) {
+  const m = /^https?:\/\/(?:www\.)?senat\.fr\/.*\/([rl]\d{2}-\d+)(?:-(\d+))?/.exec(String(url ?? ""));
+  return m ? (m[2] && m[2] !== "1" ? `${m[1]}-${m[2]}` : m[1]) : null;
+}
 const jourPossible = (d, jour) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") && d >= "1945-01-01" && d <= jour;
 
 export function lireRapports(brut, { jour, dejaSenat = new Set() }) {
@@ -47,19 +51,19 @@ export function lireRapports(brut, { jour, dejaSenat = new Set() }) {
     const remise = !jourPossible(x.date_diffusion, jour), d = remise ? x.date_remise : x.date_diffusion;
     if (!jourPossible(d, jour)) { bilan.sansDate++; continue; }
     if (dejaSenat.has(numeroSenat(x.url_document))) { bilan.senat++; continue; }
-    const e = net(x.editeur), o = liste(x.auteur_moral).filter(a => a !== e), k = liste(x.type_rapport).map(v => v.replace(/[\s_]+/g, "_"))[0], h = liste(x.thematique), p = Number(x.pagination);
-    entrees.push({ t, d, ...(remise ? { r: 1 } : {}), ...(e ? { e } : {}), ...(o.length ? { o } : {}), ...(k ? { k } : {}), ...(h.length ? { h } : {}),
+    const e = net(x.editeur), o = liste(x.auteur_moral).filter(a => a !== e), k = [...new Set(liste(x.type_rapport).map(v => v.replace(/[\s_]+/g, "_")))], h = liste(x.thematique), p = Number(x.pagination);
+    entrees.push({ t, d, ...(remise ? { r: 1 } : {}), ...(e ? { e } : {}), ...(o.length ? { o } : {}), ...(k.length ? { k } : {}), ...(h.length ? { h } : {}),
       ...(Number.isInteger(p) && p > 0 ? { p } : {}), f: familles([e, ...o]), u: url.slice(NOTICE.length) });
   }
   return { entrees: entrees.sort((a, b) => b.d.localeCompare(a.d) || a.t.localeCompare(b.t, "fr")), bilan };
 }
 /* Un fichier par année ; le nombre écrit est celui des lignes du fichier. */
-export function decouper(entrees, { source, jour, senat }) {
+export function decouper(entrees, { source, jour, senat, sansDate = 0 }) {
   const par = new Map();
   for (const x of entrees) { const an = Math.max(PREMIERE, +x.d.slice(0, 4)); par.set(an, [...(par.get(an) || []), x]); }
   const annees = [...par.keys()].sort((a, b) => b - a), fichiers = {};
   for (const an of annees) fichiers[`rapports-publics/${an}.json`] = { v: 1, annee: an, entrees: par.get(an) };
-  fichiers["rapports-publics/index.json"] = { v: 1, genere_le: jour, source, premiere: PREMIERE, deja_senat: senat, annees };
+  fichiers["rapports-publics/index.json"] = { v: 1, genere_le: jour, source, premiere: PREMIERE, deja_senat: senat, sans_date: sansDate, annees };
   return fichiers;
 }
 /* Les numéros des rapports déjà publiés par Repère dans « Travaux du Sénat » (écrits juste avant par collecte-senat-travaux.mjs). */
@@ -83,9 +87,10 @@ async function principal() {
   const brut = local ? JSON.parse(fs.readFileSync(local, "utf8"))
     : await fetch(FICHIER, { headers: entete, signal: AbortSignal.timeout(600000) }).then(r => { if (!r.ok) throw new Error(`fichier : HTTP ${r.status}`); return r.json(); });
   const jour = jourParis(new Date()), dejaSenat = numerosDuSenat(sortie), { entrees, bilan } = lireRapports(brut, { jour, dejaSenat });
+  if (!dejaSenat.size) console.log("::warning::rapports publics : aucun rapport de Travaux du Sénat à rapprocher, les doublons restent");
   if (entrees.length < MINIMUM) throw new Error(`${entrees.length} rapports lisibles, ${MINIMUM} au moins attendus`);
   const source = { producteur: "Vie-publique.fr/DILA", licence: "Licence Ouverte 2.0", url: FICHIER, fichier: "vp_rapports.json", maj: jourParis(new Date(res.last_modified)) };
-  const fichiers = decouper(entrees, { source, jour, senat: bilan.senat });
+  const fichiers = decouper(entrees, { source, jour, senat: bilan.senat, sansDate: bilan.sansDate });
   fs.rmSync(path.join(sortie, "rapports-publics"), { recursive: true, force: true });
   fs.mkdirSync(path.join(sortie, "rapports-publics"), { recursive: true });
   let poids = 0;

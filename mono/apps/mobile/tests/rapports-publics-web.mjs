@@ -47,10 +47,11 @@ try {
   const p = await petites(page); ok(p.length === 0, "cibles de 44 px au moins : " + p.join(" | "));
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "rien ne déborde en largeur");
   const src = await page.getByTestId("source-rapports").innerText(); ok(ATTRIBUTION.every(x => src.includes(x)), "attribution complète sur l'écran : " + src);
+  ok(/non répétés ici : 1\./.test(await page.locator("body").innerText()), "le nombre de rapports non répétés est écrit");
   if (CAP) await page.screenshot({ path: `${CAP}/rapports-publics.png` });
   await page.getByTestId("voir-plus-rapports").click(); ok(await cartes.count() === 16, "« Voir plus » donne la suite");
   await page.getByTestId("origine-senat").click();
-  ok(await nombre() === "1 rapport, 2026" && await page.getByTestId("renvoi-senat").count() === 1, "filtre Sénat : une ligne, et le renvoi vers Travaux du Sénat");
+  ok(await nombre() === "1 rapport, 2026" && await page.getByTestId("renvoi-senat").count() === 1, "filtre Sénat : une ligne, et le nombre renvoyé vers Travaux du Sénat");
   await page.getByTestId("origine-senat").click(); await page.getByTestId("recherche-rapports").fill("hebergement");
   ok(await nombre() === "1 rapport, 2026", "recherche sans accent : une ligne");
   await cartes.first().getByRole("link").click(); await page.getByTestId("fiche-rapport").waitFor();
@@ -70,6 +71,14 @@ try {
   ok(await pc.page.getByTestId("filtres-colonne").count() === 1 && await pc.page.getByTestId("ouvrir-filtres").count() === 0, "ordinateur : les filtres sont en colonne");
   if (CAP) await pc.page.screenshot({ path: `${CAP}/rapports-publics-pc.png` });
   await pc.ctx.close();
+  const moyen = await ouvrir({ largeur: 1024 }); await moyen.page.getByTestId("carte-rapport").first().waitFor({ timeout: 20000 });
+  const bord = await moyen.page.getByTestId("origine-autres").evaluate(e => e.getBoundingClientRect().right);
+  ok(bord <= 1024 - 16, `1 024 px : la dernière origine est entière (bord à ${Math.round(bord)} px)`); await moyen.ctx.close();
+  let coupe = true; const pan = await ouvrir();
+  await pan.page.route("**/data/rapports-publics/2025.json*", x => (coupe ? x.abort() : x.fallback()));
+  const an25 = async () => { await pan.page.getByTestId("ouvrir-filtres").click(); await pan.page.getByRole("button", { name: "Année : 2025" }).click(); await pan.page.getByTestId("voir-resultats").click(); await pan.page.waitForTimeout(900); };
+  await an25(); ok(/n'est pas encore sur cet appareil/.test(await pan.page.locator("body").innerText()), "une année qui n'arrive pas : l'écran le dit");
+  coupe = false; await an25(); ok(await pan.page.getByTestId("carte-rapport").count() === 1, "réseau revenu : retoucher l'année la redemande"); await pan.ctx.close();
   const vide = await ouvrir({ sans: true }); await vide.page.waitForTimeout(1500);
   ok(/ne sont pas encore sur cet appareil/.test(await vide.page.locator("body").innerText()), "sans données : l'écran le dit et renvoie au site officiel"); await vide.ctx.close();
 } finally { await nav.close(); }

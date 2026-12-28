@@ -470,7 +470,7 @@ rm -rf site_engendre
   # RAPPORTS PUBLICS (28/12/2026) - Vie-publique.fr/DILA, Licence Ouverte 2.0, 83 Mo lus, un fichier par annee ecrit. Apres les
   # travaux du Senat : un rapport qui y est deja n'est pas repete (numero officiel). Reseau requis. Non bloquant.
   node scripts/collecte-rapports-publics.mjs ./data \
-    || avertir "rapports publics non collectes (echanges.dila.gouv.fr) - l'ecran dira que la liste n'est pas la"
+    || garder rapports-publics ./data
   # RESUMES « EN CLAIR » (12/11/2026) - hors ligne : publie les seuls resumes valides par le porteur
   # (data/resumes/*.json), recontroles contre leur texte officiel. Un resume valide qui ne passe plus n'est pas
   # publie, et l'etape avertit.
