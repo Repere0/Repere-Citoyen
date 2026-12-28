@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#332](https://github.com/Repere0/Repere-Citoyen/pull/332) Sources : la bonne licence du Répertoire des élus, et un lien qui s'ouvre
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
@@ -28,8 +27,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`822032b`](https://github.com/Repere0/Repere-Citoyen/commit/822032bd1ee24ecb3e88094f0bb074c15a7bc83c) 2026-12-28 — Merge pull request #332 from Repere0/feat/ai-workshop
+- [`22074a3`](https://github.com/Repere0/Repere-Citoyen/commit/22074a3741ff8f5fb8052805b6d1fd50d5edb985) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`4ebd932`](https://github.com/Repere0/Repere-Citoyen/commit/4ebd932abe376335a03477cc6623cf031a0419fd) 2026-12-28 — Collecte du 28/12/2026
 - [`1d0086c`](https://github.com/Repere0/Repere-Citoyen/commit/1d0086c7cf69638a342a9f352efb587d49320628) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`30cf5c1`](https://github.com/Repere0/Repere-Citoyen/commit/30cf5c11afa4f7cfeb226f6ce5759c93e7d895ec) 2026-12-28 — Sources : la licence du Répertoire des élus et le lien des circonscriptions disent vrai
 - [`0fd95a7`](https://github.com/Repere0/Repere-Citoyen/commit/0fd95a72f0efde6f2049431e808845053163c1ee) 2026-12-28 — Merge pull request #331 from Repere0/feat/ai-workshop
 - [`1703314`](https://github.com/Repere0/Repere-Citoyen/commit/1703314e6de286c9c37f17a9ed1cdde91bf12e4d) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`0c9127b`](https://github.com/Repere0/Repere-Citoyen/commit/0c9127b78f0bdbc7a3103b36dee5f0fcf913459b) 2026-12-28 — Collecte du 28/12/2026
@@ -40,7 +42,4 @@ genere: true
 - [`02b94b2`](https://github.com/Repere0/Repere-Citoyen/commit/02b94b2051a9f8b6673ea62ef5a7f8f591f03ba5) 2026-12-28 — Rapports publics : le test côté lecteur ne bloque plus la collecte
 - [`8d2f98a`](https://github.com/Repere0/Repere-Citoyen/commit/8d2f98a92af457221e2862e3018107da87963447) 2026-12-28 — Rapports publics : une phrase de lecture en tête
 - [`d04b90d`](https://github.com/Repere0/Repere-Citoyen/commit/d04b90db08dc90bff568084b390d3ad86734c32f) 2026-12-28 — Rapports publics : corrections de la relecture et de la CI
-- [`b4af770`](https://github.com/Repere0/Repere-Citoyen/commit/b4af770fe2d2c734207e952aab3dd488748ed08c) 2026-12-28 — Rapports publics : le catalogue de vie-publique.fr, année par année
-- [`9bff001`](https://github.com/Repere0/Repere-Citoyen/commit/9bff001d73a7d964c279f0387eecf344cbaa5c34) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`debc6a0`](https://github.com/Repere0/Repere-Citoyen/commit/debc6a0a76b5d9a55e76161f76e0229603287321) 2026-12-28 — Merge pull request #329 from Repere0/feat/ai-workshop
 
