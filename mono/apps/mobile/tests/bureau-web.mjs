@@ -164,10 +164,11 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     const r = d.width / g.width;
     verifier(d.x > g.x + g.width - 1 && r > 0.6 && r < 0.72, `${larg} px : hémicycle à gauche, votes à droite, 60 / 40 (rapport ${r.toFixed(2)})`);
     verifier(await page.getByTestId("fiche-scrutin").count() === 0, `${larg} px : d'abord le fil des votes`);
-    const url = page.url();
+    /* 28/12/2026 : même page ; seul le numéro du scrutin entre dans l'adresse, pour que « Copier le lien » le désigne. */
+    const sansN = u => { const x = new URL(u); x.searchParams.delete("n"); return x.href; }, url = sansN(page.url());
     await cartes.nth(2).click(); await page.waitForTimeout(600);
     const fiche = page.getByTestId("panneau-votes").getByTestId("fiche-scrutin");
-    verifier(page.url() === url && await fiche.isVisible() && (await fiche.innerText()).includes("112"), `${larg} px : le vote s'ouvre dans le panneau de droite, sans changer de page`);
+    verifier(sansN(page.url()) === url && new URL(page.url()).searchParams.get("n") === "112" && await fiche.isVisible() && (await fiche.innerText()).includes("112"), `${larg} px : le vote s'ouvre dans le panneau de droite, sans changer de page`);
     await page.getByTestId("retour-fil").click(); await page.waitForTimeout(300);
     verifier(await page.getByTestId("liste-scrutins").isVisible(), `${larg} px : « Tous les votes » ramène au fil`);
     if (larg === 1440) {

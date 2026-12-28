@@ -43,3 +43,25 @@ test("aucun Linking.openURL, window.open ni window.location.href = hors de src/l
   parcourir(path.join(MOBILE, "src"));
   assert.deepEqual(fautes, []);
 });
+
+/* 28/12/2026 : l'ancien site et les pages écrites au build ouvrent aussi des onglets ; aucun ne laisse la main sur Repère. */
+test("chaque target=\"_blank\" porte rel=\"noopener\" ou \"noreferrer\"", () => {
+  const MONO = path.resolve(MOBILE, "../.."), fautes = [];
+  let vus = 0;
+  const parcourir = d => {
+    if (!fs.existsSync(d)) return;
+    for (const n of fs.readdirSync(d)) {
+      if (["node_modules", "dist", "dist-web"].includes(n)) continue;
+      const f = path.join(d, n);
+      if (fs.statSync(f).isDirectory()) { parcourir(f); continue; }
+      if (!/\.(tsx?|jsx?|mjs|html)$/.test(n)) continue;
+      for (const [balise] of fs.readFileSync(f, "utf8").matchAll(/<a\b[^>]*target=\\?["']_blank[^>]*>/g)) {
+        vus++;
+        if (!/rel=\\?["'][^"']*(noopener|noreferrer)/.test(balise)) fautes.push(`${path.relative(MONO, f)} : ${balise.slice(0, 90)}`);
+      }
+    }
+  };
+  for (const d of ["apps/web/src", "apps/mobile/src", "apps/mobile/public", "apps/mobile/scripts", "packages/ui/src", "packages/core/src"]) parcourir(path.join(MONO, d));
+  assert.ok(vus >= 5, `${vus} liens vus`);
+  assert.deepEqual(fautes, []);
+});

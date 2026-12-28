@@ -62,9 +62,9 @@ const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le dédu
 
 
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
-function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
+function PhotoOuInitiales({ nom, dep, cle, groupe, echelon, qualite }: { qualite: string; nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
   /* 09/11/2026 : l'avatar unique (ui/avatar), le même que dans les listes. */
-  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
+  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={["Portrait " + de(nom), qualite].filter(Boolean).join(", ")} />;
 }
 function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
   const photo = usePhotoElu(dep, cle);
@@ -138,7 +138,7 @@ export default function Elu() {
             {/* 26/12/2026 (porteur) : la photo à gauche, tout ce qui identifie à droite, le crédit juste dessous. */}
             <View style={{ gap: PAS }}>
               <View testID="tete-elu" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
-                <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
+                <PhotoOuInitiales qualite={[role, p.lieu].filter(Boolean).join(", ")} nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
                 <View style={{ flex: 1, minWidth: 0, gap: PAS }}>
                   <Text style={TYPO.question} {...niveauTitre(1)}>{nomVu}</Text>
                   <Text style={TYPO.note}>{libelleRole && (p.niveau || "") && !libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? `${libelleRole} · ${p.niveau}` : libelleRole || p.niveau || LIBELLES.qui}</Text>

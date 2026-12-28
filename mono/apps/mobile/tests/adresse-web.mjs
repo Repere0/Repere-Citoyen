@@ -33,6 +33,38 @@ await aller("/finances#blandy");
 ok(chemin() === "/finances", "un nom ambigu ne choisit rien et le « # » est retiré");
 await aller("/finances#nimportequoi");
 ok(chemin() === "/finances" && (await page.title()) === "Budget - Repère", "un nom inconnu ne choisit rien");
+
+/* LE LIEN PARTAGÉ, DE BOUT EN BOUT (porteur, 28/12/2026). Mesuré en production : une adresse inconnue restait sur l'écran d'ouverture, noir ;
+   « /scrutins?n=… » n'ouvrait pas le scrutin sur ordinateur, et le laissait un écran et demi plus bas au téléphone. */
+const S = { producteur_affiche: "ESSAI", licence: "Licence Ouverte", url: "https://exemple.invalid", releve_le: "2026-12-28" };
+const votes = Array.from({ length: 30 }, (_, i) => ({ n: String(i + 1), d: "2026-12-14", t: `ESSAI : l'ensemble du projet de loi numéro ${i + 1}`, ty: "scrutin public ordinaire", s: "L'Assemblée nationale a adopté",
+  dec: { pour: "4", contre: "0", abstentions: "0" }, nv: "4", url: "https://exemple.invalid", lot: 0 }));
+for (const [vue, w, h] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]) {
+  const ctx = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })));
+  await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route("**/data/scrutins-index.json", r => r.fulfill({ json: { v: 1, source: S, total_source: 30, total_publics: 30, taille_lot: 50, scrutins: votes } }));
+  await ctx.route("**/data/scrutins-details/0000.json", r => r.fulfill({ json: { v: 1, source: S, scrutins: votes.map(x => ({ ...x, groupes: [] })) } }));
+  const p = await ctx.newPage(); p.on("pageerror", e => erreurs.push(String(e)));
+  const va = async u => { await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1500); };
+  await va("/cette-page-nexiste-pas");
+  const introuvable = p.getByTestId("page-introuvable");
+  ok(await introuvable.isVisible().catch(() => false) && await p.locator("#ouverture").count() === 0 && /Cette page n'existe pas ou a été déplacée\./.test(await introuvable.innerText()), `${vue} : une adresse inconnue le dit, sans rester sur l'écran d'ouverture`);
+  const noms = await introuvable.getByRole("link").evaluateAll(l => l.map(x => x.getAttribute("aria-label")));
+  ok(["Rechercher", "Accueil", "Ma commune", "Qui décide", "Budget", "Calendrier", "Démarches"].every(n => noms.includes(n)), `${vue} : la recherche et les cinq onglets (${noms.join(", ")})`);
+  await introuvable.getByRole("link", { name: "Budget" }).click().catch(() => {}); await p.waitForTimeout(1000);
+  ok(new URL(p.url()).pathname === "/finances", `${vue} : « Budget » y mène`);
+  await va("/scrutins?n=7");
+  const fiche = p.getByTestId("fiche-scrutin"), b = await fiche.boundingBox().catch(() => null);
+  ok(!!b && b.y < h / 2 && /scrutin n° 7\b/i.test(await fiche.innerText()), `${vue} : le lien d'un scrutin ouvre ce scrutin, à l'écran (y ${b ? Math.round(b.y) : "absent"})`);
+  await va("/scrutins"); await p.getByRole("button", { name: /^Scrutin n°29,/ }).click(); await p.waitForTimeout(800);
+  ok(new URL(p.url()).searchParams.get("n") === "29", `${vue} : l'adresse suit le scrutin choisi, « Copier le lien » le désigne (${p.url().replace(BASE, "")})`);
+  await va("/scrutins?n=999999");
+  ok(/Le scrutin n° 999999 n'est pas dans l'archive publiée/.test(await p.locator("body").innerText()), `${vue} : un numéro inconnu le dit`);
+  await p.getByRole("button", { name: "Voir le dernier scrutin" }).click().catch(() => {}); await p.waitForTimeout(800);
+  ok(/scrutin n° 30\b/i.test(await fiche.innerText().catch(() => "")), `${vue} : et mène au dernier scrutin`);
+  await ctx.close();
+}
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
 await nav.close();
 console.log(echecs ? `adresse : ${echecs} échec(s)` : "adresse : zéro échec");
