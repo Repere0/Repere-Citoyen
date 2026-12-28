@@ -9,9 +9,9 @@ import path from "node:path";
 const R = path.resolve(import.meta.dirname, "..");
 const lire = f => fs.readFileSync(path.join(R, f), "utf8");
 
-test("thème (P1) : avant le premier profil, le téléphone suit le thème du système (plus de clair forcé)", () => {
+test("thème (P1) : avant le premier profil, l'application suit le thème de l'appareil, site compris (porteur, 27/12/2026)", () => {
   const s = lire("src/app/_layout.tsx");
-  assert.match(s, /useState<ChoixTheme>\(Platform\.OS === "web" \? "sombre" : "systeme"\)/);
+  assert.match(s, /useState<ChoixTheme>\("systeme"\)/);
 });
 
 test("clavier (P1) : l'étape 1 évite le clavier sur Android aussi, et défile", () => {

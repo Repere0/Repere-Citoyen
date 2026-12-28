@@ -19,7 +19,7 @@ const reperes = page => page.evaluate(() => {
   const vis = e => (e.offsetParent !== null || getComputedStyle(e).position === "fixed") && !e.closest('[aria-hidden="true"]');
   const mains = [...document.querySelectorAll('[role="main"], main')].filter(vis);
   const navs = [...document.querySelectorAll('[role="navigation"], nav')].filter(vis);
-  return { mains: mains.length, navOnglets: navs.some(n => n.querySelector('[role="tablist"]') && /Aujourd'hui/.test(n.textContent || "")), navs: navs.length };
+  return { mains: mains.length, navOnglets: navs.some(n => n.querySelector('[role="tablist"]') && /Ma commune/.test(n.textContent || "")), navs: navs.length };
 });
 /* 1. Premier écran, sans commune */
 {
@@ -46,18 +46,18 @@ const reperes = page => page.evaluate(() => {
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(p => { localStorage.setItem("repere.profil", p); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); }, PROFIL);
   const page = await ctx.newPage();
-  /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Aujourd'hui ». */
+  /* 02/12/2026 : l'application ne s'ouvre plus d'elle-même sur la commune retenue ; on ouvre « Ma commune ». */
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
-  for (const onglet of ["Aujourd'hui", "Budget", "Démarches"]) {
-    if (onglet !== "Aujourd'hui") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
+  for (const onglet of ["Ma commune", "Budget", "Démarches"]) {
+    if (onglet !== "Ma commune") { await page.getByRole("tab", { name: new RegExp(onglet) }).first().click(); await page.waitForTimeout(1500); }
     const r = await reperes(page);
     verifier(r.mains === 1 && r.navOnglets, `${onglet} : un main visible (${r.mains}) et la barre des rubriques dans un repère navigation (${r.navOnglets})`);
     if (onglet === "Budget") {
-      const autres = await page.evaluate(() => [...document.querySelectorAll('[role="navigation"]')].filter(n => !/Aujourd'hui/.test(n.textContent || "")).length);
+      const autres = await page.evaluate(() => [...document.querySelectorAll('[role="navigation"]')].filter(n => !/Ma commune/.test(n.textContent || "")).length);
       verifier(autres === 0, `${onglet} : les onglets de l'écran (vues du budget) ne deviennent pas un repère de navigation (${autres})`);
     }
   }
-  await page.getByRole("tab", { name: /Aujourd'hui/ }).first().click(); await page.waitForTimeout(1200);
+  await page.getByRole("tab", { name: /Ma commune/ }).first().click(); await page.waitForTimeout(1200);
   const legende = page.locator('[data-testid="legende-vote"]:visible');
   if (await legende.count()) {
     const t = await legende.first().innerText();

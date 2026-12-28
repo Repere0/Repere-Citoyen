@@ -22,7 +22,7 @@
 import { useColorScheme } from "react-native";
 import {
   ACCENT_INTERFACE_PAR_MODE, NEUTRES_PAR_MODE, BADGE_DECLARATION_PAR_MODE, FILET_TUILE_PAR_MODE, ECHELONS_PAR_MODE, TEINTES_PAR_MODE, OMBRE_PAR_MODE, COULEURS_VOTE, COULEURS_VOTE_DALTONIEN,
-  ACCENTS_PAR_MODE, JAUGE_BUDGET_PAR_MODE, NEUTRES_BUREAU_CLAIR, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE,
+  ACCENTS_PAR_MODE, FILET_NIVEAU_PAR_MODE, JAUGE_BUDGET_PAR_MODE, NEUTRES_BUREAU_CLAIR, ACCENT_BUREAU_CLAIR, BOUTON_ACTION_PAR_MODE,
   type Mode, type Echelon,
 } from "./palette";
 
@@ -59,7 +59,7 @@ export const ECHELLE_TYPO = [12, 14, 16, 20, 28, 40] as const;
    - eteint : un bouton qui ne répond pas, toujours dit aussi par aria-disabled ;
    - attenue : ce qui passe au second plan et reste à lire, 4,5:1 au moins (tests/theme.test.mjs) ;
    - retrait : un dessin écarté par un choix, jamais un texte. */
-export const ETAT = { enfonce: 0.85, echelleEnfonce: 0.97, eteint: 0.5, attenue: 0.85, retrait: 0.2 } as const;
+export const ETAT = { enfonce: 0.85, echelleEnfonce: 0.985, eteint: 0.38, attenue: 0.85, retrait: 0.2 } as const;
 export const RAYON = { carte: 16, bloc: 12, pastille: 999 } as const; /* Polish (25/11/2026) : un seul arrondi de carte, 16 (rounded-2xl). */
 
 /* DA premium (07/11/2026, décision du porteur) : Manrope pour les titres, DM Sans pour le
@@ -98,7 +98,9 @@ export const POLICES_PAR_MODE: Readonly<Record<Mode, Polices>> = {
 /* Durée des apparitions : courte, pour ne jamais retarder la lecture. */
 /* Vague 3 de l'audit UI (17/11/2026) : 300 ms au plus pour une transition (apparition 520 -> 240, remplissage 500 -> 300).
    Gardé par tests/echelle.test.mjs. Le mouvement réduit les supprime toutes (ui/mouvement.ts). */
-export const DUREE = { apparition: 240, remplissage: 300 } as const;
+/* 26/12/2026 (porteur) : une seule courbe, jamais de ressort. entree : un écran ou une fiche ; onglet : le contenu qui change. */
+export const COURBE = [0.2, 0, 0, 1] as const;
+export const DUREE = { entree: 180, onglet: 150, apparition: 240, remplissage: 300 } as const;
 
 /* ---- LE THÈME COURANT ------------------------------------------------- */
 
@@ -180,7 +182,7 @@ function construire(m: Mode) {
   /* Les trois gris d'une répartition de vote : ils se distinguent aussi par leur
      libellé et leur nombre, jamais par la couleur seule (accessibilité). */
   const GRIS_VOTE = { p: couleurs.encre, c: couleurs.sourd, a: couleurs.trait } as const;
-  return { couleurs, TYPO, TEINTES: TEINTES_PAR_MODE[m], GRIS_VOTE, OMBRE: OMBRE_PAR_MODE[m], POLICE, ACCENTS: ACCENTS_PAR_MODE[m], JAUGE: JAUGE_BUDGET_PAR_MODE[m], BADGE_DECLARATION: BADGE_DECLARATION_PAR_MODE[m], FILET_TUILE: FILET_TUILE_PAR_MODE[m], BOUTON: BOUTON_ACTION_PAR_MODE[m] };
+  return { FILET: FILET_NIVEAU_PAR_MODE[m], couleurs, TYPO, TEINTES: TEINTES_PAR_MODE[m], GRIS_VOTE, OMBRE: OMBRE_PAR_MODE[m], POLICE, ACCENTS: ACCENTS_PAR_MODE[m], JAUGE: JAUGE_BUDGET_PAR_MODE[m], BADGE_DECLARATION: BADGE_DECLARATION_PAR_MODE[m], FILET_TUILE: FILET_TUILE_PAR_MODE[m], BOUTON: BOUTON_ACTION_PAR_MODE[m] };
 }
 
 type Palette = Record<Echelon, string> & {
@@ -220,6 +222,9 @@ export const OMBRE: Vue["OMBRE"] = miroir(() => vue().OMBRE);
 export const POLICE: Polices = miroir(() => vue().POLICE);
 /* Accents d'interface et jauge du budget du thème courant (invariant 7 amendé, 09/11/2026). */
 export const ACCENTS: Vue["ACCENTS"] = miroir(() => vue().ACCENTS);
+/* Le rang d'une surface (palette, FILET_NIVEAU_PAR_MODE) : filet et fond ensemble. */
+export const FILET: Vue["FILET"] = miroir(() => vue().FILET);
+export const surface = (niveau: 1 | 2 | 3) => ({ borderWidth: 1, borderColor: niveau === 1 ? FILET.n1 : FILET.n2, backgroundColor: niveau === 3 ? "transparent" : couleurs.carte });
 export const JAUGE: Vue["JAUGE"] = miroir(() => vue().JAUGE);
 export const BADGE_DECLARATION: Vue["BADGE_DECLARATION"] = miroir(() => vue().BADGE_DECLARATION);
 export const FILET_TUILE: Vue["FILET_TUILE"] = miroir(() => vue().FILET_TUILE);

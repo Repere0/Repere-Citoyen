@@ -15,16 +15,16 @@ import { enfonce } from "./mouvement";
    fait router.back() : sur 11 écrans, il pouvait mentir. Il est lu dans l'état de la pile ; un écran
    inconnu donne « Retour », jamais un nom deviné. Ouvert par un lien direct (rien derrière) : « Accueil ». */
 const NOMS: Record<string, string> = {
-  index: "Accueil", "chez-vous": LIBELLES.aujourdhui, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
-  "a-venir": LIBELLES.calendrier, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
-  vote: "Votre député", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
+  index: "Accueil", "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
+  "a-venir": LIBELLES.calendrierOnglet, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
+  vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
   "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources, "donnees-etat": "Couverture des données",
   faq: "Questions", "a-propos": "À propos", recherche: "Recherche", "repere-du-jour": "Repère du jour",
   quiz: "Quiz", partager: "Partager", actus: "Parlement", soutenir: "Soutenir", confidentialite: "Confidentialité",
   "confort-lecture": "Confort de lecture",
   /* Audit V4 (4.2, 15/12/2026) : neuf écrans manquaient ; on entendait « Revenir à l'écran Retour ». Gardé par
      tests/retour-noms.test.mjs, qui relit le dossier des écrans. Chaque nom est le titre de l'écran. */
-  argent: LIBELLES.argent, avis: "Donner mon avis", deliberations: "Délibérations", explorer: "Explorer",
+  argent: LIBELLES.finances, avis: "Donner mon avis", deliberations: "Délibérations", explorer: "Explorer",
   installer: "Installer Repère", "mentions-legales": "Mentions légales", reglages: "Réglages", semaine: "Cette semaine", "senat-travaux": "Travaux du Sénat", senateur: "Sénateur",
   outils: LIBELLES.outils,
 };

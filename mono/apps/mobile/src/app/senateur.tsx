@@ -6,9 +6,9 @@
  * Ce qu'elle ne montre jamais : un nombre de travaux, une présence ou une absence, un patrimoine, un rang (invariants
  * 3 et 8). « Voir plus » ne dit pas combien il en reste. Le fichier du sénateur n'est demandé qu'à l'ouverture. */
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { dateFr, de, jourParis } from "@repere/core";
+import { nomPropre, dateFr, de, jourParis } from "@repere/core";
 import { useBureau } from "../lib/bureau";
 import { AideTerme } from "../ui/aide-terme";
 import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
@@ -44,6 +44,7 @@ export default function FicheSenateur() {
   const [officielle, setOfficielle] = useState<string | null>(null);
   const [civilite, setCivilite] = useState<string | null>(null);
   const [ouverts, setOuverts] = useState<Record<string, number>>({});
+  const [tousRecents, setTousRecents] = useState(false);
   const [toutesFonctions, setToutesFonctions] = useState(false);
   const { bureau } = useBureau();
   const [detail, setDetail] = useState<Entree | null>(null);
@@ -61,6 +62,9 @@ export default function FicheSenateur() {
     }).catch(() => {});
     return () => { vivant = false; };
   }, [mat]);
+
+  /* L'adresse porte un matricule, pas un nom : le titre de l'onglet vient de la fiche lue. */
+  useEffect(() => { if (Platform.OS === "web" && fiche?.senateur) document.title = `${nomPropre([fiche.senateur.prenom, fiche.senateur.nom].filter(Boolean).join(" "))} - Repère`; }, [fiche]);
 
   const parCat = useMemo(() => {
     const ordre = ix ? ix.categories.map(c => c.cat) : ["textes", "rapports", "enquetes", "questions"];
@@ -125,8 +129,8 @@ export default function FicheSenateur() {
       <Stack.Screen options={{ title: nom }} />
       <FilAriane chambre="senateurs" nom={nom} />
       {/* 1. QUI : une ligne par fait, rien de replié. */}
-      <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
-        <Avatar nom={nom} taille={88} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
+      <View testID="tete-senateur" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
+        <Avatar nom={nom} taille={64} photo={photo} portrait={["Portrait " + de(nom), civilite === "Mme" ? "sénatrice" : civilite ? "sénateur" : null, s.circonscription].filter(Boolean).join(", ")} />
         <View style={{ flex: 1, gap: PAS }}>
           <Text style={TYPO.question} {...niveauTitre(1)}>{nom}</Text>
           <Text style={TYPO.corps}>{[civilite ? titre : null, s.circonscription].filter(Boolean).join(" · ")}</Text>
@@ -134,17 +138,23 @@ export default function FicheSenateur() {
           {s.debut_mandat ? <Text style={TYPO.note}>Mandat en cours depuis le {dateFr(s.debut_mandat)}</Text> : null}
         </View>
       </View>
+      {photo ? <CreditPhoto photo={photo} /> : null}
       <Text style={TYPO.corps} testID="role-senateur">{titre} : participe au vote des lois et au contrôle du Gouvernement.</Text>
       <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 10 } : { gap: PAS * 8 }}>
         {bureau ? null : aujourdhui}
         <View style={[{ gap: PAS * 8 }, bureau && { flex: 2, minWidth: 0 }]}>
-          {/* 3. CE QU'IL OU ELLE A FAIT RÉCEMMENT : cinq faits datés, tous types mêlés, la même règle pour chacun ; aucun compte. */}
+          {/* 3. CE QU'IL OU ELLE A FAIT RÉCEMMENT : trois faits datés, puis deux à un geste, tous types mêlés, la même règle pour chacun ; aucun compte. */}
           <View style={{ gap: PAS * 3 }} testID="faits-recents">
             <Text style={TYPO.section} {...niveauTitre(2)}>Publié récemment</Text>
-            {recents.length ? recents.map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />) : (
+            {recents.length ? recents.slice(0, bureau || tousRecents ? undefined : 3).map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />) : (
               <Vide icone="document-text-outline" titre="Ses travaux ne sont pas disponibles dans Repère."
                 corps={`Les données ouvertes du Sénat ne portent pas de document rattaché de façon sûre à ce nom. Cela ne dit rien de son activité : sa fiche officielle fait foi.`} lien={{ texte: "Ouvrir senat.fr", url: officielle || "https://www.senat.fr" }} />
             )}
+            {!bureau && !tousRecents && recents.length > 3 ? (
+              <Pressable onPress={() => setTousRecents(true)} accessibilityRole="button" testID="recents-suite" style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+                <Text style={TYPO.lien}>Voir les suivants</Text>
+              </Pressable>
+            ) : null}
           </View>
           {parCat.length ? (
             <Details titre="Ses travaux par type">
@@ -175,7 +185,6 @@ export default function FicheSenateur() {
               <Text style={TYPO.lien}>{officielle ? "Sa fiche officielle sur senat.fr ↗" : "La liste des sénateurs sur senat.fr ↗"}</Text>
             </Pressable>
             <SourceSenat source={srcSen} releveLe={ix?.genere_le} />
-            {photo ? <CreditPhoto photo={photo} /> : null}
           </View>
           {/* VOIR AUSSI : deux suites nommées, dans le même sujet. */}
           <VoirAussi suites={[

@@ -12,14 +12,14 @@ export function EcheanceStory({ refCarte, date, fait, note }: { refCarte: RefObj
   const P = NEUTRES_CARTE.nuit, [jour, mois, annee] = dateFr(date).split(" ");
   const semaine = new Date(`${date}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", timeZone: "Europe/Paris" });
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : Service-public.gouv.fr, vérifié le ${dateFr(ELECTIONS_VERIFIEES_LE)}.`} invitation="S'inscrire et voter"
+    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : Service-public.gouv.fr, vérifié le ${dateFr(ELECTIONS_VERIFIEES_LE)}.`}
       etiquette={<Etiquette texte="Présidentielle" droite={annee} />}
       corps={<View style={{ gap: 14 }}>
         <View testID="carte-quand">
           <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 18, lineHeight: 24 }}>{semaine}</Text>
           <Text numberOfLines={1} style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: 60, lineHeight: 68, letterSpacing: -2.5 }}>{`${jour} ${mois}`}</Text>
         </View>
-        <View style={{ height: 1, backgroundColor: P.trait }} />
+        <View style={{ height: 2, width: 40, backgroundColor: P.encre }} />
         <Text testID="carte-titre" style={{ fontFamily: POLICE.affiche, color: P.encre, fontSize: fait.length > 40 ? 22 : 25, lineHeight: fait.length > 40 ? 27 : 31, letterSpacing: -0.5 }}>{fait}</Text>
         <Text style={{ fontFamily: POLICE.texte, color: P.sourd, fontSize: 14, lineHeight: 20 }}>{`${note ? `${note} ` : ""}Date provisoire avant le décret (fin janvier).`}</Text>
       </View>} />

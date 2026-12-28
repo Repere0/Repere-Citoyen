@@ -21,6 +21,7 @@
  *
  * FICHE (16/12/2026, chantier Sénat) : toucher une carte ouvre la fiche du sénateur dans Repère (/senateur) ; le
  * bouton de droite garde le lien vers la fiche officielle sur senat.fr. Deux commandes sœurs, jamais imbriquées. */
+import { RepliTelephone } from "./volet";
 import { LienFleche } from "./liens-premium";
 import { useBureau } from "../lib/bureau";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -45,6 +46,7 @@ import { router } from "expo-router";
 
 export const SANS_GROUPE = "Non inscrit ou sans groupe publié";
 
+const PAS_LISTE = 30;
 export function couleurGroupeSenat(sigle: string): string {
   return COULEURS_GROUPES_SENAT[sigle] || NEUTRES_PAR_MODE.clair.sourd;
 }
@@ -59,6 +61,9 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
   const [f, setF] = useState<FichierSenat | null | undefined>(undefined);
   const [choisi, setChoisi] = useState<string | null>(null);
   const [largeur, setLargeur] = useState(0);
+  /* 27/12/2026 (porteur, « réduire le scrolling ») : au téléphone, dix sénateurs puis la suite d'un geste ; les 348 d'un coup faisaient 55 000 px. */
+  const [max, setMax] = useState(10);
+  useEffect(() => { setMax(10); }, [choisi]);
   const apparition = useApparition();
   useEffect(() => {
     let vivant = true;
@@ -113,6 +118,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
             </Animated.View>
           ) : null}
         </View>
+        <RepliTelephone titre={`Les ${groupes.length} groupes`}>
         <View style={s.legende}>
           {groupes.map((g, i) => (
             <Pressable key={g.sigle} onPress={() => setChoisi(c => (c === g.sigle ? null : g.sigle))} accessibilityRole="button"
@@ -127,6 +133,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
         </View>
         <TableauGroupes qui="Sénateurs" lignes={groupes.map(g => ({ cle: g.sigle, nom: g.libelle ? `${g.libelle} (${g.sigle})` : g.sigle, sieges: g.sieges }))} />
         <LienFleche testID="tous-les-senateurs" icone="list-outline" texte="Tous les sénateurs" onPress={() => router.push({ pathname: "/elus", params: { f: "senateurs" } })} />
+        </RepliTelephone>
         <Text style={TYPO.micro} testID="senat-ordre">
           {total} sénateurs. Disposition indicative, groupes par ordre alphabétique du sigle : ce n'est pas le plan de la salle.
         </Text>
@@ -150,7 +157,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>
         {choisi ? `Les ${liste.length} sénateurs ${choisi}` : `Les ${liste.length} sénateurs`}
       </Text>
-      {liste.map(x => (
+      {(bureau ? liste : liste.slice(0, max)).map(x => (
         <View key={x.id} style={s.fiche} testID="carte-senateur">
           <Pressable onPress={() => router.push({ pathname: "/senateur", params: { m: x.id } })} accessibilityRole="link"
             accessibilityLabel={`${x.prenom} ${x.nom}, ${[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(", ")}. Ouvrir sa fiche`}
@@ -162,7 +169,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]}>{x.prenom} {x.nom}</Text>
-              <Text style={TYPO.note} numberOfLines={2}>
+              <Text style={TYPO.note}>
                 {[x.groupeLibelle || x.groupe || SANS_GROUPE, x.commission].filter(Boolean).join(" · ")}
               </Text>
             </View>
@@ -177,6 +184,7 @@ export function PanneauSenat({ panneaux = false, tete = null }: { panneaux?: boo
           ) : null}
         </View>
       ))}
+      {!bureau && liste.length > max ? <LienFleche role="button" testID="senateurs-suite" texte={`Voir ${Math.min(PAS_LISTE, liste.length - max)} sénateurs de plus`} onPress={() => setMax(m => m + PAS_LISTE)} /> : null}
     </>
   );
   if (panneaux) return (

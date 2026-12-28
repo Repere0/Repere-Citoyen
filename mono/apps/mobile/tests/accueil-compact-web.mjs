@@ -43,7 +43,7 @@ const mesure = page => page.evaluate(() => {
 /* 23/12/2026 (porteur) : le plafond tient aussi à 360 px, la largeur de beaucoup d'Android, avec 40 projets aidés, et
    avec la question des alertes encore posée (nouveau lecteur) : c'est le cas le plus haut. */
 for (const [nom, commune] of [["Melun, 360 px", { d: "77", c: "77288" }], ["40 projets, 360 px", { d: "92", c: "92078" }]]) {
-  const { ctx, page } = await ouvrir(commune, false, 360, null);
+  const { ctx, page } = await ouvrir(commune, true, 360, null);
   const { h } = await mesure(page);
   verifier(await page.getByTestId("elus-accueil").count() === 1 && h <= 1280, `${nom} : l'accueil, élus affichés, tient en 1 280 px au plus (${h} px)`);
   await ctx.close();

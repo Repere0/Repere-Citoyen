@@ -4,7 +4,7 @@ source: "Délibérations de Cesson"
 producteur: "Commune de Cesson (Opendatasoft)"
 url: "https://cesson-grandparissud.opendatasoft.com"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "Licence Ouverte"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations de Cesson (Commune de Cesson (Opendatasoft))
 
 - Adresse : https://cesson-grandparissud.opendatasoft.com
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : Licence Ouverte · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

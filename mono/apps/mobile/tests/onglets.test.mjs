@@ -1,7 +1,7 @@
 /* ONGLETS ET LIBELLES — 29/10/2026.
  *
  * Les intitulés officiels de Repère sont dans packages/core/src/libelles.js
- * (decisions du 07/10/2026 : « Aujourd'hui », « Qui décide », « Le calendrier »
+ * (decisions du 07/10/2026 : « Qui décide » ; le 27/12/2026 : « Ma commune », « Calendrier »
  * partout). Ce controle statique verifie que la barre d'onglets et les titres
  * d'ecran reprennent exactement ces intitulés, sans nom hérité (« Chez vous »
  * a été retiré comme nom de l'accueil). */
@@ -16,7 +16,7 @@ const lire = p => fs.readFileSync(path.join(RACINE, p), "utf8");
 
 test("onglets — chaque onglet porte l'intitule officiel de son ecran", () => {
   const src = lire("src/app/(onglets)/_layout.tsx");
-  const attendu = { "chez-vous": LIBELLES.aujourdhui, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances, "a-venir": LIBELLES.calendrierOnglet, outils: LIBELLES.outils };
+  const attendu = { "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances, "a-venir": LIBELLES.calendrierOnglet, outils: LIBELLES.outils };
   for (const [ecran, libelle] of Object.entries(attendu)) {
     const bloc = src.match(new RegExp(`name="${ecran}"[\\s\\S]*?\\/>|name="${ecran}"[\\s\\S]*?\\}\\)`));
     assert.ok(bloc, `onglet ${ecran} introuvable`);

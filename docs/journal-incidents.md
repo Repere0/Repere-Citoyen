@@ -4,6 +4,7 @@ Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes-publics.json`
 
 | Date | Ce qui n'allait pas | Durée | Ce qui a changé | Preuve |
 |---|---|---|---|---|
+| 26/12/2026 | Les délibérations de Lisses et de Nandy, et une partie de celles de Cachan, étaient affichées sans licence déclarée par la ville. | du 09/12 au 26/12/2026 | Rien n'est publié sans licence, jeu par jeu ; l'écran dit pourquoi ; demande aux trois mairies à envoyer (`lettre-type-commune.md`) | `deliberations-classeurs.test.mjs` |
 | 26/12/2026 | Le quiz civique donnait des points, des rangs et une carte à partager. Le Manifeste dit que Repère n'est pas un jeu. | du 13/11 au 26/12/2026 | Points, rangs et partage retirés ; l'explication et le texte officiel à la place | ADR 0043, #303 |
 | 26/12/2026 | Un écran demandait un prénom avant l'accueil, alors que l'accès est promis « sans condition ». | du 02/12 au 26/12/2026 | L'accueil s'affiche d'abord | ADR 0042, #302 |
 | 26/12/2026 | Les questions écrites des députés ont disparu du site : l'archive officielle était arrivée coupée. | environ 40 minutes | Le téléchargement reprend là où il s'est arrêté ; à défaut, la dernière version publiée reste, avec sa date | #300 |

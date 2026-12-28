@@ -1,6 +1,7 @@
 // Garde : la commune dans l'adresse vit APRÈS le « # » (jamais envoyée au serveur), sans homonyme ni devinette.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { existsSync, readFileSync } from "node:fs";
 import { slugNom, tableSlugs, inseeDepuisHash, titreOnglet } from "../packages/core/src/index.js";
 
@@ -45,7 +46,19 @@ test("titreOnglet : l'écran et la commune, sinon « Repère »", () => {
   assert.equal(titreOnglet("/finances///", "Melun"), "Budget de Melun - Repère");
   assert.equal(titreOnglet("/finances", ""), "Budget - Repère");
   assert.equal(titreOnglet("/inconnu", "Melun"), "Repère");
-  assert.equal(titreOnglet("/", "Melun"), "Repère");
+  assert.equal(titreOnglet("/", "Melun"), "Accueil - Repère");
+  assert.equal(titreOnglet("/scrutins", "Melun", { chambre: "senat" }), "Le Sénat - Repère");
+  assert.equal(titreOnglet("/scrutins", "Melun", {}), "Les votes de l'Assemblée - Repère");
+  assert.equal(titreOnglet("/annuaire-fiche", "Melun", { nom: "MARIE DURAND" }), "Marie Durand - Repère");
+});
+/* 27/12/2026 (WCAG 2.4.2) : lu dans le dossier des écrans, un écran neuf sans titre tombe ici. */
+test("chaque écran de l'application a son titre d'onglet", () => {
+  const app = new URL("../apps/mobile/src/app/", import.meta.url);
+  const noms = d => readdirSync(new URL(d, app)).filter(f => f.endsWith(".tsx") && !/^[_+]/.test(f)).map(f => f.replace(".tsx", ""));
+  const sans = [...noms("./"), ...noms("(onglets)/")].map(n => (n === "index" ? "/" : `/${n}`)).filter(c => titreOnglet(c, "") === "Repère");
+  assert.deepEqual(sans, []);
+  /* Vu en production le 27/12 : « Votre député » en titre d'onglet au-dessus de « Qu'a voté votre députée ? ». Un titre fixe ne dit pas le genre d'une personne. */
+  assert.deepEqual(["/vote", "/partager"].filter(c => /votre député/i.test(titreOnglet(c, ""))), []);
 });
 
 /* V1.1 RECODÉE (porteur, 08/12/2026 ; décision du 28/11 : liens « #melun-77/2025 », les anciens « #melun » restent bons). */

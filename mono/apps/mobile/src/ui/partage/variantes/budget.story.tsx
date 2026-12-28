@@ -16,7 +16,7 @@ export function BudgetStory({ refCarte, commune, an, parHabitant, parts, source 
   const P = NEUTRES_CARTE.nuit, J = JAUGE_BUDGET_PAR_MODE.sombre;
   const lignes = parts ? [["Salaires", parts.sal, J.salaires], ["Investissements", parts.inv, J.investissement], ["Autres dépenses", parts.aut, J.autres]] as const : [];
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" source={source} invitation={"Et dans votre commune\u00a0?"}
+    <CarteStory refCarte={refCarte} fond="nuit" source={source}
       etiquette={<Etiquette texte={commune} droite={`Budget ${an}`} />}
       corps={<>
         <View>

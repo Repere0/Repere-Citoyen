@@ -32,7 +32,7 @@ const bulle = await page.getByRole("button", { name: "Ouvrir le Repère du jour"
 ok(!bulle || (!bulle.coupe && !/…$/.test(bulle.texte)), "commune : la bulle du Repère du jour montre le fait entier" + (bulle ? ` (« ${bulle.texte.slice(0, 50)} »)` : " (aucun fait ce jour)"));
 
 /* 01/12/2026 : les deux étapes du budget sont dans Finances (ui/etape-budget.tsx). */
-await aller("/finances#meaux");
+await aller("/finances#meaux"); await page.getByRole("button", { name: /^Détail\. / }).first().click(); await page.waitForTimeout(400);
 t = await page.locator("body").innerText();
 ok(/Le maire propose le budget/.test(t) && /Le conseil municipal vote ce budget/.test(t) && !/Le conseil municipal le vote/.test(t), "Finances : qui décide du budget se lit en deux étapes claires");
 
@@ -54,7 +54,7 @@ await aller("/finances#meaux");
 const entete = await page.evaluate(() => {
   const commune = [...document.querySelectorAll('[role="button"]')].filter(e => /^Changer de commune/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
   const partage = [...document.querySelectorAll('[role="button"]')].filter(e => /^Partager/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
-  const titre = [...document.querySelectorAll("*")].filter(e => !e.children.length && (e.innerText || "").trim() === "Où va l'argent" && e.getBoundingClientRect().top < 70).length;
+  const titre = [...document.querySelectorAll("*")].filter(e => !e.children.length && (e.innerText || "").trim() === "Budget" && e.getBoundingClientRect().top < 70).length;
   return commune && partage ? { fin: Math.round(commune.getBoundingClientRect().right), debut: Math.round(partage.getBoundingClientRect().left), titre } : null;
 });
 ok(entete && entete.fin <= entete.debut && entete.titre === 0, `Finances : la commune finit avant le bouton de partage, aucun titre dessous ${JSON.stringify(entete)}`);
@@ -76,7 +76,7 @@ t = await page.locator("body").innerText();
 ok(/LE MOT DU JOUR|Le mot du jour/.test(t), "Repère du jour : le mot du jour est là");
 if (/LE FAIT DU JOUR|Le fait du jour/.test(t)) {
   /* Hotfix partage (03/12/2026) : X et WhatsApp sont dans la feuille de partage, à un geste du bouton. */
-  await page.getByRole("button", { name: "Partager en image, pour une story" }).click();
+  await page.getByRole("button", { name: "Partager le fait du jour en image, pour une story" }).click();
   ok(await page.getByRole("link", { name: /Partager sur X/ }).count() === 1 && await page.getByRole("link", { name: /Partager sur WhatsApp/ }).count() === 1, "Repère du jour : X et WhatsApp à un geste");
   await page.getByRole("button", { name: "Fermer", exact: true }).click();
   const tiers = await page.evaluate(() => [...document.querySelectorAll("script[src],iframe[src]")].map(e => e.src).filter(s => !s.startsWith(location.origin)));

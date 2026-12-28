@@ -18,7 +18,7 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, REFERENCES_RELUES_LE, referenceDuMot, titreDuMot } from "@repere/core";
+import { GLOSSAIRE, dateDeRelecture, referenceDuMot, sourceDuMot, titreDuMot } from "@repere/core";
 import { couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { Page, Question } from "../ui/page";
@@ -136,18 +136,18 @@ export default function Dictionnaire() {
           </View>
           <Repliable texte={e.corps} />
           {/* 26/12/2026 (porteur) : le texte officiel qui fonde la définition, quand il a été relu (references-mots.js). */}
-          {referenceDuMot(e.cle) ? (
-            <Pressable onPress={() => ouvrirLien(referenceDuMot(e.cle)!.url)} accessibilityRole="link" testID="dico-reference" accessibilityLabel={`Texte de référence : ${referenceDuMot(e.cle)!.texte}. Ouvrir le site officiel`}
+          {sourceDuMot(e.cle) ? (
+            <Pressable onPress={() => ouvrirLien(sourceDuMot(e.cle)!.url)} accessibilityRole="link" testID="dico-reference" accessibilityLabel={`Texte de référence : ${sourceDuMot(e.cle)!.texte}. Ouvrir le site officiel`}
               style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {referenceDuMot(e.cle)!.texte}</Text>
+              <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {sourceDuMot(e.cle)!.texte}</Text>
             </Pressable>
-          ) : null}
+          ) : <Text testID="dico-sans-source" style={TYPO.note}>Définition de Repère, sans texte officiel relu à ce jour.</Text>}
           {/* 26/12/2026 (porteur) : le mot en image, pour les mots dont le texte officiel a été relu. */}
           {referenceDuMot(e.cle) ? (
             <View style={{ alignSelf: "flex-start" }}>
               <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager le mot ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
-                controle={{ source: referenceDuMot(e.cle)!.texte, dateSource: REFERENCES_RELUES_LE, dateFait: REFERENCES_RELUES_LE, textes: [e.titre, e.corps] }}
-                rendu={ref => <CartePartage type="terme" refCarte={ref} titre={e.titre} corps={e.corps} reference={referenceDuMot(e.cle)!.texte} releve={REFERENCES_RELUES_LE} />} />
+                controle={{ source: referenceDuMot(e.cle)!.texte, dateSource: dateDeRelecture(e.cle), dateFait: dateDeRelecture(e.cle), textes: [e.titre, e.corps] }}
+                rendu={ref => <CartePartage type="terme" refCarte={ref} titre={e.titre} corps={e.corps} reference={referenceDuMot(e.cle)!.texte} releve={dateDeRelecture(e.cle)} />} />
             </View>
           ) : null}
           {/* Du mot au quiz (porteur, 26/11/2026) : seulement si ce mot peut être posé, sinon le lien mentirait. */}

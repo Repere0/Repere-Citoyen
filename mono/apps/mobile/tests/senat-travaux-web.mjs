@@ -89,7 +89,10 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   /* Filtres : recherche, puis la feuille (thème, période, sénateur). */
   const filtres = async () => { await page.getByTestId("ouvrir-filtres").click(); await page.getByTestId("feuille-filtres").waitFor(); };
   const fermer = async () => { await page.getByTestId("voir-resultats").click(); await page.waitForTimeout(500); };
-  const avant = await page.getByTestId("carte-travail").count();
+  /* 27/12/2026 : dix entrées à la fois ; on déplie tout pour compter. */
+  const compter = async () => { const v = page.getByTestId("voir-plus-senat"); while (await v.count()) { await v.click(); await page.waitForTimeout(80); } return page.getByTestId("carte-travail").count(); };
+  ok(await page.getByTestId("carte-travail").count() === 10, "dix entrées d'abord");
+  const avant = await compter();
   await page.getByTestId("recherche-senat").fill("eau potable");
   await page.waitForTimeout(300);
   ok(await page.getByTestId("carte-travail").count() === 1, "la recherche réduit la liste au titre cherché");
@@ -99,17 +102,17 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   if (CAP) await page.screenshot({ path: `${CAP}/senat-travaux-filtres.png` });
   await page.getByRole("button", { name: "Thème Environnement" }).click();
   await fermer();
-  const apresTheme = await page.getByTestId("carte-travail").count();
+  const apresTheme = await compter();
   ok(apresTheme > 0 && apresTheme < avant, `le filtre de thème réduit la liste (${avant} -> ${apresTheme})`);
   ok(/Environnement/.test(await page.getByTestId("filtres-actifs").innerText()), "le thème choisi revient en puce amovible");
   await page.getByRole("button", { name: "Retirer le thème Environnement" }).click();
   await page.waitForTimeout(300);
-  ok(await page.getByTestId("carte-travail").count() === avant, "retirer la puce rend toute la liste");
+  ok(await compter() === avant, "retirer la puce rend toute la liste");
   await filtres();
   await page.getByTestId("filtre-senateur").fill("Lamb");
   await page.getByRole("button", { name: "Filtrer sur Claire Lambert" }).click();
   await fermer();
-  const lambert = await page.getByTestId("carte-travail").count();
+  const lambert = await compter();
   ok(lambert > 0 && lambert < avant, `le filtre par sénateur réduit la liste (${lambert})`);
   ok(/· 1$/.test((await page.getByTestId("ouvrir-filtres").innerText()).trim()), "le bouton dit qu'un filtre de plus est actif");
   await page.getByTestId("filtres-actifs").getByRole("button", { name: "Retirer le filtre sur le sénateur" }).click();
@@ -202,6 +205,10 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   if (CAP) await page.screenshot({ path: `${CAP}/senateur-haut.png` });
   await page.getByTestId("autres-responsabilites").click();
   ok(await page.getByTestId("responsabilite").count() === 3 && /Commission permanente[\s\S]*Délégation[\s\S]*Mission/i.test(await page.getByTestId("appartenances").innerText()), "les autres se déplient, rangées par nature");
+  /* 26/12/2026 (porteur) : trois à l'arrivée au téléphone, les suivants à un geste. */
+  const cartesRecentes = page.getByTestId("faits-recents").locator('[data-testid="carte-travail"],[data-testid="carte-dossier"]');
+  ok(await cartesRecentes.count() === 3, `trois faits récents à l'arrivée (${await cartesRecentes.count()})`);
+  await page.getByTestId("recents-suite").click();
   const recents = await page.getByTestId("faits-recents").locator('[data-testid="carte-travail"],[data-testid="carte-dossier"]').evaluateAll(cs => cs.map(c => c.getAttribute("data-date").trim()));
   ok(recents.length === 5 && recents.every((d, i) => !i || recents[i - 1] >= d), "cinq faits récents, du plus récent au plus ancien : " + recents.join(", "));
   const types = new Set((await page.getByTestId("faits-recents").getByTestId("carte-travail").allInnerTexts()).map(t => t.split(" · ")[0].trim()));

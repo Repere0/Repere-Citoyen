@@ -1,6 +1,7 @@
 /* L'ÉTAT DE CHAQUE FAMILLE DE DONNÉES (porteur, 24/12/2026, P0) : à temps, dégradée, ou en retard ; dates, licence, volume.
  * Le statut est REFAIT ici avec la date du jour (statutFamille) : un tableau gardé hors ligne ne se dit pas à jour
  * (invariant 9). Le mot est toujours écrit ; aucune couleur ne le porte. */
+import { Volet } from "./volet";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { LIBELLE_STATUT, dateFr, jourParis, statutFamille } from "@repere/core";
@@ -30,7 +31,7 @@ export function EtatDonnees() {
   if (!etat) return <Carte titre="L'état de chaque donnée"><Text testID="etat-donnees-absent" style={TYPO.note}>Le tableau n'est pas arrivé sur cet appareil. Chaque source garde sa date, écrite plus haut.</Text></Carte>;
   const ecarts = lignes.filter(l => l.statut !== "ok"), visibles = toutes ? lignes : ecarts;
   return (
-    <Carte titre="L'état de chaque donnée">
+    <Volet carte titre="L'état de chaque donnée" sous={`${lignes.length - ecarts.length} familles sur ${lignes.length} relevées à temps`}>
       <Text testID="etat-donnees-resume" style={TYPO.corps}>{lignes.length - ecarts.length} familles de données sur {lignes.length} ont été relevées à temps.{ecarts.length ? " Les autres sont écrites ici, avec la raison." : ""}</Text>
       <Text style={TYPO.note}>Tableau publié le {dateFr(etat.genere_le)}, état calculé par Repère à la date d'aujourd'hui. « Relevée à temps » dit quand Repère a lu la source, pas que la donnée est complète.</Text>
       {visibles.map(l => (
@@ -47,6 +48,6 @@ export function EtatDonnees() {
         style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start" }, pressed && enfonce(true)]}>
         <Text style={TYPO.lien}>{toutes ? "Replier la liste" : `Voir les ${lignes.length} familles`}</Text>
       </Pressable>
-    </Carte>
+    </Volet>
   );
 }

@@ -17,7 +17,7 @@ export function ProjetStory({ refCarte, commune, annee, montant, titre, aide, co
   const { texte, raccourci } = titreCarte(titre);
   const n = texte.length, t = n > 95 ? 15 : n > 60 ? 17 : n > 45 ? 21 : 25;
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : DGCL, ${maj}.${part !== null ? " Part : calcul Repère." : ""}${raccourci ? " Intitulé raccourci." : ""}`} invitation={"Et près de chez vous\u00a0?"}
+    <CarteStory refCarte={refCarte} fond="nuit" source={`Source : DGCL, ${maj}.${part !== null ? " Part : calcul Repère." : ""}${raccourci ? " Intitulé raccourci." : ""}`}
       etiquette={<Etiquette texte={commune} droite={String(annee)} />}
       corps={<View style={{ gap: 10 }}>
         <View>

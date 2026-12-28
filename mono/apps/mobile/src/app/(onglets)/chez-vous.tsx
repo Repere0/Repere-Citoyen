@@ -26,6 +26,7 @@
  * cette information ? » ; celle du traitement par Repere en en-tete.
  *
  * RIEN N'EST CALCULE ICI : @repere/core derive, lib/absences.ts dit les absences. */
+import { Volet } from "../../ui/volet";
 import { TitreDepliable } from "../../ui/titre-depliable";
 import { ContexteCommune } from "../../ui/contexte-commune";
 import { CarteDeliberations } from "../../ui/deliberations";
@@ -41,6 +42,7 @@ import { Vide } from "../../lib/composants";
 import { QuestionRetenir } from "../../cartes/CarteMemoire";
 import { useSelection } from "../../lib/selection";
 import { useMeta } from "../../lib/meta";
+import { phraseComparaison, useMoyenneDepenses } from "../../lib/moyenne";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import {
   PROJETS_PAS_ARRIVES, projetsAucun,
@@ -78,6 +80,11 @@ import { PartageCommune } from "../../ui/partage/partage-commune";
 import { useTheme } from "../../lib/themeChoix";
 const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstention" };
 
+
+function Comparaison({ index, dep, an, valeur, insee, pop }: { index: Parameters<typeof useMoyenneDepenses>[0]; dep: string; an: string; valeur: number; insee: string; pop: number | null }) {
+  const phrase = phraseComparaison(valeur, useMoyenneDepenses(index, dep, an), { insee, pop });
+  return phrase ? <Text testID="comparaison-commune" style={TYPO.corps}>{phrase}</Text> : null;
+}
 
 export default function ChezVous() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -130,14 +137,18 @@ export default function ChezVous() {
               bandeau de fraîcheur de la page (invariant 9). */}
           <View testID="en-tete-commune" style={{ gap: 2 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 2, rowGap: PAS }}>
+              {/* 27/12/2026 (porteur) : le mot de l'onglet ; le département passe à côté du nom, sans ligne de plus. */}
+              <Text testID="mot-onglet" style={[TYPO.micro, { color: couleurs.encre, fontFamily: POLICE.titre }]}>{LIBELLES.maCommune}</Text>
+              <DatePublication badge />
+            </View>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 3 }}>
+              <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
               {depIndex ? (
                 <View testID="badge-territoire" style={{ paddingHorizontal: PAS * 2, paddingVertical: 2, borderRadius: RAYON.pastille, backgroundColor: couleurs.voile }}>
                   <Text style={[TYPO.micro, { color: couleurs.encre }]}>{depIndex.nom}</Text>
                 </View>
               ) : null}
-              <DatePublication badge />
             </View>
-            <Text style={TYPO.affiche} {...niveauTitre(1)}>{nom}</Text>
           </View>
 
           <View style={{ gap: PAS * 3 }}>
@@ -145,12 +156,6 @@ export default function ChezVous() {
              Le bandeau ne montre que le premier fait, tronqué ; un geste ouvre la page complète.
              V54 : zone tactile 44 px ; marges réduites (bandeau -> R1 : 4 px ; entre réponses : 2 px)
              pour que la troisième réponse reste à 843 px à 390 x 844 (BLOCAGES §58). */}
-          <View style={{ paddingBottom: PAS / 2 }}>
-            {/* 09/12/2026 (porteur, 22 h 10) : « Cette semaine » prend la place du « Repère du jour », qui passe dans
-                « Aller plus loin ». La carte entière, même réduite à 3 publications, portait l'accueil de Melun à 2 140 px
-                (plafond 1 688) : ici la même forme que l'ancien bandeau ; la liste et sa règle sont à un geste. */}
-            <BandeauSemaine insee={choix ? choix.insee : null} dep={d.dep} />
-          </View>
           {/* Pas d'étiquette « Votre commune » : le titre de la page est la commune, et la réponse héros doit tenir
              dans le premier écran. Les rubriques suivantes, elles, sont nommées (« Au Parlement », « Le pays »). */}
           {/* 1. QUI DECIDE, ET AVEC QUEL ARGENT — montant par habitant PUBLIE par
@@ -163,6 +168,7 @@ export default function ChezVous() {
                     il ne tenait plus dans la largeur et le « € » passait seul à la ligne. Le reste du texte, lui, grandit. */}
                 <ChiffreQuiCompte valeur={hab.depenses} etiquette={`${hab.depenses.toLocaleString("fr-FR")} euros`} style={[TYPO.chiffre, { fontSize: Math.min(TYPO.chiffre.fontSize * 1.75, 70), lineHeight: Math.min(TYPO.chiffre.lineHeight * 1.6, 72), letterSpacing: -2 }]}
                   suffixe={<Text style={{ fontSize: TYPO.chiffre.fontSize, color: couleurs.sourd }}>{"\u00a0"}€</Text>} />
+                {choix ? <Comparaison index={r.index} dep={d.dep} an={d.exercice.an} valeur={hab.depenses} insee={choix.insee} pop={populationExercice(d.exercice.ex)} /> : null}
                 {parts ? <BarreBudget parts={parts} /> : null}
               </View>}
               phrase={phraseDepensesParHabitant(nom, d.exercice.an, hab.depenses, d.exercice.ex)}
@@ -200,6 +206,14 @@ export default function ChezVous() {
             </View>
           ) : null}
 
+          {/* 26/12/2026 (porteur) : la réponse d'abord. « Cette semaine » vient après elle ; quand rien n'est paru, la page ne s'ouvre plus sur un vide. */}
+          <View style={{ paddingBottom: PAS / 2 }}>
+            {/* 09/12/2026 (porteur, 22 h 10) : « Cette semaine » prend la place du « Repère du jour », qui passe dans
+                « Aller plus loin ». La carte entière, même réduite à 3 publications, portait l'accueil de Melun à 2 140 px
+                (plafond 1 688) : ici la même forme que l'ancien bandeau ; la liste et sa règle sont à un geste. */}
+            <BandeauSemaine insee={choix ? choix.insee : null} dep={d.dep} />
+          </View>
+
           {/* PARIS (13/11/2026) : la Ville entière ET le choix d'un arrondissement. 01/12/2026 : le choix vient APRÈS le chiffre
               de tout Paris, qui reste ainsi dans le premier écran (accueil en 2 écrans au plus). */}
           {choix && estParis(choix.insee) ? <ArrondissementParis /> : null}
@@ -224,7 +238,7 @@ export default function ChezVous() {
           {choix ? <CarteDeliberations insee={choix.insee} dep={d.dep} nom={nom} /> : null}
 
           {/* QUI DÉCIDE, À CHAQUE NIVEAU : les deux élus les plus proches, puis toute la chaîne à un geste. */}
-          <Decideurs maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
+          <Decideurs fonctionDepute={vote ? deputeParNom(r.deputes, vote.qui)?.fonction : undefined} maire={maire} depute={vote && d.nbCircos <= 1 ? vote.qui : null} circo={vote && d.nbCircos <= 1 ? vote.circo : null}
             groupeDepute={vote ? groupeDe(vote.ref, groupes) : null}
             photos={{ maire: maire && choix ? { dep: d.dep, cle: "M" + choix.insee } : null,
               depute: vote && vote.ref ? { dep: deputeParNom(r.deputes, vote.qui)?.dep ?? d.dep, cle: vote.ref } : null }} />
@@ -246,14 +260,14 @@ export default function ChezVous() {
               preuve={rep && d.nbCircos <= 1 ? <View style={{ gap: PAS }}>{contexteVote}<Repartition compact segments={rep.segments} total={rep.total} position={vote.position} qui={vote.qui} /></View> : contexteVote}
               note={d.nbCircos > 1
                 /* 01/12/2026 : trois lignes au plus sur l'accueil ; le texte entier est sur « Comprendre ce vote ». */
-                ? <Text style={TYPO.note} numberOfLines={2}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
+                ? <Text style={TYPO.note}>{`Une circonscription est une partie du territoire dont les électeurs élisent un député. Par exemple, dans la ${ordinal(vote.circo)}, le ${dateFr(vote.sc.d)}, ${texteDe(phrasePosition(vote.position, vote.qui)).replace(/\.$/, "")} (texte ${vote.sc.s}).`}</Text>
                 /* DEUX LIGNES AU PLUS SUR L'ACCUEIL — 07/10/2026. Le vote affiche est
                    desormais le plus recent ; pour Meaux, son intitule officiel est plus
                    long et repoussait la troisieme reponse sous le pli (mesure CI : 861 px
                    pour 844). Le resultat et le decompte viennent EN TETE, jamais coupes ;
                    l'intitule suit, non reecrit, et peut etre coupe : le texte entier est
                    sur « Comprendre ce vote », a un geste. */
-                : <Text style={TYPO.note} numberOfLines={2}>{typo(`${ordinal(vote.circo)} circonscription · ${vote.sc.s.charAt(0).toUpperCase()}${vote.sc.s.slice(1)}, ${decompte(vote.sc.dec)}`)}</Text>}
+                : <Text style={TYPO.note}>{typo(`${ordinal(vote.circo)} circonscription · ${vote.sc.s.charAt(0).toUpperCase()}${vote.sc.s.slice(1)}, ${decompte(vote.sc.dec)}`)}</Text>}
               sources={<PastilleSource court source={srcVote(d, vote.sc)} />}
               suite={{ texte: "Comprendre ce vote", onPress: () => router.push("/vote") }} />
           ) : (
@@ -265,7 +279,8 @@ export default function ChezVous() {
 
           {/* ALLER PLUS LOIN — liens simples. « Actualités » retirée le 26/12/2026 (porteur : un fil choisi à la main). */}
           <View style={{ gap: PAS * 2, marginTop: PAS * 2, marginBottom: PAS * 2 }}>
-            <Etiquette texte="Aller plus loin" />
+            {/* 27/12/2026 (porteur, « réduire le scrolling ») : une ligne à ouvrir ; l'ordinateur a sa propre page (ui/bureau/commune.tsx). */}
+            <Volet testID="aller-plus-loin" titre="Aller plus loin" sous="Présidentielle, Parlement, élus, sources">
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
               {([
                 /* 01/12/2026 : le rappel de l'élection (V37) a quitté l'accueil ; le lien le garde, dans la même règle
@@ -289,6 +304,7 @@ export default function ChezVous() {
               ))}
             </View>
             {choix ? <SiteMairie insee={choix.insee} /> : null}
+            </Volet>
           </View>
 
           {/* 01/12/2026 (méga-bench UX, UX-03 ; porteur) : « et ne compare jamais deux communes » retiré. Finances montre la

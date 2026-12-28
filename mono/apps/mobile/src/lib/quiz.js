@@ -143,7 +143,11 @@ export function quizPossible(entrees, cle) {
 export const TAILLE_QUIZ_DE_PAGE = 3;
 export const MOTS_DE_PAGE = Object.freeze({
   parlement: ["amendement", "commission permanente", "scrutin", "scrutin solennel", "ordre du jour", "motion de censure", "procédure accélérée", "sénat", "assemblée nationale"],
+  enquetes: ["commission d'enquête", "commission permanente", "délégation", "rapporteur", "sénat", "séance", "ordre du jour"],
   loi: ["navette parlementaire", "promulgation", "pjl", "ppl", "amendement", "commission permanente", "procédure accélérée", "ordonnance", "décret"],
+  /* 27/12/2026 (porteur) : Budget et Qui décide. */
+  budget: ["exercice", "investissement", "fonctionnement", "subvention"],
+  "qui-decide": ["maire", "intercommunalité", "préfet", "assemblée nationale", "sénat"],
   elections: ["suffrage universel", "vote blanc", "president de la republique", "referendum", "dissolution"],
 });
 

@@ -19,7 +19,8 @@ en-tête tel qu'il est publié (« décrire avant de deviner »), et écrit mono
 
 Une section dont la table n'a pas pu être lue, ou qui est trop maigre, vaut null, et on le dit : le bloc figé reste
 alors en place pour elle (la règle d'adoption vit dans extract-html.js, comme pour les maires).
-Rien d'autre n'est gardé : ni date de naissance, ni sexe, ni profession, ni étiquette (invariant 8, comme rne.py).
+Rien d'autre n'est gardé : ni date de naissance, ni profession, ni étiquette (invariant 8, comme rne.py). Le « Code sexe » passe dans ce
+fichier de travail, jamais publié ni commité, pour accorder la fonction (« Présidente », ADR 0046) ; aucun fichier servi ne le porte.
 Le nom est « Prénom NOM », tel que le RNE l'écrit.
 
 Usage : python3 outils/rne_elus.py --produire
@@ -36,23 +37,26 @@ DEST = "mono/scripts/elus-locaux.json"
 SEUILS = {"epci": 30000, "cd": 2000, "cr": 1000}
 
 
-def personne(l, c_pre, c_nom, c_fon, c_deb):
+def personne(l, c_pre, c_nom, c_fon, c_deb, c_sexe=None):
+    sexe = l[c_sexe].strip().upper() if c_sexe is not None and c_sexe < len(l) else ""
     return {
         "nom": ("%s %s" % (l[c_pre].strip(), l[c_nom].strip())).strip() or "Nom non renseigné",
         "fonction": l[c_fon].strip() if c_fon is not None and c_fon < len(l) else "",
         "debut": (l[c_deb].strip() or None) if c_deb is not None and c_deb < len(l) else None,
+        # 27/12/2026 (porteur, ADR 0046) : sert UNIQUEMENT a accorder la fonction dans extract-html.js, qui ne le publie pas.
+        **({"sexe": sexe} if sexe in ("F", "M") else {}),
     }
 
 
 def colonnes_personne(entete):
     return (colonne(entete, "prenom"), colonne(entete, "nom", "elu", sauf=("prenom",)),
-            colonne(entete, "libelle", "fonction"), colonne(entete, "debut", "fonction"))
+            colonne(entete, "libelle", "fonction"), colonne(entete, "debut", "fonction"), colonne(entete, "code", "sexe"))
 
 
 def lire_epci(entete, lignes):
     c_dep, c_com = colonne(entete, "code", "departement"), colonne(entete, "code", "commune")
     c_epci, c_siren = colonne(entete, "libelle", "epci"), colonne(entete, "siren")
-    c_pre, c_nom, c_fon, c_deb = colonnes_personne(entete)
+    c_pre, c_nom, c_fon, c_deb, c_sexe = colonnes_personne(entete)
     if None in (c_com, c_pre, c_nom):
         raise ValueError("colonnes commune/nom/prenom non reconnues")
     val = lambda l, c: l[c].strip() if c is not None and c < len(l) else ""
@@ -63,7 +67,7 @@ def lire_epci(entete, lignes):
         code = code_commune(l, c_dep, c_com)
         libelle = val(l, c_epci) or None
         e = out.setdefault(code, {"epci": libelle, "delegues": []})
-        e["delegues"].append(personne(l, c_pre, c_nom, c_fon, c_deb))
+        e["delegues"].append(personne(l, c_pre, c_nom, c_fon, c_deb, c_sexe))
         # 02/12/2026 : une commune listée sous DEUX intercommunalités (SIREN différents) ne doit jamais voir leurs
         # délégués mélangés sous le premier nom lu. On le marque ; extract-html.js garde alors la version figée.
         noms.setdefault(code, {}).setdefault(val(l, c_siren) or libelle or "", libelle)
@@ -77,14 +81,14 @@ def lire_epci(entete, lignes):
 def lire_cd(entete, lignes):
     c_dep, c_can = colonne(entete, "code", "departement"), colonne(entete, "code", "canton")
     c_lcan = colonne(entete, "libelle", "canton")
-    c_pre, c_nom, c_fon, c_deb = colonnes_personne(entete)
+    c_pre, c_nom, c_fon, c_deb, c_sexe = colonnes_personne(entete)
     if None in (c_dep, c_pre, c_nom):
         raise ValueError("colonnes departement/nom/prenom non reconnues")
     out, n = {}, 0
     for l in lignes:
         if len(l) <= max(c_dep, c_pre, c_nom):
             continue
-        p = personne(l, c_pre, c_nom, c_fon, c_deb)
+        p = personne(l, c_pre, c_nom, c_fon, c_deb, c_sexe)
         p["canton"] = (l[c_can].strip() or None) if c_can is not None and c_can < len(l) else None
         # Le NOM du canton : le bloc figé ne connaît les cantons que par leur nom (RNE.cn), pas par leur code.
         p["canton_nom"] = (l[c_lcan].strip() or None) if c_lcan is not None and c_lcan < len(l) else None
@@ -95,14 +99,14 @@ def lire_cd(entete, lignes):
 
 def lire_cr(entete, lignes):
     c_reg = colonne(entete, "code", "region")
-    c_pre, c_nom, c_fon, c_deb = colonnes_personne(entete)
+    c_pre, c_nom, c_fon, c_deb, c_sexe = colonnes_personne(entete)
     if None in (c_reg, c_pre, c_nom):
         raise ValueError("colonnes region/nom/prenom non reconnues")
     out, n = {}, 0
     for l in lignes:
         if len(l) <= max(c_reg, c_pre, c_nom):
             continue
-        out.setdefault(l[c_reg].strip().zfill(2), []).append(personne(l, c_pre, c_nom, c_fon, c_deb))
+        out.setdefault(l[c_reg].strip().zfill(2), []).append(personne(l, c_pre, c_nom, c_fon, c_deb, c_sexe))
         n += 1
     return out, n
 

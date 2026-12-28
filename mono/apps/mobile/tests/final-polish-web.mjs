@@ -60,6 +60,9 @@ await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 /* 1. Qui décide : le préfet en carte */
 await page.getByText("Qui décide", { exact: true }).last().click();
 await page.getByText("Qui décide pour", { exact: false }).first().waitFor({ timeout: 15000 });
+const volet = page.getByRole("button", { name: /^L'État : préfet de région\. / });
+verifier(await volet.count() === 1 && await page.getByText("Ce n'est pas le préfet de votre département", { exact: false }).count() === 1, "qui décide : le préfet sur une ligne à ouvrir, la précision déjà écrite");
+await volet.click(); await page.waitForTimeout(400);
 const carte = page.getByRole("link", { name: /Voir la fiche (de |d').*, préfet de la région/ });
 verifier(await carte.count() === 1, "qui décide : le préfet est une carte cliquable");
 await carte.scrollIntoViewIfNeeded();
@@ -77,6 +80,7 @@ await photo("1-prefet");
 await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" });
 await page.getByText("La composition de l'Assemblée").first().waitFor({ timeout: 15000 });
 await page.waitForTimeout(900);
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
 verifier(await page.getByRole("button", { name: /^RN, 123 députés/ }).count() === 1, "hémicycle : la légende porte les groupes et leurs sièges");
 const points = await page.evaluate(() => [...document.querySelectorAll("div")].filter(d => d.style.position === "absolute" && d.style.width && d.style.width === d.style.height && parseFloat(d.style.width) < 20 && d.style.borderRadius).length);
 verifier(points >= 570, `hémicycle : un point par député (${points})`);

@@ -6,6 +6,7 @@
  * du lecteur (COMPETENCES, @repere/core — les memes phrases que le site).
  * Un niveau sans personne nommee par la source garde sa place et le dit.
  * L'ordre est un ordre de distance, pas d'importance : c'est ecrit. */
+import { RepliTelephone, Volet } from "../../ui/volet";
 import { useRef, useState, type ComponentRef } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -38,6 +39,7 @@ import { useDecoupage } from "../../lib/decoupage";
 import { nommerEpt } from "../../lib/intercos";
 import { CompetencesInterco } from "../../ui/interco-competences";
 import { SignalerErreur } from "../../ui/contact";
+import { QuizDePage } from "../../ui/quiz-de-page";
 import { ChoixCirconscription } from "../../ui/choix-circonscription";
 import { enfonce, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
@@ -93,10 +95,10 @@ export default function QuiDecide() {
       const niveaux: Niveau[] = brut.map(n => {
         if (n.echelon === "ville") {
           return { ...n, photo: n.personne && choix ? { dep: d.dep, cle: "M" + choix.insee } : null, pied: n.personne
-            ? <View style={{ gap: PAS }}>
+            ? <RepliTelephone titre="Le conseil municipal">
                 <Text style={TYPO.note}><Segments s={phraseAdjoints(f.adjoints, nomPropre(f.maire.nom))} /></Text>
                 <Definitions s={phraseAdjoints(f.adjoints, nomPropre(f.maire.nom))} />
-              </View>
+              </RepliTelephone>
             : <Text style={TYPO.note}>{MAIRE_ABSENT.titre} {MAIRE_ABSENT.corps}</Text> };
         }
         if (n.echelon === "agglo" && !(f.agglo && f.agglo.nom) && decoupage && decoupage.epci) {
@@ -164,7 +166,7 @@ export default function QuiDecide() {
             lieu: partagee ? `${liste.length} circonscriptions` : n.lieu,
             note: partagee ? `${d.nomCommune} est partagée entre plusieurs circonscriptions. Repère ne peut pas dire lequel de ces députés est le vôtre sans votre adresse, que Repère ne demande pas.` : undefined,
             pied: partagee ? <ChoixCirconscription personnes={liste}
-                ouvrirFiche={p => router.push({ pathname: "/elu", params: { nom: p.nom, role: p.role || "Député", echelon: "france", niveau: n.niveau, institution: n.institution, lieu: `${ordinal(p.circo)} circonscription` } })} />
+                ouvrirFiche={p => router.push({ pathname: "/elu", params: { nom: p.nom, role: p.fonction || "Député(e)", echelon: "france", niveau: n.niveau, institution: n.institution, lieu: `${ordinal(p.circo)} circonscription` } })} />
               : n.personne && r.votesLus ? (
               /* Le vote affiche est le plus recent depuis le 07/10/2026 (ordreDesFaits,
                  @repere/core : date, puis numero de scrutin). On dit quand meme sa
@@ -204,7 +206,7 @@ export default function QuiDecide() {
       /* Sur téléphone (porteur, 15/12/2026, 23 h 48) : le préfet sur une ligne, nom et titre, qui ouvre sa fiche ; la
          précision et la source restent, la carte d'élu (photo, initiales) disparaît. Ordinateur inchangé (blocPrefet). */
       const blocPrefetCourt = prefet ? (
-            <View style={{ gap: PAS }}>
+            <Volet titre="L'État : préfet de région" sous={`${prefet.nom}. Ce n'est pas le préfet de votre département.`}>
               <Pressable onPress={() => router.push({ pathname: "/elu", params: { nom: prefet.nom, role: prefet.titre, echelon: "", niveau: "L'État", institution: "Préfecture de région", lieu: "Île-de-France" } })}
                 accessibilityRole="link" accessibilityLabel={`Voir la fiche ${de(prefet.nom)}, préfet de la région`}
                 style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
@@ -213,7 +215,7 @@ export default function QuiDecide() {
                 </Text>
                 <Ionicons name="chevron-forward" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               </Pressable>
-              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>Ce n'est pas le préfet de votre département : leur liste n'est pas encore publiée ici.</Text>
+              <Text style={[TYPO.micro, { color: couleurs.sourd }]}>La liste des préfets de département n'est pas encore publiée ici.</Text>
               <Details titre="Source et contrôle">
                 <View style={{ gap: PAS }}>
                   <Text style={TYPO.note}>{prefet.titre}. Source : page de la préfecture de région. Dernier contrôle réussi du titre de la page : {prefet.titreControleLe}. La date de nomination n'est pas contrôlée.</Text>
@@ -224,7 +226,7 @@ export default function QuiDecide() {
                   </Pressable>
                 </View>
               </Details>
-            </View>
+            </Volet>
           ) : null;
       /* QUI DÉCIDE SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décisions 9 et 10) : les cercles et les sujets à
          gauche ; à droite, le détail d'UN niveau (la commune par défaut), ouvert, sans défilement de la page. */
@@ -333,6 +335,8 @@ export default function QuiDecide() {
               sont repliés derrière une icône, plus de pavé de texte. La précision « pas le préfet de votre
               département » reste visible : elle empêche une lecture fausse. */}
           {blocPrefetCourt}
+          {/* 27/12/2026 : la ligne reprend le blanc de sa zone tactile ; la page reste sous 1 750 px. */}
+          <View style={{ marginVertical: -PAS }}><QuizDePage page="qui-decide" /></View>
           <SignalerErreur contexte={`qui décide pour ${d.nomCommune}`} donnee={`Qui décide : ${d.nomCommune}`} />
         </Page>
       );

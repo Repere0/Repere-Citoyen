@@ -5,6 +5,7 @@
  * Sans relevé publié : une phrase vraie et le lien de la source (invariant 5). Aucun ordre de valeur : les plus
  * récentes d'abord, comme le relevé. */
 import { useEffect, useMemo, useState } from "react";
+import { useBureau } from "../lib/bureau";
 import { Pressable, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr, filtrerQuestions } from "@repere/core";
@@ -27,6 +28,8 @@ type Index = { total: number; tranches?: number; source: Source; questions: Resu
 
 const URL_SOURCE = "https://data.assemblee-nationale.fr/travaux-parlementaires/questions/questions-ecrites";
 const MAX = 50;
+/* 27/12/2026 (porteur, « réduire le scrolling ») : au téléphone, dix à la fois. */
+const PAS_LISTE = 10;
 
 export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: string } = {}) {
   const [index, setIndex] = useState<Index | null>(null);
@@ -69,6 +72,9 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
     return () => { vivant = false; };
   }, [index, ouverte]);
 
+  const { bureau } = useBureau();
+  const [max, setMax] = useState(PAS_LISTE);
+  useEffect(() => { setMax(PAS_LISTE); }, [saisie]);
   const visibles = useMemo(() => (index ? filtrerQuestions(index.questions, saisie, MAX) as Resume[] : []), [index, saisie]);
 
   if (!index) {
@@ -100,7 +106,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
       {saisie.trim() && !visibles.length && !partiel ? (
         <Text testID="qe-aucun" style={TYPO.note}>Aucune question écrite ne correspond à « {saisie.trim()} » dans le relevé.</Text>
       ) : null}
-      {visibles.map(x => {
+      {(bureau ? visibles : visibles.slice(0, max)).map(x => {
         const on = ouverte === x.uid;
         const d = on && detail && detail.uid === x.uid ? detail : null;
         return (
@@ -113,7 +119,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
                 <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras }]} >{x.auteur.nom || "Auteur non identifié"}</Text>
                 <Text style={TYPO.note}>{x.ministere || "Ministère non précisé"} · {x.d ? dateFr(x.d) : "Date non fournie"}</Text>
                 {/* La rubrique est écrite : la recherche la lit, le lecteur doit voir pourquoi une question est sortie. */}
-                {x.rubrique || x.analyse ? <Text style={TYPO.note} numberOfLines={on ? undefined : 2}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
+                {x.rubrique || x.analyse ? <Text style={TYPO.note}>{[x.rubrique, x.analyse].filter(Boolean).join(" · ")}</Text> : null}
                 <Text style={TYPO.micro}>{x.rep ? "Réponse publiée" : "Sans réponse"} · n° {x.n}</Text>
               </View>
               <Ionicons name={on ? "chevron-up" : "chevron-down"} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -143,6 +149,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
           </View>
         );
       })}
+      {!bureau && visibles.length > max ? <LienFleche role="button" testID="qe-suite" texte={`Voir ${Math.min(PAS_LISTE, visibles.length - max)} questions de plus`} onPress={() => setMax(m => m + PAS_LISTE)} /> : null}
     </View>
   );
 }

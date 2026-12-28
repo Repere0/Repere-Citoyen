@@ -13,7 +13,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { Pressable } from "react-native";
-import {
+import { accordElu,
   CONSTITUTION_45_URL, dateFr, ETAPES_LOI, etapeDuScrutin, ligneScrutin, motPosition,
   phraseCirconscription, phraseDenominateurVote, phrasePosition, POSITION_NON_PORTEE, procedure,
   repartitionVote, titreLisible, MOTS, chaineDecision, copieVoteVide, ETAT_VOTE, dossierDuScrutin, dossierReleve, etapesDuScrutin,
@@ -30,6 +30,7 @@ import { ResumeClairDuVote } from "../ui/resume-clair";
 import MascotteRepere from "../ui/mascotte-repere";
 import { Frise } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
+import { Volet, Volets } from "../ui/volet";
 import { PhasesTexte } from "../ui/timeline";
 import { DataBadge } from "../ui/donnees";
 import { VoteBarTricolor } from "../ui/stitch";
@@ -37,6 +38,7 @@ import { AvatarElu, CreditPhotoElu } from "../ui/avatar";
 import { libelleGroupe } from "../ui/badge-groupe";
 import { deputeParNom, groupeDe, useGroupes } from "../lib/groupes";
 import { useCouleurVote } from "../lib/couleur-vote";
+import { TitreDepliable } from "../ui/titre-depliable";
 import { enfonce } from "../ui/mouvement";
 import { de } from "@repere/core";
 import { useTheme } from "../lib/themeChoix";
@@ -47,7 +49,6 @@ export default function Vote() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
   const { reessayer } = useCommuneChoisie();
-  const [titreEntier, setTitreEntier] = useState(false);
   const COULEUR = useCouleurVote();
   const groupes = useGroupes();
   return (
@@ -56,7 +57,10 @@ export default function Vote() {
       const vote: FaitVote | undefined = d.dernierVote;
       /* Commune partagée : le vote affiché est celui d'un exemple, pas « votre » député (invariant 3). */
       const partagee = d.nbCircos > 1;
-      const entete = <Question etiquette={partagee ? "Un député de votre commune" : "Votre député"} question={partagee ? "Qu'a voté un député de votre commune ?" : "Qu'a voté votre député ?"} />;
+      /* 27/12/2026 (ADR 0046) : accordé quand on sait de qui on parle ; sans vote lu, le mot générique. */
+      const fonction = vote ? (deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)") : "Député", mot0 = fonction.toLowerCase();
+      const un = fonction === "Députée" ? "une" : fonction === "Député" ? "un" : "un(e)";
+      const entete = <Question etiquette={partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`} question={partagee ? `Qu'a voté ${un} ${mot0} de votre commune ?` : `Qu'a voté votre ${mot0} ?`} />;
       if (!r.votesLus) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
       if (!r.votesFiables) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_INCOHERENT)} /></Page>;
       /* Un seul endroit décide du texte du vide : @repere/core (votesVides.js). */
@@ -86,7 +90,7 @@ export default function Vote() {
       return (
         <>
         <Page>
-          <Stack.Screen options={{ title: partagee ? "Un député de votre commune" : "Votre député", headerRight: () => <BoutonCopierLien icone /> }} />
+          <Stack.Screen options={{ title: partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`, headerRight: () => <BoutonCopierLien icone /> }} />
           {entete}
           {/* L'en-tête compact : le même avatar que sur la fiche (ui/avatar) ; une photo affichée a son
               crédit juste sous l'en-tête (D27). Nom, groupe, circonscription, date du scrutin.
@@ -124,13 +128,8 @@ export default function Vote() {
             </View>
             <Text style={TYPO.section}><Segments s={phrasePosition(vote.position, vote.qui)} /></Text>
             <View style={{ gap: PAS }}>
-              {/* Deux lignes au plus ; le titre officiel entier reste lisible d'un geste (jamais réécrit). */}
-              <Pressable onPress={() => setTitreEntier(v => !v)} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, pressed && enfonce(true)]} accessibilityRole="button" accessibilityState={{ expanded: titreEntier }} aria-expanded={titreEntier}
-                accessibilityLabel={`${dossier ? dossier.intitule : titreLisible(vote.sc.t)}. ${titreEntier ? "Réduire le titre" : "Afficher le titre entier"}`}>
-                <Text style={[TYPO.corps, { fontFamily: POLICE.titre, fontSize: 16, lineHeight: 23 }]} numberOfLines={titreEntier ? undefined : 2}>
-                  {dossier ? dossier.intitule : titreLisible(vote.sc.t)}
-                </Text>
-              </Pressable>
+              {/* 27/12/2026 (porteur) : replié, le titre officiel porte « Lire tout » ; avant, rien ne disait qu'il s'ouvrait. */}
+              <TitreDepliable texte={dossier ? dossier.intitule : titreLisible(vote.sc.t)} style={TYPO.reponse} />
               {dossier ? <Text style={TYPO.note}>Objet du scrutin : {titreLisible(vote.sc.t)}</Text> : null}
               <Text style={TYPO.note}>{metaScrutin(vote.sc)}</Text>
             </View>
@@ -162,10 +161,11 @@ export default function Vote() {
           {/* « Expliquer simplement » (27/11/2026) : seulement si une explication validée est publiée pour ce texte. */}
           <ResumeClairDuVote dossier={dossier ? dossier.ref : null} scrutin={vote.sc.n} lienOfficiel={dossier && dossier.url && /^https:\/\//.test(dossier.url) ? dossier.url : undefined} />
 
+          <Volets>
           {/* DE QUOI PARLE CE TEXTE (05/11/2026) : l'intitulé officiel du dossier et qui a demandé
               le scrutin public, tels que l'Assemblée les publie dans le scrutin. Aucun résumé écrit
               par Repère. Dossier lu et absent : une phrase vraie. Champ pas encore relevé : rien. */}
-          {dossier || dossierReleve(vote.sc) ? <Carte echelon="france" titre="De quoi parle ce texte ?">
+          {dossier || dossierReleve(vote.sc) ? <Volet carte echelon="france" titre="De quoi parle ce texte ?">
             {dossier ? (
               <>
                 <Text style={TYPO.note}>Le titre du vote, plus haut, est l'intitulé de ce dossier à l'Assemblée nationale.</Text>
@@ -176,32 +176,32 @@ export default function Vote() {
               <Text style={TYPO.note}>L'Assemblée ne rattache ce scrutin à aucun dossier législatif dans ses données. Le détail est sur la page officielle du scrutin.</Text>
             )}
             <PastilleSource source={srcVote(d, vote.sc)} />
-          </Carte> : null}
+          </Volet> : null}
 
           {/* POURQUOI C'EST « VOTRE » DEPUTE */}
-          <Carte echelon="france" titre={d.nbCircos > 1 ? "Pourquoi ce député est pris en exemple" : "Pourquoi c'est votre député"}>
+          <Volet carte echelon="france" titre={d.nbCircos > 1 ? `Pourquoi ${fonction === "Députée" ? "cette députée est prise en exemple" : fonction === "Député" ? "ce député est pris en exemple" : "cet exemple"}` : `Pourquoi c'est votre ${mot0}`}>
             <Frise etiquette="De votre commune à l'Assemblée" jalons={[
               { cle: "c", titre: d.nomCommune, texte: "Votre commune.", echelon: "ville" },
               { cle: "ci", titre: `${vote.circo === 1 ? "1re" : vote.circo + "e"} circonscription${depIndex ? " · " + depIndex.nom : ""}`, texte: "Le territoire qui élit un député. Il regroupe plusieurs communes, ou une partie d'une grande ville.", echelon: "france" },
-              { cle: "d", titre: vote.qui, texte: "Élu par les électeurs de cette circonscription.", echelon: "france", actif: true },
+              { cle: "d", titre: vote.qui, texte: `${accordElu(fonction)} par les électeurs de cette circonscription.`, echelon: "france", actif: true },
               { cle: "an", titre: "Assemblée nationale", texte: "Au plus 577 députés y votent les lois et le budget de l'État, selon l'article 24 de la Constitution.", echelon: "france" },
             ]} />
             <PastilleSource source={{ producteur: "Constitution du 4 octobre 1958, article 24", court: "Constitution, art. 24", url: CONSTITUTION_45_URL }} />
-          </Carte>
+          </Volet>
 
           {/* LES ETAPES DE CE TEXTE (05/11/2026) : les actes datés du dossier législatif, tels que
               l'Assemblée les publie. Sans étape dans le relevé, la section n'existe pas et le
               parcours général ci-dessous reste le repère. */}
           {etapes.length ? (
-            <Carte echelon="france" titre="Les étapes de ce texte">
+            <Volet carte echelon="france" titre="Les étapes de ce texte" sous={`Dernière étape publiée : ${etapes[etapes.length - 1].l}`}>
               {/* 24/12/2026 (porteur) : rangées par lecture, à déplier ; avant, 6 étapes sur 18 remplissaient l'écran. */}
               <PhasesTexte etapes={etapes} />
               <PastilleSource source={{ producteur: "Assemblée nationale — dossiers législatifs", court: "Assemblée nationale", url: dossier && dossier.url ? dossier.url : "https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs" }} />
-            </Carte>
+            </Volet>
           ) : null}
 
           {/* NIVEAU 3 : ou en est le texte */}
-          {!etapes.length ? <Carte echelon="france" titre="Où en est ce texte ?">
+          {!etapes.length ? <Volet carte echelon="france" titre="Où en est ce texte ?">
             {etape ? (
               <Text style={TYPO.note}>Ce vote porte sur l'étape surlignée ; les autres étapes expliquent le parcours général d'une loi.</Text>
             ) : (
@@ -211,11 +211,11 @@ export default function Vote() {
               cle: e.cle, titre: e.titre, texte: e.texte, echelon: "france", actif: e.cle === etape,
             }))} />
             <PastilleSource source={{ producteur: "Constitution du 4 octobre 1958 (articles 10, 39 et 45)", court: "Constitution, art. 39 et 45", url: CONSTITUTION_45_URL }} />
-          </Carte> : null}
+          </Volet> : null}
 
           {/* SES AUTRES VOTES, dans l'ordre du temps */}
           {autres.length ? (
-            <Carte echelon="france" titre="Ses votes précédents">
+            <Volet carte echelon="france" titre="Ses votes précédents">
               <View style={{ gap: PAS * 3 }}>
               {autres.map(a => (
                 <View role="group" key={a.cle} style={{ flexDirection: "row", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.voile }}
@@ -231,8 +231,9 @@ export default function Vote() {
               ))}
               </View>
               <Text style={TYPO.micro}>Derniers votes solennels récupérés par Repère : des scrutins publics, généralement sur le vote d'ensemble d'un texte majeur, c'est-à-dire le vote sur le texte entier. Du plus récent au plus ancien.</Text>
-            </Carte>
+            </Volet>
           ) : null}
+          </Volets>
 
           <Pressable accessibilityRole="button" accessibilityLabel="Voir les scrutins publics et les votes détaillés" onPress={() => router.push("/scrutins")} style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center", marginTop: PAS * 2 }, pressed && enfonce(true)]}><Text style={{ color: couleurs.lien, fontWeight: "600" }}>Voir les scrutins publics et les votes détaillés ›</Text></Pressable>
           <PastilleSource source={srcScrutins(d)} />

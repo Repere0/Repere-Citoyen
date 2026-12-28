@@ -28,17 +28,12 @@ const page = await contexte.newPage();
 const erreurs = [];
 page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
 const profil = () => page.evaluate(() => JSON.parse(localStorage.getItem("repere.profil") || "null"));
-/* Step Up (25/11/2026) : l'écran Réglages, deux interrupteurs (« Suivre le téléphone », « Mode sombre »). */
-const coche = async nom => (await page.getByRole("switch", { name: new RegExp("^" + nom) }).getAttribute("aria-checked")) === "true";
-const basculer = async nom => { await page.getByRole("switch", { name: new RegExp("^" + nom) }).click(); await page.waitForTimeout(300); };
+/* 27/12/2026 (porteur) : un réglage à trois valeurs, Automatique, Clair, Sombre. */
+const radio = nom => page.getByTestId("choix-theme").getByRole("radio", { name: nom === "Système" ? /^Automatique/ : nom, exact: true });
 const choisir = async nom => {
   await page.getByRole("link", { name: "Réglages", exact: true }).first().click();
-  await page.getByRole("switch", { name: /^Suivre le téléphone/ }).waitFor({ timeout: 10000 });
-  if (nom === "Système") { if (!(await coche("Suivre le téléphone"))) await basculer("Suivre le téléphone"); }
-  else {
-    if (await coche("Suivre le téléphone")) await basculer("Suivre le téléphone");
-    if ((await coche("Mode sombre")) !== (nom === "Sombre")) await basculer("Mode sombre");
-  }
+  await radio(nom).waitFor({ timeout: 10000 }); await radio(nom).click(); await page.waitForTimeout(300);
+  verifier(await radio(nom).getAttribute("aria-checked") === "true" && await page.getByTestId("choix-theme").locator('[aria-checked="true"]').count() === 1, `Réglages : « ${nom} » est le seul choix coché`);
   await page.waitForTimeout(400);
   await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await page.waitForTimeout(600);
 };

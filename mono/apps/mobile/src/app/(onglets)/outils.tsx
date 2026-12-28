@@ -5,7 +5,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { router } from "expo-router";
-import { LienFleche } from "../../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../../ui/liens-premium";
 import { SitesEtat } from "../../ui/sites-etat";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MARQUE_DEFILEMENT } from "../../lib/defilement-ios";
@@ -18,7 +18,7 @@ import { Colonnes, EcranBureau, Panneau } from "../../ui/bureau/panneaux";
 import { Vide } from "../../lib/composants";
 import { estIos } from "../../lib/installation";
 import { useBureau, CARTE_SURVOL, XL } from "../../lib/bureau";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { TRAIT_FORT } from "../../lib/palette";
 import { useTeinteOutil } from "../../lib/couleur-outil";
 import { Page, Question } from "../../ui/page";
@@ -150,7 +150,7 @@ export default function Outils() {
      détail (compte, ce qui manque, d'où viennent les adresses, non-affiliation) est dans « À propos de cette liste ». */
   const tete = (
     <View style={{ gap: PAS * 2 }}>
-      <Question etiquette="Services publics" question="Les outils citoyens" sous="Les sites officiels de l'administration, au même endroit." />
+      <Question etiquette="Services publics" question="Démarches" sous="Les sites officiels de l'administration, au même endroit." />
       <Pressable testID="couverture-outils" onPress={() => setAPropos(true)} accessibilityRole="button"
         accessibilityLabel={`${OUTILS.length} services publics, liste non exhaustive. À propos de cette liste`}
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start", ...enfonce(pressed) })}>
@@ -219,7 +219,7 @@ export default function Outils() {
     <View style={{ gap: PAS * 3 }}>
       {grille}
       <View testID="ouvrir-profil" style={{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, paddingHorizontal: PAS * 3,
-        borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+        borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
         <Ionicons name="person-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.corps, { flex: 1, fontFamily: POLICE.texteMoyen }]}>{profilRemplit ? `Par profil : ${profilRemplit}` : "Par profil : je suis…, je veux…"}</Text>
       </View>
@@ -235,7 +235,7 @@ export default function Outils() {
   /* 22/12/2026 (brief du porteur) : au-delà de la sélection de Repère, la liste officielle de la DINUM, sur son écran ; le mot
      déjà tapé la suit. */
   const versDemarches = (
-    <View testID="bloc-demarches" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+    <View testID="bloc-demarches" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>Démarches de l'État (DINUM)</Text>
       <Text style={TYPO.note}>Une liste officielle, distincte des services choisis par Repère sur cette page.</Text>
       <LienFleche testID="vers-demarches" icone="document-text-outline"
@@ -245,7 +245,7 @@ export default function Outils() {
   );
   /* 24/12/2026 (Bloc 4) : les dates et les démarches du vote, sans candidat ni programme. */
   const versElections = (
-    <View testID="bloc-elections" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+    <View testID="bloc-elections" style={{ gap: PAS, paddingHorizontal: PAS * 4, paddingVertical: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>Voter, être aidé, donner son avis</Text>
       <LienFleche testID="vers-elections" icone="calendar-outline" texte="Quand voter, et comment ?" onPress={() => router.push("/elections")} />
       <LienFleche testID="vers-aides" icone="chatbox-ellipses-outline" texte="Aides et consultations" onPress={() => router.push("/aides-consultations")} />
@@ -328,12 +328,14 @@ export default function Outils() {
         </View>
       )}
       {/* Téléphone : une ligne, sans cadre ; la page reste sous deux écrans (porteur, 23/12/2026). */}
+      <GroupeLiens>
       <LienFleche testID="vers-elections" icone="calendar-outline" texte="Élections : quand voter, et comment ?" onPress={() => router.push("/elections")} />
       <LienFleche testID="vers-aides" icone="chatbox-ellipses-outline" texte="Aides et consultations" onPress={() => router.push("/aides-consultations")} />
       {/* 25/12/2026 : les démarches passent du cadre à la ligne, pour que la nouvelle ligne n'allonge pas la page. */}
       <LienFleche testID="vers-demarches" icone="document-text-outline"
         texte={recherche.trim() ? `Chercher « ${recherche.trim()} » dans les démarches de l'État (DINUM)` : "Démarches de l'État : la liste officielle (DINUM)"}
         onPress={() => router.push({ pathname: "/demarches", params: recherche.trim() ? { q: recherche.trim() } : {} })} />
+      </GroupeLiens>
       <SitesEtat />
       <Text style={TYPO.micro}>Repère n'est affilié à aucun de ces services et ne leur transmet rien.</Text>
       {feuille}

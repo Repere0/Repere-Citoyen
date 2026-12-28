@@ -29,6 +29,7 @@ const profil = page => page.evaluate(() => JSON.parse(localStorage.getItem("repe
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
   await page.getByTestId("alertes-proposition").waitFor({ timeout: 15000 });
   verifier(true, "jamais demandé : la proposition est sur l'accueil");
+  /* 27/12/2026 : une ligne à ouvrir. */ await page.getByRole("button", { name: "Être prévenu de ce qui change ?" }).click();
   await page.getByTestId("alertes-refuser").click(); await page.waitForTimeout(400);
   verifier(JSON.stringify((await profil(page)).alertes) === "[]", "« Non merci » écrit alertes=[]");
   await page.reload({ waitUntil: "networkidle" }); await page.waitForTimeout(800);
@@ -39,6 +40,7 @@ const profil = page => page.evaluate(() => JSON.parse(localStorage.getItem("repe
 {
   const { contexte, page, erreurs } = await nouveau();
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Être prévenu de ce qui change ?" }).click();
   await page.getByTestId("alertes-choisir").click();
   await page.getByRole("switch", { name: /^Budgets/ }).waitFor({ timeout: 10000 });
   verifier(JSON.stringify((await profil(page)).alertes) === JSON.stringify(["votes", "budgets", "elections", "actus"]), "« Choisir mes sujets » : les quatre sujets, puis les Réglages");

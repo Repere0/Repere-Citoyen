@@ -58,9 +58,8 @@ export function DernieresPublications({ n = 3, compact = false }: { n?: number; 
         const age = ageReleve(x.d);
         return (
           /* 16/12/2026 (brief UI/UX, chantier 1) : chaque publication ouvre sa page (le scrutin), où son
-             titre est écrit en entier ; le nom du lien porte le titre entier (lecteur d'écran). Le titre visible garde deux
-             lignes au plus : l'accueil tient en deux écrans (plafond de 1 280 px à Melun, ADR 0026), et un « Lire tout »
-             par entrée l'aurait dépassé (1 321 px mesurés sur la CI). */
+             titre est écrit en entier ; le nom du lien porte le titre entier (lecteur d'écran). 27/12/2026 (porteur) :
+             le titre visible s'écrit en entier, jamais coupé. */
           <Pressable key={x.cle} testID="publication" accessibilityRole="link"
             accessibilityLabel={`${x.quoi}, ${dateFr(x.d)} : ${x.texte}. Ouvrir`}
             onPress={() => router.push({ pathname: "/scrutins", params: { n: x.cle.slice(1) } })}
@@ -68,7 +67,7 @@ export function DernieresPublications({ n = 3, compact = false }: { n?: number; 
             <View style={{ flex: 1, gap: 2 }}>
               {/* « compact » (porteur, 10/12/2026, accueil en deux écrans) : la date du fait seule, sur une ligne. */}
               <Text style={{ fontSize: 14, color: D.sourd }}>{x.quoi} · {dateFr(x.d)}{!compact && age !== null && age >= 0 ? ` · ${ilYa(age)}` : ""}</Text>
-              <Text style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }} numberOfLines={2}>{x.texte}</Text>
+              <Text style={{ fontSize: 16, lineHeight: 22, color: D.encre, fontWeight: "500" }}>{x.texte}</Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color={D.sourd} accessible={false} importantForAccessibility="no" />
           </Pressable>

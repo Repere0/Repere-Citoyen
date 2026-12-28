@@ -63,7 +63,7 @@ const PARTI_NON_PUBLIE = "Parti : non publié par la source. Repère ne le dédu
 /* La photo libre si elle existe (D27), sinon les initiales ; et son credit, dessous. */
 function PhotoOuInitiales({ nom, dep, cle, groupe, echelon }: { nom: string; dep: string; cle: string | null; groupe: string; echelon: Echelon | null }) {
   /* 09/11/2026 : l'avatar unique (ui/avatar), le même que dans les listes. */
-  return <AvatarElu nom={nom} taille={88} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
+  return <AvatarElu nom={nom} taille={64} dep={dep} cle={cle} groupe={groupe} echelon={echelon} portrait={"Portrait " + de(nom)} />;
 }
 function CreditDe({ dep, cle }: { dep: string; cle: string | null }) {
   const photo = usePhotoElu(dep, cle);
@@ -88,7 +88,7 @@ export default function Elu() {
     let vivant = true;
     chargerDeputes().then(r => {
       const f = r.donnees as { deputes: Record<string, unknown>; source: { producteur: string; licence: string; url?: string; releve_le: string } } | null, d = f ? deputeParNom(f as never, nom) : null;
-      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
+      if (vivant && f && d?.ref) router.replace(ouvrirDepute({ ref: d.ref, nom, fonction: d.fonction }, d.dep, { source: f.source, genere_le: f.source.releve_le }, false));
     }, () => {});
     return () => { vivant = false; };
   }, [sansCommune, nom]);
@@ -107,11 +107,13 @@ export default function Elu() {
       const niveauDate = depute ? niveauDuDepute(niveau, r.deputes, nom) : niveau;
       const debutMandat = debutDeMandat(niveauDate, r.deputes && r.deputes.source);
       const parcours = niveauDate && niveauDate.echelon === "france" ? legislaturesDepute(niveauDate.personne, r.deputes && r.deputes.source) : { etat: "absent" as const };
-      const libelleRole = [p.role, p.lieu].filter(Boolean).join(" · ");
       /* La cle de la photo (D27) : l'identifiant de l'Assemblee pour un depute (nom complet
          identique dans deputes.json), « M » + INSEE pour le maire de la commune choisie. */
       const entreeDepute = depute ? deputeParNom(r.deputes, nom) : null;
       const refDepute = entreeDepute?.ref;
+      /* 27/12/2026 (porteur, ADR 0046) : la fonction accordée vient du fichier des députés, jamais de l'adresse (un ancien lien dit « Député » pour tous). */
+      const role = entreeDepute ? entreeDepute.fonction : p.role;
+      const libelleRole = [role, p.lieu].filter(Boolean).join(" · ");
       /* 07/11/2026 : la photo d'un député est rangée par SON département (clé « 94-10 »), pas par
          celui de la commune choisie : une fiche ouverte depuis un groupe la cherchait au mauvais endroit. */
       const depPhoto = entreeDepute ? entreeDepute.dep : r.d.dep;
@@ -130,19 +132,21 @@ export default function Elu() {
           <Animated.View style={{ opacity: apparition, gap: PAS * 4 }}>
             {depute ? <FilAriane chambre="deputes" nom={nomVu} /> : null}
             {/* Identite */}
-            <View style={{ flexDirection: "row", gap: PAS * 4, alignItems: "center" }}>
-              <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
-              <View style={{ flex: 1, gap: 8 }}>
-                {/* Audit 5 s (V19) : pas d'etiquette quand le role la dit deja (« Assemblée nationale »
-                    au-dessus de « À l'Assemblée nationale pour votre circonscription »). */}
-                <Question etiquette={libelleRole && (p.niveau || "") && libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? undefined : (p.niveau || LIBELLES.qui)}
-                  question={nomVu} sous={libelleRole || undefined} />
+            {/* 26/12/2026 (porteur) : la photo à gauche, tout ce qui identifie à droite, le crédit juste dessous. */}
+            <View style={{ gap: PAS }}>
+              <View testID="tete-elu" style={{ flexDirection: "row", gap: PAS * 4, alignItems: "flex-start" }}>
+                <PhotoOuInitiales nom={nom} dep={depPhoto} cle={clePhoto} groupe={groupe} echelon={echelonAvatar} />
+                <View style={{ flex: 1, minWidth: 0, gap: PAS }}>
+                  <Text style={TYPO.question} {...niveauTitre(1)}>{nomVu}</Text>
+                  <Text style={TYPO.note}>{libelleRole && (p.niveau || "") && !libelleRole.toLowerCase().includes((p.niveau || "").toLowerCase()) ? `${libelleRole} · ${p.niveau}` : libelleRole || p.niveau || LIBELLES.qui}</Text>
+                  {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
+                  {depute ? <BadgeGroupe groupe={groupe} /> : null}
+                  {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
+                </View>
               </View>
+              <CreditDe dep={depPhoto} cle={clePhoto} />
             </View>
-            {/* Groupe : identifie l'élu. Gris « Inconnu » tant que le lien n'est pas publié. */}
-            {depute ? <BadgeGroupe groupe={groupe} /> : null}
-            {debutMandat.etat === "date" ? <Text style={TYPO.note} testID="debut-mandat">En fonction depuis le {dateFr(debutMandat.date)}</Text> : null}
-            {depute ? <Text style={TYPO.corps} testID="role-depute">{/^Députée/.test(p.role || "") ? "Députée" : "Député"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
+            {depute ? <Text style={TYPO.corps} testID="role-depute">{entreeDepute?.fonction ?? "Député(e)"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
             {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
                le repertoire des elus sinon), avec la source. */}
             {depute
@@ -156,6 +160,7 @@ export default function Elu() {
               <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
             )}
 
+            <View>
             {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
                 n'est demandé qu'à l'ouverture. */}
             {depute && refDepute ? (
@@ -173,7 +178,7 @@ export default function Elu() {
             {/* NIVEAU 2 (V28, bloc 5) : la fonction et ce que ce niveau décide. Fermé pour un député
                 (ses votes sont au niveau 1) ; ouvert pour les autres fonctions, qui n'ont que cela. */}
             <Details titre="Fonction et mandat" ouvertParDefaut={!depute}>
-              <Carte echelon={echelon as Echelon} titre="Fonction">
+              <Carte echelon={echelon as Echelon} titre="Fonction" niveau={1}>
                 {p.institution ? <Text style={TYPO.corps}>{p.institution}</Text> : null}
                 {p.lieu ? <Text style={TYPO.note}>{p.lieu}</Text> : null}
                 {debutMandat.etat === "date" ? (
@@ -193,10 +198,11 @@ export default function Elu() {
               </Carte>
               {decide ? (
                 <Carte titre="Ce que ce niveau décide">
-                  <Text style={TYPO.corps}>{decide}.</Text>
+                  <Text style={TYPO.corps}>{decide.charAt(0).toUpperCase() + decide.slice(1)}.</Text>
                 </Carte>
               ) : null}
             </Details>
+            </View>
             {/* NIVEAU 3 (« Tout voir ») : méthode, dates de relevé, source officielle. */}
             <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nomVu} : méthode, sources, lien officiel`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
@@ -231,17 +237,13 @@ export default function Elu() {
               { icone: "git-branch-outline", texte: `Qui décide quoi pour ${r.d.nomCommune}`, aller: () => router.push({ pathname: "/qui-decide", params: echelon ? { niveau: echelon } : {} }) },
             ]} />
 
-            <Text style={TYPO.section} {...niveauTitre(2)}>Où vérifier</Text>
-            <CreditDe dep={depPhoto} cle={clePhoto} />
-            <Details titre="Informations sur les données">
+            <Details titre="D'où viennent ces informations">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />
+              <PastilleSource source={srcElus(r.srcElus ?? null)} />
             </Details>
             <SignalerErreur contexte={`la fiche ${de(nomVu)}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
 
-            <Carte titre="D'où viennent ces informations">
-              <PastilleSource source={srcElus(r.srcElus ?? null)} />
-            </Carte>
 
             {/* PIED : le parti en petit. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
             <View style={{ gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, paddingTop: PAS * 3 }}>

@@ -171,6 +171,7 @@ for (const chemin of ["/chez-vous", "/finances"]) {
   const page = await contexte.newPage();
   await page.goto(BASE + "/scrutins", { waitUntil: "networkidle" });
   await page.getByText("EcoS", { exact: true }).first().waitFor({ timeout: 20000 }).catch(() => {});
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
   const fonds = await page.evaluate(() => {
     const out = {};
     for (const e of document.querySelectorAll("div,span")) {

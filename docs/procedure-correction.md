@@ -12,7 +12,7 @@
 
 ## Qui répond
 
-**Responsable des corrections : l'éditeur de Repère**, à `repere0@protonmail.com` (décision du porteur, 26/12/2026).
+**Responsable des corrections : l'éditeur de Repère**, à `repere0@protonmail.com` (décision du porteur, 26/12/2026). Cette adresse est temporaire. Une adresse dédiée est prévue en janvier 2027.
 
 En cas de désaccord sur la réponse : [`regle-decision.md`](regle-decision.md).
 

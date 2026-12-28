@@ -7,7 +7,7 @@ import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { aUneApp, lienApp, type Outil, type Systeme } from "../lib/outils";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { niveauTitre } from "./titre";
 
@@ -63,7 +63,7 @@ export function LigneOutil({ o, systeme, rubrique, premiere }: { o: Outil; syste
 export function ThemesOutils({ groupes, systeme, icone, teinte }: { groupes: { categorie: string; outils: Outil[] }[]; systeme: Systeme; icone: (c: string) => Icone; teinte: (c: string) => string | null }) {
   const [ouvert, setOuvert] = useState<string | null>(null);
   return (
-    <View testID="grille-themes" style={{ borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, paddingHorizontal: PAS * 4 }}>
+    <View testID="grille-themes" style={{ borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2, paddingHorizontal: PAS * 4 }}>
       {groupes.map((g, i) => {
         const on = ouvert === g.categorie;
         const noms = g.outils.map(o => o.nom).join(", ");
@@ -97,7 +97,7 @@ export function ResultatsOutils({ outils, systeme, vide }: { outils: Outil[]; sy
   return (
     <View testID="resultats-outils" style={{ gap: PAS * 2 }}>
       <Text style={TYPO.note} accessibilityLiveRegion="polite">{outils.length > 1 ? `${outils.length} services` : "1 service"}</Text>
-      <View style={{ borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait, paddingHorizontal: PAS * 4 }}>
+      <View style={{ borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2, paddingHorizontal: PAS * 4 }}>
         {outils.map((o, i) => <LigneOutil key={o.id} o={o} systeme={systeme} rubrique premiere={!i} />)}
       </View>
     </View>

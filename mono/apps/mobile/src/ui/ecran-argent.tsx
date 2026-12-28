@@ -13,7 +13,9 @@
 import { VoirAussi } from "./voir-aussi";
 import { DroiteEnTete } from "./reglages";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useBureau } from "../lib/bureau";
+import { Volet } from "./volet";
 import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien } from "../lib/adresse-web";
 import { router, Stack, useLocalSearchParams } from "expo-router";
@@ -42,12 +44,13 @@ import { useSelection } from "../lib/selection";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BarreBudget, BarrePart, Compteur, DeuxAnnees, Depli, Financement, Mois, RepartitionCent, Tendance, VariationAnnuelle } from "../ui/visuels";
 import { SignalerErreur } from "../ui/contact";
+import { QuizDePage } from "./quiz-de-page";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de, que, mentionPopulationComptes, cascadeBudget, evolutionEmpilee } from "@repere/core";
-import { CascadeBudget, EvolutionEmpilee, Infographie } from "./infographie";
+import { CascadeBudget, DetailAnnee, EvolutionEmpilee, Infographie } from "./infographie";
 import { chargerAgregatsRegionaux } from "../lib/donnees";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
@@ -100,7 +103,7 @@ function EvolutionBudget({ fiche, index, dep, insee, nom, source }: { fiche: unk
         alt={`Dépenses par habitant ${de(nom)}, par exercice : ${e.barres.map(b => `${b.an} : ${b.total} € (salaires ${b.salaires} €, investissement ${b.investissement} €, autres ${b.autres} €${b.mediane !== null ? `, médiane des communes de sa taille ${b.mediane} €` : ""})`).join(" ; ")}.`}
         methode="montants par habitant publiés par l'OFGL ; « autres dépenses », la variation et la médiane des communes d'Île-de-France de la même strate de population (DGCL) sont des calculs de Repère, aucune commune n'est rangée."
         limites={`seuls les exercices publiés et complets sont dessinés${e.absentes.length ? ` (${e.absentes.join(" et ")} : comptes non publiés dans Repère, la ligne n'est pas continue)` : ""}${e.incomplets.length ? ` ; ${e.incomplets.join(" et ")} : publié sans toutes les lignes (salaires, investissement), pas de colonne` : ""} ; les montants ne sont pas corrigés de l'inflation.`}
-        source={source}>
+        source={source} sous={<DetailAnnee key={insee} barres={e.barres} />}>
         <EvolutionEmpilee barres={e.barres} absentes={e.absentes} />
       </Infographie>
     </Carte>
@@ -139,7 +142,7 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
   return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
       {/* V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
+      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{p.multiple ? `, ${p.multiple}` : ` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
         {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
             (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
         <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>
@@ -166,13 +169,17 @@ const variation = (m1: number, m2: number) => {
   return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
 };
 
+function DetailBudget({ children }: { children: ReactNode }) {
+  return useBureau().bureau ? <>{children}</> : <Volet testID="detail-budget" titre="Détail" sous="En clair, qui le vote, méthode de calcul"><View style={{ gap: PAS * 3 }}>{children}</View></Volet>;
+}
+
 export default function Argent() {
   const { profil } = useProfil();
   const grandTexte = (profil?.tailleTexte ?? 16) >= 22;
   const selection = useSelection();
   const nomMeta = selection.choix?.nom || null;
   const choixInsee = selection.choix?.insee ?? null;
-  useMeta(nomMeta && `Où va l'argent ${de(nomMeta)} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
+  useMeta(nomMeta && `Budget ${de(nomMeta)} : dépenses, recettes, dette et projets, d'après les comptes officiels publiés par l'OFGL.`);
   const { reessayer } = useCommuneChoisie();
   const [vue, setVue] = useState<Vue>("cent");
   /* `liste=projets` (16/12/2026) : venue de la ligne des projets de Ma commune (ordinateur), la liste s'ouvre d'emblée. */
@@ -236,12 +243,12 @@ export default function Argent() {
         <Page sansDate>
           {/* Hotfix partage (porteur, 03/12/2026) : l'icône de l'en-tête ouvre la feuille avec la carte budget (chiffre clé,
               jauge, source). Dans l'en-tête et non dans la page : Finances reste sous deux écrans (ux-p0-web.mjs). */}
-          <Stack.Screen options={{ title: LIBELLES.argent, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null
+          <Stack.Screen options={{ title: LIBELLES.finances, headerRight: () => <DroiteEnTete>{ex && hab && hab.depenses !== null
             ? <PartageBudget nom={nom} exercice={ex} maj={d.srcComptes?.maj} producteur={(r.index?.sources?.comptes as { producteur?: string } | undefined)?.producteur} />
-            : <BoutonPartageTexte titre={`${LIBELLES.argent} ${de(nom)}`} chemin="argent" />}</DroiteEnTete> }} />
+            : <BoutonPartageTexte titre={`${LIBELLES.finances} ${de(nom)}`} chemin="argent" />}</DroiteEnTete> }} />
           {/* 01/12/2026 (C11, 2 écrans au plus) : sans l'étiquette « L'argent de la commune » ; la question le dit. */}
           {/* 23/12/2026 (porteur) : la date et la source des comptes passent dans une bulle, sur la ligne du titre. L'année reste écrite sur le chiffre. */}
-          <Question question={`Où va l'argent ${de(nom)} ?`} droite={<BulleSource testID="bulle-comptes" source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
+          <Question question={`Budget ${de(nom)}`} droite={<BulleSource testID="bulle-comptes" source={d.srcComptes ? { producteur: d.srcComptes.producteur, licence: d.srcComptes.licence, maj: d.srcComptes.maj, url: d.srcComptes.url } : null} />} />
           {/* V13 bloc A : la date des comptes et leur anciennete, avec la source. */}
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
@@ -264,7 +271,7 @@ export default function Argent() {
                   dépense par habitant, quel que soit l'onglet : « Recettes » affichait un chiffre de dépenses.
                   Chaque vue a son chiffre, pris dans les mêmes comptes publiés, et les lignes propres à la vue
                   « 100 € citoyen » ne se répètent plus ailleurs. */}
-              <Carte echelon="ville" titre={hero.titre}>
+              <Carte echelon="ville" titre={hero.titre} niveau={1}>
                 <Resume geant phrase={hero.phrase} chiffre={hero.chiffre} legende={hero.legende} />
                 {/* La tendance est DÉJÀ le grand chiffre dans la vue « Évolution » : on ne la répète pas. */}
                 {vue !== "evolution" && precedent && ex ? <Tendance pct={tendancePct} an1={precedent.an} an2={ex.an} /> : null}
@@ -314,14 +321,6 @@ export default function Argent() {
               {grandTexte ? phraseBudget : null}
 
               {projetsEnHaut ? apercu : null}
-
-              {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
-                  Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
-              {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). */}
-              <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
-              {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
-              <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
-
 
               {/* 12/11/2026 (audit des doublons) : le « Zoom : un projet cofinancé » est retiré. Il répétait, chiffre pour
                   chiffre, la première carte de « Les projets aidés par l'État », plus bas sur la même page. */}
@@ -411,6 +410,14 @@ export default function Argent() {
                 </Carte>
               ) : null}
 
+              {/* 27/12/2026 (porteur) : la phrase de lecture et le graphique restent visibles ; seule la section « Détail » se replie, au téléphone. */}
+              <DetailBudget>
+              {/* 01/12/2026 (porteur, décision C11) : LE CHIFFRE D'ABORD, puis qui décide de ce budget et son explication.
+                  Avant, les étapes précédaient le chiffre : à 26 px, « 2 495 € » sortait du premier écran. */}
+              {/* 27/11/2026 (porteur) : « Expliquer simplement », le budget en clair, CALCULÉ par core (sans IA). */}
+              <ExplicationBudget ex={ex.ex} nom={nom} an={ex.an} source={r.index?.sources?.comptes} />
+              {/* 01/12/2026 : qui décide de ce budget, en deux étapes (déplacé de l'accueil). */}
+              <EtapesBudget maire={r.d.fiche && r.d.fiche.maire && r.d.fiche.maire.nom ? nomPropre(r.d.fiche.maire.nom) : null} />
               {/* NIVEAU 3 : le calcul, pour qui veut aller au bout. 01/12/2026 (C11, 2 écrans au plus) : la moyenne par
                   jour, un calcul, y entre ; sa carte prenait un demi-écran pour un chiffre dérivé. */}
               <Depli titre="Détails du calcul">
@@ -441,6 +448,7 @@ export default function Argent() {
                   </View>
                 ))}
               </Depli>
+              </DetailBudget>
             </>
           )}
 
@@ -519,6 +527,7 @@ export default function Argent() {
             { cle: "vers-deliberations", icone: "document-text-outline", texte: "Délibérations", aller: () => router.push("/deliberations") },
             { cle: "vers-elus-budget", icone: "people-outline", texte: "Qui vote ce budget", aller: () => router.push({ pathname: "/qui-decide", params: { niveau: "ville" } }) },
           ]} />
+          <QuizDePage page="budget" />
           <SignalerErreur contexte={`l'argent ${de(nom)}`} donnee={`Argent de la commune : ${nom}`} />
         </Page>
       );

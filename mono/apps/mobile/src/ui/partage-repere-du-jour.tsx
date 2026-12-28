@@ -23,7 +23,7 @@ export function RepereDuJourStory({ refCarte, ville, date, faits, sources }: {
   /* 25/12/2026 : « En 2025, Meaux a dépensé 2 123 € par habitant. » prenait cinq lignes à 44 et recouvrait la source. */
   const t = texte.length > 32 && texte.length <= 50 ? 36 : tailleTitre(texte, 44);
   return (
-    <CarteStory refCarte={refCarte} fond="nuit" invitation={"Et chez vous\u00a0?"}
+    <CarteStory refCarte={refCarte} fond="nuit"
       source={src ? `Source : ${src.court ?? src.producteur}, ${dateFr((src.maj || src.releve) as string)}.` : "Chiffres publiés par les producteurs cités."}
       etiquette={<Etiquette texte={`${ville} · ${date}`} />}
       corps={<>

@@ -16,10 +16,10 @@ export function Squelette({ hauteur = 64 }: { hauteur?: number }) {
   useEffect(() => {
     if (reduit) { const t = setTimeout(() => v.setValue(0.6), ATTENTE); return () => clearTimeout(t); }
     const boucle = Animated.loop(Animated.sequence([
-      Animated.timing(v, { toValue: 0.45, duration: 700, useNativeDriver: false }),
-      Animated.timing(v, { toValue: 1, duration: 700, useNativeDriver: false }),
+      Animated.timing(v, { toValue: 0.5, duration: 700, useNativeDriver: false }),
+      Animated.timing(v, { toValue: 0.8, duration: 700, useNativeDriver: false }),
     ]));
-    const t = setTimeout(() => { v.setValue(1); boucle.start(); }, ATTENTE);
+    const t = setTimeout(() => { v.setValue(0.8); boucle.start(); }, ATTENTE);
     return () => { clearTimeout(t); boucle.stop(); };
   }, [reduit, v]);
   return (

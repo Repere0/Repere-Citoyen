@@ -12,7 +12,7 @@ export function PartageBudget({ nom, exercice, producteur, maj }: {
   if (!exercice || !hab || hab.depenses === null) return null;
   const sigle = (p => /\(([^)]+)\)/.exec(p)?.[1] || p)(producteur || "OFGL");
   return (
-    <PartagerCarte enTete etiquette={`Partager : ${LIBELLES.argent} ${de(nom)}`}
+    <PartagerCarte enTete etiquette={`Partager : ${LIBELLES.finances} ${de(nom)}`}
       controle={{ source: sigle, dateSource: maj, dateFait: exercice.an, textes: [nom, `${Math.round(hab.depenses)} € dépensés par habitant en ${exercice.an}`] }}
       rendu={ref => <CartePartage type="budget" refCarte={ref} commune={nom} an={exercice.an} parHabitant={hab.depenses as number} parts={repartitionDepenses(exercice.ex)}
         /* Le sigle entre parenthèses (« OFGL ») plutôt que le nom complet : la source tient en deux lignes. */

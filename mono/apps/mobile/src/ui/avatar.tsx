@@ -105,7 +105,7 @@ export function CreditPhotoElu({ nom, dep, cle }: { nom: string; dep?: string | 
     <Pressable disabled={!page} onPress={() => { if (page) ouvrirLien(page); }} accessibilityRole={page ? "link" : "text"}
       accessibilityLabel={`Photo ${de(nom)} : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
       style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
-      <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }} numberOfLines={2}>
+      <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }}>
         Photo de {nom} : {photo.auteur} · {photo.licence} · Wikimedia Commons (recadrée)
       </Text>
     </Pressable>
@@ -124,7 +124,7 @@ export function CreditPhoto({ photo }: { photo: PhotoElu }) {
     <Pressable disabled={!page} onPress={() => { if (page) ouvrirLien(page); }} accessibilityRole={page ? "link" : "text"}
       accessibilityLabel={`Photo : ${photo.auteur}, licence ${photo.licence}, Wikimedia Commons, recadrée${page ? ". Ouvre la page de la photo, site externe" : ""}`}
       style={({ pressed }) => ({ minHeight: 45, justifyContent: "center", ...enfonce(pressed) })}>
-      <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }} numberOfLines={2}>
+      <Text style={{ fontSize: 12, lineHeight: 16, color: couleurs.sourd }}>
         Photo : {photo.auteur} · {photo.licence} · Wikimedia Commons (recadrée)
       </Text>
     </Pressable>

@@ -127,14 +127,16 @@ test("plan du site : les grandes familles y sont, toutes les fiches de sénateur
 });
 
 /* 25/12/2026 (porteur) : le manifeste et la charte de refus se lisent sans JavaScript, mot pour mot comme à l'écran. */
-test("textes publics : huit principes, dix refus actés, le onzième dit « à faire relire », le même texte dans docs/", async () => {
+test("textes publics : huit principes, treize refus actés, un point de plus dit « à faire relire », le même texte dans docs/", async () => {
   const T = JSON.parse(readFileSync(new URL("../src/lib/textes-publics.json", import.meta.url), "utf8")), { textePublic } = await import("../scripts/sans-js.mjs");
   const m = textePublic(T.manifeste), c = textePublic(T["charte-de-refus"]);
-  assert.equal((m.match(/<h2>\d\. /g) || []).length, 8);
-  assert.equal((c.match(/<ol>.*<\/ol>/)[0].match(/<li>/g) || []).length, 10);
+  assert.equal((m.match(/<h3>\d\. /g) || []).length, 8);
+  assert.equal((c.match(/<h3>\d+\. /g) || []).length, 13); assert.equal((c.match(/Pourquoi ce refus/g) || []).length, 13);
   assert.match(c, /à faire relire par un juriste avant sa publication définitive/);
   const doc = f => readFileSync(new URL(`../../../../docs/${f}`, import.meta.url), "utf8");
-  for (const r of T["charte-de-refus"].sections[0].numeros) assert.ok(doc("charte-de-refus.md").includes(r), r);
+  for (const { resume: r } of T["charte-de-refus"].sections[0].cartes) assert.ok(doc("charte-de-refus.md").includes(r.replace(/^Repère refuse /, "").replace(/\.$/, "")), r);
+  /* 27/12/2026 (porteur) : trois phrases au plus par « Pourquoi ce refus ». */
+  for (const x of [...T["charte-de-refus"].sections[0].cartes, ...T["neutralite-2027"].sections[1].cartes]) assert.ok((x.pourquoi.match(/[.?!](?=\s|$)/g) || []).length <= 3, x.titre);
   /* 26/12/2026 (porteur) : le journal public et docs/ disent les mêmes incidents ; aucun niveau d'accessibilité n'est affirmé sans audit. */
   const lignes = doc("journal-incidents.md").split("\n").filter(l => /^\| \d\d\/\d\d\/20\d\d \|/.test(l)), jours = T.incidents.sections.filter(s => /^\d/.test(s.titre));
   assert.equal(jours.length, lignes.length, "une entrée du journal manque d'un côté");
@@ -145,7 +147,9 @@ test("textes publics : huit principes, dix refus actés, le onzième dit « à f
   /* Une promesse que Repère ne tient pas encore se dit : tant que docs/ écrit « à désigner », la page aussi. */
   assert.equal(/À désigner par le porteur/.test(doc("regle-decision.md")), T.gouvernance.sections.some(s => /pas encore désigné/.test(s.titre)));
   for (const f of ["correction", "gouvernance"]) assert.match(JSON.stringify(T[f]), /l'éditeur/);
-  for (const s of T.manifeste.sections.slice(0, 8)) assert.ok(doc("MANIFESTE.md").includes(s.titre.split(". ")[1]), s.titre);
+  assert.equal(T.manifeste.sections[0].cartes.length, 8);
+  /* 27/12/2026 : chaque phrase du texte de référence est à l'écran, repliée ou non. */
+  for (const s of T.manifeste.sections[0].cartes) { assert.ok(doc("MANIFESTE.md").includes(s.titre), s.titre); for (const p of [s.resume, ...(s.detail || [])]) assert.ok(doc("MANIFESTE.md").includes(p), p); }
 });
 
 /* 25/12/2026 (porteur) : le hub 2027 se lit sans JavaScript, avec les dates d'elections-dates.json, et ne nomme aucun candidat. */

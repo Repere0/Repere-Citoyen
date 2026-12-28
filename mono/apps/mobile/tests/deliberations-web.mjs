@@ -45,7 +45,7 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   }
   const section = page.getByTestId("deliberations");
   await section.scrollIntoViewIfNeeded().catch(() => {});
-  verifier(await section.isVisible() && /Délibérations récentes/.test(await section.innerText()), `${nom} : la section « Délibérations récentes » est visible`);
+  verifier(await section.isVisible() && /Délibérations publiées|\d+ délibérations du conseil municipal publiées/.test(await section.innerText()), `${nom} : la section des délibérations publiées est visible`);
   const items = page.getByTestId("deliberation");
   const textes = await items.allInnerTexts();
   verifier(textes.length === 5, `${nom} : cinq délibérations (${textes.length})`);
@@ -142,7 +142,7 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   const t = await s.innerText().catch(() => "");
   verifier(/Délibérations de votre intercommunalité/.test(t) && /Plan local de mobilités/.test(t) && !/Budget primitif/.test(t), `${nom}, Lieusaint : les délibérations de l'intercommunalité, pas celles d'une autre commune`);
   verifier(/Votées par CA Grand Paris Sud Seine Essonne Sénart/.test(t) && /ce ne sont pas des décisions du conseil municipal de Lieusaint/.test(t), `${nom}, Lieusaint : la mention « votées par l'intercommunalité, pas par la commune »`);
-  verifier(/publiées par CA Grand Paris Sud Seine Essonne Sénart en données ouvertes \(schéma SCDL, licence Creative Commons Attribution\)/.test(t), `${nom}, Lieusaint : la source nomme l'intercommunalité et la licence`);
+  verifier(/publiées par CA Grand Paris Sud Seine Essonne Sénart en données ouvertes \(Creative Commons Attribution\)/.test(t), `${nom}, Lieusaint : la source nomme l'intercommunalité et la licence`);
   const adresse = new URL(page.url());
   verifier(/^\/(deliberations|chez-vous)$/.test(adresse.pathname) && !/\d{5}/.test(adresse.pathname + adresse.search), `${nom}, Lieusaint : aucune commune dans l'adresse envoyée (${adresse.pathname}${adresse.search})`);
   if (nom === "mobile") {
@@ -153,6 +153,15 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
     const c = await page.getByTestId("carte-deliberations").innerText().catch(() => "");
     verifier(/intercommunalité/i.test(c) && /pas par la commune/.test(c), `mobile, Lieusaint : la carte de l'accueil le dit aussi (${c.replace(/\n/g, " | ")})`);
   }
+  await ctx.close();
+}
+/* 26/12/2026 (porteur) : sans licence déclarée, rien n'est publié, et l'écran dit pourquoi ; une ville peut n'en déclarer que pour une partie. */
+for (const [d, c, decisions, attendu] of [["91", "91340", [], /en met en ligne, sans déclarer de licence/], ["94", "94016", [{ id: "x", insee: "94016", date: "2022-05-01", numero: "1", sujet: "Budget", matiere: null, lien_source: null, jeu: null }], /d'autres en ligne sans déclarer de licence/]]) {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  await ctx.addInitScript(([d, c]) => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d, v: c, c })); }, [d, c]);
+  await ctx.route(new RegExp(`/deliberations/${d}\\.json`), r => r.fulfill({ json: { v: 1, maj: "2026-12-26", source: {}, decisions, epci: {}, licences: decisions.length ? { [c]: ["Licence Ouverte"] } : {}, sans_licence: [c] } }));
+  const p = await ctx.newPage(); await p.goto(BASE + "/deliberations", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+  verifier(attendu.test(await p.locator("body").innerText()), `${c} : l'écran dit que la licence manque`);
   await ctx.close();
 }
 await nav.close();

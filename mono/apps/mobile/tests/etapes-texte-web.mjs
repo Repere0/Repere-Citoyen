@@ -16,6 +16,8 @@ for (const [vue, W, H] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
   /* Une photo d'essai (un pixel) pour chaque député : les données locales n'en portent pas toujours. */
   await ctx.route("**/data/photos-elus/*.json*", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ photos: PHOTOS }) }));
   const p = await ctx.newPage(); await p.goto(BASE + "/vote", { waitUntil: "networkidle" });
+  /* 27/12/2026 : au téléphone, la section est un volet ; sa ligne dit déjà la dernière étape. */
+  if (W < 1024) { const v = p.getByRole("button", { name: /^Les étapes de ce texte\. Dernière étape publiée : .{4,}/ }); await v.waitFor({ timeout: 20000 }); verifier(await v.getAttribute("aria-expanded") === "false", `${vue} : volet fermé, la dernière étape est écrite sur sa ligne`); await v.click(); }
   const bloc = p.getByTestId("phases-texte"); await bloc.waitFor({ timeout: 20000 });
   const lignes = bloc.getByTestId("phase"), n = await lignes.count(), h = Math.round((await bloc.boundingBox()).height);
   verifier(n >= 1 && h <= H * 2 / 3, `${vue} : ${n} lectures, ${h} px, deux tiers d'écran au plus`);

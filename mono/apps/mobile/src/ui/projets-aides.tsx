@@ -256,8 +256,8 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
               ) : null}
             </View>
           ) : null}
-          <Text style={TYPO.micro} accessibilityLiveRegion="polite" testID="compte-projets">
-            {`${filtres.length} projet${filtres.length > 1 ? "s" : ""}${filtres.length !== liste.length ? ` sur ${liste.length}` : ""}${total && filtres.length ? ` · ${total.texte} de l'État (calcul Repère)` : ""}`}
+          <Text style={[TYPO.note, { color: couleurs.encre }]} accessibilityLiveRegion="polite" testID="compte-projets">
+            {`${filtres.length} projet${filtres.length > 1 ? "s aidés" : " aidé"}${filtres.length !== liste.length ? ` sur ${liste.length}` : ""}${total && filtres.length ? `, pour ${total.arrondi ? "environ " : ""}${total.texte} de l'État (somme : calcul Repère)` : ""}.`}
           </Text>
         </View>
         <FlatList

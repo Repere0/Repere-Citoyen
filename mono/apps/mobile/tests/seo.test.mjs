@@ -31,7 +31,7 @@ test("au build : fichiers écrits ; un aperçu n'a pas de sitemap", () => {
   fs.writeFileSync(path.join(d, "index.html"), INDEX.replace("</head>", "</head><noscript>x</noscript>"));
   assert.deepEqual(ecrireSeo(d, { adresse: "", jour: "2026-11-26" }), { pages: PAGES.length, senateurs: 0, indexable: false });
   assert.ok(!fs.existsSync(path.join(d, "sitemap.xml")));
-  assert.match(fs.readFileSync(path.join(d, "finances.html"), "utf8"), /<title>Où va l'argent de ma commune - Repère<\/title>/);
+  assert.match(fs.readFileSync(path.join(d, "finances.html"), "utf8"), /<title>Budget de ma commune - Repère<\/title>/);
   ecrireSeo(d, { adresse: "https://repere-enq.pages.dev", jour: "2026-11-26" });
   assert.ok(fs.existsSync(path.join(d, "sitemap.xml")));
 });

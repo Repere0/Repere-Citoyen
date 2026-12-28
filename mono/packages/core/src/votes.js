@@ -314,7 +314,7 @@ export function phraseVotants(sc, effectif = null) {
   if (!sc || /motion de censure/i.test(String(sc.ty || ""))) return null;
   const n = Number(sc.nv);
   if (!Number.isFinite(n) || n <= 0 || String(sc.nv ?? "").trim() === "") return null;
-  const votants = n === 1 ? "1 député a voté." : `${n.toLocaleString("fr-FR").replace(/[  ]/g, " ")} députés ont voté.`;
+  const votants = n === 1 ? "1 député a voté." : `${n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} députés ont voté.`;
   return effectif && effectif.membres > 0 && effectif.date
     ? `${votants} L'Assemblée compte ${effectif.membres.toLocaleString("fr-FR").replace(/[  ]/g, " ")} députés en exercice au ${dateFr(effectif.date)}.`
     : votants;

@@ -49,7 +49,7 @@ test("collecter : un jeu data.gouv.fr sans zone et un jeu du catalogue fédéré
       { slug: "delib-sans-zone", spatial: null },
       { slug: "delib-loire", spatial: { zones: ["fr:commune:44162"] } },
     ] },
-    "https://www.data.gouv.fr/api/1/datasets/delib-sans-zone/": { resources: [{ format: "csv", url: "https://static/sans-zone.csv" }], page: "https://www.data.gouv.fr/datasets/delib-sans-zone/" },
+    "https://www.data.gouv.fr/api/1/datasets/delib-sans-zone/": { resources: [{ format: "csv", url: "https://static/sans-zone.csv" }], license: "fr-lo", page: "https://www.data.gouv.fr/datasets/delib-sans-zone/" },
     /* 20 décisions de Vanves : le seuil des sources découvertes (MIN_DECOUVERTE) est atteint. */
     "https://static/sans-zone.csv": "COLL_NOM;COLL_SIRET;DELIB_ID;DELIB_DATE;DELIB_OBJET\n" + Array.from({ length: 20 }, (_, i) => `Vanves;${sVanves}00012;V${i};2026-03-01;Budget ${i}\n`).join("") + "Saint-Denis;21974411600019;R1;2026-03-02;Homonyme de La Réunion\n",
     /* Opendatasoft, catalogue fédéré : un jeu SCDL de Cachan, un jeu sans colonnes SCDL (jamais exporté) */
@@ -57,6 +57,7 @@ test("collecter : un jeu data.gouv.fr sans zone et un jeu du catalogue fédéré
       { dataset_id: "delib-cachan@cachan", fields: [{ name: "coll_nom" }, { name: "coll_siret" }, { name: "delib_id" }, { name: "delib_date" }, { name: "delib_objet" }] },
       { dataset_id: "autre@ailleurs", fields: [{ name: "titre" }] },
     ] },
+    "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/delib-cachan@cachan": { metas: { default: { license: "Open Database License (ODbL)" } } },
     "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/delib-cachan@cachan/exports/json":
       Array.from({ length: 20 }, (_, i) => ({ coll_nom: "Ville de Cachan", coll_siret: sCachan + "00017", delib_id: "C" + i, delib_date: "2026-02-10", delib_objet: "Tarifs " + i })),
   };
@@ -67,6 +68,7 @@ test("collecter : un jeu data.gouv.fr sans zone et un jeu du catalogue fédéré
   assert.deepEqual(bilan.communes.sort(), ["92075", "94016"]);
   assert.ok(!lus.some(u => u.includes("delib-loire")), "un jeu hors Île-de-France par sa zone n'est jamais lu");
   assert.ok(!lus.some(u => u.includes("autre@ailleurs/exports")), "un jeu sans colonnes SCDL n'est jamais exporté");
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(sortie, "94.json"), "utf8")).licences, { 94016: ["Open Database License (ODbL)"] }, "la licence d'un jeu du catalogue commun est lue dans sa fiche");
   const d93 = JSON.parse(fs.readFileSync(path.join(sortie, "93.json"), "utf8"));
   assert.equal(d93.decisions.length, 0, "l'homonyme de La Réunion n'est pas rattaché à Saint-Denis (93)");
   const meta = JSON.parse(fs.readFileSync(path.join(sortie, "meta.json"), "utf8"));
@@ -98,7 +100,7 @@ test("recherche plein texte data.gouv.fr : jeux sans schéma lus seulement avec 
       { slug: "delib-chelles", license: "notspecified", spatial: { zones: ["fr:commune:77108"] } },
       { slug: "delib-ailleurs", license: "lov2", spatial: { zones: ["fr:commune:31555"] } },
     ] },
-    "https://www.data.gouv.fr/api/1/datasets/delib-lilas/": { resources: [{ format: "csv", url: "https://static/lilas.csv" }], page: "https://www.data.gouv.fr/datasets/delib-lilas/" },
+    "https://www.data.gouv.fr/api/1/datasets/delib-lilas/": { resources: [{ format: "csv", url: "https://static/lilas.csv" }], license: "lov2", page: "https://www.data.gouv.fr/datasets/delib-lilas/" },
     "https://static/lilas.csv": ligne(sLilas),
     "https://www.data.gouv.fr/api/1/datasets/delib-chelles/": { resources: [{ format: "csv", url: "https://static/chelles.csv" }] },
     "https://static/chelles.csv": ligne(sirenDe("77108")),
@@ -135,7 +137,7 @@ test("source découverte : une commune n'est retenue qu'avec au moins 20 décisi
   for (let i = 0; i < 25; i++) lignes.push(`Rosny-sous-Bois;${sRosny}00011;R${i};2025-01-${String(i + 1).padStart(2, "0")};Délibération ${i}`);
   const reponses = {
     "https://www.data.gouv.fr/api/1/datasets/?schema=scdl%2Fdeliberations&page_size=100&page=1": { data: [{ slug: "agregateur", spatial: null }] },
-    "https://www.data.gouv.fr/api/1/datasets/agregateur/": { resources: [{ format: "csv", url: "https://static/agregateur.csv" }], page: "https://www.data.gouv.fr/datasets/agregateur/" },
+    "https://www.data.gouv.fr/api/1/datasets/agregateur/": { resources: [{ format: "csv", url: "https://static/agregateur.csv" }], license: "fr-lo", page: "https://www.data.gouv.fr/datasets/agregateur/" },
     "https://static/agregateur.csv": lignes.join("\n") + "\n",
   };
   const lire = async url => { if (!(url in reponses)) throw new Error("404 " + url); return reponses[url]; };

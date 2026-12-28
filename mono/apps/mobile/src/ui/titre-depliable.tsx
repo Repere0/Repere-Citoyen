@@ -16,7 +16,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, TextStyle, View } from "react-native";
-import { CIBLE, couleurs, POLICE, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
 export const SEUIL_TITRE_LONG = 60;
@@ -24,8 +24,9 @@ export const SEUIL_TITRE_LONG = 60;
 /* `lien` (16/12/2026, chantier 3) : le titre ouvre une fiche. Le lien enveloppe le titre et son chevron ; « Lire tout »
    reste un bouton FRÈRE du lien, dessous, jamais à l'intérieur (aucun interactif imbriqué). Le lecteur d'écran entend
    le titre entier dans le nom du lien, replié ou non. */
-export function TitreDepliable({ texte, style, testID, lien }: {
-  texte: string; style: TextStyle; testID?: string; lien?: { onPress: () => void; etiquette: string; avant?: ReactNode };
+/* `action` (27/12/2026) : un second bouton, à droite de « Lire tout », pour ne pas lui donner une ligne de plus. */
+export function TitreDepliable({ texte, style, testID, lien, action }: {
+  texte: string; style: TextStyle; testID?: string; lien?: { onPress: () => void; etiquette: string; avant?: ReactNode }; action?: ReactNode;
 }) {
   const [ouvert, setOuvert] = useState(false);
   const [deborde, setDeborde] = useState(false);
@@ -50,6 +51,7 @@ export function TitreDepliable({ texte, style, testID, lien }: {
           </View>
         </Pressable>
       ) : titre}
+      <View style={action ? { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: PAS * 6 } : null}>
       {long ? (
         <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
           accessibilityLabel={ouvert ? "Réduire le titre" : "Lire tout le titre"} testID="lire-tout" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
@@ -57,6 +59,8 @@ export function TitreDepliable({ texte, style, testID, lien }: {
           <Text style={[TYPO.note, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>{ouvert ? "Réduire" : "Lire tout"}</Text>
         </Pressable>
       ) : null}
+      {action}
+      </View>
     </View>
   );
 }

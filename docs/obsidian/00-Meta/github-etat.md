@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#307](https://github.com/Repere0/Repere-Citoyen/pull/307) Délibérations : Les Lilas, Roissy-en-Brie, Rambouillet jusqu'en 2026
+- [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
@@ -27,19 +27,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`9945d3a`](https://github.com/Repere0/Repere-Citoyen/commit/9945d3ad0d5a09da46eeed06ad993f10774721e3) 2026-12-26 — Merge pull request #306 from Repere0/docs/gouvernance-decisions
-- [`9284c0d`](https://github.com/Repere0/Repere-Citoyen/commit/9284c0de9128667a6858e5f8d8750f8cdbc8a4e0) 2026-12-26 — Gouvernance : pages Gouvernance et Convention, responsable des corrections, [[0041-extraction-par-ia-au-build|ADR 0041]] acceptée
-- [`8ac1d94`](https://github.com/Repere0/Repere-Citoyen/commit/8ac1d94a08899fbf9606cc9f7bdc42ca47fd3c45) 2026-12-26 — Coffre Obsidian : synchro du 26/12/2026
-- [`0f03561`](https://github.com/Repere0/Repere-Citoyen/commit/0f035611a206ea2594251292b43dd0ef0a2bd8bf) 2026-12-26 — Merge pull request #305 from Repere0/feat/cartes-et-quiz-de-page
-- [`fe5f67c`](https://github.com/Repere0/Repere-Citoyen/commit/fe5f67c414442f88c9fb308250d69850d23609c8) 2026-12-26 — Budget en grand texte : la phrase passe sous le chiffre, qui reste dans le premier écran
-- [`73fc511`](https://github.com/Repere0/Repere-Citoyen/commit/73fc511a1962a1d4e9fe8cc54afa65558831df44) 2026-12-26 — Corrections après relecture indépendante : signaler partout, lecture du vote, aide de l'État
-- [`1312438`](https://github.com/Repere0/Repere-Citoyen/commit/1312438b1ac101fc301c48f02a1870e0e60c242c) 2026-12-26 — Merge branch 'feat/onglets-lisibilite' into feat/cartes-et-quiz-de-page
-- [`d001e03`](https://github.com/Repere0/Repere-Citoyen/commit/d001e03273f5bd6cb2255420a0a78c6204910fc8) 2026-12-26 — Corps à 17 px : Ma commune (ordinateur) et la FAQ gardent leur hauteur ; tests des onglets renommés
-- [`a2124a5`](https://github.com/Repere0/Repere-Citoyen/commit/a2124a503a8927ec8c78bfb7a7d35036f8f0a669) 2026-12-26 — Adresse des données : robots.txt à elle, /data/ lisible par tous
-- [`f1e8313`](https://github.com/Repere0/Repere-Citoyen/commit/f1e83133fcc3589b490926922b98b7610f78cdcf) 2026-12-26 — Cartes à partager : résumé d'une commune et mots du dictionnaire ; trois questions en bas de page
-- [`cff229d`](https://github.com/Repere0/Repere-Citoyen/commit/cff229d83be5b150351959eb1b1e55e9d57e3627) 2026-12-26 — Test de l'avis : le thème « Budget »
-- [`79a749e`](https://github.com/Repere0/Repere-Citoyen/commit/79a749eaf0f0439bb80927b524d375f8b9d24a17) 2026-12-26 — Gouvernance : corriger une erreur, journal public, accessibilité, règle de décision, convention type
-- [`6d39545`](https://github.com/Repere0/Repere-Citoyen/commit/6d395457e5418a0b42bd57eb43ae97d767423dc1) 2026-12-26 — Merge branch 'feat/onglets-lisibilite' into feat/comprendre-d-un-regard
-- [`bcff25b`](https://github.com/Repere0/Repere-Citoyen/commit/bcff25b49c37a6038eb479099004a94e5e8b4a22) 2026-12-26 — Ma commune tient à 1 440 x 900 avec le corps à 17 px ; titres d'onglet « Budget »
-- [`c49469a`](https://github.com/Repere0/Repere-Citoyen/commit/c49469a607c376f93d917715ae40ab4d9930f083) 2026-12-26 — Parlement : le nombre de scrutins porte son producteur et sa date
+- [`29b7555`](https://github.com/Repere0/Repere-Citoyen/commit/29b75557da8f35d31111524403dbbdb5bcfe5f85) 2026-12-28 — Merge pull request #327 from Repere0/feat/budget-detail-annee
+- [`750fe10`](https://github.com/Repere0/Repere-Citoyen/commit/750fe107f9a626ed4c6423875ea2cc593f296857) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`02d5f10`](https://github.com/Repere0/Repere-Citoyen/commit/02d5f10388ecae7f42061e7b2953600023e10b1a) 2026-12-28 — Merge pull request #326 from Repere0/feat/ai-workshop
+- [`dd70926`](https://github.com/Repere0/Repere-Citoyen/commit/dd709264a2da74166b8a7d664aec0cbefeb6c86b) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`4b34a93`](https://github.com/Repere0/Repere-Citoyen/commit/4b34a935d75612c2fefe8423c3dc4a03cc5eaee2) 2026-12-28 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/budget-detail-annee
+- [`add8744`](https://github.com/Repere0/Repere-Citoyen/commit/add87440a8f3807945458dcbd3ec762d333912e9) 2026-12-28 — Merge pull request #325 from Repere0/fix/dictionnaire-35-mots
+- [`7ae8872`](https://github.com/Repere0/Repere-Citoyen/commit/7ae8872f1e340c5ba876575d12e1069b37cee236) 2026-12-28 — Recherche : la couverture se dit aussi quand Repère propose un nom voisin
+- [`3ac2535`](https://github.com/Repere0/Repere-Citoyen/commit/3ac25354a15abf431a89b4cfb4e6571e13294c1c) 2026-12-28 — Merge branch 'fix/dictionnaire-35-mots' into feat/budget-detail-annee
+- [`e6751d3`](https://github.com/Repere0/Repere-Citoyen/commit/e6751d39f639638c9852768414b2fff4a515fcaa) 2026-12-28 — Dictionnaire : abstention, la phrase exacte que le parcours vérifie
+- [`8371718`](https://github.com/Repere0/Repere-Citoyen/commit/8371718d2606af02a17ddd09fbfc2cdbf9f4b204) 2026-12-28 — Recherche de commune : une impasse en moins quand rien ne correspond
+- [`fe7d267`](https://github.com/Repere0/Repere-Citoyen/commit/fe7d267aed6c2a285b910c073ea66d33854c9b00) 2026-12-28 — Merge branch 'fix/dictionnaire-35-mots' into feat/budget-detail-annee
+- [`10422e3`](https://github.com/Repere0/Repere-Citoyen/commit/10422e38a65cdcbbcf1b1e0db2f2260d5d4d004f) 2026-12-28 — Dictionnaire : « ne voter ni pour ni contre », la formule attendue par le parcours hémicycle
+- [`9ebc9e3`](https://github.com/Repere0/Repere-Citoyen/commit/9ebc9e36ffb039b50a8d296dd47b1a207b3bedcf) 2026-12-28 — Budget : une pilule par année sous le graphique, le détail de l'année choisie écrit dessous
+- [`7c95b53`](https://github.com/Repere0/Repere-Citoyen/commit/7c95b53220d930ed40b85c7e267d924451c0fb88) 2026-12-28 — Dictionnaire : les 108 mots ont une source officielle, même règle pour les treize sigles de partis et de groupes, sans date de création
+- [`ba2de03`](https://github.com/Repere0/Repere-Citoyen/commit/ba2de03223bebf3db3a58f3017df38baa89c52cd) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 

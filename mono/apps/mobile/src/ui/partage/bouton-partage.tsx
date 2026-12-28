@@ -88,7 +88,7 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
             </Pressable>
           </Modal>
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-        style={{ position: "absolute", left: -10000, top: 0 }}>
+        style={{ position: "absolute", left: -10000, bottom: 0 /* 27/12/2026 : ancrée en haut, la carte cachée (640 px) ajoutait jusqu'à 250 px de vide au bas de la page */ }}>
         {paresseux && !ouverte ? null : rendu(carte)}
       </View>
     </>

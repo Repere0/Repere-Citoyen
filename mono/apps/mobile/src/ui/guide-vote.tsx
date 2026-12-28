@@ -13,6 +13,7 @@ import { Carte, LienSortant } from "../lib/composants";
 import { Timeline } from "./timeline";
 import { DEMARCHES, DEMARCHES_VERIFIEES_LE, ELECTIONS, ELECTIONS_SOURCE, ELECTIONS_VERIFIEES_LE, INSCRIPTION, STATUT_DATES } from "../lib/elections";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
+import { ChevronOuvrir } from "./details";
 import { enfonce } from "./mouvement";
 
 const JOUR = 86400000;
@@ -56,7 +57,7 @@ function Accordeon({ e, premier }: { e: Entree; premier?: boolean }) {
           <Ionicons name={e.icone} size={20} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         </View>
         <Text style={[TYPO.corps, { flex: 1, fontWeight: "700", color: couleurs.encre }]}>{e.titre}</Text>
-        <Ionicons name={ouvert ? "chevron-up" : "chevron-down"} size={20} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? (
         <View style={{ gap: PAS, paddingBottom: PAS * 3 }}>
@@ -73,7 +74,7 @@ export function GuideVote({ sansDates = false }: { sansDates?: boolean }) {
   const datees = ELECTIONS.filter(e => e.date).sort((a, b) => (a.date as string).localeCompare(b.date as string));
   return (
     <View style={{ gap: PAS * 4 }}>
-      <Carte>{GUIDE.map((g, k) => <Accordeon key={g.titre} e={g} premier={k === 0} />)}</Carte>
+      <Carte><View>{GUIDE.map((g, k) => <Accordeon key={g.titre} e={g} premier={k === 0} />)}</View></Carte>
       <Carte titre="Faire la démarche en ligne">
         {DEMARCHES.map(d => <LienSortant key={d.url} url={d.url} texte={d.texte} />)}
         <Text style={TYPO.note}>

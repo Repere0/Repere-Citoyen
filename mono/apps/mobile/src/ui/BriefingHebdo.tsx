@@ -8,9 +8,8 @@ import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LIBELLE_SORTE_BRIEFING, REGLE_BRIEFING, briefingHebdo, dateFr, deliberationsCommune, jourParis, phraseBriefing, titreLisible } from "@repere/core";
-import { useProfil } from "../lib/profil";
 import { chargerCatalogueScrutins, chargerDeliberations } from "../lib/donnees";
-import { CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
+import { FILET, CIBLE, PAS, POLICE, RAYON, TYPO, couleurs } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { SquelettesListe } from "./squelette";
 import { niveauTitre } from "./titre";
@@ -61,7 +60,7 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
           <Text testID="briefing-phrase" style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>{phraseBriefing(elements.length)}</Text>
           {elements.map(e => (
             <View key={e.sorte + e.cle} testID="briefing-element"
-              style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+              style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
               <TitreDepliable testID="briefing-titre" texte={e.texte} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
                 lien={{ onPress: () => ouvrir(e), etiquette: `${LIBELLE_SORTE_BRIEFING[e.sorte]}, ${dateFr(e.d)} : ${e.texte}. Ouvrir la fiche`,
                   avant: (
@@ -90,24 +89,22 @@ export function BriefingHebdo({ insee, dep }: { insee: string | null; dep: strin
    l'écran « Cette semaine », qui porte la liste et sa règle. La carte entière n'y tient pas (2 écrans au plus). */
 export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: string | null }) {
   const elements = useBriefing(insee, dep);
-  const { profil } = useProfil();
   /* 23/12/2026 (ticket 212) : la place du bandeau est tenue pendant la lecture ; la page ne descend plus d'un coup. */
   if (elements === null) return <View style={{ minHeight: 51 }} />;
   const premier = elements[0];
   return (
     <Pressable testID="bandeau-semaine" onPress={() => router.push("/semaine")} accessibilityRole="button"
-      /* 16/12/2026 (brief UI/UX, chantier 1) : la ligne visible tient sur une ligne et peut être coupée ; le nom du bouton
-         la porte en entier (lecteur d'écran), et le bouton ouvre la liste où elle est écrite en entier. */
+      /* Le nom du bouton porte le titre entier (lecteur d'écran). */
       accessibilityLabel={`Cette semaine : ${phraseBriefing(elements.length)}${premier ? ` La plus récente : ${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}.` : ""} Ouvrir la liste`}
       style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, enfonce(pressed)]}>
       <View style={{ minHeight: 32, paddingVertical: PAS, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[TYPO.micro, { letterSpacing: 0.6, color: couleurs.sourd }]}>
-            CETTE SEMAINE · {elements.length ? `${elements.length} PUBLICATION${elements.length > 1 ? "S" : ""}` : "RIEN À MONTRER"}
+            CETTE SEMAINE{elements.length ? ` · ${elements.length} PUBLICATION${elements.length > 1 ? "S" : ""}` : ""}
           </Text>
-          {/* Une ligne à 16 px (l'accueil tient en 2 écrans) ; aux grands caractères, aucune coupe (règle UX-12 du bandeau). */}
-          <Text numberOfLines={(profil?.tailleTexte ?? 16) >= 22 ? undefined : 1} style={[TYPO.note, { color: couleurs.encre }]}>
-            {premier ? `${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}` : phraseBriefing(0)}
+          {/* 27/12/2026 (porteur) : jamais un titre coupé. La sorte et la date tiennent sur une ligne ; le titre entier est dans la liste. */}
+          <Text style={[TYPO.note, { color: couleurs.encre }]}>
+            {premier ? `${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)}` : "Rien à montrer pour ces 7 derniers jours"}
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />

@@ -8,7 +8,7 @@ import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { dateFr } from "@repere/core";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { chargerPhotoSenateur } from "../lib/donnees";
 import type { PhotoElu } from "../lib/photos";
 import { estDossier, lireAuteur, ligneSourceSenat, natureLisible, organismeLisible, type Dossier, type Entree, type SourceSenat } from "../lib/senat-travaux";
@@ -57,7 +57,7 @@ function meta(e: Entree): string {
 
 export function CarteTravail({ e, ouvrir }: { e: Entree; ouvrir: (e: Entree) => void }) {
   return (
-    <View testID="carte-travail" {...({ dataSet: { date: `${e.date || ""} ${e.heure || ""}`.trim() } } as object)} style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+    <View testID="carte-travail" {...({ dataSet: { date: `${e.date || ""} ${e.heure || ""}`.trim() } } as object)} style={{ padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
       <TitreDepliable testID="titre-travail" texte={e.titre} style={{ ...TYPO.corps, fontFamily: POLICE.texteMoyen, color: couleurs.encre }}
         lien={{ onPress: () => ouvrir(e), etiquette: `${meta(e)} : ${e.titre}. Ouvrir la fiche`,
           avant: (
@@ -78,7 +78,7 @@ export function CarteDossier({ d, ouvrir }: { d: Dossier; ouvrir: (e: Entree) =>
   const quoi = [LIBELLES[e.cat] || e.cat, e.date ? `déposé le ${dateFr(e.date)}` : null, organismeLisible(e.organisme)].filter(Boolean);
   return (
     <View testID="carte-dossier" role="group" accessibilityLabel={`${LIBELLES[e.cat]} : ${d.titre}`}
-      {...({ dataSet: { date: e.date || "" } } as object)} style={{ padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+      {...({ dataSet: { date: e.date || "" } } as object)} style={{ padding: PAS * 4, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
         <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: couleurs.voile }}>
           <Ionicons name={ICONES[e.cat] || "ellipse-outline"} size={15} color={couleurs.encre} accessible={false} importantForAccessibility="no" />

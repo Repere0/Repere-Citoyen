@@ -48,14 +48,14 @@ for (const commune of ["Amponville", "Melun"]) {
   await page.getByRole("button", { name: `Oui, retenir ${commune}` }).click();
   await page.waitForTimeout(800);
   const lus = [];
-  lus.push(["Aujourd'hui", await lire(page)]);
+  lus.push(["Ma commune", await lire(page)]);
   for (const onglet of ["Qui décide", "Budget", "Calendrier", "Démarches"]) {
     await page.getByRole("tab", { name: new RegExp(onglet, "i") }).first().click();
     await page.waitForTimeout(2200);
     lus.push([onglet, await lire(page)]);
   }
   /* Le vote du député : par le geste du lecteur, depuis l'accueil. */
-  await page.getByRole("tab", { name: /Aujourd'hui/ }).first().click();
+  await page.getByRole("tab", { name: /Ma commune/ }).first().click();
   await page.waitForTimeout(1200);
   const vote = page.getByRole("button", { name: /Comprendre ce vote/ });
   if (await vote.count()) { await vote.first().click(); await page.waitForTimeout(2500); lus.push(["vote", await lire(page)]); }

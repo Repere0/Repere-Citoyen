@@ -4,7 +4,7 @@ source: "Délibérations de Pontault-Combault"
 producteur: "Ville de Pontault-Combault (data.gouv.fr)"
 url: "https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "Licence Ouverte 2.0"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations de Pontault-Combault (Ville de Pontault-Combault (data.gouv.fr))
 
 - Adresse : https://www.data.gouv.fr/datasets/deliberations-du-conseil-municipal-de-pontault-combault
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : Licence Ouverte 2.0 · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

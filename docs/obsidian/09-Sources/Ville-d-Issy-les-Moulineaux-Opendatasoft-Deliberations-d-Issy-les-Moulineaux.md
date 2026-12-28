@@ -4,7 +4,7 @@ source: "Délibérations d'Issy-les-Moulineaux"
 producteur: "Ville d'Issy-les-Moulineaux (Opendatasoft)"
 url: "https://data.issy.com"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "Licence Ouverte 2.0"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations d'Issy-les-Moulineaux (Ville d'Issy-les-Moulineaux (Opendatasoft))
 
 - Adresse : https://data.issy.com
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : Licence Ouverte 2.0 · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

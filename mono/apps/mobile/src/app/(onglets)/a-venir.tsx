@@ -37,6 +37,7 @@ import { useCommuneChoisie } from "../../lib/useCommune";
 import { ACCENTS, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { DateDonnee } from "../../ui/fraicheur";
 import { EcheancesCiviques } from "../../ui/echeances-civiques";
+import { phraseEcheances } from "../../lib/echeances";
 import { Onglets } from "../../ui/stitch";
 import { AvecDonnees, Page, Question } from "../../ui/page";
 import { PastilleSource } from "../../ui/source";
@@ -48,7 +49,7 @@ import { enfonce, useApparition, useMouvementReduit } from "../../ui/mouvement";
 import { defilerVers } from "../../ui/defiler";
 import { niveauTitre } from "../../ui/titre";
 import { ExpliquerDesDossiers, useResumesClairs } from "../../ui/resume-clair";
-import { LienFleche } from "../../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../../ui/liens-premium";
 import { SemaineParlement } from "../../ui/semaine";
 import { useTheme } from "../../lib/themeChoix";
 
@@ -123,7 +124,7 @@ function heuresDe(g: Groupe): string {
 const enClair = (g: Groupe) => {
   const clair = titreEnClair(g.titre);
   return { style: clair ? TYPO.note : TYPO.reponse, nom: clair ? `${clair}. Titre officiel : ` : "",
-    ligne: clair ? <Text testID="cal-clair" style={TYPO.reponse} numberOfLines={2}>{clair}</Text> : null };
+    ligne: clair ? <TitreDepliable testID="cal-clair" texte={clair} style={TYPO.reponse} /> : null };
 };
 /* Un agenda qui n'est pas du jour (senat.fr muet, 22/12/2026) porte sa date sur chacun de ses rendez-vous. */
 const agendaDu = (g: Groupe) => (phraseAgendaAncien(g.institution, g.source?.releve_le) ? `agenda du ${(dateFr(g.source?.releve_le) || "").replace(/ \d{4}$/, "")}` : null);
@@ -347,13 +348,14 @@ export default function AVenir() {
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
         <Page sansDate>
-          <Stack.Screen options={{ title: LIBELLES.calendrier, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrier} chemin="a-venir" /></DroiteEnTete> }} />
+          <Stack.Screen options={{ title: LIBELLES.calendrierOnglet, headerRight: () => <DroiteEnTete><BoutonPartageTexte titre={LIBELLES.calendrierOnglet} chemin="a-venir" /></DroiteEnTete> }} />
           {/* En-tête compact (porteur, 09/11/2026) : le titre, une ligne qui dit que l'agenda est national,
               puis directement la frise des jours. */}
           {/* 16/12/2026 (brief UI/UX, chantier 2) : un titre et une ligne ; « Ce qui a été publié cette semaine » descend avec
               les liens du pied de l'écran (il parle du passé, l'écran de ce qui vient). */}
           <View style={{ gap: PAS }}>
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
+            <Text testID="phrase-calendrier" style={TYPO.corps}>{phraseEcheances(jourParis(new Date()))}</Text>
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
           </View>
 
@@ -513,12 +515,12 @@ export default function AVenir() {
           {/* 25/12/2026 : hors de la condition de l'agenda ; un agenda du Parlement vide ne cache pas ces dates. */}
           <EcheancesCiviques />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
-          <View style={{ gap: 0 }}>
+          <GroupeLiens>
             <LienFleche testID="lien-semaine" icone="newspaper-outline" texte="Ce qui a été publié cette semaine" etiquette="Ouvrir ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
             <LienFleche icone="git-network-outline" texte="Comment une loi devient loi" etiquette={`Ouvrir : comment une loi devient loi, ${ETAPES_LOI.length} étapes`} onPress={() => router.push("/procedure")} />
             <LienFleche icone="help-circle-outline" texte="Questions au Gouvernement" etiquette="Ouvrir les Questions au Gouvernement" onPress={() => router.push("/scrutins?mode=qag")} />
             <LienFleche icone="book-outline" texte="Dictionnaire citoyen" etiquette="Ouvrir le dictionnaire citoyen" onPress={() => router.push("/dictionnaire")} />
-          </View>
+          </GroupeLiens>
         </Page>
       );
     }} />

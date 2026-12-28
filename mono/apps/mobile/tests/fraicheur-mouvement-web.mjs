@@ -2,7 +2,7 @@
  *   - Repère du jour : la bordure « fraîche » n'existe QUE si la publication affichée est la courante
  *     (invariant 9). Avec l'index injoignable et la copie gardée sur l'appareil, elle disparaît.
  *   - Le chiffre héros du budget compte, mais finit exactement sur la valeur publiée (aussi pour le lecteur d'écran).
- *   - Un bouton s'enfonce sous le doigt (échelle 0,97).
+ *   - Un bouton s'enfonce sous le doigt (échelle 0,985, porteur, 26/12/2026).
  *   - Présidentielle : l'illustration d'attente remplace les lignes grises, la phrase vraie reste.
  *   - Texte secondaire : 14 px.
  * Usage : node apps/mobile/tests/fraicheur-mouvement-web.mjs http://localhost:8811 */
@@ -44,7 +44,7 @@ await page.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
   await p2.waitForTimeout(200);
   const pressee = await terminer.evaluate(e => getComputedStyle(e).transform);
   await p2.mouse.up();
-  verifier(/matrix\(0\.97/.test(pressee), "bouton : s'enfonce sous le doigt (" + pressee + ")");
+  verifier(/matrix\(0\.985/.test(pressee), "bouton : s'enfonce sous le doigt (" + pressee + ")");
   await ctxSouris.close();
 }
 

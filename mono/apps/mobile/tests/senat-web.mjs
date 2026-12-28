@@ -59,12 +59,16 @@ const ouvrir = async avecFichier => {
   ok(await page.getByText("Les votes de l'Assemblée").count() === 0, "le Sénat remplace l'Assemblée, il ne s'ajoute pas dessous");
   const sieges = await page.getByTestId("siege-senat").count();
   ok(sieges === 348, "348 sièges dessinés, un par sénateur (" + sieges + ")");
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
   const legende = (await page.getByRole("button", { name: /\d+ sénateurs\./ }).allInnerTexts()).map(t => t.trim().split("\n")[0]);
   const attendu = GROUPES.map(g => g.sigle === "Non inscrit ou sans groupe publié" ? "Non inscrit ou sans groupe publié" : g.sigle);
   ok(JSON.stringify(legende) === JSON.stringify(attendu), "la légende suit l'ordre alphabétique du sigle : " + legende.join(" "));
   const parTaille = [...GROUPES].sort((a, b) => b.sieges - a.sieges).map(g => g.sigle);
   ok(JSON.stringify(legende) !== JSON.stringify(parTaille), "cet ordre n'est pas celui des tailles (invariant 3)");
   ok(/Disposition indicative/.test((await page.getByTestId("senat-ordre").innerText())), "l'écran dit que la disposition est indicative");
+  /* 27/12/2026 : dix cartes d'abord, la suite d'un geste ; personne ne manque. */
+  ok(await page.getByTestId("carte-senateur").count() === 10, "dix sénateurs d'abord");
+  const suite = page.getByTestId("senateurs-suite"); while (await suite.count()) { await suite.click(); await page.waitForTimeout(60); }
   const cartes = await page.getByTestId("carte-senateur").count();
   ok(cartes === 348, "chaque sénateur a sa carte (" + cartes + ")");
   ok(!images.some(u => /senat\.fr|senimg/i.test(u)), "aucune photo du Sénat n'est chargée (ADR 0004)");
@@ -73,6 +77,7 @@ const ouvrir = async avecFichier => {
   /* Toucher un groupe ne montre que ses sénateurs. */
   await page.getByRole("button", { name: /^Groupe Écologiste/ }).first().click();
   await page.waitForTimeout(600);
+  ok(await page.getByTestId("carte-senateur").count() === 10 && /Voir 6 sénateurs de plus/.test(await suite.innerText()), "dix d'abord, puis la suite"); await suite.click(); await page.waitForTimeout(200);
   ok(await page.getByTestId("carte-senateur").count() === 16, "toucher un groupe ne montre que ses sénateurs");
   await ctx.close();
 }

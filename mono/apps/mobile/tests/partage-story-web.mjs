@@ -97,7 +97,7 @@ async function controler(nom, rang = -1) {
     const source = e.querySelector('[data-testid="carte-source"]')?.textContent.trim() || "";
     const pied = e.querySelector('[data-testid="carte-pied"]')?.textContent.trim() || "";
     const marque = e.querySelector('[data-testid="carte-marque"]')?.textContent.trim() || "";
-    const marqueEnHaut = (() => { const m = e.querySelector('[data-testid="carte-marque"]'), p = e.querySelector('[data-testid="carte-pied"]'); return !!m && !!p && m.getBoundingClientRect().top < p.getBoundingClientRect().top; })();
+    const marqueAuPied = (() => { const m = e.querySelector('[data-testid="carte-marque"]'), p = e.querySelector('[data-testid="carte-pied"]'); return !!m && !!p && p.contains(m); })();
     /* L'adresse ne doit jamais être coupée par une ellipse (vu le 23/11 : « repere-cit… »). */
     const adresse = textes.find(t => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(t.textContent.trim()));
     const adresseEntiere = !!adresse && adresse.scrollWidth <= adresse.clientWidth + 1;
@@ -107,7 +107,7 @@ async function controler(nom, rang = -1) {
     const hautSource = src ? src.getBoundingClientRect().top : Infinity;
     const chevauche = textes.filter(t => !t.closest('[data-testid="carte-source"]') && !t.closest('[data-testid="carte-pied"]'))
       .filter(t => t.getBoundingClientRect().bottom > hautSource + 1).map(t => t.textContent.trim().slice(0, 30));
-    return { tout: textes.map(t => t.textContent.trim()).join(" \n "), logo, faibles, mots, horsZone, source, pied, marque, marqueEnHaut, adresseEntiere, chevauche };
+    return { tout: textes.map(t => t.textContent.trim()).join(" \n "), logo, faibles, mots, horsZone, source, pied, marque, marqueAuPied, adresseEntiere, chevauche };
   });
   await p.evaluate(() => { const s = window.__story; document.getElementById("__story_style")?.remove(); s.c.removeAttribute("id"); s.c.setAttribute("style", s.style || ""); s.parent.insertBefore(s.c, s.suivant); });
   verifier(m.logo, `${nom} : logo present`);
@@ -119,10 +119,10 @@ async function controler(nom, rang = -1) {
   verifier(/^Source : /.test(m.source) && DATE.test(m.source), `${nom} : la source porte un nom et une date (« ${m.source.slice(0, 70)} »)`);
   verifier(/\b20\d\d\b/.test(nue), `${nom} : la date du fait est écrite hors de la source`);
   { const d = defautsDeCarte({ source: m.source, dateSource: "2026-01-01", dateFait: "2026", textes: [m.tout] }, NOMS); verifier(!d.length, `${nom} : ni élu, ni parti, ni vote, ton neutre${d.length ? " — " + d.join(", ") + " : " + m.tout.slice(0, 160) : ""}`); }
-  verifier(/source|définition/i.test(m.source), `${nom} : la source est écrite au-dessus du pied (« ${m.source.slice(0, 60)} »)`);
-  /* Step Up (porteur, 25/11/2026) : la marque en haut, l'appel à l'action (invitation et adresse) en pied. */
-  verifier(m.marque === "Repère" && m.marqueEnHaut, `${nom} : la marque est en haut de la carte (« ${m.marque} »)`);
-  verifier(/\.[a-z]{2,}→?$/.test(m.pied) && m.pied.length > 12, `${nom} : l'invitation et l'adresse sont en pied (« ${m.pied} »)`);
+  verifier(/source|définition/i.test(m.source), `${nom} : la source est écrite au pied (« ${m.source.slice(0, 60)} »)`);
+  /* 26/12/2026 (porteur) : la marque et l'adresse en pied à gauche, la source à droite ; plus de faux bouton. */
+  verifier(m.marque === "Repère" && m.marqueAuPied, `${nom} : la marque est au pied de la carte (« ${m.marque} »)`);
+  verifier(/\.[a-z]{2,}/.test(m.pied) && !/→/.test(m.pied), `${nom} : l'adresse est en pied, sans faux bouton (« ${m.pied} »)`);
   verifier(!m.chevauche.length, `${nom} : le contenu ne recouvre pas la source${m.chevauche.length ? " : " + JSON.stringify(m.chevauche) : ""}`);
   verifier(m.adresseEntiere, `${nom} : l'adresse publique est écrite en entier, sur sa propre ligne`);
   verifier(!m.horsZone.length, `${nom} : aucun texte dans les zones masquées par Instagram${m.horsZone.length ? " : " + JSON.stringify(m.horsZone) : ""}`);
@@ -153,6 +153,7 @@ await p.goBack();
 await p.getByText("Aller plus loin").first().waitFor({ timeout: 15000 });
 
 /* 4. Annuaire, fiche d'un élu : aucune carte à partager (porteur, 24/12/2026, elle servirait de tract). */
+await p.getByRole("button", { name: /^Aller plus loin/ }).first().click(); await p.waitForTimeout(400);
 await p.getByRole("button", { name: "Élus", exact: true }).first().click();
 await p.getByPlaceholder(/Nom, département/).first().waitFor({ timeout: 10000 });
 await p.waitForTimeout(800);
@@ -169,7 +170,7 @@ else console.log("note  repere-du-jour : aucun fait ce jour, pas de carte");
 /* 03/12/2026 (porteur, hotfix partage V1.2) : la carte budget revient (BudgetStory, chiffre clé et jauge). */
 await p.goto(BASE + "/finances#meaux", { waitUntil: "networkidle" });
 await p.waitForTimeout(1500);
-if (await p.getByRole("button", { name: /^Partager : Où va l'argent/ }).count()) await controler("budget");
+if (await p.getByRole("button", { name: /^Partager : Budget/ }).count()) await controler("budget");
 else console.log("note  budget : pas de comptes publiés pour Meaux, pas de carte");
 
 /* 23/12/2026 (porteur) : chaque projet aidé a sa carte. */
@@ -179,6 +180,7 @@ else console.log("note  projet : aucun projet publié pour Meaux, pas de carte")
 
 /* 25/12/2026 (porteur) : les trois dates de la présidentielle, une carte chacune ; passées, elles n'existent plus. */
 await p.clock.setFixedTime(new Date("2026-12-26T10:00:00+01:00")); await p.goto(BASE + "/elections", { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+await p.getByRole("button", { name: /^Partager une date, en image/ }).click(); await p.waitForTimeout(500);
 verifier(await p.locator('[data-testid="carte-story"]').count() === 3, "élections : trois cartes");
 for (const [i, attendu] of [/5 mars[\s\S]*inscription/, /11 avril[\s\S]*Premier tour/, /25 avril[\s\S]*Second tour/].entries()) {
   const c = await p.locator('[data-testid="carte-story"]').nth(i).textContent(); verifier(attendu.test(c) && /Date provisoire/.test(c) && /Service-public\.gouv\.fr/.test(c), `échéance ${i + 1} : la date, le fait, provisoire, la source`);

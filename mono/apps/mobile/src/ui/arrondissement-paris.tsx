@@ -98,7 +98,7 @@ export function ArrondissementParis() {
                 {membres.map((m, i) => (
                   <View key={m.nom + i} role="group" style={{ paddingVertical: PAS * 2, borderTopWidth: i ? 1 : 0, borderTopColor: couleurs.trait }}>
                     <Text style={[TYPO.corps, { color: couleurs.encre }]}>{nomPropre(m.nom)}</Text>
-                    <Text style={TYPO.note}>{[m.fonction || "Conseiller ou conseillère d'arrondissement", m.conseil_de_paris ? "siège aussi au Conseil de Paris" : ""].filter(Boolean).join(" ; ")}</Text>
+                    <Text style={TYPO.note}>{[m.fonction || "Conseiller(ère) d'arrondissement", m.conseil_de_paris ? "siège aussi au Conseil de Paris" : ""].filter(Boolean).join(" ; ")}</Text>
                   </View>
                 ))}
                 <Text style={TYPO.note}>{`Ordre alphabétique. ${paris.conseils.methode}`}</Text>

@@ -4,6 +4,7 @@
  * son ouverture (textes et rapports par année, questions par mois). Filtres : thème, organisme, sénateur, recherche.
  * Chaque écran dit sa source et sa date (« Source : Sénat — Licence Ouverte 2.0 »), l'agenda dit qu'il n'est qu'une
  * fenêtre de quelques semaines, et aucun nombre n'est attaché à un sénateur (invariants 3 et 8). */
+import { QuizDePage } from "../ui/quiz-de-page";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -24,7 +25,7 @@ import { SquelettesListe } from "../ui/squelette";
 import { DetailTravail, LigneTravail, SourceSenat } from "../ui/senat-travaux";
 import { estDossier, filtrer, ordonner, organismeLisible, organismesDe, phraseFenetre, regrouper, sourceDe, themesDe, type Entree, type IndexSenat } from "../lib/senat-travaux";
 
-const PAR_PAGE = 30;
+const PAR_PAGE = 10;
 const plat = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function Puce({ texte, on, onPress, etiquette, testID }: { texte: string; on: boolean; onPress: () => void; etiquette?: string; testID?: string }) {
@@ -198,6 +199,7 @@ export default function TravauxSenat() {
       </View>
       </View>
       <Text style={TYPO.micro}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
+      {cat === "enquetes" ? <QuizDePage page="enquetes" /> : null}
       <SourceSenat source={source} releveLe={ix.genere_le} />
       <Modal aria-label="Filtres" visible={feuille} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setFeuille(false)}>
         <View testID="feuille-filtres" style={{ flex: 1, backgroundColor: couleurs.sol }}>

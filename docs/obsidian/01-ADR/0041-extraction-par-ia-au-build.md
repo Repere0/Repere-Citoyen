@@ -29,7 +29,7 @@ tags: [adr]
 ## Contexte
 
 Mesuré le 26/12/2026 sur data.gouv.fr : 430 jeux de données répondent à « délibérations » ; 46 viennent d'une collectivité d'Île-de-France. Ceux que Repère
-ne lit pas sont presque tous des PDF ou des pages web (Les Lilas, Jouarre, Nogent-sur-Marne, Plaine Vallée), souvent sans licence déclarée.
+ne lit pas sont presque tous des PDF ou des pages web (Jouarre, Nogent-sur-Marne, Champagne-sur-Seine, Les Lilas depuis 2019), souvent sans licence déclarée.
 Les données ouvertes en tableau ne couvriront donc pas la plupart des 1 266 communes.
 
 ## Les règles
@@ -38,7 +38,7 @@ Une IA lit un PDF officiel pendant la collecte et en tire quatre champs : numér
 un fichier public, comme aujourd'hui (invariant 1).
 
 1. **Extraire, jamais résumer.** L'objet est recopié mot pour mot. Un champ absent du PDF reste vide.
-2. **Un contrôle sans IA.** L'objet, le numéro et la date sont recherchés dans le texte du PDF. Introuvables à l'identique : la ligne est rejetée.
+2. **Un contrôle sans IA.** L'objet, le numéro et la date sont recherchés dans le texte du PDF. Introuvables à l'identique, ou l'objet absent de la page citée : la ligne est rejetée. La matière est recopiée mot pour mot, jamais choisie par l'IA ; absente du PDF, elle reste vide.
 3. **La présence n'entre jamais.** Les listes de présents, d'absents et de pouvoirs sont retirées du texte avant l'envoi au modèle, et un test le prouve.
 4. **La source à côté.** Chaque ligne porte le lien du PDF, sa date, le numéro de page, la date de lecture et la mention « Extrait automatiquement du document officiel ».
 5. **Une relecture.** Au pilote, chaque ligne est relue par le porteur avant publication.
@@ -51,7 +51,7 @@ un fichier public, comme aujourd'hui (invariant 1).
 
 ## Pilote (janvier 2027)
 
-Dix communes au plus, 200 délibérations, aucune mise en ligne avant le bilan. Première piste : Les Lilas (PDF de 2016 à 2018 sous Licence Ouverte). Neuf autres restent à trouver : le nombre de communes d'Île-de-France aux PDF sous licence ouverte n'est pas mesuré.
+Dix communes au plus, 200 délibérations, aucune mise en ligne avant le bilan. Audit du 26/12/2026 sur data.gouv.fr : les PDF franciliens sous licence déclarée se limitent aux Lilas (2016 à 2018, déjà lus sans IA dans un classeur), aux recueils d'actes de Rosny-sous-Bois et à une synthèse de Champagne-sur-Seine. **Dix communes ne sont donc pas atteignables aujourd'hui** sans qu'une commune déclare sa licence ; le pilote commence par le leur demander.
 
 **Seuil d'arrêt** : moins de 98 % de lignes exactes sur 200 relues à la main, on abandonne.
 

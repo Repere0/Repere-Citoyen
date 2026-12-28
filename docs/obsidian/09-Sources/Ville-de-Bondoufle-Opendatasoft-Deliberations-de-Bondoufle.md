@@ -4,7 +4,7 @@ source: "Délibérations de Bondoufle"
 producteur: "Ville de Bondoufle (Opendatasoft)"
 url: "https://bondoufle-grandparissud.opendatasoft.com"
 format: "CSV ou JSON (schéma SCDL)"
-licence: "celle du jeu, à vérifier"
+licence: "ODbL"
 frequence: "à chaque conseil"
 statut: "Intégrée"
 cle_collecte: ""
@@ -16,7 +16,7 @@ tags: [source]
 # Délibérations de Bondoufle (Ville de Bondoufle (Opendatasoft))
 
 - Adresse : https://bondoufle-grandparissud.opendatasoft.com
-- Format : CSV ou JSON (schéma SCDL) · Licence : celle du jeu, à vérifier · Fréquence : à chaque conseil
+- Format : CSV ou JSON (schéma SCDL) · Licence : ODbL · Fréquence : à chaque conseil
 - Statut : **Intégrée**
 - Hors de la collecte du matin (outils/collecte.py)
 

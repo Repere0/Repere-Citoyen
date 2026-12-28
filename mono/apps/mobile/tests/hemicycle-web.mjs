@@ -66,6 +66,7 @@ const ouvrir = async avecPlan => {
   const { ctx, page } = await ouvrir(true);
   const texte = (await page.getByTestId("hemicycle-ordre").innerText()).trim();
   ok(/place réelle dans la salle/.test(texte), "le plan réel est annoncé comme tel : « " + texte + " »");
+  /* 27/12/2026 : au téléphone, la légende se déplie. */ { const g = page.getByRole("button", { name: /^Les \d+ groupes\. Voir plus/ }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(300); } }
   const legende = (await page.getByRole("button", { name: /\d+ députés\./ }).allInnerTexts()).map(t => t.trim().split("\n")[0]);
   ok(JSON.stringify(legende) === JSON.stringify(SALLE),
     "la légende suit la salle, de la gauche vers la droite : " + legende.join(" ") + (JSON.stringify(legende) === JSON.stringify(SALLE) ? "" : " (attendu " + SALLE.join(" ") + ")"));

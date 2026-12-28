@@ -20,10 +20,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
-import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
+import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
 import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
-import { Vide } from "../lib/composants";
+import { Bouton, Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
@@ -96,7 +96,7 @@ export default function Recherche() {
   const cpTape = /^\d{5}$/.test(filtre.trim());
   /* Les décisions : à la première saisie, jamais à l'ouverture (le paquet d'un département pèse jusqu'à 157 Ko compressé,
      l'index des questions écrites davantage). */
-  const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null }>({ etat: EN_COURS, liste: [], pour: null });
+  const [paquet, setPaquet] = useState<Charge<Decision> & { pour: string | null; sansLicence?: boolean }>({ etat: EN_COURS, liste: [], pour: null });
   const [ecrites, setEcrites] = useState<Charge<QuestionEcrite>>({ etat: EN_COURS, liste: [] });
   /* V10 P0-2 (15/12/2026) : les projets aidés par l'État de la commune choisie. Le paquet est départemental
      (adresseProjets) : aucune adresse ne dit au serveur quelle commune est cherchée. */
@@ -120,8 +120,8 @@ export default function Recherche() {
     setPaquet({ etat: EN_COURS, liste: [], pour: choix.insee });
     chargerDeliberations(choix.dep).then(r => {
       if (!vivant) return;
-      const p = r.donnees as { decisions?: Decision[] } | null;
-      setPaquet({ etat: p && Array.isArray(p.decisions) ? ETATS.SERVI : r.etat, liste: p && Array.isArray(p.decisions) ? p.decisions : [], pour: choix.insee });
+      const p = r.donnees as { decisions?: Decision[]; sans_licence?: string[] } | null;
+      setPaquet({ etat: p && Array.isArray(p.decisions) ? ETATS.SERVI : r.etat, liste: p && Array.isArray(p.decisions) ? p.decisions : [], pour: choix.insee, sansLicence: !!p?.sans_licence?.includes(choix.insee) });
     }, () => { if (vivant) setPaquet({ etat: ETATS.ECHEC, liste: [], pour: choix.insee }); });
     return () => { vivant = false; };
   }, [decisionsDemandees, choix]);
@@ -234,7 +234,7 @@ export default function Recherche() {
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
-    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length === 0;
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -278,7 +278,9 @@ export default function Recherche() {
 
       {resultats !== null && rien && tousCharges ? (
         <View style={{ gap: PAS * 2 }}>
-          <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`} action="Voir toutes les communes" onAction={voirToutes} />
+          <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`}
+            corps={filtre.trim() && !theme && !resultats.codePostal ? `Vérifiez l'orthographe. ${COUVERTURE_BETA}` : undefined}
+            action="Voir toutes les communes" onAction={voirToutes} />
           {pannes ? <Text style={TYPO.note}>Une source n'a pas répondu (voir plus haut) : ce résultat peut être incomplet.</Text> : null}
         </View>
       ) : null}
@@ -289,6 +291,8 @@ export default function Recherche() {
           {resultats.suggestions.map(([insee, nom]: Ligne) => (
             <Resultat key={insee} icone="search-outline" etiquette={`Suggestion : ${nom}. Chercher ${nom}.`} titre={nom} detail="Suggestion" onPress={() => setFiltre(nom)} />
           ))}
+          <Text style={TYPO.note}>{COUVERTURE_BETA}</Text>
+          <Bouton texte="Voir toutes les communes" discret onPress={voirToutes} />
         </View>
       ) : null}
       {resultats !== null && resultats.codePostal && resultats.communes.length === 0 ? (
@@ -363,7 +367,7 @@ export default function Recherche() {
             ))}
           </Section>
         ) : !resultats.delibCommune ? (
-          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{(v => `${v.fait} ${v.raison} ${v.dementi}`)(deliberationsNonDisponibles(choix.nom, true))}</Text>
+          <Text testID="recherche-sans-deliberations" style={TYPO.note}>{(v => `${v.fait} ${v.raison} ${v.dementi}`)(deliberationsNonDisponibles(choix.nom, true, paquet.sansLicence))}</Text>
         ) : null
       ) : null}
 

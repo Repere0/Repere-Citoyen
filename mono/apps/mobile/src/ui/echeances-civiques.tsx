@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { dateFr, jourParis } from "@repere/core";
 import { A_CONFIRMER, aVenirAu, ECHEANCES_BUDGET, ECHEANCES_ELECTION, MENTION_PROVISOIRE, type Echeance } from "../lib/echeances";
 import { ouvrirLien } from "../lib/ouvrir-lien";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 import { Depli } from "./visuels";
 
@@ -24,7 +24,7 @@ export function EcheancesCiviques() {
   const jour = jourParis(new Date()), election = aVenirAu(ECHEANCES_ELECTION, jour), budget = aVenirAu(ECHEANCES_BUDGET, jour);
   if (!election.length && !budget.length) return null;
   return (
-    <View testID="echeances-civiques" style={{ paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
+    <View testID="echeances-civiques" style={{ paddingHorizontal: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
       <Depli titre="Les dates civiques à venir">
         {election.length ? <><Text style={TYPO.note}>{MENTION_PROVISOIRE}</Text><View>{election.map(e => <Ligne key={e.fait} e={e} />)}</View></> : null}
         {budget.length ? <View>{budget.map(e => <Ligne key={e.fait} e={e} />)}</View> : null}

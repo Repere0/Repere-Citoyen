@@ -46,7 +46,7 @@ import { useSelection } from "../lib/selection";
 import { PastilleSource } from "../ui/source";
 import { LienFleche } from "../ui/liens-premium";
 import { ReleveAncien } from "../ui/releve-ancien";
-import { BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
+import { FILET, BOUTON, feuille, PAS, TYPO, couleurs, CIBLE, RAYON, OMBRE, POLICE } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { niveauTitre } from "../ui/titre";
 import { dateFr, phraseDuVote, titreLisible, nombreDecompte, resultatDecompteCourt, natureDuScrutin, NATURES_SCRUTIN, dossierDuScrutin, issueDuScrutin, decompteLisible, phraseVotants } from "@repere/core";
@@ -182,7 +182,7 @@ function GroupeCellule({ groupe, ouvert, onPress, censure = false }: { groupe: G
       <View style={s.celluleTete}>
         <View style={[s.groupePoint, { backgroundColor: couleurGroupe(sigle) }]} />
         {/* 26/11/2026 : un nom sans sigle connu passe sur deux lignes au lieu d'être coupé. */}
-        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }, !censure && sigle !== GROUPE_INCONNU && { flex: 0 }]} numberOfLines={2}>{etiquette}</Text>
+        <Text style={[s.celluleNom, ouvert && { fontFamily: POLICE.titre }, !censure && sigle !== GROUPE_INCONNU && { flex: 0 }]}>{etiquette}</Text>
         {/* La micro-barre sur la ligne du sigle : une ligne de moins par tuile. Nom sans sigle connu : la barre passe dessous. */}
         {!censure && sigle !== GROUPE_INCONNU ? <View style={{ flex: 1 }}><MicroBarre groupe={groupe} /></View> : null}
       </View>
@@ -226,7 +226,7 @@ function PositionsDuGroupe({ groupe, onFermer, censure = false }: { groupe: Grou
       <Pressable onPress={onFermer} accessibilityRole="button" accessibilityLabel={`Fermer les positions du groupe ${groupe.nom}`}
         style={({ pressed }) => [s.positionsTete, pressed && enfonce(true)]}>
         <View style={[s.groupePoint, { backgroundColor: couleurGroupe(sigleDuNom(groupe.nom)) }]} />
-        <Text style={[s.groupeNom, { flex: 1 }]} numberOfLines={2}>{groupe.nom}</Text>
+        <Text style={[s.groupeNom, { flex: 1 }]}>{groupe.nom}</Text>
         <Text style={s.chevron}>−</Text>
       </Pressable>
       <Text style={[s.groupeStats, { paddingHorizontal: PAS * 4 }]}>{decompteDuGroupe(groupe, false, censure)}</Text>
@@ -281,7 +281,9 @@ export default function Scrutins() {
   const params = useLocalSearchParams<{ mode?: string; n?: string; question?: string; chambre?: string; q?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === "qag" ? "qag" : params.mode === "qe" ? "qe" : "votes");
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */
-  const [chambre, setChambre] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
+  const [chambre, setChambreBrut] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
+  /* 27/12/2026 : l'adresse suit la chambre affichée, et avec elle le titre de l'onglet du navigateur. */
+  const setChambre = (c: Chambre) => { setChambreBrut(c); router.setParams({ chambre: c === "senat" ? "senat" : undefined }); };
   const [etat, setEtat] = useState(ETATS.EN_COURS);
   const [qagIndex, setQagIndex] = useState<QagIndex | null>(null);
   const [qagDetail, setQagDetail] = useState<Qag | null>(null);
@@ -401,13 +403,14 @@ export default function Scrutins() {
      grand à gauche (60 %), le fil des votes à droite (40 %) qui défile seul ; un vote cliqué s'ouvre DANS le panneau
      de droite (retour au fil d'un geste), sans quitter la page. Sur téléphone, la liste puis le détail, comme avant. */
   const liste = index ? (<>
-            <View style={s.resumeEntete}>
-              <Text style={TYPO.etiquette}>Votes publics</Text>
-              <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
-              <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
-              {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
-              <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
-            </View>
+            {/* 27/12/2026 : au téléphone, le nombre de scrutins est déjà dans la phrase d'en-tête ; il ne se répète plus dans une carte. */}
+            {panneaux ? <View style={s.resumeEntete}>
+                <Text style={TYPO.etiquette}>Votes publics</Text>
+                <Text style={s.resumeNombre}>{index.total_publics.toLocaleString("fr-FR")}</Text>
+                <Text style={s.resumePhrase}>scrutins publics accessibles dans l'archive</Text>
+                {/* 26/12/2026 (porteur) : le producteur et la date à côté du nombre. */}
+                <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
+              </View> : <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>}
 
             <TextInput
               value={recherche}
@@ -449,7 +452,7 @@ export default function Scrutins() {
                   style={({ pressed }) => [s.selectionCard, panneaux && { width: "100%", minHeight: 88 }, x.n === selection && s.selectionCardActive, pressed && enfonce(true)]}
                 >
                   <Text style={TYPO.micro}>{dateFr(x.d)} · n° {x.n}{issueDuScrutin(x) ? ` · ${issueDuScrutin(x)!.libelle}` : ""}</Text>
-                  <Text numberOfLines={2} style={s.selectionTitre}>{titreLisible(x.t)}</Text>
+                  <Text style={s.selectionTitre}>{titreLisible(x.t)}</Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -817,7 +820,7 @@ const s = feuille(() => StyleSheet.create({
   grille: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: PAS * 2 },
   cellule: {
     width: "48.5%", minHeight: 64, justifyContent: "center", gap: PAS,
-    backgroundColor: couleurs.carte, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: couleurs.trait,
+    backgroundColor: couleurs.carte, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2,
     paddingHorizontal: PAS * 3, paddingVertical: PAS * 2,
   },
   celluleOuverte: { borderWidth: 2, borderColor: couleurs.encre },
@@ -830,7 +833,7 @@ const s = feuille(() => StyleSheet.create({
   groupeNom: { fontSize: 16, lineHeight: 21, fontWeight: "700", color: couleurs.encre },
   groupeStats: { fontSize: 14, lineHeight: 19, color: couleurs.sourd },
   chevron: { fontSize: 20, lineHeight: 28, color: couleurs.sourd, width: 24, textAlign: "center" },
-  positions: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, paddingBottom: PAS * 2, overflow: "hidden" },
+  positions: { backgroundColor: couleurs.carte, borderRadius: RAYON.carte, borderWidth: 1, borderColor: FILET.n2, paddingBottom: PAS * 2, overflow: "hidden" },
   positionsTete: { minHeight: 56, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, paddingVertical: PAS * 2, gap: PAS * 3 },
   positionLigne: { minHeight: CIBLE, flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 4, gap: PAS * 3 },
   positionNom: { flex: 1, fontSize: 16, lineHeight: 20, color: couleurs.encre },

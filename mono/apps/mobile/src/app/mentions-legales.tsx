@@ -34,11 +34,11 @@ export default function MentionsLegales() {
     <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "Mentions légales" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Mentions légales</Text>
-      <Text style={TYPO.corps}>Version du 28/11/2026.</Text>
+      <Text style={TYPO.corps}>Version du 26/12/2026.</Text>
 
       <Carte titre="Éditeur">
         <Text style={TYPO.note}>L'équipe Repère, projet citoyen indépendant. Application d'information civique, gratuite et sans publicité, éditée à titre non professionnel par une personne physique, qui a communiqué son identité à l'hébergeur (loi du 21 juin 2004, article 1-1, II).</Text>
-        <Text style={TYPO.note}>Contact : {CONTACT}</Text>
+        <Text style={TYPO.note}>Contact : {CONTACT}. Cette adresse est temporaire. Une adresse dédiée est prévue en janvier 2027.</Text>
       </Carte>
 
       <Carte titre="Hébergement">

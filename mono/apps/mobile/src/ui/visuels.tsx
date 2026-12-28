@@ -22,6 +22,7 @@ import { useApparition, useCompteur } from "./mouvement";
 import { pointEchelon } from "../lib/niveaux";
 import { enfonce } from "./mouvement";
 import { Repliable } from "./repliable";
+import { ChevronOuvrir } from "./details";
 import { nomInterco, nomPropre } from "@repere/core";
 import { de, pourcentagesVote } from "@repere/core";
 
@@ -40,6 +41,9 @@ const luminance = (hex: string) => {
 };
 const texteSur = (fond: string) => (luminance(fond) > 0.2 ? NEUTRES_PAR_MODE.sombre.sol : couleurs.blanc);
 export type SegmentBarre = { cle: string; valeur: number; couleur: string; dedans?: string; icone?: keyof typeof Ionicons.glyphMap };
+/* Une fonction écrite après un nom et une virgule commence en minuscule (« Denis Jullemier et Nathalie Beaulnes-Sereni, vos 2 conseillers… »). */
+const suiteDePhrase = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
 export function BarreSegments({ segments, hauteur = 32, etiquette }: { segments: SegmentBarre[]; hauteur?: number; etiquette: string }) {
   const v = useApparition(80);
   const total = segments.reduce((n, x) => n + x.valeur, 0);
@@ -421,14 +425,20 @@ export function pastillesDecide(decide: string | undefined): string[] {
 function Pastilles({ decide, compacte }: { decide: string; compacte?: boolean }) {
   const items = pastillesDecide(decide);
   if (!items.length) return null;
+  /* 27/12/2026 (porteur, « réduire le scrolling ») : au téléphone, une phrase courte au lieu de deux ou trois rangées de pastilles ; les mêmes mots. */
+  if (compacte) return (
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`}>
+      <Text style={TYPO.note}>Décide : {items.map((x, i) => <Text key={x}>{i ? ", " : ""}<Text testID="pastille-decide" style={{ color: couleurs.encre }}>{x.charAt(0).toLowerCase() + x.slice(1)}</Text></Text>)}</Text>
+    </View>
+  );
   return (
-    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: compacte ? 0 : PAS }}>
-      {compacte ? null : <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: compacte ? PAS : PAS * 2 }}>
+    <View role="group" testID="pastilles-decide" accessible accessibilityLabel={`Ce que ça décide pour vous : ${items.join(", ")}.`} style={{ gap: PAS, marginTop: PAS }}>
+      <Text style={TYPO.etiquette}>Ce que ça décide pour vous</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
         {items.map(x => {
           const icone = (ICONES_COMPETENCE.find(([re]) => re.test(x)) || [null, "ellipse-outline"])[1] as keyof typeof Ionicons.glyphMap;
           return (
-            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: compacte ? PAS * 2 : PAS * 3, minHeight: compacte ? 26 : 32,
+            <View key={x} testID="pastille-decide" style={{ flexDirection: "row", alignItems: "center", gap: PAS, paddingHorizontal: PAS * 3, minHeight: 32,
               borderRadius: 999, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
               <Ionicons name={icone} size={14} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
               <Text style={[TYPO.note, { color: couleurs.encre }]}>{x.charAt(0).toUpperCase() + x.slice(1)}</Text>
@@ -520,7 +530,7 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
             )}
             {i < niveaux.length - 1 ? <View style={[compact ? s.jalonTrait : s.timelineTrait, { backgroundColor: couleurs.trait }, compact ? null : { width: repliCourt ? 1 : Math.max(1, 5 - i) }]} /> : null}
           </View>
-          <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : PAS * 8, gap: compact ? 2 : PAS }}>
+          <View style={{ flex: 1, paddingBottom: compact || (repliCourt && !deplie) ? PAS * 3 : repliCourt ? PAS * 4 : PAS * 8, gap: compact ? 2 : PAS }}>
             {/* La couleur d'echelon est portee par le maillon, pas par le texte :
                 en 13 px, l'intercommunalite (ancien cyan) faisait 3,21:1 sur le fond
                 et le departement 4,38:1 — sous le seuil AA de 4,5:1 (mesure du
@@ -546,12 +556,12 @@ export function Chaine({ niveaux, compact, surNom, ouverts, basculer, repliCourt
                   accessibilityLabel={`Voir la fiche ${de(nomPropre(n.personne.nom))}, ${n.personne.role}`}
                   style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
                   <Text style={[TYPO.corps, { flex: 1 }]}>
-                    <Text style={{ fontFamily: POLICE.texteGras }}>{nomPropre(n.personne.nom)}</Text>{", " + n.personne.role}
+                    <Text style={{ fontFamily: POLICE.texteGras }}>{nomPropre(n.personne.nom)}</Text>{", " + suiteDePhrase(n.personne.role)}
                   </Text>
                   <Ionicons name="chevron-forward" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
                 </Pressable>
               ) : (
-                <Text testID="niveau-replie" style={TYPO.corps}>{n.personne ? `${nomPropre(n.personne.nom)}, ${n.personne.role}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
+                <Text testID="niveau-replie" style={TYPO.corps}>{n.personne ? `${nomPropre(n.personne.nom)}, ${suiteDePhrase(n.personne.role)}` : (n.echelon === "agglo" ? nomInterco(n.institution) : n.institution)}</Text>
               )
             ) : n.personne && surNom && !compact ? (
               /* 07/11/2026 : l'avatar (initiales sur la couleur de l'ÉCHELON, jamais d'un parti) à côté du nom. */
@@ -591,7 +601,7 @@ export function Depli({ titre, children }: { titre: string; children: ReactNode 
       <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button"
         accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} style={({ pressed }) => [s.depli, pressed && enfonce(true)]}>
         <Text style={[TYPO.note, { color: couleurs.lien, fontWeight: "500", flex: 1 }]}>{titre.replace(/ ([?!:;])/g, "\u00a0$1")}</Text>
-        <Text style={[TYPO.note, { color: couleurs.lien }]} accessibilityElementsHidden importantForAccessibility="no">{ouvert ? "−" : "+"}</Text>
+        <ChevronOuvrir ouvert={ouvert} />
       </Pressable>
       {ouvert ? <View style={{ gap: PAS * 2, paddingBottom: PAS * 2 }}>{children}</View> : null}
     </View>

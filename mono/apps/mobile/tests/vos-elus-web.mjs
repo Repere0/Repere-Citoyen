@@ -29,7 +29,7 @@ async function ouvrir(commune) {
   const texte = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, " ").toLowerCase();
   const iVos = texte.indexOf("vos élus à melun"), iMaire = MAIRE ? texte.indexOf(MAIRE.toLowerCase()) : -1, iTout = texte.indexOf("tout l'annuaire");
   verifier(MAIRE !== null && iVos >= 0 && iMaire > iVos && iMaire < iTout, `le maire (${MAIRE}) est en tête, avant tout l'annuaire`);
-  verifier(/député, 1re circonscription/.test(texte.slice(iVos, iTout)) && /département/.test(texte.slice(iVos, iTout)), "le député et les conseillers départementaux suivent, avant l'annuaire national");
+  verifier(/député(e|\(e\))?, 1re circonscription/.test(texte.slice(iVos, iTout)) && /département/.test(texte.slice(iVos, iTout)), "le député et les conseillers départementaux suivent, avant l'annuaire national");
   const haut = await bloc.boundingBox().catch(() => null);
   verifier(!!haut && haut.y < 844, `« Vos élus » commence dans le premier écran (haut à ${haut ? Math.round(haut.y) : "?"} px)`);
   await ctx.close();

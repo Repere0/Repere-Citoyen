@@ -13,6 +13,7 @@
  * à gauche et une ombre portée ; l'arc apparaît d'un souffle, et le groupe touché grossit (les autres à 20 %).
  * Couleurs trop proches : contour sur le second groupe (groupesACerner).
  * Aucun libellé majorité / opposition. Dessiné avec des View : aucune bibliothèque ajoutée. */
+import { RepliTelephone } from "./volet";
 import { LienFleche } from "./liens-premium";
 import { useTheme } from "../lib/themeChoix";
 import { useBureau } from "../lib/bureau";
@@ -141,6 +142,7 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
           </Animated.View>
         ) : null}
       </View>
+      <RepliTelephone titre={`Les ${parts.length} groupes`}>
       <View style={s.legende}>
         {parts.map((p, i) => (
           <Pressable key={p.groupe} onPress={() => setChoisi(c => (c === p.groupe ? null : p.groupe))} accessibilityRole="button"
@@ -165,6 +167,7 @@ export const Hemicycle = memo(function Hemicycle({ siVide = null, largeurMax = 6
       ) : null}
       {/* 25/12/2026 (porteur) : la liste entière en un geste, sans passer par un groupe. Même lien au Sénat. */}
       <LienFleche testID="tous-les-deputes" icone="list-outline" texte="Tous les députés" onPress={() => router.push({ pathname: "/elus", params: { f: "deputes" } })} />
+      </RepliTelephone>
       {/* D'où vient la place de chaque point : le lecteur ne doit jamais avoir a le deviner (invariant 4). */}
       <Text style={TYPO.micro} testID="hemicycle-ordre">
         {vraiPlan

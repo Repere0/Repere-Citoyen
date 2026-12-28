@@ -73,18 +73,18 @@ function LigneElu({ item, groupes }: { item: Fiche; groupes: TableGroupes | null
   if (item.id.startsWith("sen-")) {
     return (
       <CarteListe onPress={() => router.push({ pathname: "/senateur", params: { m: item.id.slice(4) } })}
-        etiquette={`${nomPropre(item.nom)}, ${item.fonction}, ${item.lieu}`} titre={nomPropre(item.nom)}
+        etiquette={[nomPropre(item.nom), item.fonction, item.lieu].filter(Boolean).join(", ")} titre={nomPropre(item.nom)}
         gauche={<View testID="avatar-senateur"><Avatar nom={item.nom} taille={44} groupe={null} echelon="france" /></View>}>
-        <Text style={TYPO.note}>{item.fonction} · {item.lieu}</Text>
+        <Text style={TYPO.note}>{[item.fonction, item.lieu].filter(Boolean).join(" · ")}</Text>
       </CarteListe>
     );
   }
   const groupe = item.ref ? groupeDe(item.ref, groupes) : null;
   return (
     <CarteListe onPress={() => router.push({ pathname: "/annuaire-fiche", params: { ...item } })}
-      etiquette={`${nomPropre(item.nom)}, ${item.fonction}, ${item.lieu}`} titre={nomPropre(item.nom)}
+      etiquette={[nomPropre(item.nom), item.fonction, item.lieu].filter(Boolean).join(", ")} titre={nomPropre(item.nom)}
       gauche={<AvatarElu nom={item.nom} taille={44} groupe={groupe} echelon={item.ref ? "france" : "region"} dep={item.dep} cle={item.ref} />}>
-      <Text style={TYPO.note}>{item.fonction} · {item.lieu}</Text>
+      <Text style={TYPO.note}>{[item.fonction, item.lieu].filter(Boolean).join(" · ")}</Text>
       {groupe && groupe !== GROUPE_INCONNU ? <View style={{ flexDirection: "row" }}><BadgeGroupe groupe={groupe} /></View> : null}
     </CarteListe>
   );
@@ -102,7 +102,7 @@ function VosElus({ fiches }: { fiches: Fiche[] }) {
     { niveau: string; personne?: { nom: string; role: string } | null; personnes?: { nom: string; role: string }[] }[];
   const lignes = niveaux.flatMap(n => (n.personnes && n.personnes.length ? n.personnes : n.personne ? [n.personne] : [])
     /* Le député : « Député, 1re circonscription », plutôt que la phrase de « Qui décide » répétée. */
-    .map((p: { nom: string; role: string; circo?: number }) => ({ ...p, role: n.niveau === "Assemblée nationale" && p.circo ? `Député, ${ordinal(p.circo)} circonscription` : p.role, niveau: n.niveau })));
+    .map((p: { nom: string; role: string; circo?: number; fonction?: string }) => ({ ...p, role: n.niveau === "Assemblée nationale" && p.circo ? `${p.fonction || "Député(e)"}, ${ordinal(p.circo)} circonscription` : p.role, niveau: n.niveau })));
   if (!lignes.length) return null;
   return (
     <View style={{ gap: PAS * 2 }} testID="vos-elus">

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Platform, Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { FILET, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
 import { useTheme } from "../lib/themeChoix";
 import { abonner, estAutonome, installationPossible, installerAndroid, invitationAndroid, refuseeCetteFois, refuserCetteFois, vientDEtreInstallee } from "../lib/installation";
@@ -39,7 +39,7 @@ export function InvitationInstallation({ bas, surHauteur }: { bas: number; surHa
       onLayout={e => surHauteur?.(Math.ceil(e.nativeEvent.layout.height) + PAS * 2)}
       style={{ position: "absolute", left: PAS * 3, right: PAS * 3, bottom: bas + PAS * 2, opacity: v,
         transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] }}>
-      <View style={{ gap: PAS * 3, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+      <View style={{ gap: PAS * 3, padding: PAS * 3, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n2 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
         <Logo size={40} />
         <View style={{ flex: 1, gap: 2 }}>

@@ -115,12 +115,12 @@ export default function RepereDuJourEcran() {
           ) : null}
 
           {partageables.length ? (
-            <Bloc etiquette="Partager le fait du jour">
-              <PartagerCarte etiquette="Partager en image, pour une story" libelle="Partager"
+            <View>
+              <PartagerCarte etiquette="Partager le fait du jour en image, pour une story" libelle="Partager le fait du jour"
                 controle={{ source: partageables[0].src.producteur, dateSource: partageables[0].src.maj || partageables[0].src.releve, dateFait: dateDuJour, textes: [nom, partageables[0].f.texte] }}
                 rendu={ref => <RepereDuJourStory refCarte={ref} ville={nom} date={dateDuJour} faits={partageables.map(x => x.f)} sources={sources} />} />
               {/* Hotfix partage (03/12/2026) : X, WhatsApp, Instagram, TikTok, Snapchat sont dans la feuille du bouton. */}
-            </Bloc>
+            </View>
           ) : null}
 
           {/* 09/11/2026 (porteur) : une modale explicative, au lieu d'un accordéon. */}

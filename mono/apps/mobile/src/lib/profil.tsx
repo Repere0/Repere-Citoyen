@@ -11,9 +11,9 @@ import { Platform } from "react-native";
 import { PROFIL_DEFAUT, valideProfil } from "@repere/core";
 import { ecrireProfilGarde, lireProfilGarde } from "./memoire";
 
-/* 12/11/2026 (porteur) : sur le WEB, sombre par défaut, quel que soit le réglage de l'iPhone ; le lecteur
-   garde « Système », « Clair » et « Sombre » dans la roue. Sur iOS et Android, rien ne change. */
-export const MODE_INITIAL: "auto" | "sombre" = Platform.OS === "web" ? "sombre" : "auto";
+/* 27/12/2026 (porteur) : « automatique » par défaut partout, l'application suit l'appareil. Remplace le « sombre par défaut » du site
+   (12/11/2026). Qui a déjà un profil garde son choix. */
+export const MODE_INITIAL = "auto" as const;
 
 export type Profil = {
   niveauZoom: string; tailleTexte: number; espacement: number; contraste: string;

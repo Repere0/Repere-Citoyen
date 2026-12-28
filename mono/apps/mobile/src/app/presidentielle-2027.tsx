@@ -4,39 +4,47 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
-import { dateFr } from "@repere/core";
+import { dateFr, jourParis } from "@repere/core";
+import { aVenirAu, ECHEANCES_ELECTION } from "../lib/echeances";
+import { useBureau } from "../lib/bureau";
 import DATES from "../lib/elections-dates.json";
 import HUB from "../lib/hub-2027.json";
 import { joursAvant, STATUT_DATES } from "../lib/elections";
 import type { SectionTexte } from "../lib/textes-publics";
-import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, POLICE, RAYON, surface, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
-import { LienFleche } from "../ui/liens-premium";
+import { GroupeLiens, LienFleche } from "../ui/liens-premium";
 import { Page, Question } from "../ui/page";
 import { SectionsTexte } from "../ui/page-texte";
 import { Regles2027 } from "../ui/regles-2027";
 import { Onglets } from "../ui/stitch";
-import { niveauTitre } from "../ui/titre";
+import { FonduOnglet } from "../ui/entree";
+import { QuizDePage } from "../ui/quiz-de-page";
+import { Volet } from "../ui/volet";
 
 const dater = (s: SectionTexte): SectionTexte => JSON.parse(JSON.stringify(s).replace(/\{(\w+)\}/g, (_, c) => dateFr(DATES[c as keyof typeof DATES]))) as SectionTexte;
 const PARTIES = HUB.parties.map(p => ({ cle: p.cle, texte: p.titre, sections: (p.sections as SectionTexte[]).map(dater) }));
 
 export default function Presidentielle2027() {
   useTheme();
+  const { bureau } = useBureau();
   const [partie, setPartie] = useState(PARTIES[0].cle);
   const p = PARTIES.find(x => x.cle === partie) ?? PARTIES[0];
+  /* 26/12/2026 (porteur) : la page s'ouvre sur ce qui vient, calculé chaque jour ; une date passée ne reste jamais « prochaine ». */
+  const prochaine = aVenirAu(ECHEANCES_ELECTION, jourParis(new Date())).find(e => e.date);
   const dates = ([["Premier tour", DATES.tour1], ["Second tour", DATES.tour2]] as [string, string][]).filter(([, d]) => joursAvant(d) >= 0);
   return (
     <Page colonnes={false}>
       <Stack.Screen options={{ title: "", headerRight: () => <BoutonPartageTexte titre="Présidentielle 2027" chemin="presidentielle-2027" /> }} />
       <View style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette={HUB.etiquette} question="Comprendre, voter, vérifier" sous={HUB.intro[0]} />
+        {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()).slice(0, 7) <= "2027-03" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
         {dates.length ? (
           <View testID="hub-dates" style={{ gap: PAS * 3 }}>
             <View style={{ flexDirection: "row", gap: PAS * 3 }}>
               {dates.map(([l, d]) => (
-                <View key={l} role="group" accessible accessibilityLabel={`${l} : ${dateFr(d)}`} style={{ flex: 1, gap: 2, padding: PAS * 4, borderRadius: RAYON.bloc, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: couleurs.trait }}>
+                <View key={l} role="group" accessible accessibilityLabel={`${l} : ${dateFr(d)}`} style={{ flex: 1, gap: 2, padding: PAS * 4, borderRadius: RAYON.bloc, ...surface(1) }}>
                   <Text style={TYPO.note}>{l}</Text>
                   <Text style={[TYPO.corps, { fontFamily: POLICE.section, color: couleurs.encre }]}>{dateFr(d)}</Text>
                 </View>
@@ -46,17 +54,20 @@ export default function Presidentielle2027() {
           </View>
         ) : null}
         <Onglets etiquette="Les parties de cette page" valeurs={PARTIES} actif={partie} choisir={setPartie} />
-        <View testID={`hub-${p.cle}`} style={{ gap: PAS * 6 }}>
-          <SectionsTexte sections={p.sections} />
+        <View testID={`hub-${p.cle}`}>
+        <FonduOnglet cle={partie} style={bureau ? { gap: PAS * 6 } : undefined}>
+          <SectionsTexte volets sections={p.sections} />
           {partie === "comprendre" ? (
-            <View style={{ gap: PAS * 3 }}><Text style={TYPO.section} {...niveauTitre(2)}>Les règles du scrutin</Text><Regles2027 /></View>
+            <Volet titre="Les règles du scrutin"><Regles2027 /></Volet>
           ) : null}
+        </FonduOnglet>
         </View>
-        <View>
+        <QuizDePage page="elections" />
+        <GroupeLiens>
           <LienFleche testID="vers-candidats" icone="people-outline" texte="Candidats déclarés, liste non officielle" onPress={() => router.push("/candidats")} />
           <LienFleche testID="vers-passees" icone="time-outline" texte="La participation depuis 1965" onPress={() => router.push("/presidentielles-passees")} />
           <LienFleche icone="calendar-outline" texte="Dates et démarches pour voter" onPress={() => router.push("/elections")} />
-        </View>
+        </GroupeLiens>
       </View>
     </Page>
   );

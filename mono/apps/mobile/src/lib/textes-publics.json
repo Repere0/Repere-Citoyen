@@ -4,58 +4,77 @@
     "etiquette": "Manifeste",
     "description": "Repère est un décodeur de données publiques, gratuit et neutre. Les huit principes qui guident chaque décision.",
     "pied": "Huit principes, une règle pour chacun",
-    "maj": "2026-12-26",
+    "maj": "2026-12-27",
     "intro": [
       "Repère est un décodeur de données publiques. Il est gratuit, neutre, ouvert à tous les âges et sans étiquette politique.",
       "Sa mission : rendre la vie publique compréhensible, pour que chaque citoyen puisse exercer son droit de savoir et de comprendre. Le local est le terrain le plus difficile, et le plus important."
     ],
     "sections": [
       {
-        "titre": "1. La donnée publique est un droit",
-        "paragraphes": [
-          "Ce que l'État et les collectivités publient appartient à tous. Repère le rend facile à trouver."
-        ]
-      },
-      {
-        "titre": "2. Le droit de comprendre, pas seulement de savoir",
-        "paragraphes": [
-          "Un tableau de chiffres ne suffit pas. Repère explique les mots, donne l'ordre de grandeur et dit ce qu'un chiffre ne dit pas."
-        ]
-      },
-      {
-        "titre": "3. Neutre, sans étiquette",
-        "paragraphes": [
-          "Repère montre des faits. Il ne note, ne classe et ne recommande aucun élu, aucun parti, aucune commune."
-        ]
-      },
-      {
-        "titre": "4. Comprendre en moins de 60 secondes",
-        "paragraphes": [
-          "C'est notre but pour chaque écran : la réponse d'abord, le détail ensuite. Une page trop longue ou trop compliquée se corrige."
-        ]
-      },
-      {
-        "titre": "5. Le local d'abord",
-        "paragraphes": [
-          "Votre commune, votre intercommunalité, votre département : c'est là que se décide une grande part de la vie quotidienne. Repère commence par l'Île-de-France."
-        ]
-      },
-      {
-        "titre": "6. Gratuit, sans condition",
-        "paragraphes": [
-          "Ni abonnement, ni compte, ni publicité, ni traceur. Un don ne donnera jamais accès à quelque chose de plus."
-        ]
-      },
-      {
-        "titre": "7. Traçable jusqu'à la source",
-        "paragraphes": [
-          "Chaque chiffre porte son producteur, sa date et un lien. Quand une donnée manque, Repère l'écrit."
-        ]
-      },
-      {
-        "titre": "8. Utile tous les jours, pas seulement en campagne",
-        "paragraphes": [
-          "Une délibération, un budget ou un vote compte toute l'année, élection ou non."
+        "titre": "Nos huit principes",
+        "genre": "principe",
+        "cartes": [
+          {
+            "titre": "La donnée publique est un droit",
+            "resume": "Ce que l'État et les collectivités publient appartient à tous.",
+            "detail": [
+              "Repère le rend facile à trouver."
+            ],
+            "concret": "Les projets aidés par l'État dans votre commune sont dans une liste, avec leur montant et leur source."
+          },
+          {
+            "titre": "Le droit de comprendre, pas seulement de savoir",
+            "resume": "Un tableau de chiffres ne suffit pas.",
+            "detail": [
+              "Repère explique les mots, donne l'ordre de grandeur et dit ce qu'un chiffre ne dit pas."
+            ],
+            "concret": "Le budget d'une commune est ramené à un montant par habitant. Un mot difficile s'explique sur place, avec « Ce que ça veut dire »."
+          },
+          {
+            "titre": "Neutre, sans étiquette",
+            "resume": "Repère montre des faits.",
+            "detail": [
+              "Il ne note, ne classe et ne recommande aucun élu, aucun parti, aucune commune."
+            ],
+            "concret": "Un vote s'écrit en toutes lettres : pour, contre ou abstention. Repère ne dit pas s'il fallait voter ainsi."
+          },
+          {
+            "titre": "Comprendre en moins de 60 secondes",
+            "resume": "C'est notre but pour chaque écran : la réponse d'abord, le détail ensuite.",
+            "detail": [
+              "Une page trop longue ou trop compliquée se corrige."
+            ],
+            "concret": "La page de votre commune s'ouvre sur un chiffre et une phrase. Ce but n'a pas encore été mesuré avec des lecteurs."
+          },
+          {
+            "titre": "Le local d'abord",
+            "resume": "Votre commune, votre intercommunalité, votre département : c'est là que se décide une grande part de la vie quotidienne.",
+            "detail": [
+              "Repère commence par l'Île-de-France."
+            ],
+            "concret": "L'accueil demande votre commune, puis montre ce qu'elle dépense et qui y décide."
+          },
+          {
+            "titre": "Gratuit, sans condition",
+            "resume": "Ni abonnement, ni compte, ni publicité, ni traceur.",
+            "detail": [
+              "Un don ne donnera jamais accès à quelque chose de plus."
+            ],
+            "concret": "Votre commune et vos réglages restent sur votre appareil. Repère ne les reçoit pas."
+          },
+          {
+            "titre": "Traçable jusqu'à la source",
+            "resume": "Chaque chiffre porte son producteur, sa date et un lien.",
+            "detail": [
+              "Quand une donnée manque, Repère l'écrit."
+            ],
+            "concret": "Sous le budget d'une commune, vous trouvez le nom du producteur, l'année et un lien. Un calcul de Repère est annoncé comme un calcul."
+          },
+          {
+            "titre": "Utile tous les jours, pas seulement en campagne",
+            "resume": "Une délibération, un budget ou un vote compte toute l'année, élection ou non.",
+            "concret": "Le calendrier annonce les séances du Parlement et les dates civiques, comme la date limite de vote du budget des communes."
+          }
         ]
       },
       {
@@ -90,6 +109,17 @@
           }
         ]
       }
+    ],
+    "phrase": "Le droit de savoir ne sert à rien si on ne peut pas comprendre.",
+    "suite": [
+      {
+        "texte": "Nos refus, aussi importants que nos principes",
+        "url": "/charte-de-refus"
+      },
+      {
+        "texte": "Neutralité 2027",
+        "url": "/neutralite-2027"
+      }
     ]
   },
   "charte-de-refus": {
@@ -97,88 +127,268 @@
     "etiquette": "Charte de refus",
     "description": "Notes, conseils de vote, traceurs : ce que Repère refuse de faire, qui que ce soit qui demande.",
     "pied": "Les mêmes refus pour tout le monde",
-    "maj": "2026-12-26",
+    "maj": "2026-12-27",
     "intro": [
+      "Nos refus sont aussi importants que ce que nous faisons. Ils protègent la neutralité et la confiance.",
       "Ces refus découlent du manifeste. Ils valent pour tout le monde : élu, parti, collectivité, média, entreprise ou citoyen.",
       "Quand Repère refuse, il le dit, donne la règle et, s'il existe, le lien officiel qui répond."
     ],
     "sections": [
       {
-        "titre": "Repère refuse",
-        "numeros": [
-          "de ranger les élus, les partis ou les communes du premier au dernier, ou de leur donner des points ;",
-          "un compteur d'activité, de présence ou d'absence d'un élu ;",
-          "d'afficher le patrimoine d'un élu ;",
-          "une carte à partager sur un élu ou sur son vote ;",
-          "un conseil de vote, ou un test « de quel candidat êtes-vous proche ? » ;",
-          "un résumé écrit par une machine sans la source à côté et sans relecture humaine ;",
-          "une donnée sans producteur, sans date ou sans licence claire ;",
-          "un compte obligatoire, un traceur, une publicité, un accès payant ;",
-          "ce qui pousse à revenir : relances, pastilles, séries de visites, défilement sans fin ;",
-          "un fil d'actualité dont les sujets seraient choisis à la main."
+        "titre": "Nos treize refus",
+        "genre": "refus",
+        "cartes": [
+          {
+            "titre": "Ni rang, ni points",
+            "resume": "Repère refuse de ranger les élus, les partis ou les communes du premier au dernier, ou de leur donner des points.",
+            "pourquoi": "Un rang remplace la lecture par une impression. Il dépend de ce que l'on choisit de compter, et ce choix est déjà une opinion.",
+            "principe": 3,
+            "cle": true
+          },
+          {
+            "titre": "Aucun compteur d'élu",
+            "resume": "Repère refuse un compteur d'activité, de présence ou d'absence d'un élu.",
+            "pourquoi": "Un nombre de votes ou d'absences ne dit rien du travail en commission, sur le terrain, ni des raisons d'une absence. Repère montre chaque vote, avec son intitulé.",
+            "principe": 3
+          },
+          {
+            "titre": "Jamais le patrimoine d'un élu",
+            "resume": "Repère refuse d'afficher le patrimoine d'un élu.",
+            "pourquoi": "Repère explique qui décide et où va l'argent public. Le patrimoine privé n'y répond pas. Les déclarations publiques sont sur le site de la Haute Autorité pour la transparence de la vie publique.",
+            "principe": 3
+          },
+          {
+            "titre": "Aucun partage par élu",
+            "resume": "Repère refuse une carte à partager sur un élu ou sur son vote.",
+            "pourquoi": "Une carte sur une personne peut servir de tract. Repère n'écrit pas non plus de message tout prêt à envoyer. Vous pouvez copier le lien d'une page.",
+            "principe": 3
+          },
+          {
+            "titre": "Aucun conseil de vote",
+            "resume": "Repère refuse un conseil de vote, ou un test « de quel candidat êtes-vous proche ? ».",
+            "pourquoi": "Un tel test choisit les questions et leur poids à votre place. Repère vous donne les faits et les sources ; le choix reste le vôtre.",
+            "principe": 3,
+            "cle": true
+          },
+          {
+            "titre": "Aucune IA sans relecture",
+            "resume": "Repère refuse un résumé écrit par une machine sans la source à côté et sans relecture humaine.",
+            "pourquoi": "Une machine peut se tromper avec assurance. Le texte officiel reste à côté, et une personne relit avant toute publication.",
+            "principe": 7
+          },
+          {
+            "titre": "Aucune donnée sans source",
+            "resume": "Repère refuse une donnée sans producteur, sans date ou sans licence claire.",
+            "pourquoi": "Sans producteur, sans date ou sans licence, personne ne peut vérifier. Dans ce cas, Repère n'affiche pas la donnée et dit pourquoi elle manque.",
+            "principe": 7
+          },
+          {
+            "titre": "Ni compte, ni traceur, ni pub",
+            "resume": "Repère refuse un compte obligatoire, un traceur, une publicité, un accès payant.",
+            "pourquoi": "Ce que vous lisez sur la vie publique ne regarde que vous. Une information publique ne se paie pas une seconde fois.",
+            "principe": 6,
+            "cle": true
+          },
+          {
+            "titre": "Rien pour vous faire revenir",
+            "resume": "Repère refuse ce qui pousse à revenir : relances, pastilles, séries de visites, défilement sans fin.",
+            "pourquoi": "Repère n'envoie aucune notification. On y vient avec une question, et on repart avec la réponse.",
+            "principe": 4
+          },
+          {
+            "titre": "Aucun fil choisi à la main",
+            "resume": "Repère refuse un fil d'actualité dont les sujets seraient choisis à la main.",
+            "pourquoi": "Choisir un sujet, c'est déjà dire ce qui compte. Une liste suit une règle écrite, par exemple la date.",
+            "principe": 3
+          },
+          {
+            "titre": "Aucun vote aux couleurs d'un parti",
+            "resume": "Aucune couleur de parti sur un vote, un résultat ou une carte.",
+            "pourquoi": "Une couleur de parti ferait lire un vote comme un camp. Les couleurs de groupe servent seulement à reconnaître un groupe : son badge, la pastille d'un élu, sa place dans l'hémicycle. Repère les a choisies ; ce ne sont pas des couleurs officielles.",
+            "principe": 3
+          },
+          {
+            "titre": "Rien à vendre aux collectivités",
+            "resume": "Repère ne vend rien aux collectivités qu'il documente. Pas de SaaS, pas de prestation, pas de droit de regard.",
+            "pourquoi": "Un SaaS est un logiciel vendu par abonnement : son client pourrait peser sur ce qui est montré de lui. Une subvention reste possible, sans contrepartie, et sa convention est publiée. Lever ce refus demanderait une décision écrite et publique.",
+            "principe": 6
+          },
+          {
+            "titre": "Aucun titre coupé sans suite",
+            "resume": "Aucun titre tronqué sans bouton « Lire tout ».",
+            "pourquoi": "Un titre coupé peut changer de sens. Un contrôle automatique parcourt les écrans du téléphone et de l'ordinateur avant chaque mise en ligne.",
+            "principe": 2
+          }
         ]
       },
       {
-        "titre": "Un onzième point, à faire relire",
+        "titre": "Un point de plus, à faire relire",
         "paragraphes": [
           "Repère refuse aussi de retirer un fait public exact. Une erreur, elle, se corrige aussitôt et se dit.",
           "Ce point est à faire relire par un juriste avant sa publication définitive. Il ne limite aucun droit que la loi vous donne, comme le droit de réponse ou le droit d'opposition."
         ]
       }
-    ]
+    ],
+    "phrase": "Ce que Repère ne fera jamais.",
+    "exergue": "Aussi important que ce qu'il fait.",
+    "suite": [
+      {
+        "texte": "Nos principes : le Manifeste",
+        "url": "/manifeste"
+      },
+      {
+        "texte": "Neutralité 2027",
+        "url": "/neutralite-2027"
+      }
+    ],
+    "signaler": "Vous voyez un de ces refus non respecté sur Repère ? Dites-le avec « Signaler une erreur », juste dessous."
   },
   "neutralite-2027": {
     "titre": "Notre engagement de neutralité pour 2027",
     "etiquette": "Neutralité 2027",
     "description": "Pendant l'élection présidentielle de 2027, ce que Repère fait, ce qu'il refuse, et comment il corrige ses erreurs. Les mêmes règles pour tous.",
     "pied": "Les mêmes règles pour tous les candidats",
-    "maj": "2026-12-25",
+    "maj": "2026-12-27",
     "intro": [
+      "La présidentielle va générer un pic d'attention. Voici ce que Repère fera, ce qu'il ne fera pas, et comment vous pouvez le vérifier.",
       "L'élection présidentielle a lieu en avril 2027. Voici les règles que Repère s'impose. Elles sont les mêmes pour tous les candidats, tous les partis et tous les médias."
     ],
     "sections": [
       {
-        "titre": "Ce que Repère fait",
-        "puces": [
-          "publier des données officielles, avec leur source et leur date ;",
-          "avant la liste officielle, donner le nom des candidats déclarés, avec la même ligne et une source datée pour chacun ;",
-          "expliquer comment, quand et où voter ;",
-          "montrer sa méthode : le code et les règles sont publics ;",
-          "corriger ses erreurs, et garder la trace de chaque correction dans l'historique public du code."
+        "titre": "Ce que Repère fera",
+        "genre": "principe",
+        "cartes": [
+          {
+            "titre": "Des données officielles",
+            "resume": "Publier des données officielles, avec leur source et leur date.",
+            "lien": {
+              "texte": "Toutes nos sources",
+              "url": "/sources"
+            }
+          },
+          {
+            "titre": "Les candidats déclarés",
+            "resume": "Avant la liste officielle, donner le nom des candidats déclarés, avec la même ligne et une source datée pour chacun.",
+            "lien": {
+              "texte": "Les candidats déclarés",
+              "url": "/candidats"
+            }
+          },
+          {
+            "titre": "Comprendre l'élection et voter",
+            "resume": "Expliquer comment, quand et où voter.",
+            "lien": {
+              "texte": "Présidentielle 2027",
+              "url": "/presidentielle-2027"
+            }
+          },
+          {
+            "titre": "Une méthode publique",
+            "resume": "Montrer sa méthode : le code et les règles sont publics.",
+            "lien": {
+              "texte": "Qui décide, et comment contester",
+              "url": "/gouvernance"
+            }
+          },
+          {
+            "titre": "Des erreurs corrigées au grand jour",
+            "resume": "Corriger ses erreurs, et garder la trace de chaque correction dans l'historique public du code.",
+            "lien": {
+              "texte": "Le journal des corrections",
+              "url": "/incidents"
+            }
+          }
         ]
       },
       {
-        "titre": "Ce que Repère refuse",
-        "puces": [
-          "comparer les candidats ou leurs programmes ;",
-          "dire de quel candidat vous êtes proche ;",
-          "noter la cohérence entre des votes et un programme ;",
-          "suivre les promesses d'un candidat ;",
-          "recueillir vos préférences de vote ;",
-          "envoyer une lettre de campagne ;",
-          "accepter un partenariat payé par un média ou une publicité politique ;",
-          "vérifier une déclaration à la demande d'un parti, d'un candidat ou d'un média."
+        "titre": "Ce que Repère ne fera jamais",
+        "genre": "refus",
+        "cartes": [
+          {
+            "titre": "Pas de comparateur",
+            "resume": "Repère refuse de comparer les candidats ou leurs programmes.",
+            "pourquoi": "Comparer oblige à choisir des thèmes et à résumer des programmes. Ces choix pèseraient sur la lecture."
+          },
+          {
+            "titre": "Pas de test de proximité",
+            "resume": "Repère refuse de dire de quel candidat vous êtes proche.",
+            "pourquoi": "Le résultat dépend des questions posées et du poids donné à chacune. Ce serait un conseil de vote déguisé."
+          },
+          {
+            "titre": "Pas d'avis sur la cohérence",
+            "resume": "Repère refuse de noter la cohérence entre des votes et un programme.",
+            "pourquoi": "Un vote porte sur un texte précis, un programme sur une intention. Les rapprocher demande une interprétation, donc une opinion."
+          },
+          {
+            "titre": "Pas de suivi des promesses",
+            "resume": "Repère refuse de suivre les promesses d'un candidat.",
+            "pourquoi": "Dire qu'une promesse est tenue est un jugement. Repère montre les textes et les votes ; chacun conclut."
+          },
+          {
+            "titre": "Pas de recueil d'opinions",
+            "resume": "Repère refuse de recueillir vos préférences de vote.",
+            "pourquoi": "Une opinion politique est une donnée sensible. Repère ne la demande pas, donc il ne peut ni la perdre ni la vendre."
+          },
+          {
+            "titre": "Pas de lettre de campagne",
+            "resume": "Repère refuse d'envoyer une lettre de campagne.",
+            "pourquoi": "Une lettre choisit ce qu'elle met en avant. Et il faudrait votre adresse, que Repère ne demande pas."
+          },
+          {
+            "titre": "Pas de partenariat payé",
+            "resume": "Repère refuse d'accepter un partenariat payé par un média ou une publicité politique.",
+            "pourquoi": "Celui qui paie peut peser sur ce qui est montré. Le modèle de convention de Repère exclut tout droit de regard."
+          },
+          {
+            "titre": "Pas de vérification commandée",
+            "resume": "Repère refuse de vérifier une déclaration à la demande d'un parti, d'un candidat ou d'un média.",
+            "pourquoi": "Celui qui demande choisit la cible. Repère corrige ses propres données, pas les paroles des autres."
+          }
         ]
       },
       {
-        "titre": "Comment Repère corrige",
-        "paragraphes": [
-          "Tout le monde peut signaler une erreur dans nos données, depuis chaque écran concerné. Nous relisons la source officielle. Si l'erreur est réelle, nous la corrigeons, quel que soit l'auteur du signalement. Si la source elle-même se trompe, nous le disons et nous renvoyons vers elle.",
-          "Repère corrige ses propres données. Il ne juge pas les déclarations des autres."
+        "titre": "Comment vous pouvez le vérifier",
+        "genre": "principe",
+        "dates": true,
+        "cartes": [
+          {
+            "titre": "Comment Repère corrige",
+            "resume": "Tout le monde peut signaler une erreur dans nos données, depuis chaque écran concerné.",
+            "detail": [
+              "Nous relisons la source officielle. Si l'erreur est réelle, nous la corrigeons, quel que soit l'auteur du signalement. Si la source elle-même se trompe, nous le disons et nous renvoyons vers elle.",
+              "Repère corrige ses propres données. Il ne juge pas les déclarations des autres."
+            ],
+            "lien": {
+              "texte": "La méthode de correction",
+              "url": "/correction"
+            }
+          },
+          {
+            "titre": "Si un candidat cite Repère",
+            "resume": "Notre réponse est la même pour tous, et ne nomme personne.",
+            "detail": [
+              "« Repère publie des données officielles, avec leur source. Repère ne soutient aucun candidat et n'a validé aucun message de campagne. Chacun peut vérifier à la source. »"
+            ]
+          },
+          {
+            "titre": "Pas de changement sous la pression",
+            "resume": "Repère ne modifie pas son application en réaction à une polémique.",
+            "detail": [
+              "Une règle qui change est écrite, datée et vaut pour tous."
+            ]
+          }
         ]
+      }
+    ],
+    "phrase": "En 2027, Repère ne changera pas.",
+    "suite": [
+      {
+        "texte": "Nos refus",
+        "url": "/charte-de-refus"
       },
       {
-        "titre": "Si un candidat cite Repère",
-        "paragraphes": [
-          "Notre réponse est la même pour tous, et ne nomme personne :",
-          "« Repère publie des données officielles, avec leur source. Repère ne soutient aucun candidat et n'a validé aucun message de campagne. Chacun peut vérifier à la source. »"
-        ]
-      },
-      {
-        "titre": "Pas de changement sous la pression",
-        "paragraphes": [
-          "Repère ne modifie pas son application en réaction à une polémique. Une règle qui change est écrite, datée et vaut pour tous."
-        ]
+        "texte": "Manifeste",
+        "url": "/manifeste"
       }
     ]
   },
@@ -212,6 +422,7 @@
         "titre": "Qui répond",
         "paragraphes": [
           "Responsable des corrections : l'éditeur de Repère, à repere0@protonmail.com.",
+          "Cette adresse est temporaire. Une adresse dédiée est prévue en janvier 2027.",
           "Cet engagement date du 26 décembre 2026. Il n'a pas encore été mis à l'épreuve par un signalement extérieur."
         ]
       },
@@ -245,6 +456,13 @@
       "Le journal est tenu depuis le 26 décembre 2026. Les erreurs plus anciennes n'y sont pas toutes."
     ],
     "sections": [
+      {
+        "titre": "26 décembre 2026 : des délibérations sans licence déclarée",
+        "paragraphes": [
+          "Depuis le 9 décembre, Repère montrait les délibérations de Lisses et de Nandy, et une partie de celles de Cachan. Ces trois villes les mettent en ligne sans déclarer de licence de réutilisation. Notre règle est de ne publier que des données sous licence déclarée.",
+          "Elles sont retirées. Repère prépare une demande aux trois mairies. Leurs délibérations reviendront le jour où une licence sera déclarée."
+        ]
+      },
       {
         "titre": "26 décembre 2026 : le quiz était devenu un jeu",
         "paragraphes": [

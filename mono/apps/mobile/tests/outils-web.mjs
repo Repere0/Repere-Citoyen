@@ -39,10 +39,18 @@ const ouvert = async page => (await page.evaluate(() => window.__ouverts.slice(-
   await page.goto(BASE + "/chez-vous#melun", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   const onglet = page.getByRole("tab").filter({ hasText: /Démarches/ }).first();
   ok(await onglet.count() === 1, "390 px : un onglet « Démarches » dans la barre du bas");
+  /* 27/12/2026 (porteur) : aucun libellé de la barre coupé, ni passé à la ligne au milieu d'un mot. */
+  for (const w of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width: w, height: 844 }); await page.waitForTimeout(400);
+    const mal = await page.evaluate(() => [...document.querySelectorAll('[role="tab"]')].flatMap(t => [...t.querySelectorAll("*")].filter(e => !e.children.length && /[a-zé]{3}/i.test(e.textContent)))
+      .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 16 || e.getBoundingClientRect().left < 0 || e.getBoundingClientRect().right > innerWidth).map(e => e.textContent));
+    ok(mal.length === 0, `${w} px : les cinq libellés de la barre tiennent entiers, sur une ligne (${mal.join(", ") || "aucun défaut"})`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await onglet.click(); await page.waitForTimeout(1200);
   ok(new URL(page.url()).pathname === "/outils", `l'onglet ouvre /outils (${new URL(page.url()).pathname})`);
   const t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-  ok(t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
+  ok(/Services publics Démarches/i.test(t) && !t.includes("Les outils citoyens"), "le Hub s'ouvre, avec son titre");
   for (const c of ["Identité et connexion", "Démarches et droits", "Impôts", "Santé", "Aides et famille", "Emploi et formation"])
     ok(t.toLowerCase().includes(c.toLowerCase()), `catégorie « ${c} » affichée`);
   /* 23/12/2026 (porteur : « trop de scrolling, pas assez clair ») : trois entrées, un thème par ligne qui nomme ses services,
