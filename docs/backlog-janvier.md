@@ -1,6 +1,7 @@
 # Backlog de janvier 2027 : navigation et recherche
 
-Écrit le 28/12/2026, après le tour de table du porteur avec GPT et Mistral. Rien ici n'est à faire avant le gel du 30/12/2026 à 23 h 59.
+Écrit le 28/12/2026, après le tour de table du porteur avec GPT et Mistral, mis à jour le soir même. Rien de ce qui reste ouvert n'est à faire avant le gel du 30/12/2026 à 23 h 59.
+Les cases cochées renvoient à une PR **ouverte, pas encore fusionnée** : #336 (navigation), #337 (recherche d'élus), #338 (liens partagés).
 Constats faits sur le site en ligne (`repere-enq.pages.dev`), commune de Fontainebleau, à 390 px et 1 280 px de large, et dans le code.
 
 ## Ce qui ne bouge pas
@@ -26,21 +27,22 @@ Constats faits sur le site en ligne (`repere-enq.pages.dev`), commune de Fontain
 
 Elle cherche les pages, les communes, les députés, les élus régionaux, les scrutins, les questions, et les projets et délibérations de la commune choisie.
 
-- [ ] **Priorité : ne plus répondre « Aucun résultat. Vérifiez l'orthographe. » pour un élu que Repère publie.** Constaté avec le maire de la commune
+- [x] (#336, #337) **Priorité : ne plus répondre « Aucun résultat. Vérifiez l'orthographe. » pour un élu que Repère publie.** Constaté avec le maire de la commune
       choisie (« gondard ») et deux sénateurs (« rodolphe alexandre », « jean-michel arnaud »). Ajouter les sénateurs et les élus de la commune choisie, ou dire qu'ils ne sont pas cherchés ici.
-- [ ] Tolérer les fautes sur les noms d'élus : « valetoux » ne trouve pas « Valletoux ». La règle existe (`correspondFlou`), l'écran « Élus » s'en sert déjà.
+- [x] (#337) Tolérer les fautes sur les noms d'élus : « valetoux » ne trouve pas « Valletoux ». La règle existe (`correspondFlou`), l'écran « Élus » s'en sert déjà.
       Les communes proposent déjà une correction (« fontainbleau »).
+- [ ] Chercher les maires de toute l'Île-de-France : #337 ne cherche que le département choisi (tout charger : environ 370 Ko compressés).
 - [ ] Ajouter les définitions du dictionnaire et les services de Démarches. Aujourd'hui, seules les pages sont trouvées.
 - [ ] Mettre la loupe dans l'en-tête de tous les écrans du téléphone.
 
 ### 2. Navigation
 
-- [ ] « Qui décide » : un lien direct vers le Parlement, Assemblée et Sénat, dans le niveau « Assemblée nationale ».
+- [x] (#336) « Qui décide » : un lien direct vers le Parlement, Assemblée et Sénat, dans le niveau « Assemblée nationale ».
 - [ ] « Qui décide » : montrer les sénateurs du département. À vérifier d'abord : `senateurs.json` ne porte pas leur département, les fiches de
       `senat/senateurs/` ont une circonscription.
-- [ ] « Tous les élus » : l'écran `/elus` existe et réunit députés, sénateurs, élus régionaux, plus les élus de la commune choisie. Il reste à le rendre
+- [ ] (visible depuis « Qui décide » avec #336 ; reste à compléter) « Tous les élus » : l'écran `/elus` existe et réunit députés, sénateurs, élus régionaux, plus les élus de la commune choisie. Il reste à le rendre
       plus visible, et à y ajouter les autres exécutifs locaux.
-- [ ] Barre de l'ordinateur, sept entrées au plus. Elle en a **huit** : Accueil, Ma commune, Explorer, Qui décide, Parlement, Calendrier, Quiz, Démarches.
+- [ ] (#336 met Budget à la place d'Explorer ; reste à passer de huit à sept) Barre de l'ordinateur, sept entrées au plus. Elle en a **huit** : Accueil, Ma commune, Explorer, Qui décide, Parlement, Calendrier, Quiz, Démarches.
       Parlement y est déjà ; **Budget n'y est pas**. Il faut donc décider ce qui sort. Décision du porteur.
 - [ ] Fil d'Ariane, ordinateur seulement, trois niveaux au plus. Il existe déjà sur les fiches d'élus, téléphone compris : décider si on l'y garde.
 - [ ] Bloc « Explorer Repère » en pied de page : Dictionnaire, Quiz, Parlement, Hub 2027, Manifeste.
@@ -52,3 +54,22 @@ Elle cherche les pages, les communes, les députés, les élus régionaux, les s
 - [ ] Cinq tâches de découverte : trouver son député, un budget, un vote, la présidentielle, une commission d'enquête.
 - [ ] À trancher : ces cinq tâches et les cinq tâches de compréhension ne tiennent pas dans une session de 45 minutes (cinq minutes par tâche).
       Proposition : fusionner député, budget et vote, qui sont dans les deux listes, et garder les autres pour la seconde vague.
+
+### 4. Reste de la revue du 28/12/2026
+
+- [ ] `/sources` sans commune choisie : « Aucune commune n'est choisie. » L'écran devrait s'ouvrir sans commune ; d'autres états vides y renvoient.
+- [ ] « Signaler une erreur » manque sur l'accueil, Élus, Recherche, Quiz, et sur ordinateur sur Qui décide, Démarches et Parlement.
+- [ ] Aperçu d'un scrutin partagé : celui de la page Parlement, pas du scrutin. L'adresse d'aperçu (`og:url`) perd aussi le numéro.
+- [ ] « il y a N jours » : gardé seulement là où il dit qu'une donnée a vieilli (décision du 10/11/2026). Le retirer aussi : décision du porteur.
+- [ ] « Les dons arrivent très bientôt ! » (accueil) : promesse sans date. Texte du porteur, à confirmer ou à changer.
+- [ ] Dépendance `ws` (une alerte élevée, déni de service) : outils de développement d'Expo et de React Native, absente du JavaScript du site
+      publié. Non exploitable en production web. Correctif disponible, à passer hors gel.
+- [ ] Liens profonds Expo : valider les adresses reçues avant la sortie des applications.
+- [ ] Première ouverture en 4G lente : 6,3 s sur Ma commune. Différer les images.
+- [ ] Archive publique mensuelle des données.
+- [ ] Distinguer publication, collecte, exercice et dernière vérification. Une donnée présente n'est pas une donnée fraîche.
+- [ ] Communes fusionnées, changement de code INSEE : écrire la règle et la tester.
+- [ ] Élu qui change de groupe ou de mandat : ne jamais attribuer un ancien vote au nouveau groupe.
+- [ ] VoiceOver et TalkBack sur de vrais téléphones (porteur). Les états d'erreur sont en zone annoncée, mais aucun lecteur d'écran réel n'a été essayé.
+- [ ] Catégorie des magasins : « Références » ou « Éducation », jamais « News ».
+- [ ] Cinq parcours complets, du lien reçu au retour. Le lien partagé est couvert par #338.
