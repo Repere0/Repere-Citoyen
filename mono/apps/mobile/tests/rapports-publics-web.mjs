@@ -38,6 +38,8 @@ try {
   const cartes = page.getByTestId("carte-rapport"), nombre = () => page.getByTestId("nombre-rapports").innerText();
   await cartes.first().waitFor({ timeout: 20000 });
   ok(JSON.stringify([...new Set(demandes)].sort()) === JSON.stringify(["rapports-publics/2026.json", "rapports-publics/index.json"]), "à l'ouverture : l'index et la dernière année, rien d'autre : " + demandes.join(", "));
+  const haut = await page.evaluate(() => ["phrase-rapports", "carte-rapport"].map(t => document.querySelector(`[data-testid="${t}"]`)?.getBoundingClientRect()).map(b => b && [b.top, b.bottom]));
+  ok(haut[0] && haut[1] && haut[0][1] < haut[1][0] && haut[1][0] < 600, "une phrase de lecture en tête, et le premier rapport au premier écran");
   ok(/^20 novembre 2026 · Assemblée nationale/.test(await cartes.first().innerText()), "la ligne dit la date et l'éditeur : " + (await cartes.first().innerText()).slice(0, 50).replace(/\n/g, " / "));
   ok(await nombre() === "16 rapports, 2026", "le nombre est celui des lignes, sans le rapport déjà au Sénat : " + await nombre());
   const dates = await page.evaluate(() => [...document.querySelectorAll('[data-testid="carte-rapport"]')].map(e => e.dataset.date));

@@ -151,6 +151,7 @@ export default function RapportsPublics() {
     <Page colonnes={false}>
       <Stack.Screen options={{ title: "Rapports publics" }} />
       {titre}
+      <Text testID="phrase-rapports" style={TYPO.corps}>Ce que les institutions et les organismes publics ont étudié, à lire à la source.</Text>
       <Rangee testID="origines-rapports" plie={bureau}>
         <Puce texte="Tous" on={!origine} onPress={() => { setOrigine(null); setN(PAR_PAGE); }} etiquette="Tous les rapports, toutes origines" />
         {ORIGINES.map(([c, l]) => <Puce key={c} texte={l} on={origine === c} onPress={() => { setOrigine(origine === c ? null : c); setN(PAR_PAGE); }} testID={`origine-${c}`} />)}
