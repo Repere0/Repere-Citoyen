@@ -95,6 +95,7 @@ Netlify, avec la collecte : le site de production n'en a pas besoin, l'écran li
 | Scrutins de l'Assemblée | `outils/scrutins_an.py`, `mono/scripts/scrutins-details.mjs`, `scrutins-solennels.mjs` | `scrutins*.json`, `scrutins-details/`, `scrutins-tranches/`, `scrutins/` | chaque jour | 27/12/2026 | actif, 10 506 scrutins à la source |
 | Dossiers législatifs, rapports des députés | `mono/scripts/rapports-deputes.mjs` | `rapports-deputes.json` | chaque jour | 27/12/2026 | actif |
 | Textes en clair (résumés de scrutins) | relus à la main, publiés par `mono/scripts/resumes-clairs.mjs` | `resumes-clairs.json` | à la main | sans objet | à la main |
+| Pages HATVP (adresse seule) | `mono/scripts/collecte-hatvp.mjs` | `hatvp.json` | chaque jour | à la fusion | adresses seules, mesuré le 28/12 : 348 sénateurs sur 348, 573 députés sur 574 |
 | Travaux du Sénat | `mono/scripts/collecte-senat-travaux.mjs` | `senat/travaux/`, `senat/senateurs/` | chaque jour | à vérifier | actif |
 | Questions au Gouvernement | `mono/scripts/scrutins-details.mjs` (`qag`) | `questions-gouvernement*` | chaque jour | 27/12/2026 | actif |
 | Questions écrites | `mono/scripts/collecte-questions-ecrites.mjs` | `questions-ecrites*`, `questions-recentes/` | chaque jour | 27/12/2026 | actif ; archive arrivée coupée le 26/12, de nouveau complète le 27/12 |

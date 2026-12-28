@@ -13,5 +13,6 @@
   prouve pas une déclaration, et ne pas y figurer ne prouve pas un manquement.
 - **Rapprochement** : l'identifiant de l'Assemblée ou du Sénat, et le même nom. Sans identifiant publié : nom et prénom exacts, si une seule page répond et si aucune ligne
   du même nom ne porte un autre identifiant. Nom trouvé mais lien incertain : « Adresse exacte indisponible », jamais « non trouvé ».
+- **Mesuré le 28/12/2026** sur les données en ligne : 348 sénateurs sur 348, 573 députés sur 574. Aucun lien incertain.
 - **Jamais** : un compte, un filtre, une liste ou une couleur tirés de ce fichier.
 - **Licence** : la fiche data.gouv.fr dit « Licence Ouverte », sans numéro de version ; l'écran l'écrit ainsi.
