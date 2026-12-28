@@ -12,6 +12,7 @@
 - [ ] Le porteur a vérifié que Cloudflare **et** Netlify ont son identité complète. Sinon, retirer « identité communiquée à l'hébergeur » ici et revoir les mentions légales avant de publier ce texte.
 - [ ] Les six photos toujours en initiales : Nicolas Dragon, Hendrik Davi, Sébastien Delogu, Nathalie Oziol, Nicolas Bonnet, Guy Benarroche.
 - [ ] Les chiffres du tableau relus.
+- [ ] Les trois mentions de source (#332) vues en production après la collecte du 29 décembre. Sinon, retirer la ligne.
 
 ## Ce qui a été construit cette année
 
@@ -51,6 +52,7 @@
 - **Clair ou sombre, comme votre appareil** : Repère suit le réglage du téléphone ou de l'ordinateur. Vous pouvez toujours choisir (#322).
 - **Le budget, année par année** : sous le graphique, une année choisie montre ses montants écrits (#327).
 - **Une commune introuvable n'est plus une impasse** : Repère dit que la bêta couvre l'Île-de-France et propose les communes par département (#326).
+- **Trois mentions de source fausses, corrigées (#332).** La licence du Répertoire national des élus est la Licence Ouverte 2.0, pas l'ODbL. Le lien vers la source des circonscriptions menait à une page disparue ; il mène à la bonne. Pour l'annuaire des mairies, Repère annonçait une version de licence que la fiche officielle ne donne pas.
 - **Trois refus de plus** : pas de couleur de parti sur un vote, un résultat ou une carte ; rien de vendu aux collectivités ; pas de titre tronqué sans « Lire tout » (#315).
 
 ## Chiffres, avant et après
