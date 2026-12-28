@@ -8,7 +8,7 @@ let echecs = 0; const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t
 const BLOC = 220;
 /* [adresse, plafond en px]. Mesuré le 25/12/2026 : Outils 1 418, Finances 1 881, Qui décide 1 923, Procédure 953, Sénateur 1 861, Calendrier 979 ; les
    autres tiennent dans l'écran. Relever un plafond se décide avec le porteur. */
-const PAGES = [["/scrutins", 1688], ["/a-venir", 1688], ["/outils", 1600], ["/finances", 1850], ["/qui-decide", 1820 /* 28/12/2026 : + 62 px, la ligne « Tous les élus, Assemblée, Sénat » ; relevé soumis au porteur dans la PR */], ["/procedure", 1100], ["/deliberations", 1000],
+const PAGES = [["/scrutins", 1688], ["/a-venir", 1688], ["/outils", 1600], ["/finances", 1850], ["/qui-decide", 1900 /* 28/12/2026 (porteur) : + 62 px, la ligne « Tous les élus, Assemblée, Sénat » ; pire cas mesuré 1 881 px, voir qui-decide-court-web */], ["/procedure", 1100], ["/deliberations", 1000],
   ["/senateur?m=" + MAT.a, 2000], ["/annuaire-fiche", 1000], ["/elus", null],
   /* 27/12/2026 (porteur) : « réduire le scrolling au max pour toutes les taches ». */
   ["/presidentielle-2027", 1500], ["/presidentielles-passees", 1450], ["/vote", 1550], ["/sources", 1300], ["/confidentialite", 950], ["/incidents", 1700], ["/gouvernance", 1400], ["/repere-du-jour", 1900], ["/elections", 1920]];
