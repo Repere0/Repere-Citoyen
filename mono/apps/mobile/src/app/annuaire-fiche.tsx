@@ -20,6 +20,7 @@ import { VoirAussi } from "../ui/voir-aussi";
 import { DeuxColonnes, SectionFiche, SectionsFiche, SousNav } from "../ui/sous-nav";
 import { useBureau } from "../lib/bureau";
 import { PastilleSource } from "../ui/source";
+import { LigneHatvp } from "../ui/hatvp";
 import { DatePublication } from "../ui/fraicheur";
 import { Entree } from "../ui/entree";
 import type { Fiche } from "../types/annuaire";
@@ -102,6 +103,7 @@ export default function AnnuaireFiche() {
             <Text style={TYPO.note}>{manque.join(" ")}</Text>
           </Carte>
         ) : null}
+        <LigneHatvp mandat={p.ref ? "deputes" : null} id={p.ref} />
         {photo ? <CreditPhoto photo={photo} /> : null}
         {p.producteur ? <PastilleSource source={{ producteur: p.producteur, licence: p.licence, maj: p.maj, url: p.url }} /> : null}
         </SectionFiche>

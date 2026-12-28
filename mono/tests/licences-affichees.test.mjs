@@ -20,3 +20,10 @@ test("circonscriptions : l'adresse morte (404) n'est plus écrite nulle part", (
 test("annuaire de l'administration : la fiche ne donne pas de version, Repère non plus", () => {
   assert.match(lire("scripts/collecte-sites-mairies.mjs"), /licence: "Licence Ouverte", url: API/);
 });
+/* 28/12/2026 : la correction de la licence a oublié cette copie. La collecte l'a régénérée, le bot a refusé un chemin hors de sa liste, rien n'a été publié. */
+test("le découpage gardé dans Git porte les mêmes sources que le fichier autonome", () => {
+  for (const [bloc, f] of [["RNE", "rne"], ["OFGL", "ofgl"]]) {
+    const meta = JSON.stringify(JSON.parse(lire(`../site_donnees/${f}/socle.json`)).meta);
+    assert.ok(app.includes(`window.REPERE_${bloc} = {"v":1,"meta":${meta}`), `site_donnees/${f}/socle.json : relancer outils/decouper.py`);
+  }
+});
