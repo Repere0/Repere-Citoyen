@@ -26,7 +26,7 @@ export function LigneHatvp({ mandat, id }: { mandat: MandatHatvp | null; id?: st
     <View testID="ligne-hatvp">
       <Pressable onPress={() => ouvrirLien(e.etat === "page" ? adresseHatvpDe(e.page) : RECHERCHE_HATVP)} accessibilityRole="link" accessibilityLabel={`${texte}, ${NOM}, ouvre un site externe`}
         testID="lien-hatvp" style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-        <Text style={TYPO.lien}>{texte} ↗</Text>
+        <Text style={TYPO.corps}>{texte} ↗</Text>
       </Pressable>
       {e.etat === "absent" ? <Text style={TYPO.note}>Non trouvé dans la liste, ce qui ne prouve rien.</Text>
         : e.etat === "indisponible" ? <Text style={TYPO.note}>Adresse exacte indisponible pour cette fiche.</Text>
