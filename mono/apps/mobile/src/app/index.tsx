@@ -20,7 +20,7 @@ import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollVi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { fonctionDepute, mots, motsCible, correspond, chercherCommunes, departementDe, titreLisible, dernierExercice, evolution, parHabitant, repartitionDepenses, dateFr, decompte, ordinal, positionSur, positionsFiables, departementDeIndex } from "@repere/core";
-import { chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
+import { COUVERTURE_BETA, chargerCatalogueScrutins, chargerCodesPostaux, chargerCommunesBeta, chargerDepartement, chargerDeputes, chargerIndex, chargerVotes, ETATS, PHRASES } from "../lib/donnees";
 import { Bouton, Carte, Texte, Vide } from "../lib/composants";
 import { useCommuneChoisie } from "../lib/useCommune";
 import { useSelection } from "../lib/selection";
@@ -323,7 +323,7 @@ export default function Accueil() {
   /* Toutes les communes de la beta, de A a Z : l'issue d'une recherche sans resultat. */
   const toutes = useMemo(() => (tout ? communes.filter(c => !depListe || departementDe(c[0]) === depListe).sort((a, b) => a[1].localeCompare(b[1], "fr")) : []), [tout, communes, depListe]);
   /* Les départements couverts, lus dans la liste publiée, dans l'ordre de leur code. */
-  const depsCouverts = useMemo(() => [...new Set(communes.map(c => departementDe(c[0])))].filter((d): d is string => !!d).sort(), [communes]);
+  const depsCouverts = useMemo(() => [...new Set(communes.map(c => departementDe(c[0])))].filter((d): d is string => !!d && !!departementDeIndex(index, d)?.nom).sort(), [communes, index]);
   /* 12/11/2026 (porteur) : code postal, « st denis », faute de frappe (« melum » -> « Vouliez-vous dire Melun ? »). */
   const [codesPostaux, setCodesPostaux] = useState<Record<string, string[]> | null>(null);
   const cpTape = /^\d{5}$/.test(filtre.trim());
@@ -936,6 +936,8 @@ export default function Accueil() {
               <View accessibilityLiveRegion="polite" style={{ gap: PAS * 2 }}>
                 <Text style={s.legende}>Aucune commune ne s'écrit ainsi. Vouliez-vous dire…</Text>
                 {suggestions.map(([insee, nom]) => <Bouton key={insee} texte={nom} discret onPress={() => setFiltre(nom)} />)}
+                {/* 28/12/2026 (relecture) : « Rouen » proposait trois « Saint-Ouen » sans dire que la bêta s'arrête à l'Île-de-France. */}
+                <Text style={s.legende}>{COUVERTURE_BETA}</Text>
               </View>
             ) : null}
             {beta && recherche.codePostal && trouvees.length === 0 && !manquante ? (
@@ -952,10 +954,10 @@ export default function Accueil() {
                  n'existe pas. L'application ne couvre que l'Ile-de-France pendant la
                  beta : c'est une limite de couverture, pas une absence de donnees. */
               <Vide icone="location-outline" titre={`Aucune commune trouvée pour «\u00a0${filtre.trim()}\u00a0».`}
-                corps="Vérifiez l'orthographe ou choisissez un département. Repère couvre l'Île-de-France en bêta : les communes des autres régions n'y sont pas encore."
+                corps={`Vérifiez l'orthographe ou choisissez un département. ${COUVERTURE_BETA}`}
                 action="Effacer la recherche" onAction={() => setFiltre("")} />
             ) : null}
-            {rien && !recherche.codePostal ? (
+            {(rien || suggestions.length > 0) && !recherche.codePostal ? (
               <>
                 <View testID="choix-departement" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>
                   {depsCouverts.map(d => <Bouton key={d} texte={`${nomDep(d)} (${d})`} discret onPress={() => { setFiltre(""); setDepListe(d); setTout(true); }} />)}

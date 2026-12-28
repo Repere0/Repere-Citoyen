@@ -20,10 +20,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
-import { chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
+import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
 import { chargerFiches } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
-import { Vide } from "../lib/composants";
+import { Bouton, Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
@@ -279,7 +279,7 @@ export default function Recherche() {
       {resultats !== null && rien && tousCharges ? (
         <View style={{ gap: PAS * 2 }}>
           <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`}
-            corps={filtre.trim() && !theme ? "Vérifiez l'orthographe. Repère couvre l'Île-de-France en bêta : les communes des autres régions n'y sont pas encore." : undefined}
+            corps={filtre.trim() && !theme && !resultats.codePostal ? `Vérifiez l'orthographe. ${COUVERTURE_BETA}` : undefined}
             action="Voir toutes les communes" onAction={voirToutes} />
           {pannes ? <Text style={TYPO.note}>Une source n'a pas répondu (voir plus haut) : ce résultat peut être incomplet.</Text> : null}
         </View>
@@ -291,6 +291,8 @@ export default function Recherche() {
           {resultats.suggestions.map(([insee, nom]: Ligne) => (
             <Resultat key={insee} icone="search-outline" etiquette={`Suggestion : ${nom}. Chercher ${nom}.`} titre={nom} detail="Suggestion" onPress={() => setFiltre(nom)} />
           ))}
+          <Text style={TYPO.note}>{COUVERTURE_BETA}</Text>
+          <Bouton texte="Voir toutes les communes" discret onPress={voirToutes} />
         </View>
       ) : null}
       {resultats !== null && resultats.codePostal && resultats.communes.length === 0 ? (

@@ -22,16 +22,20 @@ ok(/Saint-Denis/.test(t), "« st denis » trouve Saint-Denis");
 t = await taper("melum");
 ok(/Vouliez-vous dire/.test(t) && /Melun/.test(t), "« melum » propose Melun");
 ok(!/Aucune commune trouvée/.test(t), "pas de « aucune commune » quand une suggestion existe");
+/* 28/12/2026 (relecture) : « Rouen » propose des « Saint-Ouen » ; le lecteur doit lire que la bêta s'arrête à l'Île-de-France. */
+t = await taper("Rouen");
+ok(/Vouliez-vous dire/.test(t) && /couvre l'Île-de-France en bêta/.test(t) && await page.getByTestId("choix-departement").count() === 1, "hors Île-de-France avec des suggestions : la couverture est dite, les départements proposés");
+t = await taper("melum");
 await page.getByRole("button", { name: /^Melun$/ }).first().click(); await page.waitForTimeout(900);
 ok((await champ.inputValue()) === "Melun", "toucher la suggestion la met dans le champ, sans choisir la commune à la place du lecteur");
 t = await taper("xqzvw");
 ok(/Aucune commune trouvée/.test(t) && !/Vouliez-vous dire/.test(t), "un texte sans rapport ne propose rien");
 /* 28/12/2026 (porteur) : sans résultat, le lecteur peut choisir un département ; la liste s'y limite. */
 const deps = page.getByTestId("choix-departement").getByRole("button");
-ok((await deps.count()) >= 1 && (await deps.evaluateAll(b => b.every(x => x.getBoundingClientRect().height >= 44))), `sans résultat : ${await deps.count()} départements proposés, 44 px au moins`);
+ok((await deps.count()) === 8 && (await deps.evaluateAll(b => b.every(x => x.getBoundingClientRect().height >= 48))), `sans résultat : ${await deps.count()} départements proposés, 48 px au moins`);
 await page.getByRole("button", { name: "Seine-et-Marne (77)" }).click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(900);
 t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-ok(/Seine-et-Marne : \d+ communes, de A à Z/.test(t) && !/Versailles/.test(t), "choisir un département ouvre la liste de ses communes, sans celles des autres");
+ok(/Seine-et-Marne : (\d+) communes, de A à Z/.test(t) && Number(t.match(/Seine-et-Marne : (\d+)/)[1]) < 600, "choisir un département ouvre la liste de ses communes, sans celles des autres");
 t = await taper("77000");
 ok(/code postal/.test(t) && !/ne correspond|Aucune commune trouvée/.test(t), "un code postal sans fichier le dit, sans prétendre qu'aucune commune n'existe");
 /* 12/11/2026 (roadmap bêta) : avec le fichier des codes postaux (ici une donnée d'essai, servie à la place du fichier

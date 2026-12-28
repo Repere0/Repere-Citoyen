@@ -62,6 +62,7 @@ try {
   await attendre("Vouliez-vous dire");
   t = await texte();
   verifier(t.includes("Vouliez-vous dire") && !t.includes("Aucun résultat pour"), "faute de frappe : la suggestion, sans « Aucun résultat » au-dessus");
+  verifier(t.includes("couvre l'Île-de-France en bêta") && t.includes("Voir toutes les communes"), "sous les suggestions : la couverture et la liste complète");
 
   await champ.fill("Breton");
   await attendre("Xavier Breton");
