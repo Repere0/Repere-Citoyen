@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
@@ -27,6 +28,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c4ae751`](https://github.com/Repere0/Repere-Citoyen/commit/c4ae75116c96ade09bffcd8a98af09e1015b434d) 2026-12-28 — Merge pull request #333 from Repere0/feat/ai-workshop
+- [`e6f2979`](https://github.com/Repere0/Repere-Citoyen/commit/e6f2979a4e3105de4a4268cc1f5d7486a1b45a10) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`2ad97ae`](https://github.com/Repere0/Repere-Citoyen/commit/2ad97aeb7e0ce430b5eede7dc0c418bce5247acd) 2026-12-28 — Contrats et catalogue : corrections de l'audit des données
+- [`b56c6be`](https://github.com/Repere0/Repere-Citoyen/commit/b56c6befdda71989df6c1c301f33c64d502e3f48) 2026-12-28 — Provenance : une famille disparue se signale, une anomalie ne dit plus « en retard »
+- [`756c2cc`](https://github.com/Repere0/Repere-Citoyen/commit/756c2cc46db0e35e11e0e83d38a37cb8825a5672) 2026-12-28 — Provenance par famille, anomalies de volume, audit des dépendances, coûts dans le bilan
+- [`42356ef`](https://github.com/Repere0/Repere-Citoyen/commit/42356ef6dc455037d3f4dc17ab3d32f3169f4f93) 2026-12-28 — Catalogue par famille et contrats des sources critiques
 - [`822032b`](https://github.com/Repere0/Repere-Citoyen/commit/822032bd1ee24ecb3e88094f0bb074c15a7bc83c) 2026-12-28 — Merge pull request #332 from Repere0/feat/ai-workshop
 - [`22074a3`](https://github.com/Repere0/Repere-Citoyen/commit/22074a3741ff8f5fb8052805b6d1fd50d5edb985) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`4ebd932`](https://github.com/Repere0/Repere-Citoyen/commit/4ebd932abe376335a03477cc6623cf031a0419fd) 2026-12-28 — Collecte du 28/12/2026
@@ -36,10 +43,4 @@ genere: true
 - [`1703314`](https://github.com/Repere0/Repere-Citoyen/commit/1703314e6de286c9c37f17a9ed1cdde91bf12e4d) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`0c9127b`](https://github.com/Repere0/Repere-Citoyen/commit/0c9127b78f0bdbc7a3103b36dee5f0fcf913459b) 2026-12-28 — Collecte du 28/12/2026
 - [`6552ffc`](https://github.com/Repere0/Repere-Citoyen/commit/6552ffc5fcbda185a3ecd61dba6bfd23b2975e4b) 2026-12-28 — Budget du département et de la région : corrections des relectures
-- [`f939236`](https://github.com/Repere0/Repere-Citoyen/commit/f939236ea6d97485dd508eb1678d1801c7e1c6fc) 2026-12-28 — Budget du département et de la région : les comptes publiés ont enfin leur écran
-- [`e76d790`](https://github.com/Repere0/Repere-Citoyen/commit/e76d790abbd7b2cd463f0a34b88b90edbd75f5d3) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`27a05e7`](https://github.com/Repere0/Repere-Citoyen/commit/27a05e7e39a245f6c705dd8554c825fbc57fb779) 2026-12-28 — Merge pull request #330 from Repere0/feat/ai-workshop
-- [`02b94b2`](https://github.com/Repere0/Repere-Citoyen/commit/02b94b2051a9f8b6673ea62ef5a7f8f591f03ba5) 2026-12-28 — Rapports publics : le test côté lecteur ne bloque plus la collecte
-- [`8d2f98a`](https://github.com/Repere0/Repere-Citoyen/commit/8d2f98a92af457221e2862e3018107da87963447) 2026-12-28 — Rapports publics : une phrase de lecture en tête
-- [`d04b90d`](https://github.com/Repere0/Repere-Citoyen/commit/d04b90db08dc90bff568084b390d3ad86734c32f) 2026-12-28 — Rapports publics : corrections de la relecture et de la CI
 
