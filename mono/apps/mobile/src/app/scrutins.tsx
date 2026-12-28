@@ -589,6 +589,7 @@ export default function Scrutins() {
           <SegmentsStitch testID="choix-chambre" valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
             actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
         </View>
+        <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
       </View>
       <PanneauSenat panneaux tete={
         <View style={s.intro}>
@@ -612,6 +613,7 @@ export default function Scrutins() {
           <SegmentsStitch testID="onglets-parlement" valeurs={[{ cle: "votes" as const, texte: "Votes publics" }, { cle: "qag" as const, texte: "Questions au Gouvernement" }, { cle: "qe" as const, texte: "Questions écrites" }]}
             actif={mode} choisir={setMode} etiquette="Votes, questions au Gouvernement ou questions écrites" />
         </View>
+        <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
       </View>
       <Colonnes parts={[6, 4]} testID="colonnes-parlement">
         <Panneau nu testID="panneau-hemicycle">
@@ -659,6 +661,7 @@ export default function Scrutins() {
           côte à côte sans les comparer (invariant 3 : aucun rang, aucune note). */}
       <SegmentsStitch valeurs={[{ cle: "an" as Chambre, texte: "Assemblée nationale" }, { cle: "senat" as Chambre, texte: "Sénat" }]}
         actif={chambre} choisir={setChambre} etiquette="Choisir une chambre du Parlement" />
+      <LienFleche testID="vers-rapports-publics" icone="reader-outline" texte="Les rapports publics" onPress={() => router.push("/rapports-publics")} />
 
       {chambre === "senat" ? (
         <>

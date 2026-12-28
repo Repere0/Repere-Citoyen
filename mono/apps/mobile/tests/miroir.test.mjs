@@ -148,6 +148,17 @@ test("miroir : les travaux du Sénat sont pris d'après leur index, et seulement
   assert.deepEqual(travauxDuSenat(d), ["senat/travaux/textes-2026.json", "senat/senateurs/11111A.json"]);
 });
 
+/* 28/12/2026 : un fichier de rapports publics par année déclarée ; un index altéré ne fait rien télécharger d'autre. */
+test("rapports publics : seules les années déclarées par l'index sont prises", async () => {
+  const { rapportsPublics } = await import("../scripts/miroir-donnees.mjs");
+  const d = mkdtempSync(join(tmpdir(), "miroir-rapports-"));
+  assert.deepEqual(rapportsPublics(d), [], "sans index : rien");
+  mkdirSync(join(d, "rapports-publics"), { recursive: true });
+  writeFileSync(join(d, "rapports-publics/index.json"), JSON.stringify({ annees: [2026, "../../secret", 77288, 1994] }));
+  assert.deepEqual(rapportsPublics(d), ["rapports-publics/2026.json", "rapports-publics/1994.json"]);
+  assert.ok(FICHIERS.includes("rapports-publics/index.json"));
+});
+
 /* 16/12/2026 (chantier Sénat, condition 5) : une photo de sénateur par fichier, d'après l'index ; rien d'autre. */
 test("photos du Sénat : seules les adresses senat/photos/<matricule>.json déclarées par l'index", () => {
   const d = mkdtempSync(join(tmpdir(), "miroir-photos-"));

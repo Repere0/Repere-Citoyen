@@ -3,7 +3,7 @@
      puis lancer node scripts/sync-sources.mjs. -->
 # Les sources de données de Repère
 
-46 sources : 40 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
+47 sources : 41 intégrées, 3 à intégrer, 0 indisponibles, 3 refusées.
 La date de la dernière collecte de chaque source est dans sa fiche du coffre (`docs/obsidian/09-Sources/`), pas ici.
 
 | Source | Producteur | Licence | Fréquence | Statut | Adresse |
@@ -34,6 +34,7 @@ La date de la dernière collecte de chaque source est dans sa fiche du coffre (`
 | Agenda du Sénat | Sénat | à vérifier | quotidienne | Intégrée | https://www.senat.fr/aglae/Global/ical.ics |
 | Sénateurs (base ODSEN) | Sénat | Licence ouverte (Etalab), version à vérifier | quotidienne | Intégrée | https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv |
 | Sites de l'État (sélection) | Service d'information du Gouvernement (SIG) | Licence ouverte 2.0 | mensuelle | Intégrée | https://www.data.gouv.fr/datasets/observatoire-de-lecosysteme-numerique-de-letat-sites-internet |
+| Rapports publics (métadonnées, vie-publique.fr) | Vie-publique.fr/DILA | Licence ouverte 2.0 | ponctuelle | Intégrée | https://www.data.gouv.fr/datasets/metadonnees-des-rapports-publics-vie-publique-fr |
 | Délibérations d'Évry-Courcouronnes | Ville d'Évry-Courcouronnes (Opendatasoft) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://evrycourcouronnes-grandparissud.opendatasoft.com |
 | Délibérations d'Issy-les-Moulineaux | Ville d'Issy-les-Moulineaux (Opendatasoft) | Licence Ouverte 2.0 | à chaque conseil | Intégrée | https://data.issy.com |
 | Délibérations de Bondoufle | Ville de Bondoufle (Opendatasoft) | ODbL | à chaque conseil | Intégrée | https://bondoufle-grandparissud.opendatasoft.com |

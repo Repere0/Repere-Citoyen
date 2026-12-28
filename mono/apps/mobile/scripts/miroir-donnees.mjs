@@ -40,6 +40,8 @@ export const FICHIERS = [
   /* 16/12/2026 (chantier Sénat, D27) : l'index des photos des sénateurs (Wikimedia Commons sous licence libre) ; une
      photo par fichier, prise ensuite d'après l'index (photosDuSenat). */
   "senat/photos/index.json",
+  /* 28/12/2026 : l'index des rapports publics ; un fichier par année, pris ensuite d'après l'index (rapportsPublics). */
+  "rapports-publics/index.json",
 ];
 const LOTS = ["scrutins-details", "questions-gouvernement", "questions-ecrites", "questions-ecrites-tranches", "questions-recentes", "scrutins-tranches"];
 /* LES FICHIERS QUE L'EXTRACTION PRODUIT AVEC LES RELEVES DE LA NUIT (02/12/2026). Sur le runner Cloudflare, les
@@ -115,6 +117,7 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
   for (const f of FICHIERS) await prendre(f);
   for (const f of travauxDuSenat(dossier)) await prendre(f);
   for (const f of photosDuSenat(dossier)) await prendre(f);
+  for (const f of rapportsPublics(dossier)) await prendre(f);
   const depts = existsSync(join(dossier, "departments")) ? readdirSync(join(dossier, "departments")).filter(f => f.endsWith(".json")) : [];
   for (const d of depts) await prendre(`photos-elus/${d}`);
   /* 09/12/2026 : les délibérations, produites par la collecte du matin (pas par l'extraction), un fichier par département. */
@@ -149,6 +152,14 @@ export function photosDuSenat(dossier) {
   if (!existsSync(f)) return [];
   let ix; try { ix = JSON.parse(readFileSync(f, "utf8")); } catch { return []; }
   return (Array.isArray(ix.matricules) ? ix.matricules : []).filter(m => typeof m === "string" && /^\d{5}[A-Z]$/.test(m)).map(m => `senat/photos/${m}.json`);
+}
+
+/* Un fichier de rapports par année déclarée dans l'index ; une année qui n'est pas un nombre de quatre chiffres est ignorée. */
+export function rapportsPublics(dossier) {
+  const f = join(dossier, "rapports-publics/index.json");
+  if (!existsSync(f)) return [];
+  let ix; try { ix = JSON.parse(readFileSync(f, "utf8")); } catch { return []; }
+  return (Array.isArray(ix.annees) ? ix.annees : []).filter(a => Number.isInteger(a) && a > 1900 && a < 2100).map(a => `rapports-publics/${a}.json`);
 }
 
 export function chargerManifeste(fichier) {

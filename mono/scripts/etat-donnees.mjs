@@ -42,6 +42,7 @@ export const REGISTRE = [
   { cle: "travaux-senat", nom: "Travaux du Sénat", de: fichier("senat/travaux/index.json"), delai: 7, ou: ["senat/travaux/", "senat/senateurs/"] },
   { cle: "photos", nom: "Photos des élus", de: fichier("photos-elus/77.json"), delai: 45, ou: ["photos-elus/", "senat/photos/", "presidentielle-2027/photos.json"] },
   { cle: "demarches", nom: "Démarches de l'État", de: fichier("demarches-etat.json"), delai: 14, ou: ["demarches-etat.json"] },
+  { cle: "rapports-publics", nom: "Rapports publics", de: fichier("rapports-publics/index.json"), delai: 7, ou: ["rapports-publics/"] },
   { cle: "aides-consultations", nom: "Aides de la Région et consultations", de: fichier("aides-consultations.json"), delai: 7, ou: ["aides-consultations.json"] },
   { cle: "sites-etat", nom: "Sites de l'État", de: fichier("sites-etat.json"), delai: 14, ou: ["sites-etat.json"] },
 ];

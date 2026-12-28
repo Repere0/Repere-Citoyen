@@ -735,6 +735,18 @@ export function adresseFicheSenateur(matricule) {
 export async function chargerFicheSenateur(matricule, { delaiMs = 12000 } = {}) {
   return chargerSocle("sen-f:" + String(matricule).toUpperCase(), adresseFicheSenateur(matricule), delaiMs);
 }
+/* LES RAPPORTS PUBLICS (28/12/2026) : un index, puis un fichier par année, demandé à l'ouverture de l'année. */
+function nomRapportsPublics(nom) {
+  if (!/^(index|\d{4})$/.test(String(nom))) throw new Error("fichier de rapports publics invalide : " + nom);
+  return String(nom);
+}
+export function adresseRapportsPublics(nom = "index") {
+  const n = nomRapportsPublics(nom);
+  return `${BASE_DONNEES}/rapports-publics/${n}.json`;
+}
+export async function chargerRapportsPublics(nom = "index", { delaiMs = 12000 } = {}) {
+  return chargerSocle("rap-p:" + nomRapportsPublics(nom), adresseRapportsPublics(nom), delaiMs);
+}
 /* La photo d'un sénateur (D27) : Wikimedia Commons sous licence libre, un fichier par sénateur, demandé à l'ouverture
    de sa fiche (condition 5 du porteur). Un sénateur sans photo : 404, et la fiche garde ses initiales. */
 export function adressePhotoSenateur(matricule) {
