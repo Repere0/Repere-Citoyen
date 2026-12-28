@@ -228,7 +228,7 @@ test("tout conteneur de défilement vertical porte le marqueur iOS", () => {
  * outils/rne.py relève les maires chaque nuit ; la source des élus ne doit pas les dater du bloc figé. */
 test("source des élus : chaque date est écrite pour ce qu'elle couvre (maires, autres élus, replis)", async () => {
   const { srcElus } = await import("../src/lib/sources.ts");
-  const base = { producteur: "Ministère de l'Intérieur", licence: "ODbL 1.0", maj: "2026-08-11", url: "https://x",
+  const base = { producteur: "Ministère de l'Intérieur", licence: "Licence Ouverte 2.0", maj: "2026-08-11", url: "https://x",
     maires_maj: "2026-11-20", maires_releves_le: "2026-12-02" };
   /* Sans relevé des autres élus : le bloc daté du 11/08 pour eux. */
   assert.match(srcElus(base).usage, /Maires et adjoints : table publiée le 20 novembre 2026, relevée par Repère le 2 décembre 2026\. Autres élus : version du 11 août 2026\./);
