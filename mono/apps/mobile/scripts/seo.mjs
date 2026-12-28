@@ -44,8 +44,8 @@ export const PAGES = [
 /* LES FICHES (28/12/2026) : ouvertes par un lien partagé, elles montraient l'aperçu de l'accueil. Un titre et une phrase vrais pour toute fiche ; jamais
    un nom ni une image par élu (porteur, 24/12/2026). Hors du plan du site ; sans og:url, qui ramènerait à l'accueil. */
 export const FICHES = [
-  { fiche: "elu", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles, sans avis ni classement." },
-  { fiche: "annuaire-fiche", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles, sans avis ni classement." },
+  { fiche: "elu", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles et datées." },
+  { fiche: "annuaire-fiche", titre: "Fiche d'un élu", description: "Sa fonction, son mandat et, quand la source les publie, ses votes et ses questions. Sources officielles et datées." },
   { fiche: "senateur", titre: "Fiche d'un sénateur ou d'une sénatrice", description: "Sa circonscription, son groupe et ses travaux publiés par le Sénat, avec les sources officielles." },
 ];
 
