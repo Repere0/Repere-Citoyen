@@ -13,7 +13,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import HUB from "../src/lib/hub-2027.json" with { type: "json" };
-import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
+import TEXTES from "./textes.mjs";
 import { avecSansJs, contenusSansJs, ecrireSenateurs } from "./sans-js.mjs";
 
 /* `pied` : ce qu'écrit le bas de l'image d'aperçu (public/og/<chemin>.jpg, outils/og_image.py). */

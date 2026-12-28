@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { dateFr } from "@repere/core";
 import { LienSortant } from "../lib/composants";
-import { textePublic, type CleTexte, type SectionTexte } from "../lib/textes-publics";
+import type { SectionTexte, TextePublic } from "../lib/textes-publics";
 import { couleurs, PAS, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { LienFleche } from "./liens-premium";
@@ -55,9 +55,8 @@ export function SectionsTexte({ sections, sansTitre = false, volets = false }: {
   );
 }
 
-export function PageTexte({ cle }: { cle: CleTexte }) {
+export function PageTexte({ cle, texte: t }: { cle: string; texte: TextePublic }) {
   useTheme();
-  const t = textePublic(cle);
   return (
     <Page sansDate colonnes={false}>
       <Stack.Screen options={{ title: t.etiquette }} />

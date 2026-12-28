@@ -9,7 +9,7 @@
  * Mêmes phrases et mêmes calculs que l'écran, par @repere/core. */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import TEXTES from "../src/lib/textes-publics.json" with { type: "json" };
+import TEXTES from "./textes.mjs";
 import DATES from "../src/lib/elections-dates.json" with { type: "json" };
 import PASSEES from "../src/lib/presidentielles-passees.json" with { type: "json" };
 import HUB from "../src/lib/hub-2027.json" with { type: "json" };

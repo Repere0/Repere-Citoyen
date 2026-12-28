@@ -1,5 +1,7 @@
 /* LES TEXTES PUBLICS DE REPÈRE (25/12/2026) : manifeste, charte de refus. Un seul fichier, lu par l'écran et par la page écrite à la
  * construction (scripts/sans-js.mjs) : les deux disent la même chose. */
+/* 28/12/2026 : ici, les trois textes d'engagement, qui se citent entre eux. Les cinq autres (textes/*.json) sont lus chacun par sa page seule : ils ne pèsent plus
+ * sur le premier chargement (poids-web). scripts/textes.mjs les réunit pour les pages écrites à la construction. */
 import TEXTES from "./textes-publics.json";
 
 /* 27/12/2026 : une carte numérotée (ui/engagements.tsx). `resume` se lit sans déplier ; `cle` : un refus mis en avant ; `principe` : le numéro du Manifeste. */

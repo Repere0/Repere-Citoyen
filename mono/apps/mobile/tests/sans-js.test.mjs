@@ -128,7 +128,7 @@ test("plan du site : les grandes familles y sont, toutes les fiches de sénateur
 
 /* 25/12/2026 (porteur) : le manifeste et la charte de refus se lisent sans JavaScript, mot pour mot comme à l'écran. */
 test("textes publics : huit principes, treize refus actés, un point de plus dit « à faire relire », le même texte dans docs/", async () => {
-  const T = JSON.parse(readFileSync(new URL("../src/lib/textes-publics.json", import.meta.url), "utf8")), { textePublic } = await import("../scripts/sans-js.mjs");
+  const T = (await import("../scripts/textes.mjs")).default, { textePublic } = await import("../scripts/sans-js.mjs");
   const m = textePublic(T.manifeste), c = textePublic(T["charte-de-refus"]);
   assert.equal((m.match(/<h3>\d\. /g) || []).length, 8);
   assert.equal((c.match(/<h3>\d+\. /g) || []).length, 13); assert.equal((c.match(/Pourquoi ce refus/g) || []).length, 13);

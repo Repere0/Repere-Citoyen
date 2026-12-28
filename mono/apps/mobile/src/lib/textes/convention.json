@@ -1,0 +1,52 @@
+{
+  "titre": "Si quelqu'un finance Repère",
+  "etiquette": "Convention",
+  "description": "Le modèle de convention de Repère : un bailleur n'a aucun droit de regard sur le contenu.",
+  "pied": "Aucun droit de regard",
+  "maj": "2026-12-26",
+  "intro": [
+    "Aucune convention n'est signée à ce jour. Ce modèle doit être relu par un juriste avant toute signature.",
+    "Aucun bailleur n'obtient de droit de regard sur le contenu, pas même l'État."
+  ],
+  "sections": [
+    {
+      "titre": "Ce qu'un bailleur ne peut pas faire",
+      "puces": [
+        "Demander d'ajouter, de retirer, de modifier ou de retarder un contenu.",
+        "Voir un contenu avant le public.",
+        "Lier un versement au traitement d'un élu, d'un parti, d'une commune ou d'un sujet."
+      ]
+    },
+    {
+      "titre": "Ce qu'il reçoit",
+      "paragraphes": [
+        "Un compte rendu de l'emploi de l'argent, et rien d'autre. Ni donnée sur les lecteurs, que Repère ne collecte pas, ni logo dans l'application."
+      ]
+    },
+    {
+      "titre": "Ce que le public peut lire",
+      "paragraphes": [
+        "Le nom du bailleur, le montant, l'objet et la convention sont publiés dans le mois qui suit la signature. Une demande contraire à ces règles est refusée et inscrite au journal."
+      ]
+    },
+    {
+      "titre": "Ce qu'une subvention ne change pas",
+      "paragraphes": [
+        "Repère reste gratuit, sans compte, sans publicité et sans traceur."
+      ]
+    },
+    {
+      "titre": "Pour aller plus loin",
+      "liens": [
+        {
+          "texte": "Le modèle entier",
+          "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/convention-subvention-type.md"
+        },
+        {
+          "texte": "Qui décide dans Repère",
+          "url": "/gouvernance"
+        }
+      ]
+    }
+  ]
+}
