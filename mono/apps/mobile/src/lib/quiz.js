@@ -13,9 +13,9 @@
  *   - de préférence du même thème (budget avec budget) : le choix reste difficile et cohérent.
  * `hasard` est injectable (tests) ; par défaut Math.random : l'ordre change à chaque ouverture. */
 
+import { SIGLES_POLITIQUES } from "../../../../packages/core/src/mots.js";
 import { referenceDuMot } from "../../../../packages/core/src/references-mots.js";
 
-const SIGLES_DE_GROUPES = new Set(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"]);
 const sansAccents = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const mots = s => sansAccents(s).match(/[a-z]{4,}/g) || [];
 
@@ -40,7 +40,7 @@ export function definitionCourte(corps) {
 
 /* `entrees` : [{ cle, titre, corps, categorie }]. Rend celles qu'un quiz peut poser. */
 export function entreesDuQuiz(entrees) {
-  return entrees.filter(e => e.titre && e.corps && !SIGLES_DE_GROUPES.has(sansAccents(e.cle)) && definitionCourte(e.corps).length >= 25);
+  return entrees.filter(e => e.titre && e.corps && !SIGLES_POLITIQUES.includes(sansAccents(e.cle)) && definitionCourte(e.corps).length >= 25);
 }
 
 const partageUnMot = (a, b) => { const mb = new Set(mots(b)); return mots(a).some(m => mb.has(m)); };

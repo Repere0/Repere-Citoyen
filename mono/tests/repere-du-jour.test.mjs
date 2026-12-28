@@ -243,7 +243,7 @@ test("repere du jour — histoire : un jour sur trois, troisième place ; sans e
   /* 01/12/2026 (porteur, décision C13 du méga-bench UX v2) : le mot du jour du 1er décembre 2026 était « UDI ». Le mot du
      jour est un concept civique, jamais un parti ni un groupe politique : sur deux ans de tirages, aucun. */
   test("mot du jour — jamais un parti ni un groupe politique (C13)", () => {
-    const partiOuGroupe = cle => /^(Parti politique|Mouvement politique|Sigle du groupe parlementaire)/.test(GLOSSAIRE[cle].corps);
+    const partiOuGroupe = cle => /politique français|groupe parlementaire « /.test(GLOSSAIRE[cle].corps);
     const tires = Array.from({ length: 730 }, (_, i) => motDuJour(new Date(2026, 0, 1 + i)).cle);
     const fautifs = [...new Set(tires.filter(partiOuGroupe))];
     assert.deepEqual(fautifs, [], `partis ou groupes tirés : ${fautifs.join(", ")}`);

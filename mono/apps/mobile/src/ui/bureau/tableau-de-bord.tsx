@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, correspond, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
+import { GLOSSAIRE, SIGLES_POLITIQUES, correspond, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
@@ -239,10 +239,9 @@ function QuiDecideMini() {
 
 /* LE SAVIEZ-VOUS ? (refonte desktop, porteur, 03/12/2026) : le mot du jour, pris dans le dictionnaire citoyen (même
    mot pour tous un jour donné, à l'heure de Paris). Les sigles de partis n'en sont jamais (neutralité). */
-const SIGLES_PARTIS = ["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"];
 function LeSaviezVous() {
   const cle = useMemo(() => {
-    const cles = Object.keys(GLOSSAIRE).filter(k => !SIGLES_PARTIS.includes(k));
+    const cles = Object.keys(GLOSSAIRE).filter(k => !SIGLES_POLITIQUES.includes(k));
     const n = [...jourParis(new Date())].reduce((a, ch) => a + ch.charCodeAt(0), 0);
     return cles[n % cles.length];
   }, []);
