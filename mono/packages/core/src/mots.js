@@ -65,7 +65,7 @@ export const GLOSSAIRE = {
   },
   abstention: {
     titre: "Abstention",
-    corps: "À une élection, fait de ne pas aller voter quand on est inscrit sur les listes électorales. À l'Assemblée nationale, c'est une position de vote : ne voter ni pour ni contre.",
+    corps: "À une élection, fait de ne pas aller voter quand on est inscrit sur les listes électorales. Pour un député, c'est ne voter ni pour ni contre : l'une des trois positions de vote à l'Assemblée nationale.",
   },
   "conseil des ministres": {
     titre: "Conseil des ministres",
