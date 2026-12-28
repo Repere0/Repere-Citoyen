@@ -52,6 +52,10 @@ test("quelques lignes fausses avertissent ; au-delà de la tolérance, un fichie
   assert.match(juger(SCHEMAS[cle], { [F]: () => JSON.parse("<html>") }).refus[0], /illisible/);
   assert.match(juger(SCHEMAS.scrutins, { "scrutins-details/x.json": () => ({}) }).refus[0], /fichier sans schéma/);
 });
+test("aides et consultations : un bloc renommé est refusé, un bloc à null (source en panne) passe", () => {
+  const bloc = { source: S, liste: [] }, j = o => juger(SCHEMAS["aides-consultations"], { "aides-consultations.json": () => ({ genere_le: J, ...o }) }).refus.length;
+  assert.deepEqual([{ aides: bloc, consultations: null }, { aides_x: bloc, consultations: bloc }, { aides: bloc, consultations_x: bloc }].map(j), [0, 1, 1]);
+});
 test("une famille absente n'est pas malformée, sauf si le site ne peut pas s'en passer", () => {
   const r = jugerDossier(SCHEMAS, fs.mkdtempSync(path.join(os.tmpdir(), "vide-")));
   assert.deepEqual(Object.keys(r).filter(k => r[k].refus.length), ["sommaire", "communes"]);
