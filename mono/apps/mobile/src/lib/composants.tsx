@@ -17,6 +17,7 @@ import { Pression } from "../ui/pression";
 import { enfonce } from "../ui/mouvement";
 import { niveauTitre } from "../ui/titre";
 import { ouvrirLien } from "./ouvrir-lien";
+import { mentionPdf } from "./lien-sur.js";
 import { useBureau } from "./bureau";
 
 /* Refonte du 30/09/2026 : l'echelon se dit par un point de couleur devant l'etiquette.
@@ -103,15 +104,17 @@ export function Texte({ children, fort, sourd }: { children: ReactNode; fort?: b
    meme d'une carte a l'autre (« Voir a la source » trois fois ne dit pas
    laquelle). Audit de #45, 29/09/2026. */
 export function LienSortant({ url, texte, etiquette }: { url: string; texte: string; etiquette?: string }) {
+  /* 28/12/2026 (porteur) : un PDF se dit avant de s'ouvrir. */
+  const pdf = /pdf/i.test(texte) ? "" : mentionPdf(url);
   return (
     <Pressable
       onPress={() => ouvrirLien(url)}
       accessibilityRole="link"
-      accessibilityLabel={(etiquette || texte) + ", ouvre un site externe"}
+      accessibilityLabel={(etiquette || texte) + pdf + ", ouvre un site externe"}
       style={({ pressed }) => [s.lien, pressed && enfonce(true)]}
       hitSlop={8}
     >
-      <Text style={s.lienTexte}>{texte} ↗</Text>
+      <Text style={s.lienTexte}>{texte}{pdf} ↗</Text>
     </Pressable>
   );
 }
@@ -134,16 +137,19 @@ export function Source({ producteur, licence, maj, mention, url, calcul }: Sourc
    elle apparait ; VoiceOver la lit au passage du focus. */
 /* L'ÉTAT VIDE (07/11/2026) : une icône, une phrase vraie, son explication, et un geste
    (lien ou bouton) quand il en existe un vrai (invariant 5). L'icône est décorative. */
-export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-outline" }: {
+/* `panne` (28/12/2026, porteur) : la donnée n'a pas pu être lue. L'annonce est alors une alerte ; une absence normale reste discrète.
+   `principal` : la page n'a pas d'autre titre. */
+export function Vide({ titre, corps, lien, action, onAction, icone = "file-tray-outline", panne, principal }: {
+  panne?: boolean; principal?: boolean;
   titre: string; corps?: string; lien?: { texte: string; url: string }; action?: string; onAction?: () => void;
   icone?: keyof typeof Ionicons.glyphMap;
 }) {
   const { bureau } = useBureau();
   return (
-    <View style={s.vide} accessibilityRole="summary" accessibilityLiveRegion="polite">
+    <View style={s.vide} accessibilityRole={panne ? "alert" : "summary"} accessibilityLiveRegion={panne ? undefined : "polite"}>
       {/* V1.1 (recodée le 08/12/2026) : illustré aussi sur téléphone, en gris neutre ; l'ambre reste à l'ordinateur (ADR 0018). */}
       <IllustrationVide icone={icone} neutre={!bureau} />
-      <Text style={[TYPO.reponse, { fontSize: 16, lineHeight: 24 }]}>{titre}</Text>
+      <Text style={[TYPO.reponse, { fontSize: 16, lineHeight: 24 }]} {...(principal ? niveauTitre(1) : {})}>{titre}</Text>
       {corps ? <Text style={TYPO.note}>{corps}</Text> : null}
       {lien ? <LienSortant url={lien.url} texte={lien.texte} /> : null}
       {action && onAction ? <Bouton texte={action} onPress={onAction} /> : null}

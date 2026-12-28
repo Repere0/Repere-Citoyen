@@ -49,11 +49,13 @@ for (const [vue, w, h] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
   const va = async u => { await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1500); };
   await va("/elu?nom=Kadir%20MEBAREK&role=Maire&echelon=ville&lieu=Melun");
   ok(/Cette fiche s'ouvre avec sa commune\./.test(await p.locator("body").innerText()), `${vue} : une fiche d'élu reçue sans commune dit pourquoi, et quoi faire`);
+  ok(await p.getByRole("heading", { level: 1, name: /Cette fiche s'ouvre/ }).count() === 1, `${vue} : cette page porte un titre principal`);
   await va("/elu?nom=Kadir%20MEBAREK&role=Maire&echelon=commune&lieu=Melun#melun-77");
   ok(!/n'a pas pu s'afficher/.test(await p.locator("body").innerText()), `${vue} : un échelon inconnu dans l'adresse ne fait pas planter la fiche`);
   await va("/cette-page-nexiste-pas");
   const introuvable = p.getByTestId("page-introuvable");
   ok(await introuvable.isVisible().catch(() => false) && await p.locator("#ouverture").count() === 0 && /Cette page n'existe pas ou a été déplacée\./.test(await introuvable.innerText()), `${vue} : une adresse inconnue le dit, sans rester sur l'écran d'ouverture`);
+  ok(await p.title() === "Page introuvable - Repère", `${vue} : l'onglet du navigateur le dit aussi (${await p.title()})`);
   const noms = await introuvable.getByRole("link").evaluateAll(l => l.map(x => x.getAttribute("aria-label")));
   ok(["Rechercher", "Accueil", "Ma commune", "Qui décide", "Budget", "Calendrier", "Démarches"].every(n => noms.includes(n)), `${vue} : la recherche et les cinq onglets (${noms.join(", ")})`);
   await introuvable.getByRole("link", { name: "Budget" }).click().catch(() => {}); await p.waitForTimeout(1000);
@@ -67,7 +69,18 @@ for (const [vue, w, h] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
   ok(/Le scrutin n° 999999 n'est pas dans l'archive publiée/.test(await p.locator("body").innerText()), `${vue} : un numéro inconnu le dit`);
   await p.getByRole("button", { name: "Voir le dernier scrutin" }).click().catch(() => {}); await p.waitForTimeout(800);
   ok(/scrutin n° 30\b/i.test(await fiche.innerText().catch(() => "")), `${vue} : et mène au dernier scrutin`);
+  /* 28/12/2026 (porteur) : une donnée illisible est annoncée comme une alerte ; un écran qui va bien n'en porte aucune. */
+  const panne = "Les scrutins ne sont pas encore sur cet appareil";
+  await va("/scrutins");
+  ok(await p.getByRole("alert").filter({ hasText: panne }).count() === 0, `${vue} : aucune alerte quand les scrutins sont lus`);
   await ctx.close();
+  /* Un appareil neuf : le précédent garde sa copie et n'est pas en panne. */
+  const neuf = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await neuf.route("**/data/scrutins*.json", r => r.abort());
+  const q = await neuf.newPage(); q.on("pageerror", e => erreurs.push(String(e)));
+  await q.goto(BASE + "/scrutins", { waitUntil: "networkidle" }); await q.waitForTimeout(1500);
+  ok(await q.getByRole("alert").filter({ hasText: panne }).count() === 1, `${vue} : des scrutins illisibles sont annoncés comme une alerte`);
+  await neuf.close();
 }
 ok(!erreurs.length, "aucune erreur JavaScript" + (erreurs.length ? " : " + erreurs[0] : ""));
 await nav.close();

@@ -83,7 +83,7 @@ export default function FicheSenateur() {
     <Page>
       <Stack.Screen options={{ title: "Sénateur" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Fiche de sénateur</Text>
-      <Vide icone="person-outline" titre="Cette fiche n'est pas disponible sur cet appareil."
+      <Vide panne icone="person-outline" titre="Cette fiche n'est pas disponible sur cet appareil."
         corps="Les fiches des sénateurs en fonction sont relevées chaque matin sur data.senat.fr. La fiche officielle se consulte sur le site du Sénat."
         lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr/senateurs/senatl.html" }} />
     </Page>
@@ -156,7 +156,7 @@ export default function FicheSenateur() {
           <View style={{ gap: PAS * 3 }} testID="faits-recents">
             <Text style={TYPO.section} {...niveauTitre(2)}>Publié récemment</Text>
             {recents.length ? recents.slice(0, bureau || tousRecents ? undefined : 3).map((x, i) => <LigneTravail key={estDossier(x) ? x.cle : `${x.date}-${i}`} x={x} ouvrir={setDetail} />) : (
-              <Vide icone="document-text-outline" titre="Ses travaux ne sont pas disponibles dans Repère."
+              <Vide panne icone="document-text-outline" titre="Ses travaux ne sont pas disponibles dans Repère."
                 corps={`Les données ouvertes du Sénat ne portent pas de document rattaché de façon sûre à ce nom. Cela ne dit rien de son activité : sa fiche officielle fait foi.`} lien={{ texte: "Ouvrir senat.fr", url: officielle || "https://www.senat.fr" }} />
             )}
             {!bureau && !tousRecents && recents.length > 3 ? (

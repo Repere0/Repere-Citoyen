@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { lienSur } from "../src/lib/lien-sur.js";
+import { lienSur, mentionPdf } from "../src/lib/lien-sur.js";
 
 const MOBILE = new URL("..", import.meta.url).pathname;
 
@@ -63,5 +63,33 @@ test("chaque target=\"_blank\" porte rel=\"noopener\" ou \"noreferrer\"", () => 
   };
   for (const d of ["apps/web/src", "apps/mobile/src", "apps/mobile/public", "apps/mobile/scripts", "packages/ui/src", "packages/core/src"]) parcourir(path.join(MONO, d));
   assert.ok(vus >= 5, `${vus} liens vus`);
+  assert.deepEqual(fautes, []);
+});
+
+/* 28/12/2026 (porteur) : un PDF se dit avant de s'ouvrir, à l'écran et au lecteur d'écran. */
+test("un lien vers un PDF le dit ; une page ne le dit pas", () => {
+  assert.equal(mentionPdf("https://www.assemblee-nationale.fr/connaissance/reglement.pdf"), " (PDF)");
+  assert.equal(mentionPdf("https://exemple.invalid/a.PDF?v=2#page=3"), " (PDF)");
+  for (const u of ["https://exemple.invalid/pdf", "https://exemple.invalid/?f=a.pdf", "", null, "pas une adresse"]) assert.equal(mentionPdf(u), "");
+});
+
+/* Une donnée qui n'a pas pu être lue est une alerte (role="alert") ; une absence normale ne l'est pas. */
+test("chaque message de panne est annoncé comme une alerte", () => {
+  const fautes = [];
+  let vus = 0;
+  const parcourir = d => {
+    for (const n of fs.readdirSync(d)) {
+      const f = path.join(d, n);
+      if (fs.statSync(f).isDirectory()) { parcourir(f); continue; }
+      if (!n.endsWith(".tsx")) continue;
+      for (const l of fs.readFileSync(f, "utf8").split("\n")) {
+        if (!/<Vide /.test(l) || !/Réessayer|encore sur cet appareil|indisponible|pas arrivé|pas pu|pas disponible|PAS_ARRIVE/.test(l)) continue;
+        vus++;
+        if (!/<Vide [^>]*\bpanne\b/.test(l)) fautes.push(`${path.relative(MOBILE, f)} : ${l.trim().slice(0, 100)}`);
+      }
+    }
+  };
+  parcourir(path.join(MOBILE, "src"));
+  assert.ok(vus >= 20, `${vus} messages vus`);
   assert.deepEqual(fautes, []);
 });

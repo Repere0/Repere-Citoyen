@@ -56,7 +56,7 @@ export default function AidesConsultations() {
                   <View>{aides.map(a => <Ligne key={a.ref} id="aide" titre={a.nom} url={a.url} faits={[`Pour qui : ${a.pour}`, a.fin ? `Fin : ${dateFr(a.fin)}` : "Date de fin non indiquée, à vérifier sur le site de la Région"]} />)}</View>
                   <PastilleSource source={{ producteur: r.aides.source.producteur, licence: r.aides.source.licence, url: r.aides.source.url, releve: r.aides.source.releve_le }} />
                 </>
-              ) : <Vide titre="Les aides de la Région sont momentanément indisponibles." corps="Réessayez plus tard ou consultez le site officiel. Cela ne veut pas dire qu'aucune aide n'existe." lien={{ texte: "Les aides, sur iledefrance.fr", url: "https://www.iledefrance.fr/aides-et-appels-a-projets" }} />}
+              ) : <Vide panne titre="Les aides de la Région sont momentanément indisponibles." corps="Réessayez plus tard ou consultez le site officiel. Cela ne veut pas dire qu'aucune aide n'existe." lien={{ texte: "Les aides, sur iledefrance.fr", url: "https://www.iledefrance.fr/aides-et-appels-a-projets" }} />}
             </View>
             <View testID="consultations" style={{ gap: PAS * 2 }}>
               <Titre texte="Consultations nationales ouvertes" />
@@ -67,7 +67,7 @@ export default function AidesConsultations() {
                   <Text style={TYPO.note}>Repère ne recueille aucun avis. Liste non complète : les 20 dernières publiées par vie-publique.fr, sauf celles qui ne concernent qu'un territoire hors d'Île-de-France.</Text>
                   <PastilleSource source={{ producteur: r.consultations.source.producteur, licence: r.consultations.source.licence, url: r.consultations.source.url, releve: r.consultations.source.releve_le }} />
                 </>
-              ) : <Vide titre="La liste des consultations est momentanément indisponible." corps="Réessayez plus tard ou consultez le site officiel. Cela ne veut pas dire qu'aucune consultation n'est ouverte." lien={{ texte: "Les consultations, sur vie-publique.fr", url: "https://www.vie-publique.fr/consultations" }} />}
+              ) : <Vide panne titre="La liste des consultations est momentanément indisponible." corps="Réessayez plus tard ou consultez le site officiel. Cela ne veut pas dire qu'aucune consultation n'est ouverte." lien={{ texte: "Les consultations, sur vie-publique.fr", url: "https://www.vie-publique.fr/consultations" }} />}
             </View>
           </>
         )}
