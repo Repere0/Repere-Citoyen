@@ -6,9 +6,8 @@
  * fenêtre de quelques semaines, et aucun nombre n'est attaché à un sénateur (invariants 3 et 8). */
 import { QuizDePage } from "../ui/quiz-de-page";
 import { useEffect, useMemo, useState } from "react";
-import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { dateFr } from "@repere/core";
 import { chargerTravauxSenat } from "../lib/donnees";
@@ -23,29 +22,12 @@ import { niveauTitre } from "../ui/titre";
 import { enfonce } from "../ui/mouvement";
 import { SquelettesListe } from "../ui/squelette";
 import { DetailTravail, LigneTravail, SourceSenat } from "../ui/senat-travaux";
+import { FeuilleFiltres, Groupe, Puce, Rangee } from "../ui/filtres-liste";
 import { estDossier, filtrer, ordonner, organismeLisible, organismesDe, phraseFenetre, regrouper, sourceDe, themesDe, type Entree, type IndexSenat } from "../lib/senat-travaux";
 
 const PAR_PAGE = 10;
 const plat = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-function Puce({ texte, on, onPress, etiquette, testID }: { texte: string; on: boolean; onPress: () => void; etiquette?: string; testID?: string }) {
-  return (
-    <Pressable onPress={onPress} testID={testID} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on} accessibilityLabel={etiquette ?? texte}
-      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 4, borderRadius: RAYON.pastille,
-        borderWidth: on ? 0 : 1, borderColor: couleurs.trait, backgroundColor: on ? couleurs.encre : couleurs.carte, ...enfonce(pressed) })}>
-      <Text style={{ fontSize: 14, fontFamily: POLICE.texteMoyen, color: on ? couleurs.sol : couleurs.encre }}>{texte}</Text>
-    </Pressable>
-  );
-}
-const Rangee = ({ children, testID }: { children: React.ReactNode; testID?: string }) => (
-  <ScrollView horizontal testID={testID} showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2, paddingRight: PAS * 4 }}>{children}</ScrollView>
-);
-const Groupe = ({ titre, children, testID }: { titre: string; children: React.ReactNode; testID?: string }) => (
-  <View style={{ gap: PAS * 2 }} testID={testID}>
-    <Text style={TYPO.etiquette}>{titre}</Text>
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{children}</View>
-  </View>
-);
 /* « questions-2026-12 » -> « décembre 2026 » ; « textes-2025 » -> « 2025 ». */
 function libelleFichier(f: string): string {
   const m = /-(\d{4})(?:-(\d{2}))?\.json$/.exec(f);
@@ -201,24 +183,7 @@ export default function TravauxSenat() {
       <Text style={TYPO.micro}>Depuis le {dateFr(ix.depuis)}, début du plus ancien mandat en cours. Catégories dans un ordre fixe ; les travaux publiés du plus récent au plus ancien, l'agenda dans l'ordre du calendrier.</Text>
       {cat === "enquetes" ? <QuizDePage page="enquetes" /> : null}
       <SourceSenat source={source} releveLe={ix.genere_le} />
-      <Modal aria-label="Filtres" visible={feuille} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setFeuille(false)}>
-        <View testID="feuille-filtres" style={{ flex: 1, backgroundColor: couleurs.sol }}>
-          <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: PAS * 6, paddingTop: PAS * 4, gap: PAS * 3 }}>
-            <Text style={[TYPO.question, { flex: 1 }]} {...niveauTitre(1)}>Filtres</Text>
-            <Pressable onPress={() => setFeuille(false)} accessibilityRole="button" accessibilityLabel="Fermer les filtres"
-              style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, alignItems: "center", justifyContent: "center", ...enfonce(pressed) })}>
-              <Ionicons name="close" size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-            </Pressable>
-          </View>
-          <ScrollView {...MARQUE_DEFILEMENT} contentContainerStyle={{ width: "100%", maxWidth: 760, alignSelf: "center", padding: PAS * 6, gap: PAS * 6 }}>
-            {filtres}
-            <Pressable onPress={() => setFeuille(false)} accessibilityRole="button" testID="voir-resultats"
-              style={({ pressed }) => ({ minHeight: CIBLE, alignItems: "center", justifyContent: "center", borderRadius: RAYON.pastille, backgroundColor: couleurs.encre, ...enfonce(pressed) })}>
-              <Text style={{ fontSize: 16, fontFamily: POLICE.texteMoyen, color: couleurs.sol }}>Voir la liste</Text>
-            </Pressable>
-          </ScrollView>
-        </View>
-      </Modal>
+      <FeuilleFiltres visible={feuille} fermer={() => setFeuille(false)}>{filtres}</FeuilleFiltres>
       <DetailTravail e={detail} fermer={() => setDetail(null)} noms={ix.noms} source={source} enquete={detail?.cat === "enquetes"} />
     </Page>
   );

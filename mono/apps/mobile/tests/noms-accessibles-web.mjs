@@ -13,7 +13,7 @@ let echecs = 0;
 const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echecs++; };
 const nav = await chromium.launch();
 const SENAT = fichiers({});
-const PAGES = ["/", "/chez-vous", "/finances?detail=1", "/qui-decide", "/a-venir", "/outils", "/elus", "/scrutins", "/senat-travaux", "/recherche", "/repere-du-jour", "/presidentielle-2027", "/procedure", "/faq", "/quiz"];
+const PAGES = ["/", "/chez-vous", "/finances?detail=1", "/qui-decide", "/a-venir", "/outils", "/elus", "/scrutins", "/senat-travaux", "/rapports-publics", "/recherche", "/repere-du-jour", "/presidentielle-2027", "/procedure", "/faq", "/quiz"];
 let lus = 0;
 for (const largeur of [390, 1440]) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: 900 }, serviceWorkers: "block" });

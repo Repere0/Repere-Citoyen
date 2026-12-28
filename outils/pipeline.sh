@@ -467,6 +467,10 @@ rm -rf site_engendre
   # ou une categorie de donnees ouvertes vide : rien n'est ecrit. L'agenda injoignable n'arrete rien : l'index le dit.
   node scripts/collecte-senat-travaux.mjs ./data \
     || avertir "travaux du Senat non collectes (data.senat.fr) - l'ecran dira qu'ils ne sont pas disponibles"
+  # RAPPORTS PUBLICS (28/12/2026) - Vie-publique.fr/DILA, Licence Ouverte 2.0, 83 Mo lus, un fichier par annee ecrit. Apres les
+  # travaux du Senat : un rapport qui y est deja n'est pas repete (numero officiel). Reseau requis. Non bloquant.
+  node scripts/collecte-rapports-publics.mjs ./data \
+    || garder rapports-publics ./data
   # RESUMES « EN CLAIR » (12/11/2026) - hors ligne : publie les seuls resumes valides par le porteur
   # (data/resumes/*.json), recontroles contre leur texte officiel. Un resume valide qui ne passe plus n'est pas
   # publie, et l'etape avertit.

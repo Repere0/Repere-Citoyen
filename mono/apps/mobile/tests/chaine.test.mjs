@@ -58,6 +58,13 @@ test("chaque test de l'application mobile est lance par mobile.yml", () => {
   );
 });
 
+/* 28/12/2026 : la chaine de collecte lance pnpm test SANS les dependances de l'application mobile. Un test racine qui importe un fichier de
+   l'application passe ici et arrete la collecte (epreuve rouge de la PR 330). Sa place est dans apps/mobile/tests. */
+test("aucun test racine n'importe un fichier de l'application mobile", () => {
+  const fautifs = fichiersTest(join(MONO, "tests")).filter((f) => /(?:from|import\()\s*["'][^"']*apps\/mobile\/src\//.test(lire(join(MONO, "tests", f))));
+  assert.deepEqual(fautifs, []);
+});
+
 test("chaque test racine est lance par mobile.yml OU par pnpm test (que pipeline.sh execute)", () => {
   const socle = socleMobile();
   const racine = testsRacine();
