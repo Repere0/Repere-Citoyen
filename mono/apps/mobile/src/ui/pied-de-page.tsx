@@ -25,6 +25,9 @@ export const REGLES_PIED = [
   { chemin: "/incidents", texte: "Journal des erreurs", ouvrir: () => router.push("/incidents") },
   { chemin: "/accessibilite", texte: "Accessibilité", ouvrir: () => router.push("/accessibilite") },
   { chemin: "/convention", texte: "Financement", ouvrir: () => router.push("/convention") },
+  /* 28/12/2026 (porteur) : elles n'étaient que dans Réglages. Au téléphone, « Nos règles » y mène. */
+  { chemin: "/mentions-legales", texte: "Mentions légales", ouvrir: () => router.push("/mentions-legales") },
+  { chemin: "/confidentialite", texte: "Confidentialité", ouvrir: () => router.push("/confidentialite") },
 ];
 export function LiensTextes() {
   const ici = usePathname(), { bureau } = useBureau();

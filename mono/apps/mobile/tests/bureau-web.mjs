@@ -49,7 +49,7 @@ const depassement = page => page.evaluate(() => { let pire = 0; for (const e of 
   /* 03/12/2026 (porteur, chantier Desktop Dashboard, décision 1) : huit entrées, puis Réglages et Soutenir en bas. */
   /* Refonte desktop (porteur, 03/12/2026) : Finances quitte la barre (le budget est dans « Ma commune »). */
   /* 10/12/2026 (porteur) : Réglages et Soutenir passent dans le menu « Options » (tests/design-system-v3-web.mjs). */
-  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Explorer les données", "Qui décide", "Le Parlement", "Calendrier", "Quiz", "Démarches"]), "les huit destinations dans l'ordre, Réglages et Soutenir dans Options : " + entrees.join(", "));
+  verifier(JSON.stringify(entrees) === JSON.stringify(["Accueil", "Ma commune", "Budget", "Qui décide", "Le Parlement", "Calendrier", "Quiz", "Démarches"]), "les huit destinations dans l'ordre, Réglages et Soutenir dans Options : " + entrees.join(", "));
   verifier(await page.getByTestId("hero-logo").isVisible(), "première visite : le logo en tête");
   verifier(await page.getByTestId("widget-carte").isVisible() && await page.getByTestId("widget-commune").count() === 0, "sans commune : la carte d'IDF à la place du bloc « Ma commune »");
   const x = async id => (await page.getByTestId(id).boundingBox()).x;
@@ -164,10 +164,11 @@ for (const [larg, large] of [[1440, true], [1100, false]]) {
     const r = d.width / g.width;
     verifier(d.x > g.x + g.width - 1 && r > 0.6 && r < 0.72, `${larg} px : hémicycle à gauche, votes à droite, 60 / 40 (rapport ${r.toFixed(2)})`);
     verifier(await page.getByTestId("fiche-scrutin").count() === 0, `${larg} px : d'abord le fil des votes`);
-    const url = page.url();
+    /* 28/12/2026 : même page ; seul le numéro du scrutin entre dans l'adresse, pour que « Copier le lien » le désigne. */
+    const sansN = u => { const x = new URL(u); x.searchParams.delete("n"); return x.href; }, url = sansN(page.url());
     await cartes.nth(2).click(); await page.waitForTimeout(600);
     const fiche = page.getByTestId("panneau-votes").getByTestId("fiche-scrutin");
-    verifier(page.url() === url && await fiche.isVisible() && (await fiche.innerText()).includes("112"), `${larg} px : le vote s'ouvre dans le panneau de droite, sans changer de page`);
+    verifier(sansN(page.url()) === url && new URL(page.url()).searchParams.get("n") === "112" && await fiche.isVisible() && (await fiche.innerText()).includes("112"), `${larg} px : le vote s'ouvre dans le panneau de droite, sans changer de page`);
     await page.getByTestId("retour-fil").click(); await page.waitForTimeout(300);
     verifier(await page.getByTestId("liste-scrutins").isVisible(), `${larg} px : « Tous les votes » ramène au fil`);
     if (larg === 1440) {

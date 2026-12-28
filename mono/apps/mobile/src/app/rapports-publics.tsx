@@ -120,7 +120,7 @@ export default function RapportsPublics() {
     <Page>
       <Stack.Screen options={{ title: "Rapports publics" }} />
       {titre}
-      <Vide icone="reader-outline" titre="Les rapports publics ne sont pas encore sur cet appareil." corps="Repère reprend chaque matin le catalogue de vie-publique.fr. Il se consulte aussi sur le site officiel." lien={OFFICIEL} />
+      <Vide panne icone="reader-outline" titre="Les rapports publics ne sont pas encore sur cet appareil." corps="Repère reprend chaque matin le catalogue de vie-publique.fr. Il se consulte aussi sur le site officiel." lien={OFFICIEL} />
     </Page>
   );
   const periode = libelleAnnee(annee, ix.premiere), actifs = [type, editeur].filter(Boolean).length;
@@ -182,7 +182,7 @@ export default function RapportsPublics() {
         {bureau ? <View testID="filtres-colonne" role="complementary" aria-label="Filtres" style={{ width: 300, gap: PAS * 6 }}>{filtres}</View> : null}
         <View style={bureau ? { flex: 1, minWidth: 0 } : undefined}>
           {entrees === undefined ? <SquelettesListe n={3} /> : entrees === null ? (
-            <Vide icone="cloud-offline-outline" titre="Cette année n'est pas encore sur cet appareil." corps="Elle se consulte sur le site officiel." lien={OFFICIEL} />
+            <Vide panne icone="cloud-offline-outline" titre="Cette année n'est pas encore sur cet appareil." corps="Elle se consulte sur le site officiel." lien={OFFICIEL} />
           ) : !visibles.length ? (
             <Vide icone="search-outline" titre="Aucun rapport ne correspond à ces choix." corps="Changez la recherche, les filtres ou l'année." lien={OFFICIEL} />
           ) : (

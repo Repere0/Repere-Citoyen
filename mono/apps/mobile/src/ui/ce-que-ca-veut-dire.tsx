@@ -7,6 +7,7 @@ import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { GLOSSAIRE, sourceDuMot } from "@repere/core";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { mentionPdf } from "../lib/lien-sur.js";
 import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
 import { enfonce } from "./mouvement";
 
@@ -30,7 +31,7 @@ export function CeQueCaVeutDire({ mot }: { mot: string | null | undefined }) {
       {ouvert ? (
         <View testID="ce-que-ca-veut-dire-fiche" style={{ paddingLeft: PAS * 3, borderLeftWidth: 2, borderLeftColor: couleurs.trait }}>
           <Text style={TYPO.corps}>{def.corps}</Text>
-          {ref ? lien(`Texte de référence : ${ref.texte}`, `Texte de référence : ${ref.texte}. Ouvrir le site officiel`, () => { ouvrirLien(ref.url); }) : null}
+          {ref ? lien(`Texte de référence : ${ref.texte}${mentionPdf(ref.url)}`, `Texte de référence : ${ref.texte}${mentionPdf(ref.url)}. Ouvrir le site officiel`, () => { ouvrirLien(ref.url); }) : null}
           {lien("Ouvrir dans le dictionnaire", `${def.titre} : ouvrir dans le dictionnaire`, () => router.push({ pathname: "/dictionnaire", params: { mot } }))}
         </View>
       ) : null}

@@ -20,7 +20,7 @@ function fichiersEcrans(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return fichiersEcrans(p);
-    if (!/\.tsx$/.test(e.name) || e.name.startsWith("_")) return [];
+    if (!/\.tsx$/.test(e.name) || /^[_+]/.test(e.name)) return []; /* « + » : la page des adresses inconnues, qu'aucun lien ne vise */
     return [p];
   });
 }

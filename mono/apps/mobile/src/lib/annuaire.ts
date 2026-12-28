@@ -6,7 +6,7 @@
  * chaque fichier en mémoire pour la session. */
 import { chargerComptesRegions, chargerDeputes, chargerElusRegion, chargerIndex, ETATS } from "./donnees";
 import type { Fiche } from "../types/annuaire";
-import { fonctionDepute, departementDeIndex } from "@repere/core";
+import { fonctionDepute, departementDeIndex, nomPropre } from "@repere/core";
 
 /* Les 14 régions dont l'exécutif est publié : les fichiers de data/elus-regions/. */
 export const REGIONS = ["01", "04", "11", "24", "27", "28", "32", "44", "52", "53", "75", "76", "84", "93"];
@@ -66,4 +66,33 @@ export async function chargerFiches(): Promise<{ etat: string; fiches: Fiche[] }
     etat: dep.donnees ? ETATS.SERVI : dep.etat,
     fiches: dep.donnees ? construire(dep.donnees as FichierDeputes, (idx.donnees as Index) || null, noms, reg as (FichierRegion | null)[]) : [],
   };
+}
+
+/* LES SÉNATEURS DANS L'ANNUAIRE (brief de reprise du 22/12/2026, point D). Lus dans senateurs.json (collecte du Sénat,
+   source et licence dans le fichier). La liste publiée ne porte pas le département : le lieu écrit est le groupe, et la
+   fiche de Repère (/senateur) donne la circonscription. Rien n'est deviné : une entrée sans nom n'est pas reprise. */
+export type SenateurPublie = { id: string; nom: string; prenom?: string; civilite?: string; groupe?: string; commission?: string };
+export function ficheDuSenateur(x: SenateurPublie): Fiche | null {
+  if (!x || !x.id || !x.nom) return null;
+  return { id: `sen-${x.id}`, nom: [x.prenom, x.nom].filter(Boolean).join(" "), fonction: x.civilite === "Mme" ? "Sénatrice" : "Sénateur",
+    lieu: x.groupe ? `Sénat, groupe ${x.groupe}` : "Sénat", ref: undefined, dep: undefined } as unknown as Fiche;
+}
+
+/* LES ÉLUS D'UN DÉPARTEMENT (28/12/2026, porteur : « gondard » ne trouvait pas le maire de Fontainebleau). Les maires et les conseillers
+   départementaux sont publiés dans le fichier du département de la commune choisie, déjà lu par « Ma commune » : aucune adresse nouvelle
+   (invariant 2). Un maire absent de la source n'est pas repris. */
+type PaquetDepartement = { d?: string; communes?: Record<string, { nom: string; maire?: { nom?: string; fonction?: string; debut?: string } | null }>;
+  conseil_departemental?: { nom?: string; fonction?: string; debut?: string; canton?: number }[] | null; cantons?: Record<string, string> };
+type SourceElus = Source & { maires_maj?: string; locaux?: { departements_maj?: string } };
+export function fichesDuDepartement(paquet: PaquetDepartement | null, nomDepartement: string, source: SourceElus | null): Fiche[] {
+  if (!paquet || !paquet.communes) return [];
+  const src = source || {};
+  const commun = { producteur: src.producteur || "", licence: src.licence || "", url: src.url || "" };
+  const maires = Object.entries(paquet.communes).flatMap(([insee, c]) => (c.maire && c.maire.nom
+    ? [{ ...commun, id: `mai-${insee}`, nom: nomPropre(c.maire.nom), fonction: c.maire.fonction || "Maire", lieu: c.nom, depuis: c.maire.debut || "", maj: src.maires_maj || src.maj || "" }] : []));
+  const conseil = (Array.isArray(paquet.conseil_departemental) ? paquet.conseil_departemental : []).flatMap((e, i) => (e && e.nom
+    ? [{ ...commun, id: `cd-${paquet.d}-${i}`, nom: nomPropre(e.nom), fonction: e.fonction || "Conseil départemental",
+        lieu: [nomDepartement, e.canton != null && paquet.cantons?.[e.canton] ? `canton : ${paquet.cantons[e.canton]}` : ""].filter(Boolean).join(", "),
+        depuis: e.debut || "", maj: src.locaux?.departements_maj || src.maj || "" }] : []));
+  return [...maires, ...conseil].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 }

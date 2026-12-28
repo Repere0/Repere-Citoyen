@@ -14,13 +14,13 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRe
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BoutonCopierLien } from "../ui/partage/partager-texte";
 import { CeQueCaVeutDire } from "../ui/ce-que-ca-veut-dire";
-import { poserPosition, positionLue } from "../ui/defiler";
+import { defilerVers, poserPosition, positionLue } from "../ui/defiler";
 import { useBureau } from "../lib/bureau";
 import { Colonnes, EcranBureau, Panneau } from "../ui/bureau/panneaux";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SquelettesListe } from "../ui/squelette";
-import { useCompteur } from "../ui/mouvement";
+import { useCompteur, useMouvementReduit } from "../ui/mouvement";
 import { textePropre, ReponseResumee } from "../ui/reponse-an";
 import { QuestionsEcrites } from "../ui/questions-ecrites";
 import {
@@ -283,7 +283,7 @@ export default function Scrutins() {
   /* 13/11/2026 (porteur) : « Le Parlement » — une chambre à la fois, l'Assemblée d'abord. */
   const [chambre, setChambreBrut] = useState<Chambre>(params.chambre === "senat" ? "senat" : "an");
   /* 27/12/2026 : l'adresse suit la chambre affichée, et avec elle le titre de l'onglet du navigateur. */
-  const setChambre = (c: Chambre) => { setChambreBrut(c); router.setParams({ chambre: c === "senat" ? "senat" : undefined }); };
+  const setChambre = (c: Chambre) => { setChambreBrut(c); router.setParams({ chambre: c === "senat" ? "senat" : undefined, n: undefined }); };
   const [etat, setEtat] = useState(ETATS.EN_COURS);
   const [qagIndex, setQagIndex] = useState<QagIndex | null>(null);
   const [qagDetail, setQagDetail] = useState<Qag | null>(null);
@@ -389,14 +389,23 @@ export default function Scrutins() {
   }, [qagIndex, qagRecherche]);
 
   const { bureau: panneaux } = useBureau();
-  const [ficheOuverte, setFicheOuverte] = useState(false);
+  /* 28/12/2026 (lien partagé, mesuré en production) : « /scrutins?n=8706 » n'ouvrait rien sur ordinateur, et la fiche était un écran et demi
+     plus bas au téléphone. Le scrutin demandé s'ouvre ; et l'adresse suit le scrutin choisi, pour que « Copier le lien » le désigne. */
+  const [ficheOuverte, setFicheOuverte] = useState(!!params.n);
   /* 15/12/2026 (V10.1) : choisir le scrutin DÉJÀ sélectionné (le dernier, ouvert d'office) vidait la fiche sur ordinateur :
      setDetail(null) sans changement de sélection, donc sans rechargement. Panneau vide, mesuré. La fiche ne se vide
      plus que pour un autre scrutin. */
   /* 26/12/2026 (porteur) : la position du fil est gardée quand un vote s'ouvre à sa place, et rendue au retour. */
   const panneauVotes = useRef<ComponentRef<typeof View>>(null), positionDuFil = useRef(0);
   useLayoutEffect(() => { if (panneaux) poserPosition(panneauVotes, ficheOuverte ? 0 : positionDuFil.current); }, [ficheOuverte, panneaux]);
-  const choisir = (n: string) => { if (!ficheOuverte) positionDuFil.current = positionLue(panneauVotes); if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); };
+  const choisir = (n: string) => { if (!ficheOuverte) positionDuFil.current = positionLue(panneauVotes); if (n !== selection) { setSelection(n); setDetail(null); } setOuvert(null); setFicheOuverte(true); router.setParams({ n }); };
+  const inconnu = !!index && !partiel && !!selection && !index.scrutins.some(x => x.n === selection);
+  const demande = useRef(params.n), ancreFiche = useRef<ComponentRef<typeof View>>(null), reduit = useMouvementReduit();
+  useEffect(() => {
+    if (panneaux || !demande.current || !(inconnu || detail?.n === demande.current)) return;
+    demande.current = undefined;
+    defilerVers(ancreFiche, reduit);
+  }, [panneaux, inconnu, detail, reduit]);
   /* LE PARLEMENT EN DEUX PANNEAUX (porteur, 03/12/2026, décision 5) : en xl (1280 px et plus), la liste des votes à
      gauche, le détail à droite, sans changer de page ; en dessous, la liste puis le détail, comme sur téléphone. */
   /* LE PARLEMENT SUR ORDINATEUR (refonte desktop, porteur, 03/12/2026, décision 8) : dès 1 024 px, l'hémicycle en
@@ -457,7 +466,10 @@ export default function Scrutins() {
               ))}
             </ScrollView>
   </>) : null;
-  const fiche = (<>
+  const fiche = inconnu ? (
+    <Vide icone="file-tray-outline" titre={`Le scrutin n° ${selection} n'est pas dans l'archive publiée.`} corps="Le numéro est peut-être mal recopié. Repère ne publie que les scrutins de la législature en cours."
+      action="Voir le dernier scrutin" onAction={() => index && choisir(index.scrutins[index.scrutins.length - 1].n)} />
+  ) : (<>
             {chargementDetail ? (
               <SquelettesListe n={2} hauteur={88} />
             ) : detail ? (
@@ -526,7 +538,7 @@ export default function Scrutins() {
      carrousel horizontal). Ouverte, une question montre d'abord la Question, avec le nom du député, puis la Réponse. */
   const questionsBureau = !qagIndex ? (
     qagCharge ? (
-      <Vide titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
+      <Vide panne titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
         corps="Repère les republie chaque jour ; elles restent consultables sur le site officiel."
         lien={{ texte: "Voir la source des questions (Assemblée nationale)", url: "https://data.assemblee-nationale.fr/questions/questions-au-gouvernement" }} />
     ) : <SquelettesListe n={3} hauteur={88} />
@@ -627,7 +639,7 @@ export default function Scrutins() {
             <Text style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>{PHRASE_DEUX_CHAMBRES}</Text>
             <Text style={TYPO.micro}>Constitution, article 45.</Text>
           </View>
-          <Hemicycle largeurMax={LARGEUR_HEMICYCLE_BUREAU} siVide={<Vide icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
+          <Hemicycle largeurMax={LARGEUR_HEMICYCLE_BUREAU} siVide={<Vide panne icone="pie-chart-outline" titre="La répartition des sièges n'est pas encore sur cet appareil."
             corps="Repère dessine l'hémicycle d'après la liste officielle des groupes de l'Assemblée ; elle n'a pas pu être chargée cette fois-ci."
             lien={{ texte: "Voir la composition sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques" }} />} />
         </Panneau>
@@ -635,13 +647,13 @@ export default function Scrutins() {
           <View ref={panneauVotes} style={{ marginBottom: -PAS * 4 }} />
           {mode === "qe" ? <QuestionsEcrites saisieInitiale={typeof params.q === "string" ? params.q : ""} /> : mode === "qag" ? questionsBureau : !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
-            <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
+            <Vide panne icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )
           ) : ficheOuverte && selection ? (
             <>
-              <Pressable onPress={() => setFicheOuverte(false)} accessibilityRole="button" testID="retour-fil"
+              <Pressable onPress={() => { setFicheOuverte(false); router.setParams({ n: undefined }); }} accessibilityRole="button" testID="retour-fil"
                 style={({ pressed }) => [{ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, alignSelf: "flex-start" }, pressed && enfonce(true)]}>
                 <Ionicons name="arrow-back" size={18} color={couleurs.lien} accessible={false} importantForAccessibility="no" />
                 <Text style={[TYPO.corps, { color: couleurs.lien, fontFamily: POLICE.texteMoyen }]}>Tous les votes</Text>
@@ -694,7 +706,7 @@ export default function Scrutins() {
         !qagIndex ? (
           /* Avant le 11/11/2026 : « Chargement » restait affiché pour toujours quand le relevé n'arrivait pas. */
           qagCharge ? (
-            <Vide titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
+            <Vide panne titre="Les questions au Gouvernement ne sont pas encore sur cet appareil."
               corps="Repère les republie chaque jour ; elles restent consultables sur le site officiel."
               lien={{ texte: "Voir la source des questions (Assemblée nationale)", url: "https://data.assemblee-nationale.fr/questions/questions-au-gouvernement" }} />
           ) : <SquelettesListe n={3} hauteur={88} />
@@ -767,14 +779,14 @@ export default function Scrutins() {
       ) : mode === "qe" ? null : (
         !index ? (
           etat === ETATS.EN_COURS ? <SquelettesListe n={3} hauteur={88} /> : (
-            <Vide icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
+            <Vide panne icone="file-tray-outline" titre="Les scrutins ne sont pas encore sur cet appareil."
               corps="Sans le relevé détaillé de l'Assemblée, Repère n'affiche aucune position. Les scrutins restent consultables sur le site officiel."
               lien={{ texte: "Voir les scrutins sur le site de l'Assemblée", url: "https://www.assemblee-nationale.fr/dyn/17/scrutins" }} />
           )
         ) : (
           <View style={{ gap: PAS * 4 }}>
             <View testID="liste-scrutins" style={{ gap: PAS * 4 }}>{liste}</View>
-            <View testID="fiche-scrutin">{fiche}</View>
+            <View ref={ancreFiche} testID="fiche-scrutin">{fiche}</View>
             <QuizDePage page="parlement" />
           </View>
         )

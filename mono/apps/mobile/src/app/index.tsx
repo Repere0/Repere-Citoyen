@@ -236,7 +236,7 @@ const HAUTEUR_CARTE_COMMUNE = 290;
 const HAUTEUR_SYNTHESE = 122;
 /* Cachan : budget, élus et délibérations publiés en données ouvertes ; un exemple complet, choisi pour cela seulement. */
 const EXEMPLE_COMMUNE = { insee: "94016", nom: "Cachan" };
-const MESSAGE_DONS = "Les dons arrivent très bientôt\u00a0! Merci pour votre soutien.";
+const MESSAGE_DONS = "Les dons ouvriront quand l'association sera créée. Merci pour votre soutien.";
 
 /* 02/12/2026 (porteur, onboarding en 3 étapes) : l'application ne s'ouvre PLUS d'elle-même sur « Aujourd'hui » quand une
    commune est retenue (règle du 11/11/2026) : l'accueil est l'étape 3, le tableau de bord, avec « Bonjour », la carte

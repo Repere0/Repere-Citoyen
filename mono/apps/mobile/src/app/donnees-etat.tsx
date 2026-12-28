@@ -69,7 +69,7 @@ export default function DonneesEtat() {
       <Question etiquette="Sources" question="Que sait Repère de chaque commune ?" sous="Ce tableau décrit les données ouvertes que Repère a trouvées, pas le travail des communes." />
       <BandeauCollecte />
       {f === undefined ? <SquelettesListe n={4} /> : null}
-      {f === null ? <Vide icone="grid-outline" titre="Le tableau n'est pas arrivé sur cet appareil." corps="Il est refait à chaque publication. Chaque écran garde la date de ses propres données." /> : null}
+      {f === null ? <Vide panne icone="grid-outline" titre="Le tableau n'est pas arrivé sur cet appareil." corps="Il est refait à chaque publication. Chaque écran garde la date de ses propres données." /> : null}
       {f ? (
         <>
           {/* 25/12/2026 (porteur) : la commune choisie d'abord, en trois mots, sans note d'ensemble. */}
