@@ -2,7 +2,7 @@
 
 ## Décisions de collecte
 
-- **HATVP** : donnée disponible mais non collectée par décision (invariant 8 : jamais le patrimoine d'un élu). À réévaluer en V2 après ADR spécifique. (Porteur, 15/12/2026.)
+- **HATVP** : seule l'adresse de la page officielle d'un député ou d'un sénateur est collectée (ADR 0047). Le contenu des déclarations reste refusé (invariant 8 : jamais le patrimoine d'un élu). (Porteur, 28/12/2026.)
 - **Subventions des communes aux associations** : données hétérogènes, non collectées. À évaluer en V2. Pour la V1, les projets aidés suffisent. (Porteur, 15/12/2026.)
 - **Marchés publics** : reporté. Il faut un pipeline d'agrégation : les données brutes sont trop volumineuses. (Porteur, 15/12/2026.)
 - **Taux de chômage au sens du recensement (Insee, ODbL)** : collecté et affiché, **pas suspendu** (porteur, 15/12/2026). La licence est en **cours de relecture juridique**.

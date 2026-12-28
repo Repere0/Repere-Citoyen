@@ -21,7 +21,7 @@ test("chaque source du catalogue y figure ; les décisions HATVP, subventions, m
   const md = lire("docs/SOURCES.md");
   const absentes = lireCatalogue(lire("docs/DATA-CATALOG.md")).filter(s => !md.includes(`| ${s.source} |`)).map(s => s.source);
   assert.deepEqual(absentes, []);
-  for (const motif of [/HATVP.*invariant 8.*V2 après ADR spécifique/, /Subventions.*hétérogènes.*V2/, /Marchés publics.*reporté.*agrégation/, /ODbL[\s\S]*relecture juridique/])
+  for (const motif of [/HATVP.*ADR 0047.*invariant 8/, /Subventions.*hétérogènes.*V2/, /Marchés publics.*reporté.*agrégation/, /ODbL[\s\S]*relecture juridique/])
     assert.match(md, motif);
 });
 

@@ -44,6 +44,7 @@ import { RapportsDepute } from "../ui/rapports-depute";
 import { ModaleExhaustif } from "../ui/modale-exhaustif";
 import { AvecDonnees, Page, Question } from "../ui/page";
 import { PastilleSource } from "../ui/source";
+import { LigneHatvp } from "../ui/hatvp";
 import { DateDonnee } from "../ui/fraicheur";
 import { useApparition } from "../ui/mouvement";
 import { AvatarElu, CreditPhoto } from "../ui/avatar";
@@ -245,6 +246,7 @@ export default function Elu() {
                   : "Aucun lien officiel publié." },
             ]} />
 
+            <LigneHatvp mandat={depute ? "deputes" : null} id={refDepute} />
             <Details titre="D'où viennent ces informations">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />

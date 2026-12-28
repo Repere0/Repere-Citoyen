@@ -33,7 +33,7 @@ export const FICHIERS = [
      et l'onglet Senat affichait « Repere ne publie pas encore la liste des senateurs » alors que la collecte
      avait reussi sur le runner (348 senateurs). Une garde du banc (tests/chaine.test.mjs) refuse desormais
      qu'une adresse de fichier entier existe sans etre ici ou produite par l'extraction. */
-  "hemicycle-plan.json", "senateurs.json",
+  "hemicycle-plan.json", "senateurs.json", "hatvp.json",
   /* 16/12/2026 (chantier Sénat) : l'index des travaux du Sénat ; les fichiers qu'il déclare (une catégorie, une année
      ou un mois, un sénateur) sont pris ensuite, d'après l'index lui-même (travauxDuSenat). */
   "senat/travaux/index.json",
