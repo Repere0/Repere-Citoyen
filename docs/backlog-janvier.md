@@ -92,7 +92,7 @@ des dépendances. Reste ce qui suit. Aucun de ces points n'est commencé.
 
 ### G. Découper les jeux lourds
 
-- **Concerne** : discours (231 Mo à la source, 154 195 notices), rapports (67 Mo à la source), et tout jeu publié de plus de 5 Mo.
+- **Concerne** : discours (231 Mo à la source, 154 195 notices), rapports (83 Mo à la source), et tout jeu publié de plus de 5 Mo.
 - **Déjà fait** : les rapports sont découpés par année, avec un index et un chargement à la demande. Les votes et les questions aussi, par tranches.
 - **Discours** : un fichier par année et par type d'émetteur. Une année entière pèse environ 800 Ko : trop pour un téléphone en une fois.
 - **Index** : `discours/index.json`, moins de 20 Ko : la liste des fichiers, l'année, l'émetteur, la première et la dernière date. Pas de
@@ -137,6 +137,8 @@ Recommandation du porteur suivie : l'étape 1 est prête à relire, l'étape 2 a
 
 ### Écarts trouvés dans les sources
 
-- **Répertoire national des élus** : Repère affiche « ODbL 1.0 », la fiche officielle dit « Licence Ouverte 2.0 ». À corriger dans le fichier autonome.
-- **Circonscriptions** : la page donnée comme source répond 404. Le fichier est toujours servi. Trouver la nouvelle page du ministère.
+- **Licences** : aucun contrôle ne compare la licence affichée à celle de la fiche officielle pour les élus, l'OFGL et l'Assemblée. L'ajouter à
+  la collecte, en simple avertissement. Trois écarts corrigés le 28/12 (#332 : élus, circonscriptions, annuaire).
+- **À relire sur place** : licences de l'Assemblée, des travaux du Sénat et des données du paquet « découpage administratif ».
+- **BANATIC** : la fiche a changé le 27/12, au lendemain de notre relevé. Comparer les deux éditions.
 - **Pages sources** : aucun contrôle ne vérifie qu'elles existent encore. `outils/verifier_liens.py` sait le faire pour les mairies : l'étendre.
