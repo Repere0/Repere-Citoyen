@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
-import { MOTS } from "./mots.js";
+import React, { useEffect, useRef, useState } from "react";
+import { DefinitionCtx } from "./definition-contexte.js";
 
 /* LA LANGUE DU CITOYEN — mecanisme, pas contenu (le contenu vit dans mots.js).
  *
@@ -21,25 +21,27 @@ import { MOTS } from "./mots.js";
  * stockage local) interdit d'apprendre "ce lecteur a deja vu ce mot" pour
  * adapter l'affichage — et c'est une garantie de neutralite, pas une
  * limite : le meme mot propose la meme porte discrete a tout le monde. */
-const DefinitionCtx = createContext(null);
-
 export function DefinitionProvider({ children }) {
-  const [cle, setCle] = useState(null);
+  const [def, setDef] = useState(null);
   const dernierFocus = useRef(null);
   const boutonFermer = useRef(null);
 
-  const ouvrir = c => {
-    if (!MOTS[c]) return;
+  /* LE MOT ARRIVE AVEC SA DEFINITION — 28/12/2026. Cette fenetre est chargee des le
+   * premier ecran ; quand elle lisait elle-meme le dictionnaire, ses 27 Ko partaient
+   * avant que le lecteur ait choisi une commune (120 Ko atteints, plafond depasse).
+   * C'est <Mot> (mot.jsx), charge avec les ecrans, qui le lit. */
+  const ouvrir = d => {
+    if (!d) return;
     dernierFocus.current = document.activeElement;
-    setCle(c);
+    setDef(d);
   };
   const fermer = () => {
-    setCle(null);
+    setDef(null);
     if (dernierFocus.current && dernierFocus.current.focus) dernierFocus.current.focus();
   };
 
   useEffect(() => {
-    if (!cle) return undefined;
+    if (!def) return undefined;
     if (boutonFermer.current) boutonFermer.current.focus();
     /* PIEGE DE FOCUS, TROUVE MANQUANT PAR L'AUDIT WCAG DU 16/09/2026.
      * `aria-modal="true"` PROMET a l'assistance technologique qu'on ne peut
@@ -56,9 +58,7 @@ export function DefinitionProvider({ children }) {
     document.addEventListener("keydown", surClavier);
     return () => document.removeEventListener("keydown", surClavier);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle]);
-
-  const def = cle ? MOTS[cle] : null;
+  }, [def]);
 
   return (
     <DefinitionCtx.Provider value={ouvrir}>
@@ -78,18 +78,5 @@ export function DefinitionProvider({ children }) {
         </div>
       ) : null}
     </DefinitionCtx.Provider>
-  );
-}
-
-/* `<Mot cle="circonscription">circonscription</Mot>` — le texte affiche n'a
- * pas besoin de reprendre exactement la cle (accord, majuscule) : la cle
- * sert a chercher la definition, l'enfant est ce que l'ecran veut ecrire. */
-export function Mot({ cle, children }) {
-  const ouvrir = useContext(DefinitionCtx);
-  if (!ouvrir || !MOTS[cle]) return children;
-  return (
-    <button type="button" className="mot" onClick={() => ouvrir(cle)}>
-      {children}
-    </button>
   );
 }
