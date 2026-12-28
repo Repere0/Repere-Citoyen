@@ -9,6 +9,7 @@
     "./tokens.css": "./src/tokens.css",
     "./amicro": "./src/amicro.jsx"
   },
+  "sideEffects": ["*.css"],
   "peerDependencies": {
     "react": "^18.0.0"
   },

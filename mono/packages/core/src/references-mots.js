@@ -125,6 +125,12 @@ export const REFERENCES_DICO = Object.freeze({
   "dem": GROUPE,
   "gdr": GROUPE,
   "liot": GROUPE,
+  "soc": GROUPE,
+  "dr": GROUPE,
+  "ecos": GROUPE,
+  "udr": GROUPE,
+  "groupe rn": GROUPE,
+  "lfi-nfp": GROUPE,
 });
 /* Ce qui reste à sourcer. La liste ne peut que raccourcir : un mot neuf sans source fait échouer references-mots.test.mjs. */
 export const MOTS_SANS_SOURCE = Object.freeze([]);

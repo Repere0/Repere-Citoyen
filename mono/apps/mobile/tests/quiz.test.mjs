@@ -33,7 +33,7 @@ test("quiz : une fausse réponse est la définition d'un AUTRE mot, qui ne parta
 
 test("quiz : le vocabulaire institutionnel seulement — aucun sigle de groupe politique", () => {
   const cles = entreesDuQuiz(entrees).map(e => e.cle);
-  for (const interdit of ["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"]) assert.ok(!cles.includes(interdit), interdit);
+  for (const interdit of ["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "soc", "dr", "ecos", "udr", "groupe rn", "lfi-nfp", "udi"]) assert.ok(!cles.includes(interdit), interdit);
   assert.ok(cles.includes("circonscription") && cles.includes("mandat"));
 });
 
@@ -86,7 +86,7 @@ test("quiz mots : la question ne donne pas la réponse, et aucun faux mot n'est 
   }
 });
 test("quiz mots : aucun sigle de groupe politique, ni posé ni proposé", () => {
-  const sigles = new Set(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "udi"]);
+  const sigles = new Set(["ps", "lr", "rn", "lfi", "eelv", "epr", "pcf", "modem", "hor", "dem", "gdr", "liot", "soc", "dr", "ecos", "udr", "groupe rn", "lfi-nfp", "udi"]);
   for (let g = 1; g <= 20; g++) for (const q of mancheDuQuiz(entrees, 5, graine(g))) for (const p of q.propositions) assert.ok(!sigles.has(sans(p.cle)), p.cle);
 });
 

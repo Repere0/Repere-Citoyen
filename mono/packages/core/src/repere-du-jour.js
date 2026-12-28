@@ -27,7 +27,7 @@ import { ordinal, decompte } from "./votes.js";
 import { phrasePosition } from "./phrases.js";
 import { parHabitant } from "./visuels.js";
 import { visibleAuNiveau } from "./profil.js";
-import { GLOSSAIRE } from "./mots.js";
+import { GLOSSAIRE, SIGLES_POLITIQUES } from "./mots.js";
 import { de } from "./phrases.js";
 import { nomPropre } from "./langue.js";
 
@@ -288,10 +288,9 @@ export function raccourcirFait(texte, { max = 60, visible = max } = {}) {
 /* Le mot du jour : un mot du dictionnaire, le même pour tout le monde le même jour. Tirage par empreinte de la
    date, jamais une mesure ni un choix éditorial. */
 /* 01/12/2026 (porteur, décision C13) : jamais un parti ni un groupe politique en mot du jour (le 1er décembre 2026, c'était
-   « UDI ») ; ils restent dans le dictionnaire, où on les cherche. Reconnus à leur définition, qui le dit en tête. */
-export const estPartiOuGroupe = entree => /^(Parti politique|Mouvement politique|Sigle du groupe parlementaire)/.test(String(entree && entree.corps || ""));
+   « UDI ») ; ils restent dans le dictionnaire, où on les cherche. */
 export function motDuJour(date) {
-  const cles = Object.keys(GLOSSAIRE).filter(c => !estPartiOuGroupe(GLOSSAIRE[c])).sort();
+  const cles = Object.keys(GLOSSAIRE).filter(c => !SIGLES_POLITIQUES.includes(c)).sort();
   if (!cles.length) return null;
   const cle = cles[empreinte("mot:" + cleDuJour(date)) % cles.length];
   return { cle, titre: GLOSSAIRE[cle].titre, corps: GLOSSAIRE[cle].corps };

@@ -10,7 +10,7 @@ export const CATEGORIE_DE: Record<string, Categorie> = {
   circonscription: "Élections", referendum: "Élections", scrutin: "Élections", "scrutin solennel": "Élections",
   mandat: "Élus", "adjoint au maire": "Élus", maire: "Élus", "conseiller municipal": "Élus", "conseiller départemental": "Élus",
   "groupe parlementaire": "Élus", rapporteur: "Élus", ps: "Élus", lr: "Élus", rn: "Élus", lfi: "Élus", eelv: "Élus", epr: "Élus",
-  pcf: "Élus", modem: "Élus", hor: "Élus", dem: "Élus", gdr: "Élus", liot: "Élus", udi: "Élus",
+  pcf: "Élus", modem: "Élus", hor: "Élus", dem: "Élus", gdr: "Élus", liot: "Élus", soc: "Élus", dr: "Élus", ecos: "Élus", udr: "Élus", "groupe rn": "Élus", "lfi-nfp": "Élus", udi: "Élus",
 };
 
 export const categorieDuMot = (cle: string): string => CATEGORIE_DE[cle] || "Institutions";
