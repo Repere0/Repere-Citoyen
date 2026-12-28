@@ -31,7 +31,8 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
        empêche seulement de revenir en arrière ; elle ne dit PAS que le plafond est tenu. */
     /* 23/12/2026 (ADR 0030) : sans le grand dessin, 1 875 px ; le plafond de l'ADR 0025 est de nouveau tenu. */
     /* 27/12/2026 (porteur, « réduire le scrolling ») : préfet et conseil municipal repliés, compétences en une phrase. */
-    verifier(h <= 1750, `${plateforme} : Qui décide tient sous 1 750 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
+    /* 28/12/2026 : + 62 px, la ligne « Tous les élus, Assemblée, Sénat » demandée par le porteur ; relevé soumis dans la PR. */
+    verifier(h <= 1820, `${plateforme} : Qui décide tient sous 1 820 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
     await page.getByRole("button", { name: /^L'État : préfet de région\. / }).click(); await page.waitForTimeout(400);
     /* Le préfet de région tient sur une ligne (porteur, 15/12/2026, 23 h 48) : la ligne qui ouvre sa fiche porte son nom
        et son titre, et ne dépasse pas une cible tactile ; du haut du bloc (étiquette comprise) au bas de « Source et

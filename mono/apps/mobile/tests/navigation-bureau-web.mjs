@@ -16,7 +16,7 @@ const contexte = async w => {
   const page = await ctx.newPage(); await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
   return { ctx, page };
 };
-for (const w of [1024, 1280, 1440, 1920]) {
+for (const w of [1024, 1100, 1280, 1439, 1440, 1920]) {
   const { ctx, page } = await contexte(w);
   const L = await page.getByTestId("barre-logo").boundingBox(), R = await page.getByTestId("barre-recherche").boundingBox();
   const p = await page.locator("[data-testid='barre-destinations'] > *").evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
@@ -40,6 +40,33 @@ for (const w of [1024, 1280, 1440, 1920]) {
   await page.getByLabel(/Rechercher une page/).fill("budget"); await page.waitForTimeout(800);
   const t = await page.getByText("Explorer les données").count() + await page.getByText("Ma commune").count();
   verifier(t >= 2, "la recherche trouve les pages (« budget » : Ma commune, Explorer les données)");
+  await ctx.close();
+}
+/* TROIS ACCÈS (porteur, 28/12/2026) : « Budget » ouvre bien le budget, et non « Ma commune » ; « Qui décide » mène en un geste à
+ * l'annuaire, à l'Assemblée et au Sénat, au téléphone comme à l'ordinateur. */
+for (const [vue, w, h] of [["petit téléphone", 320, 640], ["téléphone", 390, 844], ["ordinateur étroit", 1024, 768], ["ordinateur", 1440, 900]]) {
+  const ctx = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
+  const page = await ctx.newPage(), erreurs = []; page.on("pageerror", e => erreurs.push(e.message));
+  for (const [cle, attendu] of [["elus", u => u.pathname === "/elus"], ["an", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") !== "senat"], ["senat", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") === "senat"]]) {
+    await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" });
+    const lien = page.getByTestId("acces-" + cle);
+    await lien.waitFor({ timeout: 15000 });
+    const b = await lien.boundingBox();
+    verifier(b.height >= 48 && b.x >= 0 && b.x + b.width <= w && b.y + b.height <= h, `${vue} : « ${cle} » dans le premier écran, 48 px, sans débordement (y ${Math.round(b.y)}, h ${Math.round(b.height)})`);
+    await lien.click(); await page.waitForTimeout(1500);
+    verifier(attendu(new URL(page.url())), `${vue} : « ${cle} » en un geste (${page.url().replace(BASE, "")})`);
+    if (cle !== "elus") {
+      const nom = cle === "an" ? "Assemblée nationale" : "Sénat";
+      verifier(await page.getByRole("tab", { name: nom, exact: true, selected: true }).count() > 0, `${vue} : la chambre ouverte est la bonne (${nom})`);
+    }
+  }
+  if (w >= 1024) {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.getByTestId("barre-finances").click(); await page.waitForTimeout(1500);
+    verifier(new URL(page.url()).pathname === "/finances" && await page.locator("[data-testid='barre-finances'][aria-current='page']").count() === 1, `${vue} : « Budget » ouvre le budget et se marque comme page courante (${page.url().replace(BASE, "")})`);
+  }
+  verifier(!erreurs.length, `${vue} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }
 await nav.close();
