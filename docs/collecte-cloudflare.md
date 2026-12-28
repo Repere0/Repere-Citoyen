@@ -1,6 +1,6 @@
 # La collecte remet ses données à Cloudflare, sans Netlify
 
-Date : 28/12/2026. **État : prêt sur la branche `feat/collecte-cloudflare`, ni fusionné ni éprouvé sur GitHub.** Prévu pour janvier 2027.
+Date : 28/12/2026. **Avancé avant le gel (porteur, 28/12/2026) : Netlify ne sera pas rechargé, c'est le seul chemin de publication.**
 
 ## Pourquoi
 
@@ -26,17 +26,17 @@ Sans artefact disponible, la construction lit Netlify comme avant : la fusion ne
 
 ## Ce qui reste sur Netlify
 
-L'**application sur téléphone** lit encore `repereapp.netlify.app/data` (`mono/apps/mobile/src/lib/donnees.ts`), et la page Confidentialité le dit. Les deux doivent changer ensemble : c'est une décision séparée. D'ici là, l'étape Netlify reste ; elle consomme des crédits à chaque collecte. Pour l'arrêter, variable du dépôt `PUBLIER_NETLIFY` = `non` : l'application sur téléphone garderait alors des données qui vieillissent.
+L'**application sur téléphone** lit encore `repereapp.netlify.app/data` (`mono/apps/mobile/src/lib/donnees.ts`), et la page Confidentialité le dit. Les deux doivent changer ensemble : c'est une décision séparée. D'ici là, l'étape Netlify reste ; sans crédits elle échoue, avec un simple avertissement, et l'application sur téléphone garde les données du dernier envoi réussi. Pour l'arrêter, variable du dépôt `PUBLIER_NETLIFY` = `non` : l'application sur téléphone garderait alors des données qui vieillissent.
 
 Netlify redirige aussi les anciennes adresses vers le site : ne pas supprimer le compte.
 
-## Mettre en service, en janvier
+## Mettre en service
 
 1. Ouvrir la PR, CI et épreuve vertes. La branche modifie `collecte.yml` et `pipeline.sh`, comme la PR #334 : la seconde fusionnée devra être mise à jour.
 2. Fusionner juste avant une collecte. `collecte.yml` change, donc une collecte part seule.
 3. Vérifier : l'étape « Remettre les donnees a Cloudflare » est verte ; le journal de Cloudflare dit « Donnees de la collecte lues dans : l'artefact de la collecte » ; `https://repere-enq.pages.dev/data/publication.json` porte l'heure de cette collecte et `"statut":"ok"`.
 
-Retour arrière : annuler la fusion par une PR. Netlify redevient la source, à condition d'avoir des crédits et des données à jour.
+Retour arrière : annuler la fusion par une PR. Netlify redeviendrait la source ; sans crédits, plus rien ne serait publié.
 
 ## Vérifié en local
 
