@@ -50,7 +50,7 @@ for (const absent of ["Dernières publications", "Melun", "Un exemple", "Thème 
 verifier(await page.getByRole("button", { name: /^Thème / }).count() === 0, "plus de thèmes sur l'accueil sans commune");
 await soutenir.click();
 await page.waitForTimeout(300);
-verifier((await page.getByTestId("message-dons").innerText()).includes("Les dons arrivent très bientôt") , "Soutenir : « Les dons arrivent très bientôt ! Merci pour votre soutien. »");
+verifier((await page.getByTestId("message-dons").innerText()).includes("Les dons ouvriront quand l'association sera créée."), "Soutenir : « Les dons ouvriront quand l'association sera créée. Merci pour votre soutien. »");
 verifier(/\/$/.test(new URL(page.url()).pathname), "Soutenir n'ouvre aucune page de paiement");
 if (CAP) await page.screenshot({ path: `${CAP}/accueil-refonte.png` });
 await champ.fill("Mel");
