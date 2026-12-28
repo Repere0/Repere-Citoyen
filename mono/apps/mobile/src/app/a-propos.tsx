@@ -37,7 +37,7 @@ export default function APropos() {
           <Bouton texte="Donner mon avis" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Feedback Repère")}&body=${encodeURIComponent(CORPS_AVIS)}`)} discret />
         </>
       ) : (
-        <Text style={TYPO.note}>Contact : bientôt disponible dans la bêta.</Text>
+        <Text style={TYPO.note}>Cette version de Repère n'a pas d'adresse de contact.</Text>
       )}
       <Bouton texte="Politique de confidentialité" onPress={() => router.push("/confidentialite")} discret />
       <LiensTextes />

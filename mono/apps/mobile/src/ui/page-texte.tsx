@@ -16,6 +16,7 @@ import { Volet, Volets } from "./volet";
 const INTERNES: Record<string, () => void> = {
   "/correction": () => router.push("/correction"), "/incidents": () => router.push("/incidents"), "/accessibilite": () => router.push("/accessibilite"),
   "/gouvernance": () => router.push("/gouvernance"), "/convention": () => router.push("/convention"),
+  "/mentions-legales": () => router.push("/mentions-legales"), "/confidentialite": () => router.push("/confidentialite"),
 };
 
 function Entree({ signe, texte }: { signe: string; texte: string }) {

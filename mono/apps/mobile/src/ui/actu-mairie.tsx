@@ -5,7 +5,7 @@
  * Sans flux pour la commune, rien n'est affiché ici (l'écran « Aujourd'hui » le dit, lui). */
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ageReleve, dateFr } from "@repere/core";
+import { dateFr } from "@repere/core";
 import { actusFlux, chargerActuellesRss } from "../lib/donnees";
 import { CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { aujourdhui } from "./cette-semaine-commune";
@@ -27,11 +27,10 @@ export function ActuMairie({ insee, nom }: { insee: string; nom: string }) {
     return () => { vivant = false; };
   }, [insee]);
   if (!x) return null;
-  const age = ageReleve(x.date);
   return (
     <View style={{ gap: PAS * 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte }}>
       <Text style={TYPO.etiquette}>Publié par la mairie de {nom}</Text>
-      <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{dateFr(x.date)}{age !== null && age >= 0 ? ` · il y a ${age} jour${age > 1 ? "s" : ""}` : ""}</Text>
+      <Text style={[TYPO.donnee, { color: couleurs.sourd }]}>{dateFr(x.date)}</Text>
       <Text style={[TYPO.reponse]}>{x.titre}</Text>
       {x.resume ? <Repliable texte={x.resume} style={TYPO.note} /> : null}
       <Pressable onPress={() => ouvrirLien(x.lien)} accessibilityRole="link"

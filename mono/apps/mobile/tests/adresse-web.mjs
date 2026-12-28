@@ -47,6 +47,10 @@ for (const [vue, w, h] of [["téléphone", 390, 844], ["ordinateur", 1440, 900]]
   await ctx.route("**/data/scrutins-details/0000.json", r => r.fulfill({ json: { v: 1, source: S, scrutins: votes.map(x => ({ ...x, groupes: [] })) } }));
   const p = await ctx.newPage(); p.on("pageerror", e => erreurs.push(String(e)));
   const va = async u => { await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(1500); };
+  await va("/elu?nom=Kadir%20MEBAREK&role=Maire&echelon=ville&lieu=Melun");
+  ok(/Cette fiche s'ouvre avec sa commune\./.test(await p.locator("body").innerText()), `${vue} : une fiche d'élu reçue sans commune dit pourquoi, et quoi faire`);
+  await va("/elu?nom=Kadir%20MEBAREK&role=Maire&echelon=commune&lieu=Melun#melun-77");
+  ok(!/n'a pas pu s'afficher/.test(await p.locator("body").innerText()), `${vue} : un échelon inconnu dans l'adresse ne fait pas planter la fiche`);
   await va("/cette-page-nexiste-pas");
   const introuvable = p.getByTestId("page-introuvable");
   ok(await introuvable.isVisible().catch(() => false) && await p.locator("#ouverture").count() === 0 && /Cette page n'existe pas ou a été déplacée\./.test(await introuvable.innerText()), `${vue} : une adresse inconnue le dit, sans rester sur l'écran d'ouverture`);
