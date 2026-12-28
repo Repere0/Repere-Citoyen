@@ -1,6 +1,6 @@
 # Journal des incidents et des corrections
 
-Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes-publics.json`). Le plus récent d'abord. Une entrée dit ce qui était faux, ce que le lecteur a vu, la durée si elle est connue, et ce qui a changé. Une durée non établie s'écrit ainsi. Le journal est tenu depuis le 26/12/2026 : les erreurs plus anciennes n'y sont pas toutes.
+Public à l'adresse `/incidents` (`mono/apps/mobile/src/lib/textes/incidents.json`). Le plus récent d'abord. Une entrée dit ce qui était faux, ce que le lecteur a vu, la durée si elle est connue, et ce qui a changé. Une durée non établie s'écrit ainsi. Le journal est tenu depuis le 26/12/2026 : les erreurs plus anciennes n'y sont pas toutes.
 
 | Date | Ce qui n'allait pas | Durée | Ce qui a changé | Preuve |
 |---|---|---|---|---|

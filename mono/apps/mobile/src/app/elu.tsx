@@ -37,6 +37,7 @@ import { Details } from "../ui/details";
 import { FilAriane } from "../ui/fil-ariane";
 import { VotesDepute } from "../ui/votes-depute";
 import { VoirAussi } from "../ui/voir-aussi";
+import { DeuxColonnes, SectionFiche, SectionsFiche, SousNav } from "../ui/sous-nav";
 import { niveauTitre } from "../ui/titre";
 import { QuestionsDepute } from "../ui/questions-depute";
 import { RapportsDepute } from "../ui/rapports-depute";
@@ -127,10 +128,12 @@ export default function Elu() {
 
       return (
         /* Audit 5 s (V15) : sansDate, la ligne DateDonnee de l'ecran dit deja la date et la source. */
-        <Page sansDate>
+        <Page sansDate colonnes={false}>
           <Stack.Screen options={{ title: "Fiche" }} />
           <Animated.View style={{ opacity: apparition, gap: PAS * 4 }}>
             {depute ? <FilAriane chambre="deputes" nom={nomVu} /> : null}
+            <SectionsFiche>
+            <SectionFiche cle="qui">
             {/* Identite */}
             {/* 26/12/2026 (porteur) : la photo à gauche, tout ce qui identifie à droite, le crédit juste dessous. */}
             <View style={{ gap: PAS }}>
@@ -146,35 +149,11 @@ export default function Elu() {
               </View>
               <CreditDe dep={depPhoto} cle={clePhoto} />
             </View>
+            </SectionFiche>
+            <SousNav />
+            <DeuxColonnes principal={<>
+            <SectionFiche cle="role" gap={PAS * 2}>
             {depute ? <Text style={TYPO.corps} testID="role-depute">{entreeDepute?.fonction ?? "Député(e)"} : participe au vote des lois et au contrôle du Gouvernement.</Text> : null}
-            {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
-               le repertoire des elus sinon), avec la source. */}
-            {depute
-              ? <DateDonnee quoi="Relevé des votes" date={r.index?.sources?.scrutins?.releve_le} url={r.index?.sources?.scrutins?.url} />
-              : <DateDonnee quoi="Répertoire des élus" date={r.index?.sources?.elus?.maj} url={r.index?.sources?.elus?.url} />}
-
-            {/* LA SYNTHESE : ses votes publies les plus recents, par son identifiant (ui/votes-depute.tsx). */}
-            {depute ? (
-              <VotesDepute nom={nom} />
-            ) : (
-              <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
-            )}
-
-            <View>
-            {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
-                n'est demandé qu'à l'ouverture. */}
-            {depute && refDepute ? (
-              <Details titre="Questions écrites au Gouvernement">
-                <QuestionsDepute refDepute={refDepute} nom={nomVu} />
-              </Details>
-            ) : null}
-
-            {depute && refDepute ? (
-              <Details titre="Rapports de commission">
-                <RapportsDepute refDepute={refDepute} nom={nomVu} />
-              </Details>
-            ) : null}
-
             {/* NIVEAU 2 (V28, bloc 5) : la fonction et ce que ce niveau décide. Fermé pour un député
                 (ses votes sont au niveau 1) ; ouvert pour les autres fonctions, qui n'ont que cela. */}
             <Details titre="Fonction et mandat" ouvertParDefaut={!depute}>
@@ -202,12 +181,55 @@ export default function Elu() {
                 </Carte>
               ) : null}
             </Details>
+            </SectionFiche>
+            <SectionFiche cle="activite">
+            {/* V13 bloc A : la date de ce qu'affiche la fiche (les votes pour un depute,
+               le repertoire des elus sinon), avec la source. */}
+            {depute
+              ? <DateDonnee quoi="Relevé des votes" date={r.index?.sources?.scrutins?.releve_le} url={r.index?.sources?.scrutins?.url} />
+              : <DateDonnee quoi="Répertoire des élus" date={r.index?.sources?.elus?.maj} url={r.index?.sources?.elus?.url} />}
+
+
+            {/* LA SYNTHESE : ses votes publies les plus recents, par son identifiant (ui/votes-depute.tsx). */}
+            {depute ? (
+              <VotesDepute nom={nom} />
+            ) : (
+              <Text style={TYPO.note}>Cette fonction ne vote pas au Parlement. Repère n'affiche donc aucun vote pour elle.</Text>
+            )}
+
+            <View>
+            {/* 15/12/2026 (porteur, phase 1.1 du V8) : ses questions écrites, par l'identifiant de l'Assemblée. Fermé : l'index
+                n'est demandé qu'à l'ouverture. */}
+            {depute && refDepute ? (
+              <Details titre="Questions écrites au Gouvernement">
+                <QuestionsDepute refDepute={refDepute} nom={nomVu} />
+              </Details>
+            ) : null}
+
+            {depute && refDepute ? (
+              <Details titre="Rapports de commission">
+                <RapportsDepute refDepute={refDepute} nom={nomVu} />
+              </Details>
+            ) : null}
+
             </View>
-            {/* NIVEAU 3 (« Tout voir ») : méthode, dates de relevé, source officielle. */}
-            <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nomVu} : méthode, sources, lien officiel`}
-              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-              <Text style={TYPO.note}>Tout voir : méthode et sources</Text>
-            </Pressable>
+            </SectionFiche>
+            </>} cote={<>
+            {/* V30 bloc 4 : signaler une erreur, avec la fiche et son texte pré-remplis. */}
+            {/* 07/11/2026 : le contact et le crédit de la photo, en bas. Le crédit reste VISIBLE
+                (D27 et licence CC BY-SA : auteur, licence et source affichés) ; le contact passe
+                dans l'accordéon. */}
+            <VoirAussi suites={depute ? [
+              groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
+              { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
+              { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
+            ] : [
+              estMaire && { icone: "wallet-outline", texte: `Le budget ${de(r.d.nomCommune)}`, aller: () => router.push({ pathname: "/finances", params: { detail: "1" } }) },
+              estMaire && { icone: "document-text-outline", texte: `Les délibérations ${de(r.d.nomCommune)}`, aller: () => router.push("/deliberations") },
+              { icone: "git-branch-outline", texte: `Qui décide quoi pour ${r.d.nomCommune}`, aller: () => router.push({ pathname: "/qui-decide", params: echelon ? { niveau: echelon } : {} }) },
+            ]} />
+
+            <SectionFiche cle="verifier">
             <ModaleExhaustif titre={`Fiche ${de(nomVu)}`} visible={tout} onFermer={() => setTout(false)} sections={[
               { titre: "Comment Repère compte les votes", contenu: depute
                   ? `Repère prend les votes publiés par l'Assemblée nationale où ${nomVu} a une position (pour, contre ou abstention), du plus récent au plus ancien, et affiche d'abord les trois premiers. Les scrutins sans position de ce député ne sont pas comptés.`
@@ -223,34 +245,24 @@ export default function Elu() {
                   : "Aucun lien officiel publié." },
             ]} />
 
-            {/* V30 bloc 4 : signaler une erreur, avec la fiche et son texte pré-remplis. */}
-            {/* 07/11/2026 : le contact et le crédit de la photo, en bas. Le crédit reste VISIBLE
-                (D27 et licence CC BY-SA : auteur, licence et source affichés) ; le contact passe
-                dans l'accordéon. */}
-            <VoirAussi suites={depute ? [
-              groupe !== GROUPE_INCONNU && { icone: "people-circle-outline", texte: `Les députés du groupe ${groupe}`, aller: () => router.push({ pathname: "/groupe", params: { g: groupe } }) },
-              { icone: "people-outline", texte: "Tous les députés", aller: () => router.push({ pathname: "/elus", params: { f: "deputes" } }) },
-              { icone: "business-outline", texte: "Les votes de l'Assemblée nationale", aller: () => router.push("/scrutins") },
-            ] : [
-              estMaire && { icone: "wallet-outline", texte: `Le budget ${de(r.d.nomCommune)}`, aller: () => router.push({ pathname: "/finances", params: { detail: "1" } }) },
-              estMaire && { icone: "document-text-outline", texte: `Les délibérations ${de(r.d.nomCommune)}`, aller: () => router.push("/deliberations") },
-              { icone: "git-branch-outline", texte: `Qui décide quoi pour ${r.d.nomCommune}`, aller: () => router.push({ pathname: "/qui-decide", params: echelon ? { niveau: echelon } : {} }) },
-            ]} />
-
             <Details titre="D'où viennent ces informations">
               <ContacterElu nom={nom} courriel={(p as { courriel?: string | null }).courriel ?? null} lienSource={lienElus}
                 sourceNom="Répertoire national des élus" />
               <PastilleSource source={srcElus(r.srcElus ?? null)} />
+            {/* NIVEAU 3 (« Tout voir ») : méthode, dates de relevé, source officielle. */}
+            <Pressable onPress={() => setTout(true)} accessibilityRole="button" accessibilityLabel={`Tout voir sur ${nomVu} : méthode, sources, lien officiel`}
+              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+              <Text style={TYPO.note}>Tout voir : méthode et sources</Text>
+            </Pressable>
+            {/* 28/12/2026 (porteur) : les deux phrases du pied se déplient ici, mot pour mot. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
+              {!depute || groupe === GROUPE_INCONNU ? <Text style={TYPO.micro}>{PARTI_NON_PUBLIE}</Text> : null}
+              <Text style={TYPO.micro}>Repère n'affiche que les faits de mandat publiés. Le patrimoine des élus, et leur présence ou absence aux séances, ne figurent jamais.</Text>
             </Details>
             <SignalerErreur contexte={`la fiche ${de(nomVu)}`} donnee={[nom, libelleRole, p.institution].filter(Boolean).join(" · ")} />
 
-
-            {/* PIED : le parti en petit. Aucun partage par élu (porteur, 25/12/2026 : « un tract pré-mâché »). */}
-            <View style={{ gap: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, paddingTop: PAS * 3 }}>
-              {!depute || groupe === GROUPE_INCONNU ? <Text style={TYPO.micro}>{PARTI_NON_PUBLIE}</Text> : null}
-              <Text style={TYPO.micro}>Repère n'affiche que les faits de mandat publiés. Le patrimoine des élus, et leur présence ou absence aux séances, ne figurent jamais.</Text>
-              {/* 12/11/2026 (porteur) : plus de carte du dernier vote, elle répétait la première carte de vote. */}
-            </View>
+            </SectionFiche>
+            </>} />
+            </SectionsFiche>
           </Animated.View>
         </Page>
       );

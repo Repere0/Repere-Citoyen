@@ -1,0 +1,54 @@
+{
+  "titre": "L'accessibilité de Repère",
+  "etiquette": "Accessibilité",
+  "description": "Ce qui est vérifié, ce qui ne l'est pas, et ce qui est prévu pour rendre Repère utilisable par tous.",
+  "pied": "Vérifié, non vérifié, prévu",
+  "maj": "2026-12-26",
+  "intro": [
+    "État : non évalué. Aucun audit complet selon le référentiel officiel (RGAA) n'a été fait. Repère n'affirme donc aucun niveau de conformité. Cette déclaration est volontaire."
+  ],
+  "sections": [
+    {
+      "titre": "Vérifié à chaque changement, par des contrôles automatiques",
+      "puces": [
+        "le contraste des textes, en clair et en sombre ;",
+        "la navigation au clavier ;",
+        "un nom pour chaque bouton et chaque lien ;",
+        "des zones tactiles de 44 pixels au moins ;",
+        "le texte agrandi et les écrans étroits ;",
+        "une information jamais portée par la couleur seule."
+      ]
+    },
+    {
+      "titre": "Non vérifié",
+      "puces": [
+        "un parcours complet avec un lecteur d'écran ;",
+        "un essai avec des personnes handicapées ;",
+        "les sites officiels ouverts par un lien, qui ne dépendent pas de Repère."
+      ]
+    },
+    {
+      "titre": "Prévu",
+      "puces": [
+        "2027 : parcours au lecteur d'écran, essais avec des personnes concernées, auto-évaluation publiée ;",
+        "2028 : correction des écarts, audit par un tiers si le budget le permet ;",
+        "2029 : nouvelle évaluation."
+      ],
+      "paragraphes": [
+        "Aucune de ces étapes n'est financée à ce jour. Une étape manquée s'écrira ici."
+      ]
+    },
+    {
+      "titre": "Un obstacle ?",
+      "paragraphes": [
+        "Utilisez « Signaler une erreur », en bas de page, ou écrivez à repere0@protonmail.com. Réponse sous 48 heures."
+      ],
+      "liens": [
+        {
+          "texte": "Comment Repère corrige",
+          "url": "/correction"
+        }
+      ]
+    }
+  ]
+}

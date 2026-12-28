@@ -1,0 +1,85 @@
+{
+  "titre": "Le journal des corrections",
+  "etiquette": "Journal",
+  "description": "Les erreurs de Repère, dites en public : ce qui était faux, combien de temps, ce qui a changé.",
+  "pied": "Ce qui était faux, et ce qui a changé",
+  "maj": "2026-12-26",
+  "intro": [
+    "Repère se trompe parfois. Cette page dit ce qui était faux, combien de temps, et ce qui a changé. Le plus récent d'abord.",
+    "Le journal est tenu depuis le 26 décembre 2026. Les erreurs plus anciennes n'y sont pas toutes."
+  ],
+  "sections": [
+    {
+      "titre": "26 décembre 2026 : des délibérations sans licence déclarée",
+      "paragraphes": [
+        "Depuis le 9 décembre, Repère montrait les délibérations de Lisses et de Nandy, et une partie de celles de Cachan. Ces trois villes les mettent en ligne sans déclarer de licence de réutilisation. Notre règle est de ne publier que des données sous licence déclarée.",
+        "Elles sont retirées. Repère prépare une demande aux trois mairies. Leurs délibérations reviendront le jour où une licence sera déclarée."
+      ]
+    },
+    {
+      "titre": "26 décembre 2026 : le quiz était devenu un jeu",
+      "paragraphes": [
+        "Il donnait des points et des rangs depuis le 13 novembre, et une carte à partager. Notre Manifeste dit le contraire.",
+        "Tout cela est retiré. Le quiz explique chaque réponse et renvoie au texte officiel."
+      ]
+    },
+    {
+      "titre": "26 décembre 2026 : un écran avant l'accueil",
+      "paragraphes": [
+        "Depuis le 2 décembre, Repère demandait un prénom, facultatif, avant de montrer l'accueil. L'accès est promis sans condition.",
+        "L'accueil s'affiche d'abord. Le prénom se donne dans les réglages, si vous le voulez."
+      ]
+    },
+    {
+      "titre": "26 décembre 2026 : les questions écrites absentes",
+      "paragraphes": [
+        "Pendant environ 40 minutes, les questions écrites des députés ont disparu : l'archive officielle était arrivée incomplète.",
+        "Le téléchargement reprend désormais là où il s'est arrêté. À défaut, la dernière version reste en ligne, avec sa date."
+      ]
+    },
+    {
+      "titre": "26 décembre 2026 : des faits choisis à la main",
+      "paragraphes": [
+        "Une page Actualités, et l'ancien site de Repère, montraient des faits choisis à la main. Durée non établie.",
+        "La page est retirée et l'ancienne adresse mène à l'application."
+      ]
+    },
+    {
+      "titre": "25 décembre 2026 : les votes des députés",
+      "paragraphes": [
+        "Pour environ 570 députés sur 574, la fiche disait ne pas retrouver la personne, et un lien ouvrait les votes d'un autre député. Durée non établie.",
+        "Les votes sont cherchés par l'identifiant du député. Les 574 fiches ont été vérifiées une à une."
+      ]
+    },
+    {
+      "titre": "25 décembre 2026 : des photos d'élus",
+      "paragraphes": [
+        "Certaines ne respectaient pas nos critères de neutralité. Durée non établie.",
+        "737 photos relues : 13 remplacées, 13 retirées. Une photo nouvelle attend désormais sa relecture."
+      ]
+    },
+    {
+      "titre": "15 décembre 2026 : une motion de censure mal présentée",
+      "paragraphes": [
+        "Repère écrivait « 166 pour, 0 contre » sans dire le résultat. On pouvait croire la motion adoptée ; elle ne l'était pas. Durée non établie.",
+        "Le résultat publié par l'Assemblée est écrit d'abord. Pour une motion de censure, seuls les votes « pour » sont comptés, et Repère le dit."
+      ]
+    },
+    {
+      "titre": "9 décembre 2026 : deux mises à jour en même temps",
+      "paragraphes": [
+        "Deux collectes se sont chevauchées. Les contrôles ont refusé la publication : aucune donnée fausse n'est partie, mais la mise à jour a pris du retard.",
+        "Une seule collecte tourne à la fois."
+      ]
+    },
+    {
+      "titre": "Une erreur à signaler ?",
+      "liens": [
+        {
+          "texte": "Comment Repère corrige",
+          "url": "/correction"
+        }
+      ]
+    }
+  ]
+}

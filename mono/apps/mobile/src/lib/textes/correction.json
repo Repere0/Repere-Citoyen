@@ -1,0 +1,53 @@
+{
+  "titre": "Corriger une erreur",
+  "etiquette": "Corrections",
+  "description": "Comment Repère corrige une erreur : une réponse sous 48 heures, la même règle pour tous, une trace publique.",
+  "pied": "48 heures, la même règle pour tous",
+  "maj": "2026-12-26",
+  "intro": [
+    "Vous voyez un chiffre, un nom, une date ou un vote faux ? Dites-le. « Signaler une erreur », en bas de page, prépare un message que vous envoyez vous-même. Vous pouvez aussi écrire à repere0@protonmail.com."
+  ],
+  "sections": [
+    {
+      "titre": "Ce que Repère s'engage à faire",
+      "numeros": [
+        "Répondre sous 48 heures.",
+        "Corriger une erreur confirmée dans ce délai. Si le correctif demande plus de temps, retirer la donnée fausse, le dire et donner le lien officiel.",
+        "Appliquer la même règle à tous : élu, parti, commune ou citoyen.",
+        "Écrire chaque correction dans un journal public."
+      ]
+    },
+    {
+      "titre": "Ce que Repère ne fait pas",
+      "puces": [
+        "Retirer un fait public exact parce qu'on le lui demande.",
+        "Corriger une donnée officielle à la main : quand la source se trompe, Repère la prévient et l'écrit."
+      ]
+    },
+    {
+      "titre": "Qui répond",
+      "paragraphes": [
+        "Responsable des corrections : l'éditeur de Repère, à repere0@protonmail.com.",
+        "Cette adresse est temporaire. Une adresse dédiée est prévue en janvier 2027.",
+        "Cet engagement date du 26 décembre 2026. Il n'a pas encore été mis à l'épreuve par un signalement extérieur."
+      ]
+    },
+    {
+      "titre": "Pour aller plus loin",
+      "liens": [
+        {
+          "texte": "Le journal des corrections",
+          "url": "/incidents"
+        },
+        {
+          "texte": "La procédure entière",
+          "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/procedure-correction.md"
+        },
+        {
+          "texte": "Contester une réponse : la règle de décision",
+          "url": "/gouvernance"
+        }
+      ]
+    }
+  ]
+}

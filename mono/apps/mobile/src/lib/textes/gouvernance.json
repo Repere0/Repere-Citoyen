@@ -1,0 +1,67 @@
+{
+  "titre": "Qui décide dans Repère",
+  "etiquette": "Gouvernance",
+  "description": "Qui décide quoi dans Repère, comment contester une décision, et les règles écrites du projet.",
+  "pied": "Une décision se conteste",
+  "maj": "2026-12-26",
+  "intro": [
+    "Repère dit qui décide dans votre commune. Voici qui décide dans Repère, et comment contester."
+  ],
+  "sections": [
+    {
+      "titre": "Qui décide quoi",
+      "puces": [
+        "Corriger une erreur : l'éditeur, sans attendre. Chaque correction va au journal.",
+        "Ajouter une donnée : l'éditeur, si le producteur, la licence et la date sont connus.",
+        "Changer une règle ou un principe : l'éditeur, par une décision écrite, datée et publique.",
+        "Accepter un financement : l'éditeur, par une convention publiée."
+      ]
+    },
+    {
+      "titre": "En cas d'urgence",
+      "paragraphes": [
+        "Une décision urgente peut seulement retirer une donnée douteuse. Elle n'ajoute jamais un contenu."
+      ]
+    },
+    {
+      "titre": "Contester une décision",
+      "numeros": [
+        "Écrivez à repere0@protonmail.com et dites ce que vous contestez.",
+        "L'éditeur répond sous 48 heures, avec la source et la règle appliquée.",
+        "Si le désaccord demeure, un tiers neutre examine les pièces et rend un avis écrit.",
+        "Repère publie cet avis. S'il ne le suit pas, il publie aussi pourquoi."
+      ]
+    },
+    {
+      "titre": "Le tiers neutre n'est pas encore désigné",
+      "paragraphes": [
+        "Il n'aura ni mandat électif, ni fonction dans un parti ou une campagne, ni lien d'argent avec Repère. Son nom ou sa fonction sera écrit ici. D'ici là, ce recours n'existe pas."
+      ]
+    },
+    {
+      "titre": "Les règles écrites",
+      "liens": [
+        {
+          "texte": "Corriger une erreur",
+          "url": "/correction"
+        },
+        {
+          "texte": "Le journal des corrections",
+          "url": "/incidents"
+        },
+        {
+          "texte": "L'accessibilité de Repère",
+          "url": "/accessibilite"
+        },
+        {
+          "texte": "Le modèle de convention avec un bailleur",
+          "url": "/convention"
+        },
+        {
+          "texte": "La règle de décision entière",
+          "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/regle-decision.md"
+        }
+      ]
+    }
+  ]
+}

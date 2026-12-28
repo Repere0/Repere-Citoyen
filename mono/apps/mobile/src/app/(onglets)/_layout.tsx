@@ -77,6 +77,8 @@ export default function Onglets() {
     <HauteurOnglets.Provider value={BARRE_FLOTTANTE && !bureau ? hauteurBarre + 16 + hauteurInvitation : 0}>
     <View style={{ flex: 1 }}>
     <Tabs
+      /* 28/12/2026 (audit) : « Retour » revient à l'onglet d'où l'on vient. Avant, il ramenait toujours à Ma commune (Finances, « Qui vote ce budget », retour). */
+      backBehavior="fullHistory"
       /* Dashboard desktop (25/11/2026) : sur grand écran, la barre latérale remplace la barre du bas. */
       tabBar={bureau ? () => null : undefined}
       screenOptions={{
