@@ -64,7 +64,8 @@ const jourDe = d => {
 const JOURNAL = { circonscriptions: "circos_min", deputes: "organes_an", scrutins: "scrutins_an" };
 
 /* `lire(fichier)` rend l'objet, ou lève ENOENT. `volume(prefixes)` rend { fichiers, octets }. */
-export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
+/* `schemas` : { famille: { raison, releve } }, les familles refusées par valider-donnees.mjs et reprises de la publication précédente. */
+export function etatDonnees({ lire, volume, journal = null, aujourdhui, schemas = {} }) {
   const essayer = f => { try { return { o: lire(f) }; } catch (e) { return { erreur: e.code === "ENOENT" ? "absente de cette publication" : "fichier illisible" }; } };
   const ix = essayer("index.json");
   const familles = REGISTRE.map(({ cle, nom, de, delai, delai_source = null, sources_multiples, ou }) => {
@@ -87,6 +88,10 @@ export function etatDonnees({ lire, volume, journal = null, aujourdhui }) {
     }
     /* Relevé écrit par le journal de collecte quand le fichier ne le porte pas : seulement si le téléchargement a réussi. */
     if (!f.releve && JOURNAL[cle]) { const j = (journal?.sources || []).find(x => x.cle === JOURNAL[cle]); if (j?.ok) f.releve = jourDe(journal.execute_le); }
+    if (schemas[cle]) {
+      f.schema_fail = true;
+      f.partiels = [...(f.partiels || []), `format inattendu à la dernière collecte : version ${schemas[cle].releve ? `du ${dateFr(jourDe(schemas[cle].releve))}` : "précédente"} gardée`];
+    }
     return f;
   }).map(f => ({ ...f, ...statutFamille(f, aujourdhui) }));
   return { v: 1, genere_le: aujourdhui, familles };
@@ -105,7 +110,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const tous = []; const parcourir = r => { for (const x of fs.readdirSync(path.join(d, r), { withFileTypes: true })) { const c = r ? `${r}/${x.name}` : x.name; if (x.isDirectory()) parcourir(c); else if (c.endsWith(".json")) tous.push([c, fs.statSync(path.join(d, c)).size]); } }; parcourir("");
   const volume = ou => tous.filter(([c]) => ou.some(p => (p.endsWith("/") ? c.startsWith(p) : c === p))).reduce((a, [, n]) => ({ fichiers: a.fichiers + 1, octets: a.octets + n }), { fichiers: 0, octets: 0 });
   let journal = null; try { journal = JSON.parse(fs.readFileSync(path.join(ici, "../../data/journal_collecte.json"), "utf8")); } catch { /* sans journal : la date manque et se dit */ }
-  const e = etatDonnees({ lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, aujourdhui });
+  let schemas = {}; try { schemas = JSON.parse(fs.readFileSync(process.env.REPERE_SCHEMAS, "utf8")); } catch { /* aucun contrôle lancé avant : rien à signaler */ }
+  const e = etatDonnees({ schemas, lire: f => JSON.parse(fs.readFileSync(path.join(d, f), "utf8")), volume, journal, aujourdhui });
   fs.writeFileSync(path.join(d, "etat-donnees.json"), JSON.stringify(e));
   const t = resume(e); console.log(t);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n${t}\n`);
