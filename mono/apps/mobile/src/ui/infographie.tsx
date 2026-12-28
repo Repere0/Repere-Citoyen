@@ -8,17 +8,18 @@
  *
  * Aucun dessin ne range ni ne juge (invariant 3) ; les couleurs sont celles de palette.ts (invariant 7) : la jauge du
  * budget pour les dépenses, des neutres ailleurs. Aucune bibliothèque graphique : des vues, comme le reste de Repère. */
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { couleurs, JAUGE, PAS, POLICE, TYPO } from "../lib/theme";
 import { TRAIT_FORT, rapportContraste } from "../lib/palette";
 import { PastilleSource, type InfoSource } from "./source";
 import { niveauTitre } from "./titre";
 import { Depli } from "./visuels";
+import { Onglets } from "./stitch";
 
-export function Infographie({ titre, phrase, alt, methode, limites, source, testID, children }: {
+export function Infographie({ titre, phrase, alt, methode, limites, source, testID, sous, children }: {
   titre: string; phrase: string; alt: string; methode: string; limites: string; source: InfoSource | null;
-  testID?: string; children: ReactNode;
+  testID?: string; sous?: ReactNode; children: ReactNode;
 }) {
   return (
     <View testID={testID} style={{ gap: PAS * 3 }}>
@@ -28,6 +29,8 @@ export function Infographie({ titre, phrase, alt, methode, limites, source, test
       <View accessible accessibilityRole="image" accessibilityLabel={alt} testID={testID ? `${testID}-dessin` : undefined}>
         {children}
       </View>
+      {/* `sous` : ce qui se touche. Hors de l'image, sinon un lecteur d'écran ne l'atteint pas. */}
+      {sous}
       {/* 16/12/2026 (porteur, chantier 2) : la méthode et les limites ne font plus un pavé sous le dessin. À l'écran : la
           phrase, le dessin, sa légende et la source ; le reste se déplie. */}
       <Depli titre="Comprendre ce graphique : sources et méthode">
@@ -131,6 +134,33 @@ export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; a
           <View style={{ width: 14, borderTopWidth: 2, borderColor: couleurs.encre }} />
           <Text testID="mediane-valeur" style={[TYPO.micro, { flexShrink: 1 }]}>{derniere ? `Médiane des communes de sa taille : ${euros(derniere.mediane as number)} par habitant en ${derniere.an}` : "Médiane des communes de sa taille"}</Text>
         </View>
+      </View>
+    </View>
+  );
+}
+
+/* LE DÉTAIL D'UNE ANNÉE (porteur, 27/12/2026) : les mêmes montants que les colonnes, écrits. Un appui sur une année change le panneau, rien ne flotte
+   au-dessus du dessin. Seules les années dessinées ont leur pilule ; la dernière est ouverte d'emblée. */
+export function DetailAnnee({ barres }: { barres: Barre[] }) {
+  const [an, setAn] = useState(barres[barres.length - 1].an);
+  const b = barres.find(x => x.an === an) ?? barres[barres.length - 1];
+  const lignes: [string, number, string][] = [["Salaires", b.salaires, JAUGE.salaires], ["Investissement", b.investissement, JAUGE.investissement], ["Autres dépenses", b.autres, JAUGE.autres]];
+  return (
+    <View testID="detail-annee" style={{ gap: PAS * 2 }}>
+      <Onglets testID="detail-annee-pilules" etiquette="Choisir une année" valeurs={barres.map(x => ({ cle: x.an, texte: x.an }))} actif={b.an} choisir={setAn} />
+      <View testID="detail-annee-panneau" accessibilityLiveRegion="polite" style={{ gap: PAS }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", gap: PAS * 2 }}>
+          <Text style={[TYPO.corps, { flexShrink: 1, fontFamily: POLICE.titre }]}>{`Détail pour ${b.an}`}</Text>
+          <Text style={[TYPO.corps, { fontFamily: POLICE.titre, fontVariant: ["tabular-nums"] }]}>{euros(b.total)}</Text>
+        </View>
+        {lignes.map(([libelle, v, fond]) => (
+          <View key={libelle} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
+            <View style={[{ width: 10, height: 10, borderRadius: 2, backgroundColor: fond }, trait(fond)]} />
+            <Text style={[TYPO.note, { flex: 1, color: couleurs.encre }]}>{libelle}</Text>
+            <Text style={[TYPO.note, { color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{euros(v)}</Text>
+          </View>
+        ))}
+        <Text style={TYPO.micro}>{`Par habitant.${b.mediane !== null ? ` Médiane des communes de sa taille : ${euros(b.mediane)}.` : ""}`}</Text>
       </View>
     </View>
   );

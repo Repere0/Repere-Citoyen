@@ -50,7 +50,7 @@ import { niveauTitre } from "../ui/titre";
 import { useMeta } from "../lib/meta";
 import { ouvrirLien } from "../lib/ouvrir-lien";
 import { de, que, mentionPopulationComptes, cascadeBudget, evolutionEmpilee } from "@repere/core";
-import { CascadeBudget, EvolutionEmpilee, Infographie } from "./infographie";
+import { CascadeBudget, DetailAnnee, EvolutionEmpilee, Infographie } from "./infographie";
 import { chargerAgregatsRegionaux } from "../lib/donnees";
 import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
@@ -103,7 +103,7 @@ function EvolutionBudget({ fiche, index, dep, insee, nom, source }: { fiche: unk
         alt={`Dépenses par habitant ${de(nom)}, par exercice : ${e.barres.map(b => `${b.an} : ${b.total} € (salaires ${b.salaires} €, investissement ${b.investissement} €, autres ${b.autres} €${b.mediane !== null ? `, médiane des communes de sa taille ${b.mediane} €` : ""})`).join(" ; ")}.`}
         methode="montants par habitant publiés par l'OFGL ; « autres dépenses », la variation et la médiane des communes d'Île-de-France de la même strate de population (DGCL) sont des calculs de Repère, aucune commune n'est rangée."
         limites={`seuls les exercices publiés et complets sont dessinés${e.absentes.length ? ` (${e.absentes.join(" et ")} : comptes non publiés dans Repère, la ligne n'est pas continue)` : ""}${e.incomplets.length ? ` ; ${e.incomplets.join(" et ")} : publié sans toutes les lignes (salaires, investissement), pas de colonne` : ""} ; les montants ne sont pas corrigés de l'inflation.`}
-        source={source}>
+        source={source} sous={<DetailAnnee key={insee} barres={e.barres} />}>
         <EvolutionEmpilee barres={e.barres} absentes={e.absentes} />
       </Infographie>
     </Carte>
