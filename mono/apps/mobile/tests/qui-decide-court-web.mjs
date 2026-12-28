@@ -31,7 +31,16 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
        empêche seulement de revenir en arrière ; elle ne dit PAS que le plafond est tenu. */
     /* 23/12/2026 (ADR 0030) : sans le grand dessin, 1 875 px ; le plafond de l'ADR 0025 est de nouveau tenu. */
     /* 27/12/2026 (porteur, « réduire le scrolling ») : préfet et conseil municipal repliés, compétences en une phrase. */
-    verifier(h <= 1750, `${plateforme} : Qui décide tient sous 1 750 px (${h} px ; plafond ADR 0025 : 2 110 px)`);
+    /* 28/12/2026 (porteur) : 1 900 px. La ligne « Tous les élus, Assemblée, Sénat » ajoute 62 px. Mesuré à 390 px sur les 1 266 communes,
+       données réelles du 28/12 : 1 881 px au plus (Saint-Germain-en-Laye), Melun 1 812 px. La commune la plus haute est donc mesurée ici aussi :
+       la hauteur vient des noms qui passent à la ligne, pas du nombre d'élus. */
+    verifier(h > 900 && h <= 1900, `${plateforme} : Qui décide tient sous 1 900 px à Melun (${h} px ; plafond ADR 0025 : 2 110 px)`);
+    const haute = await ctx.newPage();
+    await haute.addInitScript(() => localStorage.setItem("repere.departement", JSON.stringify({ d: "78", c: "78551" })));
+    await haute.goto(BASE + "/qui-decide", { waitUntil: "networkidle" }); await haute.waitForTimeout(3500);
+    const hh = await hauteur(haute), nomme = await haute.title();
+    verifier(/Saint-Germain-en-Laye/.test(nomme) && hh > 900 && hh <= 1900, `${plateforme} : et à la commune la plus haute mesurée (${nomme}, ${hh} px)`);
+    await haute.close();
     await page.getByRole("button", { name: /^L'État : préfet de région\. / }).click(); await page.waitForTimeout(400);
     /* Le préfet de région tient sur une ligne (porteur, 15/12/2026, 23 h 48) : la ligne qui ouvre sa fiche porte son nom
        et son titre, et ne dépasse pas une cible tactile ; du haut du bloc (étiquette comprise) au bas de « Source et

@@ -57,6 +57,7 @@ try {
   await page.waitForTimeout(800);
   t = await texte();
   verifier(t.includes("Aucun résultat pour « zzqxw ».") && t.includes("Voir toutes les communes"), "état vide : phrase exacte + « Voir toutes les communes »");
+  verifier(t.includes("ne couvre pas encore tous les élus") && !t.includes("Vérifiez l'orthographe"), "état vide : il dit ce que la recherche ne couvre pas, sans accuser l'orthographe");
   /* 28/12/2026 : « Aucun résultat » et « Vouliez-vous dire » s'affichaient ensemble. */
   await champ.fill("melum");
   await attendre("Vouliez-vous dire");
