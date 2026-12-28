@@ -1,5 +1,5 @@
 /* UNE LISTE QUI N'EST PAS ARRIVÉE N'EST PAS UNE COMMUNE ABSENTE (22/12/2026, invariant 5). Sur un réseau lent, l'accueil
- * affirmait « Aucune commune d'Île-de-France ne correspond à « bagnolet » » avant d'avoir reçu la liste.
+ * affirmait « Aucune commune trouvée pour « bagnolet » » avant d'avoir reçu la liste.
  * Usage : node apps/mobile/tests/recherche-attente-web.mjs http://localhost:8811 */
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -23,7 +23,7 @@ for (const w of [390, 1440]) for (const mode of ["lent", "panne"]) {
     ok(mode === "lent" ? /La liste des communes se charge/.test(t) : /Réessayer/.test(t), `${w} px, ${mode}, « ${saisie} » : l'écran dit ce qui se passe`);
   }
   if (mode === "lent") { laisser(); ok(await page.getByText("Bagnolet", { exact: true }).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `${w} px : la liste arrivée, Bagnolet est trouvé sans retaper`);
-    await champ.fill("zzzz"); await page.waitForTimeout(500); ok(/Aucune commune d'Île-de-France ne correspond/.test(await vu()), `${w} px : une vraie absence se dit toujours`); }
+    await champ.fill("zzzz"); await page.waitForTimeout(500); ok(/Aucune commune trouvée/.test(await vu()), `${w} px : une vraie absence se dit toujours`); }
   await ctx.close();
 }
 await nav.close();

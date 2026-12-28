@@ -234,7 +234,7 @@ export default function Recherche() {
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
-    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length === 0;
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -278,7 +278,9 @@ export default function Recherche() {
 
       {resultats !== null && rien && tousCharges ? (
         <View style={{ gap: PAS * 2 }}>
-          <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`} action="Voir toutes les communes" onAction={voirToutes} />
+          <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`}
+            corps={filtre.trim() && !theme ? "Vérifiez l'orthographe. Repère couvre l'Île-de-France en bêta : les communes des autres régions n'y sont pas encore." : undefined}
+            action="Voir toutes les communes" onAction={voirToutes} />
           {pannes ? <Text style={TYPO.note}>Une source n'a pas répondu (voir plus haut) : ce résultat peut être incomplet.</Text> : null}
         </View>
       ) : null}

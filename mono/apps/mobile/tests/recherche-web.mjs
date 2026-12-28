@@ -57,6 +57,11 @@ try {
   await page.waitForTimeout(800);
   t = await texte();
   verifier(t.includes("Aucun résultat pour « zzqxw ».") && t.includes("Voir toutes les communes"), "état vide : phrase exacte + « Voir toutes les communes »");
+  /* 28/12/2026 : « Aucun résultat » et « Vouliez-vous dire » s'affichaient ensemble. */
+  await champ.fill("melum");
+  await attendre("Vouliez-vous dire");
+  t = await texte();
+  verifier(t.includes("Vouliez-vous dire") && !t.includes("Aucun résultat pour"), "faute de frappe : la suggestion, sans « Aucun résultat » au-dessus");
 
   await champ.fill("Breton");
   await attendre("Xavier Breton");

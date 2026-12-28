@@ -21,13 +21,19 @@ let t = await taper("st denis");
 ok(/Saint-Denis/.test(t), "« st denis » trouve Saint-Denis");
 t = await taper("melum");
 ok(/Vouliez-vous dire/.test(t) && /Melun/.test(t), "« melum » propose Melun");
-ok(!/Aucune commune d'Île-de-France ne correspond/.test(t), "pas de « aucune commune » quand une suggestion existe");
+ok(!/Aucune commune trouvée/.test(t), "pas de « aucune commune » quand une suggestion existe");
 await page.getByRole("button", { name: /^Melun$/ }).first().click(); await page.waitForTimeout(900);
 ok((await champ.inputValue()) === "Melun", "toucher la suggestion la met dans le champ, sans choisir la commune à la place du lecteur");
 t = await taper("xqzvw");
-ok(/Aucune commune d'Île-de-France ne correspond/.test(t) && !/Vouliez-vous dire/.test(t), "un texte sans rapport ne propose rien");
+ok(/Aucune commune trouvée/.test(t) && !/Vouliez-vous dire/.test(t), "un texte sans rapport ne propose rien");
+/* 28/12/2026 (porteur) : sans résultat, le lecteur peut choisir un département ; la liste s'y limite. */
+const deps = page.getByTestId("choix-departement").getByRole("button");
+ok((await deps.count()) >= 1 && (await deps.evaluateAll(b => b.every(x => x.getBoundingClientRect().height >= 44))), `sans résultat : ${await deps.count()} départements proposés, 44 px au moins`);
+await page.getByRole("button", { name: "Seine-et-Marne (77)" }).click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(900);
+t = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+ok(/Seine-et-Marne : \d+ communes, de A à Z/.test(t) && !/Versailles/.test(t), "choisir un département ouvre la liste de ses communes, sans celles des autres");
 t = await taper("77000");
-ok(/code postal/.test(t) && !/ne correspond/.test(t), "un code postal sans fichier le dit, sans prétendre qu'aucune commune n'existe");
+ok(/code postal/.test(t) && !/ne correspond|Aucune commune trouvée/.test(t), "un code postal sans fichier le dit, sans prétendre qu'aucune commune n'existe");
 /* 12/11/2026 (roadmap bêta) : avec le fichier des codes postaux (ici une donnée d'essai, servie à la place du fichier
    absent), « 77000 » trouve Melun, et un code inconnu le dit sans prétendre que la recherche est indisponible. */
 const page2 = await (await nav.newContext({ viewport: { width: 390, height: 844 } })).newPage();
