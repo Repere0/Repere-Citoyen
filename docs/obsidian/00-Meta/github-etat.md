@@ -9,7 +9,9 @@ genere: true
 
 ### PR ouvertes
 
-- (rien)
+- [#327](https://github.com/Repere0/Repere-Citoyen/pull/327) Budget : le détail de chaque année sous le graphique
+- [#326](https://github.com/Repere0/Repere-Citoyen/pull/326) Recherche de commune : une issue quand rien ne correspond
+- [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
@@ -27,6 +29,11 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`add8744`](https://github.com/Repere0/Repere-Citoyen/commit/add87440a8f3807945458dcbd3ec762d333912e9) 2026-12-28 — Merge pull request #325 from Repere0/fix/dictionnaire-35-mots
+- [`e6751d3`](https://github.com/Repere0/Repere-Citoyen/commit/e6751d39f639638c9852768414b2fff4a515fcaa) 2026-12-28 — Dictionnaire : abstention, la phrase exacte que le parcours vérifie
+- [`10422e3`](https://github.com/Repere0/Repere-Citoyen/commit/10422e38a65cdcbbcf1b1e0db2f2260d5d4d004f) 2026-12-28 — Dictionnaire : « ne voter ni pour ni contre », la formule attendue par le parcours hémicycle
+- [`7c95b53`](https://github.com/Repere0/Repere-Citoyen/commit/7c95b53220d930ed40b85c7e267d924451c0fb88) 2026-12-28 — Dictionnaire : les 108 mots ont une source officielle, même règle pour les treize sigles de partis et de groupes, sans date de création
+- [`ba2de03`](https://github.com/Repere0/Repere-Citoyen/commit/ba2de03223bebf3db3a58f3017df38baa89c52cd) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`be8fc0c`](https://github.com/Repere0/Repere-Citoyen/commit/be8fc0c05017c35cb3f357d228b73017042d25e8) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
 - [`4f2e9e1`](https://github.com/Repere0/Repere-Citoyen/commit/4f2e9e1fe92a241ebf652819709a8a616c23bde9) 2026-12-27 — Merge pull request #323 from Repere0/fix/dictionnaire-sources
 - [`cab4775`](https://github.com/Repere0/Repere-Citoyen/commit/cab477583c7697b7faad505aa8121a2d25cf9419) 2026-12-27 — Fusion de main
@@ -37,9 +44,4 @@ genere: true
 - [`f9fa400`](https://github.com/Repere0/Repere-Citoyen/commit/f9fa40010a138d94a92125549959acae85432269) 2026-12-27 — Intercommunalité : définition raccourcie, l'accueil ordinateur tient sans défilement ; Qui décide sous 1 750 px
 - [`007542a`](https://github.com/Repere0/Repere-Citoyen/commit/007542ab68614078d3ea5975bc15d2fe9000f3cc) 2026-12-27 — Test : import manquant
 - [`c2c2760`](https://github.com/Repere0/Repere-Citoyen/commit/c2c2760d06f0cf0f0291c4db49ca123e6ff2b78c) 2026-12-27 — Thème automatique, une seule action principale sur ordinateur, trois questions sur Budget et Qui décide
-- [`9980d00`](https://github.com/Repere0/Repere-Citoyen/commit/9980d00b88f0c51b86e6f7538269a81a0390e2cb) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
-- [`5ec92f2`](https://github.com/Repere0/Repere-Citoyen/commit/5ec92f220ea26ff5c47c21ad44082088d6ce2afe) 2026-12-27 — Merge pull request #321 from Repere0/fix/titre-vote
-- [`b82fe3a`](https://github.com/Repere0/Repere-Citoyen/commit/b82fe3a89275072582ced18c19fe978ccb8b8778) 2026-12-27 — Titre d'onglet du vote : « Dernier vote à l'Assemblée », sans genre
-- [`f9e73bd`](https://github.com/Repere0/Repere-Citoyen/commit/f9e73bd6df367b2d18e267cde909545078926c9d) 2026-12-27 — Coffre Obsidian : synchro du 27/12/2026
-- [`355875b`](https://github.com/Repere0/Repere-Citoyen/commit/355875b7d41b14197cc7712a3fa377eca38d76d0) 2026-12-27 — Merge pull request #320 from Repere0/polish/dessins-et-reglages
 
