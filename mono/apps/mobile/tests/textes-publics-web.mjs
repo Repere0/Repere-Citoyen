@@ -24,11 +24,16 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
     for (const n of w >= 1024 ? ["Nos règles", "Corrections", "Journal des erreurs", "Accessibilité", "Financement", "Kit média"] : ["Nos règles"]) ok(await l.getByRole("link", { name: n, exact: true }).count() === 1, `${t} : pied de page, « ${n} »`);
     const hauteur = (await l.boundingBox())?.height ?? 999; ok(hauteur <= (w >= 1024 ? 50 : 100), `${t} : les liens du pied tiennent (${Math.round(hauteur)} px)`); }
   /* 29/12/2026 : le kit média, ses chiffres datés, et six liens internes qui s'ouvrent. */
-  for (const [nom, u] of [["Le Manifeste", "/manifeste"], ["Nos refus", "/charte-de-refus"], ["Neutralité 2027", "/neutralite-2027"], ["Les sources et leurs licences", "/sources"], ["La couverture des données", "/donnees-etat"], ["Le journal des corrections", "/incidents"]]) {
+  for (const [nom, u] of [["Le Manifeste", "/manifeste"], ["Nos refus", "/charte-de-refus"], ["Neutralité 2027", "/neutralite-2027"], ["La couverture des données", "/donnees-etat"], ["Le journal des corrections", "/incidents"]]) {
     await a("/kit-media"); const k = page.getByTestId("texte-kit-media");
     if (u === "/manifeste") { ok(/au 29 décembre 2026[\s\S]*1 266 communes/.test(await k.innerText()), `${t} : le kit média ouvre sur des chiffres datés`); if (CAP) await page.screenshot({ path: `${CAP}/kit-media-${w}.png`, fullPage: true }); }
     await k.getByRole("link", { name: nom }).first().click(); await page.waitForTimeout(700); ok(new URL(page.url()).pathname === u, `${t} : le kit média mène à ${u}`);
   }
+  /* Un lecteur venu du kit n'a pas choisi de commune : « Sources » lui répondrait « Aucune commune n'est choisie ». Le lien mène à la liste publique ; les autres pages s'ouvrent. */
+  { const neuf = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" }), q = await neuf.newPage(); await q.goto(BASE + "/kit-media", { waitUntil: "networkidle" });
+    ok(await q.getByRole("link", { name: /Les sources et leurs licences/ }).count() === 1, `${t} : le kit donne la liste des sources`);
+    for (const u of ["/donnees-etat", "/incidents", "/manifeste", "/neutralite-2027"]) { await q.goto(BASE + u, { waitUntil: "networkidle" }); await q.waitForTimeout(900); ok(!/Aucune commune n'est choisie/.test(await q.locator("body").innerText()), `${t} : ${u} s'ouvre sans commune choisie`); }
+    await neuf.close(); }
   await a("/neutralite-2027"); const n = await page.getByTestId("texte-neutralite-2027").innerText();
   ok(/Ce que Repère fera[\s\S]*Ce que Repère ne fera jamais[\s\S]*Comment Repère corrige[\s\S]*Si un candidat cite Repère/.test(n), `${t} : l'engagement de neutralité, en entier`);
   await a("/charte-de-refus"); await page.getByRole("button", { name: /^Un point de plus/ }).click(); await page.waitForTimeout(300); const c = await page.getByTestId("texte-charte-de-refus").innerText();

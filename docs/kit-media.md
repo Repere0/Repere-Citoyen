@@ -62,7 +62,7 @@ repere0@protonmail.com. Cette adresse est temporaire. Repère ne commente ni un 
 - [Le Manifeste](https://repere-enq.pages.dev/manifeste)
 - [Nos refus](https://repere-enq.pages.dev/charte-de-refus)
 - [Neutralité 2027](https://repere-enq.pages.dev/neutralite-2027)
-- [Les sources et leurs licences](https://repere-enq.pages.dev/sources)
+- [Les sources et leurs licences](https://github.com/Repere0/Repere-Citoyen/blob/main/docs/SOURCES.md)
 - [La couverture des données](https://repere-enq.pages.dev/donnees-etat)
 - [Le journal des corrections](https://repere-enq.pages.dev/incidents)
 

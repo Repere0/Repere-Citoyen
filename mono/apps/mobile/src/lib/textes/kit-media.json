@@ -77,7 +77,7 @@
         { "texte": "Le Manifeste", "url": "/manifeste" },
         { "texte": "Nos refus", "url": "/charte-de-refus" },
         { "texte": "Neutralité 2027", "url": "/neutralite-2027" },
-        { "texte": "Les sources et leurs licences", "url": "/sources" },
+        { "texte": "Les sources et leurs licences", "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/SOURCES.md" },
         { "texte": "La couverture des données", "url": "/donnees-etat" },
         { "texte": "Le journal des corrections", "url": "/incidents" }
       ]
