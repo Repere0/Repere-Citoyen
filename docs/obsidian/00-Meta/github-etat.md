@@ -9,13 +9,13 @@ genere: true
 
 ### PR ouvertes
 
+- [#371](https://github.com/Repere0/Repere-Citoyen/pull/371) Recherche : le clavier du téléphone propose « Rechercher » (19 champs)
 - [#370](https://github.com/Repere0/Repere-Citoyen/pull/370) Accessibilité : un titre de niveau 1 quand aucune commune n'est choisie
 - [#369](https://github.com/Repere0/Repere-Citoyen/pull/369) Calendrier : les dates civiques en tête (zone 1)
 - [#368](https://github.com/Repere0/Repere-Citoyen/pull/368) Dates : plus de « · aujourd'hui » après la date du jour
 - [#366](https://github.com/Repere0/Repere-Citoyen/pull/366) Vote : « Dernière étape publiée : undefined » au téléphone
 - [#365](https://github.com/Repere0/Repere-Citoyen/pull/365) Notes de fin d'année, backlog de janvier, audit de décembre
 - [#363](https://github.com/Repere0/Repere-Citoyen/pull/363) Recherche : un élu par sa fonction, avec ou sans petits mots
-- [#362](https://github.com/Repere0/Repere-Citoyen/pull/362) Précisions en bulles, lot 1 : Candidats et Élections
 - [#361](https://github.com/Repere0/Repere-Citoyen/pull/361) Calendrier : la catégorie réelle, des dates au lieu d'un compte à rebours, le pluriel
 - [#360](https://github.com/Repere0/Repere-Citoyen/pull/360) Participation depuis 1965 : un chiffre, onze colonnes, le titre juste
 - [#359](https://github.com/Repere0/Repere-Citoyen/pull/359) Partage : pendant la fabrication de l'image, l'écran le dit
@@ -42,6 +42,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1efa78f`](https://github.com/Repere0/Repere-Citoyen/commit/1efa78f032b1ccfe1d9b499ad10f3e444d05b36d) 2026-12-29 — Merge pull request #362 from Repere0/precisions/lot-1
+- [`914840f`](https://github.com/Repere0/Repere-Citoyen/commit/914840fd4ba076c02e056824d3eafda5eb85be91) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`c426fef`](https://github.com/Repere0/Repere-Citoyen/commit/c426fefcb9141390962eb1e5c2d7ee7aa7add882) 2026-12-29 — Merge pull request #367 from Repere0/fix/pluriels
 - [`77cc688`](https://github.com/Repere0/Repere-Citoyen/commit/77cc6886d2542280d46b8b4a14cf8e66745b4909) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`fd83636`](https://github.com/Repere0/Repere-Citoyen/commit/fd8363667bf0fdb2ff1ca308763192479ca9aba9) 2026-12-29 — Merge pull request #358 from Repere0/fix/ancre-citation
@@ -55,6 +57,4 @@ genere: true
 - [`0a8ea0e`](https://github.com/Repere0/Repere-Citoyen/commit/0a8ea0eaf38428b7f45704614b4234b4a198a6e8) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`e36e335`](https://github.com/Repere0/Repere-Citoyen/commit/e36e33521b983bffde09a4ce412dc38af7e39a11) 2026-12-29 — Merge pull request #355 from Repere0/fix/dates-votes-tableau
 - [`43d1bbf`](https://github.com/Repere0/Repere-Citoyen/commit/43d1bbfc70044f0cda2ae02ce0da41ddf792222f) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`c7c87ab`](https://github.com/Repere0/Repere-Citoyen/commit/c7c87ab7a0552a0c6fce173ec373fe0c47120901) 2026-12-29 — Merge pull request #354 from Repere0/fix/onglets-scrutins-320
-- [`305f6b7`](https://github.com/Repere0/Repere-Citoyen/commit/305f6b7694367856ad69df9391845f3e2ee94c70) 2026-12-29 — Fiche d'un sénateur : une phrase de synthèse, les responsabilités repliées
 
