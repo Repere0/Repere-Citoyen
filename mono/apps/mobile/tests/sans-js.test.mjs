@@ -155,6 +155,9 @@ test("textes publics : huit principes, treize refus actés, un point de plus dit
      adresse mène à un écran qui existe ; elle ne porte la commune qu'après « # », jamais envoyé au réseau (invariant 2). */
   const citer = k.sections.find(q => q.titre === "Citer Repère").paragraphes.join(" ");
   assert.match(citer, /Exemple : Repère, [^.]*https:\/\/repere-enq\.pages\.dev\/(\w[\w-]*)#[\w-]+, consulté le \d{1,2}(er)? \S+ 20\d\d\. Source du chiffre : /);
+  /* 29/12/2026 (porteur, P7) : l'exemple prend la forme que donne « Copier le lien » (lienDeLaPage : « #melun », le département
+     n'étant ajouté que pour un homonyme), mesurée dans le navigateur sur /finances. */
+  assert.match(citer, /\/finances#melun, /);
   const ecranCite = citer.match(/pages\.dev\/(\w[\w-]*)#/)[1];
   assert.ok(existsSync(new URL(`../src/app/${ecranCite}.tsx`, import.meta.url)) || existsSync(new URL(`../src/app/(onglets)/${ecranCite}.tsx`, import.meta.url)), ecranCite);
   /* Licence (porteur, 29/12/2026) : la même phrase dans le kit, les mentions légales et « À propos ». Les données ne sont jamais relicenciées. */
