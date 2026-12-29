@@ -52,7 +52,7 @@ ok(await page.getByTestId("arrondissement-paris").count() === 0, "hors Paris : p
    (la barre basse et le titre de l'écran le disent) ; à gauche, la commune. Elle doit finir avant le partage. */
 await aller("/finances#meaux");
 const entete = await page.evaluate(() => {
-  const commune = [...document.querySelectorAll('[role="button"]')].filter(e => /^Changer de commune/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
+  const commune = [...document.querySelectorAll('[role="button"]')].filter(e => /changer de commune/i.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
   const partage = [...document.querySelectorAll('[role="button"]')].filter(e => /^Partager/.test(e.getAttribute("aria-label") || "") && e.getBoundingClientRect().top < 70)[0];
   const titre = [...document.querySelectorAll("*")].filter(e => !e.children.length && (e.innerText || "").trim() === "Budget" && e.getBoundingClientRect().top < 70).length;
   return commune && partage ? { fin: Math.round(commune.getBoundingClientRect().right), debut: Math.round(partage.getBoundingClientRect().left), titre } : null;

@@ -94,8 +94,9 @@ export function BandeauSemaine({ insee, dep }: { insee: string | null; dep: stri
   const premier = elements[0];
   return (
     <Pressable testID="bandeau-semaine" onPress={() => router.push("/semaine")} accessibilityRole="button"
-      /* Le nom du bouton porte le titre entier (lecteur d'écran). */
-      accessibilityLabel={`Cette semaine : ${phraseBriefing(elements.length)}${premier ? ` La plus récente : ${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}.` : ""} Ouvrir la liste`}
+      /* Le nom du bouton porte le titre entier (lecteur d'écran). 29/12/2026 (WCAG 2.5.3) : il commence par le texte visible,
+         dans le même ordre, pour la commande vocale ; l'explication suit. */
+      accessibilityLabel={`Cette semaine${elements.length ? ` · ${elements.length} publication${elements.length > 1 ? "s" : ""}` : ""}, ${premier ? `${LIBELLE_SORTE_BRIEFING[premier.sorte]}, ${dateFr(premier.d)} : ${premier.texte}.` : "rien à montrer pour ces 7 derniers jours."} ${phraseBriefing(elements.length)} Ouvrir la liste`}
       style={({ pressed }) => [{ minHeight: CIBLE, justifyContent: "center" }, enfonce(pressed)]}>
       <View style={{ minHeight: 32, paddingVertical: PAS, flexDirection: "row", alignItems: "center", gap: PAS * 2, borderBottomWidth: 1, borderBottomColor: couleurs.trait }}>
         <View style={{ flex: 1, gap: 2 }}>

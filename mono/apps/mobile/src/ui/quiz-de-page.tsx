@@ -53,7 +53,7 @@ export function QuizDePage({ page }: { page: keyof typeof MOTS_DE_PAGE }) {
   const [ouvert, setOuvert] = useState(false);
   return (
     <View testID="quiz-de-page" style={{ gap: PAS * 2 }}>
-      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel="Trois questions sur les mots de cette page"
+      <Pressable onPress={() => setOuvert(o => !o)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert} accessibilityLabel="Trois questions sur cette page (les mots qu'elle emploie)"
         style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
         <Ionicons name="school-outline" size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
         <Text style={[TYPO.reponse, { flex: 1 }]}>Trois questions sur cette page</Text>
