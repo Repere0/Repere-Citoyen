@@ -122,6 +122,7 @@ function Feuille({ rendu, lien, partager, message, enCours }: {
             accessibilityRole={r.mode === "lien" ? "link" : "button"}
             accessibilityLabel={r.mode === "natif" ? "Partager avec une autre application" : `Partager sur ${r.nom}`}
             disabled={enCours && r.mode !== "lien"} accessibilityState={{ disabled: enCours && r.mode !== "lien", busy: enCours && r.mode !== "lien" }}
+            aria-disabled={enCours && r.mode !== "lien"} aria-busy={enCours && r.mode !== "lien"}
             style={({ pressed }) => ({ width: 64, alignItems: "center", gap: PAS * 1, borderRadius: RAYON.bloc - 4, paddingVertical: PAS, ...enfonce(pressed), ...(enCours && r.mode !== "lien" ? { opacity: 0.38 } : {}) })}>
             <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
               <Ionicons name={r.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
