@@ -9,6 +9,17 @@ genere: true
 
 ### PR ouvertes
 
+- [#365](https://github.com/Repere0/Repere-Citoyen/pull/365) Notes de fin d'année, backlog de janvier, audit de décembre
+- [#364](https://github.com/Repere0/Repere-Citoyen/pull/364) Fiche d'un sénateur : une phrase de synthèse, les responsabilités repliées
+- [#363](https://github.com/Repere0/Repere-Citoyen/pull/363) Recherche : un élu par sa fonction, avec ou sans petits mots
+- [#362](https://github.com/Repere0/Repere-Citoyen/pull/362) Précisions en bulles, lot 1 : Candidats et Élections
+- [#361](https://github.com/Repere0/Repere-Citoyen/pull/361) Calendrier : la catégorie réelle, des dates au lieu d'un compte à rebours, le pluriel
+- [#360](https://github.com/Repere0/Repere-Citoyen/pull/360) Participation depuis 1965 : un chiffre, onze colonnes, le titre juste
+- [#359](https://github.com/Repere0/Repere-Citoyen/pull/359) Partage : pendant la fabrication de l'image, l'écran le dit
+- [#358](https://github.com/Repere0/Repere-Citoyen/pull/358) Citer Repère : l'exemple prend la forme du lien copié (#melun)
+- [#357](https://github.com/Repere0/Repere-Citoyen/pull/357) Recherche : deux caractères au moins, sans suggestions du navigateur
+- [#356](https://github.com/Repere0/Repere-Citoyen/pull/356) Contrôle sur appareil : ce que Safari doit vérifier en plus
+- [#355](https://github.com/Repere0/Repere-Citoyen/pull/355) Tableau de bord : la date des derniers votes s'écrit en lettres
 - [#352](https://github.com/Repere0/Repere-Citoyen/pull/352) ADR 0048 (proposée) : la temporalité de la vérité (brouillon)
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
@@ -32,6 +43,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c7c87ab`](https://github.com/Repere0/Repere-Citoyen/commit/c7c87ab7a0552a0c6fce173ec373fe0c47120901) 2026-12-29 — Merge pull request #354 from Repere0/fix/onglets-scrutins-320
+- [`73385f1`](https://github.com/Repere0/Repere-Citoyen/commit/73385f1a3a8644130a13f082f8d433c3e9d7f2ee) 2026-12-29 — Scrutins : « Votes publics » n'est plus coupé à 320 px
+- [`d8aa45f`](https://github.com/Repere0/Repere-Citoyen/commit/d8aa45f48cb6872436ad833948caab919dc0ab06) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`e18f56c`](https://github.com/Repere0/Repere-Citoyen/commit/e18f56cf5e9eb8cdd8b9243faeda20a1c37ce81f) 2026-12-29 — Merge pull request #350 from Repere0/verite/dates-manquantes
 - [`2a4e1e1`](https://github.com/Repere0/Repere-Citoyen/commit/2a4e1e175c5c26d5d1fd574a1dbc2d6c62c1fded) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`9b94522`](https://github.com/Repere0/Repere-Citoyen/commit/9b9452245efeecb8a42d20e47af8b1c9940986c4) 2026-12-29 — Merge pull request #353 from Repere0/accessibilite/annonce-recherche
@@ -44,7 +58,4 @@ genere: true
 - [`967ed7c`](https://github.com/Repere0/Repere-Citoyen/commit/967ed7cf286285c4924f0bfb94043b7f2f9be90b) 2026-12-29 — Merge pull request #345 from Repere0/feat/kit-media
 - [`effba91`](https://github.com/Repere0/Repere-Citoyen/commit/effba91330c0fa0f196ab66f7ddb80e91a38f180) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`986eb8d`](https://github.com/Repere0/Repere-Citoyen/commit/986eb8d8b581a461bf483fbce90a50055372dfab) 2026-12-29 — Collecte du 29/12/2026
-- [`c138de2`](https://github.com/Repere0/Repere-Citoyen/commit/c138de2f0c02e51c52e392e7e6e6e4d9b014f5f0) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`326f457`](https://github.com/Repere0/Repere-Citoyen/commit/326f4570a7f56644ab5e05f6cd4671031b3fe416) 2026-12-29 — Merge pull request #348 from Repere0/accessibilite/evitement-ordinateur
-- [`ef46a3e`](https://github.com/Repere0/Repere-Citoyen/commit/ef46a3ede922797ceee7251d11bf7d883103834b) 2026-12-29 — Merge remote-tracking branch 'origin/main' into accessibilite/evitement-ordinateur
 
