@@ -26,10 +26,11 @@ genere: true
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
 - [#244](https://github.com/Repere0/Repere-Citoyen/issues/244) Accessibilité P4 : couleurs forcées de Windows, à essayer sur une vraie machine
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`f5d5d0e`](https://github.com/Repere0/Repere-Citoyen/commit/f5d5d0e7b64f06a294a1911b1e1dfc0a624e4055) 2026-12-28 — Coffre Obsidian : synchro du 29/12/2026
 - [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
 - [`486940d`](https://github.com/Repere0/Repere-Citoyen/commit/486940d8fb3ab07faae867fd4850400a72ee459c) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`d804a9d`](https://github.com/Repere0/Repere-Citoyen/commit/d804a9df3b3489a52064a245e9b244db94a5f9d1) 2026-12-28 — Merge pull request #342 from Repere0/feat/collecte-cloudflare
@@ -44,5 +45,4 @@ genere: true
 - [`b308e95`](https://github.com/Repere0/Repere-Citoyen/commit/b308e956d1937f4dcfc4bdc67c647969d1dfca12) 2026-12-28 — Merge pull request #337 from Repere0/feat/recherche-elus
 - [`90ae8fd`](https://github.com/Repere0/Repere-Citoyen/commit/90ae8fdc012a51c32f345c02770f75bd1c869718) 2026-12-28 — fix(accueil) : les dons ouvriront quand l'association sera créée, sans délai promis
 - [`5e66916`](https://github.com/Repere0/Repere-Citoyen/commit/5e669166ba0016055b2f82ad7ed27d096dca3886) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`d495c88`](https://github.com/Repere0/Repere-Citoyen/commit/d495c886faab76799ac905b248d1ed8ecfd5f544) 2026-12-28 — Merge pull request #336 from Repere0/fix/petits-fixes-nav
 
