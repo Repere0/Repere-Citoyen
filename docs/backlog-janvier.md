@@ -153,3 +153,10 @@ sur ce blocage (protection voulue de `main`). À trancher en janvier, décision 
 1. **Autoriser ces fichiers dans la liste du bot** (`mono/scripts/garde-commit-bot.mjs`), avec un test de cohérence copie ↔ fichier principal,
    comme dans la #335. Préférable, mais demande un ADR. Chemins concernés : `site_donnees/rne/*.json` et `site_donnees/ofgl/*.json`, rien de plus large.
 2. **Garder la protection** et accepter un arrêt manuel : une PR régénère les copies avec `outils/decouper.py`.
+
+### L. Après le passage à Cloudflare (#342), relevé le 29 décembre
+
+- **Un lien mort** : un PDF de `collectivites-locales.gouv.fr` répond 404. Non bloquant ; le remplacer ou le retirer.
+- **L'application mobile lit encore Netlify**, dont le compte n'a plus de crédits : elle garde les données d'avant. La faire lire Cloudflare.
+- **`deliberations/meta.json` n'est pas copié sur Cloudflare** (`mono/apps/mobile/scripts/miroir-donnees.mjs` ne prend que les fichiers par
+  département). Sans effet sur le site. Mais avec la #334, reprendre cette famille échouerait et arrêterait la chaîne. À copier avant de fusionner la #334.
