@@ -165,3 +165,25 @@ sur ce blocage (protection voulue de `main`). À trancher en janvier, décision 
 - **Portraits des sénateurs** : garder ceux de la veille quand Wikidata échoue (180 perdus le 29/12). `reprendre-publication.mjs` sait le faire pour d'autres
   familles ; ici, exclure d'abord les photos retirées sur demande.
 - **La page « Sources » reste vide sans commune choisie** : montrer les sources nationales dans ce cas.
+
+## Ajouté le 29 décembre : audit avant le gel
+
+Fait le 29/12 : HSTS (#347), noms accessibles (#346), « Aller au contenu » (#348), dates des sources (#350), Citer Repère (#351, #358), annonce de la recherche (#353), et les PR #354 à #364 (onglets de `/scrutins`, dates des votes, recherche à deux caractères et par fonction, partage, participation depuis 1965, calendrier, bulles de précisions, fiche d'un sénateur). Compte rendu : `claude/Repere_Crunch_Securite_A11y_29_12_2026.md` et `claude/Repere_File_PR_29_12_2026_soir.md` (projet).
+
+- **Discours publics** : à publier quand les données seront disponibles. Le 29/12, `discours/index.json` répond 404 ; aucune carte avant (décision du porteur).
+- **ADR 0048, temporalité de la vérité** (#352, brouillon) : seuils de fraîcheur par famille, archive mensuelle (périmètre, lieu), identifiant de version, journal des corrections par chiffre. Git garde l'empreinte de chaque fichier publié depuis le 08/12, pas son contenu.
+- **Population** : écrire l'année de référence de l'Insee, une fois établie (absente de nos données).
+- **Bulles de précisions** (porteur, 29/12 : « pour toute l'appli ») : continuer écran par écran avec `ui/precisions`. Restent visibles : réserves de vérité, lignes de source datées, messages d'absence de donnée.
+- **Recherche** : résultats groupés par catégorie (P1.2) ; « sénateur + département » (la liste du Sénat ne donne pas le département) ; « député + commune » (circonscription de chaque commune) ; message « le serveur a répondu » vu en local, à vérifier en production.
+- **Calendrier** : réorganisation en trois zones (à retenir, cette semaine, rendez-vous) ; « · aujourd'hui » après la date du relevé (composant partagé de l'invariant 9).
+- **Ma commune** : replier les sections secondaires (P4.10), si elle n'a pas pu passer avant le gel.
+- **Accessibilité** :
+  - noms accessibles restants (WCAG 2.5.3) ;
+  - règle `region` de l'en-tête du téléphone ;
+  - barre d'onglets à déclarer comme repère « navigation » ;
+  - h1 absent de l'état « aucune commune » ;
+  - test avec VoiceOver ou NVDA réel sur appareil (porteur).
+- **Scrutin inexistant** (`/scrutins?n=999999`) : le dire au lieu d'ouvrir la liste.
+- **Dépendances** : 3 vulnérabilités élevées dans les outils de construction (node-forge, ws, http-cache-semantics), absentes du paquet livré.
+- **Réseau lent** : à mesurer en production (Lighthouse).
+- **Safari** : WebKit n'est pas installé dans le conteneur ; la section « Safari » de `docs/device-test-checklist.md` est à remplir sur appareil (#356).
