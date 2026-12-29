@@ -5,6 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { miroir, FICHIERS, verdictMiroir, photosDuSenat } from "../scripts/miroir-donnees.mjs";
+import { sha256 } from "../../../scripts/empreintes.mjs";
 
 const faux = serveur => async url => {
   const chemin = url.split("/data/")[1];
@@ -192,4 +193,16 @@ test("miroir : une coupure réseau se retente, un 404 jamais, une panne durable 
   /* Site injoignable : les nouvelles tentatives sont comptées pour tout le miroir, sinon 1 200 attentes feraient une heure. */
   let appels = 0; const b = await miroir(mkdtempSync(join(tmpdir(), "miroir-")), { base: "http://x", attente: 0, fetchFn: async () => { appels++; throw new TypeError("fetch failed"); } });
   assert.ok(appels <= b.manquants.length + 20, `${appels} appels pour ${b.manquants.length} fichiers`);
+});
+
+/* 29/12/2026 : `deliberations/meta.json` et trois fichiers de photos étaient publiés par la collecte et jamais pris par la construction, faute d'une ligne dans
+   une liste. La comparaison se fait sur le VRAI manifeste de Git : tout ce que la collecte publie doit arriver, sans liste à tenir. */
+test("miroir : tout ce que la collecte a publié arrive (manifeste de Git, fichier par fichier)", async () => {
+  const publies = Object.keys(JSON.parse(readFileSync(new URL("../../../../data/empreintes-publication.json", import.meta.url), "utf8")).fichiers);
+  assert.ok(publies.length > 1000 && publies.includes("deliberations/meta.json"), `${publies.length} fichiers au manifeste`);
+  const corps = "{}", d = mkdtempSync(join(tmpdir(), "miroir-tout-"));
+  const manifeste = { v: 1, algorithme: "sha256", fichiers: Object.fromEntries(publies.map(f => [f, sha256(corps)])) };
+  const b = await miroir(d, { manifeste, attente: 0, fetchFn: faux(Object.fromEntries(publies.map(f => [f, corps]))) });
+  assert.deepEqual(publies.filter(f => !existsSync(join(d, f))), [], "publiés par la collecte, absents du site");
+  assert.equal(b.alteres.length, 0);
 });
