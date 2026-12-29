@@ -27,10 +27,11 @@ const texte = async (page, id) => (await page.locator(`[data-testid="${id}"]:vis
 for (const [w, h] of [[390, 844], [1440, 900]]) {
   const t = `${w} px`;
   const { ctx, page, erreurs } = await ouvrir(w, h, ["Budget"]);
-  const y = {}; for (const id of ["phrase-calendrier", "titre-a-retenir", "echeances-civiques", "titre-concerne", "titre-rendez-vous", "jour-frise"]) y[id] = await haut(page, id);
+  const y = {}; for (const id of ["titre-a-retenir", "echeances-civiques", "titre-concerne", "titre-rendez-vous", "jour-frise"]) y[id] = await haut(page, id);
   ok(Object.values(y).every(v => v !== null), `${t} : tous les blocs sont là ${JSON.stringify(y)}`);
-  ok(y["titre-a-retenir"] > y["phrase-calendrier"] && y["titre-concerne"] > y["titre-a-retenir"] && y["titre-rendez-vous"] > y["titre-concerne"], `${t} : les trois zones dans l'ordre`);
+  ok(y["titre-concerne"] > y["titre-a-retenir"] && y["titre-rendez-vous"] > y["titre-concerne"], `${t} : les trois zones dans l'ordre`);
   if (w < 1024) ok(y["jour-frise"] > y["titre-rendez-vous"], `${t} : la frise est dans la zone 3`);
+  ok(await page.getByTestId("phrase-calendrier").count() === 0, `${t} : plus de phrase des dates en tête (porteur, 23 h 27)`);
   ok(y["titre-a-retenir"] < h, `${t} : « À retenir maintenant » dans le premier écran (y = ${y["titre-a-retenir"]})`);
   const ech = await texte(page, "carte-echeance"), el = await texte(page, "jalon-election");
   ok(/5 mars 2027/.test(ech) && /inscrire/.test(ech), `${t} : carte de l'échéance (« ${ech} »)`);
