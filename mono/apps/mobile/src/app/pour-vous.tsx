@@ -11,6 +11,7 @@
  *   - « Cette semaine » : les entrées datées de moins de 7 jours ;
  *   - un exercice de comptes n'est pas daté au jour : il n'est jamais « cette semaine » ;
  * *   - rien n'est supprimé : « Voir plus » déroule les anciennes entrées par tranches. */
+import { compte } from "../lib/pluriel";
 import { Pression } from "../ui/pression";
 import { Details } from "../ui/details";
 import { useEffect, useMemo, useState } from "react";
@@ -181,7 +182,7 @@ export default function PourVous() {
               {montrees.map(e => <Ligne key={e.cle} e={e} />)}
               {restantes > 0 ? (
                 <Pressable onPress={() => setTranches(t => t + 1)} accessibilityRole="button"
-                  accessibilityLabel={`Voir plus de publications. ${restantes} restantes.`}
+                  accessibilityLabel={`Voir plus de publications. ${compte(restantes, "restante", "restantes")}.`}
                   style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
                   <Text style={[TYPO.corps, { color: couleurs.lien, fontWeight: "700" }]}>Voir plus ({restantes} de plus)</Text>
                 </Pressable>

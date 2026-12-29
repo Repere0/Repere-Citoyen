@@ -1,5 +1,6 @@
 /* LES RAPPORTS PUBLICS (porteur, 28/12/2026) : le catalogue officiel de vie-publique.fr, par année, du plus récent au plus ancien. Aucun choix de Repère :
  * ni mise en avant, ni résumé. Une année n'est demandée qu'à son ouverture. Même construction que « Travaux du Sénat ». */
+import { compte } from "../lib/pluriel";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -175,7 +176,7 @@ export default function RapportsPublics() {
       ) : null}
       {(!origine || origine === "senat") && ix.deja_senat ? (
         <View testID="renvoi-senat">
-          <LienFleche icone="business-outline" texte={`${nombreFr(ix.deja_senat)} autres dans Travaux du Sénat`} etiquette={`${nombreFr(ix.deja_senat)} autres rapports du Sénat, toutes années : ouvrir Travaux du Sénat`} onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
+          <LienFleche icone="business-outline" texte={`${compte(ix.deja_senat, "autre", "autres", nombreFr)} dans Travaux du Sénat`} etiquette={`${compte(ix.deja_senat, "autre rapport", "autres rapports", nombreFr)} du Sénat, toutes années : ouvrir Travaux du Sénat`} onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
         </View>
       ) : null}
       <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 8 } : undefined}>
