@@ -50,7 +50,8 @@ try {
   verifier(n === 162, `calcul attendu : ${n} jours entre le 31/10/2026 et le 11/04/2027`);
   /* 01/12/2026 (porteur, accueil en 2 écrans) : la carte du rappel a quitté l'accueil d'une commune ; le rappel vit dans
      le lien « Présidentielle 2027 » d'« Aller plus loin », sous la même règle (180 jours, lib/elections.ts). */
-  verifier(a.texte.includes(`Présidentielle 2027 · dans ${n} jours`), `31/10/2026 : « Présidentielle 2027 · dans ${n} jours »`);
+  /* 29/12/2026 (porteur) : plus de compte à rebours ; la date du premier tour, en lettres. */
+  verifier(a.texte.includes("Présidentielle 2027 · 11 avril 2027") && !/Présidentielle 2027 · dans/.test(a.texte), `31/10/2026 : « Présidentielle 2027 · 11 avril 2027 », sans compte à rebours`);
   verifier(a.erreurs.length === 0, "31/10/2026 : aucune erreur JavaScript");
   await a.contexte.close();
 
