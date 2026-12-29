@@ -31,6 +31,8 @@ import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+/* Lu par un lecteur d'écran, invisible à l'œil : hors du cadre, sans opacité nulle ni « display: none ». */
+const HORS_ECRAN = { position: "absolute", width: 1, height: 1, overflow: "hidden", left: -10000, top: 0 } as const;
 import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { pagesPour } from "../lib/pages";
@@ -267,6 +269,11 @@ export default function Recherche() {
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
     + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
+  /* WCAG 4.1.3 (crunch du 29/12/2026) : un lecteur d'écran n'entendait que « Aucun résultat » ; quand la recherche trouvait,
+     rien n'était annoncé. Le total est dit par une ligne de statut toujours présente (une région créée avec son contenu
+     n'est souvent pas lue). Hors écran, pas cachée : elle reste dans l'arbre d'accessibilité. */
+  const total = resultats === null ? 0 : pages.length + resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -297,6 +304,9 @@ export default function Recherche() {
 
       {/* Bench du 08/12/2026 : l'aide restait affichée pendant la saisie. Elle disparaît au premier caractère ; tant que
           les fichiers arrivent, « Recherche… » le dit, plutôt qu'un écran muet ou une aide hors de propos. */}
+      <Text testID="annonce-recherche" accessibilityLiveRegion="polite" style={HORS_ECRAN}>
+        {total > 0 && filtre.trim() ? `${total} résultat${total > 1 ? "s" : ""} pour « ${filtre.trim()} ».` : ""}
+      </Text>
       {resultats !== null && rien && !tousCharges ? (
         <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="recherche-en-cours">Recherche…</Text>
       ) : null}
