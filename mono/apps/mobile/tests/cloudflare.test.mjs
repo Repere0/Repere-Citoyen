@@ -44,6 +44,8 @@ test("sécurité : CSP stricte (aucun unsafe pour les scripts, empreinte du scri
   assert.match(csp, /frame-ancestors 'none'/);
   assert.match(csp, /connect-src 'self'(;|$)/, "les données viennent du même hôte, rien d'autre (invariant 2)");
   assert.match(t, /X-Frame-Options: DENY/);
+  /* 29/12/2026 : HSTS sur toutes les réponses (mesuré absent en production) ; jamais preload, le domaine n'est pas à Repère. */
+  assert.match(t, /Strict-Transport-Security: max-age=31536000\n/); assert.doesNotMatch(t, /preload|includeSubDomains/);
   assert.match(t, /Referrer-Policy: no-referrer/);
   assert.match(t, /^\/\*$/m, "les en-têtes de sécurité valent pour toutes les adresses");
 });

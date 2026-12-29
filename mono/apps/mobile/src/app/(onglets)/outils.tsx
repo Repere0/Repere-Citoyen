@@ -184,7 +184,7 @@ export default function Outils() {
           const on = theme === t;
           return (
             <Pressable key={t} onPress={() => setTheme(on ? null : t)} testID={`theme-${t}`} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on}
-              accessibilityLabel={`${t}, ${n} services`}
+              accessibilityLabel={`${t}, ${n} service${n > 1 ? "s" : ""}`}
               style={({ pressed }) => ({ width: bureau ? "100%" : "48%", flexGrow: 1, minHeight: 56, flexDirection: "row", alignItems: "center", gap: PAS * 2,
                 paddingHorizontal: PAS * 3, paddingVertical: PAS * 2, borderRadius: RAYON.bloc, borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait,
                 backgroundColor: (t === PRO ? null : teinteDe(t)) || couleurs.carte, ...enfonce(pressed) })}>

@@ -9,6 +9,7 @@ genere: true
 
 ### PR ouvertes
 
+- [#348](https://github.com/Repere0/Repere-Citoyen/pull/348) Accessibilité (WCAG 2.4.1) : « Aller au contenu » premier arrêt du clavier sur l'ordinateur
 - [#345](https://github.com/Repere0/Repere-Citoyen/pull/345) Kit média : une page publique, chiffres datés et limites
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 - [#339](https://github.com/Repere0/Repere-Citoyen/pull/339) Collecte bloquée depuis #333 : refaire le découpage du RNE
@@ -31,6 +32,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`5c82e84`](https://github.com/Repere0/Repere-Citoyen/commit/5c82e845ddd7bb0c3963c0ee5fa79d4987e5c2b5) 2026-12-29 — Merge pull request #346 from Repere0/accessibilite/noms-visibles
+- [`39acf03`](https://github.com/Repere0/Repere-Citoyen/commit/39acf03ea7c7246a9a5cdbdae745d7a817117de1) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
+- [`897c59e`](https://github.com/Repere0/Repere-Citoyen/commit/897c59e105a731ee05932b5274f649ae888b10e5) 2026-12-29 — Merge pull request #347 from Repere0/securite/hsts
+- [`dffa4c1`](https://github.com/Repere0/Repere-Citoyen/commit/dffa4c1b5bd87b001b178c175567f10682892394) 2026-12-29 — Sécurité : HSTS sur toutes les réponses (S1)
+- [`3eb5f19`](https://github.com/Repere0/Repere-Citoyen/commit/3eb5f1972b5f81c477383530b1b116b964557918) 2026-12-29 — Accessibilité (WCAG 2.5.3) : le nom des boutons commence par leur texte visible
+- [`32b3d99`](https://github.com/Repere0/Repere-Citoyen/commit/32b3d99760da42783c073cca70b194ac81ff46e2) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`dda0525`](https://github.com/Repere0/Repere-Citoyen/commit/dda05255fb8bb9fb8cc19d08a8c5e42fad0406c8) 2026-12-29 — Merge pull request #343 from Repere0/fix/miroir-manifeste-entier
 - [`ec239ba`](https://github.com/Repere0/Repere-Citoyen/commit/ec239ba1e550a5432ce09867700a91afbd39655e) 2026-12-29 — Construction : tout ce que la collecte publie arrive sur le site ; adresse du tableau des compétences
 - [`18d41c5`](https://github.com/Repere0/Repere-Citoyen/commit/18d41c5e4d4ef7fa3b1fd79ab7a95c62a143cead) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
@@ -40,10 +47,4 @@ genere: true
 - [`d804a9d`](https://github.com/Repere0/Repere-Citoyen/commit/d804a9df3b3489a52064a245e9b244db94a5f9d1) 2026-12-28 — Merge pull request #342 from Repere0/feat/collecte-cloudflare
 - [`9587c78`](https://github.com/Repere0/Repere-Citoyen/commit/9587c78343ae9adeb78d83ec5fe804458c603b65) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`2c3eba8`](https://github.com/Repere0/Repere-Citoyen/commit/2c3eba807d1c03ca5234753419474c3253f7fce8) 2026-12-28 — Merge pull request #341 from Repere0/fix/controles-avant-gel
-- [`3803f0c`](https://github.com/Repere0/Repere-Citoyen/commit/3803f0cf4bf29a0f9dfa0aa279ae4ecebb061ddd) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`2786f14`](https://github.com/Repere0/Repere-Citoyen/commit/2786f140d7e2d6600d3abc7c752cfd7cff7113c7) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/collecte-cloudflare
-- [`4496463`](https://github.com/Repere0/Repere-Citoyen/commit/449646317384c422b505fa84f8d29cbcd5621c32) 2026-12-28 — Merge pull request #338 from Repere0/fix/liens-partages-et-404
-- [`fecb867`](https://github.com/Repere0/Repere-Citoyen/commit/fecb867ea8df6f6d09754e6f92157889c9ee3dc4) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`44f31a4`](https://github.com/Repere0/Repere-Citoyen/commit/44f31a429d3692db5c0ab5d0298681558c506208) 2026-12-28 — docs(collecte) : la remise à Cloudflare avancée avant le gel, Netlify n'est pas rechargé
-- [`4aff5d0`](https://github.com/Repere0/Repere-Citoyen/commit/4aff5d06c499c5e0d211d3fb4bb74806f836ccf9) 2026-12-28 — Merge branch 'fix/controles-avant-gel' into feat/collecte-cloudflare
 
