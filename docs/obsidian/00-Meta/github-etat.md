@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#353](https://github.com/Repere0/Repere-Citoyen/pull/353) Accessibilité (WCAG 4.1.3) : la recherche annonce le nombre de résultats
 - [#352](https://github.com/Repere0/Repere-Citoyen/pull/352) ADR 0048 (proposée) : la temporalité de la vérité (brouillon)
 - [#350](https://github.com/Repere0/Repere-Citoyen/pull/350) Temporalité : deux sources affichées sans leur date
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
@@ -34,7 +33,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`9b94522`](https://github.com/Repere0/Repere-Citoyen/commit/9b9452245efeecb8a42d20e47af8b1c9940986c4) 2026-12-29 — Merge pull request #353 from Repere0/accessibilite/annonce-recherche
+- [`a0965fa`](https://github.com/Repere0/Repere-Citoyen/commit/a0965fac003e497a02545bc30c494e18c95a7216) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`1b54a2b`](https://github.com/Repere0/Repere-Citoyen/commit/1b54a2b4cfa50608887b31398a4978ab956000ee) 2026-12-29 — Merge pull request #351 from Repere0/verite/citer-repere
+- [`c7bb610`](https://github.com/Repere0/Repere-Citoyen/commit/c7bb610644be1e16e73fc7490e4c6e38a80d21e6) 2026-12-29 — Accessibilité (WCAG 4.1.3) : la recherche annonce le nombre de résultats
 - [`4f3c505`](https://github.com/Repere0/Repere-Citoyen/commit/4f3c5058043c5d15b340ae37b3106a1e32727f98) 2026-12-29 — Citer Repère : l'adresse de la page, le jour de consultation, un exemple
 - [`10de3ef`](https://github.com/Repere0/Repere-Citoyen/commit/10de3efbd9e1914d99602eefde72c5f6e4371bfb) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`967ed7c`](https://github.com/Repere0/Repere-Citoyen/commit/967ed7cf286285c4924f0bfb94043b7f2f9be90b) 2026-12-29 — Merge pull request #345 from Repere0/feat/kit-media
@@ -46,7 +48,4 @@ genere: true
 - [`5fd1331`](https://github.com/Repere0/Repere-Citoyen/commit/5fd133184601d5f4f5512792b464342b36b35e17) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`5c82e84`](https://github.com/Repere0/Repere-Citoyen/commit/5c82e845ddd7bb0c3963c0ee5fa79d4987e5c2b5) 2026-12-29 — Merge pull request #346 from Repere0/accessibilite/noms-visibles
 - [`39acf03`](https://github.com/Repere0/Repere-Citoyen/commit/39acf03ea7c7246a9a5cdbdae745d7a817117de1) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`897c59e`](https://github.com/Repere0/Repere-Citoyen/commit/897c59e105a731ee05932b5274f649ae888b10e5) 2026-12-29 — Merge pull request #347 from Repere0/securite/hsts
-- [`5aba242`](https://github.com/Repere0/Repere-Citoyen/commit/5aba2423936c4aa560c71082245cf65cfc901ec7) 2026-12-29 — Accessibilité (WCAG 2.4.1) : « Aller au contenu » premier arrêt du clavier sur l'ordinateur
-- [`6a7f63a`](https://github.com/Repere0/Repere-Citoyen/commit/6a7f63a2c9b7ee09e7ebd8fc6c06374faa3f63f2) 2026-12-29 — Licence des textes : CC BY-SA 4.0, écrite dans le kit, les mentions légales et « À propos »
 
