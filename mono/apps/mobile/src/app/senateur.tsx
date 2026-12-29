@@ -95,8 +95,12 @@ export default function FicheSenateur() {
   const titre = civilite === "Mme" ? "Sénatrice" : civilite ? "Sénateur" : "Membre du Sénat";
   const natures = parNature(s.appartenances || []);
   const fonctions = natures.flatMap(g => g.organismes.map((a, i) => ({ a, nature: i ? null : g.nature })));
-  /* Deux visibles au téléphone, les autres à un geste ; toutes dans la colonne de l'ordinateur. */
-  const montrees = bureau || toutesFonctions ? fonctions : fonctions.slice(0, 2);
+  /* 29/12/2026 (porteur, P3.9) : au téléphone, une phrase de synthèse, la liste entière à un geste ; toutes dans la colonne
+     de l'ordinateur. Une seule responsabilité s'affiche telle quelle. */
+  const replie = !bureau && !toutesFonctions && fonctions.length > 1;
+  const montrees = replie ? [] : fonctions;
+  const permanente = natures.find(g => /^Commission permanente/.test(g.nature))?.organismes[0] ?? null;
+  const synthese = `Siège dans ${fonctions.length} organismes du Sénat${permanente ? `, dont ${/^(commission|délégation|mission)/i.test(permanente.organisme) ? "la " : ""}${permanente.organisme.charAt(0).toLowerCase() + permanente.organisme.slice(1)}` : ""}.`;
   const premiereNature = montrees.find(x => x.nature && MOTS_NATURE[x.nature])?.nature ?? null;
   const recents = faitsRecents(fiche.entrees || [], jourParis(new Date()));
   /* 2. CE QU'IL OU ELLE FAIT AUJOURD'HUI : la phrase, puis les responsabilités rangées par nature, telles que le Sénat les publie. */
@@ -117,10 +121,11 @@ export default function FicheSenateur() {
           {nature && nature === premiereNature ? <CeQueCaVeutDire mot={MOTS_NATURE[nature]} /> : null}
         </View>
       ))}
-      {fonctions.length > montrees.length ? (
-        <Pressable onPress={() => setToutesFonctions(true)} accessibilityRole="button" testID="autres-responsabilites"
+      {replie ? <Text style={TYPO.corps} testID="synthese-responsabilites">{synthese}</Text> : null}
+      {replie ? (
+        <Pressable onPress={() => setToutesFonctions(true)} accessibilityRole="button" testID="autres-responsabilites" aria-expanded={false}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-          <Text style={TYPO.lien}>{fonctions.length - montrees.length > 1 ? "Voir ses autres responsabilités" : "Voir son autre responsabilité"}</Text>
+          <Text style={TYPO.lien}>{`Voir les ${fonctions.length} responsabilités`}</Text>
         </Pressable>
       ) : null}
       {!fonctions.length ? <Text style={TYPO.note}>Ses commissions ne figurent pas dans le relevé dont dispose Repère. Sa fiche officielle les indique.</Text> : null}

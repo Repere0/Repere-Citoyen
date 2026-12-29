@@ -201,7 +201,8 @@ const debordeH = page => page.evaluate(() => document.documentElement.scrollWidt
   await page.getByTestId("tete-senateur").waitFor({ timeout: 20000 });
   await page.getByTestId("faits-recents").waitFor({ timeout: 15000 });
   /* 25/12/2026 : quatre temps. Deux responsabilités visibles, les autres à un geste ; cinq faits datés, tous types mêlés. */
-  ok(await page.getByTestId("responsabilite").count() === 2, "téléphone : deux responsabilités visibles");
+  /* 29/12/2026 (porteur, P3.9) : au téléphone, une phrase de synthèse, la liste entière à un geste. */
+  ok(await page.getByTestId("responsabilite").count() === 0 && /^Siège dans 3 organismes du Sénat, dont la commission des finances\.$/i.test((await page.getByTestId("synthese-responsabilites").innerText().catch(() => "")).trim()), `téléphone : une phrase de synthèse, la liste repliée (« ${(await page.getByTestId("synthese-responsabilites").innerText().catch(() => "")).trim()} »)`);
   if (CAP) await page.screenshot({ path: `${CAP}/senateur-haut.png` });
   await page.getByTestId("autres-responsabilites").click();
   ok(await page.getByTestId("responsabilite").count() === 3 && /Commission permanente[\s\S]*Délégation[\s\S]*Mission/i.test(await page.getByTestId("appartenances").innerText()), "les autres se déplient, rangées par nature");
