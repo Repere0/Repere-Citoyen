@@ -85,7 +85,8 @@ export function ChangerCommune() {
     <Pressable
       onPress={() => router.dismissTo("/")}
       accessibilityRole="button"
-      accessibilityLabel={choix?.nom ? `Changer de commune (${choix.nom}) : revenir à l'accueil` : "Changer de commune : revenir à l'accueil"}
+      /* 29/12/2026 (WCAG 2.5.3) : le nom accessible commence par le texte visible (« Melun »), pour la commande vocale. */
+      accessibilityLabel={choix?.nom ? `${choix.nom} : changer de commune (revenir à l'accueil)` : "Changer de commune : revenir à l'accueil"}
       style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, maxWidth: 180, flexDirection: "row", alignItems: "center", gap: 4, paddingLeft: 4, paddingRight: 8, ...enfonce(pressed) })}
     >
       {/* Step Up (25/11/2026, porteur) : la flèche de retour est partout, onglets compris ; ici elle ramène à l'accueil,
