@@ -63,8 +63,8 @@ export function politique(html) {
 /* Le bloc de securite, PARTAGE avec Netlify (mono/scripts/entetes-netlify.mjs, 01/12/2026) : une seule regle pour
    les deux hebergeurs. COOP et CORP (01/12/2026, mega-patch securite) : aucune autre origine ne garde la main sur une
    fenetre de Repere, et aucun site tiers ne peut charger nos fichiers en <img>/<script>. Pas de CORS ouvert : le
-   telephone lit Netlify hors navigateur, l'application web lit sa propre origine. HSTS : inutile sur pages.dev
-   (domaine .dev precharge HSTS), a ajouter le jour du domaine repere-citoyen.fr. */
+   telephone lit Netlify hors navigateur, l'application web lit sa propre origine. HSTS : ecrit depuis le 29/12/2026
+   (un an, sans includeSubDomains ni preload). */
 export function entetesSecurite(html) {
   return [
     "/*",
@@ -75,6 +75,10 @@ export function entetesSecurite(html) {
     "  Cross-Origin-Opener-Policy: same-origin",
     "  Cross-Origin-Resource-Policy: same-origin",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    /* 29/12/2026 (crunch sécurité, S1) : mesuré en production, aucune réponse ne portait HSTS. Le domaine .dev est
+       préchargé (HTTPS imposé par les navigateurs), mais pas netlify.app, ni un futur domaine propre : on l'écrit.
+       Un an, sans includeSubDomains ni preload (le domaine n'est pas à Repère : on n'engage pas ses voisins). */
+    "  Strict-Transport-Security: max-age=31536000",
   ];
 }
 export function entetes(html) {
