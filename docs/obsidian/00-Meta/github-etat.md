@@ -12,15 +12,14 @@ genere: true
 - [#373](https://github.com/Repere0/Repere-Citoyen/pull/373) Sources : les sources nationales s'affichent sans commune choisie
 - [#372](https://github.com/Repere0/Repere-Citoyen/pull/372) Téléphone : les données lues sur Cloudflare, plus sur Netlify
 - [#370](https://github.com/Repere0/Repere-Citoyen/pull/370) Accessibilité : un titre de niveau 1 quand aucune commune n'est choisie
-- [#369](https://github.com/Repere0/Repere-Citoyen/pull/369) Calendrier : les dates civiques en tête (zone 1)
+- [#369](https://github.com/Repere0/Repere-Citoyen/pull/369) Calendrier en trois zones : À retenir maintenant, Ce qui vous concerne, Les rendez-vous
 - [#368](https://github.com/Repere0/Repere-Citoyen/pull/368) Dates : plus de « · aujourd'hui » après la date du jour
 - [#366](https://github.com/Repere0/Repere-Citoyen/pull/366) Vote : « Dernière étape publiée : undefined » au téléphone
 - [#365](https://github.com/Repere0/Repere-Citoyen/pull/365) Notes de fin d'année, backlog de janvier, audit de décembre
 - [#361](https://github.com/Repere0/Repere-Citoyen/pull/361) Calendrier : la catégorie réelle, des dates au lieu d'un compte à rebours, le pluriel
-- [#359](https://github.com/Repere0/Repere-Citoyen/pull/359) Partage : pendant la fabrication de l'image, l'écran le dit
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
-- [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
+- [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel)
 
 ### Issues ouvertes
 
@@ -38,6 +37,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`79e5daa`](https://github.com/Repere0/Repere-Citoyen/commit/79e5daa97c828d7418fe08a4f62dd14eebf02f26) 2026-12-29 — Merge pull request #359 from Repere0/partage/attente-image
+- [`e3826eb`](https://github.com/Repere0/Repere-Citoyen/commit/e3826eb7e60797ab635af9cd507a49717841f123) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`a3db6e3`](https://github.com/Repere0/Repere-Citoyen/commit/a3db6e3a32c3966cd53e3cb145fc5e797562d464) 2026-12-29 — Merge pull request #324 from Repere0/dependabot/github_actions/actions-8fe2a2db83
 - [`6f90e58`](https://github.com/Repere0/Repere-Citoyen/commit/6f90e58c157e0a7044c2e81db8098a8a96112839) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`0ec7dc6`](https://github.com/Repere0/Repere-Citoyen/commit/0ec7dc6127afa52dac2fbeaecfe6765fa2d4d9fc) 2026-12-29 — Merge pull request #352 from Repere0/docs/adr-0048-temporalite
@@ -51,6 +52,4 @@ genere: true
 - [`4c1f86b`](https://github.com/Repere0/Repere-Citoyen/commit/4c1f86b60c233ba45b899195f3f0d3d36299c488) 2026-12-29 — Merge pull request #363 from Repere0/recherche/fonction
 - [`e534db3`](https://github.com/Repere0/Repere-Citoyen/commit/e534db3ee12f21b293b45686e5bd01fa469d9d23) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`1efa78f`](https://github.com/Repere0/Repere-Citoyen/commit/1efa78f032b1ccfe1d9b499ad10f3e444d05b36d) 2026-12-29 — Merge pull request #362 from Repere0/precisions/lot-1
-- [`20c1e0c`](https://github.com/Repere0/Repere-Citoyen/commit/20c1e0cc4b6e1b90b1eac01dc5727ece29c18cdb) 2026-12-29 — Recherche : le clavier du téléphone propose « Rechercher » (19 champs)
-- [`914840f`](https://github.com/Repere0/Repere-Citoyen/commit/914840fd4ba076c02e056824d3eafda5eb85be91) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
