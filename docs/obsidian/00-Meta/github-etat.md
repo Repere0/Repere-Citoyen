@@ -11,7 +11,6 @@ genere: true
 
 - [#373](https://github.com/Repere0/Repere-Citoyen/pull/373) Sources : les sources nationales s'affichent sans commune choisie
 - [#372](https://github.com/Repere0/Repere-Citoyen/pull/372) Téléphone : les données lues sur Cloudflare, plus sur Netlify
-- [#371](https://github.com/Repere0/Repere-Citoyen/pull/371) Recherche : le clavier du téléphone propose « Rechercher » (19 champs)
 - [#370](https://github.com/Repere0/Repere-Citoyen/pull/370) Accessibilité : un titre de niveau 1 quand aucune commune n'est choisie
 - [#369](https://github.com/Repere0/Repere-Citoyen/pull/369) Calendrier : les dates civiques en tête (zone 1)
 - [#368](https://github.com/Repere0/Repere-Citoyen/pull/368) Dates : plus de « · aujourd'hui » après la date du jour
@@ -43,9 +42,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ebf51c2`](https://github.com/Repere0/Repere-Citoyen/commit/ebf51c24c39cd9c0f89d4cfe99d073f28e65c999) 2026-12-29 — Merge pull request #371 from Repere0/fix/champs-recherche
+- [`2efc535`](https://github.com/Repere0/Repere-Citoyen/commit/2efc5350afc10819654aaee7298ce299c5604ab7) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`4c1f86b`](https://github.com/Repere0/Repere-Citoyen/commit/4c1f86b60c233ba45b899195f3f0d3d36299c488) 2026-12-29 — Merge pull request #363 from Repere0/recherche/fonction
 - [`e534db3`](https://github.com/Repere0/Repere-Citoyen/commit/e534db3ee12f21b293b45686e5bd01fa469d9d23) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`1efa78f`](https://github.com/Repere0/Repere-Citoyen/commit/1efa78f032b1ccfe1d9b499ad10f3e444d05b36d) 2026-12-29 — Merge pull request #362 from Repere0/precisions/lot-1
+- [`20c1e0c`](https://github.com/Repere0/Repere-Citoyen/commit/20c1e0cc4b6e1b90b1eac01dc5727ece29c18cdb) 2026-12-29 — Recherche : le clavier du téléphone propose « Rechercher » (19 champs)
 - [`914840f`](https://github.com/Repere0/Repere-Citoyen/commit/914840fd4ba076c02e056824d3eafda5eb85be91) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`c426fef`](https://github.com/Repere0/Repere-Citoyen/commit/c426fefcb9141390962eb1e5c2d7ee7aa7add882) 2026-12-29 — Merge pull request #367 from Repere0/fix/pluriels
 - [`77cc688`](https://github.com/Repere0/Repere-Citoyen/commit/77cc6886d2542280d46b8b4a14cf8e66745b4909) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
@@ -55,7 +57,4 @@ genere: true
 - [`803b122`](https://github.com/Repere0/Repere-Citoyen/commit/803b12268a4577fca2005eef1912bd472adfcf63) 2026-12-29 — Merge pull request #357 from Repere0/recherche/deux-caracteres
 - [`bfa87b7`](https://github.com/Repere0/Repere-Citoyen/commit/bfa87b704a1b2f4059e48bdc21f7073214b4d828) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`acd57de`](https://github.com/Repere0/Repere-Citoyen/commit/acd57de45093366ec5561d8a0e4f9a849c44a83b) 2026-12-29 — Merge pull request #356 from Repere0/docs/safari-complement
-- [`b1c55a5`](https://github.com/Repere0/Repere-Citoyen/commit/b1c55a5a182bddcbf6aef8f6ec1053819c5e0ef9) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`27baff6`](https://github.com/Repere0/Repere-Citoyen/commit/27baff645bab6c4ed1845c1726fa251935df650a) 2026-12-29 — Merge pull request #364 from Repere0/fiche/membre-de
-- [`0a8ea0e`](https://github.com/Repere0/Repere-Citoyen/commit/0a8ea0eaf38428b7f45704614b4234b4a198a6e8) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
