@@ -21,7 +21,6 @@ genere: true
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 - [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
-- [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
@@ -39,6 +38,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`a3db6e3`](https://github.com/Repere0/Repere-Citoyen/commit/a3db6e3a32c3966cd53e3cb145fc5e797562d464) 2026-12-29 — Merge pull request #324 from Repere0/dependabot/github_actions/actions-8fe2a2db83
+- [`6f90e58`](https://github.com/Repere0/Repere-Citoyen/commit/6f90e58c157e0a7044c2e81db8098a8a96112839) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`0ec7dc6`](https://github.com/Repere0/Repere-Citoyen/commit/0ec7dc6127afa52dac2fbeaecfe6765fa2d4d9fc) 2026-12-29 — Merge pull request #352 from Repere0/docs/adr-0048-temporalite
 - [`f5cb2b5`](https://github.com/Repere0/Repere-Citoyen/commit/f5cb2b5a45745524afb3f0df61a527dcb18edd77) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`edf46d6`](https://github.com/Repere0/Repere-Citoyen/commit/edf46d6a9f371c11ed9810172195af00244c0471) 2026-12-29 — Merge pull request #339 from Repere0/fix/collecte-socle-rne
@@ -52,6 +53,4 @@ genere: true
 - [`1efa78f`](https://github.com/Repere0/Repere-Citoyen/commit/1efa78f032b1ccfe1d9b499ad10f3e444d05b36d) 2026-12-29 — Merge pull request #362 from Repere0/precisions/lot-1
 - [`20c1e0c`](https://github.com/Repere0/Repere-Citoyen/commit/20c1e0cc4b6e1b90b1eac01dc5727ece29c18cdb) 2026-12-29 — Recherche : le clavier du téléphone propose « Rechercher » (19 champs)
 - [`914840f`](https://github.com/Repere0/Repere-Citoyen/commit/914840fd4ba076c02e056824d3eafda5eb85be91) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`c426fef`](https://github.com/Repere0/Repere-Citoyen/commit/c426fefcb9141390962eb1e5c2d7ee7aa7add882) 2026-12-29 — Merge pull request #367 from Repere0/fix/pluriels
-- [`77cc688`](https://github.com/Repere0/Repere-Citoyen/commit/77cc6886d2542280d46b8b4a14cf8e66745b4909) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
