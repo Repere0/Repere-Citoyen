@@ -3,7 +3,8 @@
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { LienSortant } from "../lib/composants";
-import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, participationAnnee, TITRE_PASSEES } from "../lib/presidentielles-passees";
+import { dateFr } from "@repere/core";
+import { ANNEES, faitsDuTour, INTRO_PASSEES, METHODE_PASSEES, MODE_PASSEES, participationAnnee, RELEVE_PASSEES, TITRE_PASSEES } from "../lib/presidentielles-passees";
 import { FILET, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { Page, Question } from "../ui/page";
@@ -24,13 +25,15 @@ export default function PresidentiellesPassees() {
               <View key={t.tour} testID="tour" style={{ padding: PAS * 4, gap: PAS, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: FILET.n2, backgroundColor: couleurs.carte }}>
                 <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "Premier tour" : "Second tour"}</Text>
                 {faitsDuTour(t).map(f => <Text key={f} style={TYPO.corps}>{f}</Text>)}
-                <LienSortant url={t.url} texte={`Décision ${t.decision}`} />
+                <LienSortant url={t.url} texte={`Décision ${t.decision} du ${dateFr(t.rendueLe)}`} />
               </View>
             ))}
           </Volet>
         ))}
         </Volets>
-        <Text style={TYPO.note}>{METHODE_PASSEES}</Text>
+        {/* Temporalité (29/12/2026) : la page n'a pas de date de publication (« sansDate ») ; la note dit quand Repère a relevé ces
+            décisions. Dans le même paragraphe que la méthode : plafond de hauteur de la page (hauteurs-web). */}
+        <Text style={TYPO.note} testID="releve-passees">{METHODE_PASSEES} Décisions du Conseil constitutionnel relevées par Repère le {dateFr(RELEVE_PASSEES)}.</Text>
       </View>
     </Page>
   );

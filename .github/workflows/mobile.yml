@@ -347,6 +347,7 @@ jobs:
           p apps/mobile/tests/alertes-web.mjs http://localhost:8811
           p apps/mobile/tests/evitement-bureau-web.mjs http://localhost:8811
           p apps/mobile/tests/noms-visibles-web.mjs http://localhost:8811
+          p apps/mobile/tests/dates-sources-web.mjs http://localhost:8811
           p apps/mobile/tests/navigation-bureau-web.mjs http://localhost:8811
           p apps/mobile/tests/info-bulle-web.mjs http://localhost:8811
           p apps/mobile/tests/explorateur-web.mjs http://localhost:8811
