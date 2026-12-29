@@ -36,6 +36,9 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   ok(/5 mars 2027/.test(ech) && /inscrire/.test(ech), `${t} : carte de l'échéance (« ${ech} »)`);
   ok(/11 avril 2027/.test(el) && /présidentielle/i.test(el), `${t} : carte de la prochaine élection (« ${el} »)`);
   ok(![ech, el].some(x => /\bdans \d+|jours? restants?|J-\d/i.test(x)), `${t} : aucun compte à rebours dans la zone 1`);
+  /* WCAG 2.5.3 : le nom suit l'ordre de ce qui se voit (étiquette, date, fait). */
+  const noms = await page.locator('[data-testid="carte-echeance"]:visible, [data-testid="jalon-election"]:visible').evaluateAll(es => es.map(e => e.getAttribute("aria-label") || ""));
+  ok(noms.length === 2 && /^Prochaine échéance : 5 mars 2027, Dernier jour/.test(noms[0]) && /^Prochaine élection : 11 avril 2027, Élection présidentielle/.test(noms[1]), `${t} : noms des cartes dans l'ordre visible (${noms.join(" | ").slice(0, 160)})`);
   ok(await page.locator('[data-testid="jalon-election"]').count() === 1, `${t} : le jalon n'apparaît qu'une fois (remonté, pas recopié)`);
   const items = await page.locator('[data-testid="concerne-item"]:visible').allInnerTexts();
   ok(items.length === 1 && /Commission des finances/.test(items[0]) && /Budget/.test(items[0]), `${t} : zone 2, le rendez-vous de la semaine sur le thème Budget (${JSON.stringify(items)})`);

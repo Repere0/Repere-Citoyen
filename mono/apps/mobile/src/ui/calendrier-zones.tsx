@@ -25,7 +25,7 @@ function CarteDate({ testID, etiquette, fait, date, icone, onPress, nomLien }: {
   testID: string; etiquette: string; fait: string; date: string; icone: keyof typeof Ionicons.glyphMap; onPress: () => void; nomLien: string;
 }) {
   return (
-    <Pressable testID={testID} onPress={onPress} accessibilityRole="link" accessibilityLabel={`${etiquette} : ${fait}, le ${dateFr(date)}. ${nomLien}`}
+    <Pressable testID={testID} onPress={onPress} accessibilityRole="link" accessibilityLabel={`${etiquette} : ${dateFr(date)}, ${fait}. ${nomLien}`}
       style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte,
         borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
       <View style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: couleurs.encre, alignItems: "center", justifyContent: "center" }}>
