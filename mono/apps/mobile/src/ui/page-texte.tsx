@@ -17,6 +17,8 @@ const INTERNES: Record<string, () => void> = {
   "/correction": () => router.push("/correction"), "/incidents": () => router.push("/incidents"), "/accessibilite": () => router.push("/accessibilite"),
   "/gouvernance": () => router.push("/gouvernance"), "/convention": () => router.push("/convention"),
   "/mentions-legales": () => router.push("/mentions-legales"), "/confidentialite": () => router.push("/confidentialite"),
+  "/kit-media": () => router.push("/kit-media"), "/manifeste": () => router.push("/manifeste"), "/charte-de-refus": () => router.push("/charte-de-refus"), "/neutralite-2027": () => router.push("/neutralite-2027"),
+  "/sources": () => router.push("/sources"), "/donnees-etat": () => router.push("/donnees-etat"),
 };
 
 function Entree({ signe, texte }: { signe: string; texte: string }) {

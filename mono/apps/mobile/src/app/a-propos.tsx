@@ -39,6 +39,7 @@ export default function APropos() {
       ) : (
         <Text style={TYPO.note}>Cette version de Repère n'a pas d'adresse de contact.</Text>
       )}
+      <Bouton texte="Kit média : chiffres, méthode, limites" onPress={() => router.push("/kit-media")} discret />
       <Bouton texte="Politique de confidentialité" onPress={() => router.push("/confidentialite")} discret />
       <LiensTextes />
     </ScrollView>
