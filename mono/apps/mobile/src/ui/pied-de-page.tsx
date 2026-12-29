@@ -28,6 +28,7 @@ export const REGLES_PIED = [
   /* 28/12/2026 (porteur) : elles n'étaient que dans Réglages. Au téléphone, « Nos règles » y mène. */
   { chemin: "/mentions-legales", texte: "Mentions légales", ouvrir: () => router.push("/mentions-legales") },
   { chemin: "/confidentialite", texte: "Confidentialité", ouvrir: () => router.push("/confidentialite") },
+  { chemin: "/kit-media", texte: "Kit média", ouvrir: () => router.push("/kit-media") },
 ];
 export function LiensTextes() {
   const ici = usePathname(), { bureau } = useBureau();

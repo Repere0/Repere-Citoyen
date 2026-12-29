@@ -92,7 +92,7 @@ const FIXES = {
   "/outils": "Démarches", "/demarches": "Démarches de l'État", "/aides-consultations": "Aides et consultations", "/recherche": "Recherche", "/reglages": "Réglages", "/confort-lecture": "Confort de lecture",
   "/quiz": "Quiz", "/explorer": "Explorer", "/deliberations": "Délibérations", "/semaine": "Cette semaine", "/pour-vous": "Pour vous", "/repere-du-jour": "Repère du jour", "/procedure": "Comment une loi devient loi",
   "/senat-travaux": "Travaux du Sénat", "/rapports-publics": "Rapports publics", "/budget-territoire": "Budget du département et de la région", "/donnees-etat": "Couverture des données", "/manifeste": "Manifeste", "/charte-de-refus": "Nos refus", "/neutralite-2027": "Neutralité 2027",
-  "/correction": "Corriger une erreur", "/incidents": "Journal des corrections", "/accessibilite": "Accessibilité", "/gouvernance": "Gouvernance", "/convention": "Convention de financement",
+  "/correction": "Corriger une erreur", "/incidents": "Journal des corrections", "/accessibilite": "Accessibilité", "/gouvernance": "Gouvernance", "/convention": "Convention de financement", "/kit-media": "Kit média",
   "/mentions-legales": "Mentions légales", "/soutenir": "Soutenir Repère", "/installer": "Installer Repère", "/avis": "Donner mon avis", "/partager": "Dernier vote à l'Assemblée", "/actus": "Parlement", "/dev-impact": "Impact",
 };
 /* `p` : les paramètres de l'adresse. Une fiche porte le nom de la personne, le Parlement la chambre affichée. */

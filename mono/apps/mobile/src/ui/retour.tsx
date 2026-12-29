@@ -17,7 +17,7 @@ import { enfonce } from "./mouvement";
 const NOMS: Record<string, string> = {
   "+not-found": "Page introuvable", index: "Accueil", "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
   "a-venir": LIBELLES.calendrierOnglet, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
-  vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
+  vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", "kit-media": "Kit média", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
   "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources, "donnees-etat": "Couverture des données",
   faq: "Questions", "a-propos": "À propos", recherche: "Recherche", "repere-du-jour": "Repère du jour",
   quiz: "Quiz", partager: "Partager", actus: "Parlement", soutenir: "Soutenir", confidentialite: "Confidentialité",

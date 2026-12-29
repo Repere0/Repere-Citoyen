@@ -168,6 +168,7 @@ export default function Coquille() {
                 <Stack.Screen name="accessibilite" options={{ title: "Accessibilité" }} />
                 <Stack.Screen name="gouvernance" options={{ title: "Gouvernance" }} />
                 <Stack.Screen name="convention" options={{ title: "Convention" }} />
+                <Stack.Screen name="kit-media" options={{ title: "Kit média" }} />
                 <Stack.Screen name="elections" options={{ title: "Élections" }} />
                 <Stack.Screen name="rapports-publics" options={{ title: "Rapports publics" }} />
                 <Stack.Screen name="budget-territoire" options={{ title: "Budget du département et de la région" }} />
