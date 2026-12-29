@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#348](https://github.com/Repere0/Repere-Citoyen/pull/348) Accessibilité (WCAG 2.4.1) : « Aller au contenu » premier arrêt du clavier sur l'ordinateur
 - [#345](https://github.com/Repere0/Repere-Citoyen/pull/345) Kit média : une page publique, chiffres datés et limites
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 - [#339](https://github.com/Repere0/Repere-Citoyen/pull/339) Collecte bloquée depuis #333 : refaire le découpage du RNE
@@ -32,9 +31,13 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`326f457`](https://github.com/Repere0/Repere-Citoyen/commit/326f4570a7f56644ab5e05f6cd4671031b3fe416) 2026-12-29 — Merge pull request #348 from Repere0/accessibilite/evitement-ordinateur
+- [`ef46a3e`](https://github.com/Repere0/Repere-Citoyen/commit/ef46a3ede922797ceee7251d11bf7d883103834b) 2026-12-29 — Merge remote-tracking branch 'origin/main' into accessibilite/evitement-ordinateur
+- [`5fd1331`](https://github.com/Repere0/Repere-Citoyen/commit/5fd133184601d5f4f5512792b464342b36b35e17) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`5c82e84`](https://github.com/Repere0/Repere-Citoyen/commit/5c82e845ddd7bb0c3963c0ee5fa79d4987e5c2b5) 2026-12-29 — Merge pull request #346 from Repere0/accessibilite/noms-visibles
 - [`39acf03`](https://github.com/Repere0/Repere-Citoyen/commit/39acf03ea7c7246a9a5cdbdae745d7a817117de1) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`897c59e`](https://github.com/Repere0/Repere-Citoyen/commit/897c59e105a731ee05932b5274f649ae888b10e5) 2026-12-29 — Merge pull request #347 from Repere0/securite/hsts
+- [`5aba242`](https://github.com/Repere0/Repere-Citoyen/commit/5aba2423936c4aa560c71082245cf65cfc901ec7) 2026-12-29 — Accessibilité (WCAG 2.4.1) : « Aller au contenu » premier arrêt du clavier sur l'ordinateur
 - [`dffa4c1`](https://github.com/Repere0/Repere-Citoyen/commit/dffa4c1b5bd87b001b178c175567f10682892394) 2026-12-29 — Sécurité : HSTS sur toutes les réponses (S1)
 - [`3eb5f19`](https://github.com/Repere0/Repere-Citoyen/commit/3eb5f1972b5f81c477383530b1b116b964557918) 2026-12-29 — Accessibilité (WCAG 2.5.3) : le nom des boutons commence par leur texte visible
 - [`32b3d99`](https://github.com/Repere0/Repere-Citoyen/commit/32b3d99760da42783c073cca70b194ac81ff46e2) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
@@ -43,8 +46,4 @@ genere: true
 - [`18d41c5`](https://github.com/Repere0/Repere-Citoyen/commit/18d41c5e4d4ef7fa3b1fd79ab7a95c62a143cead) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`f5d5d0e`](https://github.com/Repere0/Repere-Citoyen/commit/f5d5d0e7b64f06a294a1911b1e1dfc0a624e4055) 2026-12-28 — Coffre Obsidian : synchro du 29/12/2026
 - [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
-- [`486940d`](https://github.com/Repere0/Repere-Citoyen/commit/486940d8fb3ab07faae867fd4850400a72ee459c) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`d804a9d`](https://github.com/Repere0/Repere-Citoyen/commit/d804a9df3b3489a52064a245e9b244db94a5f9d1) 2026-12-28 — Merge pull request #342 from Repere0/feat/collecte-cloudflare
-- [`9587c78`](https://github.com/Repere0/Repere-Citoyen/commit/9587c78343ae9adeb78d83ec5fe804458c603b65) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`2c3eba8`](https://github.com/Repere0/Repere-Citoyen/commit/2c3eba807d1c03ca5234753419474c3253f7fce8) 2026-12-28 — Merge pull request #341 from Repere0/fix/controles-avant-gel
 
