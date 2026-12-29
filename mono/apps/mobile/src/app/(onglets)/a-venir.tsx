@@ -359,6 +359,11 @@ export default function AVenir() {
             <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
           </View>
 
+          {/* 29/12/2026 (porteur, Calendrier en trois zones) : zone 1, les élections et dates civiques, en tête, juste sous la phrase qui
+              nomme la prochaine ; puis la semaine au Parlement ; puis les rendez-vous jour par jour. Toujours une ligne à déplier (25/12).
+              Hors de la condition de l'agenda : un agenda du Parlement vide ne cache pas ces dates. */}
+          <EcheancesCiviques />
+
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
           {/* Sans aucun agenda arrivé, la phrase d'absence de l'écran (plus bas) suffit : pas deux fois. */}
           {/* 02/12/2026 (Calendrier V2) : un toucher sur un jour de la bande affiche ce jour-là sur la frise. */}
@@ -513,8 +518,6 @@ export default function AVenir() {
           )}
 
           <FicheRendezVous g={fiche} fermer={() => setFiche(null)} resumes={resumes} />
-          {/* 25/12/2026 : hors de la condition de l'agenda ; un agenda du Parlement vide ne cache pas ces dates. */}
-          <EcheancesCiviques />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}
           <GroupeLiens>
             <LienFleche testID="lien-semaine" icone="newspaper-outline" texte="Ce qui a été publié cette semaine" etiquette="Ouvrir ce qui a été publié cette semaine" onPress={() => router.push("/semaine")} />
