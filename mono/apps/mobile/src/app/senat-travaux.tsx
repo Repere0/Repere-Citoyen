@@ -84,7 +84,7 @@ export default function TravauxSenat() {
     <Page>
       <Stack.Screen options={{ title: "Travaux du Sénat" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Les travaux du Sénat</Text>
-      <Vide icone="business-outline" titre="Les travaux du Sénat ne sont pas encore sur cet appareil."
+      <Vide panne icone="business-outline" titre="Les travaux du Sénat ne sont pas encore sur cet appareil."
         corps="Repère les relève chaque matin sur data.senat.fr. Ils restent consultables sur le site officiel du Sénat."
         lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
     </Page>
@@ -162,7 +162,7 @@ export default function TravauxSenat() {
       {bureau ? <View testID="filtres-colonne" role="complementary" aria-label="Filtres" style={{ width: 300, gap: PAS * 6 }}>{filtres}</View> : null}
       <View style={bureau ? { flex: 1, minWidth: 0 } : undefined}>
       {entrees === undefined ? <SquelettesListe n={3} /> : entrees === null ? (
-        <Vide icone="cloud-offline-outline" titre="Cette partie des travaux n'est pas encore sur cet appareil."
+        <Vide panne icone="cloud-offline-outline" titre="Cette partie des travaux n'est pas encore sur cet appareil."
           corps="Elle se consulte sur le site officiel du Sénat." lien={{ texte: "Ouvrir senat.fr", url: "https://www.senat.fr" }} />
       ) : !visibles.length ? (
         <Vide icone="search-outline" titre={entrees.length ? "Aucune entrée ne correspond à ces choix." : "Le relevé de Repère ne porte rien dans cette catégorie pour cette période."}

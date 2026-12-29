@@ -28,10 +28,11 @@ for (const [nom, vue] of [["mobile", { width: 390, height: 844 }], ["ordinateur"
   const erreurs = []; page.on("pageerror", e => erreurs.push(String(e.message || e).slice(0, 160)));
   await page.goto(BASE + "/chez-vous", { waitUntil: "networkidle" }); await page.waitForTimeout(2000);
   if (nom === "ordinateur") {
-    /* 10/12/2026 (porteur, P1) : sous « Ma commune », dessinée en bouton. */
+    /* 28/12/2026 (porteur) : « Budget » a pris sa place dans la barre ; l'Explorateur s'ouvre par les échelons (le logo). */
     const noms = await page.locator("[data-testid^='barre-']").evaluateAll(l => l.map(e => e.getAttribute("aria-label")));
-    verifier(noms.indexOf("Explorer les données") === noms.indexOf("Ma commune") + 1, `ordinateur : l'Explorateur juste sous « Ma commune » (${noms.join(", ")})`);
-    await page.getByRole("link", { name: "Explorer les données", exact: true }).first().click();
+    verifier(!noms.includes("Explorer les données") && noms.indexOf("Budget") === noms.indexOf("Ma commune") + 1, `ordinateur : « Budget » après « Ma commune », l'Explorateur hors de la barre (${noms.join(", ")})`);
+    await page.getByTestId("barre-logo").click(); await page.waitForTimeout(500);
+    await page.getByTestId("hub-explorer").focus(); await page.keyboard.press("Enter");
   } else {
     /* 10/12/2026 (porteur, P1) : « Comparer », sur la carte du chiffre, dans le premier écran (au-dessus de la barre). */
     const b = await page.getByTestId("acces-explorateur").boundingBox();

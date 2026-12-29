@@ -66,6 +66,26 @@ function ReponseSujet({ x, mgp, dep, nom, ept }: { x: Sujet; mgp: boolean; dep: 
   );
 }
 
+/* 28/12/2026 (porteur) : l'annuaire et les deux chambres à un geste de « Qui décide ». Des pastilles qui passent à la ligne, jamais coupées. */
+const ACCES: { cle: string; texte: string; etiquette: string; aller: () => void }[] = [
+  { cle: "elus", texte: "Tous les élus", etiquette: "Tous les élus : l'annuaire", aller: () => router.push("/elus") },
+  { cle: "an", texte: "Assemblée", etiquette: "Assemblée nationale : les votes", aller: () => router.push({ pathname: "/scrutins", params: { chambre: "an" } }) },
+  { cle: "senat", texte: "Sénat", etiquette: "Sénat : les votes", aller: () => router.push({ pathname: "/scrutins", params: { chambre: "senat" } }) },
+];
+function AccesElus({ centre = false }: { centre?: boolean }) {
+  return (
+    <View testID="acces-elus-parlement" style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2, justifyContent: centre ? "center" : "flex-start" }}>
+      {ACCES.map(a => (
+        <Pressable key={a.cle} testID={`acces-${a.cle}`} onPress={a.aller} accessibilityRole="link" accessibilityLabel={a.etiquette}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", paddingHorizontal: PAS * 3, borderRadius: RAYON.pastille, borderWidth: 1,
+            borderColor: couleurs.trait, backgroundColor: couleurs.carte, ...enfonce(pressed) })}>
+          <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{a.texte} ›</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 export default function QuiDecide() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
@@ -246,7 +266,8 @@ export default function QuiDecide() {
               <Panneau nu testID="panneau-cercles">
                 <Question question={`Qui décide pour ${d.nomCommune} ?`}
                   sous="Du plus proche de chez vous au plus lointain. Ce n'est pas un ordre d'importance : c'est un ordre de distance." />
-                <CerclesPouvoirs echelle={1.5} niveaux={visibles} actif={vu} choisir={e => { setSujet(null); setNiveauVu(e); }} />
+                <AccesElus centre />
+                <CerclesPouvoirs echelle={1.35 /* 28/12/2026 : 1,5 avant la ligne des accès ; les sujets restent dans le premier écran */} niveaux={visibles} actif={vu} choisir={e => { setSujet(null); setNiveauVu(e); }} />
                 <Text style={[TYPO.etiquette, { textAlign: "center" }]}>Ou par sujet</Text>
                 <View role="group" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: PAS * 2 }} accessibilityLabel="Qui s'occupe de quoi : choisissez un sujet">
                   {SUJETS.map(x => {
@@ -291,6 +312,7 @@ export default function QuiDecide() {
           {/* 12/11/2026 (audit des doublons) : plus d'étiquette « Qui décide », déjà le titre de l'écran et la question. */}
           <Question question={`Qui décide pour ${d.nomCommune} ?`}
             sous="Du plus proche de chez vous au plus lointain. Aucun niveau ne commande aux autres." />
+          <AccesElus />
           {/* 23/12/2026 (porteur, ADR 0030) : le grand dessin des cercles (400 px, peu cliquable, cinq couleurs) laisse la place à la
               liste, où chaque niveau porte ses anneaux en petit et s'ouvre sur toute sa largeur. */}
           <Text style={TYPO.etiquette}>Qui s'occupe de…</Text>

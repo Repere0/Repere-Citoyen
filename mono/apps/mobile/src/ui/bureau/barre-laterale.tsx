@@ -22,11 +22,12 @@ import { COURRIEL_AVIS, MODE_DEMO } from "../../lib/avis";
 
 type Icone = keyof typeof Ionicons.glyphMap;
 /* `texte` : le nom accessible (et celui des tests) ; `court` : le mot affiché dans la pastille. */
-export const ENTREES: { chemin: string; texte: string; court: string; icone: Icone; actif?: (c: string) => boolean }[] = [
+export const ENTREES: { chemin: string; texte: string; court: string; icone: Icone; actif?: (c: string) => boolean; params?: Record<string, string> }[] = [
   { chemin: "/", texte: "Accueil", court: "Accueil", icone: "home-outline", actif: c => c === "/" },
   { chemin: "/chez-vous", texte: "Ma commune", court: "Ma commune", icone: "location-outline" },
-  /* 09/12/2026 : comptes et recherche dans les décisions ; 10/12/2026 : mis en avant (icône ambre, ADR 0018 ; sans filet depuis le 27/12/2026). */
-  { chemin: "/explorer", texte: "Explorer les données", court: "Explorer", icone: "analytics-outline" },
+  /* 28/12/2026 (porteur) : « Budget », onglet du téléphone, prend la place d'« Explorer » (qui reste dans les échelons et la recherche).
+     `detail` : sans lui, /finances renvoie l'ordinateur sur « Ma commune ». */
+  { chemin: "/finances", texte: "Budget", court: "Budget", icone: "wallet-outline", params: { detail: "1" } },
   { chemin: "/qui-decide", texte: "Qui décide", court: "Qui décide", icone: "business-outline" },
   { chemin: "/scrutins", texte: "Le Parlement", court: "Parlement", icone: "megaphone-outline" },
   { chemin: "/a-venir", texte: "Calendrier", court: "Calendrier", icone: "calendar-outline" },
@@ -49,18 +50,17 @@ const estActif = (e: { chemin: string; actif?: (c: string) => boolean }, chemin:
 function Pastille({ e, chemin, icones }: { e: (typeof ENTREES)[number]; chemin: string; icones: boolean }) {
   const actif = estActif(e, chemin);
   const reduit = useMouvementReduit();
-  const avant = e.chemin === "/explorer";
   return (
-    <Pressable onPress={() => router.navigate(e.chemin as never)} accessibilityRole="link" accessibilityLabel={e.texte}
+    <Pressable onPress={() => router.navigate((e.params ? { pathname: e.chemin, params: e.params } : e.chemin) as never)} accessibilityRole="link" accessibilityLabel={e.texte}
       aria-current={actif ? "page" : undefined} testID={`barre-${e.chemin.replace(/\W/g, "") || "accueil"}`}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [{ minHeight: CIBLE - 8, flexDirection: "row", alignItems: "center", gap: PAS * 2,
         paddingHorizontal: icones ? PAS * 3 : PAS * 2, borderRadius: RAYON.pastille, borderWidth: 1,
-        borderColor: actif ? couleurs.encre : "transparent" /* 27/12/2026 : seule la page ouverte a un contour ; celui d'« Explorer » la faisait croire sélectionnée */,
+        borderColor: actif ? couleurs.encre : "transparent" /* 27/12/2026 : seule la page ouverte a un contour  */,
         backgroundColor: actif || hovered ? couleurs.voile : "transparent",
         /* Micro-interaction : la pastille monte d'un pixel au survol ; rien si mouvement réduit (profil ou système). */
         transform: hovered && !pressed && !reduit ? [{ translateY: -1 }] : undefined }, TRANSITION, pressed && enfonce(true)]}>
-      {icones || avant ? <Ionicons name={e.icone} size={18} color={actif || avant ? couleurs.accent : couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
-      <Text style={[TYPO.note, { fontSize: 14, color: actif ? couleurs.encre : couleurs.sourd, fontFamily: actif || avant ? POLICE.section : POLICE.texteMoyen }]}>{e.court}</Text>
+      {icones ? <Ionicons name={e.icone} size={18} color={actif ? couleurs.accent : couleurs.sourd} accessible={false} importantForAccessibility="no" /> : null}
+      <Text style={[TYPO.note, { fontSize: 14, color: actif ? couleurs.encre : couleurs.sourd, fontFamily: actif ? POLICE.section : POLICE.texteMoyen }]}>{e.court}</Text>
     </Pressable>
   );
 }

@@ -21,7 +21,7 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { correspondFlou, motsCible, motsRecherche } from "@repere/core";
 import { chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
 import { Avatar } from "../ui/avatar";
-import { chargerFiches } from "../lib/annuaire";
+import { chargerFiches, ficheDuSenateur, type SenateurPublie } from "../lib/annuaire";
 import { Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, TYPO } from "../lib/theme";
 import { TRAIT_FORT } from "../lib/palette";
@@ -54,16 +54,6 @@ const ABSENTS: Partial<Record<Filtre, string>> = {
 };
 const deFiltre = (f: Filtre, x: Fiche) => f === "tous" || (f === "deputes" && x.id.startsWith("dep-")) || (f === "regionaux" && x.id.startsWith("reg-"))
   || (f === "senateurs" && x.id.startsWith("sen-"));
-
-/* LES SÉNATEURS DANS L'ANNUAIRE (brief de reprise du 22/12/2026, point D). Lus dans senateurs.json (collecte du Sénat,
-   source et licence dans le fichier). La liste publiée ne porte pas le département : le lieu écrit est le groupe, et la
-   fiche de Repère (/senateur) donne la circonscription. Rien n'est deviné : une entrée sans nom n'est pas reprise. */
-type SenateurPublie = { id: string; nom: string; prenom?: string; civilite?: string; groupe?: string; commission?: string };
-function ficheDuSenateur(x: SenateurPublie): Fiche | null {
-  if (!x || !x.id || !x.nom) return null;
-  return { id: `sen-${x.id}`, nom: [x.prenom, x.nom].filter(Boolean).join(" "), fonction: x.civilite === "Mme" ? "Sénatrice" : "Sénateur",
-    lieu: x.groupe ? `Sénat, groupe ${x.groupe}` : "Sénat", ref: undefined, dep: undefined } as unknown as Fiche;
-}
 
 /* Une ligne : la photo libre (D27) si elle existe, sinon les initiales ; le groupe politique du
    député en badge (couleur et sigle, invariant 7 : identification seulement). */

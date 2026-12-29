@@ -32,6 +32,7 @@ import { lienPublic } from "../lib/adresse-publique";
 import { PartagerCarte } from "../ui/partage/bouton-partage";
 import { CartePartage } from "../ui/partage/carte-partage";
 import { ouvrirLien } from "../lib/ouvrir-lien";
+import { mentionPdf } from "../lib/lien-sur.js";
 import { Repliable } from "../ui/repliable";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { useTheme } from "../lib/themeChoix";
@@ -137,9 +138,9 @@ export default function Dictionnaire() {
           <Repliable texte={e.corps} />
           {/* 26/12/2026 (porteur) : le texte officiel qui fonde la définition, quand il a été relu (references-mots.js). */}
           {sourceDuMot(e.cle) ? (
-            <Pressable onPress={() => ouvrirLien(sourceDuMot(e.cle)!.url)} accessibilityRole="link" testID="dico-reference" accessibilityLabel={`Texte de référence : ${sourceDuMot(e.cle)!.texte}. Ouvrir le site officiel`}
+            <Pressable onPress={() => ouvrirLien(sourceDuMot(e.cle)!.url)} accessibilityRole="link" testID="dico-reference" accessibilityLabel={`Texte de référence : ${sourceDuMot(e.cle)!.texte}${mentionPdf(sourceDuMot(e.cle)!.url)}. Ouvrir le site officiel`}
               style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {sourceDuMot(e.cle)!.texte}</Text>
+              <Text style={[TYPO.note, { color: couleurs.lien }]}>Texte de référence : {sourceDuMot(e.cle)!.texte}{mentionPdf(sourceDuMot(e.cle)!.url)}</Text>
             </Pressable>
           ) : <Text testID="dico-sans-source" style={TYPO.note}>Définition de Repère, sans texte officiel relu à ce jour.</Text>}
           {/* 26/12/2026 (porteur) : le mot en image, pour les mots dont le texte officiel a été relu. */}

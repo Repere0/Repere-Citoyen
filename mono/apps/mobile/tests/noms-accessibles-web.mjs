@@ -33,9 +33,17 @@ for (const largeur of [390, 1440]) {
       /* 3. Un aria-label sur un élément sans rôle est interdit par la norme (ARIA 1.2) : bien des lecteurs l'ignorent (ticket 210). */
       const NATIFS = "a,button,input,select,textarea,img,svg,main,nav,header,footer,aside,section,form,dialog,iframe,h1,h2,h3,h4,h5,h6,ul,ol,table";
       const sansRole = [...document.querySelectorAll("[aria-label]")].filter(e => !e.hasAttribute("role") && !e.matches(NATIFS) && e.getBoundingClientRect().height > 0).map(e => e.getAttribute("aria-label").slice(0, 60));
-      return { n: tous.length, muets, sansRole };
+      /* 4. (28/12/2026) Un geste réduit à une icône porte un nom ; la page est en français, avec un seul titre principal et aucun niveau sauté. */
+      const vu = e => { const b = e.getBoundingClientRect(); return b.height > 0 && b.width > 0 && !e.closest('[aria-hidden="true"]'); };
+      const nomDe = e => (e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map(i => document.getElementById(i)?.innerText || "").join("") || e.innerText || "").replace(/[\uE000-\uF8FF\u{F0000}-\u{10FFFF}]/gu, "").trim();
+      const sansNom = [...document.querySelectorAll('a,button,[role="button"],[role="link"],[role="tab"],[role="switch"],[role="checkbox"],[role="radio"],input,textarea')].filter(e => vu(e) && !nomDe(e)).map(e => e.outerHTML.slice(0, 90));
+      const niveaux = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')].filter(vu).map(e => +(e.getAttribute("aria-level") || e.tagName[1]));
+      const structure = document.documentElement.lang === "fr" && niveaux[0] === 1 && niveaux.filter(x => x === 1).length === 1 && niveaux.every((x, i) => !i || x <= niveaux[i - 1] + 1);
+      return { n: tous.length, muets, sansRole, sansNom, structure, niveaux: niveaux.join("") };
     });
     lus += r.n;
+    ok(!r.sansNom.length, `${largeur} px, ${u} : chaque geste a un nom${r.sansNom.length ? ` — ${r.sansNom.length} sans nom, ex. ${r.sansNom[0]}` : ""}`);
+    ok(r.structure, `${largeur} px, ${u} : page en français, un titre principal, aucun niveau sauté (${r.niveaux})`);
     ok(!r.sansRole.length, `${largeur} px, ${u} : aucun libellé posé sur un élément sans rôle${r.sansRole.length ? ` — ${r.sansRole.length}, ex. « ${r.sansRole.slice(0, 3).join(" | ")} »` : ""}`);
     ok(!r.muets.length, `${largeur} px, ${u} : ${r.n} élément(s), tout mot visible est lu${r.muets.length ? ` — ${r.muets.length} muet(s), ex. « ${r.muets[0].nom} » tait : ${r.muets[0].manque.slice(0, 6).join(", ")}` : ""}`);
   }

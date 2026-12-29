@@ -7,7 +7,7 @@
  * Ce script tourne dans un AUTRE workflow (.github/workflows/veille-collecte.yml), deux fois par jour, et lit :
  *   A. la derniere collecte REUSSIE sur main (API des runs) ;
  *   B. l'etat du workflow collecte.yml (tout autre etat que « active » : alerte immediate) ;
- *   D. (25/12/2026, porteur) l'accord entre Netlify et le manifeste d'empreintes de Git : s'ils different, la mise en ligne suivante est bloquee ;
+ *   D. (25/12/2026, porteur) l'accord entre le site en ligne (data/publication.json) et le manifeste d'empreintes de Git ;
  *   C. la date de construction de la production en ligne (build.construit_le de data/index.json).
  *
  * SEUIL : 40 h. Mesure du 27/11/2026 : le cron de 05:47 UTC part en pratique entre 13:37 et 16:30 UTC ;
@@ -25,7 +25,7 @@ import { quandParis } from "../mono/packages/core/src/publication.js";
 
 export const SEUIL_H = 40;
 export const TITRE_VEILLE = "[ALERTE] veille : la collecte ne donne plus signe de vie";
-const URL_SITE = "https://repereapp.netlify.app";
+const URL_SITE = "https://repere-enq.pages.dev";
 
 const heures = (de, a) => Math.floor((a.getTime() - Date.parse(de)) / 36e5);
 const lisible = iso => !!iso && Number.isFinite(Date.parse(iso));
@@ -33,7 +33,7 @@ const lisible = iso => !!iso && Number.isFinite(Date.parse(iso));
 export { quandParis };
 
 /* REGLE PURE (testee dans mono/tests/veille-collecte.test.mjs). */
-export function diagnostic({ dernierSucces, etatWorkflow, construitLe, manifesteGit, manifesteNetlify, maintenant = new Date(), seuilH }) {
+export function diagnostic({ dernierSucces, etatWorkflow, construitLe, manifesteGit, collecteEnLigne, maintenant = new Date(), seuilH }) {
   const seuil = Number(seuilH) > 0 ? Number(seuilH) : SEUIL_H;
   const raisons = [];
   const constats = [];
@@ -65,12 +65,12 @@ export function diagnostic({ dernierSucces, etatWorkflow, construitLe, manifeste
     else constats.push(p);
   }
 
-  /* Le meme manifeste est ecrit aux deux endroits par la collecte : la moindre difference dit que l'un des deux n'a pas suivi. */
-  if (!lisible(manifesteGit) || !lisible(manifesteNetlify)) {
-    constats.push("Accord entre Netlify et Git : impossible à vérifier depuis la veille.");
-  } else if (manifesteGit !== manifesteNetlify) {
-    raisons.push({ code: "desynchro", phrase: `Désynchronisation : Netlify porte la collecte du ${quandParis(manifesteNetlify)}, Git celle du ${quandParis(manifesteGit)}. La mise en ligne suivante est bloquée ; relancer la collecte depuis main.` });
-  } else constats.push("Netlify et Git : même collecte.");
+  /* publication.json porte l'heure du manifeste de Git avec lequel le site a ete construit : une difference dit que le site n'a pas suivi. */
+  if (!lisible(manifesteGit) || !lisible(collecteEnLigne)) {
+    constats.push("Accord entre le site et Git : impossible à vérifier depuis la veille.");
+  } else if (manifesteGit !== collecteEnLigne) {
+    raisons.push({ code: "desynchro", phrase: `Désynchronisation : le site porte la collecte du ${quandParis(collecteEnLigne)}, Git celle du ${quandParis(manifesteGit)}. Lire le dernier passage de « Cloudflare Pages », puis relancer la collecte depuis main.` });
+  } else constats.push("Le site et Git : même collecte.");
 
   return { alerte: raisons.length > 0, raisons, constats, seuil };
 }
@@ -99,10 +99,10 @@ async function lireProduction() {
   } catch { return null; }
 }
 
-async function lireManifesteNetlify() {
+async function lireCollecteEnLigne() {
   try {
-    const r = await fetch(`${URL_SITE}/data/empreintes.json?veille=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
-    return r.ok ? (await r.json()).genere_le || null : null;
+    const r = await fetch(`${URL_SITE}/data/publication.json?veille=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+    return r.ok ? (await r.json()).collecte || null : null;
   } catch { return null; }
 }
 function lireManifesteGit() {
@@ -126,7 +126,7 @@ async function main() {
     etatWorkflow: lire("api", base, "--jq", ".state"),
     construitLe: await lireProduction(),
     manifesteGit: lireManifesteGit(),
-    manifesteNetlify: await lireManifesteNetlify(),
+    collecteEnLigne: await lireCollecteEnLigne(),
     seuilH,
   });
   const texte = corpsVeille(d, { urlRun: process.env.URL_RUN });

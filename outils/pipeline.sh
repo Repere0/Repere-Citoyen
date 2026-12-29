@@ -383,7 +383,7 @@ rm -rf site_engendre
   # (source.releve_le), et l'application dit son age (core/calendrier.js,
   # ageReleve). Le fichier n'est garde que s'il a la forme attendue ; sinon
   # il est retire et le Senat est absent, comme avant.
-  code_senat=$(curl -s --max-time 30 -o data/calendrier-senat.json -w '%{http_code}' https://repereapp.netlify.app/data/calendrier-senat.json || true)
+  code_senat=$(curl -s --max-time 30 -o data/calendrier-senat.json -w '%{http_code}' https://repere-enq.pages.dev/data/calendrier-senat.json || true)
   if [ "$code_senat" = "200" ]; then
     node -e '
       const j = JSON.parse(require("fs").readFileSync("data/calendrier-senat.json", "utf8"));
@@ -392,7 +392,7 @@ rm -rf site_engendre
     ' 2>/dev/null || { rm -f data/calendrier-senat.json; echo "calendrier du Senat : releve precedent illisible, ecarte"; }
   else
     rm -f data/calendrier-senat.json
-    code_index=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' https://repereapp.netlify.app/data/index.json || true)
+    code_index=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' https://repere-enq.pages.dev/data/index.json || true)
     echo "calendrier du Senat : aucun releve precedent publie recupere (HTTP ${code_senat:-aucune reponse} ; index.json publie : HTTP ${code_index:-aucune reponse})"
   fi
   node scripts/calendrier-senat.mjs ./data \
@@ -528,13 +528,13 @@ rm -rf site_engendre
   # maires d'arrondissement (RNE, si data.gouv.fr publie le fichier). Une partie
   # absente garde celle de la veille si elle existe ; sinon l'ecran dit qu'elle
   # n'est pas publiee. Non bloquant.
-  curl -sf --max-time 30 https://repereapp.netlify.app/data/paris-arrondissements.json -o data/paris-arrondissements.json \
+  curl -sf --max-time 30 https://repere-enq.pages.dev/data/paris-arrondissements.json -o data/paris-arrondissements.json \
     && node -e 'const j = JSON.parse(require("fs").readFileSync("data/paris-arrondissements.json", "utf8")); if (!j || j.v !== 1) process.exit(1);' 2>/dev/null \
     || rm -f data/paris-arrondissements.json
   node scripts/collecte-paris-arrondissements.mjs ./data ../data/circos_bureaux_de_vote.csv \
     || avertir "Paris par arrondissement non publie - l'ecran garde ses phrases generales"
   # BUDGETS VOTES DES ARRONDISSEMENTS (24/12/2026, ADR 0036, ODbL) : la version de la veille reste, avec son exercice.
-  curl -sf --max-time 30 https://repereapp.netlify.app/data/paris-budgets.json -o data/paris-budgets.json \
+  curl -sf --max-time 30 https://repere-enq.pages.dev/data/paris-budgets.json -o data/paris-budgets.json \
     && node -e 'const j = JSON.parse(require("fs").readFileSync("data/paris-budgets.json", "utf8")); if (!j || j.v !== 1) process.exit(1);' 2>/dev/null \
     || rm -f data/paris-budgets.json
   node scripts/collecte-paris-budgets.mjs ./data \

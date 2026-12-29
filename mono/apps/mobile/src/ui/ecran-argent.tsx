@@ -499,7 +499,7 @@ export default function Argent() {
                 reste pour les états vides, qui en ont besoin pour se comprendre. */}
             {/* 01/12/2026 (C11) : plus de grand titre ; la ligne, ou la phrase d'absence, dit de quoi il s'agit. */}
             {!r.projetsLus ? (
-              <Vide icone="construct-outline" {...PROJETS_PAS_ARRIVES} action="Réessayer" onAction={reessayer} />
+              <Vide panne icone="construct-outline" {...PROJETS_PAS_ARRIVES} action="Réessayer" onAction={reessayer} />
             ) : !listeProjets.length ? (
               (() => {
                 /* Doctrine du vide (invariant 5) : une phrase vraie et un lien, sans le grand encadré (C11, 2 écrans au plus). */

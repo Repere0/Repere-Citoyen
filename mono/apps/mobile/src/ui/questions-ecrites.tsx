@@ -79,7 +79,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
 
   if (!index) {
     return charge ? (
-      <Vide titre="Les questions écrites ne sont pas encore sur cet appareil."
+      <Vide panne titre="Les questions écrites ne sont pas encore sur cet appareil."
         corps="Repère les republie chaque jour depuis l'Assemblée nationale ; elles restent consultables sur le site officiel."
         lien={{ texte: "Voir la source des questions écrites (Assemblée nationale)", url: URL_SOURCE }} />
     ) : <SquelettesListe n={3} hauteur={88} />;

@@ -18,7 +18,7 @@ export const FAMILLES = {
   hatvp: ["hatvp.json"],
   "rapports-publics": ["rapports-publics/index.json", "rapports-publics/"],
 };
-const PUBLIEE = "https://repereapp.netlify.app/data";
+const PUBLIEE = "https://repere-enq.pages.dev/data";
 
 /* Lecture de la publication en ligne, quatre essais espacés. Mesuré le 28/12/2026 : à 8 lectures de front, Netlify a rendu une page HTML
  * à la place de 143 fichiers sur 1 427 ; plus lentement, aucun. */

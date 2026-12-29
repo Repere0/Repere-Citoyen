@@ -48,7 +48,8 @@ test("invariant 2 : aucune page ni adresse ne porte une commune ; les écrans se
   preparer(app, dist);
   const regles = readFileSync(join(dist, "_redirects"), "utf8");
   assert.doesNotMatch(regles, /^\/a-venir|^\/finances/m, "une réécriture passerait devant la page (mesuré en production le 23/12/2026)");
-  assert.match(regles, /^\/elu \/ 200$/m);
+  assert.match(regles, /^\/groupe \/ 200$/m);
+  assert.doesNotMatch(regles, /^\/(elu|annuaire-fiche|senateur) /m, "28/12/2026 : les fiches ont leur page, pour leur aperçu");
   assert.match(readFileSync(join(dist, "a-venir.html"), "utf8"), /<noscript><style>[\s\S]*Le calendrier du Parlement[\s\S]*<\/noscript><div id="root">/);
   assert.match(readFileSync(join(dist, "index.html"), "utf8"), /<noscript><style>[\s\S]*La vie publique, près de chez vous\./);
   assert.match(readFileSync(join(dist, "finances.html"), "utf8"), /<noscript>JS<\/noscript>/, "un écran qui demande une commune garde le message");
@@ -104,7 +105,7 @@ test("invariant 2 : chaque page écrite et chaque lien interne est dans une list
   const dist = site(); ecrireSenateurs(dist, { maintenant });
   const textes = [...Object.values(contenusSansJs(dist, { maintenant })), readFileSync(join(dist, "senateurs.html"), "utf8"), ...readdirSync(join(dist, "senateur")).map(f => readFileSync(join(dist, "senateur", f), "utf8"))];
   const internes = new Set(textes.flatMap(t => [...t.matchAll(/href="(\/[^"]*)"/g)].map(m => m[1])));
-  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
+  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|mentions-legales|confidentialite|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
   assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire", "presidentielle-2027", "presidentielles-passees", "manifeste", "charte-de-refus", "neutralite-2027", "correction", "incidents", "accessibilite", "gouvernance", "convention"], "une page de plus se décide, elle ne s'ajoute pas");
 });
 

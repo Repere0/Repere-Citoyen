@@ -10,14 +10,12 @@ genere: true
 ### PR ouvertes
 
 - [#339](https://github.com/Repere0/Repere-Citoyen/pull/339) Collecte bloquée depuis #333 : refaire le découpage du RNE
-- [#338](https://github.com/Repere0/Repere-Citoyen/pull/338) Liens partagés, page introuvable, signalement : ce qui menait à une impasse
-- [#337](https://github.com/Repere0/Repere-Citoyen/pull/337) Recherche : maires, conseillers départementaux et sénateurs, faute de frappe tolérée
-- [#336](https://github.com/Repere0/Repere-Citoyen/pull/336) Navigation : Budget dans la barre, élus et Parlement à un geste de « Qui décide »
 - [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
+- [#340](https://github.com/Repere0/Repere-Citoyen/issues/340) [ALERTE] veille : la collecte ne donne plus signe de vie
 - [#295](https://github.com/Repere0/Repere-Citoyen/issues/295) Janvier 2027 : collecter les textes manquants (décisions du Conseil constitutionnel)
 - [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
 - [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
@@ -28,23 +26,23 @@ genere: true
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
 - [#244](https://github.com/Repere0/Repere-Citoyen/issues/244) Accessibilité P4 : couleurs forcées de Windows, à essayer sur une vraie machine
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
-- [`bbeb1e6`](https://github.com/Repere0/Repere-Citoyen/commit/bbeb1e6a2ddf40c485903be9465ce633b50bfa43) 2026-12-28 — Merge pull request #335 from Repere0/feat/ai-workshop
-- [`0d64cdd`](https://github.com/Repere0/Repere-Citoyen/commit/0d64cdd536de971ddb72766d69c2d9810d468681) 2026-12-28 — Collecte : la copie découpée du Répertoire porte aussi la bonne licence
-- [`9d0dc40`](https://github.com/Repere0/Repere-Citoyen/commit/9d0dc40aeb8e3f8f4c3ab74f05249e1923910ce5) 2026-12-28 — HATVP : lien externe sans soulignement, comme les autres
-- [`b7aa515`](https://github.com/Repere0/Repere-Citoyen/commit/b7aa51551e0e2a500b10d58761882a178f6eb38b) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`6994f80`](https://github.com/Repere0/Repere-Citoyen/commit/6994f80df3bb98ab372e88c8ec31fa85c16f9ea1) 2026-12-28 — HATVP : provenance suivie, rapprochement mesuré sur les données en ligne
-- [`d96d12b`](https://github.com/Repere0/Repere-Citoyen/commit/d96d12be541138cd23efeea5d8dfc9903f46adf5) 2026-12-28 — HATVP : jamais la page d'un homonyme, jamais « non trouvé » quand le lien est seulement incertain
-- [`0a45e17`](https://github.com/Repere0/Repere-Citoyen/commit/0a45e17a791a4b55e1a663b1c03b83b5c299efd2) 2026-12-28 — Fiche d'un parlementaire : le lien vers sa page HATVP, jamais le contenu ([[0047-lien-hatvp|ADR 0047]])
-- [`c4ae751`](https://github.com/Repere0/Repere-Citoyen/commit/c4ae75116c96ade09bffcd8a98af09e1015b434d) 2026-12-28 — Merge pull request #333 from Repere0/feat/ai-workshop
-- [`e6f2979`](https://github.com/Repere0/Repere-Citoyen/commit/e6f2979a4e3105de4a4268cc1f5d7486a1b45a10) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
-- [`2ad97ae`](https://github.com/Repere0/Repere-Citoyen/commit/2ad97aeb7e0ce430b5eede7dc0c418bce5247acd) 2026-12-28 — Contrats et catalogue : corrections de l'audit des données
-- [`b56c6be`](https://github.com/Repere0/Repere-Citoyen/commit/b56c6befdda71989df6c1c301f33c64d502e3f48) 2026-12-28 — Provenance : une famille disparue se signale, une anomalie ne dit plus « en retard »
-- [`756c2cc`](https://github.com/Repere0/Repere-Citoyen/commit/756c2cc46db0e35e11e0e83d38a37cb8825a5672) 2026-12-28 — Provenance par famille, anomalies de volume, audit des dépendances, coûts dans le bilan
-- [`42356ef`](https://github.com/Repere0/Repere-Citoyen/commit/42356ef6dc455037d3f4dc17ab3d32f3169f4f93) 2026-12-28 — Catalogue par famille et contrats des sources critiques
-- [`822032b`](https://github.com/Repere0/Repere-Citoyen/commit/822032bd1ee24ecb3e88094f0bb074c15a7bc83c) 2026-12-28 — Merge pull request #332 from Repere0/feat/ai-workshop
-- [`22074a3`](https://github.com/Repere0/Repere-Citoyen/commit/22074a3741ff8f5fb8052805b6d1fd50d5edb985) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`f5d5d0e`](https://github.com/Repere0/Repere-Citoyen/commit/f5d5d0e7b64f06a294a1911b1e1dfc0a624e4055) 2026-12-28 — Coffre Obsidian : synchro du 29/12/2026
+- [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
+- [`486940d`](https://github.com/Repere0/Repere-Citoyen/commit/486940d8fb3ab07faae867fd4850400a72ee459c) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`d804a9d`](https://github.com/Repere0/Repere-Citoyen/commit/d804a9df3b3489a52064a245e9b244db94a5f9d1) 2026-12-28 — Merge pull request #342 from Repere0/feat/collecte-cloudflare
+- [`9587c78`](https://github.com/Repere0/Repere-Citoyen/commit/9587c78343ae9adeb78d83ec5fe804458c603b65) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`2c3eba8`](https://github.com/Repere0/Repere-Citoyen/commit/2c3eba807d1c03ca5234753419474c3253f7fce8) 2026-12-28 — Merge pull request #341 from Repere0/fix/controles-avant-gel
+- [`3803f0c`](https://github.com/Repere0/Repere-Citoyen/commit/3803f0cf4bf29a0f9dfa0aa279ae4ecebb061ddd) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`2786f14`](https://github.com/Repere0/Repere-Citoyen/commit/2786f140d7e2d6600d3abc7c752cfd7cff7113c7) 2026-12-28 — Merge remote-tracking branch 'origin/main' into feat/collecte-cloudflare
+- [`4496463`](https://github.com/Repere0/Repere-Citoyen/commit/449646317384c422b505fa84f8d29cbcd5621c32) 2026-12-28 — Merge pull request #338 from Repere0/fix/liens-partages-et-404
+- [`fecb867`](https://github.com/Repere0/Repere-Citoyen/commit/fecb867ea8df6f6d09754e6f92157889c9ee3dc4) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
+- [`44f31a4`](https://github.com/Repere0/Repere-Citoyen/commit/44f31a429d3692db5c0ab5d0298681558c506208) 2026-12-28 — docs(collecte) : la remise à Cloudflare avancée avant le gel, Netlify n'est pas rechargé
+- [`4aff5d0`](https://github.com/Repere0/Repere-Citoyen/commit/4aff5d06c499c5e0d211d3fb4bb74806f836ccf9) 2026-12-28 — Merge branch 'fix/controles-avant-gel' into feat/collecte-cloudflare
+- [`b308e95`](https://github.com/Repere0/Repere-Citoyen/commit/b308e956d1937f4dcfc4bdc67c647969d1dfca12) 2026-12-28 — Merge pull request #337 from Repere0/feat/recherche-elus
+- [`90ae8fd`](https://github.com/Repere0/Repere-Citoyen/commit/90ae8fdc012a51c32f345c02770f75bd1c869718) 2026-12-28 — fix(accueil) : les dons ouvriront quand l'association sera créée, sans délai promis
+- [`5e66916`](https://github.com/Repere0/Repere-Citoyen/commit/5e669166ba0016055b2f82ad7ed27d096dca3886) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 

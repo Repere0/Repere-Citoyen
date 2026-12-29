@@ -17,7 +17,7 @@ import { accordElu,
   CONSTITUTION_45_URL, dateFr, ETAPES_LOI, etapeDuScrutin, ligneScrutin, motPosition,
   phraseCirconscription, phraseDenominateurVote, phrasePosition, POSITION_NON_PORTEE, procedure,
   repartitionVote, titreLisible, MOTS, chaineDecision, copieVoteVide, ETAT_VOTE, dossierDuScrutin, dossierReleve, etapesDuScrutin,
-  metaScrutin, resultatScrutin, dateCourte, ordinal, departementDeIndex } from "@repere/core";
+  metaScrutin, resultatScrutin, ordinal, departementDeIndex } from "@repere/core";
 import { Carte, LienSortant, Segments, Vide } from "../lib/composants";
 import { srcScrutins, srcVote } from "../lib/sources";
 import { useCommuneChoisie } from "../lib/useCommune";
@@ -61,7 +61,7 @@ export default function Vote() {
       const fonction = vote ? (deputeParNom(r.deputes, vote.qui)?.fonction ?? "Député(e)") : "Député", mot0 = fonction.toLowerCase();
       const un = fonction === "Députée" ? "une" : fonction === "Député" ? "un" : "un(e)";
       const entete = <Question etiquette={partagee ? `${un.charAt(0).toUpperCase() + un.slice(1)} ${mot0} de votre commune` : `Votre ${mot0}`} question={partagee ? `Qu'a voté ${un} ${mot0} de votre commune ?` : `Qu'a voté votre ${mot0} ?`} />;
-      if (!r.votesLus) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
+      if (!r.votesLus) return <Page>{entete}<Vide panne icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_NON_LU)} action="Réessayer" onAction={reessayer} /></Page>;
       if (!r.votesFiables) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(ETAT_VOTE.RELEVE_INCOHERENT)} /></Page>;
       /* Un seul endroit décide du texte du vide : @repere/core (votesVides.js). */
       if (!vote) return <Page>{entete}<Vide icone="stats-chart-outline" {...copieVoteVide(d.etatVote, { nom: d.nomCommune, releve: srcScrutins(d)?.releve, portee: d.srcScrutins && d.srcScrutins.portee })} /></Page>;
@@ -105,7 +105,7 @@ export default function Vote() {
                   onPress={() => { if (parametresFiche) router.push({ pathname: "/elu", params: parametresFiche }); }}>
                   <Text style={[TYPO.corps, { fontFamily: POLICE.titre }, null]}>{vote.qui}</Text>
                 </Pressable>
-                <DataBadge texte={dateCourte(vote.sc.d)} />
+                <DataBadge texte={dateFr(vote.sc.d)} />
               </View>
               <Text style={TYPO.micro}>{libelleGroupe(groupe)}</Text>
               <Text style={TYPO.micro}>{ordinal(vote.circo)} circonscription{d.nomDep ? " · " + d.nomDep : ""}</Text>

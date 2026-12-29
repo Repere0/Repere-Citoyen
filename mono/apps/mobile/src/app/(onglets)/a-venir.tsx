@@ -365,7 +365,7 @@ export default function AVenir() {
           {r.agendaLu ? <SemaineParlement sp={d.semaineParlement} lu={r.agendaLu} nom={d.nomCommune} ici choisirJour={choisirJour} jourChoisi={choisi ? jour : null} /> : null}
 
           {!r.agendaLu ? (
-            <Vide {...AGENDA_PAS_ARRIVE} action="Réessayer" onAction={reessayer} />
+            <Vide panne {...AGENDA_PAS_ARRIVE} action="Réessayer" onAction={reessayer} />
           ) : (
             <>
               {/* 02/12/2026 (Calendrier V2) : l'institution absente est dite UNE fois, dans le bandeau de la semaine (ui/semaine),

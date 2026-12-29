@@ -2,14 +2,15 @@
  *
  * Ouverte par la loupe de l'accueil, en feuille qui monte. Trois sections, dans cet ordre :
  *   - Communes : la liste publiée (bêta, Île-de-France), recherche et ordre du site (trouverCommunes) ;
- *   - Élus : la liste de l'onglet « Élus » (députés, exécutifs régionaux), recherche tolérante aux fautes ;
+ *   - Élus : députés, sénateurs, exécutifs régionaux et, avec une commune choisie, les maires et conseillers départementaux de son
+ *     département ; au début des mots, puis à une faute près si rien d'autre ne répond (« Élus au nom proche ») ;
  *   - Scrutins : titre et date, comme l'écran « Scrutins publics ».
  *   - Délibérations de la commune choisie et questions écrites (audit V4, R2, 15/12/2026) : chargées à la première
  *     saisie seulement (le paquet du département, l'index des questions), cherchées par les règles de core
  *     (deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions), les mêmes que leurs écrans.
  * Chaque résultat ouvre sa fiche. Aucune donnée nouvelle : chaque lecture est celle d'un écran existant,
  * mise en mémoire pour la session (lib/donnees). Ce qui n'est pas cherché ici : les maires et les
- * conseillers, rangés par département (l'onglet « Élus » le dit). */
+ * conseillers départementaux des AUTRES départements, dont le fichier n'est pas lu ; l'écran le dit. */
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { noterArrondissement } from "../lib/arrondissement";
 import { useBasSur } from "../ui/page";
@@ -19,9 +20,9 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { correspond, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
-import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, ETATS, PHRASES } from "../lib/donnees";
-import { chargerFiches } from "../lib/annuaire";
+import { correspond, correspondFlou, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
+import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDeliberations, chargerDepartement, chargerIndex, chargerProjets, chargerQuestionsEcritesIndex, chargerQuestionsGouvernementIndex, chargerScrutinsIndex, chargerSenateurs, ETATS, PHRASES } from "../lib/donnees";
+import { chargerFiches, ficheDuSenateur, fichesDuDepartement, type SenateurPublie } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Bouton, Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
@@ -38,7 +39,8 @@ import { pagesPour } from "../lib/pages";
 const PAR_SECTION = 8;
 
 type Ligne = [string, string, string[]]; /* [code INSEE, nom, mots de recherche] : la forme de trouverCommunes */
-type Elu = Fiche & { cible: string[] };
+type Elu = Fiche & { cible: string[]; cibleNom: string[] };
+const enElus = (fiches: Fiche[]): Elu[] => fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`), cibleNom: motsCible(f.nom) }));
 type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
 type Charge<T> = { etat: string; liste: T[] };
@@ -90,6 +92,8 @@ export default function Recherche() {
   const [focus, setFocus] = useState(false);
   const [communes, setCommunes] = useState<Charge<Ligne>>({ etat: EN_COURS, liste: [] });
   const [elus, setElus] = useState<Charge<Elu>>({ etat: EN_COURS, liste: [] });
+  const [senateurs, setSenateurs] = useState<Charge<Elu>>({ etat: EN_COURS, liste: [] });
+  const [locaux, setLocaux] = useState<Charge<Elu>>({ etat: EN_COURS, liste: [] });
   const [scrutins, setScrutins] = useState<Charge<Scrutin>>({ etat: EN_COURS, liste: [] });
   const [departements, setDepartements] = useState<Departement[]>([]);
   const [codesPostaux, setCodesPostaux] = useState<Record<string, string[]> | null>(null);
@@ -136,6 +140,29 @@ export default function Recherche() {
     }, () => { if (vivant) setProjets({ etat: ETATS.ECHEC, paquet: null }); });
     return () => { vivant = false; };
   }, [decisionsDemandees, choix]);
+  /* 28/12/2026 (porteur) : les sénateurs, puis les maires et conseillers du département choisi, à la première saisie aussi. */
+  useEffect(() => {
+    if (!decisionsDemandees) return undefined;
+    let vivant = true;
+    chargerSenateurs().then(r => {
+      if (!vivant) return;
+      const l = (r.donnees as { senateurs?: SenateurPublie[] } | null)?.senateurs;
+      setSenateurs({ etat: Array.isArray(l) ? ETATS.SERVI : r.etat, liste: Array.isArray(l) ? enElus(l.map(ficheDuSenateur).filter((f): f is Fiche => !!f)) : [] });
+    }, () => { if (vivant) setSenateurs({ etat: ETATS.ECHEC, liste: [] }); });
+    return () => { vivant = false; };
+  }, [decisionsDemandees]);
+  useEffect(() => {
+    if (!decisionsDemandees || !choix) return undefined;
+    let vivant = true;
+    setLocaux({ etat: EN_COURS, liste: [] });
+    Promise.all([chargerDepartement(choix.dep), chargerIndex()]).then(([p, ix]) => {
+      if (!vivant) return;
+      const index = ix.donnees as { departements?: Departement[]; sources?: { elus?: object } } | null;
+      const nom = (Array.isArray(index?.departements) ? index.departements : []).find(d => d.code === choix.dep)?.nom ?? "";
+      setLocaux({ etat: p.donnees ? ETATS.SERVI : p.etat, liste: enElus(fichesDuDepartement(p.donnees as never, nom, (index?.sources?.elus ?? null) as never)) });
+    }, () => { if (vivant) setLocaux({ etat: ETATS.ECHEC, liste: [] }); });
+    return () => { vivant = false; };
+  }, [decisionsDemandees, choix]);
   useEffect(() => {
     if (!cpTape || codesPostaux) return undefined;
     let vivant = true;
@@ -164,7 +191,7 @@ export default function Recherche() {
       }
     });
     chargerFiches().then(({ etat, fiches }) => {
-      if (vivant) setElus({ etat, liste: fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`) })) });
+      if (vivant) setElus({ etat, liste: enElus(fiches) });
     });
     chargerScrutinsIndex().then(r => {
       if (!vivant) return;
@@ -190,9 +217,9 @@ export default function Recherche() {
     const duTheme = (texte: string) => !theme || (themesDuTexte(texte) as string[]).includes(theme);
     const rc = theme ? { resultats: [] as Ligne[], suggestions: [] as Ligne[], codePostal: null } : chercherCommunes(communes.liste, filtre, { codesPostaux });
     const c = rc.resultats as Ligne[];
-    /* Mot à mot, au début des mots, comme les communes : la recherche tolérante aux fautes reste
-       dans l'onglet « Élus ». Ici, « Melun » ne ramène pas « Mélin » ni « Meloni ». */
-    const e = theme ? [] : elus.liste.filter(x => correspond(cherches, x.cible));
+    /* Mot à mot, au début des mots, comme les communes : « Melun » ne ramène pas « Mélin » ni « Meloni ». */
+    const annuaire = theme ? [] : [...elus.liste, ...senateurs.liste, ...(choix ? locaux.liste : [])];
+    const e = annuaire.filter(x => correspond(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
     const s = scrutins.liste
       .filter(x => duTheme(titreLisible(x.t)) && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? ""));
@@ -206,9 +233,13 @@ export default function Recherche() {
     const pj = !theme && cherches.length && choix ? projetsCommune(projets.paquet, choix.insee, { saisie: filtre, nomCommune: choix.nom }) as Projet[] : [];
     const delibCommune = !theme && choix ? paquet.liste.some(d => d && d.insee === choix.insee) : false;
     const qe = !theme && cherches.length ? filtrerQuestions(ecrites.liste, filtre, MAX_QE) as QuestionEcrite[] : [];
-    return { communes: c, suggestions: rc.suggestions as Ligne[], codePostal: rc.codePostal as { saisi: string; disponible: boolean } | null, elus: e, scrutins: s, questions: q,
+    /* « valetoux » : une faute dans un NOM, seulement quand rien d'autre ne répond ; proposé comme tel, trois au plus. */
+    const proches = c.length + e.length + s.length + q.length + dl.length + pj.length + qe.length === 0 && cherches.length
+      ? annuaire.filter(x => correspondFlou(cherches, x.cibleNom)).slice(0, 3) : [];
+    /* « parigi » : l'élu trouvé répond ; « Cormeilles-en-Parisis » n'est alors plus proposée au-dessus de lui. */
+    return { proches, communes: c, suggestions: (e.length ? [] : rc.suggestions) as Ligne[], codePostal: rc.codePostal as { saisi: string; disponible: boolean } | null, elus: e, scrutins: s, questions: q,
       deliberations: dl, delibCommune, ecrites: qe, projets: pj, sujet: choix ? saisieDuSujet(filtre, choix.nom) : filtre.trim() };
-  }, [filtre, theme, communes, elus, scrutins, questions, codesPostaux, paquet, ecrites, choix, projets]);
+  }, [filtre, theme, communes, elus, senateurs, locaux, scrutins, questions, codesPostaux, paquet, ecrites, choix, projets]);
 
   const nomDep = (insee: string) => {
     const code = departementDe(insee);
@@ -224,19 +255,24 @@ export default function Recherche() {
     router.replace("/chez-vous");
   };
 
-  const ouvrirElu = ({ cible, ...fiche }: Elu) => router.push({ pathname: "/annuaire-fiche", params: { ...fiche } });
+  const ouvrirElu = ({ cible, cibleNom, ...fiche }: Elu) => (fiche.id.startsWith("sen-")
+    ? router.push({ pathname: "/senateur", params: { m: fiche.id.slice(4) } }) : router.push({ pathname: "/annuaire-fiche", params: { ...fiche } }));
   const ouvrirScrutin = (n: string) => router.push({ pathname: "/scrutins", params: { n } });
   /* L'accueil lit le paramètre « toutes » : il ouvre la liste complète des communes. */
   const voirToutes = () => router.navigate({ pathname: "/", params: { toutes: String(Date.now()) } });
 
-  const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites, { etat: projets.etat }] : [ecrites]) : [];
+  const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites, { etat: projets.etat }, senateurs, locaux] : [ecrites, senateurs]) : [];
   const tousCharges = [communes, elus, scrutins, questions, ...sourcesDecisions].every(x => x.etat !== EN_COURS);
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
   const pages = useMemo(() => pagesPour(filtre), [filtre]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
-    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
+
+  /* Sans cette phrase, « gondard » propose « Godard » sans dire que les maires n'ont pas été cherchés. */
+  const etendueLocale = choix ? "Maires et conseillers départementaux : ceux du département de votre commune."
+    : "Choisissez une commune pour chercher aussi les maires et les conseillers de son département.";
 
   const bas = useBasSur();
   return (
@@ -269,7 +305,8 @@ export default function Recherche() {
           <Text style={TYPO.corps}>Tapez le nom d'une commune, d'un élu ou d'un scrutin.</Text>
           <Puces items={[
             { icone: "location-outline", texte: "Les communes publiées sont celles de la bêta (Île-de-France)." },
-            { icone: "people-outline", texte: "Les élus publiés sont les députés et les exécutifs régionaux : l'onglet « Élus » dit ce qui n'y figure pas." },
+            { icone: "people-outline", texte: choix ? "Élus : députés, sénateurs, exécutifs régionaux, et les maires et conseillers départementaux de votre département."
+              : "Élus : députés, sénateurs et exécutifs régionaux. Avec une commune choisie, les maires et conseillers de son département aussi." },
             { icone: "stats-chart-outline", texte: "Les scrutins sont ceux de l'Assemblée nationale publiés par Repère." },
             { icone: "document-text-outline", texte: "Les délibérations sont celles de votre commune, quand elle les publie en données ouvertes ; les questions écrites sont celles des députés." },
           ]} />
@@ -279,7 +316,7 @@ export default function Recherche() {
       {resultats !== null && rien && tousCharges ? (
         <View style={{ gap: PAS * 2 }}>
           <Vide icone="search-outline" titre={filtre.trim() ? `Aucun résultat pour « ${filtre.trim()} »${theme ? ` dans le thème ${theme}` : ""}.` : `Aucun scrutin ni question pour le thème « ${theme} » dans les données publiées.`}
-            corps={filtre.trim() && !theme && !resultats.codePostal ? `Vérifiez l'orthographe. ${COUVERTURE_BETA}` : undefined}
+            corps={filtre.trim() && !theme && !resultats.codePostal ? `La recherche porte sur les contenus indexés ; elle ne couvre pas encore tous les élus. ${etendueLocale} ${COUVERTURE_BETA}` : undefined}
             action="Voir toutes les communes" onAction={voirToutes} />
           {pannes ? <Text style={TYPO.note}>Une source n'a pas répondu (voir plus haut) : ce résultat peut être incomplet.</Text> : null}
         </View>
@@ -324,6 +361,16 @@ export default function Recherche() {
             <Resultat key={f.id} icone="person-outline" etiquette={`${f.nom}, ${f.fonction}, ${f.lieu}. Ouvrir la fiche.`}
               titre={f.nom} detail={`${f.fonction} · ${f.lieu}`} onPress={() => ouvrirElu(f)} />
           ))}
+        </Section>
+      ) : null}
+
+      {resultats !== null && resultats.proches.length > 0 ? (
+        <Section titre="Élus au nom proche" source={ETATS.SERVI as string} total={0}>
+          {resultats.proches.map(f => (
+            <Resultat key={f.id} icone="person-outline" etiquette={`${f.nom}, ${f.fonction}, ${f.lieu}. Ouvrir la fiche.`}
+              titre={f.nom} detail={`${f.fonction} · ${f.lieu}`} onPress={() => ouvrirElu(f)} />
+          ))}
+          <Text style={TYPO.note}>{etendueLocale}</Text>
         </Section>
       ) : null}
 
