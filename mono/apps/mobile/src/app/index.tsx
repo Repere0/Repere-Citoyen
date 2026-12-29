@@ -228,7 +228,7 @@ const ACTIONS: { ouvrir: () => void; texte: string; etiquette: string; icone: ke
   /* 02/12/2026 (porteur) : les Outils remplacent « Pour vous » (toujours dans l'onglet « Aujourd'hui »). */
   { ouvrir: () => router.push("/outils"), texte: "Démarches", etiquette: "Démarches : les services publics utiles", icone: "apps" },
   /* 16/12/2026 : le quiz n'a plus de carte pleine largeur ; son nom accessible ne change pas. */
-  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Testez votre culture civique : ouvrir le quiz", icone: "school" },
+  { ouvrir: () => router.push("/quiz"), texte: "Quiz civique", etiquette: "Quiz civique : testez votre culture civique", icone: "school" },
 ];
 /* Le contenu de la carte de la commune (phrase, élus, projets, bouton), mesuré à 390 et 412 px. */
 const HAUTEUR_CARTE_COMMUNE = 290;
@@ -699,7 +699,7 @@ export default function Accueil() {
             {!bureau && !champOuvert ? null : <View {...({ dataSet: { champ: "1" } } as object)} style={[s.champLigne, Platform.OS === "web" && ({ boxShadow: champActif ? `0 0 0 4px ${D.voile}` : OMBRE_INTERIEURE_CHAMP } as object),
               champActif && Platform.OS === "web" && { borderColor: D.encre }, bureau && { minHeight: retenue ? 52 : 64, borderRadius: RAYON.bloc }]}>
               <Ionicons name="search" size={22} color={D.sourd} accessible={false} importantForAccessibility="no" style={{ marginRight: PAS * 2 }} />
-              <TextInput ref={champ}
+              <TextInput autoComplete="off" inputMode="search" ref={champ}
                 value={filtre}
                 onChangeText={setFiltre}
                 onFocus={() => setChampActif(true)}

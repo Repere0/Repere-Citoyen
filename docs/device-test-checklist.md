@@ -204,6 +204,20 @@ Rapport :
 - Bloquant : 
 - Gêne : 
 
+## En plus, sur Safari iPhone seulement (ajouté le 29/12/2026)
+
+Le 29/12, Safari n'a pu être vérifié que **par le code**, dans Chromium : WebKit n'est pas installé dans le conteneur de développement. Le test `mono/apps/mobile/tests/webkit-iphone-web.mjs` tourne en CI (`mobile.yml`), sur le runner. Déjà vérifié par le code, inutile de le refaire à l'œil : champs de saisie en 16 px (pas de zoom au toucher), pas de flash bleu au toucher, marges de l'encoche, aucun `100vh`.
+
+| À faire dans Safari | Attendu | Oui / non |
+|---|---|---|
+| Ouvrir l'application en mode sombre, puis la recharger | aucun éclair blanc avant que la page s'affiche | |
+| Même chose en mode clair | aucun éclair sombre | |
+| Toucher le champ de recherche (accueil, puis `/recherche`) | la page ne zoome pas, le champ reste visible au-dessus du clavier | |
+| Fiche d'un élu → un de ses votes → un autre élu, puis « retour » trois fois | on revient pas à pas, jusqu'à la première fiche, sans sauter d'étape | |
+| `/scrutins` sur un petit iPhone (SE) | les trois onglets sont entiers, aucun « … » | |
+| `/correction` (signaler une erreur) | la page s'ouvre, le retour ramène à la page d'avant | |
+| Réglages : Clair, Sombre, Automatique | tout l'écran change, y compris la barre du bas | |
+
 ## Bilan
 
 | | Bloquants | Gênes |

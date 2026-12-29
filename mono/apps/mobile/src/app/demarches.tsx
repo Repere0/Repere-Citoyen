@@ -53,7 +53,7 @@ export default function Demarches() {
         <>
           {/* Porteur, 22/12/2026 : producteur, licence et date de mise à jour écrits en toutes lettres, avant la liste. */}
           <Text testID="demarches-provenance" style={TYPO.note}>{`Source : ${releve.source.producteur} · ${releve.source.licence} · mise à jour le ${dateFr(releve.source.maj)}.`}</Text>
-          <TextInput testID="demarches-recherche" value={saisie} onChangeText={setSaisie} placeholder="Passeport, bourse, permis..." placeholderTextColor={couleurs.sourd}
+          <TextInput autoComplete="off" inputMode="search" returnKeyType="search" testID="demarches-recherche" value={saisie} onChangeText={setSaisie} placeholder="Passeport, bourse, permis..." placeholderTextColor={couleurs.sourd}
             accessibilityLabel="Rechercher une démarche" autoCorrect={false}
             style={{ width: "100%", minHeight: CIBLE, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: RAYON.pastille, paddingHorizontal: PAS * 4, color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
           <Onglets testID="demarches-public" etiquette="Pour qui" actif={pour} choisir={setPour}

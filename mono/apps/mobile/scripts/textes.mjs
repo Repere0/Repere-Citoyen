@@ -5,4 +5,5 @@ import incidents from "../src/lib/textes/incidents.json" with { type: "json" };
 import accessibilite from "../src/lib/textes/accessibilite.json" with { type: "json" };
 import gouvernance from "../src/lib/textes/gouvernance.json" with { type: "json" };
 import convention from "../src/lib/textes/convention.json" with { type: "json" };
-export default { ...ENGAGEMENTS, correction, incidents, accessibilite, gouvernance, convention };
+import kitMedia from "../src/lib/textes/kit-media.json" with { type: "json" };
+export default { ...ENGAGEMENTS, correction, incidents, accessibilite, gouvernance, convention, "kit-media": kitMedia };

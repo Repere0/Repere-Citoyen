@@ -8,7 +8,7 @@ import type { Echelon } from "./theme";
 type Source = { producteur: string; url: string };
 export type Vers = "budget" | "deliberations" | "votes";
 export type Sujet = { cle: string; texte: string; icone: string; echelon: Echelon; reponse: (mgp: boolean, dep: string) => string; source: (mgp: boolean, dep: string) => Source; vers?: Vers };
-const DGCL = "https://www.collectivites-locales.gouv.fr/files/Comp%C3%A9tences/1.%20les%20comp%C3%A9tences/Tableau%20r%C3%A9paratition%20des%20comp%C3%A9tences_actualisation%20au%20220825.pdf";
+const DGCL = "https://www.collectivites-locales.gouv.fr/files/files/3.%20Animer%20les%20territoires/Tableau%20r%C3%A9paratition%20des%20comp%C3%A9tences_actualisation%20au%20220825.pdf";
 const dgcl = (article?: string) => () => ({ producteur: `DGCL, tableau de répartition des compétences (juillet 2025)${article ? ` ; ${article}` : ""}`, url: DGCL });
 /* Paris est à la fois une commune et un département : la Ville exerce les compétences des deux. */
 const PARIS = " À Paris, la Ville exerce aussi les compétences d'un département.";

@@ -17,7 +17,7 @@ import { jourParis, minuteParis, rendezVous } from "../../../packages/core/src/a
 import { phraseAgendaAncien, regrouperParJour, titreEnClair } from "../../../packages/core/src/calendrier.js";
 import { dateFr, heureFr, jourFr } from "../../../packages/core/src/format.js";
 import { GLOSSAIRE } from "../../../packages/core/src/mots.js";
-import { faitsDuTour, parAnnee } from "../../../packages/core/src/presidentielles-passees.js";
+import { faitsDuTour, parAnnee, participationAnnee, phraseParticipation } from "../../../packages/core/src/presidentielles-passees.js";
 import { decompteLisible } from "../../../packages/core/src/votes.js";
 
 export const echapper = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -161,8 +161,9 @@ export const hub2027 = () => { const h = JSON.parse(datesDansTexte(JSON.stringif
 
 /* LES PRÉSIDENTIELLES DEPUIS 1965 : les mêmes phrases que l'écran, la décision liée sous chaque tour. */
 export function presidentiellesPassees() {
-  return `<main><h1>${echapper(PASSEES.titre)}</h1><p>${echapper(PASSEES.intro)}</p><p>${echapper(PASSEES.mode)}</p>`
-    + parAnnee(PASSEES.tours).map(a => `<h2>${a.annee}</h2>` + a.tours.map(t => `<p><strong>${t.tour === 1 ? "Premier tour" : "Second tour"}</strong></p><ul>${faitsDuTour(t).map(f => `<li>${echapper(f)}</li>`).join("")}</ul><p>${lien(t.url, `Décision ${t.decision}`)}</p>`).join("")).join("")
+  const phrase = phraseParticipation(PASSEES.tours);
+  return `<main><h1>${echapper(PASSEES.titre)}</h1><p>${echapper(PASSEES.intro)}</p>${phrase ? `<p>${echapper(phrase)}</p>` : ""}<p>${echapper(PASSEES.mode)}</p>`
+    + parAnnee(PASSEES.tours).map(a => `<h2>${a.annee}</h2><p>${echapper(participationAnnee(a.tours))}</p>` + a.tours.map(t => `<p><strong>${t.tour === 1 ? "1er tour" : "2nd tour"}</strong></p><ul>${faitsDuTour(t).map(f => `<li>${echapper(f)}</li>`).join("")}</ul><p>${lien(t.url, `Décision ${t.decision}`)}</p>`).join("")).join("")
     + `<p>${echapper(PASSEES.methode)}</p><p>Texte mis à jour le ${echapper(dateFr(PASSEES.releveLe))}.</p>` + PIED;
 }
 

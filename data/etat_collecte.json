@@ -1,5 +1,12 @@
 {
  "v": 1,
- "maj": "2026-12-28",
- "etapes": {}
+ "maj": "2026-12-29",
+ "etapes": {
+  "rapports-publics : source en echec, derniere version publiee reprise si elle existe": {
+   "message": "rapports-publics : source en echec, derniere version publiee reprise si elle existe",
+   "depuis": "2026-12-29",
+   "vu_le": "2026-12-29",
+   "jours": 1
+  }
+ }
 }

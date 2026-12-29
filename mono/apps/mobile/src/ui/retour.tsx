@@ -17,7 +17,7 @@ import { enfonce } from "./mouvement";
 const NOMS: Record<string, string> = {
   "+not-found": "Page introuvable", index: "Accueil", "chez-vous": LIBELLES.maCommune, "qui-decide": LIBELLES.qui, finances: LIBELLES.finances,
   "a-venir": LIBELLES.calendrierOnglet, elus: "Élus", elu: "Fiche", "annuaire-fiche": "Fiche", groupe: "Groupe",
-  vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
+  vote: "Dernier vote", scrutins: "Le Parlement", demarches: "Démarches de l'État", "aides-consultations": "Aides et consultations", elections: "Élections", manifeste: "Manifeste", correction: "Corrections", incidents: "Journal", accessibilite: "Accessibilité", "kit-media": "Kit média", gouvernance: "Gouvernance", convention: "Convention", "neutralite-2027": "Neutralité 2027", candidats: "Candidats", "presidentielles-passees": "Depuis 1965", "charte-de-refus": "Charte de refus", dictionnaire: "Dictionnaire", procedure: "La procédure",
   "presidentielle-2027": "Présidentielle", "pour-vous": "Pour vous", sources: LIBELLES.sources, "donnees-etat": "Couverture des données",
   faq: "Questions", "a-propos": "À propos", recherche: "Recherche", "repere-du-jour": "Repère du jour",
   quiz: "Quiz", partager: "Partager", actus: "Parlement", soutenir: "Soutenir", confidentialite: "Confidentialité",
@@ -85,7 +85,8 @@ export function ChangerCommune() {
     <Pressable
       onPress={() => router.dismissTo("/")}
       accessibilityRole="button"
-      accessibilityLabel={choix?.nom ? `Changer de commune (${choix.nom}) : revenir à l'accueil` : "Changer de commune : revenir à l'accueil"}
+      /* 29/12/2026 (WCAG 2.5.3) : le nom accessible commence par le texte visible (« Melun »), pour la commande vocale. */
+      accessibilityLabel={choix?.nom ? `${choix.nom} : changer de commune (revenir à l'accueil)` : "Changer de commune : revenir à l'accueil"}
       style={({ pressed }) => ({ minHeight: CIBLE, minWidth: CIBLE, maxWidth: 180, flexDirection: "row", alignItems: "center", gap: 4, paddingLeft: 4, paddingRight: 8, ...enfonce(pressed) })}
     >
       {/* Step Up (25/11/2026, porteur) : la flèche de retour est partout, onglets compris ; ici elle ramène à l'accueil,

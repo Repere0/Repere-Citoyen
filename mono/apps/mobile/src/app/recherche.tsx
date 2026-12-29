@@ -31,6 +31,8 @@ import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+/* Lu par un lecteur d'écran, invisible à l'œil : hors du cadre, sans opacité nulle ni « display: none ». */
+const HORS_ECRAN = { position: "absolute", width: 1, height: 1, overflow: "hidden", left: -10000, top: 0 } as const;
 import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { pagesPour } from "../lib/pages";
@@ -40,6 +42,18 @@ const PAR_SECTION = 8;
 
 type Ligne = [string, string, string[]]; /* [code INSEE, nom, mots de recherche] : la forme de trouverCommunes */
 type Elu = Fiche & { cible: string[]; cibleNom: string[] };
+/* UN ÉLU PAR SA FONCTION (porteur, 29/12/2026, P1.3). Mesuré : « maire melun » trouvait le maire, « maire de Melun » ne
+   trouvait rien (le petit mot « de » devait correspondre à un mot), « présidente de région » non plus (la fonction s'écrit
+   « Président(e) », que l'index découpe en « president » et « e »). Ici seulement, pour les élus : les petits mots ne
+   comptent pas, et un mot au féminin trouve sa forme épicène. Un nom propre (« Le Pen », « Da Silva ») garde son
+   article : on ne retire un petit mot que s'il reste au moins un autre mot. */
+const PETITS_MOTS = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "en", "au", "aux", "a", "et"]);
+const correspondElu = (cherches: string[], cible: string[]) => {
+  const utiles = cherches.filter(m => !PETITS_MOTS.has(m));
+  const mots = utiles.length ? utiles : cherches;
+  return mots.every(m => cible.some(w => w.startsWith(m) || (m.length > 4 && m.endsWith("e") && w === m.slice(0, -1))))
+    || correspond(cherches, cible);
+};
 const enElus = (fiches: Fiche[]): Elu[] => fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`), cibleNom: motsCible(f.nom) }));
 type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
@@ -209,7 +223,10 @@ export default function Recherche() {
     return () => { vivant = false; };
   }, []);
 
-  const cherches = motsRecherche(filtre);
+  /* 29/12/2026 (porteur) : une seule lettre ramenait 840 résultats. La recherche part à deux caractères ; avant, une
+     phrase le dit (et le lecteur d'écran l'entend). Un thème choisi reste une recherche à part entière. */
+  const tropCourt = !theme && filtre.trim().length === 1;
+  const cherches = tropCourt ? [] : motsRecherche(filtre);
   const resultats = useMemo(() => {
     if (!cherches.length && !theme) return null;
     /* Un thème est un rangement par mots-clés des TITRES (core/themes.js) : il ne s'applique ni aux communes ni aux
@@ -219,7 +236,7 @@ export default function Recherche() {
     const c = rc.resultats as Ligne[];
     /* Mot à mot, au début des mots, comme les communes : « Melun » ne ramène pas « Mélin » ni « Meloni ». */
     const annuaire = theme ? [] : [...elus.liste, ...senateurs.liste, ...(choix ? locaux.liste : [])];
-    const e = annuaire.filter(x => correspond(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    const e = annuaire.filter(x => correspondElu(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
     const s = scrutins.liste
       .filter(x => duTheme(titreLisible(x.t)) && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? ""));
@@ -264,9 +281,14 @@ export default function Recherche() {
   const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites, { etat: projets.etat }, senateurs, locaux] : [ecrites, senateurs]) : [];
   const tousCharges = [communes, elus, scrutins, questions, ...sourcesDecisions].every(x => x.etat !== EN_COURS);
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
-  const pages = useMemo(() => pagesPour(filtre), [filtre]);
+  const pages = useMemo(() => (tropCourt ? [] : pagesPour(filtre)), [filtre, tropCourt]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
     + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
+  /* WCAG 4.1.3 (crunch du 29/12/2026) : un lecteur d'écran n'entendait que « Aucun résultat » ; quand la recherche trouvait,
+     rien n'était annoncé. Le total est dit par une ligne de statut toujours présente (une région créée avec son contenu
+     n'est souvent pas lue). Hors écran, pas cachée : elle reste dans l'arbre d'accessibilité. */
+  const total = resultats === null ? 0 : pages.length + resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -283,7 +305,7 @@ export default function Recherche() {
       <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
-        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
+        <TextInput autoComplete="off" inputMode="search" value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"
           accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin, et dans les délibérations et les questions écrites"
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
@@ -297,6 +319,10 @@ export default function Recherche() {
 
       {/* Bench du 08/12/2026 : l'aide restait affichée pendant la saisie. Elle disparaît au premier caractère ; tant que
           les fichiers arrivent, « Recherche… » le dit, plutôt qu'un écran muet ou une aide hors de propos. */}
+      <Text testID="annonce-recherche" accessibilityLiveRegion="polite" style={HORS_ECRAN}>
+        {tropCourt ? "Tapez au moins 2 caractères." : total > 0 && filtre.trim() ? `${total} résultat${total > 1 ? "s" : ""} pour « ${filtre.trim()} ».` : ""}
+      </Text>
+      {tropCourt ? <Text style={TYPO.note} testID="trop-court">Tapez au moins 2 caractères.</Text> : null}
       {resultats !== null && rien && !tousCharges ? (
         <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="recherche-en-cours">Recherche…</Text>
       ) : null}

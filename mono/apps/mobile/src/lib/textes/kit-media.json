@@ -1,0 +1,98 @@
+{
+  "titre": "Parler de Repère",
+  "etiquette": "Kit média",
+  "description": "Présentation, méthode, chiffres et limites de Repère, pour les journalistes et tous ceux qui en parlent.",
+  "pied": "Des chiffres, et leurs limites",
+  "maj": "2026-12-29",
+  "intro": [
+    "Repère est un décodeur de données publiques, gratuit et sans étiquette politique. Il répond à deux questions pour chaque commune d'Île-de-France : qui décide, et où va l'argent.",
+    "Il montre aussi les votes de l'Assemblée nationale, les travaux du Sénat et les dates utiles. Chaque chiffre porte sa source et sa date. Repère est en bêta : c'est un projet citoyen indépendant, encore en test.",
+    "Repère ne vend rien. Il n'a ni compte, ni publicité, ni mesure d'audience. Il n'utilise que des données publiques."
+  ],
+  "sections": [
+    {
+      "titre": "Les chiffres, au 29 décembre 2026",
+      "puces": [
+        "1 266 communes couvertes : toute l'Île-de-France, et elle seule.",
+        "574 députés et 348 sénateurs ont une fiche.",
+        "29 familles de données suivies. Le 29 décembre, 27 étaient sans anomalie ; les 2 autres le disent sur la page « Couverture des données ».",
+        "114 mots expliqués dans le dictionnaire, chacun avec une page officielle.",
+        "19 653 rapports publics référencés depuis 1994, d'après vie-publique.fr."
+      ]
+    },
+    {
+      "titre": "Ce que Repère a pour les communes",
+      "puces": [
+        "Budget 2025 : 1 266 communes sur 1 266.",
+        "Nom du maire : 1 265 sur 1 266.",
+        "Projets aidés par l'État : au moins un pour 1 173 communes. Pour les 93 autres, Repère n'en a trouvé aucun dans la source.",
+        "Délibérations : 16 communes sur 1 266. Les autres ne les publient pas en données ouvertes, ou sans licence déclarée, ou Repère ne les a pas trouvées."
+      ]
+    },
+    {
+      "titre": "Cinq des huit principes du Manifeste",
+      "puces": [
+        "La donnée publique est un droit : Repère la rend facile à trouver.",
+        "Neutre, sans étiquette : aucun élu, aucun parti, aucune commune n'est noté ni recommandé.",
+        "Le local d'abord : la commune, l'intercommunalité, le département.",
+        "Gratuit, sans condition : ni abonnement, ni compte, ni publicité, ni traceur.",
+        "Traçable jusqu'à la source : quand une donnée manque, Repère l'écrit."
+      ]
+    },
+    {
+      "titre": "La méthode",
+      "puces": [
+        "Les sources sont officielles : ministères, Assemblée nationale, Sénat, Observatoire des finances locales, collectivités.",
+        "Sans licence déclarée par le producteur, la donnée n'est pas publiée.",
+        "Un calcul de Repère, comme la médiane des communes de même taille, est annoncé comme un calcul.",
+        "Une collecte automatique relit les sources chaque jour. Si une source ne répond pas, la version précédente reste, avec sa date."
+      ]
+    },
+    {
+      "titre": "Les limites connues",
+      "puces": [
+        "Repère ne couvre pas les autres régions.",
+        "Les comptes des communes sont annuels : 2025 est le dernier exercice publié.",
+        "Aucun niveau d'accessibilité n'est encore établi. Safari sur iPhone et les lecteurs d'écran restent à vérifier.",
+        "Repère peut se tromper. Les erreurs corrigées sont écrites dans un journal public."
+      ]
+    },
+    {
+      "titre": "Citer Repère",
+      "paragraphes": [
+        "Toute citation est la bienvenue. Merci d'indiquer « Repère », l'adresse repere-enq.pages.dev et la date de la collecte, écrite sur la page « Couverture des données ».",
+        "Pour un chiffre, citez aussi son producteur : son nom est écrit à côté.",
+        "Donnez aussi l'adresse de la page et le jour où vous l'avez consultée : une page de Repère change à chaque collecte, et Repère ne garde pas encore d'archive de ses pages.",
+        "Exemple : Repère, « Budget » de Melun (Seine-et-Marne), https://repere-enq.pages.dev/finances#melun, consulté le 29 décembre 2026. Source du chiffre : OFGL, comptes 2025."
+      ]
+    },
+    {
+      "titre": "Les licences",
+      "paragraphes": [
+        "Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.",
+        "Les textes éditoriaux sont ceux que Repère a écrits : le Manifeste, Nos refus, Neutralité 2027, les définitions du dictionnaire et les textes des pages. Un texte repris ailleurs garde sa propre licence.",
+        "Le code de Repère est sous licence AGPL-3.0."
+      ],
+      "liens": [
+        { "texte": "La licence CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
+      ]
+    },
+    {
+      "titre": "Contact",
+      "paragraphes": [
+        "repere0@protonmail.com. Cette adresse est temporaire. Repère ne commente ni un élu, ni un parti, ni un candidat."
+      ]
+    },
+    {
+      "titre": "Pour vérifier",
+      "liens": [
+        { "texte": "Le Manifeste", "url": "/manifeste" },
+        { "texte": "Nos refus", "url": "/charte-de-refus" },
+        { "texte": "Neutralité 2027", "url": "/neutralite-2027" },
+        { "texte": "Les sources et leurs licences", "url": "https://github.com/Repere0/Repere-Citoyen/blob/main/docs/SOURCES.md" },
+        { "texte": "La couverture des données", "url": "/donnees-etat" },
+        { "texte": "Le journal des corrections", "url": "/incidents" }
+      ]
+    }
+  ]
+}

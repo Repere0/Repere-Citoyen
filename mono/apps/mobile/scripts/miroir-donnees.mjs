@@ -130,6 +130,9 @@ export async function miroir(dossier, { base = BASE_PUBLIQUE, fetchFn = fetch, m
       if (s === 404 || s === 0) { bilan.manquants.pop(); if (s === 0) bilan.manquants.push(`${rep} (reseau)`); break; }
     }
   }
+  /* 29/12/2026 : tout le reste de ce que la collecte a publié, d'après le manifeste de Git (deliberations/meta.json manquait, faute d'une ligne ci-dessus). */
+  const dejaDits = new Set([...bilan.manquants.map(m => m.split(" ")[0]), ...bilan.alteres.map(x => x.chemin)]);
+  for (const f of Object.keys(manifeste?.fichiers || {})) if (!dejaDits.has(f)) await prendre(f);
   return bilan;
 }
 

@@ -1,5 +1,6 @@
 /* LA LISTE DES CANDIDATURES DÉCLARÉES (ADR 0038). La même ligne pour tous : nom, date, étiquette en gris, source. Ni photo, ni couleur, ni lien de
  * campagne, ni commentaire. */
+import { Precisions, TextePrecision } from "./precisions";
 import { Pressable, Text, View } from "react-native";
 import { dateFr } from "@repere/core";
 import { LienSortant } from "../lib/composants";
@@ -52,8 +53,12 @@ export function CandidatsDeclares() {
       <View testID="candidats-bandeau" style={{ gap: PAS * 2 }}>
         <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>Liste non officielle — déclarations publiques. Liste officielle attendue mars 2027.</Text>
         {enRetard() ? <Text testID="candidats-retard" style={TYPO.corps}>{`Cette liste n'a pas été relue depuis le ${dateFr(RELUE_LE)}. Des candidatures ont pu être déclarées ou retirées depuis.`}</Text> : null}
-        <Text style={TYPO.note}>{`Liste relue le ${dateFr(RELUE_LE)}. Repère reprend les noms que LCP, la chaîne de l'Assemblée nationale, range parmi les candidatures annoncées, et ceux qu'au moins deux autres médias disent déclarés. D'autres personnes ont pu se déclarer.`}</Text>
-        <LienSortant url={REFERENCE.url} texte={`La liste de LCP, ${dateFr(REFERENCE.date)}`} />
+        {/* 29/12/2026 (porteur, 18 h 54) : la date et la réserve restent visibles ; la règle de sélection passe dans une bulle. */}
+        <Text style={TYPO.note}>{`Liste relue le ${dateFr(RELUE_LE)}. D'autres personnes ont pu se déclarer.`}</Text>
+        <Precisions testID="precisions-candidats" titre="Comment cette liste est faite">
+          <TextePrecision>Repère reprend les noms que LCP, la chaîne de l'Assemblée nationale, range parmi les candidatures annoncées, et ceux qu'au moins deux autres médias disent déclarés.</TextePrecision>
+          <LienSortant url={REFERENCE.url} texte={`La liste de LCP, ${dateFr(REFERENCE.date)}`} />
+        </Precisions>
       </View>
       <Groupe titre="Par date de déclaration" regle="De la plus ancienne à la plus récente. La date est celle où la personne s'est elle-même déclarée.">{DATEES.map(ligne)}</Groupe>
       <Groupe titre="Date non établie" regle="Par ordre alphabétique. Les sources lues donnent des dates différentes, ou aucune date précise.">{SANS_DATE.map(ligne)}</Groupe>

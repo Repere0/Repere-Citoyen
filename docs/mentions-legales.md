@@ -1,6 +1,6 @@
 # Mentions légales de Repère
 
-Version du 26/12/2026. Ce texte est la version de l'application (Réglages, « Mentions légales ») et la version à publier en ligne pour les magasins d'applications. Toute modification se fait ici et dans `mono/apps/mobile/src/app/mentions-legales.tsx`.
+Version du 29/12/2026. Ce texte est la version de l'application (Réglages, « Mentions légales ») et la version à publier en ligne pour les magasins d'applications. Toute modification se fait ici et dans `mono/apps/mobile/src/app/mentions-legales.tsx`.
 
 ## Éditeur
 
@@ -20,6 +20,14 @@ Les chiffres, les votes et les informations sur les élus viennent de sources pu
 ## Code source
 
 Le code de Repère est publié sous licence AGPL-3.0 : https://github.com/Repere0/repere-citoyen
+
+## Licence des textes et des données
+
+Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.
+
+Les textes éditoriaux sont ceux que Repère a écrits : le Manifeste, Nos refus, Neutralité 2027, les définitions du dictionnaire et les textes des pages. Un texte repris ailleurs garde sa propre licence.
+
+La licence CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/deed.fr
 
 ## Vos données
 

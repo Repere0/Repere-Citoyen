@@ -82,7 +82,7 @@ test("accueil et Parlement : le vote le plus récent d'abord, résultat, source 
   for (const k of ["", "scrutins"]) assert.match(c[k], /Assemblée nationale, licence : Licence Ouverte 2\.0, relevé par Repère le 4 janvier 2027/);
   assert.match(c.dictionnaire, /Navette parlementaire/);
   /* Un texte public (25/12/2026) porte sa date de mise à jour, pas celle de la construction : il ne vieillit pas. */
-  for (const [k, h] of Object.entries(c)) { assert.match(h, /<h1>/); assert.match(h, /^(manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|presidentielle-2027|presidentielles-passees)$/.test(k) ? /Texte mis à jour le/ : /Page écrite le lundi 4 janvier 2027/); assert.doesNotMatch(h, /<script|<img/); }
+  for (const [k, h] of Object.entries(c)) { assert.match(h, /<h1>/); assert.match(h, /^(manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|kit-media|presidentielle-2027|presidentielles-passees)$/.test(k) ? /Texte mis à jour le/ : /Page écrite le lundi 4 janvier 2027/); assert.doesNotMatch(h, /<script|<img/); }
   assert.match(contenusSansJs(mkdtempSync(join(tmpdir(), "vide-")), { maintenant }).scrutins, /n'étaient pas disponibles[\s\S]*senat\.fr\/senateurs/, "rien reçu : dit, avec les liens officiels");
 });
 
@@ -105,8 +105,8 @@ test("invariant 2 : chaque page écrite et chaque lien interne est dans une list
   const dist = site(); ecrireSenateurs(dist, { maintenant });
   const textes = [...Object.values(contenusSansJs(dist, { maintenant })), readFileSync(join(dist, "senateurs.html"), "utf8"), ...readdirSync(join(dist, "senateur")).map(f => readFileSync(join(dist, "senateur", f), "utf8"))];
   const internes = new Set(textes.flatMap(t => [...t.matchAll(/href="(\/[^"]*)"/g)].map(m => m[1])));
-  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|mentions-legales|confidentialite|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
-  assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire", "presidentielle-2027", "presidentielles-passees", "manifeste", "charte-de-refus", "neutralite-2027", "correction", "incidents", "accessibilite", "gouvernance", "convention"], "une page de plus se décide, elle ne s'ajoute pas");
+  for (const l of internes) assert.match(l, /^\/(|a-venir|scrutins|dictionnaire|manifeste|charte-de-refus|neutralite-2027|correction|incidents|accessibilite|gouvernance|convention|kit-media|donnees-etat|mentions-legales|confidentialite|presidentielle-2027|presidentielles-passees|senateurs|icon-192\.png|senateur\/\d{5}[A-Z]|senateur\?m=\d{5}[A-Z])$/, l);
+  assert.deepEqual(Object.keys(contenusSansJs(dist, { maintenant })), ["", "a-venir", "scrutins", "dictionnaire", "presidentielle-2027", "presidentielles-passees", "manifeste", "charte-de-refus", "neutralite-2027", "correction", "incidents", "accessibilite", "gouvernance", "convention", "kit-media"], "une page de plus se décide, elle ne s'ajoute pas");
 });
 
 test("plan du site : les grandes familles y sont, toutes les fiches de sénateurs, et chaque adresse a sa page", () => {
@@ -147,6 +147,23 @@ test("textes publics : huit principes, treize refus actés, un point de plus dit
   assert.match(T.convention.intro.join(" "), /Aucune convention n'est signée[\s\S]*pas même l'État/);
   /* Une promesse que Repère ne tient pas encore se dit : tant que docs/ écrit « à désigner », la page aussi. */
   assert.equal(/À désigner par le porteur/.test(doc("regle-decision.md")), T.gouvernance.sections.some(s => /pas encore désigné/.test(s.titre)));
+  /* 29/12/2026 : docs/kit-media.md et la page disent la même chose, phrase par phrase ; aucun champ laissé à compléter n'est publié. */
+  const k = T["kit-media"], md = doc("kit-media.md");
+  for (const x of [k.titre, ...k.intro, ...k.sections.flatMap(q => [q.titre, ...(q.puces || []), ...(q.paragraphes || []), ...(q.liens || []).map(l => l.texte)])]) assert.ok(md.includes(x), x);
+  assert.doesNotMatch(JSON.stringify(k), /à compléter|TODO|XXX/i);
+  /* Temporalité (29/12/2026) : « Citer Repère » donne un exemple complet (page, jour de consultation, producteur), et son
+     adresse mène à un écran qui existe ; elle ne porte la commune qu'après « # », jamais envoyé au réseau (invariant 2). */
+  const citer = k.sections.find(q => q.titre === "Citer Repère").paragraphes.join(" ");
+  assert.match(citer, /Exemple : Repère, [^.]*https:\/\/repere-enq\.pages\.dev\/(\w[\w-]*)#[\w-]+, consulté le \d{1,2}(er)? \S+ 20\d\d\. Source du chiffre : /);
+  /* 29/12/2026 (porteur, P7) : l'exemple prend la forme que donne « Copier le lien » (lienDeLaPage : « #melun », le département
+     n'étant ajouté que pour un homonyme), mesurée dans le navigateur sur /finances. */
+  assert.match(citer, /\/finances#melun, /);
+  const ecranCite = citer.match(/pages\.dev\/(\w[\w-]*)#/)[1];
+  assert.ok(existsSync(new URL(`../src/app/${ecranCite}.tsx`, import.meta.url)) || existsSync(new URL(`../src/app/(onglets)/${ecranCite}.tsx`, import.meta.url)), ecranCite);
+  /* Licence (porteur, 29/12/2026) : la même phrase dans le kit, les mentions légales et « À propos ». Les données ne sont jamais relicenciées. */
+  const licence = "Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.";
+  const ecran = f => readFileSync(new URL(`../src/app/${f}`, import.meta.url), "utf8");
+  for (const [ou, x] of [["kit", JSON.stringify(k)], ["docs/kit", md], ["mentions", ecran("mentions-legales.tsx")], ["docs/mentions", doc("mentions-legales.md")], ["à propos", ecran("a-propos.tsx")]]) assert.ok(x.includes(licence), ou);
   for (const f of ["correction", "gouvernance"]) assert.match(JSON.stringify(T[f]), /l'éditeur/);
   assert.equal(T.manifeste.sections[0].cartes.length, 8);
   /* 27/12/2026 : chaque phrase du texte de référence est à l'écran, repliée ou non. */

@@ -30,7 +30,7 @@ try {
   for (const chemin of ["chez-vous", "qui-decide", "finances", "a-venir"]) {
     await page.goto(`${BASE}/${chemin}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
-    const commune = page.getByRole("button", { name: /^Changer de commune \(Melun\)/ });
+    const commune = page.getByRole("button", { name: /^Melun : changer de commune/ });
     verifier(await commune.count() >= 1 && await commune.first().isVisible(), `${chemin} : la commune ouverte est nommée en haut à gauche`);
     const texte = await commune.first().innerText().catch(() => "");
     verifier(!texte.includes("‹"), `${chemin} : plus de chevron de retour sur un onglet (« ${texte.trim()} »)`);

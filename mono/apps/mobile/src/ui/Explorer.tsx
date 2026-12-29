@@ -138,7 +138,7 @@ export function Explorer({ nom, insee, dep, fiche, index, source }: {
       <View testID="explorer-recherche" style={[carte, bureau ? { flex: 1, minWidth: 0 } : null]}>
         <Text style={[TYPO.corps, { fontFamily: POLICE.titre }]} {...niveauTitre(2)}>Chercher dans les décisions</Text>
         <Text style={TYPO.note}>Les délibérations {de(nom)} publiées en données ouvertes et les scrutins publics de l'Assemblée nationale. Par mots-clés, sans intelligence artificielle.</Text>
-        <TextInput testID="explorer-saisie" value={saisie} onChangeText={setSaisie} placeholder="Budget, école, voirie..." placeholderTextColor={couleurs.sourd}
+        <TextInput autoComplete="off" inputMode="search" returnKeyType="search" testID="explorer-saisie" value={saisie} onChangeText={setSaisie} placeholder="Budget, école, voirie..." placeholderTextColor={couleurs.sourd}
           accessibilityLabel="Chercher par mots-clés dans les délibérations et les votes" autoCorrect={false}
           style={{ minHeight: CIBLE, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999, paddingHorizontal: 16, color: couleurs.encre, backgroundColor: couleurs.sol, fontSize: 16 }} />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>

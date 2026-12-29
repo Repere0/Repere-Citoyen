@@ -1,5 +1,6 @@
 /* LES RAPPORTS PUBLICS (porteur, 28/12/2026) : le catalogue officiel de vie-publique.fr, par année, du plus récent au plus ancien. Aucun choix de Repère :
  * ni mise en avant, ni résumé. Une année n'est demandée qu'à son ouverture. Même construction que « Travaux du Sénat ». */
+import { compte } from "../lib/pluriel";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -139,7 +140,7 @@ export default function RapportsPublics() {
         <Text style={TYPO.etiquette}>Éditeur</Text>
         {editeur ? <Puce texte={`${editeur} ✕`} on onPress={() => setEditeur(null)} etiquette={`Retirer l'éditeur ${editeur}`} /> : (
           <>
-            <TextInput value={qEd} onChangeText={setQEd} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd} accessibilityLabel="Filtrer par éditeur : tapez un nom" testID="filtre-editeur"
+            <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={qEd} onChangeText={setQEd} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd} accessibilityLabel="Filtrer par éditeur : tapez un nom" testID="filtre-editeur"
               style={{ ...champ, backgroundColor: couleurs.carte, color: couleurs.encre }} />
             {editeurs.map(e => <Puce key={e} texte={e} on={false} onPress={() => { setEditeur(e); setQEd(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur l'éditeur ${e}`} />)}
           </>
@@ -157,7 +158,7 @@ export default function RapportsPublics() {
         {ORIGINES.map(([c, l]) => <Puce key={c} texte={l} on={origine === c} onPress={() => { setOrigine(origine === c ? null : c); setN(PAR_PAGE); }} testID={`origine-${c}`} />)}
       </Rangee>
       <View style={{ flexDirection: "row", gap: PAS * 2 }}>
-        <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd} accessibilityLabel={`Rechercher un rapport, année ${periode}`} testID="recherche-rapports"
+        <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd} accessibilityLabel={`Rechercher un rapport, année ${periode}`} testID="recherche-rapports"
           style={{ ...champ, flex: 1, minWidth: 0, backgroundColor: couleurs.carte, color: couleurs.encre }} />
         {bureau ? null : (
           <Pressable onPress={() => setFeuille(true)} accessibilityRole="button" testID="ouvrir-filtres" accessibilityLabel={`Filtres, année ${periode}${actifs ? `, ${actifs} filtre${actifs > 1 ? "s" : ""} en plus` : ""}. Ouvrir`}
@@ -175,7 +176,7 @@ export default function RapportsPublics() {
       ) : null}
       {(!origine || origine === "senat") && ix.deja_senat ? (
         <View testID="renvoi-senat">
-          <LienFleche icone="business-outline" texte={`${nombreFr(ix.deja_senat)} autres dans Travaux du Sénat`} etiquette={`${nombreFr(ix.deja_senat)} autres rapports du Sénat, toutes années : ouvrir Travaux du Sénat`} onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
+          <LienFleche icone="business-outline" texte={`${compte(ix.deja_senat, "autre", "autres", nombreFr)} dans Travaux du Sénat`} etiquette={`${compte(ix.deja_senat, "autre rapport", "autres rapports", nombreFr)} du Sénat, toutes années : ouvrir Travaux du Sénat`} onPress={() => router.push({ pathname: "/senat-travaux", params: { cat: "rapports" } })} />
         </View>
       ) : null}
       <View style={bureau ? { flexDirection: "row", alignItems: "flex-start", gap: PAS * 8 } : undefined}>

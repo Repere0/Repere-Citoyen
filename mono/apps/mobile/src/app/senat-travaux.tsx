@@ -106,7 +106,7 @@ export default function TravauxSenat() {
           <Puce texte={`${ix.noms[matricule] || matricule} ✕`} on onPress={() => setMatricule(null)} etiquette="Retirer le filtre sur le sénateur" />
         ) : (
           <>
-            <TextInput value={qSen} onChangeText={setQSen} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd}
+            <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={qSen} onChangeText={setQSen} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd}
               accessibilityLabel="Filtrer par sénateur : tapez un nom" testID="filtre-senateur"
               style={{ minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
             {suggestions.length ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: PAS * 2 }}>{suggestions.map(([m, nom]) => <Puce key={m} texte={nom} on={false} onPress={() => { setMatricule(m); setQSen(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur ${nom}`} />)}</View> : null}
@@ -139,7 +139,7 @@ export default function TravauxSenat() {
           bouton « Filtres » sur une ligne ; période, sénateur, thème et organisme dans une feuille. Le bouton dit la
           période affichée ; les filtres actifs reviennent en puces amovibles, seulement quand il y en a. */}
       <View style={{ flexDirection: "row", gap: PAS * 2 }} testID="barre-filtres">
-        <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd}
+        <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd}
           accessibilityLabel="Rechercher dans les titres de cette catégorie" testID="recherche-senat"
           style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />
         {bureau ? null : <Pressable onPress={() => setFeuille(true)} accessibilityRole="button" testID="ouvrir-filtres"

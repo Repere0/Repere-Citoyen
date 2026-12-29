@@ -161,7 +161,7 @@ export default function Outils() {
   );
   const champ = (
     <View style={{ justifyContent: "center", alignSelf: "stretch", width: "100%" }}>
-      <TextInput value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
+      <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher un service public" autoCorrect={false}
         style={{ width: "100%", minHeight: 48, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
           color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />
@@ -184,7 +184,7 @@ export default function Outils() {
           const on = theme === t;
           return (
             <Pressable key={t} onPress={() => setTheme(on ? null : t)} testID={`theme-${t}`} accessibilityRole="button" accessibilityState={{ selected: on }} aria-pressed={on}
-              accessibilityLabel={`${t}, ${n} services`}
+              accessibilityLabel={`${t}, ${n} service${n > 1 ? "s" : ""}`}
               style={({ pressed }) => ({ width: bureau ? "100%" : "48%", flexGrow: 1, minHeight: 56, flexDirection: "row", alignItems: "center", gap: PAS * 2,
                 paddingHorizontal: PAS * 3, paddingVertical: PAS * 2, borderRadius: RAYON.bloc, borderWidth: on ? 2 : 1, borderColor: on ? couleurs.encre : couleurs.trait,
                 backgroundColor: (t === PRO ? null : teinteDe(t)) || couleurs.carte, ...enfonce(pressed) })}>
