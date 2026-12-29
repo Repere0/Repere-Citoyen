@@ -80,7 +80,7 @@ const FAQ: { q: string; r: string[]; lien?: { texte: string; aller: () => void }
     q: "Comment signaler un bug ?",
     r: CONTACT
       ? [`Écrivez à ${CONTACT}, en disant l'écran et ce que vous avez fait juste avant. Une capture d'écran aide beaucoup.`]
-      : ["Pendant la bêta, répondez simplement à la personne qui vous a invité à tester, en disant l'écran et ce que vous avez fait juste avant. Une capture d'écran aide beaucoup."],
+      : ["Pendant la bêta, répondez à la personne qui vous a invité à tester, en disant l'écran et ce que vous avez fait juste avant. Une capture d'écran aide beaucoup."],
   },
   {
     q: "Quand couvrirez-vous toute la France ?",
