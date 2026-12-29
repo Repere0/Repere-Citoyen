@@ -93,7 +93,7 @@ export function QuestionsEcrites({ saisieInitiale = "" }: { saisieInitiale?: str
         <Text style={TYPO.corps}>questions écrites des députés dans le relevé officiel, avec la réponse du ministre quand elle est publiée.</Text>
         <ReleveAncien quoi="Questions écrites" date={index.source.releve_le} />
       </View>
-      <TextInput testID="qe-recherche" value={saisie} onChangeText={setSaisie}
+      <TextInput autoComplete="off" testID="qe-recherche" value={saisie} onChangeText={setSaisie}
         placeholder="Député, ministère ou mot-clé" placeholderTextColor={couleurs.sourd}
         accessibilityLabel="Rechercher une question écrite par député, ministère ou mot-clé"
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 4, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, color: couleurs.encre }]} />

@@ -110,7 +110,7 @@ export default function DonneesEtat() {
             <Puce texte="Toutes" on={!statut} onPress={() => choisir(() => setStatut(null))} etiquette="Toutes les couvertures" />
             {(Object.keys(STATUTS_COUVERTURE) as Statut[]).map(s => <Puce key={s} texte={STATUTS_COUVERTURE[s]} on={statut === s} onPress={() => choisir(() => setStatut(s))} />)}
           </Rangee>
-          <TextInput value={q} onChangeText={t => choisir(() => setQ(t))} placeholder="Chercher une commune" placeholderTextColor={couleurs.sourd} accessibilityLabel="Chercher une commune dans le tableau"
+          <TextInput autoComplete="off" value={q} onChangeText={t => choisir(() => setQ(t))} placeholder="Chercher une commune" placeholderTextColor={couleurs.sourd} accessibilityLabel="Chercher une commune dans le tableau"
             style={{ minHeight: CIBLE, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: RAYON.bloc, paddingHorizontal: PAS * 4, fontSize: 16, color: couleurs.encre }} />
           <Text testID="couverture-compte" style={TYPO.note} accessibilityLiveRegion="polite">{liste.length ? `${N(liste.length)} ligne${liste.length > 1 ? "s" : ""}, par département puis par ordre alphabétique` : "Aucune ligne ne correspond."}</Text>
           <View>

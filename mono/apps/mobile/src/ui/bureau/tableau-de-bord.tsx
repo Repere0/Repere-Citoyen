@@ -330,7 +330,7 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
           ))}
         </View>
         <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS * 2 }}>
-          <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
+          <TextInput autoComplete="off" testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
             placeholder={dep ? `Une commune en ${NOMS_DEP[dep]}` : "Le nom de votre commune"} placeholderTextColor={couleurs.sourd}
             accessibilityLabel={dep ? `Chercher une commune en ${NOMS_DEP[dep]}` : "Chercher une commune d'Île-de-France"}
             style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />

@@ -139,7 +139,7 @@ export default function RapportsPublics() {
         <Text style={TYPO.etiquette}>Éditeur</Text>
         {editeur ? <Puce texte={`${editeur} ✕`} on onPress={() => setEditeur(null)} etiquette={`Retirer l'éditeur ${editeur}`} /> : (
           <>
-            <TextInput value={qEd} onChangeText={setQEd} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd} accessibilityLabel="Filtrer par éditeur : tapez un nom" testID="filtre-editeur"
+            <TextInput autoComplete="off" value={qEd} onChangeText={setQEd} placeholder="Tapez un nom" placeholderTextColor={couleurs.sourd} accessibilityLabel="Filtrer par éditeur : tapez un nom" testID="filtre-editeur"
               style={{ ...champ, backgroundColor: couleurs.carte, color: couleurs.encre }} />
             {editeurs.map(e => <Puce key={e} texte={e} on={false} onPress={() => { setEditeur(e); setQEd(""); setN(PAR_PAGE); }} etiquette={`Filtrer sur l'éditeur ${e}`} />)}
           </>
@@ -157,7 +157,7 @@ export default function RapportsPublics() {
         {ORIGINES.map(([c, l]) => <Puce key={c} texte={l} on={origine === c} onPress={() => { setOrigine(origine === c ? null : c); setN(PAR_PAGE); }} testID={`origine-${c}`} />)}
       </Rangee>
       <View style={{ flexDirection: "row", gap: PAS * 2 }}>
-        <TextInput value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd} accessibilityLabel={`Rechercher un rapport, année ${periode}`} testID="recherche-rapports"
+        <TextInput autoComplete="off" value={q} onChangeText={t => { setQ(t); setN(PAR_PAGE); }} placeholder="Rechercher" placeholderTextColor={couleurs.sourd} accessibilityLabel={`Rechercher un rapport, année ${periode}`} testID="recherche-rapports"
           style={{ ...champ, flex: 1, minWidth: 0, backgroundColor: couleurs.carte, color: couleurs.encre }} />
         {bureau ? null : (
           <Pressable onPress={() => setFeuille(true)} accessibilityRole="button" testID="ouvrir-filtres" accessibilityLabel={`Filtres, année ${periode}${actifs ? `, ${actifs} filtre${actifs > 1 ? "s" : ""} en plus` : ""}. Ouvrir`}
