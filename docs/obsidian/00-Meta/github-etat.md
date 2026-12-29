@@ -9,6 +9,8 @@ genere: true
 
 ### PR ouvertes
 
+- [#375](https://github.com/Repere0/Repere-Citoyen/pull/375) Vos décideurs : le nom du bouton commence par le nom abrégé visible (WCAG 2.5.3)
+- [#374](https://github.com/Repere0/Repere-Citoyen/pull/374) Dictionnaire : le nom de « Partager ce mot » commence par le texte visible (WCAG 2.5.3)
 - [#373](https://github.com/Repere0/Repere-Citoyen/pull/373) Sources : les sources nationales s'affichent sans commune choisie
 - [#372](https://github.com/Repere0/Repere-Citoyen/pull/372) Téléphone : les données lues sur Cloudflare, plus sur Netlify
 - [#370](https://github.com/Repere0/Repere-Citoyen/pull/370) Accessibilité : un titre de niveau 1 quand aucune commune n'est choisie
@@ -37,6 +39,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`7522861`](https://github.com/Repere0/Repere-Citoyen/commit/7522861f4138c9fc7ce7107da7d755df119404ec) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`79e5daa`](https://github.com/Repere0/Repere-Citoyen/commit/79e5daa97c828d7418fe08a4f62dd14eebf02f26) 2026-12-29 — Merge pull request #359 from Repere0/partage/attente-image
 - [`e3826eb`](https://github.com/Repere0/Repere-Citoyen/commit/e3826eb7e60797ab635af9cd507a49717841f123) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`a3db6e3`](https://github.com/Repere0/Repere-Citoyen/commit/a3db6e3a32c3966cd53e3cb145fc5e797562d464) 2026-12-29 — Merge pull request #324 from Repere0/dependabot/github_actions/actions-8fe2a2db83
@@ -51,5 +54,4 @@ genere: true
 - [`2efc535`](https://github.com/Repere0/Repere-Citoyen/commit/2efc5350afc10819654aaee7298ce299c5604ab7) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`4c1f86b`](https://github.com/Repere0/Repere-Citoyen/commit/4c1f86b60c233ba45b899195f3f0d3d36299c488) 2026-12-29 — Merge pull request #363 from Repere0/recherche/fonction
 - [`e534db3`](https://github.com/Repere0/Repere-Citoyen/commit/e534db3ee12f21b293b45686e5bd01fa469d9d23) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`1efa78f`](https://github.com/Repere0/Repere-Citoyen/commit/1efa78f032b1ccfe1d9b499ad10f3e444d05b36d) 2026-12-29 — Merge pull request #362 from Repere0/precisions/lot-1
 
