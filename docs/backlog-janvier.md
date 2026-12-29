@@ -162,3 +162,6 @@ sur ce blocage (protection voulue de `main`). À trancher en janvier, décision 
 - **Migration de l'application mobile, de Netlify à Cloudflare** : une constante, `PRODUCTION`, dans `mono/apps/mobile/src/lib/donnees.ts`. La page
   Confidentialité et les mentions légales changent le même jour. Il faut reconstruire l'application. Vérifier aussi que Cloudflare laisse
   l'application installée lire `/data/`.
+- **Portraits des sénateurs** : garder ceux de la veille quand Wikidata échoue (180 perdus le 29/12). `reprendre-publication.mjs` sait le faire pour d'autres
+  familles ; ici, exclure d'abord les photos retirées sur demande.
+- **La page « Sources » reste vide sans commune choisie** : montrer les sources nationales dans ce cas.
