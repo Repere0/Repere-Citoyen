@@ -85,7 +85,7 @@ export function ConcerneSemaine<G extends RendezVous>({ groupes, ouvrir }: { gro
               accessibilityLabel={`${jourFr(g.jour)}, ${g.institution} : ${g.titre}. Thème : ${th.join(", ")}. Ouvrir la fiche`}
               style={({ pressed }) => ({ minHeight: CIBLE, gap: 2, paddingVertical: PAS * 2, borderTopWidth: 1, borderTopColor: couleurs.trait, ...enfonce(pressed) })}>
               <Text style={TYPO.note}>{`${jourFr(g.jour)} · ${g.institution} · ${th.join(", ")}`}</Text>
-              <Text style={[TYPO.corps, { color: couleurs.encre }]} numberOfLines={3}>{g.titre}</Text>
+              <Text style={[TYPO.corps, { color: couleurs.encre }]}>{g.titre}</Text>
             </Pressable>
           ))}
           <Text style={TYPO.micro}>Thèmes rangés par Repère d'après les mots du titre : l'Assemblée et le Sénat n'en publient pas.</Text>
