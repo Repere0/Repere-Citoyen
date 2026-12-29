@@ -249,6 +249,7 @@ jobs:
           p apps/mobile/tests/calendrier-explication-web.mjs http://localhost:8811
           p apps/mobile/tests/refonte-pouvoirs-web.mjs http://localhost:8811
           p apps/mobile/tests/calendrier-v2-web.mjs http://localhost:8811
+          p apps/mobile/tests/votre-depute-web.mjs http://localhost:8811
           p apps/mobile/tests/agenda-ancien-web.mjs http://localhost:8811
           p apps/mobile/tests/releve-ancien-web.mjs http://localhost:8811
           p apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811
