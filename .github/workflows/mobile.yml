@@ -239,6 +239,7 @@ jobs:
           p apps/mobile/tests/clavier-liens-web.mjs http://localhost:8811
           p apps/mobile/tests/noms-accessibles-web.mjs http://localhost:8811
           p apps/mobile/tests/recherche-attente-web.mjs http://localhost:8811
+          p apps/mobile/tests/recherche-fonction-web.mjs http://localhost:8811
           p apps/mobile/tests/annonce-recherche-web.mjs http://localhost:8811
           p apps/mobile/tests/annuaire-senateurs-web.mjs http://localhost:8811
           p apps/mobile/tests/a11y-web.mjs http://localhost:8811
