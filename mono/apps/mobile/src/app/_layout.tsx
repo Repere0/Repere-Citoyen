@@ -134,11 +134,12 @@ export default function Coquille() {
             <StatusBar style={mode === "sombre" ? "light" : "dark"} />
             <ThemeProvider value={tema}>
               <View style={{ flex: 1, display: dressee ? "none" : "flex", flexDirection: "column" }} testID="application" accessibilityElementsHidden={dressee} importantForAccessibility={dressee ? "no-hide-descendants" : "auto"}>
+              {/* 01/12/2026 (UX-21) : « Aller au contenu », premier arrêt du clavier sur le web. 29/12/2026 (crunch, A2.7) :
+                  AVANT la barre de l'ordinateur ; placé dans la pile, il venait après ses douze arrêts (mesuré au clavier). */}
+              <LienEvitement />
               {/* 10/12/2026 (porteur, « A + B + C ») : la navigation de l'ordinateur est une barre en haut (ui/bureau/barre-laterale.tsx). */}
               {bureau ? <BarreNavigation /> : null}
               <View style={{ flex: 1 }} testID="pile">
-              {/* 01/12/2026 (UX-21) : « Aller au contenu », premier arrêt du clavier sur le web. */}
-              <LienEvitement />
               <Stack
                 screenOptions={{
                   headerStyle: { backgroundColor: couleurs.sol },
