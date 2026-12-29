@@ -33,6 +33,11 @@ verifier(/Sénat · Travaux des commissions/.test(t), "l'étiquette dit « Séna
 const jalon = await page.getByTestId("jalon-election").innerText().catch(() => "");
 verifier(!jalon || (/11 avril 2027/.test(jalon) && !/dans \d+/.test(jalon)), `prochaine élection : la date seule (« ${jalon.replace(/\n/g, " | ")} »)`);
 verifier(!/Voir les 1 jours/.test(t), "jamais « Voir les 1 jours suivants »");
+/* B4 et B5 (porteur, 29/12/2026) : une semaine sans séance n'affiche plus sept « – » ; l'explication est dans une bulle fermée. */
+verifier(await page.locator('[data-testid="semaine-jour"]:visible').count() === 0, `semaine sans séance : la bande des sept jours est masquée (${await page.locator('[data-testid="semaine-jour"]:visible').count()})`);
+verifier(await page.locator('[data-testid="pourquoi-sans-seance-bouton"]:visible').count() >= 1 && !/Sans séance publique, le travail continue/.test(t), "« Pourquoi aucune séance cette semaine ? » : une bulle fermée");
+await page.locator('[data-testid="pourquoi-sans-seance-bouton"]:visible').first().click(); await page.waitForTimeout(150);
+verifier(/le travail continue\s*:\s*en commission/.test(await page.locator('[data-testid="pourquoi-sans-seance-bulle"]:visible').first().innerText().catch(() => "")), "la bulle garde l'explication entière");
 await page.goto(BASE + "/", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
 verifier(!/[Dd]ans \d+ jours?/.test(await page.evaluate(() => document.body.innerText)), "accueil : aucun compte à rebours");
 await ctx.close();
@@ -47,6 +52,7 @@ await ctx2.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stri
 const page2 = await ctx2.newPage();
 await page2.goto(BASE + "/a-venir", { waitUntil: "networkidle" }); await page2.waitForTimeout(2000);
 const t2 = await page2.evaluate(() => document.body.innerText);
+verifier(await page2.locator('[data-testid="semaine-jour"]:visible').count() === 7, "semaine avec une séance : la bande des sept jours reste");
 verifier(/Voir le jour suivant/.test(t2) && !/Voir les 1 jours/.test(t2), `un seul jour restant : « Voir le jour suivant » (${(t2.match(/Voir (le jour suivant|les \d+ jours suivants)/) || ["rien"])[0]})`);
 await ctx2.close(); await nav.close();
 if (echecs) { console.error(`${echecs} échec(s)`); process.exit(1); }

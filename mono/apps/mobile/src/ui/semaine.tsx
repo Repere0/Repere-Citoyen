@@ -17,6 +17,7 @@
  *   ailleurs (outre-mer) : l'agenda est publie a l'heure de Paris.
  *
  * `testID="semaine-parlement"` : tests/parcours-web.mjs la mesure. */
+import { Precisions, TextePrecision } from "./precisions";
 import { useEffect, useState } from "react";
 import { router } from "expo-router";
 import { dateFr, heureFr, jourCourt, jourFr, LIBELLES, phraseAgendaAncien, semaineParlement } from "@repere/core";
@@ -112,10 +113,13 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
       : sp.jours.some(j => j.annonce)
         ? "Aucune séance publique n'est annoncée cette semaine."
         : "L'agenda de cette semaine n'est pas encore publié.";
+  const pourquoi = !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null;
   const notes = [
     /* État vide engageant (porteur, 26/11/2026) mais vrai : on ne dit pas « en pause » ni « revenez lundi », ce que
        l'agenda ne dit pas ; on dit où le travail continue. */
-    !sp.total && sp.jours.some(j => j.annonce) ? "Sans séance publique, le travail continue : en commission, où les textes sont examinés avant la séance, et dans les circonscriptions. Les derniers votes restent consultables." : null,
+    /* 29/12/2026 (porteur, B5) : en page, la phrase passe dans une bulle « Pourquoi aucune séance cette semaine ? » ; sur
+       l'accueil de l'ordinateur (compact), elle reste dans la ligne des notes. */
+    compact && pourquoi ? pourquoi : null,
     /* Ordinateur : sans le nom de la commune (dont la longueur varie, jusqu'à « Saint-Germain-en-Laye ») : la ligne ne doit
        jamais se replier. Mesuré : à 98 % de la largeur en local, repliée sur la CI (17 px libres au lieu de 37). */
     /* 16/12/2026 (brief UI/UX, chantier 2) : dans le calendrier (`ici`), le titre de l'écran le dit déjà ; pas deux fois. */
@@ -138,7 +142,9 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
       {/* Sept colonnes egales : a 360 px, 44 px chacune. Le nombre est ecrit pour
           le lecteur d'ecran ; a l'oeil, des points (jamais plus de 4). */}
       {/* 26/12/2026 : touchables, les jours débordent de 8 px de chaque côté de la carte ; 45 px à 390 px d'écran (42,9 avant). */}
-      <View style={[s.bande, choisirJour ? { marginHorizontal: -PAS * 2 } : null]}>
+      {/* 29/12/2026 (porteur, B4) : sept jours sans séance (« – » ou « ? ») occupaient ~100 px pour ne rien dire ; la phrase
+          au-dessus le dit déjà. La bande ne s'affiche que s'il y a au moins une séance. */}
+      {sp.total ? <View style={[s.bande, choisirJour ? { marginHorizontal: -PAS * 2 } : null]}>
         {sp.jours.map((j, i) => (
           <Pressable key={j.date} testID="semaine-jour" accessible disabled={!choisirJour} onPress={choisirJour ? () => choisirJour(j.date) : undefined}
             accessibilityRole={choisirJour ? "button" : undefined} accessibilityState={choisirJour ? { selected: (jourChoisi ?? sp.jours[0].date) === j.date } : undefined}
@@ -154,7 +160,7 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
             </View>
           </Pressable>
         ))}
-      </View>
+      </View> : null}
 
       {/* Deux votes a la meme seance : la date et l'institution une seule fois
           (vu sur capture : « mardi 13 octobre 2026, 15 h » ecrit deux fois). */}
@@ -173,6 +179,9 @@ export function SemaineParlement({ sp, lu, nom, style, ici = false, choisirJour,
       {compact
         ? (notes.length ? <Text testID="semaine-notes" style={TYPO.note}>{typo(notes.map(n => n.replace(/\.$/, "")).join(" · ") + ".")}</Text> : null)
         : notes.map(n => <Text key={n} style={TYPO.note}>{typo(n)}</Text>)}
+      {!compact && pourquoi ? (
+        <Precisions testID="pourquoi-sans-seance" titre="Pourquoi aucune séance cette semaine ?"><TextePrecision>{typo(pourquoi)}</TextePrecision></Precisions>
+      ) : null}
 
       <View style={s.pied}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", flexShrink: 1 }}>
