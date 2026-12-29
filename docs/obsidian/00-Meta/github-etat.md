@@ -31,6 +31,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`986eb8d`](https://github.com/Repere0/Repere-Citoyen/commit/986eb8d8b581a461bf483fbce90a50055372dfab) 2026-12-29 — Collecte du 29/12/2026
+- [`c138de2`](https://github.com/Repere0/Repere-Citoyen/commit/c138de2f0c02e51c52e392e7e6e6e4d9b014f5f0) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`326f457`](https://github.com/Repere0/Repere-Citoyen/commit/326f4570a7f56644ab5e05f6cd4671031b3fe416) 2026-12-29 — Merge pull request #348 from Repere0/accessibilite/evitement-ordinateur
 - [`ef46a3e`](https://github.com/Repere0/Repere-Citoyen/commit/ef46a3ede922797ceee7251d11bf7d883103834b) 2026-12-29 — Merge remote-tracking branch 'origin/main' into accessibilite/evitement-ordinateur
 - [`5fd1331`](https://github.com/Repere0/Repere-Citoyen/commit/5fd133184601d5f4f5512792b464342b36b35e17) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
@@ -44,6 +46,4 @@ genere: true
 - [`dda0525`](https://github.com/Repere0/Repere-Citoyen/commit/dda05255fb8bb9fb8cc19d08a8c5e42fad0406c8) 2026-12-29 — Merge pull request #343 from Repere0/fix/miroir-manifeste-entier
 - [`ec239ba`](https://github.com/Repere0/Repere-Citoyen/commit/ec239ba1e550a5432ce09867700a91afbd39655e) 2026-12-29 — Construction : tout ce que la collecte publie arrive sur le site ; adresse du tableau des compétences
 - [`18d41c5`](https://github.com/Repere0/Repere-Citoyen/commit/18d41c5e4d4ef7fa3b1fd79ab7a95c62a143cead) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`f5d5d0e`](https://github.com/Repere0/Repere-Citoyen/commit/f5d5d0e7b64f06a294a1911b1e1dfc0a624e4055) 2026-12-28 — Coffre Obsidian : synchro du 29/12/2026
-- [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
 
