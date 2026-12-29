@@ -37,6 +37,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`4394ce2`](https://github.com/Repere0/Repere-Citoyen/commit/4394ce268b5407053ed6c9fddc601154bfd12c97) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`5240d8b`](https://github.com/Repere0/Repere-Citoyen/commit/5240d8b3fc4ea95a998abeb32e6aebb4b11c916d) 2026-12-29 — Merge pull request #365 from Repere0/docs/patch-notes-fin-2026
 - [`2c59f74`](https://github.com/Repere0/Repere-Citoyen/commit/2c59f747af1ad577a76fd136e75c7291e8f7fd08) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`dc5eb83`](https://github.com/Repere0/Repere-Citoyen/commit/dc5eb834f5ff4c27d4b6c3310a87a5c3b7f3c6ea) 2026-12-29 — Merge pull request #374 from Repere0/fix/nom-partager-mot
@@ -51,5 +52,4 @@ genere: true
 - [`0ec7dc6`](https://github.com/Repere0/Repere-Citoyen/commit/0ec7dc6127afa52dac2fbeaecfe6765fa2d4d9fc) 2026-12-29 — Merge pull request #352 from Repere0/docs/adr-0048-temporalite
 - [`f5cb2b5`](https://github.com/Repere0/Repere-Citoyen/commit/f5cb2b5a45745524afb3f0df61a527dcb18edd77) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`edf46d6`](https://github.com/Repere0/Repere-Citoyen/commit/edf46d6a9f371c11ed9810172195af00244c0471) 2026-12-29 — Merge pull request #339 from Repere0/fix/collecte-socle-rne
-- [`6a94b93`](https://github.com/Repere0/Repere-Citoyen/commit/6a94b9378dc00cbb55bf2512a9be9cc48e9bcc4f) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
