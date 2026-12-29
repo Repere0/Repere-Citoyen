@@ -2,6 +2,7 @@
 // Les règles sont celles de scripts/collecte-photos-elus.mjs (ADR 0004, docs/data/photos-elus.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { LICENCE_OK, appeler, concorde, familleRNE, photosReprises, rapprocherCandidats, vignettePlusPetite, fichiersPhotosSenat } from "../scripts/collecte-photos-elus.mjs";
 
 test("licences : libres acceptées (CC BY, CC BY-SA, CC0, domaine public)", () => {
@@ -133,4 +134,14 @@ test("photos relues : seule une photo relue passe ; l'écartée est remplacée o
   assert.deepEqual([r.remplacees, r.ecartees, r.aRelire.map(x => x.cle)], [1, 1, ["PA4"]]);
   const l = JSON.parse(fs.readFileSync(new URL("../scripts/photos-relues.json", import.meta.url), "utf8")), e = new Set(Object.keys(l.ecartees));
   assert.ok(l.retenues.length > 600); assert.deepEqual([...l.retenues, ...Object.values(l.remplacees)].filter(x => e.has(x)), [], "aucun fichier à la fois retenu et écarté");
+});
+
+/* 29/12/2026 : Wikidata a coupe la reponse au milieu (« terminated »). La lecture du corps etait hors des reprises : 180 portraits de senateurs ont disparu du site. */
+test("une reponse coupee pendant sa lecture se retente, et une coupure durable echoue", async () => {
+  let n = 0; const coupe = { ok: true, status: 200, json: async () => { throw new TypeError("terminated"); } }, bon = { ok: true, status: 200, json: async () => ({ bien: 1 }) };
+  const o = f => ({ ...sansAttente, lire: r => r.json(), fetchFn: async () => f(n++) });
+  assert.deepEqual(await appeler("https://x", {}, o(i => (i < 2 ? coupe : bon))), { bien: 1 }); assert.equal(n, 3);
+  n = 0; await assert.rejects(appeler("https://x", {}, o(() => coupe)), /terminated/); assert.equal(n, 3);
+  const src = readFileSync(new URL("../scripts/collecte-photos-elus.mjs", import.meta.url), "utf8");
+  assert.match(src, /async function sparql\(q\) \{\n {2}const j = await appeler\([^\n]*lire: x => x\.json\(\)/, "Wikidata : la lecture est dans les reprises");
 });
