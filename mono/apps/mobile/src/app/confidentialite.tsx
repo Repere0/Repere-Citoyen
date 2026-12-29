@@ -26,7 +26,7 @@ export default function Confidentialite() {
     <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
       <Stack.Screen options={{ title: "Confidentialité" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Confidentialité</Text>
-      <Text style={TYPO.corps}>Version du 2 décembre 2026.</Text>
+      <Text style={TYPO.corps}>Version du 29 décembre 2026.</Text>
 
       <Volets>
       <Volet carte ouvert titre="Ce que Repère ne fait pas">
@@ -44,7 +44,7 @@ export default function Confidentialite() {
       </Volet>
 
       <Volet carte titre="Ce qui quitte votre appareil">
-        <Puce>Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, repere-enq.pages.dev (hébergement Cloudflare), comme l'application web.</Puce>
+        <Puce>Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, repere-enq.pages.dev (hébergement Cloudflare), comme l'application web. Depuis le 29 décembre 2026, l'application ne contacte plus Netlify, qui n'héberge plus que le site compagnon.</Puce>
         <Puce>Comme pour tout site web, ce serveur reçoit votre adresse IP (une information technique que Repère ne voit pas), la date de la demande et le type d'appareil ou de navigateur. Il peut consigner ces informations dans ses journaux techniques, selon sa propre politique.</Puce>
         <Puce>Les fichiers demandés sont découpés par département : le serveur voit quel département vous consultez. Il ne voit ni votre nom, ni votre commune exacte.</Puce>
         <Puce>Repère n'a pas accès à ces journaux, n'en fait aucun usage et ne les relie à aucun compte, puisqu'il n'y en a pas.</Puce>
