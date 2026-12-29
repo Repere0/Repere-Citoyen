@@ -8,7 +8,8 @@
  *  - UNE série : onze colonnes fines, le second tour, qui partent de 0 (jamais d'axe tronqué). L'élection choisie à l'encre,
  *    les autres en gris ; toucher une colonne change le chiffre de tête. Ni légende, ni grille, ni moyenne : la phrase de
  *    lecture (core, phraseParticipation : première et dernière élection, plus bas et plus haut) dit le reste ;
- *  - les chiffres détaillés et la décision de chaque tour dans un volet replié ;
+ *  - les chiffres détaillés, la décision de chaque tour, la méthode et la date du relevé dans deux bulles fermées d'emblée
+ *    (ui/precisions, porteur 18 h 54 : « garder ces précisions, mais les cacher derrière une bulle ») ;
  *  - pour le lecteur d'écran : chaque colonne est un bouton qui dit ses deux tours, et un tableau équivalent, hors du cadre
  *    visible, donne les 22 taux. Dessiné en blocs, comme le graphique du budget : aucune bibliothèque de plus. */
 import { useState } from "react";
@@ -24,7 +25,7 @@ import {
 import { FILET, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
 import { useTheme } from "../lib/themeChoix";
 import { Page, Question } from "../ui/page";
-import { Volet, Volets } from "../ui/volet";
+import { Precisions, TextePrecision } from "../ui/precisions";
 
 /* Lu par un lecteur d'écran, invisible à l'œil : hors du cadre, sans opacité nulle ni « display: none ». */
 const HORS_ECRAN = { position: "absolute", width: 1, height: 1, overflow: "hidden", left: -10000, top: 0 } as const;
@@ -38,6 +39,8 @@ export default function PresidentiellesPassees() {
   const [an, setAn] = useState(chrono[chrono.length - 1].annee);
   const choisie = chrono.find(x => x.annee === an) ?? chrono[chrono.length - 1];
   const second = t2(choisie.tours), premier = t1(choisie.tours);
+  /* La réponse reste visible (sa première phrase) ; le plus bas, le plus haut et « Calcul de Repère » passent dans la bulle. */
+  const [lecture, ...suite] = (PHRASE_PASSEES ?? "").split(/(?<=\.) (?=Entre)/);
   return (
     <Page sansDate colonnes={false}>
       <Stack.Screen options={{ title: "Depuis 1965" }} />
@@ -71,21 +74,28 @@ export default function PresidentiellesPassees() {
             <Text style={TYPO.micro}>{String(chrono[chrono.length - 1].annee)}</Text>
           </View>
 
-          {PHRASE_PASSEES ? <Text testID="phrase-participation" style={TYPO.note}>{PHRASE_PASSEES}</Text> : null}
+          {lecture ? <Text testID="phrase-participation" style={[TYPO.note, { color: couleurs.encre }]}>{lecture}</Text> : null}
         </View>
 
-        {/* Les chiffres de l'élection choisie et la décision de chaque tour, repliés. */}
-        <Volets>
-          <Volet key={choisie.annee} testID="detail-election" titre={`Les chiffres de ${choisie.annee}`} sous={`${choisie.tours.length} tours, décisions du Conseil constitutionnel`}>
+        {/* 29/12/2026 (porteur, 18 h 54) : les précisions restent, repliées dans des bulles, fermées d'emblée partout. */}
+        <View style={{ gap: PAS * 2 }}>
+          <Precisions key={choisie.annee} testID="detail-election" titre={`Les chiffres de ${choisie.annee}`}>
             {choisie.tours.map(t => (
               <View key={t.tour} testID="tour" style={{ gap: PAS }}>
-                <Text style={[TYPO.corps, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "1er tour" : "2nd tour"}</Text>
-                {faitsDuTour(t).map(f => <Text key={f} style={TYPO.corps}>{f}</Text>)}
+                <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{t.tour === 1 ? "1er tour" : "2nd tour"}</Text>
+                {faitsDuTour(t).map(f => <TextePrecision key={f}>{f}</TextePrecision>)}
                 <LienSortant url={t.url} texte={`Décision ${t.decision} du ${dateFr(t.rendueLe)}`} />
               </View>
             ))}
-          </Volet>
-        </Volets>
+          </Precisions>
+          <Precisions testID="methode-passees" titre="Méthode et source">
+            {suite.length ? <TextePrecision>{suite.join(" ")}</TextePrecision> : null}
+            <TextePrecision>{MODE_PASSEES}</TextePrecision>
+            {/* Temporalité (29/12/2026) : la page n'a pas de date de publication (« sansDate ») ; la bulle dit quand Repère a relevé
+                ces décisions. */}
+            <TextePrecision testID="releve-passees">{`${METHODE_PASSEES} Décisions du Conseil constitutionnel relevées par Repère le ${dateFr(RELEVE_PASSEES)}.`}</TextePrecision>
+          </Precisions>
+        </View>
 
         {/* Le tableau équivalent : les 22 taux, pour le lecteur d'écran (hors du cadre visible). */}
         <View role="table" testID="tableau-participation" aria-label="Participation à chaque présidentielle, par tour" style={HORS_ECRAN}>
@@ -99,10 +109,6 @@ export default function PresidentiellesPassees() {
           ))}
         </View>
 
-        <Text style={TYPO.note}>{MODE_PASSEES}</Text>
-        {/* Temporalité (29/12/2026) : la page n'a pas de date de publication (« sansDate ») ; la note dit quand Repère a relevé ces
-            décisions. */}
-        <Text style={TYPO.note} testID="releve-passees">{METHODE_PASSEES} Décisions du Conseil constitutionnel relevées par Repère le {dateFr(RELEVE_PASSEES)}.</Text>
       </View>
     </Page>
   );

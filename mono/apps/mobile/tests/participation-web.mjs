@@ -34,6 +34,10 @@ for (const [w, mode] of [[320, "sombre"], [390, "clair"], [1440, "sombre"]]) {
     const c = s.backgroundColor.match(/\d+/g).slice(0, 3).map(Number).map((v, i) => v * o + fond[i] * (1 - o));
     const a = lum(`rgb(${c.join(",")})`), b = lum(`rgb(${fond.join(",")})`); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); });
   verifier(c >= 3, `${w} px (${mode}) : une colonne non choisie se voit, contraste ${c.toFixed(2)}:1 (3:1 au moins)`);
+  /* 29/12/2026 (porteur, 18 h 54) : les précisions restent, dans des bulles fermées d'emblée. */
+  verifier(await page.getByTestId("methode-passees-bulle").count() === 0 && await page.getByTestId("detail-election-bulle").count() === 0, `${w} px : « Méthode et source » et « Les chiffres de … » sont fermées d'emblée`);
+  await page.getByTestId("methode-passees-bouton").click(); await page.waitForTimeout(150);
+  verifier(/au plus bas à 68,9\s%[\s\S]*relevées par Repère le/.test(await page.getByTestId("methode-passees-bulle").innerText().catch(() => "")), `${w} px : la bulle « Méthode et source » garde le plus bas, le plus haut et la date du relevé`);
   verifier(await page.evaluate(() => document.documentElement.scrollWidth) <= w, `${w} px : la page ne déborde pas`);
   await ctx.close();
 }
