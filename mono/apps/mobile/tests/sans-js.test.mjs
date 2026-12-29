@@ -151,6 +151,12 @@ test("textes publics : huit principes, treize refus actés, un point de plus dit
   const k = T["kit-media"], md = doc("kit-media.md");
   for (const x of [k.titre, ...k.intro, ...k.sections.flatMap(q => [q.titre, ...(q.puces || []), ...(q.paragraphes || []), ...(q.liens || []).map(l => l.texte)])]) assert.ok(md.includes(x), x);
   assert.doesNotMatch(JSON.stringify(k), /à compléter|TODO|XXX/i);
+  /* Temporalité (29/12/2026) : « Citer Repère » donne un exemple complet (page, jour de consultation, producteur), et son
+     adresse mène à un écran qui existe ; elle ne porte la commune qu'après « # », jamais envoyé au réseau (invariant 2). */
+  const citer = k.sections.find(q => q.titre === "Citer Repère").paragraphes.join(" ");
+  assert.match(citer, /Exemple : Repère, [^.]*https:\/\/repere-enq\.pages\.dev\/(\w[\w-]*)#[\w-]+, consulté le \d{1,2}(er)? \S+ 20\d\d\. Source du chiffre : /);
+  const ecranCite = citer.match(/pages\.dev\/(\w[\w-]*)#/)[1];
+  assert.ok(existsSync(new URL(`../src/app/${ecranCite}.tsx`, import.meta.url)) || existsSync(new URL(`../src/app/(onglets)/${ecranCite}.tsx`, import.meta.url)), ecranCite);
   /* Licence (porteur, 29/12/2026) : la même phrase dans le kit, les mentions légales et « À propos ». Les données ne sont jamais relicenciées. */
   const licence = "Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.";
   const ecran = f => readFileSync(new URL(`../src/app/${f}`, import.meta.url), "utf8");
