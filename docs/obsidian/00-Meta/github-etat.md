@@ -9,13 +9,14 @@ genere: true
 
 ### PR ouvertes
 
+- [#345](https://github.com/Repere0/Repere-Citoyen/pull/345) Kit média : une page publique, chiffres datés et limites
+- [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 - [#339](https://github.com/Repere0/Repere-Citoyen/pull/339) Collecte bloquée depuis #333 : refaire le découpage du RNE
 - [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
 - [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
-- [#340](https://github.com/Repere0/Repere-Citoyen/issues/340) [ALERTE] veille : la collecte ne donne plus signe de vie
 - [#295](https://github.com/Repere0/Repere-Citoyen/issues/295) Janvier 2027 : collecter les textes manquants (décisions du Conseil constitutionnel)
 - [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
 - [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
@@ -30,6 +31,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`dda0525`](https://github.com/Repere0/Repere-Citoyen/commit/dda05255fb8bb9fb8cc19d08a8c5e42fad0406c8) 2026-12-29 — Merge pull request #343 from Repere0/fix/miroir-manifeste-entier
+- [`ec239ba`](https://github.com/Repere0/Repere-Citoyen/commit/ec239ba1e550a5432ce09867700a91afbd39655e) 2026-12-29 — Construction : tout ce que la collecte publie arrive sur le site ; adresse du tableau des compétences
+- [`18d41c5`](https://github.com/Repere0/Repere-Citoyen/commit/18d41c5e4d4ef7fa3b1fd79ab7a95c62a143cead) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`f5d5d0e`](https://github.com/Repere0/Repere-Citoyen/commit/f5d5d0e7b64f06a294a1911b1e1dfc0a624e4055) 2026-12-28 — Coffre Obsidian : synchro du 29/12/2026
 - [`0474181`](https://github.com/Repere0/Repere-Citoyen/commit/0474181a02b6631023a46fd297bbf16ec7109cce) 2026-12-28 — Collecte du 28/12/2026
 - [`486940d`](https://github.com/Repere0/Repere-Citoyen/commit/486940d8fb3ab07faae867fd4850400a72ee459c) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
@@ -42,7 +46,4 @@ genere: true
 - [`fecb867`](https://github.com/Repere0/Repere-Citoyen/commit/fecb867ea8df6f6d09754e6f92157889c9ee3dc4) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 - [`44f31a4`](https://github.com/Repere0/Repere-Citoyen/commit/44f31a429d3692db5c0ab5d0298681558c506208) 2026-12-28 — docs(collecte) : la remise à Cloudflare avancée avant le gel, Netlify n'est pas rechargé
 - [`4aff5d0`](https://github.com/Repere0/Repere-Citoyen/commit/4aff5d06c499c5e0d211d3fb4bb74806f836ccf9) 2026-12-28 — Merge branch 'fix/controles-avant-gel' into feat/collecte-cloudflare
-- [`b308e95`](https://github.com/Repere0/Repere-Citoyen/commit/b308e956d1937f4dcfc4bdc67c647969d1dfca12) 2026-12-28 — Merge pull request #337 from Repere0/feat/recherche-elus
-- [`90ae8fd`](https://github.com/Repere0/Repere-Citoyen/commit/90ae8fdc012a51c32f345c02770f75bd1c869718) 2026-12-28 — fix(accueil) : les dons ouvriront quand l'association sera créée, sans délai promis
-- [`5e66916`](https://github.com/Repere0/Repere-Citoyen/commit/5e669166ba0016055b2f82ad7ed27d096dca3886) 2026-12-28 — Coffre Obsidian : synchro du 28/12/2026
 
