@@ -14,10 +14,13 @@ for (const vue of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenom: "Test", prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
   const page = await ctx.newPage();
   await page.goto(BASE + "/presidentielles-passees", { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  /* 29/12/2026 (porteur, 18 h 54) : la méthode et la date du relevé sont dans une bulle « Méthode et source », fermée d'emblée. */
+  await page.getByTestId("methode-passees-bouton").click().catch(() => {}); await page.waitForTimeout(200);
   verifier(/relevées par Repère le \d{1,2}(er)? \S+ 20\d\d/.test(await page.getByTestId("releve-passees").innerText().catch(() => "")), `${vue.width} px « Depuis 1965 » : la date du relevé est écrite`);
-  const volets = page.getByTestId("volet");
-  const v1965 = volets.filter({ hasText: "1965" });
-  if (await v1965.count()) await v1965.first().click().catch(() => {});
+  /* 29/12/2026 : l'année se touche sous le graphique (les volets ont disparu). */
+  await page.getByTestId("annee-1965").click().catch(() => {}); await page.waitForTimeout(200);
+  /* Les chiffres de l'élection sont dans une bulle fermée d'emblée. */
+  await page.getByTestId("detail-election-bouton").click().catch(() => {}); await page.waitForTimeout(200);
   await page.waitForTimeout(400);
   const t = await page.evaluate(() => document.body.innerText);
   verifier(/Décision 65-6 PDR du 7 décembre 1965/.test(t), `${vue.width} px « Depuis 1965 » : la décision porte sa date (« Décision 65-6 PDR du 7 décembre 1965 »)`);
