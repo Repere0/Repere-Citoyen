@@ -61,8 +61,18 @@
       "titre": "Citer Repère",
       "paragraphes": [
         "Toute citation est la bienvenue. Merci d'indiquer « Repère », l'adresse repere-enq.pages.dev et la date de la collecte, écrite sur la page « Couverture des données ».",
-        "Pour un chiffre, citez aussi son producteur : son nom est écrit à côté.",
-        "Le code de Repère est sous licence AGPL-3.0. Les données gardent la licence de leur producteur. La licence des textes écrits par Repère n'est pas encore fixée."
+        "Pour un chiffre, citez aussi son producteur : son nom est écrit à côté."
+      ]
+    },
+    {
+      "titre": "Les licences",
+      "paragraphes": [
+        "Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.",
+        "Les textes éditoriaux sont ceux que Repère a écrits : le Manifeste, Nos refus, Neutralité 2027, les définitions du dictionnaire et les textes des pages. Un texte repris ailleurs garde sa propre licence.",
+        "Le code de Repère est sous licence AGPL-3.0."
+      ],
+      "liens": [
+        { "texte": "La licence CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" }
       ]
     },
     {

@@ -151,6 +151,10 @@ test("textes publics : huit principes, treize refus actés, un point de plus dit
   const k = T["kit-media"], md = doc("kit-media.md");
   for (const x of [k.titre, ...k.intro, ...k.sections.flatMap(q => [q.titre, ...(q.puces || []), ...(q.paragraphes || []), ...(q.liens || []).map(l => l.texte)])]) assert.ok(md.includes(x), x);
   assert.doesNotMatch(JSON.stringify(k), /à compléter|TODO|XXX/i);
+  /* Licence (porteur, 29/12/2026) : la même phrase dans le kit, les mentions légales et « À propos ». Les données ne sont jamais relicenciées. */
+  const licence = "Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.";
+  const ecran = f => readFileSync(new URL(`../src/app/${f}`, import.meta.url), "utf8");
+  for (const [ou, x] of [["kit", JSON.stringify(k)], ["docs/kit", md], ["mentions", ecran("mentions-legales.tsx")], ["docs/mentions", doc("mentions-legales.md")], ["à propos", ecran("a-propos.tsx")]]) assert.ok(x.includes(licence), ou);
   for (const f of ["correction", "gouvernance"]) assert.match(JSON.stringify(T[f]), /l'éditeur/);
   assert.equal(T.manifeste.sections[0].cartes.length, 8);
   /* 27/12/2026 : chaque phrase du texte de référence est à l'écran, repliée ou non. */

@@ -51,7 +51,15 @@ Toute citation est la bienvenue. Merci d'indiquer « Repère », l'adresse reper
 
 Pour un chiffre, citez aussi son producteur : son nom est écrit à côté.
 
-Le code de Repère est sous licence AGPL-3.0. Les données gardent la licence de leur producteur. La licence des textes écrits par Repère n'est pas encore fixée.
+## Les licences
+
+Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.
+
+Les textes éditoriaux sont ceux que Repère a écrits : le Manifeste, Nos refus, Neutralité 2027, les définitions du dictionnaire et les textes des pages. Un texte repris ailleurs garde sa propre licence.
+
+Le code de Repère est sous licence AGPL-3.0.
+
+- [La licence CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)
 
 ## Contact
 
@@ -70,4 +78,4 @@ repere0@protonmail.com. Cette adresse est temporaire. Repère ne commente ni un 
 
 - Les chiffres sont relevés le 29/12/2026 sur les données en ligne (`etat-donnees.json`, `couverture-idf.json`, `rapports-publics/`). Ils sont écrits à la main : à relire à chaque mise à jour, avec la date du titre.
 - 574 députés et 348 sénateurs : audit du 26/12/2026 (`mono/scripts/audit-matching.mjs`).
-- À décider : une adresse pour la presse (en attendant, l'adresse de contact du projet), et la licence des textes de Repère.
+- Licence des textes : décision du porteur, 29/12/2026. Contact : l'adresse du projet, décision du même jour.

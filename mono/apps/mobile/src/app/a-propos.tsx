@@ -31,6 +31,10 @@ export default function APropos() {
         <Text style={TYPO.corps}>Chaque chiffre porte sa source officielle et sa date de mise à jour.</Text>
         <Text style={TYPO.corps}>Aucun compte, aucun traceur. Repère ne prend pas parti : il donne l'information, sans dire quoi en penser.</Text>
       </Carte>
+      <Carte titre="Licences">
+        <Text style={TYPO.note}>Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.</Text>
+        <Text style={TYPO.note}>Code : AGPL-3.0.</Text>
+      </Carte>
       {CONTACT ? (
         <>
           <Bouton texte="Signaler un bug" onPress={() => ouvrirLien(`mailto:${CONTACT}?subject=${encodeURIComponent("Bug Repère")}`)} discret />

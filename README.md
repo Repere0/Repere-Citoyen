@@ -89,4 +89,4 @@ La liste exacte des contrôles lancés en intégration continue est dans `.githu
 
 ## Licence
 
-Code sous AGPL-3.0 ([`LICENSE`](LICENSE)). Données reprises sous la licence de leur producteur (Licence Ouverte Etalab 2.0 le plus souvent), citée à côté de chaque chiffre.
+Code sous AGPL-3.0 ([`LICENSE`](LICENSE)). Textes éditoriaux écrits par Repère : [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (attribution + partage à l'identique). Données reprises sous la licence de leur producteur (Licence Ouverte Etalab 2.0 le plus souvent), citée à côté de chaque chiffre.
