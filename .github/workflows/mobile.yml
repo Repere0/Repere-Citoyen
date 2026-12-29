@@ -369,6 +369,7 @@ jobs:
           p apps/mobile/tests/audit-ui-web.mjs http://localhost:8811 apps/mobile/captures/audit
           # 13/11/2026 : refonte UX (ordre de la page commune, Paris, en-tete de Finances, FAQ, Repere du jour).
           p apps/mobile/tests/refonte-web.mjs http://localhost:8811
+          p apps/mobile/tests/vote-sans-undefined-web.mjs http://localhost:8811
           # PWA : une copie de l'export recoit le manifeste et le service worker, puis on coupe le reseau.
           cp -r apps/mobile/dist-web apps/mobile/dist-pwa
           node apps/mobile/scripts/pwa.mjs apps/mobile/dist-pwa
