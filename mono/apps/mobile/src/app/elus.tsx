@@ -179,7 +179,7 @@ export default function Elus() {
             <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
               borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
               <Loupe couleur={couleurs.sourd} />
-              <TextInput autoComplete="off" value={filtre} onChangeText={setFiltre} placeholder="Nom, département ou fonction"
+              <TextInput autoComplete="off" inputMode="search" value={filtre} onChangeText={setFiltre} placeholder="Nom, département ou fonction"
                 placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" returnKeyType="search"
                 accessibilityLabel="Chercher un élu : nom, département ou fonction"
                 style={{ flex: 1, minHeight: CIBLE + 8, paddingHorizontal: PAS * 2, fontSize: 16, color: couleurs.encre }} />

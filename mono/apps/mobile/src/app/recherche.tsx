@@ -293,7 +293,7 @@ export default function Recherche() {
       <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
-        <TextInput autoComplete="off" value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
+        <TextInput autoComplete="off" inputMode="search" value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"
           accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin, et dans les délibérations et les questions écrites"
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
