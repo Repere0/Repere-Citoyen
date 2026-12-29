@@ -156,7 +156,9 @@ sur ce blocage (protection voulue de `main`). À trancher en janvier, décision 
 
 ### L. Après le passage à Cloudflare (#342), relevé le 29 décembre
 
-- **Un lien mort** : un PDF de `collectivites-locales.gouv.fr` répond 404. Non bloquant ; le remplacer ou le retirer.
-- **L'application mobile lit encore Netlify**, dont le compte n'a plus de crédits : elle garde les données d'avant. La faire lire Cloudflare.
-- **`deliberations/meta.json` n'est pas copié sur Cloudflare** (`mono/apps/mobile/scripts/miroir-donnees.mjs` ne prend que les fichiers par
-  département). Sans effet sur le site. Mais avec la #334, reprendre cette famille échouerait et arrêterait la chaîne. À copier avant de fusionner la #334.
+- **`deliberations/meta.json` et trois fichiers de photos** : corrigé par la #343, à fusionner avant la #334. La construction prend tout fichier du manifeste
+  de Git, et un contrôle compare les deux fichier par fichier. Plus de liste Netlify et Cloudflare à comparer à la main.
+- **Le PDF des compétences** (`collectivites-locales.gouv.fr`) : il avait changé d'adresse, corrigé par la #343.
+- **Migration de l'application mobile, de Netlify à Cloudflare** : une constante, `PRODUCTION`, dans `mono/apps/mobile/src/lib/donnees.ts`. La page
+  Confidentialité et les mentions légales changent le même jour. Il faut reconstruire l'application. Vérifier aussi que Cloudflare laisse
+  l'application installée lire `/data/`.
