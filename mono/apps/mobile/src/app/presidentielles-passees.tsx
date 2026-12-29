@@ -47,7 +47,7 @@ export default function PresidentiellesPassees() {
       <View testID="presidentielles-passees" style={{ maxWidth: 720, width: "100%", gap: PAS * 6 }}>
         <Question etiquette="Présidentielles" question={TITRE_PASSEES} sous={INTRO_PASSEES} />
 
-        <View style={{ gap: PAS * 5, padding: PAS * 5, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n1 }}>
+        <View style={{ gap: PAS * 4, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte, borderWidth: 1, borderColor: FILET.n1 }}>
           {/* Le chiffre de tête : l'élection choisie. */}
           <View testID="chiffre-participation" accessibilityLiveRegion="polite" style={{ gap: PAS }}>
             <Text style={TYPO.chiffre}>{second ? pourcentParticipation(second) : "—"}</Text>
