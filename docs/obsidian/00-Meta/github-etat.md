@@ -17,7 +17,6 @@ genere: true
 - [#366](https://github.com/Repere0/Repere-Citoyen/pull/366) Vote : « Dernière étape publiée : undefined » au téléphone
 - [#365](https://github.com/Repere0/Repere-Citoyen/pull/365) Notes de fin d'année, backlog de janvier, audit de décembre
 - [#361](https://github.com/Repere0/Repere-Citoyen/pull/361) Calendrier : la catégorie réelle, des dates au lieu d'un compte à rebours, le pluriel
-- [#360](https://github.com/Repere0/Repere-Citoyen/pull/360) Participation depuis 1965 : un chiffre, onze colonnes, le titre juste
 - [#359](https://github.com/Repere0/Repere-Citoyen/pull/359) Partage : pendant la fabrication de l'image, l'écran le dit
 - [#352](https://github.com/Repere0/Repere-Citoyen/pull/352) ADR 0048 (proposée) : la temporalité de la vérité (brouillon)
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
@@ -42,6 +41,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`3ede59c`](https://github.com/Repere0/Repere-Citoyen/commit/3ede59c022de25ab422ca401ad65e7fb9a3c3e12) 2026-12-29 — Merge pull request #360 from Repere0/passees/graphique
+- [`86ece76`](https://github.com/Repere0/Repere-Citoyen/commit/86ece7666ec23873f505331fdef32c567cd48105) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`ebf51c2`](https://github.com/Repere0/Repere-Citoyen/commit/ebf51c24c39cd9c0f89d4cfe99d073f28e65c999) 2026-12-29 — Merge pull request #371 from Repere0/fix/champs-recherche
 - [`2efc535`](https://github.com/Repere0/Repere-Citoyen/commit/2efc5350afc10819654aaee7298ce299c5604ab7) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`4c1f86b`](https://github.com/Repere0/Repere-Citoyen/commit/4c1f86b60c233ba45b899195f3f0d3d36299c488) 2026-12-29 — Merge pull request #363 from Repere0/recherche/fonction
@@ -55,6 +56,4 @@ genere: true
 - [`5f691c0`](https://github.com/Repere0/Repere-Citoyen/commit/5f691c0840f9b2a8af6bf0709367e2a5825a31da) 2026-12-29 — Pluriels : « 1 famille … a été relevée », « 1 restante », « 1 autre »
 - [`4b55b6f`](https://github.com/Repere0/Repere-Citoyen/commit/4b55b6f03e44a2ec21572e9842d45395d38e9faa) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`803b122`](https://github.com/Repere0/Repere-Citoyen/commit/803b12268a4577fca2005eef1912bd472adfcf63) 2026-12-29 — Merge pull request #357 from Repere0/recherche/deux-caracteres
-- [`bfa87b7`](https://github.com/Repere0/Repere-Citoyen/commit/bfa87b704a1b2f4059e48bdc21f7073214b4d828) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`acd57de`](https://github.com/Repere0/Repere-Citoyen/commit/acd57de45093366ec5561d8a0e4f9a849c44a83b) 2026-12-29 — Merge pull request #356 from Repere0/docs/safari-complement
 
