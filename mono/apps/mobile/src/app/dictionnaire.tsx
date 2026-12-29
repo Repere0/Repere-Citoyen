@@ -82,7 +82,7 @@ export default function Dictionnaire() {
       <>
 
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <TextInput
+        <TextInput autoComplete="off"
           value={recherche}
           onChangeText={setRecherche}
           placeholder="Rechercher un terme..."

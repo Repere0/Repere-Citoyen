@@ -135,7 +135,7 @@ export function DeliberationsRecentes({ insee, dep, nom, saisieInitiale = "", co
       <Text testID="phrase-deliberations" style={TYPO.corps}>{toutes.length > 1
         ? `${toutes.length.toLocaleString("fr-FR")} délibérations ${epci ? "de l'intercommunalité" : "du conseil municipal"} publiées, du ${dateFr(toutes[toutes.length - 1].date)} au ${dateFr(toutes[0].date)}.`
         : `Une délibération ${epci ? "de l'intercommunalité" : "du conseil municipal"} publiée, le ${dateFr(toutes[0].date)}.`}{sansLicence && !epci ? " La commune en met d'autres en ligne sans déclarer de licence : Repère ne les reprend pas." : ""}</Text>
-      <TextInput testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
+      <TextInput autoComplete="off" testID="deliberations-recherche" value={saisie} onChangeText={setSaisie} placeholder="Chercher dans les délibérations"
         placeholderTextColor={couleurs.sourd} accessibilityLabel={`Chercher dans les délibérations ${nom.startsWith("Le ") ? "du " + nom.slice(3) : "de " + nom}`}
         style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
       {/* 26/12/2026 (porteur) : les thèmes sur une ligne qui glisse ; repliés sur trois, ils poussaient la première délibération à 488 px. */}

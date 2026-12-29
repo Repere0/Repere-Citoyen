@@ -226,7 +226,7 @@ export function ToutesLesAides({ ouvert, fermer, liste, nom, nomDe, depart = "",
             </Pressable>
           </View>
           <View style={{ flexDirection: "row", gap: PAS * 2 }}>
-            <TextInput value={q} onChangeText={setQ} placeholder="Rechercher un projet" placeholderTextColor={couleurs.sourd}
+            <TextInput autoComplete="off" value={q} onChangeText={setQ} placeholder="Rechercher un projet" placeholderTextColor={couleurs.sourd}
               accessibilityLabel="Rechercher un projet par son intitulé" testID="recherche-projets"
               style={{ flex: 1, minWidth: 0, minHeight: CIBLE, borderRadius: RAYON.pastille, borderWidth: 1, borderColor: TRAIT_FORT, backgroundColor: couleurs.carte,
                 paddingHorizontal: PAS * 4, fontSize: 16, fontFamily: POLICE.texte, color: couleurs.encre }} />

@@ -296,6 +296,7 @@ jobs:
           p apps/mobile/tests/chips-themes-web.mjs http://localhost:8811
           p apps/mobile/tests/groupe-defilement-web.mjs http://localhost:8811
           p apps/mobile/tests/recherche-tolerante-web.mjs http://localhost:8811
+          p apps/mobile/tests/recherche-deux-caracteres-web.mjs http://localhost:8811
           p apps/mobile/tests/simplification-web.mjs http://localhost:8811
           p apps/mobile/tests/final-polish-web.mjs http://localhost:8811
           p apps/mobile/tests/fix-iphone-web.mjs http://localhost:8811

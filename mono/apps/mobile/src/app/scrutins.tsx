@@ -421,7 +421,7 @@ export default function Scrutins() {
                 <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
               </View> : <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>}
 
-            <TextInput
+            <TextInput autoComplete="off"
               value={recherche}
               onChangeText={setRecherche}
               placeholder="Rechercher un scrutin ou un texte"
@@ -545,7 +545,7 @@ export default function Scrutins() {
   ) : (
     <View style={{ gap: PAS * 3 }}>
       <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
-      <TextInput value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
+      <TextInput autoComplete="off" value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
       <Text style={TYPO.etiquette}>{qagRecherche ? `${qagVisibles.length} résultat${qagVisibles.length > 1 ? "s" : ""}` : "Questions récentes"}</Text>
       {qagVisibles.map(x => {
@@ -719,7 +719,7 @@ export default function Scrutins() {
               <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
             </View>
 
-            <TextInput
+            <TextInput autoComplete="off"
               value={qagRecherche}
               onChangeText={setQagRecherche}
               placeholder="Rechercher un député ou un ministère"
