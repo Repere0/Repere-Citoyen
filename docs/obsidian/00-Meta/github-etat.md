@@ -10,7 +10,6 @@ genere: true
 ### PR ouvertes
 
 - [#365](https://github.com/Repere0/Repere-Citoyen/pull/365) Notes de fin d'année, backlog de janvier, audit de décembre
-- [#364](https://github.com/Repere0/Repere-Citoyen/pull/364) Fiche d'un sénateur : une phrase de synthèse, les responsabilités repliées
 - [#363](https://github.com/Repere0/Repere-Citoyen/pull/363) Recherche : un élu par sa fonction, avec ou sans petits mots
 - [#362](https://github.com/Repere0/Repere-Citoyen/pull/362) Précisions en bulles, lot 1 : Candidats et Élections
 - [#361](https://github.com/Repere0/Repere-Citoyen/pull/361) Calendrier : la catégorie réelle, des dates au lieu d'un compte à rebours, le pluriel
@@ -42,9 +41,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`27baff6`](https://github.com/Repere0/Repere-Citoyen/commit/27baff645bab6c4ed1845c1726fa251935df650a) 2026-12-29 — Merge pull request #364 from Repere0/fiche/membre-de
+- [`0a8ea0e`](https://github.com/Repere0/Repere-Citoyen/commit/0a8ea0eaf38428b7f45704614b4234b4a198a6e8) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`e36e335`](https://github.com/Repere0/Repere-Citoyen/commit/e36e33521b983bffde09a4ce412dc38af7e39a11) 2026-12-29 — Merge pull request #355 from Repere0/fix/dates-votes-tableau
 - [`43d1bbf`](https://github.com/Repere0/Repere-Citoyen/commit/43d1bbfc70044f0cda2ae02ce0da41ddf792222f) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`c7c87ab`](https://github.com/Repere0/Repere-Citoyen/commit/c7c87ab7a0552a0c6fce173ec373fe0c47120901) 2026-12-29 — Merge pull request #354 from Repere0/fix/onglets-scrutins-320
+- [`305f6b7`](https://github.com/Repere0/Repere-Citoyen/commit/305f6b7694367856ad69df9391845f3e2ee94c70) 2026-12-29 — Fiche d'un sénateur : une phrase de synthèse, les responsabilités repliées
 - [`567886f`](https://github.com/Repere0/Repere-Citoyen/commit/567886f92d9b1de71e5b6073b5c7aacb0ace8c3e) 2026-12-29 — Tableau de bord : la date des derniers votes s'écrit en lettres
 - [`73385f1`](https://github.com/Repere0/Repere-Citoyen/commit/73385f1a3a8644130a13f082f8d433c3e9d7f2ee) 2026-12-29 — Scrutins : « Votes publics » n'est plus coupé à 320 px
 - [`d8aa45f`](https://github.com/Repere0/Repere-Citoyen/commit/d8aa45f48cb6872436ad833948caab919dc0ab06) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
@@ -54,7 +56,4 @@ genere: true
 - [`a0965fa`](https://github.com/Repere0/Repere-Citoyen/commit/a0965fac003e497a02545bc30c494e18c95a7216) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 - [`1b54a2b`](https://github.com/Repere0/Repere-Citoyen/commit/1b54a2b4cfa50608887b31398a4978ab956000ee) 2026-12-29 — Merge pull request #351 from Repere0/verite/citer-repere
 - [`c7bb610`](https://github.com/Repere0/Repere-Citoyen/commit/c7bb610644be1e16e73fc7490e4c6e38a80d21e6) 2026-12-29 — Accessibilité (WCAG 4.1.3) : la recherche annonce le nombre de résultats
-- [`4f3c505`](https://github.com/Repere0/Repere-Citoyen/commit/4f3c5058043c5d15b340ae37b3106a1e32727f98) 2026-12-29 — Citer Repère : l'adresse de la page, le jour de consultation, un exemple
-- [`a14bd58`](https://github.com/Repere0/Repere-Citoyen/commit/a14bd58b26e55e702bb038c6027d2d1ff70d1a76) 2026-12-29 — Temporalité : deux sources affichées sans leur date
-- [`10de3ef`](https://github.com/Repere0/Repere-Citoyen/commit/10de3efbd9e1914d99602eefde72c5f6e4371bfb) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
