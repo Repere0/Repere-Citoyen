@@ -5,6 +5,7 @@
  * Les dates viennent de lib/elections.ts, vérifiées sur service-public.gouv.fr le 24/12/2026.
  * Les élections déjà passées (municipales de mars 2026, sénatoriales de 2026) ne sont pas listées.
  * Le guide ne donne que des règles générales et renvoie au site officiel pour les délais et démarches. */
+import { Precisions, TextePrecision } from "./precisions";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -77,9 +78,11 @@ export function GuideVote({ sansDates = false }: { sansDates?: boolean }) {
       <Carte><View>{GUIDE.map((g, k) => <Accordeon key={g.titre} e={g} premier={k === 0} />)}</View></Carte>
       <Carte titre="Faire la démarche en ligne">
         {DEMARCHES.map(d => <LienSortant key={d.url} url={d.url} texte={d.texte} />)}
-        <Text style={TYPO.note}>
-          Services officiels de l'État, sur service-public.fr. Repère n'envoie rien : vous saisissez vos informations sur le site officiel. Liens vérifiés le {dateFr(DEMARCHES_VERIFIEES_LE)}.
-        </Text>
+        {/* 29/12/2026 (porteur, 18 h 54) : la date de vérification reste visible ; l'explication passe dans une bulle. */}
+        <Text style={TYPO.note}>{`Liens vérifiés le ${dateFr(DEMARCHES_VERIFIEES_LE)}.`}</Text>
+        <Precisions testID="precisions-demarches" titre="Ce que fait Repère ici">
+          <TextePrecision>Services officiels de l'État, sur service-public.fr. Repère n'envoie rien : vous saisissez vos informations sur le site officiel.</TextePrecision>
+        </Precisions>
       </Carte>
       {sansDates ? null : <Carte titre="Les élections à venir">
         <Timeline etapes={datees.filter(e => joursAvant(e.date as string) >= 0).map(e => ({ date: e.date as string, libelle: e.titre, lien: null }))} />
