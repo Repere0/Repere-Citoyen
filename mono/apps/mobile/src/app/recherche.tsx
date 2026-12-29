@@ -42,6 +42,18 @@ const PAR_SECTION = 8;
 
 type Ligne = [string, string, string[]]; /* [code INSEE, nom, mots de recherche] : la forme de trouverCommunes */
 type Elu = Fiche & { cible: string[]; cibleNom: string[] };
+/* UN ÉLU PAR SA FONCTION (porteur, 29/12/2026, P1.3). Mesuré : « maire melun » trouvait le maire, « maire de Melun » ne
+   trouvait rien (le petit mot « de » devait correspondre à un mot), « présidente de région » non plus (la fonction s'écrit
+   « Président(e) », que l'index découpe en « president » et « e »). Ici seulement, pour les élus : les petits mots ne
+   comptent pas, et un mot au féminin trouve sa forme épicène. Un nom propre (« Le Pen », « Da Silva ») garde son
+   article : on ne retire un petit mot que s'il reste au moins un autre mot. */
+const PETITS_MOTS = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "en", "au", "aux", "a", "et"]);
+const correspondElu = (cherches: string[], cible: string[]) => {
+  const utiles = cherches.filter(m => !PETITS_MOTS.has(m));
+  const mots = utiles.length ? utiles : cherches;
+  return mots.every(m => cible.some(w => w.startsWith(m) || (m.length > 4 && m.endsWith("e") && w === m.slice(0, -1))))
+    || correspond(cherches, cible);
+};
 const enElus = (fiches: Fiche[]): Elu[] => fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`), cibleNom: motsCible(f.nom) }));
 type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
@@ -221,7 +233,7 @@ export default function Recherche() {
     const c = rc.resultats as Ligne[];
     /* Mot à mot, au début des mots, comme les communes : « Melun » ne ramène pas « Mélin » ni « Meloni ». */
     const annuaire = theme ? [] : [...elus.liste, ...senateurs.liste, ...(choix ? locaux.liste : [])];
-    const e = annuaire.filter(x => correspond(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    const e = annuaire.filter(x => correspondElu(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
     const s = scrutins.liste
       .filter(x => duTheme(titreLisible(x.t)) && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? ""));
