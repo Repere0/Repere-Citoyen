@@ -29,7 +29,6 @@ import {
 } from "@repere/core";
 import { ChipsThemes } from "../../ui/chips-themes";
 import { Carte, Vide } from "../../lib/composants";
-import { prochaineElection } from "../../lib/elections";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { AGENDA_PAS_ARRIVE, AGENDA_VIDE } from "../../lib/absences";
 import { srcAgenda } from "../../lib/sources";
@@ -37,6 +36,7 @@ import { useCommuneChoisie } from "../../lib/useCommune";
 import { ACCENTS, couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../../lib/theme";
 import { DateDonnee } from "../../ui/fraicheur";
 import { EcheancesCiviques } from "../../ui/echeances-civiques";
+import { ARetenir, ConcerneSemaine, TitreZone } from "../../ui/calendrier-zones";
 import { phraseEcheances } from "../../lib/echeances";
 import { Onglets } from "../../ui/stitch";
 import { AvecDonnees, Page, Question } from "../../ui/page";
@@ -362,7 +362,12 @@ export default function AVenir() {
           {/* 29/12/2026 (porteur, Calendrier en trois zones) : zone 1, les élections et dates civiques, en tête, juste sous la phrase qui
               nomme la prochaine ; puis la semaine au Parlement ; puis les rendez-vous jour par jour. Toujours une ligne à déplier (25/12).
               Hors de la condition de l'agenda : un agenda du Parlement vide ne cache pas ces dates. */}
+          <ARetenir />
           <EcheancesCiviques />
+          {/* Zone 2 (29/12/2026) : les rendez-vous de la semaine qui parlent des thèmes choisis ; sur tout l'agenda, hors filtres. */}
+          {r.agendaLu ? <ConcerneSemaine groupes={regrouperParJour(toutes) as Groupe[]} ouvrir={setFiche} /> : null}
+          {/* Zone 3 (29/12/2026) : les rendez-vous. */}
+          <TitreZone testID="titre-rendez-vous" texte="Les rendez-vous" />
 
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
           {/* Sans aucun agenda arrivé, la phrase d'absence de l'écran (plus bas) suffit : pas deux fois. */}
@@ -485,25 +490,7 @@ export default function AVenir() {
                   {lues.map(x => <PastilleSource key={x.institution} nom={x.institution === "Sénat" ? "Sénat" : "Assemblée"} source={srcAgenda(x.source)} />)}
                 </View>
               ) : null}
-              {/* 02/12/2026 (refonte) : le jalon de la prochaine élection, au pied de la frise, d'après lib/elections.ts (sources
-                  officielles, fenêtre de 180 jours). Un fait daté, pas un compte à gagner (invariant 6). */}
-              {(() => {
-                const pe = prochaineElection(new Date());
-                if (!pe || !pe.election.date) return null;
-                return (
-                  <View role="group" testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}.`}
-                    style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
-                    <View style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.encre, alignItems: "center", justifyContent: "center" }}>
-                      <Ionicons name="checkbox-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
-                    </View>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={TYPO.etiquette}>Prochaine élection</Text>
-                      <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.encre }]}>{pe.election.titre}</Text>
-                      <Text style={TYPO.note}>{dateFr(pe.election.date)}</Text>
-                    </View>
-                  </View>
-                );
-              })()}
+              {/* 29/12/2026 : le jalon de la prochaine élection est remonté en zone 1 (ui/calendrier-zones, ARetenir). */}
               <DateDonnee quoi="Relevé de l'agenda" date={releveAncien} testID="maj-agenda" />
               {/* V34 bloc 7 (audit) : la mention passe sous la liste, pour que le premier rendez-vous ne soit pas repousse sous la barre d'onglets. */}
               <Text style={TYPO.note}>Sous réserve de modification : l'agenda peut changer, le site officiel fait foi.</Text>
