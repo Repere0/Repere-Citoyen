@@ -158,6 +158,22 @@ jobs:
             --commit-hash="${{ github.event.workflow_run.head_sha || github.sha }}" --commit-dirty=true
           echo "- Cloudflare Pages : deploye ($(date -u +%d/%m/%Y\ %H:%M) UTC)" >> "$GITHUB_STEP_SUMMARY"
 
+      # 29/12/2026 (backlog L) : le téléphone lit désormais ses données ici (lib/donnees.ts, PRODUCTION). Test de fumée après le
+      # déploiement de la production : les deux fichiers que l'application lit d'abord répondent 200, en JSON. Rouge sinon, pour le voir.
+      - name: Test de fumee des donnees en production
+        if: steps.secrets.outputs.pret == 'oui' && github.ref_name == 'main' && github.event_name != 'workflow_dispatch'
+        run: |
+          for f in index.json empreintes.json; do
+            ok=""
+            for essai in 1 2 3 4 5 6; do
+              code=$(curl -s -o /tmp/fumee.json -w '%{http_code}' "https://repere-enq.pages.dev/data/$f?fumee=${{ github.run_id }}" || true)
+              if [ "$code" = "200" ] && node -e 'JSON.parse(require("fs").readFileSync("/tmp/fumee.json","utf8"))'; then ok=1; break; fi
+              echo "data/$f : code $code, essai $essai"; sleep 20
+            done
+            [ -n "$ok" ] || { echo "::error::Test de fumee : data/$f ne repond pas en JSON sur la production. Le telephone ne peut plus lire ses donnees."; exit 1; }
+            echo "- Test de fumee : data/$f repond 200, JSON valide" >> "$GITHUB_STEP_SUMMARY"
+          done
+
       - name: Garder cette version coherente
         if: steps.secrets.outputs.pret == 'oui' && steps.construire.outcome == 'success' && github.ref_name == 'main'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0

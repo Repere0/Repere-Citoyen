@@ -44,7 +44,7 @@ export default function Confidentialite() {
       </Volet>
 
       <Volet carte titre="Ce qui quitte votre appareil">
-        <Puce>Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, repereapp.netlify.app (hébergement Netlify).</Puce>
+        <Puce>Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, repere-enq.pages.dev (hébergement Cloudflare), comme l'application web.</Puce>
         <Puce>Comme pour tout site web, ce serveur reçoit votre adresse IP (une information technique que Repère ne voit pas), la date de la demande et le type d'appareil ou de navigateur. Il peut consigner ces informations dans ses journaux techniques, selon sa propre politique.</Puce>
         <Puce>Les fichiers demandés sont découpés par département : le serveur voit quel département vous consultez. Il ne voit ni votre nom, ni votre commune exacte.</Puce>
         <Puce>Repère n'a pas accès à ces journaux, n'en fait aucun usage et ne les relie à aucun compte, puisqu'il n'y en a pas.</Puce>
