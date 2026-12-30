@@ -29,11 +29,14 @@ priverait le lecteur sans le renseigner mieux.
 - **Volume** : chute de plus de 50 % ou hausse de plus de 200 % contre la moyenne des 7 jours précédents : « anomalie » dans le
   bilan et sur l'écran « Sources » (`mono/scripts/lignage.mjs`). La publication continue. Il faut trois relevés avant de comparer.
 - **Schéma** : si une colonne contrôlée manque, le script s'arrête sans écrire. Toutes les colonnes ne sont pas contrôlées.
+  Avant la construction, `mono/scripts/valider-donnees.mjs` compare chaque famille critique à son schéma : malformée, sa dernière version
+  publiée est reprise, avec sa date ; reprise impossible, rien n'est publié et le site de la veille reste en ligne.
 - **Licence** : DINUM, SIG, vie-publique.fr, Région, budgets de Paris, délibérations et liste des sénateurs : relue à chaque collecte, et le script refuse
   une licence inattendue. Projets aidés (DGCL) : relue, simple avertissement. OFGL, RNE, Assemblée, travaux du Sénat : écrite dans le code, relue à la main.
 
 ## OFGL — comptes des communes, départements, régions
 
+- **Schéma contrôlé** : `communes`, `comptes-regions` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : https://data.ofgl.fr (API) ; fiches data.gouv.fr `comptes-des-communes-2018-2025`,
   `comptes-des-departements-2012-2025`, `comptes-des-regions-2012-2025`.
 - **Licence** : Licence Ouverte 2.0 (relue sur les trois fiches le 28/12/2026).
@@ -46,6 +49,7 @@ priverait le lecteur sans le renseigner mieux.
 
 ## DGCL — projets aidés par l'État (DETR, DSIL, DPV, DSID)
 
+- **Schéma contrôlé** : `projets` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : https://www.data.gouv.fr/datasets/projets-finances-par-les-dotations-de-soutien-a-linvestissement-des-collectivites-territoriales
 - **Licence** : Licence Ouverte 2.0 (28/12/2026).
 - **Format** : un CSV par année, 5,6 Mo pour le plus gros. **Script** : `outils/projets_etat.py`.
@@ -69,6 +73,7 @@ priverait le lecteur sans le renseigner mieux.
 
 ## Ministère de l'Intérieur — Répertoire national des élus
 
+- **Schéma contrôlé** : `communes` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/
 - **Licence** : Licence Ouverte 2.0 (28/12/2026). Repère affichait « ODbL 1.0 » par erreur jusqu'au 28/12/2026.
 - **Format** : CSV, un par mandat, 65 Mo pour le plus gros. **Scripts** : `outils/rne.py`, `outils/rne_elus.py`.
@@ -100,6 +105,7 @@ priverait le lecteur sans le renseigner mieux.
 
 ## data.senat.fr et senat.fr — sénateurs, travaux, agenda
 
+- **Schéma contrôlé** : `senateurs`, `travaux-senat` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : https://data.senat.fr ; https://www.senat.fr pour la liste des sénateurs et l'agenda.
 - **Licence** : lue sur https://data.senat.fr/licence/ à chaque collecte pour la liste ; écrite dans le code pour les travaux ; l'agenda ne porte **aucune licence écrite**.
 - **Format** : CSV en latin-1, JSON, iCalendar. **Scripts** : `collecte-senat.mjs`, `collecte-senat-travaux.mjs`, `calendrier-senat.mjs`.
@@ -111,6 +117,7 @@ priverait le lecteur sans le renseigner mieux.
 
 ## Assemblée nationale — députés, votes, questions, agenda
 
+- **Schéma contrôlé** : `deputes`, `votes-recents`, `scrutins`, `questions-gouvernement`, `questions-ecrites`, `rapports-deputes` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : https://data.assemblee-nationale.fr
 - **Licence** : Licence Ouverte 2.0, selon notre relevé ; à relire sur le portail.
 - **Format** : archives ZIP de JSON. Reçu le 27/12/2026 : questions écrites 54,9 Mo, scrutins 32,4 Mo, acteurs 13,8 Mo, dossiers 11,7 Mo,
@@ -123,6 +130,7 @@ priverait le lecteur sans le renseigner mieux.
 
 ## vie-publique.fr (DILA) — rapports, consultations ; discours à l'étude
 
+- **Schéma contrôlé** : `rapports-publics`, `aides-consultations` ([schemas-donnees.mjs](../mono/scripts/schemas-donnees.mjs))
 - **Adresse** : fiches data.gouv.fr `metadonnees-des-rapports-publics-vie-publique-fr`,
   `repertoire-des-debats-et-consultations-publics-vie-publique-fr`, `metadonnees-des-discours-publics-de-vie-publique-fr`.
 - **Licence** : Licence Ouverte 2.0 (rapports, discours), Licence Ouverte (consultations) ; relues le 28/12/2026, et à chaque
