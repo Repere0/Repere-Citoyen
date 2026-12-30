@@ -29,6 +29,8 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`296d4b3`](https://github.com/Repere0/Repere-Citoyen/commit/296d4b32da3bdd6b2a6911e27a0087736715a5a6) 2026-12-30 — Collecte du 30/12/2026
+- [`22a35da`](https://github.com/Repere0/Repere-Citoyen/commit/22a35da85c335eb933da19f7b653e572116ce92a) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`d145948`](https://github.com/Repere0/Repere-Citoyen/commit/d14594899f0539744aab600e77bc52afc2ed9e4f) 2026-12-30 — Merge pull request #334 from Repere0/feat/data-schema-validation
 - [`1d6f804`](https://github.com/Repere0/Repere-Citoyen/commit/1d6f804fd9833f0d47a0a1205cc0786994ee7d6e) 2026-12-30 — Merge remote-tracking branch 'origin/main' into feat/data-schema-validation
 - [`04f1abe`](https://github.com/Repere0/Repere-Citoyen/commit/04f1abe1c7cd16729abc341c44d92b9d2fa142d8) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -42,6 +44,4 @@ genere: true
 - [`acb3c96`](https://github.com/Repere0/Repere-Citoyen/commit/acb3c964b3e878accfd8a660f133a26fbc57ee05) 2026-12-30 — Merge remote-tracking branch 'origin/main' into elus/ordinaux
 - [`3241e2c`](https://github.com/Repere0/Repere-Citoyen/commit/3241e2c74de144540a5f6aded95519997e1277a5) 2026-12-30 — Merge remote-tracking branch 'origin/main' into dico/chiffres
 - [`f3602a2`](https://github.com/Repere0/Repere-Citoyen/commit/f3602a297571663db7a9b511d2471eba8c84aeae) 2026-12-30 — Merge remote-tracking branch 'origin/main' into fiche/votre-depute
-- [`2ccf51c`](https://github.com/Repere0/Repere-Citoyen/commit/2ccf51c21569734ad2a6f03753aecd6194f78464) 2026-12-30 — Merge remote-tracking branch 'origin/main' into recherche/groupes
-- [`6bf8cc1`](https://github.com/Repere0/Repere-Citoyen/commit/6bf8cc1c604b26014e5efa555ac22a491710ea00) 2026-12-30 — Merge remote-tracking branch 'origin/main' into fix/noms-abreges
 
