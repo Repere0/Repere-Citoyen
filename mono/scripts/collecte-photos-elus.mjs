@@ -55,12 +55,12 @@ const sansHtml = s => String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, "
 /* ROBUSTESSE (12/11/2026) : Wikidata et Commons repondent parfois 429 (trop de requetes), 5xx, ou pas du tout.
    Chaque appel a un delai maximal et jusqu'a trois reprises espacees (2 s, 8 s, ou l'en-tete Retry-After).
    Une erreur 4xx autre que 408 et 429 n'est pas rejouee : la requete est fausse, la rejouer ne change rien. */
-export async function appeler(url, options = {}, { essais = 3, attente = n => 2000 * 4 ** n, delaiMs = 45000, fetchFn = fetch, dormir = pause } = {}) {
+export async function appeler(url, options = {}, { essais = 3, attente = n => 2000 * 4 ** n, delaiMs = 45000, fetchFn = fetch, dormir = pause, lire = r => r } = {}) {
   let derniere = null;
   for (let n = 0; n < essais; n++) {
     try {
       const r = await fetchFn(url, { ...options, signal: AbortSignal.timeout(delaiMs) });
-      if (r.ok) return r;
+      if (r.ok) return await lire(r);   /* `lire` : le corps aussi peut etre coupe (« terminated », 29/12/2026) ; sa lecture se retente avec l'appel */
       derniere = new Error("HTTP " + r.status);
       if (r.status < 500 && r.status !== 429 && r.status !== 408) throw Object.assign(derniere, { definitive: true });
       const apres = Number(r.headers && r.headers.get && r.headers.get("retry-after"));
@@ -74,8 +74,7 @@ export async function appeler(url, options = {}, { essais = 3, attente = n => 20
   throw derniere;
 }
 async function sparql(q) {
-  const r = await appeler(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "user-agent": UA, accept: "application/sparql-results+json" } });
-  const j = await r.json();
+  const j = await appeler(SPARQL + "?format=json&query=" + encodeURIComponent(q), { headers: { "user-agent": UA, accept: "application/sparql-results+json" } }, { lire: x => x.json() });
   if (!j || !j.results || !Array.isArray(j.results.bindings)) throw new Error("SPARQL : reponse sans resultats");
   return j.results.bindings;
 }
@@ -311,8 +310,8 @@ async function main() {
        ce jour-la, et le compte final le dit. */
     let pages;
     try {
-      const r = await appeler(`${COMMONS}?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=160&titles=${encodeURIComponent(titres)}`, { headers: { "user-agent": UA } });
-      pages = Object.values((await r.json()).query?.pages || {});
+      const r = await appeler(`${COMMONS}?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=160&titles=${encodeURIComponent(titres)}`, { headers: { "user-agent": UA } }, { lire: x => x.json() });
+      pages = Object.values(r.query?.pages || {});
     } catch (e) { lotsEchoues++; refusees += lot.length; console.log(`photos-elus : lot Commons ${i / 40 + 1} en echec (${e.message})`); await pause(1000); continue; }
     for (const c of lot) {
       const pg = pages.find(p => norm(p.title) === norm("File:" + fichier(c.image)));
