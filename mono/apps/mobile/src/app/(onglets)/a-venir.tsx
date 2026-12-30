@@ -365,6 +365,8 @@ export default function AVenir() {
           {/* Zone 2 (29/12/2026) : les rendez-vous de la semaine qui parlent des thèmes choisis ; sur tout l'agenda, hors filtres. */}
           {r.agendaLu ? <ConcerneSemaine groupes={regrouperParJour(toutes) as Groupe[]} ouvrir={setFiche} /> : null}
           {/* Zone 3 (29/12/2026) : les rendez-vous. */}
+          {/* 30/12/2026 : la zone 3 en UN bloc ; sur ordinateur, les colonnes CSS séparaient son titre (colonne de gauche) de son contenu (droite). */}
+          <View testID="zone-rendez-vous" style={{ gap: PAS * 4 }}>
           <TitreZone testID="titre-rendez-vous" texte="Les rendez-vous" />
           {/* 30/12/2026 : cette phrase parle des séances du Parlement ; placée en tête, elle précédait les élections de la zone 1. */}
           <Text testID="note-parlement" style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
@@ -503,6 +505,7 @@ export default function AVenir() {
               {!toutes.length && !dernierBrut ? <Vide {...AGENDA_VIDE} /> : null}
             </>
           )}
+          </View>
 
           <FicheRendezVous g={fiche} fermer={() => setFiche(null)} resumes={resumes} />
           {/* 09/12/2026 (porteur, « moins de scroll ») : trois liens discrets au lieu de trois cartes. */}

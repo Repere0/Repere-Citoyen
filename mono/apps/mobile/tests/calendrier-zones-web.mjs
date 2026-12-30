@@ -29,8 +29,13 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   const { ctx, page, erreurs } = await ouvrir(w, h, ["Budget"]);
   const y = {}; for (const id of ["titre-a-retenir", "echeances-civiques", "titre-concerne", "titre-rendez-vous", "jour-frise"]) y[id] = await haut(page, id);
   ok(Object.values(y).every(v => v !== null), `${t} : tous les blocs sont là ${JSON.stringify(y)}`);
-  ok(y["titre-concerne"] > y["titre-a-retenir"] && y["titre-rendez-vous"] > y["titre-concerne"], `${t} : les trois zones dans l'ordre`);
+  ok(y["titre-concerne"] > y["titre-a-retenir"] && (w >= 1024 || y["titre-rendez-vous"] > y["titre-concerne"]), `${t} : les trois zones dans l'ordre${w >= 1024 ? " (zone 3 dans la colonne de droite)" : ""}`);
   if (w < 1024) ok(y["jour-frise"] > y["titre-rendez-vous"], `${t} : la frise est dans la zone 3`);
+  { /* 30/12/2026 : sur ordinateur, le titre « Les rendez-vous » restait seul en bas de la colonne de gauche, son contenu à droite. */
+    const gauche = async id => { const l = page.locator(`[data-testid="${id}"]:visible`).first(); return (await l.count()) ? (await l.boundingBox())?.x ?? null : null; };
+    const xt = await gauche("titre-rendez-vous"), xf = await gauche("jour-frise");
+    ok(xt !== null && xf !== null && Math.abs(xt - xf) < 120 && y["jour-frise"] > y["titre-rendez-vous"], `${t} : « Les rendez-vous » est dans la même colonne que les rendez-vous, juste au-dessus (x ${xt} / ${xf})`);
+  }
   const note = await haut(page, "note-parlement");
   ok(note !== null && note > y["titre-rendez-vous"], `${t} : « concernent tout le pays » est sous « Les rendez-vous », pas au-dessus des élections`);
   ok(await page.getByTestId("phrase-calendrier").count() === 0, `${t} : plus de phrase des dates en tête (porteur, 23 h 27)`);
