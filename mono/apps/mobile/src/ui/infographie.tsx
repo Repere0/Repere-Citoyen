@@ -102,9 +102,11 @@ export function EvolutionEmpilee({ barres, absentes = [] }: { barres: Barre[]; a
             <View style={{ width: 32, height: HAUT / 3, borderWidth: 1, borderStyle: "dashed", borderColor: couleurs.sourd, borderBottomWidth: 0, borderTopLeftRadius: 2, borderTopRightRadius: 2 }} />
           </View>
         ) : (({ b }) => (
-          <View key={b.an} testID={`evolution-${b.an}`} style={{ alignItems: "center", width: large }}>
-            <Text style={[TYPO.note, { color: couleurs.encre, fontVariant: ["tabular-nums"], marginBottom: PAS }]}>{euros(b.total)}</Text>
-            <View style={{ width: 44, height: h(b.total), flexDirection: "column-reverse", gap: 2 }}>
+          <View key={b.an} testID={`evolution-${b.an}`} style={{ alignItems: "center", justifyContent: "flex-end", width: large, height: HAUT + 28 }}>
+            {/* 31/12/2026 (porteur, capture de Gagny) : le total s'écrit au-dessus de la barre ET du trait de la médiane.
+                Avant, posé juste sur la barre, il était barré par la médiane quand la commune dépense moins qu'elle. */}
+            <Text testID={`evolution-total-${b.an}`} style={[TYPO.note, { position: "absolute", left: 0, right: 0, textAlign: "center", bottom: Math.max(h(b.total), b.mediane !== null ? h(b.mediane) + 2 : 0) + PAS * 2, color: couleurs.encre, fontVariant: ["tabular-nums"] }]}>{euros(b.total)}</Text>
+            <View testID={`evolution-barre-${b.an}`} style={{ width: 44, height: h(b.total), flexDirection: "column-reverse", gap: 2 }}>
               {parts.map(([cle, , fond]) => (
                 <View key={cle} style={[{ height: Math.max(1, h(b[cle]) - 2), backgroundColor: fond, borderRadius: 2 }, trait(fond)]} />
               ))}

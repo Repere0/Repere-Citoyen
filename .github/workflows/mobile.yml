@@ -376,6 +376,7 @@ jobs:
           p apps/mobile/tests/cartes-et-quiz-de-page-web.mjs http://localhost:8811
           p apps/mobile/tests/cascade-budget-web.mjs http://localhost:8811
           p apps/mobile/tests/evolution-budget-web.mjs http://localhost:8811
+          p apps/mobile/tests/infographie-sans-collision-web.mjs http://localhost:8811
           p apps/mobile/tests/briefing-web.mjs http://localhost:8811
           p apps/mobile/tests/audit-ui-web.mjs http://localhost:8811 apps/mobile/captures/audit
           # 13/11/2026 : refonte UX (ordre de la page commune, Paris, en-tete de Finances, FAQ, Repere du jour).
