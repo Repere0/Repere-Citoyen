@@ -49,8 +49,13 @@ for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
   if (CAP) await page.screenshot({ path: `${CAP}/candidats-${w}.png` });
   await vider(); liste = [ligne(1), ligne(2, { statut: "declare" })]; await a("/candidats");
   ok(await page.getByTestId("candidat-officiel").count() === 0, `${t} : une ligne non officielle retire toute la liste officielle`);
-  await a("/presidentielles-passees"); if (w < 1024) { const v = page.getByTestId("volet"); ok(await v.count() === 11 && await page.getByTestId("tour").count() === 0 && /Participation : 73,7\s%, puis 72,0\s%/.test(await v.first().innerText()), `${t} : onze lignes fermées, la participation déjà écrite`); for (const x of await v.all()) await x.click(); await page.waitForTimeout(300); }
-  ok(await page.getByTestId("tour").count() === 22, `${t} : vingt-deux tours depuis 1965`); if (CAP) await page.screenshot({ path: `${CAP}/passees-${w}.png` });
+  await a("/presidentielles-passees");
+  /* 29/12/2026 : onze colonnes à toucher remplacent les onze volets ; le chiffre de tête suit l'élection touchée. */
+  ok(await page.locator("[data-testid^=annee-]").count() === 11 && /72,0\s%/.test(await page.getByTestId("chiffre-participation").innerText()), `${t} : onze élections à toucher, 2022 en tête d'emblée`);
+  await page.getByTestId("annee-1974").click(); await page.waitForTimeout(150);
+  ok(/87,3\s%[\s\S]*1974/.test(await page.getByTestId("chiffre-participation").innerText()), `${t} : 1974 touchée, 87,3 % en tête`);
+  const tours = await page.locator("[data-testid=tableau-participation] [role=cell]").count();
+  ok(tours === 22, `${t} : vingt-deux tours depuis 1965 (${tours})`); if (CAP) await page.screenshot({ path: `${CAP}/passees-${w}.png` });
   await page.clock.setFixedTime(new Date("2027-05-02T10:00:00+02:00")); await a("/presidentielle-2027");
   ok(await page.getByTestId("hub-dates").count() === 0, `${t} : après le scrutin, plus de dates en tête`);
   ok(erreurs.length === 0, `${t} : aucune erreur JavaScript ${erreurs[0] || ""}`); await ctx.close();

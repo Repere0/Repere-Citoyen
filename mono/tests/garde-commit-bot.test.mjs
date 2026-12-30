@@ -32,3 +32,11 @@ test("en ligne de commande : code 1 et la liste des chemins refuses, code 0 sino
   const ok = spawnSync(process.execPath, [SCRIPT], { input: "data/journal_collecte.json\n\n", encoding: "utf8" });
   assert.equal(ok.status, 0, ok.stderr);
 });
+
+/* 28/12/2026 : #333 a corrigé la licence dans le bloc du RNE sans refaire le découpage. La collecte suivante l'a refait, le bot a refusé
+   site_donnees/rne/socle.json, et rien n'a été publié. Un bloc modifié à la main se découpe dans la même PR (outils/decouper.py). */
+test("le découpage enregistré suit le bloc du fichier autonome : sinon la prochaine collecte est refusée", async () => {
+  const { readFileSync } = await import("node:fs"), lire = f => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
+  const bloc = JSON.parse(/window\.REPERE_RNE = (\{.*\});?\n/.exec(lire("app_repere_v18_20.html"))[1]);
+  assert.deepEqual(JSON.parse(lire("site_donnees/rne/socle.json")).meta, bloc.meta, "lancer python3 outils/decouper.py app_repere_v18_20.html site_donnees");
+});

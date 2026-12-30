@@ -44,7 +44,7 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
   const chemin = usePathname();
   const { choix } = useSelection();
   const adresse = lien ?? lienPublic(chemin, slugDe(choix ? choix.insee : null));
-  const { carte, partager, message } = usePartageStory(adresse);
+  const { carte, partager, message, enCours } = usePartageStory(adresse);
   const [ouverte, setOuverte] = useState(false);
   /* Sur ordinateur (barre latérale, 1024 px et plus), la feuille est une fenêtre centrée ; sur téléphone, elle monte du bas. */
   const { width } = useWindowDimensions();
@@ -52,7 +52,7 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
   const { r } = useCommuneChoisie();
   const noms = useMemo(() => (r.pret ? [r.d.fiche?.maire?.nom, ...Object.values(((r.deputes as { deputes?: Record<string, { prenom: string; nom: string }> } | null)?.deputes) || {}).map(d => `${d.prenom} ${d.nom}`)] : []), [r]);
   if (defautsDeCarte(controle, noms).length) return null;
-  const feuille = <Feuille rendu={rendu} lien={adresse} partager={partager} message={message} />;
+  const feuille = <Feuille rendu={rendu} lien={adresse} partager={partager} message={message} enCours={enCours} />;
   return (
     <>
           {enTete ? (
@@ -96,8 +96,8 @@ export function PartagerCarte({ etiquette, rendu, controle, libelle = "Partager"
 }
 
 /* L'aperçu réduit de la carte, puis la rangée d'icônes et la phrase de résultat. */
-function Feuille({ rendu, lien, partager, message }: {
-  rendu: Rendu; lien: string; partager: (pour?: string) => Promise<void>; message: string;
+function Feuille({ rendu, lien, partager, message, enCours }: {
+  rendu: Rendu; lien: string; partager: (pour?: string) => Promise<void>; message: string; enCours: boolean;
 }) {
   const { width, height } = useWindowDimensions();
   const apercu = useRef<ComponentRef<typeof View>>(null);
@@ -121,7 +121,9 @@ function Feuille({ rendu, lien, partager, message }: {
             onPress={() => (r.mode === "lien" ? ouvrirLien(liens[r.nom]) : partager(r.mode === "story" ? r.nom : undefined))}
             accessibilityRole={r.mode === "lien" ? "link" : "button"}
             accessibilityLabel={r.mode === "natif" ? "Partager avec une autre application" : `Partager sur ${r.nom}`}
-            style={({ pressed }) => ({ width: 64, alignItems: "center", gap: PAS * 1, borderRadius: RAYON.bloc - 4, paddingVertical: PAS, ...enfonce(pressed) })}>
+            disabled={enCours && r.mode !== "lien"} accessibilityState={{ disabled: enCours && r.mode !== "lien", busy: enCours && r.mode !== "lien" }}
+            aria-disabled={enCours && r.mode !== "lien"} aria-busy={enCours && r.mode !== "lien"}
+            style={({ pressed }) => ({ width: 64, alignItems: "center", gap: PAS * 1, borderRadius: RAYON.bloc - 4, paddingVertical: PAS, ...enfonce(pressed), ...(enCours && r.mode !== "lien" ? { opacity: 0.38 } : {}) })}>
             <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" }}>
               <Ionicons name={r.icone} size={24} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
             </View>
@@ -129,7 +131,8 @@ function Feuille({ rendu, lien, partager, message }: {
           </Pressable>
         ))}
       </View>
-      {message ? <Text style={[TYPO.note, { textAlign: "center" }]} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
+      {enCours ? <Text style={[TYPO.note, { textAlign: "center" }]} accessibilityLiveRegion="polite" testID="partage-en-cours">Préparation de l'image…</Text>
+        : message ? <Text style={[TYPO.note, { textAlign: "center" }]} accessibilityLiveRegion="polite" testID="partage-resultat">{message}</Text> : null}
     </View>
   );
 }

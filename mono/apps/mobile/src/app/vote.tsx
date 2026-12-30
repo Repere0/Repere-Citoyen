@@ -193,7 +193,7 @@ export default function Vote() {
               l'Assemblée les publie. Sans étape dans le relevé, la section n'existe pas et le
               parcours général ci-dessous reste le repère. */}
           {etapes.length ? (
-            <Volet carte echelon="france" titre="Les étapes de ce texte" sous={`Dernière étape publiée : ${etapes[etapes.length - 1].l}`}>
+            <Volet carte echelon="france" titre="Les étapes de ce texte" sous={`Dernière étape publiée : ${etapes[etapes.length - 1].libelle}`}>
               {/* 24/12/2026 (porteur) : rangées par lecture, à déplier ; avant, 6 étapes sur 18 remplissaient l'écran. */}
               <PhasesTexte etapes={etapes} />
               <PastilleSource source={{ producteur: "Assemblée nationale — dossiers législatifs", court: "Assemblée nationale", url: dossier && dossier.url ? dossier.url : "https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs" }} />
