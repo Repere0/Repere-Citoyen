@@ -355,7 +355,6 @@ export default function AVenir() {
           <View style={{ gap: PAS }}>
             <Text style={TYPO.question} {...niveauTitre(1)}>Calendrier</Text>
             {/* 29/12/2026 (porteur, 23 h 27) : la phrase des dates civiques est retirée ; la carte « À retenir maintenant » dit déjà tout. */}
-            <Text style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
           </View>
 
           {/* 29/12/2026 (porteur, Calendrier en trois zones) : zone 1, les élections et dates civiques, en tête, juste sous la phrase qui
@@ -367,6 +366,8 @@ export default function AVenir() {
           {r.agendaLu ? <ConcerneSemaine groupes={regrouperParJour(toutes) as Groupe[]} ouvrir={setFiche} /> : null}
           {/* Zone 3 (29/12/2026) : les rendez-vous. */}
           <TitreZone testID="titre-rendez-vous" texte="Les rendez-vous" />
+          {/* 30/12/2026 : cette phrase parle des séances du Parlement ; placée en tête, elle précédait les élections de la zone 1. */}
+          <Text testID="note-parlement" style={TYPO.note}>Les séances annoncées à l'Assemblée nationale et au Sénat concernent tout le pays.</Text>
 
           {/* 01/12/2026 (porteur, décision C8) : la semaine au Parlement, sortie de l'accueil, est ici, en tête. */}
           {/* Sans aucun agenda arrivé, la phrase d'absence de l'écran (plus bas) suffit : pas deux fois. */}

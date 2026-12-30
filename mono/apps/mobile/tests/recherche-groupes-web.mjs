@@ -23,6 +23,9 @@ for (const w of [390, 1440]) {
   await groupe.getByTestId("voir-tout").click(); await p.waitForTimeout(400);
   ok((await lignes()) === Math.min(n, 50), `${t} : « Voir tout » déplie le groupe (${await lignes()} sur ${n})`);
   ok(/Réduire/.test(await groupe.getByTestId("voir-tout").innerText()), `${t} : le bouton propose de réduire`);
+  /* 30/12/2026 : sommaire et « Voir tout » soulignés, comme les autres liens (TYPO.lien) ; noirs et nus, ils ne se lisaient pas comme des liens. */
+  const souligne = await p.evaluate(() => [...document.querySelectorAll('[data-testid="sommaire-recherche"] [role="button"] div, [data-testid="voir-tout"] div')].every(e => getComputedStyle(e).textDecorationLine.includes("underline")));
+  ok(souligne, `${t} : sommaire et « Voir tout » soulignés comme des liens`);
   ok(erreurs.length === 0, `${t} : aucune erreur JavaScript ${erreurs[0] || ""}`);
   await ctx.close();
 }

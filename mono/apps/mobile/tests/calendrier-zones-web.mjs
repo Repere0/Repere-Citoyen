@@ -31,6 +31,8 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   ok(Object.values(y).every(v => v !== null), `${t} : tous les blocs sont là ${JSON.stringify(y)}`);
   ok(y["titre-concerne"] > y["titre-a-retenir"] && y["titre-rendez-vous"] > y["titre-concerne"], `${t} : les trois zones dans l'ordre`);
   if (w < 1024) ok(y["jour-frise"] > y["titre-rendez-vous"], `${t} : la frise est dans la zone 3`);
+  const note = await haut(page, "note-parlement");
+  ok(note !== null && note > y["titre-rendez-vous"], `${t} : « concernent tout le pays » est sous « Les rendez-vous », pas au-dessus des élections`);
   ok(await page.getByTestId("phrase-calendrier").count() === 0, `${t} : plus de phrase des dates en tête (porteur, 23 h 27)`);
   ok(y["titre-a-retenir"] < h, `${t} : « À retenir maintenant » dans le premier écran (y = ${y["titre-a-retenir"]})`);
   const ech = await texte(page, "carte-echeance"), el = await texte(page, "jalon-election");
