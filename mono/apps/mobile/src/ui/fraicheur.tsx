@@ -54,7 +54,7 @@ export function BandeauFraicheur() {
 /* « flottant » : la ligne se pose dans la marge haute de Page (16 px), sans repousser
    le contenu. Les réponses d'abord doivent tenir dans le premier écran à 390 x 844 :
    une ligne en flux les faisait passer de 839 à 877 px (parcours navigateur). */
-export function DatePublication({ flottant = false, compact = false, badge = false }: { flottant?: boolean; compact?: boolean; badge?: boolean }) {
+export function DatePublication({ flottant = false, compact = false, badge = false, marge = PAS * 4 }: { flottant?: boolean; compact?: boolean; badge?: boolean; marge?: number }) {
   const [e, setE] = useState(etatFraicheur());
   useEffect(() => {
     const desabonner = surFraicheur(setE);
@@ -63,7 +63,7 @@ export function DatePublication({ flottant = false, compact = false, badge = fal
   const jour = e.generation ? String(e.generation).slice(0, 10) : "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return null;
   const style = flottant
-    ? { position: "absolute" as const, top: 0, left: PAS * 4, right: PAS * 4, fontSize: 12, lineHeight: 16, color: couleurs.sourd }
+    ? { position: "absolute" as const, top: 0, left: marge, right: marge, fontSize: 12, lineHeight: 16, color: couleurs.sourd }
     : compact ? TYPO.micro : [TYPO.micro, { marginBottom: PAS * 2 }];
   /* Polish (25/11/2026) : à côté du logo de l'accueil, la phrase courte tient sur deux lignes. */
   /* 01/12/2026 (méga-bench UX v2, UX-37) : une seule formule pour la même date, celle de l'accueil d'une commune
