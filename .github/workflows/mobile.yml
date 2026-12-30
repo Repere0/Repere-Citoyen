@@ -252,6 +252,7 @@ jobs:
           p apps/mobile/tests/noms-abreges-web.mjs http://localhost:8811
           p apps/mobile/tests/recherche-groupes-web.mjs http://localhost:8811
           p apps/mobile/tests/votre-depute-web.mjs http://localhost:8811
+          p apps/mobile/tests/date-publication-alignee-web.mjs http://localhost:8811
           p apps/mobile/tests/dictionnaire-chiffres-web.mjs http://localhost:8811
           p apps/mobile/tests/sources-sans-commune-web.mjs http://localhost:8811
           p apps/mobile/tests/titre-sans-commune-web.mjs http://localhost:8811
