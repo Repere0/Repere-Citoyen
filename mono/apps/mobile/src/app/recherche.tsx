@@ -17,7 +17,7 @@ import { useBasSur } from "../ui/page";
 import { CarteListe, Puces } from "../ui/donnees";
 import { SquelettesListe } from "../ui/squelette";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useMemo, useState } from "react";
+import { Children, createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { correspond, correspondFlou, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
@@ -25,7 +25,8 @@ import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDelib
 import { chargerFiches, ficheDuSenateur, fichesDuDepartement, type SenateurPublie } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Bouton, Vide } from "../lib/composants";
-import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
+import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { enfonce } from "../ui/mouvement";
 import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
@@ -38,7 +39,12 @@ import { useTheme } from "../lib/themeChoix";
 import { pagesPour } from "../lib/pages";
 
 /* Au plus cette quantité par section : le lecteur affine plutôt que de faire défiler une liste de mille lignes. */
-const PAR_SECTION = 8;
+/* P1.2 (porteur, 29/12/2026) : trois résultats visibles par groupe, un compteur dans le titre, « Voir tout » déplie le groupe
+   sur place (jusqu'à PAR_SECTION) ; un sommaire en tête mène à chaque groupe. */
+const VISIBLES = 3;
+const PAR_SECTION = 50;
+type Groupes = { ouverts: Set<string>; basculer: (titre: string) => void; poser: (titre: string, y: number) => void };
+const GroupesCtx = createContext<Groupes>({ ouverts: new Set(), basculer: () => {}, poser: () => {} });
 
 type Ligne = [string, string, string[]]; /* [code INSEE, nom, mots de recherche] : la forme de trouverCommunes */
 type Elu = Fiche & { cible: string[]; cibleNom: string[] };
@@ -80,13 +86,27 @@ function Resultat({ etiquette, titre, detail, onPress, icone }: { etiquette: str
 /* Une section : son titre, et soit ses résultats, soit l'état de sa source (chargement ou panne). */
 function Section({ titre, source, total, children }: { titre: string; source: string; total: number; children: React.ReactNode }) {
   const phrase = PHRASES[source as keyof typeof PHRASES] as { titre: string } | undefined;
+  const { ouverts, basculer, poser } = useContext(GroupesCtx);
+  const elements = Children.toArray(children), ouvert = ouverts.has(titre), pliable = source === ETATS.SERVI && elements.length > VISIBLES;
+  const entete = `${titre}${source === ETATS.SERVI && total ? ` (${total})` : ""}`;
   return (
-    <View style={{ gap: PAS * 2 }}>
-      <Text style={TYPO.etiquette} {...niveauTitre(2)}>{titre}{source === ETATS.SERVI && total ? ` · ${total}` : ""}</Text>
+    <View testID="groupe-recherche" style={{ gap: PAS * 2 }} onLayout={e => poser(titre, e.nativeEvent.layout.y)}>
+      {pliable ? (
+        <Pressable onPress={() => basculer(titre)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+          <Text testID="titre-groupe" style={TYPO.etiquette} {...niveauTitre(2)}>{entete}</Text>
+        </Pressable>
+      ) : <Text testID="titre-groupe" style={TYPO.etiquette} {...niveauTitre(2)}>{entete}</Text>}
       {source === EN_COURS ? <SquelettesListe n={2} hauteur={64} /> : null}
       {source !== EN_COURS && source !== ETATS.SERVI && phrase ? <Text style={TYPO.note}>{phrase.titre}</Text> : null}
-      {source === ETATS.SERVI ? children : null}
-      {source === ETATS.SERVI && total > PAR_SECTION ? (
+      {source === ETATS.SERVI ? (ouvert ? elements : elements.slice(0, VISIBLES)) : null}
+      {pliable ? (
+        <Pressable testID="voir-tout" onPress={() => basculer(titre)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+          <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>{ouvert ? `Réduire : ${titre}` : `Voir tout : ${titre} (${total})`}</Text>
+        </Pressable>
+      ) : null}
+      {source === ETATS.SERVI && ouvert && total > PAR_SECTION ? (
         <Text style={TYPO.note}>Les {PAR_SECTION} premiers sur {total}. Affinez la recherche pour voir les autres.</Text>
       ) : null}
     </View>
@@ -297,8 +317,24 @@ export default function Recherche() {
     : "Choisissez une commune pour chercher aussi les maires et les conseillers de son département.";
 
   const bas = useBasSur();
+  /* P1.2 : les sommaires et les groupes ouverts ; une nouvelle saisie replie tout. */
+  const [ouverts, setOuverts] = useState<Set<string>>(new Set());
+  useEffect(() => { setOuverts(new Set()); }, [filtre, theme]);
+  const positions = useRef<Record<string, number>>({}), defile = useRef<ComponentRef<typeof ScrollView>>(null);
+  const groupes: Groupes = {
+    ouverts,
+    basculer: t => setOuverts(o => { const n = new Set(o); if (n.has(t)) n.delete(t); else n.add(t); return n; }),
+    poser: (t, y) => { positions.current[t] = y; },
+  };
+  const sommaire = resultats === null || theme ? [] : ([
+    ["Pages", pages.length], ["Communes", resultats.communes.length], ["Élus", resultats.elus.length], ["Scrutins", resultats.scrutins.length],
+    [choix ? `Projets aidés par l'État ${de(choix.nom)}` : "", resultats.projets.length], [choix ? `Délibérations ${de(choix.nom)}` : "", resultats.deliberations.length],
+    ["Questions écrites", resultats.ecrites.length],
+  ] as [string, number][]).filter(([t, n]) => t && n > 0);
+  const allerA = (t: string) => { setOuverts(o => new Set(o).add(t)); const y = positions.current[t]; if (y !== undefined) defile.current?.scrollTo({ y: Math.max(0, y - PAS * 2), animated: false }); };
   return (
-    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
+    <GroupesCtx.Provider value={groupes}>
+    <ScrollView ref={defile} role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, width: "100%", maxWidth: 720, alignSelf: "center" }}>
       {/* Audit UI, vague 2 : un titre d'écran pour les lecteurs d'écran, sans prendre de place (le champ dit déjà tout). */}
       <Text {...niveauTitre(1)} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Rechercher</Text>
@@ -323,6 +359,16 @@ export default function Recherche() {
         {tropCourt ? "Tapez au moins 2 caractères." : total > 0 && filtre.trim() ? `${total} résultat${total > 1 ? "s" : ""} pour « ${filtre.trim()} ».` : ""}
       </Text>
       {tropCourt ? <Text style={TYPO.note} testID="trop-court">Tapez au moins 2 caractères.</Text> : null}
+      {sommaire.length > 1 ? (
+        <View testID="sommaire-recherche" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 3 }}>
+          {sommaire.map(([t, n]) => (
+            <Pressable key={t} onPress={() => allerA(t)} accessibilityRole="button" accessibilityLabel={`${t.split(" ")[0]} (${n}) : aller au groupe`}
+              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+              <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>{`${t.split(" ")[0]} (${n})`}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
       {resultats !== null && rien && !tousCharges ? (
         <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="recherche-en-cours">Recherche…</Text>
       ) : null}
@@ -465,5 +511,6 @@ export default function Recherche() {
       ) : null}
       <LiensTextes />
     </ScrollView>
+    </GroupesCtx.Provider>
   );
 }

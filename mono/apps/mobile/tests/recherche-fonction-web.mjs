@@ -14,16 +14,16 @@ const page = await ctx.newPage();
 await page.goto(BASE + "/recherche", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
 const chercher = async q => { await page.locator("input").first().fill(q); await page.waitForTimeout(1500); return page.evaluate(() => document.querySelector("[role=main]").innerText); };
 const maire = await chercher("maire melun");
-const lignes = maire.split("\n").map(l => l.trim()).filter(Boolean), i = lignes.findIndex(l => /^ÉLUS · 1$/i.test(l));
+const lignes = maire.split("\n").map(l => l.trim()).filter(Boolean), i = lignes.findIndex(l => /^ÉLUS \(1\)$/i.test(l));
 const nom = i >= 0 ? lignes.slice(i + 1).find(l => /[A-Za-zÀ-ÿ]{3}/.test(l)) : null;
 verifier(!!nom, `référence : « maire melun » trouve un élu (${nom || "aucun"})`);
 const t1 = await chercher("maire de Melun");
 verifier(!!nom && t1.includes(nom.trim()), `« maire de Melun » trouve le même élu`);
 const t2 = await chercher("présidente de région");
-verifier(/ÉLUS · \d+/i.test(t2) && /conseil régional/i.test(t2), "« présidente de région » trouve la présidence d'un conseil régional");
+verifier(/ÉLUS \(\d+\)/i.test(t2) && /conseil régional/i.test(t2), "« présidente de région » trouve la présidence d'un conseil régional");
 const t3 = await chercher("député de Seine-et-Marne");
 /* Non-régression : déjà vrai sur main (le « de » y trouvait « député »). */
-verifier(/ÉLUS · \d+/i.test(t3), "« député de Seine-et-Marne » trouve les députés du département");
+verifier(/ÉLUS \(\d+\)/i.test(t3), "« député de Seine-et-Marne » trouve les députés du département");
 await ctx.close(); await nav.close();
 if (echecs) { console.error(`${echecs} échec(s)`); process.exit(1); }
 console.log("recherche : un élu se trouve par sa fonction, avec ou sans petits mots");
