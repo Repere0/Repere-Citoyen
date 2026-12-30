@@ -25,7 +25,7 @@ import { COUVERTURE_BETA, chargerCodesPostaux, chargerCommunesBeta, chargerDelib
 import { chargerFiches, ficheDuSenateur, fichesDuDepartement, type SenateurPublie } from "../lib/annuaire";
 import { useSelection } from "../lib/selection";
 import { Bouton, Vide } from "../lib/composants";
-import { couleurs, CIBLE, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
+import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
 import { enfonce } from "../ui/mouvement";
 import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
@@ -103,7 +103,7 @@ function Section({ titre, source, total, children }: { titre: string; source: st
       {pliable ? (
         <Pressable testID="voir-tout" onPress={() => basculer(titre)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-          <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>{ouvert ? `Réduire : ${titre}` : `Voir tout : ${titre} (${total})`}</Text>
+          <Text style={TYPO.lien}>{ouvert ? `Réduire : ${titre}` : `Voir tout : ${titre} (${total})`}</Text>
         </Pressable>
       ) : null}
       {source === ETATS.SERVI && ouvert && total > PAR_SECTION ? (
@@ -364,7 +364,7 @@ export default function Recherche() {
           {sommaire.map(([t, n]) => (
             <Pressable key={t} onPress={() => allerA(t)} accessibilityRole="button" accessibilityLabel={`${t.split(" ")[0]} (${n}) : aller au groupe`}
               style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-              <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>{`${t.split(" ")[0]} (${n})`}</Text>
+              <Text style={TYPO.lien}>{`${t.split(" ")[0]} (${n})`}</Text>
             </Pressable>
           ))}
         </View>
