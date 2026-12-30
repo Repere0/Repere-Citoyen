@@ -93,6 +93,10 @@ export function accorderFonction(fonction, sexe) {
   return rang + reste;
 }
 /* La fonction d'un député, telle que deputes.json la porte ; un fichier d'avant l'accord ne la porte pas. */
+/* LE RANG D'UNE FONCTION (30/12/2026) : le Répertoire écrit « 9ème Vice-président » ; l'usage français est « 9e vice-président »
+   (abréviation des ordinaux, minuscule après le rang). Seul le rang change : ni la fonction, ni le genre (rien n'est deviné). */
+export const rangFonction = f => String(f ?? "").replace(/^(\d+)\s*(?:ème|eme|ième)\s+(\p{Lu})/u, (_, n, l) => `${n}e ${l.toLowerCase()}`)
+  .replace(/^1\s*er\s+(\p{Lu})/u, (_, l) => `1er ${l.toLowerCase()}`);
 export const fonctionDepute = d => (d && d.fonction) || "Député(e)";
 /* « Élue », « Élu » ou « Élu(e) », d'après la fonction accordée. */
 export const accordElu = fonction => (/^(Députée|Sénatrice|Conseillère|Présidente)(?!\()/.test(fonction || "") ? "Élue" : /^(Député|Sénateur|Conseiller|Président)(?![\p{L}(])/u.test(fonction || "") ? "Élu" : "Élu(e)");

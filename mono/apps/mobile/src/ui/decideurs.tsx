@@ -8,7 +8,7 @@ import { couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { AvatarElu, CreditPhotoElu } from "./avatar";
 import { Pression } from "./pression";
 import { niveauTitre } from "./titre";
-import { nomPropre } from "@repere/core";
+import { de, nomPropre } from "@repere/core";
 
 /* « J.-F. Copé » : l'initiale du prénom (composé ou non), puis le nom. Le nom entier reste dans le nom accessible. */
 export function nomCourt(nom: string): string {
@@ -37,7 +37,8 @@ export function Decideurs({ maire, depute, circo, titre = "Vos décideurs", grou
       <Text style={TYPO.etiquette} {...niveauTitre(2)}>{titre}</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4, rowGap: PAS * 2 }}>
         {gens.map(g => (
-          <Pression key={g.nom} etiquette={`${g.nom}, ${g.role} : ouvrir sa fiche`}
+          /* 29/12/2026 (WCAG 2.5.3) : le nom commence par ce qui se voit, le nom abrégé (« K. Mebarek ») ; le nom entier suit. */
+          <Pression key={g.nom} etiquette={`${nomCourt(nomPropre(g.nom))}, ${g.role} : ouvrir la fiche ${de(nomPropre(g.nom))}`}
             onPress={() => router.push({ pathname: "/elu", params: { nom: g.nom, role: g.role, echelon: g.echelon, niveau: g.niveau, institution: g.institution, lieu: "" } })}
             style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: 48 }}>
             <AvatarElu nom={g.nom} taille={36} echelon={g.echelon} groupe={g.echelon === "france" ? groupeDepute : null} dep={g.dep} cle={g.cle} />
