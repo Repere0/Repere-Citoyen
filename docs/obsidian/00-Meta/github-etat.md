@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#383](https://github.com/Repere0/Repere-Citoyen/pull/383) Retour arrière de la #334 — à fusionner seulement si la collecte échoue à cause des schémas
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 
@@ -29,6 +28,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`6c605f9`](https://github.com/Repere0/Repere-Citoyen/commit/6c605f950c410d5cb2e460c1cb2d8fdd0f579e93) 2026-12-30 — Merge pull request #384 from Repere0/recherche/liens-visibles
+- [`d0f2bf8`](https://github.com/Repere0/Repere-Citoyen/commit/d0f2bf8de681ba6c0ba66c9046b24e71a6151184) 2026-12-30 — Calendrier sur ordinateur : la zone 3 en un seul bloc, titre et rendez-vous ensemble
+- [`3b6b3c4`](https://github.com/Repere0/Repere-Citoyen/commit/3b6b3c44e10861ebe632caf702f0db58455e691a) 2026-12-30 — Recherche et Calendrier : liens qui se lisent comme des liens, phrase du Parlement à sa place
+- [`d77ffcd`](https://github.com/Repere0/Repere-Citoyen/commit/d77ffcd0fb302e8a4bb5b81ac1411bbbd957c325) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`296d4b3`](https://github.com/Repere0/Repere-Citoyen/commit/296d4b32da3bdd6b2a6911e27a0087736715a5a6) 2026-12-30 — Collecte du 30/12/2026
 - [`22a35da`](https://github.com/Repere0/Repere-Citoyen/commit/22a35da85c335eb933da19f7b653e572116ce92a) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`d145948`](https://github.com/Repere0/Repere-Citoyen/commit/d14594899f0539744aab600e77bc52afc2ed9e4f) 2026-12-30 — Merge pull request #334 from Repere0/feat/data-schema-validation
@@ -40,8 +43,4 @@ genere: true
 - [`826ceab`](https://github.com/Repere0/Repere-Citoyen/commit/826ceab4e8877122d4afe834af3388d31b6ae738) 2026-12-30 — Merge remote-tracking branch 'origin/dico/chiffres' into nuit/lot-final
 - [`997ce0b`](https://github.com/Repere0/Repere-Citoyen/commit/997ce0b558c46877f1d4522a391ba8ad427830aa) 2026-12-30 — Merge remote-tracking branch 'origin/fiche/votre-depute' into nuit/lot-final
 - [`ed181d8`](https://github.com/Repere0/Repere-Citoyen/commit/ed181d868d4c3a5f09f1e80ac79267639c2d6eeb) 2026-12-30 — Merge remote-tracking branch 'origin/recherche/groupes' into nuit/lot-final
-- [`c730294`](https://github.com/Repere0/Repere-Citoyen/commit/c73029497304bb62827b4063d813be883f6a64a6) 2026-12-30 — Merge remote-tracking branch 'origin/fix/noms-abreges' into nuit/lot-final
-- [`acb3c96`](https://github.com/Repere0/Repere-Citoyen/commit/acb3c964b3e878accfd8a660f133a26fbc57ee05) 2026-12-30 — Merge remote-tracking branch 'origin/main' into elus/ordinaux
-- [`3241e2c`](https://github.com/Repere0/Repere-Citoyen/commit/3241e2c74de144540a5f6aded95519997e1277a5) 2026-12-30 — Merge remote-tracking branch 'origin/main' into dico/chiffres
-- [`f3602a2`](https://github.com/Repere0/Repere-Citoyen/commit/f3602a297571663db7a9b511d2471eba8c84aeae) 2026-12-30 — Merge remote-tracking branch 'origin/main' into fiche/votre-depute
 
