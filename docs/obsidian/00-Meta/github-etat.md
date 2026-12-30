@@ -28,6 +28,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`1cf7453`](https://github.com/Repere0/Repere-Citoyen/commit/1cf745312cfcfcc02240cadb97205e73af5ca0d9) 2026-12-30 — Merge pull request #390 from Repere0/docs/backlog-30-soir
+- [`3223a94`](https://github.com/Repere0/Repere-Citoyen/commit/3223a94e0f0cc4fd8810a735ad2f8db179cb26eb) 2026-12-30 — Backlog : relevés en production du 30/12 au soir
+- [`e40b1b5`](https://github.com/Repere0/Repere-Citoyen/commit/e40b1b585509498cb7ac9265eda57e9872ccad32) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`c49d337`](https://github.com/Repere0/Repere-Citoyen/commit/c49d33782005a34731d146def2c136d85a1a8895) 2026-12-30 — Merge pull request #349 from Repere0/fix/photos-senateurs-coupure
 - [`bfe7236`](https://github.com/Repere0/Repere-Citoyen/commit/bfe723620368e63b407872953506ddaaf8527290) 2026-12-30 — Merge remote-tracking branch 'origin/main' into fix/photos-senateurs-coupure
 - [`8802a35`](https://github.com/Repere0/Repere-Citoyen/commit/8802a359e22ce8527f543e96223a9b0c9e5b1d96) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -40,7 +43,4 @@ genere: true
 - [`9b29370`](https://github.com/Repere0/Repere-Citoyen/commit/9b29370557ead6726a7dfcb1d7069d3f70472b43) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`bfc3b33`](https://github.com/Repere0/Repere-Citoyen/commit/bfc3b33d779c8157b902e98ec55f95fb2a2e3d54) 2026-12-30 — Merge pull request #386 from Repere0/docs/backlog-gitignore
 - [`5034695`](https://github.com/Repere0/Repere-Citoyen/commit/5034695a5099e24e99e2416c00604c4779ea65c2) 2026-12-30 — Date de publication alignée sur le bord du titre (tablette, ordinateur)
-- [`d5871f1`](https://github.com/Repere0/Repere-Citoyen/commit/d5871f1a2865b9a3ed77c0f096cf50daaf3a4722) 2026-12-30 — Backlog : motif elus-* du .gitignore qui ignore des tests (porteur, 30/12) ; scrutin inexistant déjà géré
-- [`7088cc8`](https://github.com/Repere0/Repere-Citoyen/commit/7088cc84a09f479e32b1d1e8175e2e4b86b228e4) 2026-12-30 — Élus sur ordinateur : une colonne de lecture centrée (880 px au plus)
-- [`99d6779`](https://github.com/Repere0/Repere-Citoyen/commit/99d67792f959f89e08a1139d110c564ab09673f2) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 
