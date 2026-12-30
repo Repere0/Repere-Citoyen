@@ -9,7 +9,6 @@ genere: true
 
 ### PR ouvertes
 
-- [#387](https://github.com/Repere0/Repere-Citoyen/pull/387) Date de publication alignée sur le bord du titre (tablette, ordinateur)
 - [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 
@@ -29,9 +28,12 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`14d28c4`](https://github.com/Repere0/Repere-Citoyen/commit/14d28c43249076bbb288b3a3cb55711e7b5d5e26) 2026-12-30 — Merge pull request #387 from Repere0/fix/date-publication-alignee
+- [`802d87a`](https://github.com/Repere0/Repere-Citoyen/commit/802d87a7aa07be7aac3db187a93383afc3f42695) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`5dc432b`](https://github.com/Repere0/Repere-Citoyen/commit/5dc432b3a2775a4d64831f2fc671c9b79bb0960d) 2026-12-30 — Merge pull request #385 from Repere0/elus/largeur-bureau
 - [`9b29370`](https://github.com/Repere0/Repere-Citoyen/commit/9b29370557ead6726a7dfcb1d7069d3f70472b43) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`bfc3b33`](https://github.com/Repere0/Repere-Citoyen/commit/bfc3b33d779c8157b902e98ec55f95fb2a2e3d54) 2026-12-30 — Merge pull request #386 from Repere0/docs/backlog-gitignore
+- [`5034695`](https://github.com/Repere0/Repere-Citoyen/commit/5034695a5099e24e99e2416c00604c4779ea65c2) 2026-12-30 — Date de publication alignée sur le bord du titre (tablette, ordinateur)
 - [`d5871f1`](https://github.com/Repere0/Repere-Citoyen/commit/d5871f1a2865b9a3ed77c0f096cf50daaf3a4722) 2026-12-30 — Backlog : motif elus-* du .gitignore qui ignore des tests (porteur, 30/12) ; scrutin inexistant déjà géré
 - [`7088cc8`](https://github.com/Repere0/Repere-Citoyen/commit/7088cc84a09f479e32b1d1e8175e2e4b86b228e4) 2026-12-30 — Élus sur ordinateur : une colonne de lecture centrée (880 px au plus)
 - [`99d6779`](https://github.com/Repere0/Repere-Citoyen/commit/99d67792f959f89e08a1139d110c564ab09673f2) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -41,7 +43,4 @@ genere: true
 - [`d77ffcd`](https://github.com/Repere0/Repere-Citoyen/commit/d77ffcd0fb302e8a4bb5b81ac1411bbbd957c325) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`296d4b3`](https://github.com/Repere0/Repere-Citoyen/commit/296d4b32da3bdd6b2a6911e27a0087736715a5a6) 2026-12-30 — Collecte du 30/12/2026
 - [`22a35da`](https://github.com/Repere0/Repere-Citoyen/commit/22a35da85c335eb933da19f7b653e572116ce92a) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
-- [`d145948`](https://github.com/Repere0/Repere-Citoyen/commit/d14594899f0539744aab600e77bc52afc2ed9e4f) 2026-12-30 — Merge pull request #334 from Repere0/feat/data-schema-validation
-- [`1d6f804`](https://github.com/Repere0/Repere-Citoyen/commit/1d6f804fd9833f0d47a0a1205cc0786994ee7d6e) 2026-12-30 — Merge remote-tracking branch 'origin/main' into feat/data-schema-validation
-- [`04f1abe`](https://github.com/Repere0/Repere-Citoyen/commit/04f1abe1c7cd16729abc341c44d92b9d2fa142d8) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 
