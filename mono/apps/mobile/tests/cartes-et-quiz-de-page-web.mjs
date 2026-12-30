@@ -36,8 +36,11 @@ for (const [insee, nom] of [["77288", "Melun"], ["78551", "Saint-Germain-en-Laye
 const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 await ctx.addInitScript(() => localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })));
 const p = await ctx.newPage(); await p.goto(BASE + "/dictionnaire", { waitUntil: "networkidle" }); await p.waitForTimeout(1000);
-const boutons = p.getByRole("button", { name: /^Partager le mot / }), n = await boutons.count(), mauvais = [];
+const boutons = p.getByRole("button", { name: /^Partager ce mot : / }), n = await boutons.count(), mauvais = [];
 ok(n >= 30, `${n} mots ont une carte (au moins 30)`);
+/* 29/12/2026 (WCAG 2.5.3) : le nom commence par le texte visible, « Partager ce mot » ; il disait « Partager le mot … ». */
+const debuts = await boutons.evaluateAll(es => es.map(e => [e.innerText.replace(/[\uE000-\uF8FF]/g, "").replace(/\s+/g, " ").trim(), e.getAttribute("aria-label") || ""]));
+ok(debuts.length >= 30 && debuts.every(([t, nom]) => nom.startsWith(t)), `le nom de chaque bouton commence par son texte visible (${debuts.find(([t, nom]) => !nom.startsWith(t))?.join(" ≠ ") || "ok"})`);
 for (let i = 0; i < n; i++) {
   await boutons.nth(i).evaluate(e => e.click()); await p.getByTestId("feuille-partage").waitFor({ timeout: 5000 }); await p.waitForTimeout(80);
   const r = await recouvre(p, "carte-definition"), mot = await p.getByTestId("carte-terme").first().innerText(); if (r) mauvais.push(`${mot} (${r})`);

@@ -78,7 +78,7 @@ export default function Dictionnaire() {
     <Page>
       <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" /> }} />
       <Question etiquette="Les mots de la vie publique" question="Dictionnaire"
-        sous="Les mots de la vie publique, expliqués simplement. Des définitions courtes, exactes sur le plan institutionnel." />
+        sous="Les mots de la vie publique, expliqués en clair. Des définitions courtes, exactes sur le plan institutionnel." />
       <>
 
       <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -146,7 +146,7 @@ export default function Dictionnaire() {
           {/* 26/12/2026 (porteur) : le mot en image, pour les mots dont le texte officiel a été relu. */}
           {referenceDuMot(e.cle) ? (
             <View style={{ alignSelf: "flex-start" }}>
-              <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager le mot ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
+              <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager ce mot : ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
                 controle={{ source: referenceDuMot(e.cle)!.texte, dateSource: dateDeRelecture(e.cle), dateFait: dateDeRelecture(e.cle), textes: [e.titre, e.corps] }}
                 rendu={ref => <CartePartage type="terme" refCarte={ref} titre={e.titre} corps={e.corps} reference={referenceDuMot(e.cle)!.texte} releve={dateDeRelecture(e.cle)} />} />
             </View>

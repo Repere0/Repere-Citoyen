@@ -285,7 +285,7 @@ export default function ChezVous() {
               {([
                 /* 01/12/2026 : le rappel de l'élection (V37) a quitté l'accueil ; le lien le garde, dans la même règle
                    (lib/elections.ts : seulement dans les 180 jours, dates sourcées). */
-                { t: rappel && rappel.election.type === "presidentielle" ? `Présidentielle 2027 · ${rappel.jours === 0 ? "aujourd'hui" : rappel.jours === 1 ? "dans 1 jour" : `dans ${rappel.jours} jours`}` : "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
+                { t: rappel && rappel.election.type === "presidentielle" ? `Présidentielle 2027 · ${rappel.jours === 0 ? "aujourd'hui" : dateFr(rappel.election.date)}` : "Présidentielle 2027", i: "flag-outline", o: () => router.push("/presidentielle-2027") },
                 /* 09/12/2026 (porteur) : le Repère du jour a quitté le haut de l'accueil ; il reste ici, à un geste. */
                 { t: "Le Parlement", i: "business-outline", o: () => router.push("/scrutins") },
                 { t: "Explorer", n: "Explorer les comptes et les décisions", i: "analytics-outline", o: () => router.push("/explorer") },
