@@ -113,6 +113,8 @@ function VosElus({ fiches }: { fiches: Fiche[] }) {
   );
 }
 
+const LARGEUR_LECTURE = 880;
+
 export default function Elus() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
@@ -170,7 +172,9 @@ export default function Elus() {
         initialNumToRender={20}
         maxToRenderPerBatch={20}
         windowSize={10}
-        contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 2 }}
+        /* 30/12/2026 : sur ordinateur, la liste prenait toute la largeur (champ de recherche de 1 250 px, lignes illisibles) ;
+           une colonne de lecture centrée, comme les autres écrans à une colonne. */
+        contentContainerStyle={[{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 2 }, { maxWidth: LARGEUR_LECTURE, width: "100%", alignSelf: "center" }]}
         ListHeaderComponent={
           <View style={{ gap: PAS * 3 }}>
             <DatePublication />
