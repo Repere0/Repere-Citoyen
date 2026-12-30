@@ -9,6 +9,9 @@ genere: true
 
 ### PR ouvertes
 
+- [#393](https://github.com/Repere0/Repere-Citoyen/pull/393) Test de la date alignée : attendre la page, et dire ce qui manque
+- [#392](https://github.com/Repere0/Repere-Citoyen/pull/392) Budget, vue Évolution : trois cartes lisibles, la dette d'abord
+- [#391](https://github.com/Repere0/Repere-Citoyen/pull/391) Pied de page sur ordinateur : trois groupes nommés et de l'air en bas
 - [#389](https://github.com/Repere0/Repere-Citoyen/pull/389) Fond avant JavaScript : plus d'éclair noir en mode clair
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 
@@ -28,6 +31,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`353be4b`](https://github.com/Repere0/Repere-Citoyen/commit/353be4b142ab685de88309b73aaec7a587523959) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`1cf7453`](https://github.com/Repere0/Repere-Citoyen/commit/1cf745312cfcfcc02240cadb97205e73af5ca0d9) 2026-12-30 — Merge pull request #390 from Repere0/docs/backlog-30-soir
 - [`3223a94`](https://github.com/Repere0/Repere-Citoyen/commit/3223a94e0f0cc4fd8810a735ad2f8db179cb26eb) 2026-12-30 — Backlog : relevés en production du 30/12 au soir
 - [`e40b1b5`](https://github.com/Repere0/Repere-Citoyen/commit/e40b1b585509498cb7ac9265eda57e9872ccad32) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -42,5 +46,4 @@ genere: true
 - [`5dc432b`](https://github.com/Repere0/Repere-Citoyen/commit/5dc432b3a2775a4d64831f2fc671c9b79bb0960d) 2026-12-30 — Merge pull request #385 from Repere0/elus/largeur-bureau
 - [`9b29370`](https://github.com/Repere0/Repere-Citoyen/commit/9b29370557ead6726a7dfcb1d7069d3f70472b43) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`bfc3b33`](https://github.com/Repere0/Repere-Citoyen/commit/bfc3b33d779c8157b902e98ec55f95fb2a2e3d54) 2026-12-30 — Merge pull request #386 from Repere0/docs/backlog-gitignore
-- [`5034695`](https://github.com/Repere0/Repere-Citoyen/commit/5034695a5099e24e99e2416c00604c4779ea65c2) 2026-12-30 — Date de publication alignée sur le bord du titre (tablette, ordinateur)
 
