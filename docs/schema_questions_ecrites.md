@@ -49,25 +49,25 @@ une seule fois sont reprises a part, plus bas.
 | `question.minAttribs.minAttrib.denomination.developpe` | texte | 1718 | Ministère de la justice · Ministère de l’agriculture, de la souveraineté alimentaire et de la forêt |
 | `question.textesQuestion.texteQuestion.infoJO.typeJO` | texte | 2999 | JO_QUESTION |
 | `question.textesQuestion.texteQuestion.infoJO.dateJO` | texte | 2999 | 2024-10-01 · 2025-09-30 |
-| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte/vide | 2999 | 5016 · 8338 |
-| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte/vide | 2999 | 20240025 · 20250039 |
+| `question.textesQuestion.texteQuestion.infoJO.pageJO` | texte | 2999 | 5016 · 8338 |
+| `question.textesQuestion.texteQuestion.infoJO.numJO` | texte | 2999 | 20240025 · 20250039 |
 | `question.textesQuestion.texteQuestion.infoJO.urlLegifrance` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.infoJO.referenceNOR` | vide | 2999 |  |
 | `question.textesQuestion.texteQuestion.texte` | texte | 2999 | M. Antoine Villedieu attire l'attention de M. le garde des sceaux, ministre de la justi... · M. Julien Rancoule attire l'attention de M. le ministre auprès du ministre de l'aménage... |
-| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1872 | JO_QUESTION |
-| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1872 | 2024-12-10 · 2026-06-23 |
-| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1872 | 6668 · 5733 |
-| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1872 | 20240035 · 20260025 |
-| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1872 |  |
-| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1872 |  |
-| `question.textesReponse.texteReponse.texte` | texte | 1872 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
+| `question.textesReponse.texteReponse.infoJO.typeJO` | texte | 1883 | JO_QUESTION |
+| `question.textesReponse.texteReponse.infoJO.dateJO` | texte | 1883 | 2024-12-10 · 2026-06-23 |
+| `question.textesReponse.texteReponse.infoJO.pageJO` | texte | 1883 | 6668 · 5733 |
+| `question.textesReponse.texteReponse.infoJO.numJO` | texte | 1883 | 20240035 · 20260025 |
+| `question.textesReponse.texteReponse.infoJO.urlLegifrance` | vide | 1883 |  |
+| `question.textesReponse.texteReponse.infoJO.referenceNOR` | vide | 1883 |  |
+| `question.textesReponse.texteReponse.texte` | texte | 1883 | Le décret n° 2020-128 du 18 février 2020, pris en application de la loi n° 2019-222 du ... · L'évaluation de l'abaissement de la vitesse maximale autorisée (VMA) à 80 km/h sur le r... |
 | `question.cloture.codeCloture` | texte | 1968 | REP_PUB · FM |
 | `question.cloture.libelleCloture` | texte | 1968 | Réponse publiée · Fin de mandat |
 | `question.cloture.dateCloture` | texte | 1968 | 2024-12-10 · 2026-06-23 |
 | `question.cloture.infoJO.typeJO` | texte | 1883 | JO_QUESTION |
 | `question.cloture.infoJO.dateJO` | texte | 1883 | 2024-12-10 · 2026-06-23 |
-| `question.cloture.infoJO.pageJO` | texte/vide | 1883 | 6668 · 5733 |
-| `question.cloture.infoJO.numJO` | texte/vide | 1883 | 20240035 · 20260025 |
+| `question.cloture.infoJO.pageJO` | texte | 1883 | 6668 · 5733 |
+| `question.cloture.infoJO.numJO` | texte | 1883 | 20240035 · 20260025 |
 | `question.cloture.infoJO.urlLegifrance` | vide | 1883 |  |
 | `question.cloture.infoJO.referenceNOR` | vide | 1883 |  |
 | `question.signalement` | vide | 2842 |  |
@@ -85,16 +85,16 @@ une seule fois sont reprises a part, plus bas.
 | `question.renouvellements.renouvellement.infoJO.typeJO` | texte | 222 | JO_QUESTION |
 | `question.renouvellements.renouvellement.infoJO.dateJO` | texte | 222 | 2026-02-17 · 2026-02-10 |
 | `question.renouvellements.renouvellement.infoJO.pageJO` | vide | 222 |  |
-| `question.renouvellements.renouvellement.infoJO.numJO` | texte/vide | 222 | 20260007 · 20260006 |
+| `question.renouvellements.renouvellement.infoJO.numJO` | texte | 222 | 20260007 · 20260006 |
 | `question.renouvellements.renouvellement.infoJO.urlLegifrance` | vide | 222 |  |
 | `question.renouvellements.renouvellement.infoJO.referenceNOR` | vide | 222 |  |
-| `question.textesReponse` | vide | 1128 |  |
+| `question.textesReponse` | vide | 1117 |  |
 | `question.cloture` | vide | 1032 |  |
 | `question.renouvellements.renouvellement[]` | liste | 94 | de 2 a 7 entrees |
 | `question.renouvellements.renouvellement[].infoJO.typeJO` | texte | 252 | JO_QUESTION |
 | `question.renouvellements.renouvellement[].infoJO.dateJO` | texte | 252 | 2026-01-13 · 2026-05-05 |
 | `question.renouvellements.renouvellement[].infoJO.pageJO` | vide | 252 |  |
-| `question.renouvellements.renouvellement[].infoJO.numJO` | texte/vide | 252 | 20260002 · 20260018 |
+| `question.renouvellements.renouvellement[].infoJO.numJO` | texte | 252 | 20260002 · 20260018 |
 | `question.renouvellements.renouvellement[].infoJO.urlLegifrance` | vide | 252 |  |
 | `question.renouvellements.renouvellement[].infoJO.referenceNOR` | vide | 252 |  |
 | `question.signalement.dateDepotSignal` | texte | 158 | 2026-03-23 · 2025-05-19 |

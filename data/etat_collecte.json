@@ -1,11 +1,35 @@
 {
  "v": 1,
- "maj": "2026-12-29",
+ "maj": "2026-12-30",
  "etapes": {
-  "rapports-publics : source en echec, derniere version publiee reprise si elle existe": {
-   "message": "rapports-publics : source en echec, derniere version publiee reprise si elle existe",
-   "depuis": "2026-12-29",
-   "vu_le": "2026-12-29",
+  "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus": {
+   "message": "calendrier du Senat absent ou non rafraichi - voir la cause et l'etat du releve precedent juste au-dessus",
+   "depuis": "2026-12-30",
+   "vu_le": "2026-12-30",
+   "jours": 1
+  },
+  "plan de l'hemicycle non collecte (assemblee-nationale.fr) - l'hemicycle reste une disposition indicative": {
+   "message": "plan de l'hemicycle non collecte (assemblee-nationale.fr) - l'hemicycle reste une disposition indicative",
+   "depuis": "2026-12-30",
+   "vu_le": "2026-12-30",
+   "jours": 1
+  },
+  "aides de la Region ou consultations non collectees - l'ecran dira ce qui manque": {
+   "message": "aides de la Region ou consultations non collectees - l'ecran dira ce qui manque",
+   "depuis": "2026-12-30",
+   "vu_le": "2026-12-30",
+   "jours": 1
+  },
+  "schema non respecte, version precedente gardee : senateurs": {
+   "message": "schema non respecte, version precedente gardee : senateurs",
+   "depuis": "2026-12-30",
+   "vu_le": "2026-12-30",
+   "jours": 1
+  },
+  "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run": {
+   "message": "une famille de donnees est en retard ou absente - voir le tableau « Etat des donnees » du run",
+   "depuis": "2026-12-30",
+   "vu_le": "2026-12-30",
    "jours": 1
   }
  }
