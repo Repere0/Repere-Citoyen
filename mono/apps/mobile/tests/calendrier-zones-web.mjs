@@ -51,12 +51,14 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
 }
 {
   const { ctx, page } = await ouvrir(390, 844, []);
-  ok(/aucun thème/.test(await texte(page, "concerne-aucun-theme")), "sans thème choisi : une ligne vraie, et le chemin vers Réglages");
+  ok(/aucun sujet/.test(await texte(page, "concerne-aucun-theme")) && /« Pour vous »/.test(await texte(page, "concerne-aucun-theme")), "sans sujet choisi : une ligne vraie, et le chemin vers « Pour vous », où se choisissent les sujets");
+  await page.getByTestId("concerne-aucun-theme").click(); await page.waitForTimeout(800);
+  ok(/pour-vous/.test(page.url()), "le lien ouvre « Pour vous »");
   await ctx.close();
 }
 {
   const { ctx, page } = await ouvrir(390, 844, ["Santé"]);
-  ok(/Aucun rendez-vous des 7 prochains jours ne parle de vos thèmes \(Santé\)/.test(await texte(page, "concerne-rien")), "thème sans rendez-vous : une ligne vraie, jamais une forme vide");
+  ok(/Aucun rendez-vous des 7 prochains jours ne parle de vos sujets \(Santé\)/.test(await texte(page, "concerne-rien")), "thème sans rendez-vous : une ligne vraie, jamais une forme vide");
   await ctx.close();
 }
 await nav.close(); console.log(echecs ? `${echecs} échec(s)` : "calendrier en trois zones : zéro échec"); process.exit(echecs ? 1 : 0);

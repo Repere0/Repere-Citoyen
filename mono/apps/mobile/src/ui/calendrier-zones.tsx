@@ -2,7 +2,7 @@
  *  - Zone 1, « À retenir maintenant » : la prochaine échéance de l'élection (par exemple la date limite d'inscription) et la
  *    prochaine élection, la date seule (aucun compte à rebours). Remontées du pied de la frise.
  *  - Zone 2, « Ce qui vous concerne cette semaine » : les rendez-vous des 7 prochains jours dont le titre parle d'un thème
- *    choisi dans Réglages (repere.profil, themes). Trois au plus, chacun ouvre sa fiche. Sinon une ligne vraie (invariant 5).
+ *    choisi dans « Pour vous », Mes sujets (repere.profil, themes ; corrigé le 30/12 : ce n'est pas dans Réglages). Trois au plus, chacun ouvre sa fiche. Sinon une ligne vraie (invariant 5).
  *    Le rangement par thème est un calcul de Repère d'après les mots du titre : la phrase le dit.
  *  - Zone 3, « Les rendez-vous » : l'écran existant (semaine au Parlement, frise des jours). */
 import { Pressable, Text, View } from "react-native";
@@ -72,12 +72,12 @@ export function ConcerneSemaine<G extends RendezVous>({ groupes, ouvrir }: { gro
     <View testID="zone-concerne" style={{ gap: PAS * 2 }}>
       <TitreZone testID="titre-concerne" texte="Ce qui vous concerne cette semaine" />
       {!choisis.length ? (
-        <Pressable testID="concerne-aucun-theme" onPress={() => router.push("/reglages")} accessibilityRole="link"
+        <Pressable testID="concerne-aucun-theme" onPress={() => router.push("/pour-vous")} accessibilityRole="link"
           style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-          <Text style={TYPO.corps}>Vous n'avez choisi aucun thème. <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>Choisir mes thèmes dans Réglages</Text></Text>
+          <Text style={TYPO.corps}>Vous n'avez choisi aucun sujet. <Text style={{ color: couleurs.lien, fontFamily: POLICE.texteMoyen }}>Choisir mes sujets dans « Pour vous »</Text></Text>
         </Pressable>
       ) : !trouves.length ? (
-        <Text testID="concerne-rien" style={TYPO.corps}>{`Aucun rendez-vous des 7 prochains jours ne parle de vos thèmes (${choisis.join(", ")}), d'après les mots des titres.`}</Text>
+        <Text testID="concerne-rien" style={TYPO.corps}>{`Aucun rendez-vous des 7 prochains jours ne parle de vos sujets (${choisis.join(", ")}), d'après les mots des titres.`}</Text>
       ) : (
         <View style={{ gap: PAS * 2 }}>
           {trouves.slice(0, 3).map(({ g, th }) => (
