@@ -1,0 +1,27 @@
+# ESSAI DES EN-TÊTES ET DES REDIRECTIONS EN PRODUCTION (crunch du 29/12/2026). Le conteneur de développement ne joint pas
+# la production. Lecture seule : quelques GET, rien n'est publié ; le journal montre les en-têtes réels.
+name: Essai en-têtes (production)
+
+on:
+  pull_request:
+    paths:
+      - "mono/scripts/essai-entetes.mjs"
+      - ".github/workflows/essai-entetes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Mesurer
+        run: node mono/scripts/essai-entetes.mjs
