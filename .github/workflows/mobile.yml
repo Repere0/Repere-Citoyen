@@ -255,6 +255,7 @@ jobs:
           p apps/mobile/tests/releve-ancien-web.mjs http://localhost:8811
           p apps/mobile/tests/calendrier-v3-web.mjs http://localhost:8811
           p apps/mobile/tests/calendrier-verite-web.mjs http://localhost:8811
+          p apps/mobile/tests/calendrier-zones-web.mjs http://localhost:8811
           p apps/mobile/tests/sans-js-web.mjs http://localhost:8811
           p apps/mobile/tests/etat-donnees-web.mjs http://localhost:8811
           p apps/mobile/tests/donnees-etat-web.mjs http://localhost:8811
