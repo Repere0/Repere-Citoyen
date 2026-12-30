@@ -46,18 +46,21 @@ function recalculer(deps: Dep[], region: string, an: string): Promise<Moyenne | 
 
 /* agregat 1 : « Dépenses totales » (ordre des agregats publies dans l'index). */
 /* « recalcul » (V20) : faux sur l'accueil (premier lancement leger), vrai sur le budget. */
-export function useMoyenneDepenses(index: { departements?: Dep[] } | null | undefined, dep: string | null, an: string | null, recalcul = false): Moyenne | null {
-  const [m, setM] = useState<Moyenne | null>(null);
+/* 30/12/2026 : `undefined` tant que le calcul est en cours, `null` s'il est fini sans résultat (pas de région, pas d'exercice,
+   lecture en échec). L'accueil réservait la place de la comparaison tant que la valeur était `null` : quand la médiane ne
+   pouvait pas être calculée, 122 px restaient vides pour toujours. Les appelants qui testent `moyenne ?` ne changent pas. */
+export function useMoyenneDepenses(index: { departements?: Dep[] } | null | undefined, dep: string | null, an: string | null, recalcul = false): Moyenne | null | undefined {
+  const [m, setM] = useState<Moyenne | null | undefined>(undefined);
   useEffect(() => {
-    setM(null);
+    setM(undefined);
     const liste = index && Array.isArray(index.departements) ? index.departements : [];
     const moi = liste.find(d => d.code === dep);
-    if (!moi || !moi.region_code || !moi.region || !an) return undefined;
+    if (!moi || !moi.region_code || !moi.region || !an) { if (index && an) setM(null); return undefined; }
     const deps = liste.filter(d => d.region_code === moi.region_code);
     const cle = moi.region_code + "|" + an + (recalcul ? "|r" : "");
     if (!enCours.has(cle)) enCours.set(cle, calculer(deps, moi.region, an, moi.region_code, recalcul));
     let vivant = true;
-    enCours.get(cle)!.then(v => { if (vivant) setM(v); });
+    enCours.get(cle)!.then(v => { if (vivant) setM(v ?? null); }, () => { if (vivant) setM(null); });
     return () => { vivant = false; };
   }, [index, dep, an, recalcul]);
   return m;

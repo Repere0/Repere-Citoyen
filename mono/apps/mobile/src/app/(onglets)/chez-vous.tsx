@@ -82,7 +82,7 @@ const MOTS_VOTE: Record<string, string> = { p: "Pour", c: "Contre", a: "Abstenti
 
 
 function Comparaison({ index, dep, an, valeur, insee, pop }: { index: Parameters<typeof useMoyenneDepenses>[0]; dep: string; an: string; valeur: number; insee: string; pop: number | null }) {
-  const phrase = phraseComparaison(valeur, useMoyenneDepenses(index, dep, an), { insee, pop });
+  const phrase = phraseComparaison(valeur, useMoyenneDepenses(index, dep, an) ?? null, { insee, pop });
   return phrase ? <Text testID="comparaison-commune" style={TYPO.corps}>{phrase}</Text> : null;
 }
 

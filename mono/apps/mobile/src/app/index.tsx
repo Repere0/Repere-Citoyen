@@ -753,10 +753,10 @@ export default function Accueil() {
                   <Carte niveau={1} compacte>
                     {/* 26/12/2026 (porteur) : la phrase qui répond, sans redire le nom ; il est dans l'en-tête. Revient sur « pas de budget à l'accueil »
                         (16/12, 20 h 38). La médiane est celle des communes de sa taille, jamais « de la région » ; aucun adjectif. */}
-                    <View testID="synthese-commune" style={{ gap: 2, minHeight: comparaison || (argentLu && !argent) ? 0 : HAUTEUR_SYNTHESE }}>
+                    <View testID="synthese-commune" style={{ gap: 2, minHeight: comparaison || moyenne === null || (argentLu && !argent) ? 0 : HAUTEUR_SYNTHESE }}>
                       {argent ? <>
                         <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>
-                          {argent.pop ? `${argent.pop.toLocaleString("fr-FR")}\u00a0habitants. ` : ""}En {argent.an}, {cible.insee === "75056" ? "la Ville, à la fois commune et département," : "la commune"} a dépensé <Text style={{ fontFamily: POLICE.texteGras }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text> par habitant{comparaison && !comparaison.absente ? finDePhrase(comparaison, argent.depenses, medianeDeSaTaille(moyenne, { insee: cible.insee, pop: argent.pop })) : ""}.
+                          {argent.pop ? `${argent.pop.toLocaleString("fr-FR")}\u00a0habitants. ` : ""}En {argent.an}, {cible.insee === "75056" ? "la Ville, à la fois commune et département," : "la commune"} a dépensé <Text style={{ fontFamily: POLICE.texteGras }}>{espacesFines(`${argent.depenses.toLocaleString("fr-FR")} €`)}</Text> par habitant{comparaison && !comparaison.absente ? finDePhrase(comparaison, argent.depenses, medianeDeSaTaille(moyenne ?? null, { insee: cible.insee, pop: argent.pop })) : ""}.
                         </Text>
                         <Text style={TYPO.micro}>{`OFGL, comptes ${argent.an}${comparaison && !comparaison.absente && comparaison.ecart ? " · écart : calcul Repère" : ""}`}</Text>
                       </> : argentLu ? <Text style={[TYPO.corps, { color: D.encre }]} {...niveauTitre(2)}>Ses comptes ne permettent pas de dire combien elle dépense par habitant.</Text> : null}
