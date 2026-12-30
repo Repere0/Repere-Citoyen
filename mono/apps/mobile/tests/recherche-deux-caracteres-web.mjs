@@ -23,6 +23,9 @@ for (const r of ["/recherche", "/elus", "/dictionnaire", "/outils"]) {
   await page.goto(BASE + r, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
   const ac = await page.evaluate(() => [...document.querySelectorAll("input")].filter(e => e.offsetParent !== null).map(e => e.getAttribute("autocomplete")));
   verifier(ac.length > 0 && ac.every(a => a === "off"), `${r} : les champs de recherche refusent les suggestions du navigateur (${ac.join(", ")})`);
+  /* 29/12/2026 : le clavier du téléphone propose « Rechercher » (inputmode et enterkeyhint), sans changer l'apparence du champ. */
+  const cl = await page.evaluate(() => [...document.querySelectorAll("input")].filter(e => e.offsetParent !== null).map(e => `${e.getAttribute("inputmode")}/${e.getAttribute("enterkeyhint")}`));
+  verifier(cl.length > 0 && cl.every(c => c === "search/search"), `${r} : clavier de recherche (${cl.join(", ")})`);
 }
 await ctx.close(); await nav.close();
 if (echecs) { console.error(`${echecs} échec(s)`); process.exit(1); }

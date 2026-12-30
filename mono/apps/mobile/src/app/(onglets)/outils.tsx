@@ -161,7 +161,7 @@ export default function Outils() {
   );
   const champ = (
     <View style={{ justifyContent: "center", alignSelf: "stretch", width: "100%" }}>
-      <TextInput autoComplete="off" value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
+      <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={recherche} onChangeText={setRecherche} placeholder="Impôts, PAC, marché public..."
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher un service public" autoCorrect={false}
         style={{ width: "100%", minHeight: 48, borderWidth: 1, borderColor: TRAIT_FORT, borderRadius: 999, paddingHorizontal: 16, paddingRight: recherche ? 96 : 16,
           color: couleurs.encre, backgroundColor: couleurs.carte, fontSize: 16 }} />

@@ -92,14 +92,15 @@ comptes » n'a pas été vérifiée et n'est pas reprise ici. La justification r
 - **Une seule famille : Inter** (Step Up, porteur, 25/11/2026 ; SIL OFL, embarquée, jamais chargée d'un hôte tiers).
   Elle remplace Manrope, DM Sans et IBM Plex Mono.
 - Graisses : 400 (texte, données), 500 (texte moyen), 600 (sections, titres), 700 (affiche, gras).
-- **Six tailles** (`ECHELLE_TYPO`) : 12, 14, 16, 20, 28, 40. Confirmées par l'ADR 0032 (24/12/2026) : 16 px pour le texte courant, 14 pour les notes. Toute autre taille en dur est refusée par `tests/echelle.test.mjs`.
+- **Six tailles** (`ECHELLE_TYPO`) : 12, 14, 16, 20, 28, 40. Confirmées par l'ADR 0032 (24/12/2026) : 16 px pour les réponses et les boutons, 14 pour les notes. Une septième, 17 px, pour le texte courant et les liens (porteur, 26/12/2026). Toute autre taille en dur est refusée par `tests/echelle.test.mjs`.
 
 | Style | Taille / interligne | Usage |
 |---|---|---|
 | `affiche`, `chiffre` | 40 / 44 | le chiffre héros, un seul par écran |
 | `stat`, `question` | 28 / 36 | grands chiffres secondaires, question d'écran |
 | `section` | 20 / 28 | titres de section |
-| `corps`, `reponse` | 16 / 24 | texte courant |
+| `corps`, `lien` | 17 / 25 | texte courant |
+| `reponse` | 16 / 24 | réponse d'une carte, bouton |
 | `note`, `micro`, `donnee` | 14 / 20 | métadonnées, sources, petites données |
 | `etiquette` | 12 / 16, capitales, interlettrage 0,6 | étiquettes |
 

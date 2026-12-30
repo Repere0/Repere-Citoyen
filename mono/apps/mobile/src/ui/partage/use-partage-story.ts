@@ -27,7 +27,14 @@ export function usePartageStory(lien: string) {
   /* « Instagram », « TikTok »… : l'application visée par une story ; l'écran dit alors de l'ouvrir si l'image a dû être
      enregistrée (ordinateur, navigateur sans partage de fichier). */
   const [reseau, setReseau] = useState<string | null>(null);
+  /* 29/12/2026 (porteur, P5.12) : fabriquer l'image prend un moment (html2canvas, puis le dessin). Pendant ce temps,
+     l'écran le dit et un second toucher ne relance rien. */
+  const [enCours, setEnCours] = useState(false);
+  const occupe = useRef(false);
   const partager = async (pour?: string) => {
+    if (occupe.current) return;
+    occupe.current = true; setEnCours(true);
+    try {
     setReseau(pour ?? null);
     const image = async () => {
       if (prete.current) return prete.current;
@@ -39,7 +46,8 @@ export function usePartageStory(lien: string) {
     if (r === "refuse" && uri) { prete.current = uri; setResultat("refuse"); return; }
     prete.current = null;
     setResultat(r);
+    } finally { occupe.current = false; setEnCours(false); }
   };
   const message = !resultat ? "" : reseau && resultat.startsWith("telecharge") ? messageStory(reseau) : MESSAGE_RESULTAT[resultat];
-  return { carte, partager, resultat, message };
+  return { carte, partager, resultat, message, enCours };
 }

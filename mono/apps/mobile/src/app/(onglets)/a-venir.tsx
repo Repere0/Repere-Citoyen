@@ -378,7 +378,8 @@ export default function AVenir() {
               {!choisi && deuxSemaines.length ? (() => {
                 const g = deuxSemaines[0];
                 const ecart = Math.round((Date.UTC(+g.jour.slice(0, 4), +g.jour.slice(5, 7) - 1, +g.jour.slice(8, 10)) - Date.UTC(+aujourdhui.slice(0, 4), +aujourdhui.slice(5, 7) - 1, +aujourdhui.slice(8, 10))) / 864e5);
-                const quandCourt = ecart <= 0 ? "Aujourd'hui" : ecart === 1 ? "Demain" : `Dans ${ecart} jours`;
+                /* 29/12/2026 (porteur) : plus de compte à rebours (« Dans 7 jours ») ; au-delà de demain, la date, en lettres. */
+                const quandCourt = ecart <= 0 ? "Aujourd'hui" : ecart === 1 ? "Demain" : jourFr(g.jour).replace(/ \d{4}$/, "").replace(/^./, c => c.toUpperCase());
                 const heure = heureFr(g.debuts[0] || g.debut);
                 return (
                   /* 09/12/2026 (porteur) : une phrase, lisible sans défiler : « Aujourd'hui : Examen du PLF 2027 ». */
@@ -472,7 +473,7 @@ export default function AVenir() {
                 );
               })}
               {!choisi && !suite && parJour(montres).length > visiblesDefaut.length ? (
-                <LienFleche role="button" texte={`Voir les ${parJour(montres).length - visiblesDefaut.length} jours suivants`} onPress={() => setSuite(true)} />
+                <LienFleche role="button" texte={parJour(montres).length - visiblesDefaut.length === 1 ? "Voir le jour suivant" : `Voir les ${parJour(montres).length - visiblesDefaut.length} jours suivants`} onPress={() => setSuite(true)} />
               ) : null}
               {montres.length ? (
                 <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
@@ -485,7 +486,7 @@ export default function AVenir() {
                 const pe = prochaineElection(new Date());
                 if (!pe || !pe.election.date) return null;
                 return (
-                  <View role="group" testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}, dans ${pe.jours} jours.`}
+                  <View role="group" testID="jalon-election" accessible accessibilityLabel={`Prochaine élection : ${pe.election.titre}, le ${dateFr(pe.election.date)}.`}
                     style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3, padding: PAS * 4, borderRadius: RAYON.carte, borderWidth: 1, borderColor: couleurs.trait, backgroundColor: couleurs.carte }}>
                     <View style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 3, borderColor: couleurs.encre, alignItems: "center", justifyContent: "center" }}>
                       <Ionicons name="checkbox-outline" size={22} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
@@ -493,7 +494,7 @@ export default function AVenir() {
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text style={TYPO.etiquette}>Prochaine élection</Text>
                       <Text style={[TYPO.corps, { fontFamily: POLICE.texteGras, color: couleurs.encre }]}>{pe.election.titre}</Text>
-                      <Text style={TYPO.note}>{`${dateFr(pe.election.date)} · dans ${pe.jours} jours`}</Text>
+                      <Text style={TYPO.note}>{dateFr(pe.election.date)}</Text>
                     </View>
                   </View>
                 );
