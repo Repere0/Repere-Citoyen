@@ -4,6 +4,7 @@
  * Chaque source, ce que Repere en tire, et DEUX dates distinctes : celle de la
  * source (publiee, ou relevee pour l'Assemblee) et celle ou Repere a traite
  * les fichiers. Ne jamais les confondre. */
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { dateFr, datePublication, LIBELLES } from "@repere/core";
@@ -14,17 +15,38 @@ import { AvecDonnees, Page, Question } from "../ui/page";
 import { Volet, Volets } from "../ui/volet";
 import { EtatDonnees } from "../ui/etat-donnees";
 import { useTheme } from "../lib/themeChoix";
+import { useSelection } from "../lib/selection";
+import { chargerIndex } from "../lib/donnees";
+import { Vide } from "../lib/composants";
+import { SquelettesListe } from "../ui/squelette";
 
 type Ligne = { quoi: string; producteur?: string; licence?: string; maj?: string; releve?: string; url?: string; usage: string; aussi?: { quoi: string; producteur?: string; licence?: string; maj?: string; url?: string }[] };
 
+/* 29/12/2026 (backlog L) : sans commune choisie, la page n'était que « Aucune commune n'est choisie ». Les sources nationales
+   (élus, comptes, Questions au Gouvernement, circonscriptions, députés) ne dépendent pas de la commune : elles s'affichent,
+   lues dans index.json. Les projets aidés et les votes viennent du fichier du département : une phrase le dit (invariant 5). */
 export default function Sources() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
+  const { choix, restauration } = useSelection();
+  if (!choix && restauration !== "en_cours") return <SourcesNationales />;
+  return <AvecDonnees rendu={r => <Contenu index={r.index} d={r.d} />} />;
+}
+
+function SourcesNationales() {
+  const [etat, setEtat] = useState<{ index?: any; fini: boolean }>({ fini: false }); // eslint-disable-line @typescript-eslint/no-explicit-any
+  useEffect(() => { let vivant = true; chargerIndex().then(r => { if (vivant) setEtat({ index: r.donnees || undefined, fini: true }); }, () => { if (vivant) setEtat({ fini: true }); }); return () => { vivant = false; }; }, []);
+  if (!etat.fini) return <Page><SquelettesListe n={3} hauteur={88} /></Page>;
+  if (!etat.index) return <Page><Vide panne principal icone="cloud-offline-outline" titre="La liste des sources n'a pas pu être chargée." corps="Vérifiez votre connexion, puis réessayez."
+    lien={{ texte: "Voir les données publiques sur data.gouv.fr", url: "https://www.data.gouv.fr/" }} /></Page>;
+  return <Contenu index={etat.index} d={{}} national />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function Contenu({ index, d, national }: { index: any; d: any; national?: boolean }) {
   const { bureau } = useBureau();
-  return (
-    <AvecDonnees rendu={r => {
+  const r = { index };
       const s = (r.index && r.index.sources) || {};
-      const d = r.d;
       const lignes: Ligne[] = [
         { quoi: "Les élus", ...pick(s.elus), usage: "Le maire, les adjoints, l'intercommunalité, le département et la région." },
         { quoi: "Les comptes des collectivités", ...pick(s.comptes), usage: "Ce que la commune dépense, encaisse et doit ; Repère en tire des parts « sur 100 € », annoncées comme des calculs.",
@@ -58,12 +80,11 @@ export default function Sources() {
             </Volet>
           ))}
           </Volets>
+          {national ? <Text testID="sources-sans-commune" style={TYPO.note}>Les projets aidés par l'État et les votes de votre député ont aussi leur source : elle s'affiche ici une fois votre commune choisie.</Text> : null}
           <EtatDonnees />
           <Text style={TYPO.note}>Aucune donnée n'est modifiée. Quand Repère calcule, il le dit, à côté du chiffre.</Text>
         </Page>
       );
-    }} />
-  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
