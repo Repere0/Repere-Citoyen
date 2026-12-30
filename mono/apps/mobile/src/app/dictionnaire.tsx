@@ -82,7 +82,7 @@ export default function Dictionnaire() {
     <Page>
       <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" /> }} />
       <Question etiquette="Les mots de la vie publique" question="Dictionnaire"
-        sous="Les mots de la vie publique, expliqués simplement. Des définitions courtes, exactes sur le plan institutionnel." />
+        sous="Les mots de la vie publique, expliqués en clair. Des définitions courtes, exactes sur le plan institutionnel." />
       <>
 
       <View style={{ flexDirection: "row", alignItems: "center" }}>
