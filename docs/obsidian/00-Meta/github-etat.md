@@ -35,6 +35,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`dffb7e0`](https://github.com/Repere0/Repere-Citoyen/commit/dffb7e042a05776b2174a4a2910e3aa0d9865581) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`44af04a`](https://github.com/Repere0/Repere-Citoyen/commit/44af04a4bd71c6f22099c7774476f70178841fe3) 2026-12-30 — Merge pull request #373 from Repere0/fix/sources-sans-commune
 - [`f2f7c4c`](https://github.com/Repere0/Repere-Citoyen/commit/f2f7c4c013695117c27f870e77d8e06627911136) 2026-12-30 — Merge pull request #369 from Repere0/calendrier/trois-zones
 - [`2974e9e`](https://github.com/Repere0/Repere-Citoyen/commit/2974e9e94c6432d77307f7996fa9cd98900e0839) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -49,5 +50,4 @@ genere: true
 - [`69dfc23`](https://github.com/Repere0/Repere-Citoyen/commit/69dfc23cc933587026e6e9ad9e20526f1eaecbc6) 2026-12-29 — Calendrier, zone 2 : titre entier, sans troncature (refus 13)
 - [`59af2ce`](https://github.com/Repere0/Repere-Citoyen/commit/59af2ce7ae583c2c5ca303277a2bf2d84aec6410) 2026-12-29 — Coffre Obsidian : synchro du 30/12/2026
 - [`81cbcc6`](https://github.com/Repere0/Repere-Citoyen/commit/81cbcc6f6a7f1c17d3f810c2a5c139a086b3940f) 2026-12-29 — Merge pull request #366 from Repere0/fix/vote-derniere-etape
-- [`69f3bf5`](https://github.com/Repere0/Repere-Citoyen/commit/69f3bf5e25c7e0ce3349966776520771b31e6864) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
 
