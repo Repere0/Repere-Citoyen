@@ -28,6 +28,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`a878e17`](https://github.com/Repere0/Repere-Citoyen/commit/a878e17d7ec464e002eab1756d760e81037ddff7) 2026-12-30 — Merge pull request #388 from Repere0/fix/pages-legales-colonne
+- [`ac65f3d`](https://github.com/Repere0/Repere-Citoyen/commit/ac65f3d810698ec9b3d2bae2e36ad49746986d24) 2026-12-30 — Confidentialité et mentions légales : colonne de lecture de 880 px sur ordinateur
+- [`3031b12`](https://github.com/Repere0/Repere-Citoyen/commit/3031b12ffd724e0049a895d2e271b2211918d476) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`14d28c4`](https://github.com/Repere0/Repere-Citoyen/commit/14d28c43249076bbb288b3a3cb55711e7b5d5e26) 2026-12-30 — Merge pull request #387 from Repere0/fix/date-publication-alignee
 - [`802d87a`](https://github.com/Repere0/Repere-Citoyen/commit/802d87a7aa07be7aac3db187a93383afc3f42695) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`5dc432b`](https://github.com/Repere0/Repere-Citoyen/commit/5dc432b3a2775a4d64831f2fc671c9b79bb0960d) 2026-12-30 — Merge pull request #385 from Repere0/elus/largeur-bureau
@@ -40,7 +43,4 @@ genere: true
 - [`6c605f9`](https://github.com/Repere0/Repere-Citoyen/commit/6c605f950c410d5cb2e460c1cb2d8fdd0f579e93) 2026-12-30 — Merge pull request #384 from Repere0/recherche/liens-visibles
 - [`d0f2bf8`](https://github.com/Repere0/Repere-Citoyen/commit/d0f2bf8de681ba6c0ba66c9046b24e71a6151184) 2026-12-30 — Calendrier sur ordinateur : la zone 3 en un seul bloc, titre et rendez-vous ensemble
 - [`3b6b3c4`](https://github.com/Repere0/Repere-Citoyen/commit/3b6b3c44e10861ebe632caf702f0db58455e691a) 2026-12-30 — Recherche et Calendrier : liens qui se lisent comme des liens, phrase du Parlement à sa place
-- [`d77ffcd`](https://github.com/Repere0/Repere-Citoyen/commit/d77ffcd0fb302e8a4bb5b81ac1411bbbd957c325) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
-- [`296d4b3`](https://github.com/Repere0/Repere-Citoyen/commit/296d4b32da3bdd6b2a6911e27a0087736715a5a6) 2026-12-30 — Collecte du 30/12/2026
-- [`22a35da`](https://github.com/Repere0/Repere-Citoyen/commit/22a35da85c335eb933da19f7b653e572116ce92a) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 
