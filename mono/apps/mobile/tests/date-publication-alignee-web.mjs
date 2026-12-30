@@ -14,13 +14,17 @@ for (const largeur of [390, 800, 1280, 1920]) {
   await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
   const p = await ctx.newPage();
   for (const route of ["/presidentielle-2027", "/dictionnaire", "/sources"]) {
-    await p.goto(BASE + route, { waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+    await p.goto(BASE + route, { waitUntil: "networkidle" });
+    /* 30/12/2026 : en CI, /dictionnaire n'avait pas fini de se dessiner après 1,2 s (« introuvable » aux quatre largeurs,
+       alors que le test passait en local). On attend la date et le titre, 15 s au plus, puis on dit lequel manque. */
+    await p.waitForSelector('[data-testid="date-publication"]', { timeout: 15000 }).catch(() => {});
+    await p.waitForSelector('[role="heading"][aria-level="1"], h1', { timeout: 15000 }).catch(() => {});
     const m = await p.evaluate(() => {
       const d = document.querySelector('[data-testid="date-publication"]');
       const t = document.querySelector('[role="heading"][aria-level="1"], h1');
-      return d && t ? { date: Math.round(d.getBoundingClientRect().left), titre: Math.round(t.getBoundingClientRect().left) } : null;
+      return d && t ? { date: Math.round(d.getBoundingClientRect().left), titre: Math.round(t.getBoundingClientRect().left) } : { manque: (d ? "" : "date ") + (t ? "" : "titre"), texte: document.body.innerText.replace(/\s+/g, " ").slice(0, 160) };
     });
-    ok(m && Math.abs(m.date - m.titre) <= 1, `${largeur} px ${route} : la date commence au bord du titre (${m ? `date ${m.date}, titre ${m.titre}` : "introuvable"})`);
+    ok(m && !m.manque && Math.abs(m.date - m.titre) <= 1, `${largeur} px ${route} : la date commence au bord du titre (${m.manque ? `introuvable : ${m.manque.trim()} ; page : ${m.texte}` : `date ${m.date}, titre ${m.titre}`})`);
   }
   await ctx.close();
 }
