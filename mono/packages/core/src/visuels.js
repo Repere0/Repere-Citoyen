@@ -1,5 +1,5 @@
 import { departementDeIndex } from "./aujourdhui.js";
-import { fonctionDepute } from "./langue.js";
+import { rangFonction, fonctionDepute } from "./langue.js";
 import { memeNom } from "./noms.js";
 /* @repere/core — CE QUE LES INFOGRAPHIES MONTRENT, CALCULE UNE SEULE FOIS
  * (30/09/2026, refonte de l'experience mobile).
@@ -260,13 +260,13 @@ export function elusDepartement(paquet, fiche) {
   if (!td) return null;
   if (!td.duCanton.length) {
     return { elus: [td.tete], parCanton: false, nbCantons: 0, cantonNom: null,
-      nom: td.tete.nom, role: td.tete.fonction || "Conseil départemental" };
+      nom: td.tete.nom, role: rangFonction(td.tete.fonction) || "Conseil départemental" };
   }
   const elus = td.duCanton;
   const nbCantons = new Set(elus.map(e => e.canton)).size;
   if (elus.length === 1) {
     return { elus, parCanton: true, nbCantons, cantonNom: td.cantonNom, nom: elus[0].nom,
-      role: `${elus[0].fonction || "Conseil départemental"}${td.cantonNom ? " · canton de " + td.cantonNom : ""}` };
+      role: `${rangFonction(elus[0].fonction) || "Conseil départemental"}${td.cantonNom ? " · canton de " + td.cantonNom : ""}` };
   }
   if (nbCantons === 1) {
     return { elus, parCanton: true, nbCantons, cantonNom: td.cantonNom, nom: listeFr(elus.map(e => e.nom)),
@@ -306,7 +306,7 @@ export function chaineDecision({ fiche, paquet, index, deputes, elusRegion, dep 
         return { decide: ci.decide, precisions: ci.precisions, sources: ci.sources }; })() },
     { echelon: "dept", niveau: "Département", institution: "Conseil départemental", lieu: depIndex ? depIndex.nom : null,
       personne: ed ? { nom: ed.nom, role: ed.role } : null,
-      personnes: ed ? ed.elus.map(e => ({ nom: e.nom, role: e.fonction || "Conseil départemental" })) : [],
+      personnes: ed ? ed.elus.map(e => ({ nom: e.nom, role: rangFonction(e.fonction) || "Conseil départemental" })) : [],
       decide: COMPETENCES.dept },
     { echelon: "region", niveau: "Région", institution: "Conseil régional", lieu: depIndex ? depIndex.region : null,
       personne: region ? { nom: region.nom, role: region.fonction } : null,
