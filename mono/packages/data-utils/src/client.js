@@ -519,7 +519,9 @@ export function etatFraicheur() {
   if (!indexVerifie) return { etat: FRAICHEUR.INCONNUE, nouvelle: false, generation: GENERATION };
   return { etat: clesPrecedentes.size ? FRAICHEUR.PRECEDENTE : FRAICHEUR.ACTUELLE, nouvelle: false, generation: GENERATION };
 }
-export function surFraicheur(f) { abonnes.add(f); return () => abonnes.delete(f); }
+/* 31/12/2026 : l'abonné reçoit l'état courant tout de suite. Sinon, une annonce faite entre le premier rendu d'un écran
+   et son abonnement (useEffect) était perdue jusqu'à la suivante : la date de publication pouvait ne jamais s'afficher. */
+export function surFraicheur(f) { abonnes.add(f); try { f(etatFraicheur()); } catch { /* même règle que annoncer() */ } return () => abonnes.delete(f); }
 function marquer(cle, precedente) {
   const avant = clesPrecedentes.has(cle);
   if (precedente) clesPrecedentes.add(cle); else clesPrecedentes.delete(cle);
