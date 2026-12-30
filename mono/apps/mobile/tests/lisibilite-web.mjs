@@ -54,10 +54,9 @@ for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /Prochaine date : 5 mars
   if (jour > "2027-04-11") verifier(!/attendue/.test(t), `Hub, le ${jour.slice(0, 10)} : la liste officielle n'est plus « attendue »`);
   await ctx.close();
 }
-for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /^Aucune date civique dans les 30 jours\. La prochaine : le 5 mars 2027/], ["2027-02-20T12:00:00Z", /^1 date civique dans les 30 jours/], ["2027-03-20T12:00:00Z", /^3 dates civiques dans les 30 jours/]]) {
-  const { ctx, page } = await ouvrir("/a-venir", "77288", jour);
-  const t = await texteDe(page.getByTestId("phrase-calendrier"));
-  verifier(attendu.test(t), `Calendrier, le ${jour.slice(0, 10)} : ${t}`);
+{ /* 29/12/2026 (porteur) : la phrase des dates civiques en tête du Calendrier est retirée ; la carte « À retenir maintenant » la remplace. */
+  const { ctx, page } = await ouvrir("/a-venir", "77288", "2026-12-26T12:00:00Z");
+  verifier(await page.getByTestId("phrase-calendrier").count() === 0 && await page.getByTestId("carte-echeance").count() > 0, "Calendrier : plus de phrase en tête, la carte de l'échéance la remplace");
   await ctx.close();
 }
 { /* 5. Délibérations : la phrase dit le nombre et la période, et la liste arrive tôt (paquet d'essai : le test ne dépend pas de la collecte). */
