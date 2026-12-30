@@ -15,7 +15,7 @@ const champ = page.locator("input").first();
 await champ.fill("a"); await page.waitForTimeout(1200);
 const t1 = await page.evaluate(() => document.body.innerText);
 verifier(await page.getByTestId("trop-court").isVisible().catch(() => false), "« a » : la phrase « Tapez au moins 2 caractères » est affichée");
-verifier(!/\d+ résultats? pour/.test(t1) && !/PAGES · |COMMUNES · |ÉLUS · /i.test(t1), "« a » : aucun résultat n'est listé");
+verifier(!/\d+ résultats? pour/.test(t1) && !/PAGES \(\d|COMMUNES \(\d|ÉLUS \(\d/i.test(t1), "« a » : aucun résultat n'est listé");
 verifier(/Tapez au moins 2 caractères/.test(await page.getByTestId("annonce-recherche").textContent().catch(() => "")), "« a » : le lecteur d'écran l'entend");
 await champ.fill("me"); await page.waitForTimeout(1500);
 verifier(!(await page.getByTestId("trop-court").isVisible().catch(() => false)) && /\d+ résultats? pour « me »/.test(await page.getByTestId("annonce-recherche").textContent().catch(() => "")), "« me » : la recherche part à deux caractères");

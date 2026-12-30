@@ -1,6 +1,6 @@
 # Politique de confidentialité de Repère
 
-Version du 2 décembre 2026 (précédentes : 01/12/2026, 28/11/2026, 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
+Version du 29 décembre 2026 (précédentes : 02/12/2026, 01/12/2026, 28/11/2026, 23/11/2026, 17/11/2026, 30/10/2026). Ce texte est la version de l'application (écran Réglages, « Confidentialité ») et la version à publier en ligne pour l'App Store. Il doit être relu par le porteur avant publication.
 
 ## Ce que Repère ne fait pas
 
@@ -18,7 +18,7 @@ Version du 2 décembre 2026 (précédentes : 01/12/2026, 28/11/2026, 23/11/2026,
 
 ## Ce qui quitte votre appareil
 
-Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, `repereapp.netlify.app` (hébergement Netlify).
+Pour afficher les données, l'application sur téléphone les télécharge depuis le serveur qui les publie, `repere-enq.pages.dev` (hébergement Cloudflare), comme l'application web. Depuis le 29 décembre 2026, l'application ne contacte plus Netlify, qui n'héberge plus que le site compagnon.
 
 - Comme pour tout site web, ce serveur reçoit votre adresse IP (une information technique que Repère ne voit pas), la date de la demande et le type d'appareil ou de navigateur. Il peut consigner ces informations dans ses journaux techniques, selon sa propre politique.
 - Les fichiers demandés sont découpés par département. Le serveur voit donc quel département vous consultez. Il ne voit ni votre nom, ni votre commune exacte (la commune n'apparaît pas dans les adresses des fichiers).
@@ -41,6 +41,6 @@ Toute modification de ce texte porte une nouvelle date en tête de page. Cette p
 ## Avant publication (porteur, à faire)
 
 - Renseigner l'identité et le contact de l'éditeur. Apple exige un contact dans les métadonnées de l'App Store ; ce contact n'est pas inventé ici.
-- Vérifier la politique de journalisation de l'hébergeur Netlify (durée, adresses IP). Le texte ci-dessus dit qu'il peut consigner les demandes : c'est ce qui est établi à ce jour, pas une durée vérifiée.
+- Vérifier la politique de journalisation de l'hébergeur Cloudflare (durée, adresses IP). Le texte ci-dessus dit qu'il peut consigner les demandes : c'est ce qui est établi à ce jour, pas une durée vérifiée.
 - Vérifier, sur un appareil réel, que le dossier de cache est bien exclu des sauvegardes iCloud et Google. Le code l'affirme ; ce n'est pas encore mesuré. Le texte ci-dessus ne le promet pas.
 - Publier ce texte sur une URL stable (aucune URL n'existe à ce jour) et la reporter dans App Store Connect.

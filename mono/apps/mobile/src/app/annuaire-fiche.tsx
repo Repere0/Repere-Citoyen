@@ -27,6 +27,7 @@ import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
 import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
+import { useCommuneChoisie } from "../lib/useCommune";
 
 type Params = Partial<Fiche>;
 
@@ -50,6 +51,15 @@ export default function AnnuaireFiche() {
   const source = p.producteur ? `Source : ${p.producteur}${p.maj ? `, relevé le ${dateFr(p.maj)}` : ""}.` : "";
   const bas = useBasSur();
   const { bureau } = useBureau();
+  /* EN QUOI ÇA ME CONCERNE (porteur, nuit du 29 au 30/12/2026) : si ce député est celui de la commune choisie, la fiche le dit.
+     Par l'identifiant de l'Assemblée et la circonscription publiée de la commune (jamais par le nom) ; une commune partagée
+     entre plusieurs circonscriptions est dite partagée. Sans commune choisie, rien. */
+  const { r } = useCommuneChoisie();
+  const circos = r.pret && p.ref ? ([] as unknown[]).concat(r.d?.fiche?.circo ?? []).map(String) : [];
+  const chezVous = circos.length && r.pret ? circos.some(c => r.deputes?.deputes?.[`${r.d.dep}-${c}`]?.acteurRef === p.ref) : false;
+  const ligneChezVous = chezVous && r.pret ? (circos.length > 1
+    ? `Siège pour l'une des ${circos.length} circonscriptions de ${r.d.nomCommune}, votre commune.`
+    : `Siège pour votre circonscription, celle de ${r.d.nomCommune}.`) : null; /* neutre : ni « le » ni « la » député(e) deviné */
   const sansDate = depuis ? null : <Text style={TYPO.note}>Date de début non publiée par la source. Repère ne la devine pas.</Text>;
   const voirAussi = (
         <VoirAussi suites={p.ref ? [
@@ -74,6 +84,7 @@ export default function AnnuaireFiche() {
           <Text style={[TYPO.question, { textAlign: "center" }]} {...niveauTitre(1)}>{nom}</Text>
           {p.fonction ? <Text style={[TYPO.corps, { textAlign: "center" }]}>{p.fonction}</Text> : null}
           {p.lieu ? <Text style={[TYPO.note, { textAlign: "center" }]}>{p.lieu}</Text> : null}
+          {ligneChezVous ? <Text testID="votre-depute" style={[TYPO.corps, { textAlign: "center", color: couleurs.encre }]}>{ligneChezVous}</Text> : null}
           {depuis ? <Text style={[TYPO.note, { textAlign: "center" }]}>{depuis}</Text> : null}
           {p.ref ? <BadgeGroupe groupe={groupe} /> : null}
         </View>

@@ -10,8 +10,8 @@ Contact : repere0@protonmail.com. Cette adresse est temporaire. Une adresse déd
 
 ## Hébergement
 
-- Application web et données qu'elle lit : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, téléphone +1 650 319 8930.
-- Site web compagnon, et données lues par l'application sur téléphone : Netlify, Inc., 101 2nd Street, suite 575, San Francisco, CA 94105, États-Unis, téléphone +1 415 691 1573.
+- Application, sur le web et sur téléphone, et données qu'elle lit (depuis le 29/12/2026 pour le téléphone) : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, téléphone +1 650 319 8930.
+- Site web compagnon : Netlify, Inc., 101 2nd Street, suite 575, San Francisco, CA 94105, États-Unis, téléphone +1 415 691 1573.
 
 ## Les données affichées
 
