@@ -39,16 +39,26 @@ export function pointsOrdreDuJour(description) {
    Renvoie des groupes dans l'ordre de leur premiere seance :
    { jour, institution, cle, titre, debut, heures[], seances, categorie, lieu,
      points[] | null, texteLibre | null, debuts[] } */
+/* LA CATÉGORIE RÉELLE (porteur, 29/12/2026, défaut de vérité). Le flux du Sénat range « Travaux des commissions semaine de
+   contrôle » sous « Séance publique » : c'est le créneau de séance laissé aux commissions, sans séance publique. L'écran
+   affichait « Sénat · Séance publique » sous un titre qui dit le contraire, et ce créneau comptait comme une séance. Le
+   titre publié l'emporte alors sur la catégorie du flux. Une seule règle, pour le calendrier comme pour l'accueil. */
+export function categorieReelle(e) {
+  const c = (e && e.categorie) || null;
+  if (c && /^Séance publique$/.test(c) && /^\s*Travaux (des|en) commissions?\b/i.test(String((e && e.titre) || ""))) return "Travaux des commissions";
+  return c;
+}
+
 export function regrouperParJour(evenements) {
   const groupes = [];
   const index = new Map();
   for (const e of evenements || []) {
     const jour = String(e.debut || "").slice(0, 10);
-    const k = [jour, e.institution || "", e.categorie || "", cleTexte(e.titre)].join("|");
+    const k = [jour, e.institution || "", categorieReelle(e) || "", cleTexte(e.titre)].join("|");
     let g = index.get(k);
     if (!g) {
       g = { jour, institution: e.institution, cle: e.cle, source: e.source, titre: e.titre, debut: e.debut,
-        categorie: e.categorie || null, lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [],
+        categorie: categorieReelle(e), lieu: e.lieu || null, debuts: [], fins: [], points: null, textesLibres: [], dossiers: [],
         /* 16/12/2026 (fiche d'un rendez-vous) : l'adresse publiée par la source pour CE rendez-vous, si elle en donne une. */
         url: /^https:\/\//.test(String(e.url || "")) ? e.url : null };
       index.set(k, g);

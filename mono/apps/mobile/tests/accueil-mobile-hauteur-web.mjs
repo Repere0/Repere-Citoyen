@@ -39,7 +39,7 @@ for (const mode of ["sombre", "clair"]) {
   });
   verifier(m.h <= PLAFOND, `${mode} : l'accueil fait ${m.h} px (${(m.h / 844).toFixed(2)} écrans), plafond ${PLAFOND}`);
   verifier(m.petites.length === 0, `${mode} : aucune cible touchable sous 44 px (${m.petites.slice(0, 4).join(" ; ") || "aucune"})`);
-  for (const [nom, motif] of [["les thèmes", /Santé/], ["l'élection", /Présidentielle dans \d+ jours|lection présidentielle/], ["les dernières publications", /Dernières publications/],
+  for (const [nom, motif] of [["les thèmes", /Santé/], ["l'élection", /Présidentielle (le \d+|aujourd'hui)|lection présidentielle/], ["les dernières publications", /Dernières publications/],
     ["la confidentialité", /Aucun compte/]])
     verifier(motif.test(m.texte), `${mode} : ${nom} reste à l'accueil`);
   /* 16/12/2026, 20 h 38 (porteur) : sur l'accueil, les représentants et pas le budget (remplace la règle du 10/12). */
