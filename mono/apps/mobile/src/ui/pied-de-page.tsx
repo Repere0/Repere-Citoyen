@@ -3,7 +3,7 @@
    droite (web). Passe à la ligne si l'écran est étroit. */
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { router, usePathname } from "expo-router";
-import { CIBLE, couleurs, PAS, TYPO } from "../lib/theme";
+import { CIBLE, couleurs, PAS, POLICE, TYPO } from "../lib/theme";
 import { useBureau } from "../lib/bureau";
 import type { Signalement } from "../lib/pied";
 import { LienSignaler } from "./contact";
@@ -30,16 +30,38 @@ export const REGLES_PIED = [
   { chemin: "/confidentialite", texte: "Confidentialité", ouvrir: () => router.push("/confidentialite") },
   { chemin: "/kit-media", texte: "Kit média", ouvrir: () => router.push("/kit-media") },
 ];
+/* 30/12/2026 (porteur, sur capture) : sur ordinateur, onze liens serrés sur une ligne, le dernier rang collé au bas de la
+   fenêtre. Trois groupes nommés, et 48 px d'air sous le dernier lien. Au téléphone, rien ne change (quatre liens). */
+const GROUPES_PIED = [
+  { nom: "Nos engagements", liens: TEXTES_PIED },
+  { nom: "La transparence", liens: REGLES_PIED.slice(0, 4) },
+  { nom: "Informations", liens: REGLES_PIED.slice(4) },
+];
+function Lien({ l, ici }: { l: (typeof TEXTES_PIED)[number]; ici: string }) {
+  return (
+    <Pressable onPress={l.ouvrir} accessibilityRole="link" accessibilityLabel={l.texte} aria-current={ici === l.chemin ? "page" : undefined}
+      style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+      <Text style={[TYPO.note, { color: couleurs.lien }]}>{l.texte}</Text>
+    </Pressable>
+  );
+}
 export function LiensTextes() {
   const ici = usePathname(), { bureau } = useBureau();
-  return (
-    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: bureau ? PAS * 6 : PAS * 4 }}>
-      {[...TEXTES_PIED, ...(bureau ? REGLES_PIED : [])].map(l => (
-        <Pressable key={l.chemin} onPress={l.ouvrir} accessibilityRole="link" accessibilityLabel={l.texte} aria-current={ici === l.chemin ? "page" : undefined}
-          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
-          <Text style={[TYPO.note, { color: couleurs.lien }]}>{l.texte}</Text>
-        </Pressable>
+  if (bureau) return (
+    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 8, rowGap: PAS * 4, paddingTop: PAS * 2, paddingBottom: PAS * 6 }}>
+      {GROUPES_PIED.map(g => (
+        <View key={g.nom} role="group" aria-label={g.nom} style={{ flexShrink: 1 }}>
+          <Text style={[TYPO.note, { fontFamily: POLICE.section, color: couleurs.encre }]}>{g.nom}</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4 }}>
+            {g.liens.map(l => <Lien key={l.chemin} l={l} ici={ici} />)}
+          </View>
+        </View>
       ))}
+    </View>
+  );
+  return (
+    <View role="group" aria-label="Les engagements de Repère" testID="liens-textes" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 4 }}>
+      {TEXTES_PIED.map(l => <Lien key={l.chemin} l={l} ici={ici} />)}
     </View>
   );
 }
