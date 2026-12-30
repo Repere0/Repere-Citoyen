@@ -9,7 +9,7 @@ genere: true
 
 ### PR ouvertes
 
-- [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
+- [#389](https://github.com/Repere0/Repere-Citoyen/pull/389) Fond avant JavaScript : plus d'éclair noir en mode clair
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
 
 ### Issues ouvertes
@@ -28,6 +28,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`c49d337`](https://github.com/Repere0/Repere-Citoyen/commit/c49d33782005a34731d146def2c136d85a1a8895) 2026-12-30 — Merge pull request #349 from Repere0/fix/photos-senateurs-coupure
+- [`bfe7236`](https://github.com/Repere0/Repere-Citoyen/commit/bfe723620368e63b407872953506ddaaf8527290) 2026-12-30 — Merge remote-tracking branch 'origin/main' into fix/photos-senateurs-coupure
+- [`8802a35`](https://github.com/Repere0/Repere-Citoyen/commit/8802a359e22ce8527f543e96223a9b0c9e5b1d96) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
 - [`a878e17`](https://github.com/Repere0/Repere-Citoyen/commit/a878e17d7ec464e002eab1756d760e81037ddff7) 2026-12-30 — Merge pull request #388 from Repere0/fix/pages-legales-colonne
 - [`ac65f3d`](https://github.com/Repere0/Repere-Citoyen/commit/ac65f3d810698ec9b3d2bae2e36ad49746986d24) 2026-12-30 — Confidentialité et mentions légales : colonne de lecture de 880 px sur ordinateur
 - [`3031b12`](https://github.com/Repere0/Repere-Citoyen/commit/3031b12ffd724e0049a895d2e271b2211918d476) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
@@ -40,7 +43,4 @@ genere: true
 - [`d5871f1`](https://github.com/Repere0/Repere-Citoyen/commit/d5871f1a2865b9a3ed77c0f096cf50daaf3a4722) 2026-12-30 — Backlog : motif elus-* du .gitignore qui ignore des tests (porteur, 30/12) ; scrutin inexistant déjà géré
 - [`7088cc8`](https://github.com/Repere0/Repere-Citoyen/commit/7088cc84a09f479e32b1d1e8175e2e4b86b228e4) 2026-12-30 — Élus sur ordinateur : une colonne de lecture centrée (880 px au plus)
 - [`99d6779`](https://github.com/Repere0/Repere-Citoyen/commit/99d67792f959f89e08a1139d110c564ab09673f2) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
-- [`6c605f9`](https://github.com/Repere0/Repere-Citoyen/commit/6c605f950c410d5cb2e460c1cb2d8fdd0f579e93) 2026-12-30 — Merge pull request #384 from Repere0/recherche/liens-visibles
-- [`d0f2bf8`](https://github.com/Repere0/Repere-Citoyen/commit/d0f2bf8de681ba6c0ba66c9046b24e71a6151184) 2026-12-30 — Calendrier sur ordinateur : la zone 3 en un seul bloc, titre et rendez-vous ensemble
-- [`3b6b3c4`](https://github.com/Repere0/Repere-Citoyen/commit/3b6b3c44e10861ebe632caf702f0db58455e691a) 2026-12-30 — Recherche et Calendrier : liens qui se lisent comme des liens, phrase du Parlement à sa place
 
