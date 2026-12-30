@@ -6,7 +6,7 @@
  * chaque fichier en mémoire pour la session. */
 import { chargerComptesRegions, chargerDeputes, chargerElusRegion, chargerIndex, ETATS } from "./donnees";
 import type { Fiche } from "../types/annuaire";
-import { fonctionDepute, departementDeIndex, nomPropre } from "@repere/core";
+import { fonctionDepute, departementDeIndex, nomPropre, rangFonction } from "@repere/core";
 
 /* Les 14 régions dont l'exécutif est publié : les fichiers de data/elus-regions/. */
 export const REGIONS = ["01", "04", "11", "24", "27", "28", "32", "44", "52", "53", "75", "76", "84", "93"];
@@ -15,10 +15,7 @@ type Depute = { prenom: string; nom: string; dateDebut?: string; acteurRef?: str
 type Source = { producteur?: string; licence?: string; releve_le?: string; maj?: string; url?: string };
 type Index = { departements: { code: string; nom?: string }[] };
 type FichierDeputes = { source?: Source; deputes?: Record<string, Depute> };
-/* 30/12/2026 : le Répertoire écrit « 9ème Vice-président » ; l'usage français est « 9e vice-président » (abréviation des ordinaux,
-   minuscule après le rang). Seul le rang change, jamais la fonction ni le genre (rien n'est deviné). « 1er » reste « 1er ». */
-export const ordinal = (f: string | undefined | null) => String(f ?? "").replace(/^(\d+)\s*(?:ème|eme|ième)\s+(\p{Lu})/u, (_, n: string, l: string) => `${n}e ${l.toLowerCase()}`)
-  .replace(/^(1)\s*(?:er)\s+(\p{Lu})/u, (_, n: string, l: string) => `${n}er ${l.toLowerCase()}`);
+export const ordinal = (f: string | undefined | null) => rangFonction(f); /* 30/12/2026 : la règle est dans core (langue.js) */
 type FichierRegion = { code: string; elus?: { nom: string; fonction: string; debut?: string }[]; source?: Source };
 
 const rang = (circo: string) => (Number(circo) === 1 ? "1re" : `${Number(circo)}e`);
