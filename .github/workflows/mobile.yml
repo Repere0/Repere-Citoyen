@@ -392,6 +392,8 @@ jobs:
           # 12/11/2026 : marges de securite de l'iPhone, emulees (34 px) sur le build PWA.
           p apps/mobile/tests/ouverture-web.mjs http://localhost:8812
           p apps/mobile/tests/marges-ios-web.mjs http://localhost:8812
+          # 30/12/2026 : le fond peint avant JavaScript suit le mode du lecteur (plus d'éclair noir en mode clair).
+          p apps/mobile/tests/theme-avant-js-web.mjs http://localhost:8812
 
       - name: Garder les captures des parcours
         if: always()

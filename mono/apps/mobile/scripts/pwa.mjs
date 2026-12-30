@@ -78,15 +78,25 @@ const BALISES = (nom, couleur, description, adresse, fond, titre) => [
   // segmente de l'application, qui porte le meme role (« 100 EUR citoyen / Evolution / Recettes »).
   /* 03/12/2026 (porteur, iPhone installé) : fond de l'application sur html et body ; sans lui, la zone de la barre
      d'accueil montrait le blanc par défaut du navigateur (bande blanche en bas, mode sombre). */
-  `<style id="repere-ios">html,body{height:100%;overflow:hidden;overscroll-behavior:none;background-color:${fond}}body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%}#root{height:100%}@supports(height:100dvh){html,body,#root{height:100dvh}}</style>`,
+  `<style id="repere-ios">html,body{height:100%;overflow:hidden;overscroll-behavior:none;background-color:${fond}}html.fond-clair,html.fond-clair body{background-color:#FAFAFA}body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%}#root{height:100%}@supports(height:100dvh){html,body,#root{height:100dvh}}</style>`,
 ].join("\n    ");
 
 export const NOSCRIPT = "<noscript>Repère a besoin de JavaScript pour s'afficher. Activez-le dans les réglages de votre navigateur, puis rechargez la page.</noscript>";
 
 const ENREGISTRE = "<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>";
 
+/* LE FOND AVANT JAVASCRIPT (30/12/2026, contrôle du porteur). La page est vide (<div id="root">) jusqu'à l'exécution de
+   l'app : sans ce script, le navigateur peint un fond blanc, et le lecteur en mode sombre voit un éclair blanc à chaque
+   chargement. Correction du même jour : la balise repere-ios peignait déjà html et body en sombre (#09090B) pour tout le
+   monde ; l'éclair touchait donc le mode CLAIR (noir, puis clair). Le script lit le mode dans repere.profil, comme la
+   racine (_layout.tsx : « clair » ou « sombre » choisis, sinon le système) et, en clair, pose la classe fond-clair :
+   html et body prennent le sol clair de palette.ts (#FAFAFA) avant la première peinture. Il ne transmet rien
+   (invariant 2). Scripts sans « unsafe-inline » : son empreinte sha256 est ajoutée à la politique par cloudflare.mjs. */
+export const THEME_AVANT_JS = "<script>try{var r=localStorage.getItem('repere.profil'),p=r?JSON.parse(r):null,m=p?(p.mode||'clair'):'auto',s=m==='sombre'||(m!=='clair'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),d=document.documentElement;if(!s)d.classList.add('fond-clair');d.style.colorScheme=s?'dark':'light';}catch(e){}</script>";
+const avecTheme = h => (h.includes("prefers-color-scheme: dark)').matches") ? h : h.replace(/<head>/, `<head>\n    ${THEME_AVANT_JS}`));
+
 export function injecterBalises(html, appJson) {
-  if (html.includes("apple-mobile-web-app-capable")) return html.includes("serviceWorker.register") ? html : html.replace("</head>", `  ${ENREGISTRE}\n  </head>`); // idempotent
+  if (html.includes("apple-mobile-web-app-capable")) return avecTheme(html.includes("serviceWorker.register") ? html : html.replace("</head>", `  ${ENREGISTRE}\n  </head>`)); // idempotent
   const w = appJson.expo.web;
   let sortie = html.replace(/(<meta name="viewport" content="[^"]*?)"/, (m, a) => (a.includes("viewport-fit") ? m : `${a}, viewport-fit=cover"`));
   const adresse = (appJson.expo.extra?.adressePublique || "").replace(/\/$/, "");
@@ -98,6 +108,7 @@ export function injecterBalises(html, appJson) {
   sortie = /<title>[^<]*<\/title>/.test(sortie) ? sortie.replace(/<title>[^<]*<\/title>/, `<title>${echapper(titre)}</title>`) : sortie.replace("</head>", `  <title>${echapper(titre)}</title>\n  </head>`);
   /* Sans JavaScript, Expo affiche « You need to enable JavaScript to run this app. » : en anglais (audit V1, 27/11/2026). */
   sortie = sortie.replace(/<noscript>[\s\S]*?<\/noscript>/, NOSCRIPT);
+  sortie = avecTheme(sortie);
   /* Langue du document : sans elle, lecteurs d'ecran et moteurs lisent le francais avec une voix anglaise. */
   if (!/<html[^>]*\blang=/.test(sortie)) sortie = sortie.replace(/<html(\s|>)/, '<html lang="fr"$1');
   return sortie;
