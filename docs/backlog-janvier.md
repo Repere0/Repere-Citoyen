@@ -183,7 +183,12 @@ Fait le 29/12 : HSTS (#347), noms accessibles (#346), « Aller au contenu » (#3
   - barre d'onglets à déclarer comme repère « navigation » ;
   - h1 absent de l'état « aucune commune » ;
   - test avec VoiceOver ou NVDA réel sur appareil (porteur).
-- **Scrutin inexistant** (`/scrutins?n=999999`) : le dire au lieu d'ouvrir la liste.
+- **Scrutin inexistant** (`/scrutins?n=999999`) : déjà dit à l'écran (« n'est pas dans l'archive publiée », testé par `adresse-web`) ; le constat venait des données locales (vérifié le 30/12).
 - **Dépendances** : 3 vulnérabilités élevées dans les outils de construction (node-forge, ws, http-cache-semantics), absentes du paquet livré.
 - **Réseau lent** : à mesurer en production (Lighthouse).
 - **Safari** : WebKit n'est pas installé dans le conteneur ; la section « Safari » de `docs/device-test-checklist.md` est à remplir sur appareil (#356).
+
+## Ajouté le 30 décembre
+
+- **`.gitignore` et tests ignorés sans bruit** (S, pas urgent, demandé par le porteur le 30/12) : le motif racine `elus-*` (avec `ofgl-*` et `*.csv`, pour les données sources retéléchargeables) ignore aussi tout fichier de test nommé `elus-…`. Le 30/12, `elus-largeur-web.mjs` a été ignoré ; renommé `liste-des-elus-colonne-web.mjs` (#385). Aucun test appelé par la CI n'était touché (vérifié). Correction proposée : restreindre les motifs à la racine (`/elus-*`, `/ofgl-*`) ou ajouter `!mono/apps/mobile/tests/**`.
+
