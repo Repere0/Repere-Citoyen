@@ -11,7 +11,10 @@
 import { configurerBase } from "@repere/data-utils";
 import { brancherCacheDisque } from "./cache";
 
-const PRODUCTION = "https://repereapp.netlify.app/data";
+/* 29/12/2026 (porteur, backlog L) : le téléphone lit les mêmes fichiers que l'application web, sur Cloudflare, au lieu de Netlify.
+   Cloudflare les recopie de la publication du jour à chaque construction (scripts/miroir-donnees.mjs, contrôle fichier par fichier).
+   Même hôte que l'adresse publique (app.json, adressePublique) : tests/production-cloudflare.test.mjs garde l'accord. */
+export const PRODUCTION = "https://repere-enq.pages.dev/data";
 configurerBase(process.env.EXPO_PUBLIC_REPERE_DONNEES || PRODUCTION);
 /* Les fichiers publics recus restent sur le telephone, sous la garde du
    magasin partage (lib/cache.ts) : hors ligne, le lecteur retrouve son

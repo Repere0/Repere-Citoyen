@@ -555,6 +555,19 @@ rm -rf site_engendre
   # trou en local. mono/package.json epingle playwright 1.56.0, different du
   # 1.49.0 installe plus haut pour test_repere.mjs — deux Chromium distincts,
   # deux installations distinctes.
+  # SCHEMAS (28/12/2026, porteur, P0) : chaque famille critique est comparee a son schema AVANT la construction. Famille
+  # malformee : sa derniere version publiee est reprise (code 3) et l'etat des donnees le dit. Fichiers communs malformes, ou
+  # reprise impossible : on s'arrete ici, rien n'est publie, le site d'hier reste en ligne.
+  export REPERE_SCHEMAS; REPERE_SCHEMAS=$(mktemp)
+  schemas_rc=0
+  node scripts/valider-donnees.mjs ./data "$REPERE_SCHEMAS" || schemas_rc=$?
+  # Un controle qui n'a rien ecrit n'a pas eu lieu : il ne vaut jamais accord.
+  [ -s "$REPERE_SCHEMAS" ] || schemas_rc=1
+  case "$schemas_rc" in
+    0) ;;
+    3) avertir "schema non respecte, version precedente gardee : $(node -p 'Object.keys(JSON.parse(require("fs").readFileSync(process.env.REPERE_SCHEMAS, "utf8"))).join(", ")')" ;;
+    *) echo "::error::schemas des donnees : publication bloquee (code $schemas_rc)"; exit 1 ;;
+  esac
   # ETAT DES DONNEES (24/12/2026, porteur, P0) : statut de chaque famille (delai, source, releve, volume), publie avec les
   # donnees et montre par l'ecran « Sources ». Apres toutes les collectes, avant la construction. N'arrete jamais la chaine.
   # COUVERTURE (24/12/2026, porteur, Bloc 3) : ce que Repere a pour chaque commune, relu dans les fichiers a publier.

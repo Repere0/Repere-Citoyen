@@ -39,6 +39,10 @@ import { useTheme } from "../lib/themeChoix";
 const normaliser = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 type Entree = { cle: string; titre: string; corps: string; lettre: string };
+/* 30/12/2026 : « 49.3 » faisait une pastille « 4 », qu'on prenait pour un nombre de mots. Les mots qui commencent par un chiffre
+   sont rangés sous « 0-9 », lu « Chiffres ». */
+const CHIFFRES = "0-9";
+const groupeLettre = (c: string) => (/[0-9]/.test(c) ? CHIFFRES : c);
 
 export default function Dictionnaire() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
@@ -51,7 +55,7 @@ export default function Dictionnaire() {
   const [categorie, setCategorie] = useState<Categorie | null>(null);
   const toutes = useMemo<Entree[]>(
     () => Object.entries(GLOSSAIRE as Record<string, { titre: string; corps: string }>)
-      .map(([cle, m]) => ({ cle, titre: m.titre, corps: m.corps, lettre: normaliser(m.titre).charAt(0).toUpperCase() }))
+      .map(([cle, m]) => ({ cle, titre: m.titre, corps: m.corps, lettre: groupeLettre(normaliser(m.titre).charAt(0).toUpperCase()) }))
       .sort((a, b) => normaliser(a.titre).localeCompare(normaliser(b.titre), "fr")),
     [],
   );
@@ -78,11 +82,11 @@ export default function Dictionnaire() {
     <Page>
       <Stack.Screen options={{ title: "Dictionnaire citoyen", headerRight: () => <BoutonPartageTexte titre="Dictionnaire citoyen de Repère" chemin="dictionnaire" /> }} />
       <Question etiquette="Les mots de la vie publique" question="Dictionnaire"
-        sous="Les mots de la vie publique, expliqués simplement. Des définitions courtes, exactes sur le plan institutionnel." />
+        sous="Les mots de la vie publique, expliqués en clair. Des définitions courtes, exactes sur le plan institutionnel." />
       <>
 
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <TextInput
+        <TextInput autoComplete="off" inputMode="search" returnKeyType="search"
           value={recherche}
           onChangeText={setRecherche}
           placeholder="Rechercher un terme..."
@@ -120,7 +124,7 @@ export default function Dictionnaire() {
         </Pressable>
         {lettres.map(l => (
           <Pressable key={l} onPress={() => setLettre(lettre === l ? null : l)} accessibilityRole="tab"
-            accessibilityState={{ selected: lettre === l }} aria-selected={lettre === l} accessibilityLabel={`Lettre ${l}`}
+            accessibilityState={{ selected: lettre === l }} aria-selected={lettre === l} accessibilityLabel={l === CHIFFRES ? "Mots qui commencent par un chiffre" : `Lettre ${l}`}
             style={({ pressed }) => [chip(lettre === l), { width: 44, paddingHorizontal: 0 }, pressed && enfonce(true)]}>
             <Text style={{ fontWeight: "800", fontSize: 16, color: lettre === l ? couleurs.sol : couleurs.encre }}>{l}</Text>
           </Pressable>
@@ -146,7 +150,7 @@ export default function Dictionnaire() {
           {/* 26/12/2026 (porteur) : le mot en image, pour les mots dont le texte officiel a été relu. */}
           {referenceDuMot(e.cle) ? (
             <View style={{ alignSelf: "flex-start" }}>
-              <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager le mot ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
+              <PartagerCarte paresseux libelle="Partager ce mot" etiquette={`Partager ce mot : ${e.titre}, en image`} lien={lienPublic("/dictionnaire", null)}
                 controle={{ source: referenceDuMot(e.cle)!.texte, dateSource: dateDeRelecture(e.cle), dateFait: dateDeRelecture(e.cle), textes: [e.titre, e.corps] }}
                 rendu={ref => <CartePartage type="terme" refCarte={ref} titre={e.titre} corps={e.corps} reference={referenceDuMot(e.cle)!.texte} releve={dateDeRelecture(e.cle)} />} />
             </View>

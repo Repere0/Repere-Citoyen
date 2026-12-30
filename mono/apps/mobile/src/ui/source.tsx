@@ -51,7 +51,7 @@ export function producteurCourt(p?: string): string {
 }
 
 /* « · il y a 147 jours » : l'âge, là où la date s'écrit (invariant 9). */
-const ageDit = (s: InfoSource) => { const a = ageReleve(String(s.maj || s.releve || "").slice(0, 10)); return a === null || a < 0 ? "" : `\u00a0· ${ilYa(a)}`; };
+const ageDit = (s: InfoSource) => { const a = ageReleve(String(s.maj || s.releve || "").slice(0, 10)); return a === null || a <= 0 ? "" : `\u00a0· ${ilYa(a)}`; }; /* le jour même, la date suffit (29/12/2026) */
 const dateDite = (s: InfoSource) =>
   s.maj ? `Données publiées le ${dateFr(s.maj)}` : s.releve ? `Données relevées le ${dateFr(s.releve)}` : null;
 

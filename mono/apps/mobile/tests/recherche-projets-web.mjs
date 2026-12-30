@@ -45,7 +45,7 @@ for (const [plateforme, W, H, mobile] of [["téléphone", 390, 844, true], ["ord
   const t = (await page.locator("main").innerText()).replace(/\s+/g, " ");
   if (process.env.DEBUG) console.log(t.slice(0, 1200));
   verifier(!/Aucun résultat/.test(t), `${plateforme} : « école Melun » ne répond plus « Aucun résultat »`);
-  verifier(/Projets aidés par l'État de Melun · 2/i.test(t), `${plateforme} : section « Projets aidés par l'État de Melun · 2 »`);
+  verifier(/Projets aidés par l'État de Melun \(2\)/i.test(t), `${plateforme} : section « Projets aidés par l'État de Melun (2) »`);
   verifier(t.includes("Equipement numerique des ecoles QPV") && t.includes("Mise en accessibilite de l'ecole maternelle Capucin"), `${plateforme} : les deux projets d'école de Melun sont listés`);
   verifier(/L'État a engagé 117\s?450\s?€ en 2025/.test(t), `${plateforme} : le montant engagé et l'année sont écrits`);
   verifier(!t.includes("Securisation") && !t.includes("Mee-sur-Seine"), `${plateforme} : ni un projet hors sujet, ni l'école d'une autre commune`);

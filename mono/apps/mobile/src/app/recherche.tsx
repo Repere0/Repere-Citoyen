@@ -17,7 +17,7 @@ import { useBasSur } from "../ui/page";
 import { CarteListe, Puces } from "../ui/donnees";
 import { SquelettesListe } from "../ui/squelette";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useMemo, useState } from "react";
+import { Children, createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { correspond, correspondFlou, dateFr, departementDe, motsCible, motsRecherche, themesDuTexte, titreLisible, chercherCommunes, deliberationsCommune, deliberationsNonDisponibles, filtrerQuestions, de, motsDuSujet, projetsCommune, montantEngage, saisieDuSujet } from "@repere/core";
@@ -26,20 +26,40 @@ import { chargerFiches, ficheDuSenateur, fichesDuDepartement, type SenateurPubli
 import { useSelection } from "../lib/selection";
 import { Bouton, Vide } from "../lib/composants";
 import { couleurs, CIBLE, PAS, RAYON, TYPO } from "../lib/theme";
+import { enfonce } from "../ui/mouvement";
 import { TRAIT_FORT } from "../lib/palette";
 import { Loupe } from "../ui/loupe";
 import { ChipsThemes } from "../ui/chips-themes";
 import type { Fiche } from "../types/annuaire";
 import { niveauTitre } from "../ui/titre";
+/* Lu par un lecteur d'écran, invisible à l'œil : hors du cadre, sans opacité nulle ni « display: none ». */
+const HORS_ECRAN = { position: "absolute", width: 1, height: 1, overflow: "hidden", left: -10000, top: 0 } as const;
 import { LiensTextes } from "../ui/pied-de-page";
 import { useTheme } from "../lib/themeChoix";
 import { pagesPour } from "../lib/pages";
 
 /* Au plus cette quantité par section : le lecteur affine plutôt que de faire défiler une liste de mille lignes. */
-const PAR_SECTION = 8;
+/* P1.2 (porteur, 29/12/2026) : trois résultats visibles par groupe, un compteur dans le titre, « Voir tout » déplie le groupe
+   sur place (jusqu'à PAR_SECTION) ; un sommaire en tête mène à chaque groupe. */
+const VISIBLES = 3;
+const PAR_SECTION = 50;
+type Groupes = { ouverts: Set<string>; basculer: (titre: string) => void; poser: (titre: string, y: number) => void };
+const GroupesCtx = createContext<Groupes>({ ouverts: new Set(), basculer: () => {}, poser: () => {} });
 
 type Ligne = [string, string, string[]]; /* [code INSEE, nom, mots de recherche] : la forme de trouverCommunes */
 type Elu = Fiche & { cible: string[]; cibleNom: string[] };
+/* UN ÉLU PAR SA FONCTION (porteur, 29/12/2026, P1.3). Mesuré : « maire melun » trouvait le maire, « maire de Melun » ne
+   trouvait rien (le petit mot « de » devait correspondre à un mot), « présidente de région » non plus (la fonction s'écrit
+   « Président(e) », que l'index découpe en « president » et « e »). Ici seulement, pour les élus : les petits mots ne
+   comptent pas, et un mot au féminin trouve sa forme épicène. Un nom propre (« Le Pen », « Da Silva ») garde son
+   article : on ne retire un petit mot que s'il reste au moins un autre mot. */
+const PETITS_MOTS = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "en", "au", "aux", "a", "et"]);
+const correspondElu = (cherches: string[], cible: string[]) => {
+  const utiles = cherches.filter(m => !PETITS_MOTS.has(m));
+  const mots = utiles.length ? utiles : cherches;
+  return mots.every(m => cible.some(w => w.startsWith(m) || (m.length > 4 && m.endsWith("e") && w === m.slice(0, -1))))
+    || correspond(cherches, cible);
+};
 const enElus = (fiches: Fiche[]): Elu[] => fiches.map(f => ({ ...f, cible: motsCible(`${f.nom} ${f.fonction} ${f.lieu}`), cibleNom: motsCible(f.nom) }));
 type Scrutin = { n: string; t: string; d?: string; cible: string[] };
 type Question = { uid: string; n: string; d?: string; ministere: string | null; auteur?: { nom?: string | null }; cible: string[] };
@@ -66,13 +86,27 @@ function Resultat({ etiquette, titre, detail, onPress, icone }: { etiquette: str
 /* Une section : son titre, et soit ses résultats, soit l'état de sa source (chargement ou panne). */
 function Section({ titre, source, total, children }: { titre: string; source: string; total: number; children: React.ReactNode }) {
   const phrase = PHRASES[source as keyof typeof PHRASES] as { titre: string } | undefined;
+  const { ouverts, basculer, poser } = useContext(GroupesCtx);
+  const elements = Children.toArray(children), ouvert = ouverts.has(titre), pliable = source === ETATS.SERVI && elements.length > VISIBLES;
+  const entete = `${titre}${source === ETATS.SERVI && total ? ` (${total})` : ""}`;
   return (
-    <View style={{ gap: PAS * 2 }}>
-      <Text style={TYPO.etiquette} {...niveauTitre(2)}>{titre}{source === ETATS.SERVI && total ? ` · ${total}` : ""}</Text>
+    <View testID="groupe-recherche" style={{ gap: PAS * 2 }} onLayout={e => poser(titre, e.nativeEvent.layout.y)}>
+      {pliable ? (
+        <Pressable onPress={() => basculer(titre)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+          <Text testID="titre-groupe" style={TYPO.etiquette} {...niveauTitre(2)}>{entete}</Text>
+        </Pressable>
+      ) : <Text testID="titre-groupe" style={TYPO.etiquette} {...niveauTitre(2)}>{entete}</Text>}
       {source === EN_COURS ? <SquelettesListe n={2} hauteur={64} /> : null}
       {source !== EN_COURS && source !== ETATS.SERVI && phrase ? <Text style={TYPO.note}>{phrase.titre}</Text> : null}
-      {source === ETATS.SERVI ? children : null}
-      {source === ETATS.SERVI && total > PAR_SECTION ? (
+      {source === ETATS.SERVI ? (ouvert ? elements : elements.slice(0, VISIBLES)) : null}
+      {pliable ? (
+        <Pressable testID="voir-tout" onPress={() => basculer(titre)} accessibilityRole="button" accessibilityState={{ expanded: ouvert }} aria-expanded={ouvert}
+          style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+          <Text style={TYPO.lien}>{ouvert ? `Réduire : ${titre}` : `Voir tout : ${titre} (${total})`}</Text>
+        </Pressable>
+      ) : null}
+      {source === ETATS.SERVI && ouvert && total > PAR_SECTION ? (
         <Text style={TYPO.note}>Les {PAR_SECTION} premiers sur {total}. Affinez la recherche pour voir les autres.</Text>
       ) : null}
     </View>
@@ -209,7 +243,10 @@ export default function Recherche() {
     return () => { vivant = false; };
   }, []);
 
-  const cherches = motsRecherche(filtre);
+  /* 29/12/2026 (porteur) : une seule lettre ramenait 840 résultats. La recherche part à deux caractères ; avant, une
+     phrase le dit (et le lecteur d'écran l'entend). Un thème choisi reste une recherche à part entière. */
+  const tropCourt = !theme && filtre.trim().length === 1;
+  const cherches = tropCourt ? [] : motsRecherche(filtre);
   const resultats = useMemo(() => {
     if (!cherches.length && !theme) return null;
     /* Un thème est un rangement par mots-clés des TITRES (core/themes.js) : il ne s'applique ni aux communes ni aux
@@ -219,7 +256,7 @@ export default function Recherche() {
     const c = rc.resultats as Ligne[];
     /* Mot à mot, au début des mots, comme les communes : « Melun » ne ramène pas « Mélin » ni « Meloni ». */
     const annuaire = theme ? [] : [...elus.liste, ...senateurs.liste, ...(choix ? locaux.liste : [])];
-    const e = annuaire.filter(x => correspond(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    const e = annuaire.filter(x => correspondElu(cherches, x.cible)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
     const s = scrutins.liste
       .filter(x => duTheme(titreLisible(x.t)) && (!cherches.length || correspond(cherches, x.cible)))
       .sort((a, b) => (b.d ?? "").localeCompare(a.d ?? ""));
@@ -264,9 +301,14 @@ export default function Recherche() {
   const sourcesDecisions = decisionsDemandees ? (choix ? [paquet, ecrites, { etat: projets.etat }, senateurs, locaux] : [ecrites, senateurs]) : [];
   const tousCharges = [communes, elus, scrutins, questions, ...sourcesDecisions].every(x => x.etat !== EN_COURS);
   /* 10/12/2026 (porteur, piste C) : les pages aussi, en tête. */
-  const pages = useMemo(() => pagesPour(filtre), [filtre]);
+  const pages = useMemo(() => (tropCourt ? [] : pagesPour(filtre)), [filtre, tropCourt]);
   const rien = resultats !== null && pages.length === 0 && resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
     + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length === 0; /* une suggestion est une réponse : jamais « aucun résultat » au-dessus d'elle (28/12/2026) */
+  /* WCAG 4.1.3 (crunch du 29/12/2026) : un lecteur d'écran n'entendait que « Aucun résultat » ; quand la recherche trouvait,
+     rien n'était annoncé. Le total est dit par une ligne de statut toujours présente (une région créée avec son contenu
+     n'est souvent pas lue). Hors écran, pas cachée : elle reste dans l'arbre d'accessibilité. */
+  const total = resultats === null ? 0 : pages.length + resultats.communes.length + resultats.elus.length + resultats.scrutins.length + resultats.questions.length
+    + resultats.deliberations.length + resultats.ecrites.length + resultats.projets.length + resultats.suggestions.length + resultats.proches.length;
   /* Une source en panne ne se tait pas : « aucun résultat » ne vaut que si toutes ont répondu. */
   const pannes = [communes.etat, elus.etat, scrutins.etat, questions.etat, ...sourcesDecisions.map(x => x.etat)].some(e => e !== ETATS.SERVI && e !== EN_COURS);
 
@@ -275,15 +317,31 @@ export default function Recherche() {
     : "Choisissez une commune pour chercher aussi les maires et les conseillers de son département.";
 
   const bas = useBasSur();
+  /* P1.2 : les sommaires et les groupes ouverts ; une nouvelle saisie replie tout. */
+  const [ouverts, setOuverts] = useState<Set<string>>(new Set());
+  useEffect(() => { setOuverts(new Set()); }, [filtre, theme]);
+  const positions = useRef<Record<string, number>>({}), defile = useRef<ComponentRef<typeof ScrollView>>(null);
+  const groupes: Groupes = {
+    ouverts,
+    basculer: t => setOuverts(o => { const n = new Set(o); if (n.has(t)) n.delete(t); else n.add(t); return n; }),
+    poser: (t, y) => { positions.current[t] = y; },
+  };
+  const sommaire = resultats === null || theme ? [] : ([
+    ["Pages", pages.length], ["Communes", resultats.communes.length], ["Élus", resultats.elus.length], ["Scrutins", resultats.scrutins.length],
+    [choix ? `Projets aidés par l'État ${de(choix.nom)}` : "", resultats.projets.length], [choix ? `Délibérations ${de(choix.nom)}` : "", resultats.deliberations.length],
+    ["Questions écrites", resultats.ecrites.length],
+  ] as [string, number][]).filter(([t, n]) => t && n > 0);
+  const allerA = (t: string) => { setOuverts(o => new Set(o).add(t)); const y = positions.current[t]; if (y !== undefined) defile.current?.scrollTo({ y: Math.max(0, y - PAS * 2), animated: false }); };
   return (
-    <ScrollView role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
+    <GroupesCtx.Provider value={groupes}>
+    <ScrollView ref={defile} role="main" {...MARQUE_DEFILEMENT} style={{ flex: 1, backgroundColor: couleurs.sol }} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, width: "100%", maxWidth: 720, alignSelf: "center" }}>
       {/* Audit UI, vague 2 : un titre d'écran pour les lecteurs d'écran, sans prendre de place (le champ dit déjà tout). */}
       <Text {...niveauTitre(1)} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }}>Rechercher</Text>
       <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
         borderColor: focus ? couleurs.encre : TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
         <Loupe couleur={couleurs.sourd} />
-        <TextInput value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
+        <TextInput autoComplete="off" inputMode="search" value={filtre} onChangeText={setFiltre} placeholder="Commune, élu, vote, décision…"
           placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" autoFocus returnKeyType="search"
           accessibilityLabel="Rechercher une page, une commune, un élu ou un scrutin, et dans les délibérations et les questions écrites"
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
@@ -297,6 +355,20 @@ export default function Recherche() {
 
       {/* Bench du 08/12/2026 : l'aide restait affichée pendant la saisie. Elle disparaît au premier caractère ; tant que
           les fichiers arrivent, « Recherche… » le dit, plutôt qu'un écran muet ou une aide hors de propos. */}
+      <Text testID="annonce-recherche" accessibilityLiveRegion="polite" style={HORS_ECRAN}>
+        {tropCourt ? "Tapez au moins 2 caractères." : total > 0 && filtre.trim() ? `${total} résultat${total > 1 ? "s" : ""} pour « ${filtre.trim()} ».` : ""}
+      </Text>
+      {tropCourt ? <Text style={TYPO.note} testID="trop-court">Tapez au moins 2 caractères.</Text> : null}
+      {sommaire.length > 1 ? (
+        <View testID="sommaire-recherche" style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 3 }}>
+          {sommaire.map(([t, n]) => (
+            <Pressable key={t} onPress={() => allerA(t)} accessibilityRole="button" accessibilityLabel={`${t.split(" ")[0]} (${n}) : aller au groupe`}
+              style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+              <Text style={TYPO.lien}>{`${t.split(" ")[0]} (${n})`}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
       {resultats !== null && rien && !tousCharges ? (
         <Text style={TYPO.note} accessibilityLiveRegion="polite" testID="recherche-en-cours">Recherche…</Text>
       ) : null}
@@ -439,5 +511,6 @@ export default function Recherche() {
       ) : null}
       <LiensTextes />
     </ScrollView>
+    </GroupesCtx.Provider>
   );
 }

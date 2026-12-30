@@ -51,6 +51,10 @@ Toute citation est la bienvenue. Merci d'indiquer « Repère », l'adresse reper
 
 Pour un chiffre, citez aussi son producteur : son nom est écrit à côté.
 
+Donnez aussi l'adresse de la page et le jour où vous l'avez consultée : une page de Repère change à chaque collecte, et Repère ne garde pas encore d'archive de ses pages.
+
+Exemple : Repère, « Budget » de Melun (Seine-et-Marne), https://repere-enq.pages.dev/finances#melun, consulté le 29 décembre 2026. Source du chiffre : OFGL, comptes 2025.
+
 ## Les licences
 
 Textes éditoriaux : CC BY-SA 4.0 (attribution + partage à l'identique). Données : leur licence d'origine, indiquée sur chaque source.

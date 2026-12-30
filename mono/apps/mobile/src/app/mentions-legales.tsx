@@ -17,13 +17,13 @@ import { useTheme } from "../lib/themeChoix";
 const CONTACT = "repere0@protonmail.com";
 
 /* Les hébergeurs (relevé le 17/11/2026, sources dans docs/mentions-legales.md). 23/11/2026 (audit C7) : l'application
-   web lit ses données sur son propre hôte (connect-src 'self', /data), donc Cloudflare ; sur téléphone, elle les lit sur Netlify
-   (lib/donnees.ts, PRODUCTION), qui publie aussi le site compagnon. Cloudflare : ses conditions publiées.
+   web lit ses données sur son propre hôte (connect-src 'self', /data), donc Cloudflare ; depuis le 29/12/2026, le téléphone aussi
+   (lib/donnees.ts, PRODUCTION). Netlify ne sert plus que le site compagnon. Cloudflare : ses conditions publiées.
    Netlify : adresse de son contrat-cadre, téléphone relevé sur une page de mentions d'un autre site.
    23/11/2026 (porteur) : Vercel retiré, plus rien n'y est servi. */
 const HEBERGEURS = [
-  { role: "Application web et données qu'elle lit", nom: "Cloudflare, Inc.", adresse: "101 Townsend Street, San Francisco, CA 94107, États-Unis", tel: "+1 650 319 8930" },
-  { role: "Site web compagnon, et données lues par l'application sur téléphone", nom: "Netlify, Inc.", adresse: "101 2nd Street, suite 575, San Francisco, CA 94105, États-Unis", tel: "+1 415 691 1573" },
+  { role: "Application, sur le web et sur téléphone, et données qu'elle lit", nom: "Cloudflare, Inc.", adresse: "101 Townsend Street, San Francisco, CA 94107, États-Unis", tel: "+1 650 319 8930" },
+  { role: "Site web compagnon", nom: "Netlify, Inc.", adresse: "101 2nd Street, suite 575, San Francisco, CA 94105, États-Unis", tel: "+1 415 691 1573" },
 ];
 
 export default function MentionsLegales() {
@@ -31,7 +31,7 @@ export default function MentionsLegales() {
   useTheme();
   const bas = useBasSur();
   return (
-    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, maxWidth: 880, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Mentions légales" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Mentions légales</Text>
       <Text style={TYPO.corps}>Version du 29/12/2026.</Text>

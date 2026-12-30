@@ -49,7 +49,8 @@ export function Page({ children, sansDate = false, colonnes = true }: { children
   return (
     /* 01/12/2026 (UX-21) : le contenu de l'écran est le repère `main` (web : role="main", atteint par « Aller au contenu »). */
     <ScrollView {...MARQUE_DEFILEMENT} role="main" style={{ backgroundColor: couleurs.sol }} contentContainerStyle={[s.page, bureau && { maxWidth: 1600, paddingHorizontal: PAS * 12 }, tablette && { maxWidth: LARGEUR_TABLETTE, paddingHorizontal: PAS * 8 }, { paddingTop: sansDate ? PAS * 4 : PAS * 6, paddingBottom: marges.bottom + PAS * 6 + onglets }]}>
-      {sansDate ? null : <DatePublication flottant />}
+      {/* 30/12/2026 : la date suit la marge de la page (48 px ordinateur, 32 px tablette, 16 px téléphone), au bord du titre. */}
+      {sansDate ? null : <DatePublication flottant marge={bureau ? PAS * 12 : tablette ? PAS * 8 : PAS * 4} />}
       <BandeauFraicheur />
       {/* 23/11/2026 (ADR 0012) : arrivé par un lien, sans prénom, le lecteur lit d'abord ; le bandeau propose la suite. */}
       <BandeauDecouverte />
@@ -98,16 +99,18 @@ export function AvecDonnees({ rendu }: { rendu: (r: Extract<EtatCommune, { pret:
   if (!choix && restauration === "echec") {
     return (
       <View style={[s.page, { paddingTop: PAS * 6 }]}>
-        <Vide panne icone="location-outline" titre="Repère n'a pas pu retrouver votre commune." corps="La liste des communes n'a pas pu être chargée. Vérifiez votre connexion, puis réessayez."
+        <Vide principal panne icone="location-outline" titre="Repère n'a pas pu retrouver votre commune." corps="La liste des communes n'a pas pu être chargée. Vérifiez votre connexion, puis réessayez."
           action="Réessayer" onAction={relancer} />
         <Bouton texte="Choisir une autre commune" onPress={() => router.replace("/")} discret />
       </View>
     );
   }
+  /* 29/12/2026 : sans commune (ou sans liste des communes), la page n'a pas d'autre titre ; « principal » en fait le titre de niveau 1
+     (WCAG 1.3.1, 2.4.6 : un lecteur d'écran qui saute de titre en titre ne tombait sur rien). */
   if (!choix) {
     return (
       <View style={[s.page, { paddingTop: PAS * 6 }]}>
-        <Vide icone="location-outline" titre="Aucune commune n'est choisie." corps="Revenez à l'accueil et tapez le nom de votre commune."
+        <Vide principal icone="location-outline" titre="Aucune commune n'est choisie." corps="Revenez à l'accueil et tapez le nom de votre commune."
           action="Revenir à l'accueil" onAction={() => router.replace("/")} />
       </View>
     );

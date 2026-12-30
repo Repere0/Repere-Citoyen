@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { GLOSSAIRE, SIGLES_POLITIQUES, correspond, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
+import { GLOSSAIRE, SIGLES_POLITIQUES, correspond, dateCourte, dateFr, definition, departementDe, motsCible, motsRecherche, jourParis, parHabitant, repartitionDepenses, titreLisible } from "@repere/core";
 import { chargerCatalogueScrutins } from "../../lib/donnees";
 import { useCommuneChoisie } from "../../lib/useCommune";
 import { useCouleurVote } from "../../lib/couleur-vote";
@@ -133,7 +133,8 @@ function DerniersVotes() {
                 {/* 27/12/2026 (porteur) : jamais un titre coupé sans « Lire tout ». Il s'écrit en entier ; trois votes au lieu de quatre. */}
                 <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{x.dl || titreLisible(x.t)}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 3 }}>
-                  <Text style={[TYPO.micro, { width: 84, fontVariant: ["tabular-nums"] }]}>{x.d.split("-").reverse().join("/")}</Text>
+                  {/* 29/12/2026 : « 24 nov. 2026 », comme les autres dates courtes de l'application, plus « 24/11/2026 ». */}
+                  <Text style={[TYPO.micro, { width: 96, fontVariant: ["tabular-nums"] }]}>{dateCourte(x.d)}</Text>
                   <View style={{ flex: 1, flexDirection: "row", height: 6, borderRadius: 3, overflow: "hidden", gap: 2 }}>
                     {[COULEUR.p, COULEUR.c, COULEUR.a].map((c, i) => parts[i] ? <View key={i} style={{ flex: parts[i] / total, backgroundColor: c }} /> : null)}
                   </View>
@@ -329,7 +330,7 @@ export function CarteIdf({ communes, ouvrir }: { communes: [string, string, ...u
           ))}
         </View>
         <View style={{ flexGrow: 2, flexBasis: 0, minWidth: 260, gap: PAS * 2 }}>
-          <TextInput testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
+          <TextInput autoComplete="off" inputMode="search" returnKeyType="search" testID="idf-recherche" value={saisie} onChangeText={t => { setSaisie(t); setNb(COMMUNES_VISIBLES); }}
             placeholder={dep ? `Une commune en ${NOMS_DEP[dep]}` : "Le nom de votre commune"} placeholderTextColor={couleurs.sourd}
             accessibilityLabel={dep ? `Chercher une commune en ${NOMS_DEP[dep]}` : "Chercher une commune d'Île-de-France"}
             style={[TYPO.corps, { minHeight: CIBLE, paddingHorizontal: PAS * 3, borderRadius: RAYON.bloc, borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />

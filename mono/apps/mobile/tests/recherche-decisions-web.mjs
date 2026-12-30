@@ -42,13 +42,13 @@ for (const [plateforme, W, H, mobile] of [["téléphone", 390, 844, true], ["ord
     if (process.env.DEBUG) console.log(t.slice(0, 900));
     const nom = commune === "94016" ? "Cachan" : "Melun";
     if (attendues) {
-      verifier(/Délibérations de Cachan · 1/i.test(t), `${plateforme}, ${nom} : section « Délibérations de Cachan · 1 »`);
+      verifier(/Délibérations de Cachan \(1\)/i.test(t), `${plateforme}, ${nom} : section « Délibérations de Cachan (1) »`);
       verifier(t.includes("école élémentaire Paul-Doumer"), `${plateforme}, ${nom} : la délibération sur l'école est listée`);
       verifier(!t.includes("Villejuif"), `${plateforme}, ${nom} : aucune délibération d'une autre commune (Villejuif)`);
     } else {
       verifier(/Les délibérations de Melun ne sont pas disponibles dans Repère/.test(t), `${plateforme}, ${nom} : l'absence de délibérations est dite`);
     }
-    verifier(/Questions écrites · 1/i.test(t) && t.includes("écoles rurales"), `${plateforme}, ${nom} : section « Questions écrites · 1 » avec la question sur les écoles`);
+    verifier(/Questions écrites \(1\)/i.test(t) && t.includes("écoles rurales"), `${plateforme}, ${nom} : section « Questions écrites (1) » avec la question sur les écoles`);
     verifier(!t.includes("Déserts médicaux"), `${plateforme}, ${nom} : une question sans le mot ne sort pas`);
     if (CAP) { await page.setViewportSize({ width: W, height: Math.max(H, 1400) }); await page.waitForTimeout(400); await page.screenshot({ path: `${CAP}/recherche-ecole-${nom}-${W}.png` }); }
     await ctx.close();

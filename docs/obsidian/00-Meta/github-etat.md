@@ -9,10 +9,8 @@ genere: true
 
 ### PR ouvertes
 
+- [#349](https://github.com/Repere0/Repere-Citoyen/pull/349) Collecte : les portraits des sénateurs survivent à une coupure de Wikidata
 - [#344](https://github.com/Repere0/Repere-Citoyen/pull/344) Essai : en-têtes de sécurité et redirections mesurés en production (S1, S4) (brouillon)
-- [#339](https://github.com/Repere0/Repere-Citoyen/pull/339) Collecte bloquée depuis #333 : refaire le découpage du RNE
-- [#334](https://github.com/Repere0/Repere-Citoyen/pull/334) Schémas exécutables : aucune donnée malformée n'est publiée (P0, après le gel) (brouillon)
-- [#324](https://github.com/Repere0/Repere-Citoyen/pull/324) ci: bump the actions group with 2 updates
 
 ### Issues ouvertes
 
@@ -30,19 +28,19 @@ genere: true
 
 ### 15 derniers commits de main
 
-- [`967ed7c`](https://github.com/Repere0/Repere-Citoyen/commit/967ed7cf286285c4924f0bfb94043b7f2f9be90b) 2026-12-29 — Merge pull request #345 from Repere0/feat/kit-media
-- [`effba91`](https://github.com/Repere0/Repere-Citoyen/commit/effba91330c0fa0f196ab66f7ddb80e91a38f180) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`986eb8d`](https://github.com/Repere0/Repere-Citoyen/commit/986eb8d8b581a461bf483fbce90a50055372dfab) 2026-12-29 — Collecte du 29/12/2026
-- [`c138de2`](https://github.com/Repere0/Repere-Citoyen/commit/c138de2f0c02e51c52e392e7e6e6e4d9b014f5f0) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`326f457`](https://github.com/Repere0/Repere-Citoyen/commit/326f4570a7f56644ab5e05f6cd4671031b3fe416) 2026-12-29 — Merge pull request #348 from Repere0/accessibilite/evitement-ordinateur
-- [`ef46a3e`](https://github.com/Repere0/Repere-Citoyen/commit/ef46a3ede922797ceee7251d11bf7d883103834b) 2026-12-29 — Merge remote-tracking branch 'origin/main' into accessibilite/evitement-ordinateur
-- [`5fd1331`](https://github.com/Repere0/Repere-Citoyen/commit/5fd133184601d5f4f5512792b464342b36b35e17) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`5c82e84`](https://github.com/Repere0/Repere-Citoyen/commit/5c82e845ddd7bb0c3963c0ee5fa79d4987e5c2b5) 2026-12-29 — Merge pull request #346 from Repere0/accessibilite/noms-visibles
-- [`39acf03`](https://github.com/Repere0/Repere-Citoyen/commit/39acf03ea7c7246a9a5cdbdae745d7a817117de1) 2026-12-29 — Coffre Obsidian : synchro du 29/12/2026
-- [`897c59e`](https://github.com/Repere0/Repere-Citoyen/commit/897c59e105a731ee05932b5274f649ae888b10e5) 2026-12-29 — Merge pull request #347 from Repere0/securite/hsts
-- [`5aba242`](https://github.com/Repere0/Repere-Citoyen/commit/5aba2423936c4aa560c71082245cf65cfc901ec7) 2026-12-29 — Accessibilité (WCAG 2.4.1) : « Aller au contenu » premier arrêt du clavier sur l'ordinateur
-- [`6a7f63a`](https://github.com/Repere0/Repere-Citoyen/commit/6a7f63a2c9b7ee09e7ebd8fc6c06374faa3f63f2) 2026-12-29 — Licence des textes : CC BY-SA 4.0, écrite dans le kit, les mentions légales et « À propos »
-- [`f61a895`](https://github.com/Repere0/Repere-Citoyen/commit/f61a895c7dc8c02547102faeb2527f03b59a6929) 2026-12-29 — Merge branch 'main' of https://github.com/Repere0/repere-citoyen into feat/kit-media
-- [`2febbe3`](https://github.com/Repere0/Repere-Citoyen/commit/2febbe378c2ada87d75eacf8ef287782c33aeec5) 2026-12-29 — Kit média : la liste des sources s'ouvre sans commune choisie
-- [`dffa4c1`](https://github.com/Repere0/Repere-Citoyen/commit/dffa4c1b5bd87b001b178c175567f10682892394) 2026-12-29 — Sécurité : HSTS sur toutes les réponses (S1)
+- [`a878e17`](https://github.com/Repere0/Repere-Citoyen/commit/a878e17d7ec464e002eab1756d760e81037ddff7) 2026-12-30 — Merge pull request #388 from Repere0/fix/pages-legales-colonne
+- [`ac65f3d`](https://github.com/Repere0/Repere-Citoyen/commit/ac65f3d810698ec9b3d2bae2e36ad49746986d24) 2026-12-30 — Confidentialité et mentions légales : colonne de lecture de 880 px sur ordinateur
+- [`3031b12`](https://github.com/Repere0/Repere-Citoyen/commit/3031b12ffd724e0049a895d2e271b2211918d476) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
+- [`14d28c4`](https://github.com/Repere0/Repere-Citoyen/commit/14d28c43249076bbb288b3a3cb55711e7b5d5e26) 2026-12-30 — Merge pull request #387 from Repere0/fix/date-publication-alignee
+- [`802d87a`](https://github.com/Repere0/Repere-Citoyen/commit/802d87a7aa07be7aac3db187a93383afc3f42695) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
+- [`5dc432b`](https://github.com/Repere0/Repere-Citoyen/commit/5dc432b3a2775a4d64831f2fc671c9b79bb0960d) 2026-12-30 — Merge pull request #385 from Repere0/elus/largeur-bureau
+- [`9b29370`](https://github.com/Repere0/Repere-Citoyen/commit/9b29370557ead6726a7dfcb1d7069d3f70472b43) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
+- [`bfc3b33`](https://github.com/Repere0/Repere-Citoyen/commit/bfc3b33d779c8157b902e98ec55f95fb2a2e3d54) 2026-12-30 — Merge pull request #386 from Repere0/docs/backlog-gitignore
+- [`5034695`](https://github.com/Repere0/Repere-Citoyen/commit/5034695a5099e24e99e2416c00604c4779ea65c2) 2026-12-30 — Date de publication alignée sur le bord du titre (tablette, ordinateur)
+- [`d5871f1`](https://github.com/Repere0/Repere-Citoyen/commit/d5871f1a2865b9a3ed77c0f096cf50daaf3a4722) 2026-12-30 — Backlog : motif elus-* du .gitignore qui ignore des tests (porteur, 30/12) ; scrutin inexistant déjà géré
+- [`7088cc8`](https://github.com/Repere0/Repere-Citoyen/commit/7088cc84a09f479e32b1d1e8175e2e4b86b228e4) 2026-12-30 — Élus sur ordinateur : une colonne de lecture centrée (880 px au plus)
+- [`99d6779`](https://github.com/Repere0/Repere-Citoyen/commit/99d67792f959f89e08a1139d110c564ab09673f2) 2026-12-30 — Coffre Obsidian : synchro du 30/12/2026
+- [`6c605f9`](https://github.com/Repere0/Repere-Citoyen/commit/6c605f950c410d5cb2e460c1cb2d8fdd0f579e93) 2026-12-30 — Merge pull request #384 from Repere0/recherche/liens-visibles
+- [`d0f2bf8`](https://github.com/Repere0/Repere-Citoyen/commit/d0f2bf8de681ba6c0ba66c9046b24e71a6151184) 2026-12-30 — Calendrier sur ordinateur : la zone 3 en un seul bloc, titre et rendez-vous ensemble
+- [`3b6b3c4`](https://github.com/Repere0/Repere-Citoyen/commit/3b6b3c44e10861ebe632caf702f0db58455e691a) 2026-12-30 — Recherche et Calendrier : liens qui se lisent comme des liens, phrase du Parlement à sa place
 

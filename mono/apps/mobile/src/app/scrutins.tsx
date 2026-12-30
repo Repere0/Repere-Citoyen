@@ -421,7 +421,7 @@ export default function Scrutins() {
                 <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>
               </View> : <Text style={TYPO.micro}>{index.source.producteur_affiche}, relevé du {dateFr(index.source.releve_le)}</Text>}
 
-            <TextInput
+            <TextInput autoComplete="off" inputMode="search" returnKeyType="search"
               value={recherche}
               onChangeText={setRecherche}
               placeholder="Rechercher un scrutin ou un texte"
@@ -545,7 +545,7 @@ export default function Scrutins() {
   ) : (
     <View style={{ gap: PAS * 3 }}>
       <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
-      <TextInput value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
+      <TextInput autoComplete="off" inputMode="search" returnKeyType="search" value={qagRecherche} onChangeText={setQagRecherche} placeholder="Rechercher un député ou un ministère"
         placeholderTextColor={couleurs.sourd} accessibilityLabel="Rechercher une question au Gouvernement" style={[s.recherche, { borderWidth: 1, borderColor: TRAIT_FORT, color: couleurs.encre }]} />
       <Text style={TYPO.etiquette}>{qagRecherche ? `${qagVisibles.length} résultat${qagVisibles.length > 1 ? "s" : ""}` : "Questions récentes"}</Text>
       {qagVisibles.map(x => {
@@ -719,7 +719,7 @@ export default function Scrutins() {
               <ReleveAncien quoi="Questions au Gouvernement" date={qagIndex.source.releve_le} />
             </View>
 
-            <TextInput
+            <TextInput autoComplete="off" inputMode="search" returnKeyType="search"
               value={qagRecherche}
               onChangeText={setQagRecherche}
               placeholder="Rechercher un député ou un ministère"
@@ -801,7 +801,9 @@ export default function Scrutins() {
 const s = feuille(() => StyleSheet.create({
   intro: { gap: PAS, paddingTop: PAS * 2 },
   onglets: { flexDirection: "row", backgroundColor: couleurs.voile, borderRadius: RAYON.pastille, padding: 4 },
-  onglet: { minHeight: CIBLE, flex: 1, borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 2 },
+  /* 29/12/2026 : à 320 px, trois tiers égaux coupaient « Votes publics » (90 px de texte, 77 de place) en « Votes pu… ».
+     Chaque onglet part de la largeur de son texte, puis la place restante se partage. */
+  onglet: { minHeight: CIBLE, flexGrow: 1, flexShrink: 1, flexBasis: "auto", borderRadius: RAYON.pastille, alignItems: "center", justifyContent: "center", paddingHorizontal: PAS * 2 },
   ongletActif: { backgroundColor: couleurs.encre, ...OMBRE },
   ongletTexte: { fontFamily: POLICE.texteMoyen, fontSize: 14, lineHeight: 18, color: couleurs.sourd, textAlign: "center" },
   ongletTexteActif: { color: couleurs.sol },

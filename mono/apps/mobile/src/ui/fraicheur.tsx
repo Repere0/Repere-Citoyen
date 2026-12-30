@@ -54,7 +54,7 @@ export function BandeauFraicheur() {
 /* « flottant » : la ligne se pose dans la marge haute de Page (16 px), sans repousser
    le contenu. Les réponses d'abord doivent tenir dans le premier écran à 390 x 844 :
    une ligne en flux les faisait passer de 839 à 877 px (parcours navigateur). */
-export function DatePublication({ flottant = false, compact = false, badge = false }: { flottant?: boolean; compact?: boolean; badge?: boolean }) {
+export function DatePublication({ flottant = false, compact = false, badge = false, marge = PAS * 4 }: { flottant?: boolean; compact?: boolean; badge?: boolean; marge?: number }) {
   const [e, setE] = useState(etatFraicheur());
   useEffect(() => {
     const desabonner = surFraicheur(setE);
@@ -63,7 +63,7 @@ export function DatePublication({ flottant = false, compact = false, badge = fal
   const jour = e.generation ? String(e.generation).slice(0, 10) : "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return null;
   const style = flottant
-    ? { position: "absolute" as const, top: 0, left: PAS * 4, right: PAS * 4, fontSize: 12, lineHeight: 16, color: couleurs.sourd }
+    ? { position: "absolute" as const, top: 0, left: marge, right: marge, fontSize: 12, lineHeight: 16, color: couleurs.sourd }
     : compact ? TYPO.micro : [TYPO.micro, { marginBottom: PAS * 2 }];
   /* Polish (25/11/2026) : à côté du logo de l'accueil, la phrase courte tient sur deux lignes. */
   /* 01/12/2026 (méga-bench UX v2, UX-37) : une seule formule pour la même date, celle de l'accueil d'une commune
@@ -96,7 +96,7 @@ export function DateDonnee({ quoi, date, url, testID, avant }: { quoi: string; d
   const lienSource = <Ionicons name="information-circle-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />;
   return (
     <Pressable testID={testID} onPress={ouvrir} accessibilityRole="link"
-      accessibilityLabel={`${quoi} du ${dateFr(jour)}, ${ilYa(age)}. ${url ? "Ouvrir la source, site externe" : "Voir les sources"}`}
+      accessibilityLabel={`${quoi} du ${dateFr(jour)}${age > 0 ? `, ${ilYa(age)}` : ""}. ${url ? "Ouvrir la source, site externe" : "Voir les sources"}`}
       /* 45 px : la regle du projet (44) plus un pixel, car le navigateur a mesure 43,99999 px
          (arrondi sous-pixel) ; et non CIBLE (48) : trois pixels qui
          gardent la troisieme reponse d'Aujourd'hui dans le premier ecran a 390 x 844. */
@@ -113,8 +113,9 @@ export function DateDonnee({ quoi, date, url, testID, avant }: { quoi: string; d
          ligne), pour garder la réponse héros d'Aujourd'hui dans le premier écran (parcours-web, 390 x 844). */}
       <View style={{ flexDirection: "row", alignItems: "center", columnGap: PAS * 2 }}>
         <Text style={{ fontSize: 14, lineHeight: 19, color: couleurs.sourd, flexShrink: 1 }}>
-          {/* Insécables autour du point (26/11/2026) : « · aujourd'hui » ne finit plus seul en bout de ligne. */}
-          {quoi} du {dateFr(jour)}{"\u00a0·\u00a0"}{ilYa(age)}
+          {/* Insécables autour du point (26/11/2026). 29/12/2026 (porteur) : « Relevé du 29 décembre · aujourd'hui » disait deux
+              fois la même chose ; le jour même, la date suffit. L'âge s'écrit dès le lendemain (invariant 9). */}
+          {quoi} du {dateFr(jour)}{age > 0 ? `\u00a0·\u00a0${ilYa(age)}` : ""}
         </Text>
         {avant ? null : lienSource}
       </View>

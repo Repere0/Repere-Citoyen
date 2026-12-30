@@ -6,7 +6,7 @@
  * chaque fichier en mémoire pour la session. */
 import { chargerComptesRegions, chargerDeputes, chargerElusRegion, chargerIndex, ETATS } from "./donnees";
 import type { Fiche } from "../types/annuaire";
-import { fonctionDepute, departementDeIndex, nomPropre } from "@repere/core";
+import { fonctionDepute, departementDeIndex, nomPropre, rangFonction } from "@repere/core";
 
 /* Les 14 régions dont l'exécutif est publié : les fichiers de data/elus-regions/. */
 export const REGIONS = ["01", "04", "11", "24", "27", "28", "32", "44", "52", "53", "75", "76", "84", "93"];
@@ -15,6 +15,7 @@ type Depute = { prenom: string; nom: string; dateDebut?: string; acteurRef?: str
 type Source = { producteur?: string; licence?: string; releve_le?: string; maj?: string; url?: string };
 type Index = { departements: { code: string; nom?: string }[] };
 type FichierDeputes = { source?: Source; deputes?: Record<string, Depute> };
+export const ordinal = (f: string | undefined | null) => rangFonction(f); /* 30/12/2026 : la règle est dans core (langue.js) */
 type FichierRegion = { code: string; elus?: { nom: string; fonction: string; debut?: string }[]; source?: Source };
 
 const rang = (circo: string) => (Number(circo) === 1 ? "1re" : `${Number(circo)}e`);
@@ -46,7 +47,7 @@ export function construire(
     if (!r || !r.elus) continue;
     const src = r.source || {};
     r.elus.forEach((e, i) => liste.push({
-      id: `reg-${r.code}-${i}`, nom: e.nom, fonction: e.fonction || "Conseiller(ère) régional(e)", lieu: `Région ${noms[r.code] || r.code}`,
+      id: `reg-${r.code}-${i}`, nom: e.nom, fonction: ordinal(e.fonction) || "Conseiller(ère) régional(e)", lieu: `Région ${noms[r.code] || r.code}`,
       depuis: e.debut || "", producteur: src.producteur || "", licence: src.licence || "", maj: src.maj || "", url: src.url || "",
     }));
   }
@@ -91,7 +92,7 @@ export function fichesDuDepartement(paquet: PaquetDepartement | null, nomDeparte
   const maires = Object.entries(paquet.communes).flatMap(([insee, c]) => (c.maire && c.maire.nom
     ? [{ ...commun, id: `mai-${insee}`, nom: nomPropre(c.maire.nom), fonction: c.maire.fonction || "Maire", lieu: c.nom, depuis: c.maire.debut || "", maj: src.maires_maj || src.maj || "" }] : []));
   const conseil = (Array.isArray(paquet.conseil_departemental) ? paquet.conseil_departemental : []).flatMap((e, i) => (e && e.nom
-    ? [{ ...commun, id: `cd-${paquet.d}-${i}`, nom: nomPropre(e.nom), fonction: e.fonction || "Conseil départemental",
+    ? [{ ...commun, id: `cd-${paquet.d}-${i}`, nom: nomPropre(e.nom), fonction: ordinal(e.fonction) || "Conseil départemental",
         lieu: [nomDepartement, e.canton != null && paquet.cantons?.[e.canton] ? `canton : ${paquet.cantons[e.canton]}` : ""].filter(Boolean).join(", "),
         depuis: e.debut || "", maj: src.locaux?.departements_maj || src.maj || "" }] : []));
   return [...maires, ...conseil].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));

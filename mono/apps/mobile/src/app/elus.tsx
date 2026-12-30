@@ -113,6 +113,8 @@ function VosElus({ fiches }: { fiches: Fiche[] }) {
   );
 }
 
+const LARGEUR_LECTURE = 880;
+
 export default function Elus() {
   /* P0 du 09/12/2026 : l'écran s'abonne au thème ; sans cela, la bascule clair / sombre ne le redessinait pas. */
   useTheme();
@@ -170,7 +172,9 @@ export default function Elus() {
         initialNumToRender={20}
         maxToRenderPerBatch={20}
         windowSize={10}
-        contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 2 }}
+        /* 30/12/2026 : sur ordinateur, la liste prenait toute la largeur (champ de recherche de 1 250 px, lignes illisibles) ;
+           une colonne de lecture centrée, comme les autres écrans à une colonne. */
+        contentContainerStyle={[{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 2 }, { maxWidth: LARGEUR_LECTURE, width: "100%", alignSelf: "center" }]}
         ListHeaderComponent={
           <View style={{ gap: PAS * 3 }}>
             <DatePublication />
@@ -179,7 +183,7 @@ export default function Elus() {
             <View {...({ dataSet: { champ: "1" } } as object)} style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2, minHeight: CIBLE + 8, borderRadius: 999, borderWidth: 1.5,
               borderColor: TRAIT_FORT, backgroundColor: couleurs.carte, paddingLeft: PAS * 4 }}>
               <Loupe couleur={couleurs.sourd} />
-              <TextInput value={filtre} onChangeText={setFiltre} placeholder="Nom, département ou fonction"
+              <TextInput autoComplete="off" inputMode="search" value={filtre} onChangeText={setFiltre} placeholder="Nom, département ou fonction"
                 placeholderTextColor={couleurs.sourd} autoCorrect={false} autoCapitalize="none" returnKeyType="search"
                 accessibilityLabel="Chercher un élu : nom, département ou fonction"
                 style={{ flex: 1, minHeight: CIBLE + 8, paddingHorizontal: PAS * 2, fontSize: 16, color: couleurs.encre }} />

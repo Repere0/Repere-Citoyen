@@ -1,6 +1,7 @@
 /* LES CANDIDATS (porteur, 25/12/2026, ADR 0038). Avant la liste officielle : les candidatures déclarées, liste non officielle, même ligne pour tous.
  * Dès que la liste du Conseil constitutionnel est saisie et complète (@repere/core, lireCandidatsOfficiels), la page montre la liste officielle et
  * ses parrainages ; les déclarations restent derrière un bouton. Ni programme, ni biographie, ni photo, ni site de campagne. */
+import { Precisions, TextePrecision } from "../ui/precisions";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
@@ -43,10 +44,11 @@ export default function Candidats() {
           </View>
         ) : null}
         {!liste.length || archives ? <CandidatsDeclares /> : null}
-        <View style={{ gap: PAS * 2 }}>
-          <Text style={TYPO.note}>Se déclarer ne suffit pas : un candidat doit être présenté par au moins 500 élus. Le Conseil constitutionnel vérifie ces parrainages, puis arrête la liste. Repère n'ajoute ni programme, ni biographie, ni commentaire.</Text>
+        {/* 29/12/2026 (porteur, 18 h 54) : la règle des 500 parrainages, dans une bulle. */}
+        <Precisions testID="precisions-parrainages" titre="Ce qu'il faut pour être candidat">
+          <TextePrecision>Se déclarer ne suffit pas : un candidat doit être présenté par au moins 500 élus. Le Conseil constitutionnel vérifie ces parrainages, puis arrête la liste. Repère n'ajoute ni programme, ni biographie, ni commentaire.</TextePrecision>
           <LienSortant url="https://www.conseil-constitutionnel.fr/" texte="Le site du Conseil constitutionnel" />
-        </View>
+        </Precisions>
       </View>
     </Page>
   );
