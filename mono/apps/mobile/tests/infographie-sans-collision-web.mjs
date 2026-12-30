@@ -12,13 +12,13 @@ const ok = (c, t) => { console.log((c ? "ok    " : "ECHEC ") + t); if (!c) echec
 const ex = m => ({ mediane: 1400, n: 1258, total: 1258, strates: { "20000-49999": { mediane: m, n: 131, total: 131 } } });
 const AGREGATS = { v: 1, regions: { "11": { nom: "Île-de-France", exercices: { "2021": ex(1700), "2022": ex(1760), "2023": ex(1820), "2024": ex(1860), "2025": ex(1891) } } } };
 const nav = await chromium.launch();
-for (const [largeur, mode] of [[390, "clair"], [360, "sombre"], [800, "clair"]]) { /* à 1 280 px, la page Budget n'affiche pas cette infographie (vérifié le 31/12) */
+for (const [largeur, mode] of [[390, "clair"], [360, "sombre"], [800, "clair"], [1440, "sombre"]]) {
   const ctx = await nav.newContext({ viewport: { width: largeur, height: 900 }, serviceWorkers: "block" });
   await ctx.addInitScript(m => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: m, animationsReduites: true })); localStorage.setItem("repere.departement", JSON.stringify({ d: "93", c: "93032" })); }, mode);
   await ctx.route("**/data/empreintes.json", r => r.fulfill({ status: 404, body: "" }));
   await ctx.route("**/data/agregats-regionaux.json", r => r.fulfill({ json: AGREGATS }));
   const p = await ctx.newPage();
-  await p.goto(BASE + "/finances", { waitUntil: "networkidle" });
+  await p.goto(BASE + "/finances?detail=1", { waitUntil: "networkidle" }); /* ?detail=1 : sur ordinateur, le détail du budget (comme evolution-budget-web) */
   const onglet = p.locator('[role="tab"][aria-label="Évolution"]').first();
   if (await onglet.count()) await onglet.click();
   await p.waitForSelector('[data-testid^="evolution-total-"]', { timeout: 15000 }).catch(() => {});
