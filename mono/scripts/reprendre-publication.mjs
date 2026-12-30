@@ -20,19 +20,8 @@ export const FAMILLES = {
 };
 const PUBLIEE = "https://repere-enq.pages.dev/data";
 
-/* Lecture de la publication en ligne, quatre essais espacés. Mesuré le 28/12/2026 : à 8 lectures de front, Netlify a rendu une page HTML
- * à la place de 143 fichiers sur 1 427 ; plus lentement, aucun. */
-export const lecteur = (adresse = PUBLIEE) => async function lire(c, essai = 1) {
-  try {
-    const r = await fetch(`${adresse}/${c}`, { signal: AbortSignal.timeout(30000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status} ${c}`);
-    if (/html/.test(r.headers.get("content-type") || "")) throw new Error(`page HTML à la place de ${c}`);
-    return Buffer.from(await r.arrayBuffer());
-  } catch (e) { if (essai >= 4) throw e; await new Promise(ok => setTimeout(ok, essai * 2000)); return lire(c, essai + 1); }
-};
-
-/* `ou` : les fichiers de la famille, pour une famille connue des seuls schémas (valider-donnees.mjs). */
-export async function reprendre({ famille, sortie, manifeste, lire, ou = FAMILLES[famille] }) {
+export async function reprendre({ famille, sortie, manifeste, lire }) {
+  const ou = FAMILLES[famille];
   if (!ou) throw new Error("famille inconnue : " + famille);
   const chemins = Object.keys(manifeste.fichiers || {}).filter(c => ou.some(o => (o.endsWith("/") ? c.startsWith(o) : c === o)));
   if (!chemins.includes(ou[0])) throw new Error(`${famille} : absente de la publication précédente, rien à reprendre`);
@@ -43,13 +32,20 @@ export async function reprendre({ famille, sortie, manifeste, lire, ou = FAMILLE
   for (const o of ou) fs.rmSync(path.join(sortie, o), { recursive: true, force: true });
   for (const [c, t] of Object.entries(contenus)) { fs.mkdirSync(path.dirname(path.join(sortie, c)), { recursive: true }); fs.writeFileSync(path.join(sortie, c), t); }
   const tete = JSON.parse(contenus[ou[0]].toString());
-  return { fichiers: chemins.length, releve: tete.source?.releve_le || tete.genere_le || tete.maj || null };
+  return { fichiers: chemins.length, releve: tete.source?.releve_le || tete.genere_le || null };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [famille, sortie, manifeste = "../data/empreintes-publication.json", adresse = PUBLIEE] = process.argv.slice(2);
+  const lire = async (c, essai = 1) => {
+    try {
+      const r = await fetch(`${adresse}/${c}`, { signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status} ${c}`);
+      return Buffer.from(await r.arrayBuffer());
+    } catch (e) { if (essai < 3) return lire(c, essai + 1); throw e; }
+  };
   try {
-    const r = await reprendre({ famille, sortie, manifeste: JSON.parse(fs.readFileSync(manifeste, "utf8")), lire: lecteur(adresse) });
+    const r = await reprendre({ famille, sortie, manifeste: JSON.parse(fs.readFileSync(manifeste, "utf8")), lire });
     console.log(`${famille} : version précédente gardée, ${r.fichiers} fichier(s), relevé du ${r.releve}`);
   } catch (e) { console.error(String(e.message || e)); process.exitCode = 1; }
 }
