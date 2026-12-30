@@ -92,7 +92,11 @@ const ENREGISTRE = "<script>if('serviceWorker' in navigator){window.addEventList
    racine (_layout.tsx : « clair » ou « sombre » choisis, sinon le système) et, en clair, pose la classe fond-clair :
    html et body prennent le sol clair de palette.ts (#FAFAFA) avant la première peinture. Il ne transmet rien
    (invariant 2). Scripts sans « unsafe-inline » : son empreinte sha256 est ajoutée à la politique par cloudflare.mjs. */
-export const THEME_AVANT_JS = "<script>try{var r=localStorage.getItem('repere.profil'),p=r?JSON.parse(r):null,m=p?(p.mode||'clair'):'auto',s=m==='sombre'||(m!=='clair'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),d=document.documentElement;if(!s)d.classList.add('fond-clair');d.style.colorScheme=s?'dark':'light';}catch(e){}</script>";
+/* Le nom de la cle vient de src/lib/memoire.ts (CLE_PROFIL), jamais ecrit en dur : la garde de l'invariant 2
+   (tests/invariants.test.mjs) n'accepte que les identifiants CLE et CLE_PROFIL. */
+const CLE_PROFIL = (readFileSync(new URL("../src/lib/memoire.ts", import.meta.url), "utf8").match(/export const CLE_PROFIL = "([^"]+)"/) || [])[1];
+if (!CLE_PROFIL) throw new Error("pwa.mjs : CLE_PROFIL introuvable dans src/lib/memoire.ts");
+export const THEME_AVANT_JS = "<script>try{var CLE_PROFIL=" + JSON.stringify(CLE_PROFIL).replace(/"/g, "'") + ",r=localStorage.getItem(CLE_PROFIL),p=r?JSON.parse(r):null,m=p?(p.mode||'clair'):'auto',s=m==='sombre'||(m!=='clair'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),d=document.documentElement;if(!s)d.classList.add('fond-clair');d.style.colorScheme=s?'dark':'light';}catch(e){}</script>";
 const avecTheme = h => (h.includes("prefers-color-scheme: dark)').matches") ? h : h.replace(/<head>/, `<head>\n    ${THEME_AVANT_JS}`));
 
 export function injecterBalises(html, appJson) {
