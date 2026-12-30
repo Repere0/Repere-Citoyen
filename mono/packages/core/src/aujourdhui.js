@@ -13,6 +13,7 @@ import { calculerFaits } from "./faits.js";
 import { rapports, dernierExercice } from "./comptes.js";
 import { partiesParis } from "./heure-paris.js";
 import { etatVoteVide, etatVotePersonne } from "./votesVides.js";
+import { categorieReelle } from "./calendrier.js";
 
 /* LA SEMAINE AU PARLEMENT, JOUR PAR JOUR — 07/10/2026 (refonte « Aujourd'hui »).
    Sept jours a partir d'aujourd'hui (heure de Paris, comme l'agenda), et pour
@@ -53,7 +54,7 @@ export function semaineParlement({ cal, agendaAN, maintenant }) {
       const jour = String(e.debut || "").slice(0, 10);
       if (jour < premier || jour > dernier) continue;
       const j = jours.find(x => x.date === jour);
-      if (/^Séance publique$/.test(e.categorie || "")) {
+      if (/^Séance publique$/.test(categorieReelle(e) || "")) {
         j.seances++;
         j.parInstitution[inst] = (j.parInstitution[inst] || 0) + 1;
       }
@@ -157,7 +158,7 @@ export function deriverAujourdhui({ fiche, commune, dep, index, projets, cat, po
      ecrit la regle (principe P4), et les trois retenus restent dans l'ordre
      du calendrier. */
   const semaine = aVenir.filter(e => e.debut <= dansSeptJours);
-  const estSeance = e => /^Séance publique$/.test(e.categorie || "");
+  const estSeance = e => /^Séance publique$/.test(categorieReelle(e) || "");
   const cetteSemaine = [...semaine.filter(estSeance), ...semaine.filter(e => !estSeance(e))]
     .slice(0, 3)
     .sort((a, b) => (a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0));
