@@ -31,7 +31,7 @@ export default function MentionsLegales() {
   useTheme();
   const bas = useBasSur();
   return (
-    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4 }}>
+    <ScrollView role="main" {...MARQUE_DEFILEMENT} focusable style={{ flex: 1, backgroundColor: couleurs.sol }} contentContainerStyle={{ padding: PAS * 4, paddingBottom: bas, gap: PAS * 4, maxWidth: 880, width: "100%", alignSelf: "center" }}>
       <Stack.Screen options={{ title: "Mentions légales" }} />
       <Text style={TYPO.question} {...niveauTitre(1)}>Mentions légales</Text>
       <Text style={TYPO.corps}>Version du 29/12/2026.</Text>
