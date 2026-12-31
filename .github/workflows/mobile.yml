@@ -355,6 +355,7 @@ jobs:
           p apps/mobile/tests/projets-intitules-web.mjs http://localhost:8811
           # 16/12/2026 (ADR 0027) : projets aidés, aperçu remonté, titres accentués, filtres, détail dépliable.
           p apps/mobile/tests/projets-aides-web.mjs http://localhost:8811
+          p apps/mobile/tests/projets-apercu-web.mjs http://localhost:8811
           # 16/12/2026 (porteur, chantier 4.1) : en-tête de la commune compact, contexte replié.
           p apps/mobile/tests/en-tete-commune-web.mjs http://localhost:8811
           # 15/12/2026 (audit V4, R9) : le nom des onglets, tel qu'un lecteur d'écran le calcule, sans glyphe d'icône.

@@ -26,7 +26,7 @@ import { TRAIT_FORT } from "../lib/palette";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { accentsAjoutes, apercuProjets, donneesIncompletes, filtrerProjets, themeProjet, themesPresents, titreProjet, totalAides, type Projet } from "../lib/projets";
 import { Puce, Rangee } from "./puces";
-import { LienFleche } from "./liens-premium";
+import { BoutonContour } from "./liens-premium";
 import { BulleSource, PastilleSource } from "./source";
 import { PartagerCarte } from "./partage/bouton-partage";
 import { ProjetStory } from "./partage/variantes/projet.story";
@@ -54,6 +54,9 @@ function IconeTheme({ intitule, taille = 18 }: { intitule: string; taille?: numb
 export function ApercuProjets({ liste, nom, ouvrir, source }: { liste: Projet[]; nom: string; ouvrir: (index?: number) => void; source: InfoSource | null }) {
   const exemples = apercuProjets(liste, 3);
   const total = montantCourt(totalAides(liste));
+  const { width } = useWindowDimensions();
+  /* Sur 390 px : 290 px, la suivante dépasse d'environ 50 px ; jamais plus de 320. */
+  const largeurCarte = Math.min(320, Math.max(220, width - 100));
   return (
     <Carte echelon="ville" titre="Projets aidés par l'État">
       <View testID="apercu-projets" style={{ gap: PAS * 3 }}>
@@ -65,26 +68,31 @@ export function ApercuProjets({ liste, nom, ouvrir, source }: { liste: Projet[];
           </View>
           <BulleSource source={source} testID="bulle-projets" />
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: PAS * 2 }} style={{ marginHorizontal: -PAS * 2 }}>
+        {/* 31/12/2026 (porteur, capture de Gagny) : chaque carte à la hauteur de son contenu (alignItems: flex-start), la
+            barre juste sous le titre, plus de grand vide ; la largeur laisse dépasser la suivante de 48 px au moins, et
+            le défilement s'arrête sur chaque carte. */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={largeurCarte + PAS * 2} decelerationRate="fast"
+          contentContainerStyle={{ gap: PAS * 2, alignItems: "flex-start" }} style={{ marginHorizontal: -PAS * 2 }}>
           {exemples.map((p, i) => {
             const f = financementProjet(p), m = montantCourt(p.subvention);
             return (
               <Pressable key={i} testID="exemple-projet" onPress={() => ouvrir(liste.indexOf(p))} accessibilityRole="button" accessibilityLabel={`${titreProjet(p.intitule)}, ${euros(p.subvention)} de l'État en ${p.annee}. ${f && f.partPct !== null ? `${f.partPct} % du coût` : "Coût total non exploitable"}. Ouvrir la fiche`}
-                style={({ pressed }) => ({ width: 250, padding: PAS * 3, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.sol, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
+                style={({ pressed }) => ({ width: largeurCarte, padding: PAS * 3, gap: PAS * 2, borderRadius: RAYON.bloc, backgroundColor: couleurs.sol, borderWidth: 1, borderColor: couleurs.trait, ...enfonce(pressed) })}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: PAS * 2 }}>
                   <Ionicons name={themeProjet(p.intitule).icone} size={18} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
                   <Text style={[TYPO.micro, { flex: 1 }]}>{p.annee}</Text>
                   <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteGras, fontVariant: ["tabular-nums"] }]}>{m ? m.texte : euros(p.subvention)}</Text>
                 </View>
-                <Text style={[TYPO.note, { flex: 1, color: couleurs.encre }]}>{titreProjet(p.intitule)}</Text>
-                <BarrePart part={f ? f.partPct : null} />
+                <Text testID="titre-projet" style={[TYPO.note, { color: couleurs.encre }]}>{titreProjet(p.intitule)}</Text>
+                <View testID="barre-part"><BarrePart part={f ? f.partPct : null} /></View>
               </Pressable>
             );
           })}
         </ScrollView>
         {/* La ligne de la décision C11 (01/12/2026), devenue le bouton de l'aperçu. */}
-        <LienFleche texte={liste.length > 1 ? `Voir les ${liste.length} projets` : "Voir le projet"} icone="construct-outline" role="button"
-          etiquette={`Voir les ${liste.length} ${liste.length > 1 ? "projets aidés" : "projet aidé"} par l'État`} onPress={() => ouvrir()} testID="voir-projets" gras />
+        {/* 31/12/2026 (porteur) : un vrai bouton, plus une ligne discrète. */}
+        <BoutonContour texte={`Voir les ${liste.length} ${liste.length > 1 ? "projets aidés" : "projet aidé"} par l'État`}
+          court={liste.length > 1 ? `Voir les ${liste.length} projets` : "Voir le projet"} onPress={() => ouvrir()} testID="voir-projets" />
       </View>
     </Carte>
   );
