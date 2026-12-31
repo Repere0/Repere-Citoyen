@@ -305,11 +305,17 @@ export const REFLET_AVATAR = { clair: "rgba(255,255,255,0.22)", ombre: "rgba(0,0
 export const JAUGE_BUDGET_PAR_MODE = Object.freeze({
   /* 10/12/2026 (porteur, ADR 0021) : le bleu lavande des salaires devient un bronze (« zéro bleu ») ; en clair, un bronze
      plus foncé que celui du sombre, pour tenir 3:1 sur la carte de l'ordinateur (4,00:1 ; le bronze du sombre y faisait 2,97). */
-  clair: { salaires: "#8F7450", investissement: "#A3C9A8", autres: "#D3D3D3" },
+  /* 31/12/2026 (porteur, ADR 0049) : monochrome sable, trois nuances d'une même famille, plus de bronze ni de vert sauge.
+     Clair : du plus foncé au plus pâle ; 9,89:1, 3,30:1 et 1,46:1 sur la carte blanche (« autres » sous 3:1 comme l'ancien
+     gris #D3D3D3, 1,5:1 : la légende écrit chaque part). ΔE CIE76 de 21,7 et plus de toute couleur de groupe. */
+  clair: { salaires: "#4A4236", investissement: "#9C8B73", autres: "#DDD5C8" },
   /* 10/12/2026 (porteur, ADR 0021) : l'or des salaires était à ΔE 15 du jaune du groupe EPR. Bronze désaturé : ΔE 50
      et plus de toute couleur de groupe, 37 des investissements, 29 des autres, 5,4:1 sur la carte. L'exemple gris
      chaud proposé a été écarté : ΔE 8 du gris des non-inscrits et 19 seulement des investissements. */
-  sombre: { salaires: "#A68A64", investissement: "#D4D4D8", autres: "#6B6B6B" },
+  /* 31/12/2026 (ADR 0049) : sombre, du plus clair au plus foncé ; sur la carte #18181B : 14,96:1, 9,99:1 et 3,27:1 ;
+     investissements contre autres 3,06:1 (garde de l'ADR 0015 tenue). Salaires contre investissements : 1,5:1 seulement
+     (ΔE 16,9) : la légende écrite porte le sens. ΔE 21,2 et plus de toute couleur de groupe. */
+  sombre: { salaires: "#F2EBE0", investissement: "#CFC1A8", autres: "#756856" },
 });
 
 /* LE BADGE « DÉCLARATION DE CANDIDATURE » (12/11/2026, demande du porteur : badge orange). Il dit que le nom vient
