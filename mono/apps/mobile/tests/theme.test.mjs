@@ -454,3 +454,23 @@ test("ETAT.attenue : un texte atténué reste lisible, 4,5:1 au moins sur la car
   for (const [m, n] of [...Object.entries(NEUTRES_PAR_MODE), ["bureau clair", NEUTRES_BUREAU_CLAIR]])
     for (const t of ["encre", "sourd"]) assert.ok(contraste(melange(n[t], n.carte), n.carte) >= 4.5, `${m}, ${t} : ${contraste(melange(n[t], n.carte), n.carte).toFixed(2)}`);
 });
+
+/* JAUGE SABLE (porteur, 31/12/2026, ADR 0049) : en sombre, salaires et investissements ne tiennent que 1,5:1 entre eux,
+   et 3:1 y est impossible avec les gardes de l'ADR 0015 (carte -> autres -> investissements -> salaires à 3:1 chacun
+   demanderait une luminance au-delà du blanc). Décision : un séparateur entre segments, qui contraste à 3:1 au moins
+   avec chacun (WCAG 1.4.11), et la légende écrite. Garde : l'espace existe dans chaque jauge empilée, et sa couleur
+   (le voile du rail, ou la carte derrière les colonnes) tient 3:1 face aux salaires et aux investissements. */
+test("jauge du budget — un séparateur contrasté entre salaires et investissements (ADR 0049)", () => {
+  for (const m of ["clair", "sombre"]) {
+    const j = JAUGE_BUDGET_PAR_MODE[m], n = NEUTRES_PAR_MODE[m];
+    for (const [nom, fond] of [["voile", n.voile], ["carte", n.carte]]) {
+      for (const seg of ["salaires", "investissement"]) {
+        const x = contraste(j[seg], fond);
+        assert.ok(x >= 3, `${m} : séparateur ${nom} ${fond} contre ${seg} ${j[seg]} : ${x.toFixed(2)}:1`);
+      }
+    }
+  }
+  const JAUGES = [["src/ui/visuels.tsx", /flexDirection: "row", gap: 2, height: hauteur/], ["src/app/index.tsx", /barre: \{[^}]*gap: 2/],
+    ["src/ui/infographie.tsx", /flexDirection: "column-reverse", gap: 2/], ["src/ui/partage/variantes/budget.story.tsx", /height: 14, borderRadius: 7, overflow: "hidden", gap: 3/]];
+  for (const [f, motif] of JAUGES) assert.match(fs.readFileSync(path.join(RACINE, f), "utf8"), motif, `${f} : l'espace entre segments a disparu`);
+});
