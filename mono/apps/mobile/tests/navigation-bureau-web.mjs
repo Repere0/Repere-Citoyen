@@ -48,7 +48,13 @@ for (const [vue, w, h] of [["petit téléphone", 320, 640], ["téléphone", 390,
   const ctx = await nav.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
   await ctx.addInitScript(() => { localStorage.setItem("repere.profil", JSON.stringify({ prenomRepondu: true, mode: "clair", animationsReduites: true, alertes: [] })); localStorage.setItem("repere.departement", JSON.stringify({ d: "77", c: "77288" })); });
   const page = await ctx.newPage(), erreurs = []; page.on("pageerror", e => erreurs.push(e.message));
-  for (const [cle, attendu] of [["elus", u => u.pathname === "/elus"], ["an", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") !== "senat"], ["senat", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") === "senat"]]) {
+  /* 31/12/2026 (porteur, sprint final) : au téléphone, les pastilles sous la question sont retirées ; l'ordinateur les garde. */
+  if (w < 1024) {
+    await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" });
+    await page.getByTestId("qui-decide-question").or(page.getByRole("heading").first()).first().waitFor({ timeout: 15000 });
+    verifier(await page.locator("[data-testid^='acces-']").count() === 0, `${vue} : aucune pastille d'accès sous la question (décision du 31/12)`);
+  }
+  for (const [cle, attendu] of (w < 1024 ? [] : [["elus", u => u.pathname === "/elus"], ["an", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") !== "senat"], ["senat", u => u.pathname === "/scrutins" && u.searchParams.get("chambre") === "senat"]])) {
     await page.goto(BASE + "/qui-decide", { waitUntil: "networkidle" });
     const lien = page.getByTestId("acces-" + cle);
     await lien.waitFor({ timeout: 15000 });
