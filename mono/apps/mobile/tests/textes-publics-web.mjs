@@ -22,7 +22,8 @@ for (const [w, h] of [[360, 780], [1440, 900]]) {
   }
   await a("/sources"); { const l = page.locator('[data-testid="liens-textes"]:visible').last();
     for (const n of w >= 1024 ? ["Nos règles", "Corrections", "Journal des erreurs", "Accessibilité", "Financement", "Kit média"] : ["Nos règles"]) ok(await l.getByRole("link", { name: n, exact: true }).count() === 1, `${t} : pied de page, « ${n} »`);
-    const hauteur = (await l.boundingBox())?.height ?? 999; ok(hauteur <= (w >= 1024 ? 50 : 100), `${t} : les liens du pied tiennent (${Math.round(hauteur)} px)`); }
+    const hauteur = (await l.boundingBox())?.height ?? 999; /* Ordinateur : 50 px (une ligne) jusqu'au 30/12/2026 ; le porteur a demandé trois groupes nommés (pied-groupes-web), d'où 110 px au plus (100 mesurés). */
+    ok(hauteur <= (w >= 1024 ? 110 : 100), `${t} : les liens du pied tiennent (${Math.round(hauteur)} px)`); }
   /* 29/12/2026 : le kit média, ses chiffres datés, et six liens internes qui s'ouvrent. */
   for (const [nom, u] of [["Le Manifeste", "/manifeste"], ["Nos refus", "/charte-de-refus"], ["Neutralité 2027", "/neutralite-2027"], ["La couverture des données", "/donnees-etat"], ["Le journal des corrections", "/incidents"]]) {
     await a("/kit-media"); const k = page.getByTestId("texte-kit-media");
