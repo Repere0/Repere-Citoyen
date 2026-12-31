@@ -30,3 +30,16 @@ En clair, les parts vont du plus foncé au plus pâle ; en sombre, du plus clair
 - Toutes les vues qui lisent `JAUGE` changent ensemble : barre « Sur 100 € », infographie « Exercice par exercice », accueil, règles 2027.
 - CLAUDE.md et AGENTS.md : la ligne de l'invariant 7 sur la jauge est corrigée (elle citait encore les couleurs d'avant l'ADR 0021) ; l'empreinte `.claude/invariants.sha256` est rescellée dans la même PR.
 - Variante daltonienne : non nécessaire, les trois parts se distinguent par la luminance et non par la teinte.
+
+## Contraste entre segments (porteur, 31/12/2026, 11 h 27)
+
+Le porteur demandait 3:1 entre salaires et investissements en sombre (WCAG 1.4.11). C'est impossible avec les gardes
+de l'ADR 0015 : sur la carte `#18181B`, « autres » à 3:1, puis investissements à 3:1 au-dessus, puis salaires à 3:1
+au-dessus demanderaient une luminance relative de 1,55 (le blanc vaut 1). Mesuré : salaires contre investissements
+1,50:1 en sombre, 2,99:1 en clair.
+
+Décision appliquée (plan B du porteur) : un séparateur entre segments, et la légende écrite. Il existait déjà dans les
+quatre jauges empilées (2 px dans l'app, 3 px sur la carte de partage) ; il est désormais gardé. Sa couleur est le voile
+du rail (`#27272A` en sombre) ou la carte derrière les colonnes de l'évolution : en sombre, 12,58:1 face aux salaires et
+8,40:1 face aux investissements ; en clair, 9,00:1 et 3,01:1. Garde : `tests/theme.test.mjs`, « un séparateur contrasté
+entre salaires et investissements », vue rouge en retirant l'espace de `BarreSegments`.
