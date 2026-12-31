@@ -59,7 +59,7 @@ export function ApercuProjets({ liste, nom, ouvrir, source }: { liste: Projet[];
   const largeurCarte = Math.min(320, Math.max(220, width - 100));
   return (
     <Carte echelon="ville" titre="Projets aidés par l'État">
-      <View testID="apercu-projets" style={{ gap: PAS * 3 }}>
+      <View testID="apercu-projets" nativeID="apercu-projets" style={{ gap: PAS * 3 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start" }}>
           <View style={{ flex: 1, gap: 2 }}>
             {total ? <Text style={[TYPO.stat, { fontVariant: ["tabular-nums"] }]}>{total.texte}</Text> : null}

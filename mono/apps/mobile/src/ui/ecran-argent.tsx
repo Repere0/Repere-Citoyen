@@ -16,7 +16,7 @@ import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { useEffect, useState, type ReactNode } from "react";
 import { useBureau } from "../lib/bureau";
 import { Volet } from "./volet";
-import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
+import { FlatList, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { anneeDuLien } from "../lib/adresse-web";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { tendanceDepenses,
@@ -55,7 +55,7 @@ import { EtapesBudget } from "./etape-budget";
 import { nomPropre } from "@repere/core";
 import { LienFleche } from "./liens-premium";
 import { ApercuProjets, ToutesLesAides } from "./projets-aides";
-import type { Projet as ProjetLu } from "../lib/projets";
+import { totalAides, type Projet as ProjetLu } from "../lib/projets";
 
 type Rapport = { l: string; v: string; d: string };
 /* Le sigle seul ne dit rien au lecteur : nom complet d'abord, sigle entre parenthèses (nom publié par la source). */
@@ -144,6 +144,23 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
       {comparaison ? <Text testID="comparaison-strate" style={[TYPO.note, { color: couleurs.encre }]}>{comparaison}</Text> : null}
       <Depli titre="Comment c'est calculé"><Text style={TYPO.note}>{p.note}</Text></Depli>
     </View>
+  );
+}
+
+function SyntheseProjets({ liste, ouvrir }: { liste: Projet[]; ouvrir: () => void }) {
+  const total = montantCourt(totalAides(liste));
+  const texte = `Projets aidés par l'État : ${total ? `${total.texte} · ` : ""}${liste.length.toLocaleString("fr-FR")} ${liste.length > 1 ? "projets" : "projet"}`;
+  const aller = () => {
+    const cible = Platform.OS === "web" && typeof document !== "undefined" ? document.getElementById("apercu-projets") : null;
+    if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" }); else ouvrir();
+  };
+  return (
+    <Pressable testID="synthese-projets" onPress={aller} accessibilityRole="link" accessibilityLabel={`${texte} : voir le détail`}
+      style={({ pressed }) => ({ minHeight: CIBLE, flexDirection: "row", alignItems: "center", gap: PAS * 2, ...enfonce(pressed) })}>
+      <Ionicons name="construct-outline" size={18} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+      <Text style={[TYPO.note, { flex: 1, color: couleurs.encre, fontFamily: POLICE.texteMoyen }]}>{texte}</Text>
+      <Ionicons name="chevron-down" size={16} color={couleurs.sourd} accessible={false} importantForAccessibility="no" />
+    </Pressable>
   );
 }
 
@@ -246,6 +263,9 @@ export default function Argent() {
           {/* 01/12/2026 (UX-13) : l'organisme reste nommé (parcours-citoyen-web.mjs) ; son nom complet est dans la feuille de source. */}
           {anAbsent && ex ? <Text testID="annee-non-publiee" style={[TYPO.corps, { fontFamily: POLICE.texteMoyen }]}>Les comptes {anAbsent} {de(nom)} ne sont pas publiés : voici ceux de {ex.an}, les derniers publiés.</Text> : null}
 
+          {/* 31/12/2026 (porteur, sprint final, point 5, option B) : les projets aidés annoncés en tête de Budget, en une ligne
+              qui mène au bloc détaillé (sur le web, défilement jusqu'à lui ; sur téléphone, la liste complète). */}
+          {projetsEnHaut ? <SyntheseProjets liste={listeProjets} ouvrir={() => { setProjetOuvert(null); setTousProjets(true); }} /> : null}
           {/* Refonte « légère » (porteur, 09/11/2026) : les onglets en haut de l'écran. */}
           {ex && rr.length >= 2 && ch ? <Onglets etiquette="Vue du budget" valeurs={VUES} actif={vue} choisir={setVue} /> : null}
 
