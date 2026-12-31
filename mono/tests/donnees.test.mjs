@@ -286,3 +286,14 @@ test("garde — première visite hors ligne : pas de « dernière publication re
   titres.add(clientDonnees.phraseFraicheur({ etat: FRAICHEUR.PRECEDENTE, nouvelle: true, generation: "2026-11-01" }).titre);
   assert.equal(titres.size, 3, "les trois états de l'invariant 9 doivent rester distinguables");
 });
+
+/* 31/12/2026 : DatePublication lit l'état au premier rendu, puis s'abonne dans un useEffect. Une publication
+   reçue entre les deux n'était jamais annoncée : la date « Publication Repère du … » manquait (vu en CI sur
+   /dictionnaire à 1 280 px, une fois sur deux). L'abonné reçoit maintenant l'état courant dès l'abonnement. */
+test("surFraicheur : l'abonné reçoit l'état courant dès qu'il s'abonne", () => {
+  const vus = [];
+  const desabonner = surFraicheur(e => vus.push(e));
+  assert.equal(vus.length, 1, "un appel immédiat, sans attendre la prochaine annonce");
+  assert.deepEqual(vus[0], etatFraicheur());
+  desabonner();
+});
