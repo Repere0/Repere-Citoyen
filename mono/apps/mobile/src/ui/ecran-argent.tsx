@@ -463,13 +463,28 @@ export default function Argent() {
             <Vide icone="wallet-outline" titre={`Pas d'évolution calculable pour ${nom}.`} corps="Il faut deux exercices publiés qui se suivent, sur le même périmètre. Les comptes publiés ne le permettent pas ici." />
           ) : null}
           {ex && vue === "evolution" && evo && !evo.perimetreChange ? (
-            <View style={{ gap: PAS * 3 }}>
-              {[1, 0, 2].map(i => evo.lignes[i]).filter(l => l && l.m1 !== null && l.m2 !== null && variation(l.m1, l.m2)).map((l: { libelle: string; m1: number; m2: number; diff: number }) => (
-                <VariationAnnuelle key={l.libelle} libelle={l.libelle} an1={evo.an1} an2={evo.an2} pct={variation(l.m1, l.m2) as string}
-                  sens={l.m2 > l.m1 ? "hausse" : l.m2 < l.m1 ? "baisse" : "stable"}
-                  de={montantCourt(l.m1)?.texte ?? eurosArrondis(l.m1)} vers={montantCourt(l.m2)?.texte ?? eurosArrondis(l.m2)} diffTexte={diffEuros(l.diff)} />
-              ))}
-            </View>
+            /* 30/12/2026 (porteur) : la dette d'abord, en pleine largeur (la plus suivie), puis dépenses et recettes côte à côte. */
+            (() => {
+              const NOMS: Record<string, [string, string]> = { "Encours de dette": ["dette", "Dette"], "Dépenses totales": ["depenses", "Dépenses"], "Recettes totales": ["recettes", "Recettes"] };
+              const carte = (l: { libelle: string; agregat?: string; m1: number | null; m2: number | null; diff: number | null } | undefined, pleine: boolean) => {
+                if (!l || l.m1 === null || l.m2 === null || l.diff === null || !variation(l.m1, l.m2)) return null;
+                const [cle, court] = NOMS[l.agregat ?? ""] ?? [l.libelle, l.libelle];
+                const e = montantCourt(Math.abs(l.diff))?.texte ?? eurosArrondis(Math.abs(l.diff));
+                return <VariationAnnuelle key={cle} cle={cle} nom={court} an1={evo.an1} an2={evo.an2} pct={variation(l.m1, l.m2) as string} pleine={pleine}
+                  sens={l.m2 > l.m1 ? "hausse" : l.m2 < l.m1 ? "baisse" : "stable"} ecart={(l.diff > 0 ? "+" : "−") + e}
+                  de={montantCourt(l.m1)?.texte ?? eurosArrondis(l.m1)} vers={montantCourt(l.m2)?.texte ?? eurosArrondis(l.m2)} />;
+              };
+              const parNom = (n: string) => evo.lignes.find((l: { agregat?: string }) => l && l.agregat === n);
+              return (
+                <View style={{ gap: PAS * 3 }}>
+                  {carte(parNom("Encours de dette"), true)}
+                  <View style={{ flexDirection: "row", gap: PAS * 3 }}>
+                    {carte(parNom("Dépenses totales"), false)}
+                    {carte(parNom("Recettes totales"), false)}
+                  </View>
+                </View>
+              );
+            })()
           ) : null}
           {ex && vue === "evolution" && evo && !evo.perimetreChange ? (
             <Text style={TYPO.micro}>Variations entre {evo.an1} et {evo.an2} : calcul Repère, sur les montants publiés ci-dessous.</Text>
