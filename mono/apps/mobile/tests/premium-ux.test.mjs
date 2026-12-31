@@ -45,10 +45,11 @@ test("pied de page : un composant, une bordure fine au-dessus ; « Site officiel
 });
 
 /* ── 4. Finances, 5. bulle ── */
-test("Finances : « projets aidés » en ligne compacte avec une flèche", () => {
+test("Finances : « Voir les N projets » est un bouton à contour avec une flèche", () => {
   /* 16/12/2026 (porteur, chantier 1) : la ligne fléchée est devenue le bouton de l'aperçu des projets (ui/projets-aides.tsx),
-     remonté sous le chiffre héros ; Finances rend cet aperçu. */
-  assert.match(lire("src/ui/projets-aides.tsx"), /<LienFleche texte=\{liste\.length > 1 \? `Voir les \$\{liste\.length\} projets`/);
+     remonté sous le chiffre héros ; Finances rend cet aperçu. 31/12/2026 (porteur, capture de Gagny) : un vrai bouton
+     (BoutonContour, qui porte la flèche), plus une ligne discrète. */
+  assert.match(lire("src/ui/projets-aides.tsx"), /<BoutonContour texte=\{`Voir les \$\{liste\.length\}/);
   assert.match(lire("src/ui/ecran-argent.tsx"), /<ApercuProjets liste=\{listeProjets\}/);
 });
 test("bulle « Votre commune » : bouton contour avec flèche, plus de masse blanche", () => {
