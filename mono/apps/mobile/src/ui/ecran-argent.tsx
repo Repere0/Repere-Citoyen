@@ -34,7 +34,7 @@ import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Onglets } from "../ui/stitch";
 import { AvecDonnees, Page, Question, insecable } from "../ui/page";
-import { phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
+import { phraseComparaison, phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
 import { BulleSource, PastilleSource } from "../ui/source";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { PartageBudget } from "./partage/partage-budget";
@@ -131,7 +131,7 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
   const p = m ? phrasesMoyenne(nom, valeur, m, { insee, pop }) : null;
   /* 26/12/2026 (porteur) : la page s'ouvre sur UNE PHRASE, avant tout graphique : ce que la commune a dépensé, puis la médiane des communes de sa
      taille quand elle est lue. */
-  const fait = `En ${an}, ${nom} a dépensé ${valeur.toLocaleString("fr-FR")} € par habitant`;
+  const fait = `En ${an}, ${nom} : ${valeur.toLocaleString("fr-FR")} € par habitant`;
   if (!p || p.absente) return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
       <Text style={TYPO.corps}>{insecable(fait).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}.</Text>
@@ -139,15 +139,16 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
       {p && p.absente ? <Text testID="comparaison-strate" style={TYPO.note}>{p.absente}</Text> : null}
     </View>
   );
+  /* 31/12/2026 (porteur, capture de Cachan) : la phrase tenait sur 6 à 7 lignes et répétait le chiffre de la carte du
+     dessous. Deux lignes courtes : le fait, puis la médiane des communes de sa taille et l'écart, avec la mention du
+     calcul toujours visible (invariant 4, ADR 0002 : « Plus que », « Moins que », « Comme », jamais un adjectif).
+     La strate exacte, le nombre de communes et « aucune commune n'est rangée » se déplient juste dessous. */
+  const comparaison = phraseComparaison(valeur, m, { insee, pop });
   return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
-      {/* V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{p.multiple ? `, ${p.multiple}` : ` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
-        {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
-            (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
-        <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>
-      {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. 01/12/2026 (C11) : dans « Détails du calcul »,
-          avec les autres calculs de la page (NoteMediane). */}
+      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`En ${an}, ${nom} : ${valeur.toLocaleString("fr-FR")} € par habitant.`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>
+      {comparaison ? <Text style={[TYPO.note, { color: couleurs.encre }]}>{comparaison}</Text> : null}
+      <Depli titre="Comment c'est calculé"><Text style={TYPO.note}>{p.note}</Text></Depli>
     </View>
   );
 }

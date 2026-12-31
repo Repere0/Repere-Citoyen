@@ -30,9 +30,16 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
     const tout = (await page.locator("body").innerText()).replace(/\s+/g, " ");
     if (process.env.DEBUG) console.log(nom, t);
     if (nom === "Melun") {
-      verifier(/En 2025, Melun a dépensé 2 495 € par habitant, contre une médiane de 1 891 € pour les communes de 20 000 à 49 999 habitants d.Île-de-France/.test(t), `${plateforme}, ${nom} : la strate et sa médiane (« ${t.slice(0, 90)} »)`);
-      verifier(/écart \+32 %/.test(t), `${plateforme}, ${nom} : l'écart en % (2 495 € contre 1 891 €)`);
-      verifier(/comparaison factuelle : aucune commune n'est rangée/.test(t), `${plateforme}, ${nom} : la mention du calcul, visible sans déplier`);
+      /* 31/12/2026 (porteur, capture de Cachan) : la phrase d'ouverture tenait sur 6 à 7 lignes. Deux lignes courtes ; la
+         mention « calcul Repère » reste visible (invariant 4, ADR 0002) ; la strate exacte et « aucune commune n'est
+         rangée » se déplient juste dessous. */
+      const ph = (await page.getByTestId("phrase-budget").first().innerText()).replace(/\s+/g, " ");
+      verifier(/^En 2025, Melun[\s\u00a0]: 2[\s\u00a0]495[\s\u00a0]€ par habitant\./.test(ph), `${plateforme}, ${nom} : le fait, en une ligne (« ${ph.slice(0, 60)} »)`);
+      verifier(/Plus que la médiane des communes de sa taille : 1 891 €, soit \+32 % \(calcul Repère\)/.test(ph), `${plateforme}, ${nom} : la médiane, l'écart et la mention du calcul, visibles sans déplier`);
+      verifier(!/aucune commune n'est rangée/.test(ph) && !/20 000 à 49 999/.test(ph), `${plateforme}, ${nom} : le détail de méthode n'encombre plus la phrase`);
+      await page.getByTestId("phrase-budget").first().getByRole("button", { name: /Comment c.est calculé/ }).click(); await page.waitForTimeout(300);
+      const det = (await page.getByTestId("phrase-budget").first().innerText()).replace(/\s+/g, " ");
+      verifier(/aucune commune n'est rangée/.test(det) && /20 000 à 49 999/.test(det), `${plateforme}, ${nom} : la strate et la règle de neutralité, dépliées juste sous la phrase`);
     } else {
       verifier(/Paris est à la fois une commune et un département/.test(t) && !/médiane \d/.test(t), `${plateforme}, ${nom} : une phrase vraie, aucun chiffre comparé (« ${t.slice(0, 80)} »)`);
     }
