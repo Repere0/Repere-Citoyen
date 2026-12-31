@@ -23,10 +23,11 @@ genere: true
 - [#246](https://github.com/Repere0/Repere-Citoyen/issues/246) Accessibilité P4 : essais avec des personnes concernées
 - [#245](https://github.com/Repere0/Repere-Citoyen/issues/245) Page « Accessibilité » : niveau visé, limites connues, signalement (choix volontaire)
 - [#244](https://github.com/Repere0/Repere-Citoyen/issues/244) Accessibilité P4 : couleurs forcées de Windows, à essayer sur une vraie machine
-- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [OK] etat de la collecte quotidienne
+- [#3](https://github.com/Repere0/Repere-Citoyen/issues/3) [ECHEC] etat de la collecte quotidienne
 
 ### 15 derniers commits de main
 
+- [`191c8f8`](https://github.com/Repere0/Repere-Citoyen/commit/191c8f80a74728cd813945053488c321c3959e54) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`86bffcb`](https://github.com/Repere0/Repere-Citoyen/commit/86bffcbb9ea1ee9fff57e02571b64bb6244c119a) 2026-12-31 — Merge pull request #400 from Repere0/docs/gel-decembre-2026
 - [`1a1b1d7`](https://github.com/Repere0/Repere-Citoyen/commit/1a1b1d75a3d2599383bc6cdbee6723052b995b16) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`fe2c686`](https://github.com/Repere0/Repere-Citoyen/commit/fe2c6869c6dc6d540f0b5860ee074fb2d60828dc) 2026-12-31 — docs : note de gel de décembre 2026 et patch note de décembre
@@ -41,5 +42,4 @@ genere: true
 - [`96352ec`](https://github.com/Repere0/Repere-Citoyen/commit/96352ec24daf8142ee5c1cf3572979b54ba9c4d3) 2026-12-31 — [[0049-jauge-monochrome-sable|ADR 0049]] : séparateur contrasté entre segments de la jauge, gardé
 - [`0c614a3`](https://github.com/Repere0/Repere-Citoyen/commit/0c614a39a0f8f9e23d5456c89fc8725ec6c00f7d) 2026-12-31 — Garde de la palette gelée : les couleurs de l'[[0049-jauge-monochrome-sable|ADR 0049]]
 - [`10835e8`](https://github.com/Repere0/Repere-Citoyen/commit/10835e8221e184b6720724fbebf9ce61a7e69dfd) 2026-12-31 — Budget : les projets aidés annoncés en tête de page (option B)
-- [`0e8269d`](https://github.com/Repere0/Repere-Citoyen/commit/0e8269d5da18dba6fa62e44e5c6218c0385ac6cc) 2026-12-31 — [[0049-jauge-monochrome-sable|ADR 0049]] : la jauge du budget en monochrome sable (amende l'invariant 7)
 
