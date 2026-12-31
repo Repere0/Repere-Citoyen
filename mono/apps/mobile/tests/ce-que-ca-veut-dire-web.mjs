@@ -23,7 +23,7 @@ await p.getByRole("link", { name: /ouvrir dans le dictionnaire/ }).first().click
 ok(new URL(p.url()).pathname === "/dictionnaire" && /Adjoint au maire/.test(await p.locator("body").innerText()), "le lien mène à la fiche du mot");
 await p.goto(BASE + "/finances", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
 const phrase = p.getByTestId("phrase-budget"), haut = (await phrase.boundingBox())?.y ?? 9999, chiffre = (await p.getByText(/^Dépenses \d{4}$/).first().boundingBox())?.y ?? 0;
-ok(/^En \d{4}, Melun a dépensé [\d\s\u00a0\u202f]+€ par habitant/.test(await phrase.innerText().catch(() => "")) && haut < chiffre, `Budget : la phrase vient avant le chiffre (${Math.round(haut)} px, puis ${Math.round(chiffre)} px)`);
+ok(/^En \d{4}, Melun[\s\u00a0\u202f]: [\d\s\u00a0\u202f]+€ par habitant/.test(await phrase.innerText().catch(() => "")) && haut < chiffre, `Budget : la phrase vient avant le chiffre (${Math.round(haut)} px, puis ${Math.round(chiffre)} px)`);
 await nav.close();
 console.log(echecs ? `${echecs} échec(s)` : "« Ce que ça veut dire » : zéro échec");
 process.exit(echecs ? 1 : 0);

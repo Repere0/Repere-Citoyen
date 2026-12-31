@@ -34,7 +34,7 @@ import { ACCENTS, CIBLE, couleurs, PAS, POLICE, RAYON, TYPO } from "../lib/theme
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Onglets } from "../ui/stitch";
 import { AvecDonnees, Page, Question, insecable } from "../ui/page";
-import { phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
+import { phraseComparaison, phrasesMoyenne, useMoyenneDepenses } from "../lib/moyenne";
 import { BulleSource, PastilleSource } from "../ui/source";
 import { BoutonPartageTexte } from "../ui/partage/partager-texte";
 import { PartageBudget } from "./partage/partage-budget";
@@ -131,7 +131,7 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
   const p = m ? phrasesMoyenne(nom, valeur, m, { insee, pop }) : null;
   /* 26/12/2026 (porteur) : la page s'ouvre sur UNE PHRASE, avant tout graphique : ce que la commune a dépensé, puis la médiane des communes de sa
      taille quand elle est lue. */
-  const fait = `En ${an}, ${nom} a dépensé ${valeur.toLocaleString("fr-FR")} € par habitant`;
+  const fait = `En ${an}, ${nom} : ${valeur.toLocaleString("fr-FR")} € par habitant`;
   if (!p || p.absente) return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
       <Text style={TYPO.corps}>{insecable(fait).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}.</Text>
@@ -139,15 +139,16 @@ function PhraseBudget({ nom, valeur, index, dep, an, insee, pop }: { nom: string
       {p && p.absente ? <Text testID="comparaison-strate" style={TYPO.note}>{p.absente}</Text> : null}
     </View>
   );
+  /* 31/12/2026 (porteur, capture de Cachan) : la phrase tenait sur 6 à 7 lignes et répétait le chiffre de la carte du
+     dessous. Deux lignes courtes : le fait, puis la médiane des communes de sa taille et l'écart, avec la mention du
+     calcul toujours visible (invariant 4, ADR 0002 : « Plus que », « Moins que », « Comme », jamais un adjectif).
+     La strate exacte, le nombre de communes et « aucune commune n'est rangée » se déplient juste dessous. */
+  const comparaison = phraseComparaison(valeur, m, { insee, pop });
   return (
     <View testID="phrase-budget" style={{ gap: 2 }}>
-      {/* V10.1 P1-4 : la strate et sa médiane, l'écart en %, puis la mention du calcul (invariant 3). */}
-      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`${fait}, ${p.lecture}`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}{p.multiple ? `, ${p.multiple}` : ` · écart\u00a0${p.ecart.replace(" %", "\u00a0%")}`}
-        {/* La mention du calcul dans la même phrase : une ligne à part faisait passer Finances au-delà de 2 écrans
-            (Amponville, 1 705 px, CI du 15/12). L'écart signé dit déjà « au-dessus » ou « en dessous ». */}
-        <Text style={TYPO.note}>{" (calcul Repère, comparaison factuelle : aucune commune n'est rangée)."}</Text></Text>
-      {/* Audit 5 s : l'explication du calcul se deplie, elle ne s'impose pas. 01/12/2026 (C11) : dans « Détails du calcul »,
-          avec les autres calculs de la page (NoteMediane). */}
+      <Text testID="comparaison-strate" style={TYPO.corps}>{insecable(`En ${an}, ${nom} : ${valeur.toLocaleString("fr-FR")} € par habitant.`).replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ €/g, "\u00a0€")}</Text>
+      {comparaison ? <Text style={[TYPO.note, { color: couleurs.encre }]}>{comparaison}</Text> : null}
+      <Depli titre="Comment c'est calculé"><Text style={TYPO.note}>{p.note}</Text></Depli>
     </View>
   );
 }
@@ -462,13 +463,28 @@ export default function Argent() {
             <Vide icone="wallet-outline" titre={`Pas d'évolution calculable pour ${nom}.`} corps="Il faut deux exercices publiés qui se suivent, sur le même périmètre. Les comptes publiés ne le permettent pas ici." />
           ) : null}
           {ex && vue === "evolution" && evo && !evo.perimetreChange ? (
-            <View style={{ gap: PAS * 3 }}>
-              {[1, 0, 2].map(i => evo.lignes[i]).filter(l => l && l.m1 !== null && l.m2 !== null && variation(l.m1, l.m2)).map((l: { libelle: string; m1: number; m2: number; diff: number }) => (
-                <VariationAnnuelle key={l.libelle} libelle={l.libelle} an1={evo.an1} an2={evo.an2} pct={variation(l.m1, l.m2) as string}
-                  sens={l.m2 > l.m1 ? "hausse" : l.m2 < l.m1 ? "baisse" : "stable"}
-                  de={montantCourt(l.m1)?.texte ?? eurosArrondis(l.m1)} vers={montantCourt(l.m2)?.texte ?? eurosArrondis(l.m2)} diffTexte={diffEuros(l.diff)} />
-              ))}
-            </View>
+            /* 30/12/2026 (porteur) : la dette d'abord, en pleine largeur (la plus suivie), puis dépenses et recettes côte à côte. */
+            (() => {
+              const NOMS: Record<string, [string, string]> = { "Encours de dette": ["dette", "Dette"], "Dépenses totales": ["depenses", "Dépenses"], "Recettes totales": ["recettes", "Recettes"] };
+              const carte = (l: { libelle: string; agregat?: string; m1: number | null; m2: number | null; diff: number | null } | undefined, pleine: boolean) => {
+                if (!l || l.m1 === null || l.m2 === null || l.diff === null || !variation(l.m1, l.m2)) return null;
+                const [cle, court] = NOMS[l.agregat ?? ""] ?? [l.libelle, l.libelle];
+                const e = montantCourt(Math.abs(l.diff))?.texte ?? eurosArrondis(Math.abs(l.diff));
+                return <VariationAnnuelle key={cle} cle={cle} nom={court} an1={evo.an1} an2={evo.an2} pct={variation(l.m1, l.m2) as string} pleine={pleine}
+                  sens={l.m2 > l.m1 ? "hausse" : l.m2 < l.m1 ? "baisse" : "stable"} ecart={(l.diff > 0 ? "+" : "−") + e}
+                  de={montantCourt(l.m1)?.texte ?? eurosArrondis(l.m1)} vers={montantCourt(l.m2)?.texte ?? eurosArrondis(l.m2)} />;
+              };
+              const parNom = (n: string) => evo.lignes.find((l: { agregat?: string }) => l && l.agregat === n);
+              return (
+                <View style={{ gap: PAS * 3 }}>
+                  {carte(parNom("Encours de dette"), true)}
+                  <View style={{ flexDirection: "row", gap: PAS * 3 }}>
+                    {carte(parNom("Dépenses totales"), false)}
+                    {carte(parNom("Recettes totales"), false)}
+                  </View>
+                </View>
+              );
+            })()
           ) : null}
           {ex && vue === "evolution" && evo && !evo.perimetreChange ? (
             <Text style={TYPO.micro}>Variations entre {evo.an1} et {evo.an2} : calcul Repère, sur les montants publiés ci-dessous.</Text>

@@ -104,7 +104,7 @@ export function evolution(c, agregats) {
     const v1 = valeur(ex1, i), v2 = valeur(ex2, i);
     const m1 = v1 && typeof v1.m === "number" ? v1.m : null;
     const m2 = v2 && typeof v2.m === "number" ? v2.m : null;
-    return { libelle: a[1], m1, m2, diff: m1 !== null && m2 !== null ? m2 - m1 : null };
+    return { libelle: a[1], agregat: a[0], m1, m2, diff: m1 !== null && m2 !== null ? m2 - m1 : null };
   });
   return { an1, an2, p1, p2, perimetreChange, lignes };
 }

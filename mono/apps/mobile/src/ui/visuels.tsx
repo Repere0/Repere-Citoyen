@@ -204,26 +204,31 @@ export function Tendance({ pct, an1, an2, parHabitant = false }: { pct: number |
   );
 }
 
-/* « TEST DES 3 SECONDES » (retour iPhone du porteur, 11/11/2026) — une variation d'un exercice à l'autre :
-   une flèche, le pourcentage en grand, les deux montants dessous. Calcul de Repère, annoncé comme tel
-   par l'écran. NEUTRE : encre sur voile, jamais vert ni rouge. Une hausse de dépenses n'est ni bonne ni
-   mauvaise, et le rouge/vert coderait un jugement (invariant 7 ; même règle que `Tendance`). Le sens est
-   dit par la flèche ET par le mot « hausse » ou « baisse ». */
-export function VariationAnnuelle({ libelle, an1, an2, pct, sens, de, vers, diffTexte }: {
-  libelle: string; an1: string; an2: string; pct: string; sens: "hausse" | "baisse" | "stable"; de: string; vers: string; diffTexte: string;
+/* « TEST DES 3 SECONDES » (retour iPhone du porteur, 11/11/2026) — une variation d'un exercice à l'autre. Calcul de
+   Repère, annoncé comme tel par l'écran. NEUTRE : encre sur voile, jamais vert ni rouge. Une hausse de dépenses n'est
+   ni bonne ni mauvaise, et le rouge/vert coderait un jugement (invariant 7 ; même règle que `Tendance`).
+   30/12/2026 (porteur, sur capture) : « CE QU'ELLE DÉPENSE · HAUSSE » en capitales et sans antécédent, un écart en euros
+   sans dire de quoi, une flèche dans un rond qui ne disait rien. Maintenant : « Dépenses · en hausse de 8,4 % » en
+   minuscules (la flèche, discrète, répète le sens écrit en toutes lettres), le montant de l'année en grand, l'écart
+   « par rapport à » l'année d'avant. */
+export function VariationAnnuelle({ cle, nom, an1, an2, pct, sens, de, vers, ecart, pleine }: {
+  cle: string; nom: string; an1: string; an2: string; pct: string; sens: "hausse" | "baisse" | "stable"; de: string; vers: string; ecart: string; pleine?: boolean;
 }) {
   const icone = sens === "hausse" ? "arrow-up" : sens === "baisse" ? "arrow-down" : "remove";
+  /* Espaces insécables dans « de 8,4 % » : le pourcentage ne se coupe pas en deux (vu à 360 px, « % » seul en bout de ligne). */
+  const phrase = sens === "stable" ? "stable" : `en ${sens} de\u00a0${pct.replace(/^[+−-]\s?/, "").replace(/\s%/, "\u00a0%")}`;
+  const diff = sens === "stable" ? `inchangé par rapport à ${an1}` : `${ecart} par rapport à ${an1}`;
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={`${libelle}, entre ${an1} et ${an2} : ${sens}, ${pct}. De ${de} à ${vers}, ${diffTexte}. Calcul Repère.`} style={s.variation}>
-      <View style={s.variationFleche}>
-        <Ionicons name={icone} size={26} color={couleurs.encre} accessible={false} importantForAccessibility="no" />
+    <View testID={`variation-${cle}`} accessible accessibilityRole="image"
+      accessibilityLabel={`${nom}, ${phrase} entre ${an1} et ${an2}. ${vers} en ${an2}, contre ${de} en ${an1} : ${diff}. Calcul Repère.`}
+      style={[s.variation, pleine ? null : { flexBasis: 0, flexGrow: 1 }]}>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: PAS }}>
+        <Ionicons name={icone} size={16} color={couleurs.sourd} style={{ marginTop: 2 }} accessible={false} importantForAccessibility="no" />
+        <Text testID="variation-titre" style={[TYPO.note, { flexShrink: 1, color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{`${nom} · ${phrase}`}</Text>
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text style={TYPO.etiquette}>{libelle} · {sens}</Text>
-        <Text style={TYPO.stat}>{pct}</Text>
-        <Text style={TYPO.note}>{`${de} en ${an1}, ${vers} en ${an2}`}</Text>
-        <Text style={[TYPO.note, { color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{diffTexte}</Text>
-      </View>
+      <Text style={pleine ? TYPO.stat : [TYPO.stat, { fontSize: TYPO.reponse.fontSize * 1.25, lineHeight: TYPO.reponse.lineHeight * 1.2 }]}>{vers}</Text>
+      <Text style={TYPO.note}>{`en ${an2}, contre ${de} en ${an1}`}</Text>
+      <Text style={[TYPO.note, { color: couleurs.encre }]}>{diff}</Text>
     </View>
   );
 }
@@ -619,8 +624,7 @@ const s = feuille(() => StyleSheet.create({
   remplissageBarre: { height: 6, borderRadius: 3, backgroundColor: couleurs.encre },
   /* 01/12/2026 (C11) : une ligne de texte, sans pastille de fond (deux lignes de moins dans Finances). */
   tendance: { alignSelf: "flex-start" },
-  variation: { flexDirection: "row", alignItems: "center", gap: PAS * 4, padding: PAS * 6, borderRadius: RAYON.carte, backgroundColor: couleurs.carte },
-  variationFleche: { width: 56, height: 56, borderRadius: 28, backgroundColor: couleurs.voile, alignItems: "center", justifyContent: "center" },
+  variation: { gap: 2, padding: PAS * 4, borderRadius: RAYON.carte, backgroundColor: couleurs.carte },
   mois: { flexDirection: "row", flexWrap: "wrap", gap: 4 },
   moisCase: { width: 22, height: 22, borderRadius: 6, backgroundColor: couleurs.voile, overflow: "hidden" },
   moisRempli: { height: "100%" },
