@@ -27,6 +27,9 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`86bffcb`](https://github.com/Repere0/Repere-Citoyen/commit/86bffcbb9ea1ee9fff57e02571b64bb6244c119a) 2026-12-31 — Merge pull request #400 from Repere0/docs/gel-decembre-2026
+- [`1a1b1d7`](https://github.com/Repere0/Repere-Citoyen/commit/1a1b1d75a3d2599383bc6cdbee6723052b995b16) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
+- [`fe2c686`](https://github.com/Repere0/Repere-Citoyen/commit/fe2c6869c6dc6d540f0b5860ee074fb2d60828dc) 2026-12-31 — docs : note de gel de décembre 2026 et patch note de décembre
 - [`dc1100d`](https://github.com/Repere0/Repere-Citoyen/commit/dc1100dece3d8c8112e3cbe15152fc04bce8af8e) 2026-12-31 — Merge pull request #399 from Repere0/fix/projets-synthese
 - [`0d0bc33`](https://github.com/Repere0/Repere-Citoyen/commit/0d0bc33c8f4c423093696f780b06ec3f89cc82ed) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`c7558d1`](https://github.com/Repere0/Repere-Citoyen/commit/c7558d14094e7af14635d2bfb687f4f6b56ecd79) 2026-12-31 — Merge remote-tracking branch 'origin/main' into fix/projets-synthese
@@ -39,7 +42,4 @@ genere: true
 - [`0c614a3`](https://github.com/Repere0/Repere-Citoyen/commit/0c614a39a0f8f9e23d5456c89fc8725ec6c00f7d) 2026-12-31 — Garde de la palette gelée : les couleurs de l'[[0049-jauge-monochrome-sable|ADR 0049]]
 - [`10835e8`](https://github.com/Repere0/Repere-Citoyen/commit/10835e8221e184b6720724fbebf9ce61a7e69dfd) 2026-12-31 — Budget : les projets aidés annoncés en tête de page (option B)
 - [`0e8269d`](https://github.com/Repere0/Repere-Citoyen/commit/0e8269d5da18dba6fa62e44e5c6218c0385ac6cc) 2026-12-31 — [[0049-jauge-monochrome-sable|ADR 0049]] : la jauge du budget en monochrome sable (amende l'invariant 7)
-- [`416ada5`](https://github.com/Repere0/Repere-Citoyen/commit/416ada54ab3f050635eb530ec32275e3171c07fa) 2026-12-31 — Sprint final : Budget (chiffre unique, titres en deux lignes) et Qui décide (sans pastilles)
-- [`606143b`](https://github.com/Repere0/Repere-Citoyen/commit/606143ba77febb85345f7555d7dbcfab07fe775c) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
-- [`a471ae8`](https://github.com/Repere0/Repere-Citoyen/commit/a471ae885211fe042f6baf870b418a463289a48a) 2026-12-31 — Merge pull request #396 from Repere0/fix/projets-aides
 
