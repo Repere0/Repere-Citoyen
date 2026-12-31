@@ -314,7 +314,8 @@ export default function QuiDecide() {
           {/* 12/11/2026 (audit des doublons) : plus d'étiquette « Qui décide », déjà le titre de l'écran et la question. */}
           <Question question={`Qui décide pour ${d.nomCommune} ?`}
             sous="Du plus proche de chez vous au plus lointain. Aucun niveau ne commande aux autres." />
-          <AccesElus />
+          {/* 31/12/2026 (porteur, capture iPhone) : les pastilles « Tous les élus / Assemblée / Sénat » retirées du téléphone. L'annuaire
+              et les votes restent dans l'onglet Parlement, la recherche et chaque fiche. L'ordinateur les garde (non demandé). */}
           {/* 23/12/2026 (porteur, ADR 0030) : le grand dessin des cercles (400 px, peu cliquable, cinq couleurs) laisse la place à la
               liste, où chaque niveau porte ses anneaux en petit et s'ouvre sur toute sa largeur. */}
           <Text style={TYPO.etiquette}>Qui s'occupe de…</Text>

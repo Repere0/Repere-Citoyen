@@ -23,7 +23,8 @@ await p.getByRole("link", { name: /ouvrir dans le dictionnaire/ }).first().click
 ok(new URL(p.url()).pathname === "/dictionnaire" && /Adjoint au maire/.test(await p.locator("body").innerText()), "le lien mène à la fiche du mot");
 await p.goto(BASE + "/finances", { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
 const phrase = p.getByTestId("phrase-budget"), haut = (await phrase.boundingBox())?.y ?? 9999, chiffre = (await p.getByText(/^Dépenses \d{4}$/).first().boundingBox())?.y ?? 0;
-ok(/^En \d{4}, Melun[\s\u00a0\u202f]: [\d\s\u00a0\u202f]+€ par habitant/.test(await phrase.innerText().catch(() => "")) && haut < chiffre, `Budget : la phrase vient avant le chiffre (${Math.round(haut)} px, puis ${Math.round(chiffre)} px)`);
+/* 31/12/2026 (porteur) : la carte est la source unique du chiffre ; la comparaison vient DANS la carte, sous le chiffre (avant : une phrase au-dessus, 26/12). */
+ok(/médiane des communes de sa taille/.test(await phrase.innerText().catch(() => "")) && haut > chiffre, `Budget : la comparaison sous le chiffre de la carte (${Math.round(chiffre)} px, puis ${Math.round(haut)} px)`);
 await nav.close();
 console.log(echecs ? `${echecs} échec(s)` : "« Ce que ça veut dire » : zéro échec");
 process.exit(echecs ? 1 : 0);

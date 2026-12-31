@@ -217,6 +217,9 @@ export function VariationAnnuelle({ cle, nom, an1, an2, pct, sens, de, vers, eca
   const icone = sens === "hausse" ? "arrow-up" : sens === "baisse" ? "arrow-down" : "remove";
   /* Espaces insécables dans « de 8,4 % » : le pourcentage ne se coupe pas en deux (vu à 360 px, « % » seul en bout de ligne). */
   const phrase = sens === "stable" ? "stable" : `en ${sens} de\u00a0${pct.replace(/^[+−-]\s?/, "").replace(/\s%/, "\u00a0%")}`;
+  /* 31/12/2026 (porteur, sprint final) : le nom seul en gras sur la 1re ligne, le sens en régulier dessous (« Dette » /
+     « En hausse de 6,7 % ») ; à 360 px, plus de titre sur trois lignes mêlant les deux. */
+  const sensEcrit = phrase.charAt(0).toUpperCase() + phrase.slice(1);
   const diff = sens === "stable" ? `inchangé par rapport à ${an1}` : `${ecart} par rapport à ${an1}`;
   return (
     <View testID={`variation-${cle}`} accessible accessibilityRole="image"
@@ -224,8 +227,9 @@ export function VariationAnnuelle({ cle, nom, an1, an2, pct, sens, de, vers, eca
       style={[s.variation, pleine ? null : { flexBasis: 0, flexGrow: 1 }]}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: PAS }}>
         <Ionicons name={icone} size={16} color={couleurs.sourd} style={{ marginTop: 2 }} accessible={false} importantForAccessibility="no" />
-        <Text testID="variation-titre" style={[TYPO.note, { flexShrink: 1, color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{`${nom} · ${phrase}`}</Text>
+        <Text testID="variation-titre" style={[TYPO.note, { flexShrink: 1, color: couleurs.encre, fontFamily: POLICE.texteGras }]}>{nom}</Text>
       </View>
+      <Text testID="variation-sens" style={[TYPO.note, { color: couleurs.encre }]}>{sensEcrit}</Text>
       <Text style={pleine ? TYPO.stat : [TYPO.stat, { fontSize: TYPO.reponse.fontSize * 1.25, lineHeight: TYPO.reponse.lineHeight * 1.2 }]}>{vers}</Text>
       <Text style={TYPO.note}>{`en ${an2}, contre ${de} en ${an1}`}</Text>
       <Text style={[TYPO.note, { color: couleurs.encre }]}>{diff}</Text>

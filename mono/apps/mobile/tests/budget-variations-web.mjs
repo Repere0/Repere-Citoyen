@@ -18,23 +18,24 @@ for (const largeur of [360, 390]) { /* sur ordinateur, la page Budget n'a pas d'
   await p.locator('[role="tab"][aria-label="Évolution"]').first().click(); await p.waitForTimeout(1500);
   const m = await p.evaluate(() => ["dette", "depenses", "recettes"].map(c => {
     const e = document.querySelector(`[data-testid="variation-${c}"]`); if (!e) return null;
-    const r = e.getBoundingClientRect(), titre = e.querySelector('[data-testid="variation-titre"]');
+    const r = e.getBoundingClientRect(), titre = e.querySelector('[data-testid="variation-titre"]'), sens = e.querySelector('[data-testid="variation-sens"]');
     const ronds = [...e.querySelectorAll("div")].filter(d => { const s = getComputedStyle(d), b = d.getBoundingClientRect(); return b.width >= 40 && Math.abs(b.width - b.height) < 2 && parseFloat(s.borderTopLeftRadius) >= b.width / 2 - 1; }).length;
-    return { c, texte: e.innerText, titre: titre ? titre.innerText : "", majuscules: titre ? getComputedStyle(titre).textTransform : "", gauche: Math.round(r.left), haut: Math.round(r.top), large: Math.round(r.width), ronds };
+    return { c, texte: e.innerText, titre: titre ? titre.innerText : "", sens: sens ? sens.innerText : "", majuscules: titre ? getComputedStyle(titre).textTransform : "", gauche: Math.round(r.left), haut: Math.round(r.top), large: Math.round(r.width), ronds };
   }));
   const [dette, dep, rec] = m;
   ok(m.every(Boolean), `${largeur} px : trois cartes (${m.map(x => x ? x.c : "absente").join(", ")})`);
   if (!m.every(Boolean)) continue;
   for (const x of m) {
     ok(!/Ce qu.elle/i.test(x.texte), `${largeur} px ${x.c} : pas de « Ce qu'elle » sans antécédent`);
-    ok(/^(Dette|Dépenses|Recettes) · (en (hausse|baisse) de[\s\u00a0]\d+(,\d+)?[\s\u00a0]%|stable)$/.test(x.titre) && x.majuscules !== "uppercase", `${largeur} px ${x.c} : titre « ${x.titre} » en minuscules`);
+    /* 31/12/2026 (porteur) : « Dette » en gras sur la 1re ligne, « En hausse de 6,7 % » en régulier dessous. */
+    ok(/^(Dette|Dépenses|Recettes)$/.test(x.titre) && /^(En (hausse|baisse) de[\s\u00a0]\d+(,\d+)?[\s\u00a0]%|Stable)$/.test(x.sens) && x.majuscules !== "uppercase", `${largeur} px ${x.c} : nom « ${x.titre} », sens « ${x.sens} »`);
     ok(/par rapport à 20\d\d/.test(x.texte), `${largeur} px ${x.c} : l'écart dit à quelle année il se compare`);
     ok(x.ronds === 0, `${largeur} px ${x.c} : aucune flèche dans un rond`);
   }
   ok(dette.haut < dep.haut && dette.large > dep.large * 1.6, `${largeur} px : la dette d'abord, en pleine largeur (${dette.large} px contre ${dep.large})`);
   ok(Math.abs(dep.haut - rec.haut) <= 2 && rec.gauche > dep.gauche, `${largeur} px : dépenses et recettes côte à côte`);
   /* « de 8,4 % » porte deux espaces insécables (visuels.tsx) : le pourcentage ne se coupe jamais en deux. */
-  ok(m.every(x => /\u00a0%/.test(x.titre) || x.titre.endsWith("stable")), `${largeur} px : espace insécable devant « % »`);
+  ok(m.every(x => /\u00a0%/.test(x.sens) || x.sens === "Stable"), `${largeur} px : espace insécable devant « % »`);
   await ctx.close();
 }
 await nav.close(); console.log(echecs ? `${echecs} échec(s)` : "cartes d'évolution : zéro échec"); process.exit(echecs ? 1 : 0);

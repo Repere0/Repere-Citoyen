@@ -34,7 +34,8 @@ for (const [plateforme, W, H, m] of [["téléphone", 390, 844, true], ["ordinate
          mention « calcul Repère » reste visible (invariant 4, ADR 0002) ; la strate exacte et « aucune commune n'est
          rangée » se déplient juste dessous. */
       const ph = (await page.getByTestId("phrase-budget").first().innerText()).replace(/\s+/g, " ");
-      verifier(/^En 2025, Melun[\s\u00a0]: 2[\s\u00a0]495[\s\u00a0]€ par habitant\./.test(ph), `${plateforme}, ${nom} : le fait, en une ligne (« ${ph.slice(0, 60)} »)`);
+      /* 31/12/2026, au matin (porteur) : la carte est la source unique du chiffre ; la phrase « En 2025, Melun : 2 495 € » est retirée, la comparaison est DANS la carte. */
+      verifier(!/2[\s\u00a0]495/.test(ph), `${plateforme}, ${nom} : le chiffre n'est pas répété hors de la carte`);
       verifier(/Plus que la médiane des communes de sa taille : 1 891 €, soit \+32 % \(calcul Repère\)/.test(ph), `${plateforme}, ${nom} : la médiane, l'écart et la mention du calcul, visibles sans déplier`);
       verifier(!/aucune commune n'est rangée/.test(ph) && !/20 000 à 49 999/.test(ph), `${plateforme}, ${nom} : le détail de méthode n'encombre plus la phrase`);
       await page.getByTestId("phrase-budget").first().getByRole("button", { name: /Comment c.est calculé/ }).click(); await page.waitForTimeout(300);
