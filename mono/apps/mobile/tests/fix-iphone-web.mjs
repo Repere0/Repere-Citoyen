@@ -78,9 +78,10 @@ verifier(tailles.titre === "16px" && tailles.heure === "14px", "calendrier : tit
 await page.getByRole("tab", { name: /Budget/ }).first().click();
 await page.getByText("Évolution", { exact: true }).first().waitFor({ timeout: 15000 });
 await page.getByText("Évolution", { exact: true }).first().click();
-const variation = page.getByLabel(/: (hausse|baisse|stable), .*Calcul Repère/).first();
+/* 31/12/2026 (#392) : « Dette, en hausse de 6,7 % entre 2024 et 2025. … Calcul Repère. » */
+const variation = page.getByLabel(/, (en (hausse|baisse) de|stable).*Calcul Repère/).first();
 await variation.waitFor({ timeout: 15000 });
-verifier(await page.getByLabel(/: (hausse|baisse|stable), .*Calcul Repère/).count() >= 1, "finances : une variation avec son sens, son pourcentage et « Calcul Repère »");
+verifier(await page.getByLabel(/, (en (hausse|baisse) de|stable).*Calcul Repère/).count() >= 1, "finances : une variation avec son sens, son pourcentage et « Calcul Repère »");
 const couleurs = await variation.evaluate(e => [...e.querySelectorAll("*")].map(x => getComputedStyle(x).color));
 const teinte = c => { const m = /rgb\((\d+), (\d+), (\d+)/.exec(c); if (!m) return false; const [r, g, b] = m.slice(1).map(Number); return Math.max(r, g, b) - Math.min(r, g, b) > 40; };
 verifier(!couleurs.some(teinte), "finances : aucune couleur vive (ni vert ni rouge) sur la variation");
