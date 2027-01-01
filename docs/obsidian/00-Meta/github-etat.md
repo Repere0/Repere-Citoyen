@@ -13,6 +13,9 @@ genere: true
 
 ### Issues ouvertes
 
+- [#403](https://github.com/Repere0/Repere-Citoyen/issues/403) [ALERTE] collecte : en échec depuis au moins 2 jours
+- [#402](https://github.com/Repere0/Repere-Citoyen/issues/402) [ALERTE] collecte : une source n'a pas été rafraîchie à temps
+- [#401](https://github.com/Repere0/Repere-Citoyen/issues/401) [ALERTE] veille : la collecte ne donne plus signe de vie
 - [#295](https://github.com/Repere0/Repere-Citoyen/issues/295) Janvier 2027 : collecter les textes manquants (décisions du Conseil constitutionnel)
 - [#284](https://github.com/Repere0/Repere-Citoyen/issues/284) Janvier 2027 : commissions des députés
 - [#283](https://github.com/Repere0/Repere-Citoyen/issues/283) Janvier 2027 : « Qui décide » par intercommunalité réelle
@@ -27,6 +30,7 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`ad5076c`](https://github.com/Repere0/Repere-Citoyen/commit/ad5076ca44dcd7b2de109d997ce18391563e08de) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`191c8f8`](https://github.com/Repere0/Repere-Citoyen/commit/191c8f80a74728cd813945053488c321c3959e54) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`86bffcb`](https://github.com/Repere0/Repere-Citoyen/commit/86bffcbb9ea1ee9fff57e02571b64bb6244c119a) 2026-12-31 — Merge pull request #400 from Repere0/docs/gel-decembre-2026
 - [`1a1b1d7`](https://github.com/Repere0/Repere-Citoyen/commit/1a1b1d75a3d2599383bc6cdbee6723052b995b16) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
@@ -41,5 +45,4 @@ genere: true
 - [`ff5616b`](https://github.com/Repere0/Repere-Citoyen/commit/ff5616b8098ac8a02a8ed35bde821bbf57af556a) 2026-12-31 — test(navigation-bureau) : au téléphone, aucune pastille d'accès sous la question (porteur, 31/12)
 - [`96352ec`](https://github.com/Repere0/Repere-Citoyen/commit/96352ec24daf8142ee5c1cf3572979b54ba9c4d3) 2026-12-31 — [[0049-jauge-monochrome-sable|ADR 0049]] : séparateur contrasté entre segments de la jauge, gardé
 - [`0c614a3`](https://github.com/Repere0/Repere-Citoyen/commit/0c614a39a0f8f9e23d5456c89fc8725ec6c00f7d) 2026-12-31 — Garde de la palette gelée : les couleurs de l'[[0049-jauge-monochrome-sable|ADR 0049]]
-- [`10835e8`](https://github.com/Repere0/Repere-Citoyen/commit/10835e8221e184b6720724fbebf9ce61a7e69dfd) 2026-12-31 — Budget : les projets aidés annoncés en tête de page (option B)
 
