@@ -9,3 +9,9 @@ const Corps = lazy(() => import("./engagements").then(m => ({ default: m.PageEng
 export function PageEngagement({ cle }: { cle: CleTexte }) {
   return <Suspense fallback={<Page><SquelettesListe n={4} /></Page>}><Corps cle={cle} /></Suspense>;
 }
+
+/* 02/01/2027 : « Avant de commencer » lit les mêmes textes, donc le même paquet. */
+const Avant = lazy(() => import("./engagements").then(m => ({ default: m.AvantDeCommencer })));
+export function PageAvantDeCommencer() {
+  return <Suspense fallback={<Page><SquelettesListe n={4} /></Page>}><Avant /></Suspense>;
+}

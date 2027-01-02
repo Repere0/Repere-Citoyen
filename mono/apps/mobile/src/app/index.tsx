@@ -717,10 +717,16 @@ export default function Accueil() {
             </HeroBureau>
             {/* 26/12/2026 (porteur) : sans commune, voir tout de suite ce que Repère montre. Rien n'est retenu sur l'appareil. */}
             {premiere && !recherchant ? (
-              <Pressable onPress={() => ouvrir(EXEMPLE_COMMUNE.insee, EXEMPLE_COMMUNE.nom)} accessibilityRole="link" testID="voir-exemple" accessibilityLabel={`Voir un exemple : ${EXEMPLE_COMMUNE.nom}`}
-                style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
-                <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen }]}>Voir un exemple : {EXEMPLE_COMMUNE.nom}</Text>
-              </Pressable>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: PAS * 3 }}>
+                <Pressable onPress={() => ouvrir(EXEMPLE_COMMUNE.insee, EXEMPLE_COMMUNE.nom)} accessibilityRole="link" testID="voir-exemple" accessibilityLabel={`Voir un exemple : ${EXEMPLE_COMMUNE.nom}`}
+                  style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", alignSelf: "flex-start", ...enfonce(pressed) })}>
+                  <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen }]}>Voir un exemple : {EXEMPLE_COMMUNE.nom}</Text>
+                </Pressable>
+                {/* 02/01/2027 (porteur) : les engagements de Repère, proposés et jamais imposés (ADR 0042), tant que la question du prénom n'a pas sa réponse. */}
+                {absent ? <Pressable onPress={() => router.push("/avant-de-commencer")} accessibilityRole="link" testID="vers-avant" style={({ pressed }) => ({ minHeight: CIBLE, justifyContent: "center", ...enfonce(pressed) })}>
+                  <Text style={[s.note, { color: D.lien, fontFamily: POLICE.texteMoyen }]}>Avant de commencer</Text>
+                </Pressable> : null}
+              </View>
             ) : null}
             {recherchant ? null : bureau ? (
               /* Dashboard desktop (porteur, 25/11/2026) : sur grand écran, les widgets remplacent les tuiles mobiles. */

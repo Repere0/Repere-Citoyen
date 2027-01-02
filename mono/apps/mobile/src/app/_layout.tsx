@@ -159,6 +159,7 @@ export default function Coquille() {
                 <Stack.Screen name="sources" options={{ title: LIBELLES.sources }} />
                 <Stack.Screen name="donnees-etat" options={{ title: "Couverture des données" }} />
                 <Stack.Screen name="manifeste" options={{ title: "Manifeste" }} />
+                <Stack.Screen name="avant-de-commencer" options={{ title: "Avant de commencer" }} />
                 <Stack.Screen name="neutralite-2027" options={{ title: "Neutralité 2027" }} />
                 <Stack.Screen name="candidats" options={{ title: "Candidats" }} />
                 <Stack.Screen name="presidentielles-passees" options={{ title: "Depuis 1965" }} />
