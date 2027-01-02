@@ -139,6 +139,9 @@ function Section({ s, icones }: { s: SectionTexte; icones?: Icone[] }) {
   );
 }
 
+/* Même paquet que les trois pages : leurs textes ne sont chargés qu'ici (ui/engagement-differe.tsx). */
+export { AvantDeCommencer } from "./avant-de-commencer";
+
 export function PageEngagement({ cle }: { cle: CleTexte }) {
   useTheme();
   const t = textePublic(cle), { bureau } = useBureau();
