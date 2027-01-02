@@ -29,10 +29,10 @@ for (const [w, h, mode] of [[360, 640, "clair"], [390, 844, "sombre"], [1440, 90
       lus.push((await page.getByTestId(`hub-${c}`).innerText()).replace(/\u00a0/g, " ")); ok(new RegExp(`Étape ${ETAPES.indexOf(c) + 1} sur 6`).test(await rang()), `${t} : étape « ${c} » ouverte, ${await rang()}`);
       ok(await page.getByTestId("quiz-de-page").count() === 1, `${t} : « ${c} » a ses trois questions`); await photo(c); }
     ok(await garde() === null, `${t} : lire sans choisir un point de départ n'écrit rien`);
-    ok(/Défense[\s\S]*École[\s\S]*Environnement[\s\S]*Impôts[\s\S]*Santé[\s\S]*Sécurité[\s\S]*Transports/.test(lus[4]) && (lus[4].match(/Le président :/g) || []).length === 7 && (lus[4].match(/Le Parlement :/g) || []).length === 7 && (lus[4].match(/L'Union européenne :/g) || []).length === 7 && (lus[4].match(/Votre commune/g) || []).length >= 7, `${t} : sept domaines par ordre alphabétique, quatre niveaux pour chacun`);
+    ok(/Défense[\s\S]*École[\s\S]*Environnement[\s\S]*Impôts[\s\S]*Santé[\s\S]*Sécurité[\s\S]*Transports/.test(lus[4]) && (lus[4].match(/Le président :/g) || []).length === 7 && (lus[4].match(/Le gouvernement :/g) || []).length === 7 && (lus[4].match(/Le Parlement :/g) || []).length === 7 && (lus[4].match(/L'Union européenne :/g) || []).length === 7 && (lus[4].match(/Votre commune/g) || []).length >= 7 && !/aucun pouvoir direct/.test(lus[4]), `${t} : sept domaines par ordre alphabétique, président, gouvernement, Parlement, Europe et commune pour chacun`);
     /* Le point d'entrée change l'ordre, pas le contenu. */
     await ouvrir(); await page.getByTestId("entree-voter").click(); await page.waitForTimeout(300);
-    if (w < 1024) { if (w === 390) ok(await haut() <= 1600, `${t} : en cours de parcours, la page reste courte (${await haut()} px)`); await photo("en-cours"); await page.getByTestId("parcours-liste").getByRole("button").first().click(); }
+    if (w < 1024) { if (w === 390) ok(await haut() <= 1700, `${t} : en cours de parcours, la page reste courte (${await haut()} px)`); await photo("en-cours"); await page.getByTestId("parcours-liste").getByRole("button").first().click(); }
     const ordre = await liste();
     ok(ordre[0] === "voter" && [...ordre].sort().join() === [...ETAPES].sort().join(), `${t} : « Je veux voter » commence par le vote, et garde les six étapes (${ordre.join(", ")})`);
     ok(JSON.stringify(await garde()) === '{"entree":"voter","vues":[]}', `${t} : gardé : le point d'entrée, rien d'autre (${JSON.stringify(await garde())})`);
@@ -46,6 +46,17 @@ for (const [w, h, mode] of [[360, 640, "clair"], [390, 844, "sombre"], [1440, 90
     ok(await page.getByTestId("parcours-fini").count() === 1 && g.vues.length === 6, `${t} : les six étapes vues, la page le dit`);
     ok(Object.keys(g).sort().join() === "entree,vues" && !/%|score|bravo|félicitations|badge|série|jour restant/i.test(fin), `${t} : ni date, ni pourcentage, ni félicitations`);
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${t} : rien ne déborde`); await photo("fin");
+    /* Relecture du 02/01/2027 : finir après une reprise ramenait à l'étape 1, et finir avec des étapes non vues ne faisait rien. */
+    const poser = async p => { await page.evaluate(x => localStorage.setItem("repere.profil", JSON.stringify({ ...JSON.parse(localStorage.getItem("repere.profil")), progression2027: x })), p); await ouvrir(); };
+    const foyer = () => page.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(); return e === document.body ? "perdu" : `${e.getAttribute("data-testid")}${b.bottom > 0 && b.top < innerHeight ? "" : " hors écran"}`; });
+    await poser({ entree: "decouvrir", vues: ETAPES.slice(0, 5) }); await page.getByTestId("etape-suivante").click(); await page.waitForTimeout(300);
+    ok(/Étape 6 sur 6/.test(await rang()) && await foyer() === "parcours-fini", `${t} : finir après une reprise reste à l'étape 6, et le message est à l'écran (${await foyer()})`);
+    await poser({ entree: "decouvrir", vues: ["election"] }); await ligne("campagne"); await page.getByTestId("etape-suivante").click(); await page.waitForTimeout(300);
+    ok(/Étape 2 sur 6/.test(await rang()) && await foyer() === "etape-titre", `${t} : à la dernière étape, le bouton mène à la première non vue (${await rang()})`);
+    if (w < 1024) ok(/Dates annoncées par l'Élysée/.test(await page.locator('[role="main"]').last().innerText()), `${t} : une étape ouverte, le statut des dates reste écrit`);
+    await page.getByTestId("changer-depart").click(); await page.waitForTimeout(200); ok(await foyer() === "depart-titre", `${t} : « Changer » : le focus va à la question (${await foyer()})`);
+    await page.getByTestId("entree-decouvrir").click(); await page.waitForTimeout(300); ok(await foyer() === "etape-titre" && (await garde()).vues.length === 2, `${t} : même point de départ rechoisi : rien de perdu, ni le focus ni les étapes vues (${await foyer()})`);
+    await ligne("voter"); await page.waitForTimeout(300); ok(await foyer() === "etape-titre" && (w >= 1024 || await page.getByTestId("etape-ligne-voter").count() === 0), `${t} : toucher l'étape déjà ouverte y ramène (${await foyer()})`);
     await page.goto(BASE + "/reglages", { waitUntil: "networkidle" }); await page.getByTestId("effacer-progression-2027").click(); await page.waitForTimeout(300);
     ok(await garde() === null && await page.getByTestId("effacer-progression-2027").count() === 0, `${t} : effacé dans Réglages, et le bouton disparaît`);
     ok(await page.evaluate(() => Object.keys(localStorage).every(k => k === "repere.profil" || k === "repere.departement")), `${t} : aucune autre clé (invariant 2)`);

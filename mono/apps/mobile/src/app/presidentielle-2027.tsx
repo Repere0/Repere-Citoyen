@@ -55,7 +55,7 @@ export default function Presidentielle2027() {
         {prochaine ? <Text testID="prochaine-date" style={[TYPO.corps, { color: couleurs.encre }]}><Text style={{ fontFamily: POLICE.texteGras }}>{`Prochaine date : ${dateFr(prochaine.date as string)}.`}</Text>{` ${prochaine.fait}.${jourParis(new Date()).slice(0, 7) <= "2027-03" ? " Liste officielle des candidats : attendue en mars 2027." : ""}`}</Text> : null}
         {/* 28/12/2026 (porteur) : sur ordinateur, les dates, le quiz et les suites passent à droite ; au téléphone, l'ordre ne change pas. */}
         {/* Une étape ouverte au téléphone : la ligne « Prochaine date » suffit, et l'étape 6 porte toutes les dates. */}
-        {bureau || parcours.ouverte ? null : lesDates}
+        {bureau ? null : !parcours.ouverte ? lesDates : dates.length ? <Text style={TYPO.note}>{STATUT_DATES}</Text> : null}
         <DeuxColonnes gap={PAS * 6} principal={<>
         {/* 02/01/2027 (porteur, ADR 0050) : six étapes et un point de départ remplacent les quatre onglets. */}
         <EtapeOuverte parcours={parcours} etapes={PARTIES}>

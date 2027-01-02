@@ -176,6 +176,6 @@ test("hub 2027 : dates remplies, mention provisoire, liens officiels seulement, 
   assert.match(h, /5 mars 2027 : dernier jour[\s\S]*11 avril 2027 : premier tour[\s\S]*25 avril 2027 : second tour/);
   assert.match(h, /provisoires, à confirmer après publication du décret/); assert.doesNotMatch(h, /\{\w+\}/);
   for (const t of ["Qui élit le président", "la procuration", "Le Sénat", "Vie-publique.fr", "Qui peut voter", "Transports", "sixième vendredi"]) assert.ok(h.includes(t), t);
-  for (const [, u] of h.matchAll(/href="https:\/\/([^/"]+)/g)) assert.match(u, /(\.gouv\.fr|conseil-constitutionnel\.fr|vie-publique\.fr|^eur-lex\.europa\.eu)$/, u);
+  for (const [, u] of h.matchAll(/href="https:\/\/([^/"]+)/g)) assert.match(u, /(\.gouv\.fr|conseil-constitutionnel\.fr|vie-publique\.fr|www\.elysee\.fr|^eur-lex\.europa\.eu)$/, u);
   assert.throws(() => datesDansTexte("{inconnue}"));
 });
