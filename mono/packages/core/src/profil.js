@@ -16,6 +16,10 @@ export const CONTRASTES = ["normal", "eleve"];
 /* D67 (V35) : auto = suit le système ; clair et sombre fixent le thème. */
 export const MODES = ["auto", "clair", "sombre"];
 
+/* 02/01/2027 (porteur, ADR 0050) : le parcours Présidentielle 2027. Les points d'entrée, puis les six étapes dans leur ordre. */
+export const ENTREES_2027 = ["decouvrir", "voter", "comprendre"];
+export const ETAPES_2027 = ["election", "voter", "institutions", "verifier", "agir", "campagne"];
+
 export const PROFIL_DEFAUT = {
   niveauZoom: "france",
   tailleTexte: 16,
@@ -39,7 +43,16 @@ export const PROFIL_DEFAUT = {
   alertes: null,
   /* 25/12/2026 (ADR 0037) : le jour de la dernière visite (AAAA-MM-JJ), seulement si un sujet d'alerte est choisi. Un jour, ni heure ni nombre. */
   vuLe: null,
+  /* 02/01/2027 (ADR 0050) : { entree, vues } du parcours 2027 ; null tant que le lecteur ne l'a pas commencé. Ni date, ni réponse, ni résultat. */
+  progression2027: null,
 };
+
+/* Seuls les deux champs connus passent ; le reste (date, score, réponses) est jeté. Sans point d'entrée valide, rien. */
+function nettoyerProgression2027(v) {
+  if (!v || typeof v !== "object" || !ENTREES_2027.includes(v.entree)) return null;
+  const vues = Array.isArray(v.vues) ? v.vues : [];
+  return { entree: v.entree, vues: ETAPES_2027.filter(e => vues.includes(e)) };
+}
 
 /* Un prénom affichable : lettres, espaces, traits d'union et apostrophes, 24 caractères au plus. Tout le reste
    (chiffres, balises, adresses) rend une chaîne vide : ce champ ne garde pas autre chose qu'un prénom. */
@@ -78,6 +91,7 @@ export function valideProfil(v) {
     prenom: nettoyerPrenom(src.prenom),
     prenomRepondu: bool(src.prenomRepondu),
     alertes: nettoyerAlertes(src.alertes),
+    progression2027: nettoyerProgression2027(src.progression2027),
   };
   out.vuLe = out.alertes && out.alertes.length && jourLisible(src.vuLe) ? src.vuLe : null;
   for (const k of Object.keys(out)) if (out[k] === undefined) out[k] = PROFIL_DEFAUT[k];
