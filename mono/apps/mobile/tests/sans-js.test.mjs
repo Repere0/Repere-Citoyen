@@ -171,11 +171,11 @@ test("textes publics : huit principes, treize refus actés, un point de plus dit
 });
 
 /* 25/12/2026 (porteur) : le hub 2027 se lit sans JavaScript, avec les dates d'elections-dates.json, et ne nomme aucun candidat. */
-test("hub 2027 : dates remplies, mention provisoire, liens officiels seulement, les quatre parties", async () => {
+test("hub 2027 : dates remplies, mention provisoire, liens officiels seulement, les six étapes", async () => {
   const { hub2027, datesDansTexte } = await import("../scripts/sans-js.mjs"), h = hub2027();
   assert.match(h, /5 mars 2027 : dernier jour[\s\S]*11 avril 2027 : premier tour[\s\S]*25 avril 2027 : second tour/);
   assert.match(h, /provisoires, à confirmer après publication du décret/); assert.doesNotMatch(h, /\{\w+\}/);
-  for (const t of ["Qui élit le président", "la procuration", "Le Sénat", "Vie-publique.fr"]) assert.ok(h.includes(t), t);
-  for (const [, u] of h.matchAll(/href="https:\/\/([^/"]+)/g)) assert.match(u, /(\.gouv\.fr|conseil-constitutionnel\.fr|vie-publique\.fr)$/, u);
+  for (const t of ["Qui élit le président", "la procuration", "Le Sénat", "Vie-publique.fr", "Qui peut voter", "Transports", "sixième vendredi"]) assert.ok(h.includes(t), t);
+  for (const [, u] of h.matchAll(/href="https:\/\/([^/"]+)/g)) assert.match(u, /(\.gouv\.fr|conseil-constitutionnel\.fr|vie-publique\.fr|^eur-lex\.europa\.eu)$/, u);
   assert.throws(() => datesDansTexte("{inconnue}"));
 });

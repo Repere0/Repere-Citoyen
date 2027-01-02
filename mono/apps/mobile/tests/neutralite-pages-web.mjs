@@ -19,6 +19,11 @@ for (const W of [390, 1440]) {
     await page.goto(BASE + chemin, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
     /* Tous les onglets et accordéons ouverts : on lit aussi ce qui est replié. */
     let texte = await page.locator("body").innerText();
+    if (chemin === "/presidentielle-2027") for (const c of ["election", "voter", "institutions", "verifier", "agir", "campagne"]) {
+      if (!await page.getByTestId(`etape-ligne-${c}`).count()) await page.getByTestId("parcours-liste").getByRole("button").first().click();
+      await page.getByTestId(`etape-ligne-${c}`).click(); await page.waitForTimeout(250);
+      for (let b = page.getByTestId(`hub-${c}`).locator('[aria-expanded="false"]'), k = 0; k < 30 && await b.count(); k++) await b.first().click();
+      texte += "\n" + await page.getByTestId(`hub-${c}`).innerText(); }
     for (const t of await page.getByRole("tab").all()) { await t.click().catch(() => {}); await page.waitForTimeout(250); texte += "\n" + await page.locator("body").innerText(); }
     for (let k = 0; k < 40; k++) { const b = page.locator('main [aria-expanded="false"], [role="main"] [aria-expanded="false"]').nth(k); if (!(await b.count())) break; await b.click({ timeout: 1500 }).catch(() => {}); }
     texte += "\n" + await page.locator("body").innerText();

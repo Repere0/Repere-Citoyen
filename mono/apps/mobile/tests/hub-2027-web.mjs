@@ -20,10 +20,11 @@ for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
   const a = async u => { await page.goto(BASE + u, { waitUntil: "networkidle" }); await page.waitForTimeout(900); };
   await a("/presidentielle-2027");
   ok(/11 avril 2027[\s\S]*25 avril 2027/.test(await page.getByTestId("hub-dates").innerText()), `${t} : les deux dates en tête`);
-  for (const [o, attendu] of [["Élection", /Pourquoi deux tours/], ["Voter", /5 mars 2027[\s\S]*À l'étranger[\s\S]*procuration/], ["Pouvoirs", /Conseil constitutionnel/], ["Vérifier", /ministère de l'Intérieur/]]) {
-    await page.getByRole("tab", { name: o, exact: true }).click(); await page.waitForTimeout(300);
-    ok(await page.getByRole("tab").evaluateAll(l => l.every(e => e.getBoundingClientRect().height <= 60 && e.scrollWidth <= e.clientWidth + 1)) && await page.getByRole("tab", { name: o, exact: true }).evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size <= 2; }), `${t} : l'onglet « ${o} » tient sur une ligne`);
-    ok(attendu.test(await page.locator('[data-testid^="hub-"]:not([data-testid="hub-dates"])').innerText()), `${t} : partie « ${o} »`);
+  for (const [o, attendu] of [["election", /Pourquoi deux tours/], ["voter", /5 mars 2027[\s\S]*À l'étranger[\s\S]*procuration/], ["institutions", /Conseil constitutionnel/], ["verifier", /ministère de l'Intérieur/], ["agir", /Impôts/], ["campagne", /11 avril 2027[\s\S]*25 avril 2027/]]) {
+    if (!await page.getByTestId(`etape-ligne-${o}`).count()) await page.getByTestId("parcours-liste").getByRole("button").first().click();
+    await page.getByTestId(`etape-ligne-${o}`).click(); await page.waitForTimeout(300);
+    for (let b = page.getByTestId(`hub-${o}`).locator('[data-testid="volet"][aria-expanded="false"]'), k = 0; k < 20 && await b.count(); k++) await b.first().click();
+    ok(attendu.test(await page.getByTestId(`hub-${o}`).innerText()), `${t} : étape « ${o} »`);
     if (CAP) await page.screenshot({ path: `${CAP}/hub-${o}-${w}.png`, fullPage: true });
   }
   await page.getByTestId("vers-candidats").click(); await page.waitForTimeout(900);

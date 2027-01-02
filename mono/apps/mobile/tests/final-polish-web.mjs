@@ -111,8 +111,8 @@ verifier(await page.getByText("Question non disponible dans les données ouverte
 
 /* 4. Présidentielle */
 await page.goto(BASE + "/presidentielle-2027", { waitUntil: "networkidle" });
-/* 25/12/2026 (porteur) : le hub, quatre parties, aucun candidat. Le détail : hub-2027-web.mjs. */
-await page.getByRole("tab", { name: "Élection" }).waitFor({ timeout: 15000 });
+/* 02/01/2027 (porteur) : le hub, six étapes, aucun candidat. Le détail : hub-2027-web.mjs et parcours-2027-web.mjs. */
+await page.getByTestId("etape-ligne-election").waitFor({ timeout: 15000 });
 verifier(await page.getByRole("tab", { name: "Candidats", exact: true }).count() === 0, "présidentielle : plus d'onglet des candidats déclarés");
 await photo("4-presidentielle");
 await page.evaluate(() => window.scrollTo(0, 0));

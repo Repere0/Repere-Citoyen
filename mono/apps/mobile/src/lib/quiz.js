@@ -148,6 +148,13 @@ export const MOTS_DE_PAGE = Object.freeze({
   /* 27/12/2026 (porteur) : Budget et Qui décide. */
   budget: ["exercice", "investissement", "fonctionnement", "subvention"],
   "qui-decide": ["maire", "intercommunalité", "préfet", "assemblée nationale", "sénat"],
+  /* 02/01/2027 (porteur) : les six étapes du parcours 2027 (lib/parcours-2027.ts). */
+  "etape-election": ["suffrage universel", "scrutin", "dissolution", "referendum", "president de la republique"],
+  "etape-voter": ["vote blanc", "suffrage universel", "scrutin"],
+  "etape-institutions": ["gouvernement", "premier ministre", "assemblée nationale", "sénat", "motion de censure"],
+  "etape-verifier": ["constitution", "décret", "promulgation"],
+  "etape-agir": ["maire", "intercommunalité", "assemblée nationale", "sénat", "gouvernement", "plf"],
+  "etape-campagne": ["décret", "scrutin", "suffrage universel"],
   elections: ["suffrage universel", "vote blanc", "president de la republique", "referendum", "dissolution"],
 });
 

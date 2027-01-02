@@ -136,7 +136,7 @@ test("quiz : ni points, ni rangs, ni série, ni partage du résultat", async () 
 /* 27/12/2026 : les mots d'une page doivent TOUS être posables, et toujours en donner trois. */
 test("quiz de page : chaque page a trois questions, tirées de ses propres mots", async () => {
   const { MOTS_DE_PAGE, quizPossible } = await import("../src/lib/quiz.js");
-  for (const page of ["budget", "qui-decide"]) {
+  for (const page of ["budget", "qui-decide", ...Object.keys(MOTS_DE_PAGE).filter(k => k.startsWith("etape-"))]) {
     for (const mot of MOTS_DE_PAGE[page]) assert.ok(quizPossible(entrees, mot), `${page} : « ${mot} » n'est pas posable`);
     for (let g = 1; g <= 40; g++) { const m = mancheDuQuiz(entrees, 3, graine(g), null, MOTS_DE_PAGE[page]); assert.equal(m.length, 3, page); assert.ok(m.every(q => MOTS_DE_PAGE[page].includes(q.cle))); }
   }
