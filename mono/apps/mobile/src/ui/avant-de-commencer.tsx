@@ -1,12 +1,13 @@
 /* « AVANT DE COMMENCER » (porteur, 02/01/2027) : les engagements de Repère en quatre temps, proposés au nouveau visiteur par un lien de l'accueil.
  * Jamais posée devant l'accueil et rien n'est gardé (ADR 0042, invariant 2). Téléphone : quatre étapes ; ordinateur : une page.
- * Aucun texte n'est recopié : les cartes viennent de lib/textes-publics.json, les mêmes que le Manifeste, Nos refus et Neutralité 2027. */
+ * La promesse est écrite ici ; les cartes viennent de lib/textes-publics.json, les mêmes que le Manifeste, Nos refus et Neutralité 2027. */
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { router, Stack } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBienvenue } from "../lib/bienvenue";
 import { useBureau } from "../lib/bureau";
+import { useProfil } from "../lib/profil";
 import { MARQUE_DEFILEMENT } from "../lib/defilement-ios";
 import { textePublic, type CarteTexte } from "../lib/textes-publics";
 import { ACCENTS, CIBLE, couleurs, FILET, PAS, POLICE, RAYON, TYPO } from "../lib/theme";
@@ -69,9 +70,8 @@ function Discret({ texte, onPress, testID }: { texte: string; onPress: () => voi
   );
 }
 
-function EnEtapes({ prenom }: { prenom: ReactNode }) {
+function EnEtapes({ i, setI, prenom }: { i: number; setI: (n: number) => void; prenom: ReactNode }) {
   const marges = useSafeAreaInsets();
-  const [i, setI] = useState(0);
   const titre = useRef<ComponentRef<typeof Text>>(null), defile = useRef<ComponentRef<typeof ScrollView>>(null), bouge = useRef(false);
   /* Au changement d'étape, le focus (web) repart du titre et l'étape est annoncée ; rien à l'ouverture. */
   useEffect(() => {
@@ -84,8 +84,9 @@ function EnEtapes({ prenom }: { prenom: ReactNode }) {
   return (
     <View testID="avant-de-commencer" role="main" style={{ flex: 1, backgroundColor: couleurs.sol }}>
       <ScrollView {...MARQUE_DEFILEMENT} ref={defile} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, width: "100%", maxWidth: 560, alignSelf: "center", justifyContent: p ? "flex-start" : "center", padding: PAS * 4 }}>
+        {/* Hors du fondu : une zone annoncée doit rester la même d'une étape à l'autre. */}
+        <Text style={[TYPO.note, { marginBottom: PAS * 3 }]} accessibilityLiveRegion="polite">{`Étape ${i + 1} sur ${N}`}</Text>
         <FonduOnglet cle={String(i)} style={{ gap: PAS * 3 }}>
-          <Text style={TYPO.note} accessibilityLiveRegion="polite">{`Étape ${i + 1} sur ${N}`}</Text>
           <Text ref={titre} style={TYPO.affiche} {...niveauTitre(1)} {...(Platform.OS === "web" ? ({ tabIndex: -1 } as object) : {})}>{p ? p.titre : typo(PROMESSE)}</Text>
           {p ? <Cartes p={p} resume={i > 1} /> : null}
           {i === N - 1 ? prenom : null}
@@ -102,11 +103,13 @@ function EnEtapes({ prenom }: { prenom: ReactNode }) {
 
 export function AvantDeCommencer() {
   useTheme();
-  const { bureau } = useBureau(), { ouvrir } = useBienvenue();
-  /* Le prénom reste à la demande (ADR 0042) : la même question que dans Réglages, posée sur l'accueil. */
-  const prenom = <Discret texte="Choisir un prénom (facultatif)" onPress={() => { entrer(); ouvrir(); }} testID="avant-prenom" />;
+  const { bureau } = useBureau(), { ouvrir } = useBienvenue(), { absent } = useProfil();
+  /* Gardée ici : une tablette qu'on tourne passe d'une mise en page à l'autre. */
+  const [etape, setEtape] = useState(0);
+  /* Le prénom reste à la demande (ADR 0042) : la même question que dans Réglages, posée sur l'accueil. Une fois répondue, elle ne s'ouvre plus. */
+  const prenom = !absent ? null : <Discret texte="Choisir un prénom (facultatif)" onPress={() => { entrer(); ouvrir(); }} testID="avant-prenom" />;
   const entete = <Stack.Screen options={{ title: "Avant de commencer" }} />;
-  if (!bureau) return <>{entete}<EnEtapes prenom={<View style={{ alignItems: "flex-start" }}>{prenom}</View>} /></>;
+  if (!bureau) return <>{entete}<EnEtapes i={etape} setI={setEtape} prenom={prenom ? <View style={{ alignItems: "flex-start" }}>{prenom}</View> : null} /></>;
   return (
     <Page sansDate colonnes={false}>
       {entete}

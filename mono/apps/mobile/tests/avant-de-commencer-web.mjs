@@ -30,7 +30,9 @@ for (const [w, h, mode] of [[360, 640, "clair"], [390, 844, "sombre"], [1440, 90
         /* Les boutons d'étape ne défilent jamais ; le prénom, facultatif, est à la fin du contenu. */
         for (const b of await z.locator('[data-testid="avant-passer"],[data-testid="avant-precedent"],[data-testid="avant-suite"]').all()) { const r = await b.boundingBox(); ok(r.height >= 44 && r.y >= 0 && r.y + r.height <= h, `${t} : étape ${i}, « ${await b.innerText()} » visible sans défiler`); }
         await capture(i);
-        if (i < 4) { await page.getByTestId("avant-suite").press("Enter"); await page.waitForTimeout(300);
+        if (i < 4) { await z.locator('[aria-live="polite"]').evaluate(e => { window.annonce = e; });
+          await page.getByTestId("avant-suite").press("Enter"); await page.waitForTimeout(300);
+          ok(await page.evaluate(n => window.annonce.isConnected && window.annonce.textContent.includes(`Étape ${n} sur 4`), i + 1), `${t} : l'étape ${i + 1} s'écrit dans la même zone annoncée`);
           ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-level") === "1" || document.activeElement?.tagName === "H1"), `${t} : au clavier, le titre de l'étape ${i + 1} reçoit le focus`); }
       }
       await page.getByTestId("avant-precedent").click(); await page.waitForTimeout(200); ok(/Étape 3 sur 4/.test(await z.innerText()), `${t} : « Précédent » revient d'une étape`);
@@ -53,6 +55,12 @@ for (const [w, h, mode] of [[360, 640, "clair"], [390, 844, "sombre"], [1440, 90
     await page.getByRole("button", { name: /^Continuer sans prénom/ }).click(); await page.waitForTimeout(900);
     ok(new URL(page.url()).pathname === "/" && await page.getByTestId("barriere-bienvenue").count() === 0, `${t} : après le prénom (ou sans), l'accueil`);
     ok(await page.getByTestId("vers-avant").count() === 0, `${t} : le lien ne se répète pas à qui a déjà répondu`);
+    /* Relecture du 02/01/2027 : en lien direct, le bouton du prénom ne menait nulle part pour qui a déjà répondu. */
+    await page.goto(BASE + "/avant-de-commencer", { waitUntil: "networkidle" }); await z.waitFor();
+    if (w < 1024) for (let i = 0; i < 3; i++) { await page.getByTestId("avant-suite").click(); await page.waitForTimeout(200); }
+    ok(await page.getByTestId("avant-prenom").count() === 0, `${t} : le prénom n'est plus proposé à qui a déjà répondu`);
+    if (w === 390) { await page.getByTestId("avant-precedent").click(); await page.setViewportSize({ width: 1180, height: 820 }); await page.waitForTimeout(400); await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(400);
+      ok(/Étape 3 sur 4/.test(await z.innerText()), `${t} : l'étape survit à la rotation`); }
   } catch (e) { ok(false, `${t} : ${String(e.message).split("\n")[0]}`); }
   ok(erreurs.length === 0, `${t} : aucune erreur JavaScript ${erreurs[0] || ""}`); await ctx.close();
 }
