@@ -30,6 +30,10 @@ genere: true
 
 ### 15 derniers commits de main
 
+- [`cf0f8be`](https://github.com/Repere0/Repere-Citoyen/commit/cf0f8be3acf90bb2ef11778f1ea5953e17960b17) 2027-01-02 — Merge pull request #404 from Repere0/claude/eloquent-brown-hjjzvr
+- [`93d8361`](https://github.com/Repere0/Repere-Citoyen/commit/93d83617478c953b36741e3f030a4246623b6f8c) 2027-01-02 — Avant de commencer : les défauts trouvés par la relecture indépendante
+- [`e18cfe7`](https://github.com/Repere0/Repere-Citoyen/commit/e18cfe7a293412bf6e0e4fe50e452673c88d9903) 2027-01-02 — Page « Avant de commencer » : les engagements de Repère, proposés sans barrière
+- [`fa28c4e`](https://github.com/Repere0/Repere-Citoyen/commit/fa28c4eb8e020ac1f4ff145aa8b639de6b36d695) 2027-01-01 — Coffre Obsidian : synchro du 01/01/2027
 - [`ad5076c`](https://github.com/Repere0/Repere-Citoyen/commit/ad5076ca44dcd7b2de109d997ce18391563e08de) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`191c8f8`](https://github.com/Repere0/Repere-Citoyen/commit/191c8f80a74728cd813945053488c321c3959e54) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`86bffcb`](https://github.com/Repere0/Repere-Citoyen/commit/86bffcbb9ea1ee9fff57e02571b64bb6244c119a) 2026-12-31 — Merge pull request #400 from Repere0/docs/gel-decembre-2026
@@ -41,8 +45,4 @@ genere: true
 - [`eea69a2`](https://github.com/Repere0/Repere-Citoyen/commit/eea69a2068838a6ea306b8c7eed75526a32bc467) 2026-12-31 — Merge pull request #398 from Repere0/adr/palette-sable
 - [`e6796f8`](https://github.com/Repere0/Repere-Citoyen/commit/e6796f8f354ea7be627a0951f82fabfe0146d04b) 2026-12-31 — Coffre Obsidian : synchro du 31/12/2026
 - [`de3afbc`](https://github.com/Repere0/Repere-Citoyen/commit/de3afbcfe17f7a455735075f7cf8a7d37e578eaa) 2026-12-31 — Merge remote-tracking branch 'origin/main' into fix/projets-synthese
-- [`7d37d6d`](https://github.com/Repere0/Repere-Citoyen/commit/7d37d6dbdc362f2076f048d189a8e052569627f4) 2026-12-31 — Merge pull request #397 from Repere0/fix/budget-sprint-final
-- [`ff5616b`](https://github.com/Repere0/Repere-Citoyen/commit/ff5616b8098ac8a02a8ed35bde821bbf57af556a) 2026-12-31 — test(navigation-bureau) : au téléphone, aucune pastille d'accès sous la question (porteur, 31/12)
-- [`96352ec`](https://github.com/Repere0/Repere-Citoyen/commit/96352ec24daf8142ee5c1cf3572979b54ba9c4d3) 2026-12-31 — [[0049-jauge-monochrome-sable|ADR 0049]] : séparateur contrasté entre segments de la jauge, gardé
-- [`0c614a3`](https://github.com/Repere0/Repere-Citoyen/commit/0c614a39a0f8f9e23d5456c89fc8725ec6c00f7d) 2026-12-31 — Garde de la palette gelée : les couleurs de l'[[0049-jauge-monochrome-sable|ADR 0049]]
 
