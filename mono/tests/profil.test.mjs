@@ -136,3 +136,26 @@ test("profil : prenomRepondu est un booléen, faux par défaut (ADR 0017)", () =
   assert.equal(valideProfil({ prenomRepondu: "oui" }).prenomRepondu, false);
   assert.equal(valideProfil({ prenomRepondu: true, prenom: "" }).prenom, "");
 });
+
+/* 02/01/2027 (porteur, ADR 0050) : où le lecteur en est dans le parcours Présidentielle 2027. Un point d'entrée et des étapes vues, parmi deux listes
+   fixes ; null tant qu'il n'a pas commencé. Ni date, ni réponse, ni résultat de quiz. */
+test("progression2027 : null par défaut, deux listes fixes, rien d'autre (ADR 0050)", async () => {
+  const { ENTREES_2027, ETAPES_2027 } = await import("../packages/core/src/profil.js");
+  assert.equal(ETAPES_2027.length, 6);
+  assert.equal(PROFIL_DEFAUT.progression2027, null);
+  assert.equal(valideProfil({ tailleTexte: 18 }).progression2027, null, "jamais commencé : rien n'est gardé");
+  const p = valideProfil({ progression2027: { entree: ENTREES_2027[1], vues: [ETAPES_2027[2], "pirate", ETAPES_2027[0], ETAPES_2027[0]], date: "2027-01-02", score: 3, reponses: [1] } }).progression2027;
+  assert.deepEqual(p, { entree: ENTREES_2027[1], vues: [ETAPES_2027[0], ETAPES_2027[2]] }, "ordre du parcours, sans doublon ; date, score et réponses jetés");
+  assert.deepEqual(valideProfil({ progression2027: p }).progression2027, p, "se relit à l'identique");
+  for (const x of ["oui", [], 3, {}, { entree: "pirate", vues: [] }, { entree: "toString", vues: [ETAPES_2027[0]] }]) assert.equal(valideProfil({ progression2027: x }).progression2027, null, JSON.stringify(x));
+  assert.deepEqual(valideProfil({ progression2027: { entree: ENTREES_2027[0], vues: "x" } }).progression2027, { entree: ENTREES_2027[0], vues: [] });
+});
+
+/* 02/01/2027 : docs/privacy-policy.md annonçait encore « les points du quiz » (retirés le 26/12/2026) et taisait la date de dernière visite. */
+test("confidentialité : la page et docs/ disent mot pour mot ce que garde repere.profil", async () => {
+  const { readFileSync } = await import("node:fs");
+  const dit = f => (readFileSync(new URL(f, import.meta.url), "utf8").match(/vos réglages de lecture \(taille,[\s\S]*?ils ne quittent jamais votre appareil\./) || [])[0];
+  const page = dit("../apps/mobile/src/app/confidentialite.tsx");
+  assert.match(page, /les étapes vues/);
+  assert.equal(dit("../../docs/privacy-policy.md"), page);
+});

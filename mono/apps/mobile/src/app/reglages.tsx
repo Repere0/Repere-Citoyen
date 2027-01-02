@@ -119,6 +119,13 @@ export default function Reglages() {
           texte={profil?.prenom ? `Changer de prénom (${profil.prenom})` : "Choisir un prénom"}
           onPress={() => { modifier({ prenom: "", prenomRepondu: false }); ouvrirBienvenue(); }} />
         <Filet />
+        {/* ADR 0050 : n'existe que pour qui a commencé le parcours 2027. */}
+        {profil?.progression2027 ? (
+          <>
+            <Ligne icone="trash-outline" role="button" testID="effacer-progression-2027" texte="Effacer ma progression dans le parcours 2027" onPress={() => modifier({ progression2027: null })} />
+            <Filet />
+          </>
+        ) : null}
         <Ligne icone="location-outline" texte="Changer de commune" onPress={() => router.push("/")} />
         {/* 01/12/2026 (C1) : « Oublier » quitte l'accueil pour ici ; il n'existe que si une commune est retenue. */}
         {retenue ? <><Filet /><Ligne icone="trash-outline" texte={commune && commune.insee === retenue.c ? `Oublier ${commune.nom} sur cet appareil` : "Oublier la commune retenue sur cet appareil"} onPress={oublier} role="button" /></> : null}

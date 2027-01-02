@@ -50,6 +50,8 @@ for (let i = 0; i < n; i++) {
 ok(!mauvais.length, `aucune carte du dictionnaire ne se recouvre ${mauvais.join(" ; ")}`);
 for (const u of ["/procedure", "/elections", "/presidentielle-2027", "/finances#melun", "/qui-decide#melun"]) {
   await p.goto(BASE + "/sources"); await p.goto(BASE + u, { waitUntil: "networkidle" }); await p.waitForTimeout(u.includes("#") ? 3000 : 800);
+  /* 02/01/2027 : au téléphone, les questions de 2027 sont dans chaque étape. */
+  if (u === "/presidentielle-2027" && !await p.getByTestId("quiz-de-page").count()) await p.getByTestId("etape-ligne-election").click();
   ok(await p.getByTestId("quiz-reponses").count() === 0, `${u} : le quiz de page est replié`);
   await p.getByTestId("quiz-de-page").getByRole("button").first().click();
   for (let i = 0; i < 3; i++) {
