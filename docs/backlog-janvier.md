@@ -34,6 +34,13 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Pied de page au téléphone** : deux lignes de liens compacts vers les cinq règles.
 - **Extraction de PDF par IA** : décidée (ADR 0041), non codée, reportée à février ou mars. Avant le premier envoi : avis d'un juriste sur le RGPD, et un plafond de dépense. Dix communes pilotes ne sont pas atteignables aujourd'hui : trop peu de PDF sous licence.
 
+## Parcours Présidentielle 2027 (décisions du porteur, 2 janvier 2027)
+
+- **Clavier, Réglages** : après « Effacer ma progression », le focus se perd. Vrai défaut d'accessibilité, mineur : le déplacer sur l'élément suivant.
+- **Deux onglets ouverts** : le dernier qui écrit l'emporte. Se resynchroniser à l'événement `storage`.
+- **Hauteur au téléphone, une étape ouverte** : 1 683 px à 390 px de large, seuil de test 1 700. Ne pas relever ce seuil à chaque PR. Au-delà de 2 000 px, replier des blocs.
+- **Transports** : une commune peut-elle se voir confier une ligne locale par Île-de-France Mobilités ? Vu en extraits seulement, donc pas écrit. À lire dans le code des transports, article L. 1241-3.
+
 ## Le jour où l'association est déclarée
 
 - Mentions légales (`docs/mentions-legales.md` et `mono/apps/mobile/src/app/mentions-legales.tsx`, ensemble) : remplacer l'éditeur par « Directeur de la publication : [Nom Prénom], président de l'association Repère », si c'est bien la fonction inscrite aux statuts.
