@@ -158,6 +158,20 @@ test("les dates de la présidentielle n'existent qu'à un endroit, et se tiennen
     assert.doesNotMatch(lire(...f).replace(/\/\*[\s\S]*?\*\//g, ""), /2027-0[3-6]-\d\d|(avril|mai) 2027/, f.at(-1) + " : aucune date recopiée");
 });
 
+/* Relecture du 02/01/2027 contre service-public.gouv.fr (A19184, F1604, F1361) : la date limite des procurations, créée par le décret du 9 décembre 2026,
+ * n'était dite nulle part ; et l'application demandait une pièce d'identité « en cours de validité », plus sévère que la règle. */
+test("voter : la date limite des procurations et la règle de la pièce d'identité sont dites partout où l'on explique comment voter", () => {
+  const jour = s => Date.parse(s + "T00:00:00Z") / 86400000, d = JSON.parse(lire("src", "lib", "elections-dates.json"));
+  assert.equal(jour(d.tour1) - jour(d.procuration1), 2, "premier tour : le vendredi qui précède"); assert.equal(jour(d.tour2) - jour(d.procuration2), 2, "second tour : le vendredi qui précède");
+  const etape = JSON.parse(lire("src", "lib", "hub-2027.json")).parties.find(p => p.cle === "voter"), texte = JSON.stringify(etape);
+  for (const [f, s] of [["l'étape « Qui peut voter »", texte], ["le guide de vote", voter]]) {
+    assert.match(s, /au plus tard le vendredi avant chaque tour, à minuit/, f + " : la date limite des procurations");
+    assert.match(s, /périmés? depuis moins de cinq ans/, f + " : la pièce d'identité périmée"); assert.match(s, /moins de 1 000 habitants/, f + " : les petites communes");
+    assert.doesNotMatch(s, /en cours de validité/, f);
+  }
+  assert.match(texte, /\{procuration1\}/); assert.match(lire("src", "lib", "echeances.ts"), /PROCURATION\.tour1[\s\S]*PROCURATION\.tour2/, "le Calendrier les porte aussi");
+});
+
 test("échéances civiques : les dates du scrutin ne sont pas recopiées ; ce que l'État n'a pas fixé reste sans date", () => {
   const s = lire("src", "lib", "echeances.ts"), code = s.replace(/\/\*[\s\S]*?\*\//g, "");
   assert.doesNotMatch(code, /2027-03-05|2027-04-11|2027-04-25/, "une seule adresse : lib/elections.ts");

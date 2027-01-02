@@ -47,7 +47,7 @@ const JUGEMENTS = /ma[iî]tris|élevé|important|mieux|pire|bonne?\b|mauvais|rec
   verifier(f.length > 1 && f[0] !== f[1], `les rangs se voient : le filet de la réponse n'est pas celui des autres cartes (${f.join(" / ")})`);
   await ctx.close();
 }
-for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /Prochaine date : 5 mars 2027/], ["2027-04-12T12:00:00Z", /Prochaine date : 25 avril 2027/], ["2027-04-27T12:00:00Z", null]]) {
+for (const [jour, attendu] of [["2026-12-26T12:00:00Z", /Prochaine date : 5 mars 2027/], ["2027-04-12T12:00:00Z", /Prochaine date : 23 avril 2027\. Dernier jour pour faire une procuration/], ["2027-04-24T12:00:00Z", /Prochaine date : 25 avril 2027/], ["2027-04-27T12:00:00Z", null]]) {
   const { ctx, page } = await ouvrir("/presidentielle-2027", null, jour);
   const t = await texteDe(page.getByTestId("prochaine-date"));
   verifier(attendu ? attendu.test(t) : t === "", `Hub, le ${jour.slice(0, 10)} : ${t || "aucune prochaine date"}`);

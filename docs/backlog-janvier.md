@@ -39,6 +39,7 @@ Cinq portes à ouvrir avant toute sortie publique : `docs/barre-de-sortie.md`. P
 - **Clavier, Réglages** : après « Effacer ma progression », le focus se perd. Vrai défaut d'accessibilité, mineur : le déplacer sur l'élément suivant.
 - **Deux onglets ouverts** : le dernier qui écrit l'emporte. Se resynchroniser à l'événement `storage`.
 - **Hauteur au téléphone, une étape ouverte** : 1 683 px à 390 px de large, seuil de test 1 700. Ne pas relever ce seuil à chaque PR. Au-delà de 2 000 px, replier des blocs.
+- **Relecture du 2 janvier** : textes des six étapes lus contre les sources officielles, sauf deux phrases sur le ministère de l'Intérieur et vie-publique.fr, dont les sites refusent la lecture automatique. Service public affichait encore les anciennes dates sur sa page « voter à l'étranger » (F34852) : retirer notre phrase quand il l'aura corrigée.
 - **Transports** : une commune peut-elle se voir confier une ligne locale par Île-de-France Mobilités ? Vu en extraits seulement, donc pas écrit. À lire dans le code des transports, article L. 1241-3.
 
 ## Le jour où l'association est déclarée

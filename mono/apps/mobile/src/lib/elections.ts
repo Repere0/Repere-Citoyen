@@ -31,6 +31,8 @@ export const DEMARCHES = [
 /* Le second tour et la date limite d'inscription vivent ici, avec le premier tour : une seule adresse à corriger. */
 export const SECOND_TOUR = DATES.tour2;
 export const INSCRIPTION = { limite: DATES.inscription, cas: DATES.inscriptionCas, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240" };
+/* Nouveau : décret du 9 décembre 2026, pour les scrutins dont le premier tour a lieu après le 1er avril 2027 (A19184, mise à jour le 23/12/2026, lue le 02/01/2027). */
+export const PROCURATION = { tour1: DATES.procuration1, tour2: DATES.procuration2, url: "https://www.service-public.gouv.fr/particuliers/actualites/A19184" };
 export const STATUT_DATES = "Dates annoncées par l'Élysée le 23 décembre 2026, une semaine plus tôt que prévu. Le décret qui les fixe n'est pas encore publié.";
 
 export type Election = { date: string | null; type: "presidentielle" | "legislatives"; titre: string; description: string };

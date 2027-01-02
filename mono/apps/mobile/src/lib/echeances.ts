@@ -2,7 +2,7 @@
  * Les dates du scrutin viennent de lib/elections.ts et ne sont pas recopiées ici. Une date que l'État n'a pas encore fixée reste nulle :
  * info.gouv.fr écrit « confirmée ultérieurement » pour la clôture des parrainages et pour la liste officielle (lu le 24/12/2026).
  * À RELIRE à la parution du décret de convocation, attendu fin janvier 2027 (BLOCAGES.md, section 28). */
-import { ELECTIONS, ELECTIONS_SOURCE, INSCRIPTION, SECOND_TOUR } from "./elections";
+import { ELECTIONS, ELECTIONS_SOURCE, INSCRIPTION, PROCURATION, SECOND_TOUR } from "./elections";
 
 export type Echeance = { date: string | null; fait: string; source: { nom: string; url: string } };
 export const MENTION_PROVISOIRE = "Dates provisoires, à confirmer après publication du décret de convocation (attendu fin janvier 2027).";
@@ -19,6 +19,9 @@ export const ECHEANCES_ELECTION: Echeance[] = [
   { date: SECOND_TOUR, fait: "Élection présidentielle : second tour", source: { nom: SP, url: ELECTIONS_SOURCE.url } },
   { date: null, fait: "Clôture des parrainages des candidats", source: INFO },
   { date: null, fait: "Publication de la liste officielle des candidats", source: INFO },
+  /* En dernier : ui/engagements.tsx lit les six premières par leur rang ; l'affichage trie par date. */
+  { date: PROCURATION.tour1, fait: "Dernier jour pour faire une procuration, premier tour (jusqu'à minuit)", source: { nom: SP, url: PROCURATION.url } },
+  { date: PROCURATION.tour2, fait: "Dernier jour pour faire une procuration, second tour (jusqu'à minuit)", source: { nom: SP, url: PROCURATION.url } },
 ];
 
 /* Une date fixée par la loi, sans lien avec le décret : elle n'est pas « provisoire ». */
