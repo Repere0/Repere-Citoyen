@@ -172,6 +172,14 @@ test("voter : la date limite des procurations et la règle de la pièce d'identi
   assert.match(texte, /\{procuration1\}/); assert.match(lire("src", "lib", "echeances.ts"), /PROCURATION\.tour1[\s\S]*PROCURATION\.tour2/, "le Calendrier les porte aussi");
 });
 
+/* Deuxième relecture du 02/01/2027, contre la loi du 6 novembre 1962 (article 3) et service-public.gouv.fr (F34852, F1604). */
+test("les règles du scrutin sont dites en entier : le dixième, le samedi à l'étranger, la procuration sur papier", () => {
+  const p = c => JSON.stringify(JSON.parse(lire("src", "lib", "hub-2027.json")).parties.find(x => x.cle === c));
+  assert.match(p("campagne"), /30 départements ou collectivités d'outre-mer, et pas plus d'un dixième d'un même département/);
+  assert.match(p("voter"), /continent américain, on y vote la veille, le samedi/); assert.match(p("voter"), /en ligne ou sur un formulaire papier/); assert.match(p("election"), /deux tiers des membres/);
+  assert.equal((voter.match(/PROVISOIRES,/g) || []).length, 2, "le guide dit provisoires les dates d'inscription et de procuration");
+});
+
 test("échéances civiques : les dates du scrutin ne sont pas recopiées ; ce que l'État n'a pas fixé reste sans date", () => {
   const s = lire("src", "lib", "echeances.ts"), code = s.replace(/\/\*[\s\S]*?\*\//g, "");
   assert.doesNotMatch(code, /2027-03-05|2027-04-11|2027-04-25/, "une seule adresse : lib/elections.ts");
